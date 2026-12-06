@@ -12,3 +12,13 @@ def test_clean_answer_has_no_flags():
 
 def test_forbidden_closing_is_flagged():
     assert "forbidden:saygilarimizla" in deterministic_flags("Sayın öğrencimiz, staj 25 iş günüdür. Saygılarımızla")
+
+
+def test_double_verified_needs_grounded_behavior_and_clean_format():
+    from tests.eval_answers import is_double_verified
+
+    ok = {"grounded": True, "behavior_ok": True, "flags": ["no_answer"]}  # dogru bir ret de gecer
+    assert is_double_verified(ok)
+    assert not is_double_verified({**ok, "grounded": False})
+    assert not is_double_verified({**ok, "behavior_ok": False})
+    assert not is_double_verified({**ok, "flags": ["forbidden:saygilarimizla"]})
