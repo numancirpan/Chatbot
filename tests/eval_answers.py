@@ -95,26 +95,28 @@ def main() -> int:
     if bot.model_name == args.judge_model:
         print("UYARI: hakem ile cevap modeli ayni; bu ikili dogrulama sayilmaz.")
     cases = load_cases()[: args.limit or None]
+    # Iki asama: once tum cevaplar, sonra tum hakem kararlari. Modeller GPU'ya sigmadigi icin
+    # her soruda bot/hakem arasinda gidip gelmek modeli her seferinde yeniden yukler (~4 dk/soru).
     rows = []
     for n, case in enumerate(cases, 1):
         bot.clear_memory()
         started = time.time()
         result = bot.chat(case["query"])
-        answer = result["cevap"]
-        evidence = bot._format_evidence_text(bot.last_answer_context)
-        verdict = judge(args.judge_model, case["query"], evidence, answer)
-        row = {
+        rows.append({
             "id": case["id"],
             "question": case["query"],
-            "answer": answer,
-            "flags": deterministic_flags(answer),
+            "answer": result["cevap"],
+            "evidence": bot._format_evidence_text(bot.last_answer_context),
+            "flags": deterministic_flags(result["cevap"]),
             "source_hit": case["source_url"] in [s.get("url") for s in result["kaynaklar"]],
-            **verdict,
-            "seconds": round(time.time() - started, 1),
-        }
-        rows.append(row)
+            "answer_seconds": round(time.time() - started, 1),
+        })
+        print(f"[cevap {n}/{len(cases)}] {case['id']} {rows[-1]['answer_seconds']}s", flush=True)
+
+    for n, row in enumerate(rows, 1):
+        row.update(judge(args.judge_model, row["question"], row["evidence"], row["answer"]))
         mark = "OK " if row["grounded"] and row["answers_question"] and not row["flags"] else "BAD"
-        print(f"[{n}/{len(cases)}] {mark} {case['id']} grounded={row['grounded']} answers={row['answers_question']} flags={row['flags']}", flush=True)
+        print(f"[hakem {n}/{len(rows)}] {mark} {row['id']} grounded={row['grounded']} answers={row['answers_question']} flags={row['flags']}", flush=True)
 
     total = len(rows)
     summary = {
