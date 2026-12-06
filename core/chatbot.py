@@ -234,6 +234,8 @@ SUMMER_SCHOOL_START_PATTERN = re.compile(
     r"YAZ OKULU\s*[\r\n ].{0,30}?(\d{1,2}\.\d{1,2}\.\d{4})",
     re.IGNORECASE,
 )
+# LLM kurala ragmen kapanis ekliyor; satir sonundaki "Saygilarimla/Saygilarimizla" her bicimiyle silinir.
+CLOSING_PATTERN = re.compile(r"\s*sayg[ıi]lar[ıi]m(?:[ıi]z)?la\W*$", re.IGNORECASE)
 SENTENCE_SPLIT_PATTERN = re.compile(r"(?<=[.!?])\s+|\n+")
 
 
@@ -1895,14 +1897,12 @@ class RAGChatbot:
         fallback_present = False
 
         for raw_line in text.splitlines():
-            line = raw_line.strip()
+            line = CLOSING_PATTERN.sub("", raw_line.strip())
             if not line:
                 continue
             normalized_line = normalize_text(line)
             if normalized_line in fallback_normalized:
                 fallback_present = True
-                continue
-            if line.startswith("Saygılarımla") or line.startswith("Saygilarimla"):
                 continue
             if line.startswith("Öğrenci İşleri") or line.startswith("Ogrenci Isleri"):
                 continue
