@@ -22,3 +22,12 @@ def test_double_verified_needs_grounded_behavior_and_clean_format():
     assert not is_double_verified({**ok, "grounded": False})
     assert not is_double_verified({**ok, "behavior_ok": False})
     assert not is_double_verified({**ok, "flags": ["forbidden:saygilarimizla"]})
+
+
+def test_cleanup_strips_closing_phrases():
+    from core.chatbot import RAGChatbot
+
+    cleanup = RAGChatbot._cleanup_response  # self kullanmiyor
+    assert cleanup(None, "Staj 25 iş günüdür.\nSaygılarımızla,") == "Staj 25 iş günüdür."
+    assert cleanup(None, "İletişime geçiniz. Saygılarımla.") == "İletişime geçiniz."
+    assert cleanup(None, "Saygın bir kurum.") == "Saygın bir kurum."
