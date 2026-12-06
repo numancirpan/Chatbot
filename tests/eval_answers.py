@@ -99,11 +99,16 @@ def judge(model: str, row: dict) -> dict:
         "format": JUDGE_SCHEMA,
         "stream": False,
         "think": False,
-        "options": {"temperature": 0},
+        # Ollama varsayilani 4096 token; uzun kanitta istem kesiliyor ve JSON yarida kaliyordu.
+        "options": {"temperature": 0, "num_ctx": 16384},
     }
     response = requests.post(OLLAMA_CHAT_URL, json=payload, timeout=600)
     response.raise_for_status()
-    return json.loads(response.json()["message"]["content"])
+    try:
+        return json.loads(response.json()["message"]["content"])
+    except json.JSONDecodeError as exc:
+        # Tek bozuk karar tum kosuyu dusurmesin; dogrulanmamis sayilir.
+        return {"grounded": False, "answers_question": False, "behavior_ok": False, "unsupported": [], "judge_error": str(exc)}
 
 
 def main() -> int:
@@ -151,6 +156,8 @@ def main() -> int:
             "answer_seconds": round(time.time() - started, 1),
         })
         print(f"[cevap {n}/{len(cases)}] {case['id']} {rows[-1]['answer_seconds']}s", flush=True)
+    out = ROOT / "data" / "reports" / f"{report_name}_eval_latest.json"
+    out.write_text(json.dumps({"summary": "hakem bekleniyor", "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     for n, row in enumerate(rows, 1):
         row.update(judge(args.judge_model, row))
@@ -169,6 +176,7 @@ def main() -> int:
         "double_verified_rate": sum(r["double_verified"] for r in rows) / total,
         "clean_rate": sum(not r["flags"] for r in rows) / total,
         "clarification_rate": sum("clarification" in r["flags"] for r in rows) / total,
+        "judge_errors": sum("judge_error" in r for r in rows),
         "by_category": {
             cat: f"{sum(r['double_verified'] for r in rows if r['category'] == cat)}/{sum(r['category'] == cat for r in rows)}"
             for cat in dict.fromkeys(r["category"] for r in rows)
@@ -176,7 +184,6 @@ def main() -> int:
     }
     if rows[0]["source_hit"] is not None:
         summary["source_hit_rate"] = sum(r["source_hit"] for r in rows) / total
-    out = ROOT / "data" / "reports" / f"{report_name}_eval_latest.json"
     out.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
