@@ -23,7 +23,8 @@ THRESHOLDS = {
 
 
 def load_cases():
-    chunk_urls = {c["source_url"] for c in json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))}
+    chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    chunk_urls = {u for c in chunks for u in [c["source_url"], *c.get("alt_urls", [])]}
     golden = json.loads((ROOT / "data" / "golden_questions.json").read_text(encoding="utf-8"))
     # Kaynagi chunk'larda olmayan sorular olculemez, disarida birakilir.
     return [c for c in golden if c["source_url"] in chunk_urls]
@@ -36,7 +37,8 @@ def hit_rates(bot, cases, k=K):
         for kind, questions in (("query", [case["query"]]), ("variant", case.get("query_variants", []))):
             for q in questions:
                 bot.clear_memory()
-                urls = [r.get("source_url") for r in bot.hybrid_search(q, k=k)[:k]]
+                # alt_urls: noise_audit --apply ile silinen kopyalarin URL'leri
+                urls = [u for r in bot.hybrid_search(q, k=k)[:k] for u in [r.get("source_url"), *r.get("alt_urls", [])]]
                 ok = case["source_url"] in urls
                 hits[kind].append(ok)
                 if not ok:

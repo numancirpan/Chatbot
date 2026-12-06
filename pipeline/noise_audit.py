@@ -143,10 +143,24 @@ def self_test():
     print("self-test OK")
 
 
+def apply(chunks, flags):
+    """Isaretli chunk'lari cikar; kopyanin URL'si saklanan chunk'in alt_urls alanina gecer."""
+    by_id = {c["chunk_id"]: c for c in chunks}
+    for cid, reasons in flags.items():
+        dup = next((r for r in reasons if r.startswith(("exact_duplicate of ", "near_duplicate of "))), None)
+        if dup:
+            kept = by_id[dup.split(" of ")[1].split()[0]]
+            url = by_id[cid]["source_url"]
+            if url != kept["source_url"] and url not in kept.setdefault("alt_urls", []):
+                kept["alt_urls"].append(url)
+    return [c for c in chunks if c["chunk_id"] not in flags]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--write-report", action="store_true")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--apply", action="store_true", help="chunks.json'u yerinde temizler (DB'yi sonra --rebuild edin)")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
@@ -156,6 +170,11 @@ def main():
     if args.write_report:
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         REPORT.write_text(report, encoding="utf-8")
+    if args.apply:
+        flags = audit(chunks)
+        cleaned = apply(chunks, flags)
+        CHUNKS.write_text(json.dumps(cleaned, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"{len(chunks) - len(cleaned)} chunk cikarildi, {len(cleaned)} kaldi -> {CHUNKS}")
 
 
 if __name__ == "__main__":
