@@ -11,7 +11,7 @@ her adım ölçülerek.
 |---|---|---|---|
 | 1 | Arama: doğru kaynak ilk 5'te mi (golden 100 soru + 309 varyant) | `python -m pytest tests -q` (hızlı: `CHATBOT_ENABLE_RERANKER=0`) | ~7 dk / ~25 sn |
 | 2 | Cevap: kural kontrolü + farklı modelle hakem (ikili doğrulama) | `python tests/eval_answers.py` | ~30 dk |
-| 3 | Hiç görülmemiş sorularla genelleme | (adım 7) | — |
+| 3 | Hiç görülmemiş sorular: yeni konu, gündelik dil, takip, yanlış öncül, kapsam dışı, İngilizce, saldırı | `python tests/eval_answers.py --cases data/heldout_questions.json` | ~10 dk |
 
 ## Adımlar
 
@@ -23,8 +23,8 @@ her adım ölçülerek.
 | 3 | Çok dilli reranker (mMiniLM) bağla | ✅ | hit@5 %57 / %48,9 (tam mod ~7 dk). bge-m3 CPU'da >5 sn/sorgu, elendi |
 | 4 | Veri temizliği: menü/navigasyon artığı chunk'lar | 🔄 analiz ✅ (`pipeline/noise_audit.py`), uygulama 5'ten sonra | 102/1298 işaretli (58 kopya, 17 bozuk metin, 11 yakın kopya, 9 tekrar, 6 bölüm listesi, 3 tarih listesi); yanlış pozitif yok, bağımsız kontrol edildi |
 | 5 | Katman 2 tam koşu (100 soru) → cevap kalitesi başlangıcı | 🔄 | iki aşamalı koşu (önce cevaplar, sonra hakem): ~4 dk/soru → ~12 sn/soru |
-| 6 | Hazır metin üreten `_extract_*` kurallarını kademeli kaldır, her adımda Katman 1+2 | 🔄 envanter (ajan, okuma) | — |
-| 7 | Katman 3: bağımsız soru seti (gerçek öğrenci soruları) | ⏳ | kullanıcıdan 20–30 soru |
+| 6 | Hazır metin üreten `_extract_*` kurallarını kademeli kaldır, her adımda Katman 1+2 | 🔄 envanter ✅ (`data/reports/extractor_inventory.md`) | 32 adımın 18'i aramayı yok sayıp tüm veriye bakıyor; başka bölüm sorusuna BM cevabı veriyor (doğrulandı); kodda sabit Bahar 2026 tarihleri |
+| 7 | Katman 3: bağımsız soru seti | 🔄 set hazır (`data/heldout_questions.json`, 30 soru, 8 kategori); ölçüm 4'ten sonra | Bu sete bakarak kural/ayar YAZILMAZ |
 | 8 | README + tez rakamlarını güncelle | ⏳ | — |
 
 ## Bilinen sorunlar

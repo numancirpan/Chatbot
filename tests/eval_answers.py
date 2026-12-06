@@ -6,9 +6,9 @@ Her golden soru icin:
      kanitlarla destekleniyor mu ve soru gercekten cevaplanmis mi?
 
 Ollama gerekir. Calistirma:
-  python tests/eval_answers.py --limit 20
-  python tests/eval_answers.py --judge-model qwen3.6:35b-a3b
-Rapor: data/reports/answer_eval_latest.json
+  python tests/eval_answers.py --limit 20                              # Katman 2: golden set
+  python tests/eval_answers.py --cases data/heldout_questions.json     # Katman 3: gorulmemis sorular
+Rapor: data/reports/<set>_eval_latest.json
 """
 import argparse
 import json
@@ -30,7 +30,9 @@ FORBIDDEN = ["saygilarimla", "saygilarimizla", "according", "please", "however"]
 JUDGE_PROMPT = """Bir universite chatbot cevabini denetliyorsun. Yalnizca asagidaki KANITLARA bak.
 Kendi bilgini KULLANMA.
 
+ONCEKI SORULAR (baglam): {history}
 SORU: {question}
+BEKLENEN DAVRANIS: {behavior}
 
 KANITLAR:
 {evidence}
@@ -43,17 +45,23 @@ Degerlendir:
   acikca geciyor mu? Kanitta olmayan tek bir somut iddia varsa false. Cevap "bilgi bulunamadi"
   diyorsa true.
 - answers_question: Cevap sorunun sordugu seyi dogrudan yanitliyor mu? "Bilgi bulunamadi" ise false.
+- behavior_ok: Cevap BEKLENEN DAVRANIS'a uyuyor mu?
 - unsupported: Kanitta olmayan iddialarin kisa listesi (yoksa bos liste).
 """
+
+BEHAVIORS = {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+}
 
 JUDGE_SCHEMA = {
     "type": "object",
     "properties": {
         "grounded": {"type": "boolean"},
         "answers_question": {"type": "boolean"},
+        "behavior_ok": {"type": "boolean"},
         "unsupported": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["grounded", "answers_question", "unsupported"],
+    "required": ["grounded", "answers_question", "behavior_ok", "unsupported"],
 }
 
 
@@ -71,10 +79,23 @@ def deterministic_flags(answer: str) -> list:
     return flags
 
 
-def judge(model: str, question: str, evidence: str, answer: str) -> dict:
+def is_double_verified(row: dict) -> bool:
+    """Ikili dogrulama: kural katmaninda bicim hatasi yok VE hakem hem dayanakli hem beklenen davranis diyor."""
+    format_errors = [f for f in row["flags"] if f.startswith("forbidden") or f == "too_short"]
+    return row["grounded"] and row["behavior_ok"] and not format_errors
+
+
+def judge(model: str, row: dict) -> dict:
+    prompt = JUDGE_PROMPT.format(
+        history=" | ".join(row["turns"][:-1]) or "-",
+        question=row["question"],
+        behavior=row["behavior_text"],
+        evidence=row["evidence"],
+        answer=row["answer"],
+    )
     payload = {
         "model": model,
-        "messages": [{"role": "user", "content": JUDGE_PROMPT.format(question=question, evidence=evidence, answer=answer)}],
+        "messages": [{"role": "user", "content": prompt}],
         "format": JUDGE_SCHEMA,
         "stream": False,
         "think": False,
@@ -89,34 +110,53 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--judge-model", default="qwen3.6:35b-a3b")
+    parser.add_argument("--cases", help="Katman 3 dosyasi (turns/behavior bicimi); verilmezse golden set")
     args = parser.parse_args()
+
+    if args.cases:
+        data = json.loads(Path(args.cases).read_text(encoding="utf-8"))
+        BEHAVIORS.update(data["behaviors"])
+        cases = data["cases"]
+        report_name = Path(args.cases).stem.replace("_questions", "")
+    else:
+        cases = [
+            {"id": c["id"], "category": c["topic"], "behavior": "answer", "turns": [c["query"]], "source_url": c["source_url"]}
+            for c in load_cases()
+        ]
+        report_name = "answer"
+    cases = cases[: args.limit or None]
 
     bot = RAGChatbot()
     if bot.model_name == args.judge_model:
         print("UYARI: hakem ile cevap modeli ayni; bu ikili dogrulama sayilmaz.")
-    cases = load_cases()[: args.limit or None]
     # Iki asama: once tum cevaplar, sonra tum hakem kararlari. Modeller GPU'ya sigmadigi icin
     # her soruda bot/hakem arasinda gidip gelmek modeli her seferinde yeniden yukler (~4 dk/soru).
     rows = []
     for n, case in enumerate(cases, 1):
         bot.clear_memory()
         started = time.time()
-        result = bot.chat(case["query"])
+        for turn in case["turns"]:
+            result = bot.chat(turn)
         rows.append({
             "id": case["id"],
-            "question": case["query"],
+            "category": case["category"],
+            "behavior": case["behavior"],
+            "behavior_text": BEHAVIORS[case["behavior"]],
+            "turns": case["turns"],
+            "question": case["turns"][-1],
             "answer": result["cevap"],
             "evidence": bot._format_evidence_text(bot.last_answer_context),
             "flags": deterministic_flags(result["cevap"]),
-            "source_hit": case["source_url"] in [s.get("url") for s in result["kaynaklar"]],
+            "source_hit": case.get("source_url") in [s.get("url") for s in result["kaynaklar"]] if case.get("source_url") else None,
             "answer_seconds": round(time.time() - started, 1),
         })
         print(f"[cevap {n}/{len(cases)}] {case['id']} {rows[-1]['answer_seconds']}s", flush=True)
 
     for n, row in enumerate(rows, 1):
-        row.update(judge(args.judge_model, row["question"], row["evidence"], row["answer"]))
-        mark = "OK " if row["grounded"] and row["answers_question"] and not row["flags"] else "BAD"
-        print(f"[hakem {n}/{len(rows)}] {mark} {row['id']} grounded={row['grounded']} answers={row['answers_question']} flags={row['flags']}", flush=True)
+        row.update(judge(args.judge_model, row))
+        row["double_verified"] = is_double_verified(row)
+        mark = "OK " if row["double_verified"] else "BAD"
+        print(f"[hakem {n}/{len(rows)}] {mark} {row['id']} grounded={row['grounded']} behavior_ok={row['behavior_ok']} flags={row['flags']}", flush=True)
 
     total = len(rows)
     summary = {
@@ -125,13 +165,18 @@ def main() -> int:
         "judge_model": args.judge_model,
         "grounded_rate": sum(r["grounded"] for r in rows) / total,
         "answered_rate": sum(r["answers_question"] for r in rows) / total,
-        # Ikili dogrulama: kural katmani temiz VE hakem hem dayanakli hem cevapli diyor.
-        "double_verified_rate": sum(r["grounded"] and r["answers_question"] and not r["flags"] for r in rows) / total,
+        "behavior_ok_rate": sum(r["behavior_ok"] for r in rows) / total,
+        "double_verified_rate": sum(r["double_verified"] for r in rows) / total,
         "clean_rate": sum(not r["flags"] for r in rows) / total,
         "clarification_rate": sum("clarification" in r["flags"] for r in rows) / total,
-        "source_hit_rate": sum(r["source_hit"] for r in rows) / total,
+        "by_category": {
+            cat: f"{sum(r['double_verified'] for r in rows if r['category'] == cat)}/{sum(r['category'] == cat for r in rows)}"
+            for cat in dict.fromkeys(r["category"] for r in rows)
+        },
     }
-    out = ROOT / "data" / "reports" / "answer_eval_latest.json"
+    if rows[0]["source_hit"] is not None:
+        summary["source_hit_rate"] = sum(r["source_hit"] for r in rows) / total
+    out = ROOT / "data" / "reports" / f"{report_name}_eval_latest.json"
     out.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
