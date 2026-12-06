@@ -2638,6 +2638,7 @@ Cevap (Türkçe, "Sayın öğrencimiz," ile başla):"""
             "stream": False,
             "options": {
                 "temperature": 0.05,
+                "num_ctx": 8192,  # varsayilan 4096; cok turlu sohbette istem kesilmesin
                 "repeat_penalty": 1.2,
                 "stop": ["Öğrenci Sorusu:", "Resmi Belgeler:"],
             },
