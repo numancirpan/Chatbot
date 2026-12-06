@@ -27,6 +27,26 @@ her adım ölçülerek.
 | 7 | Katman 3: bağımsız soru seti | 🔄 set hazır (`data/heldout_questions.json`, 30 soru, 8 kategori); ölçüm 4'ten sonra | Bu sete bakarak kural/ayar YAZILMAZ |
 | 8 | README + tez rakamlarını güncelle | ⏳ | — |
 
+## Ölçüm geçmişi
+
+Hakem: qwen3.6:35b-a3b (num_ctx 16k), bot: qwen2.5:7b. "İkili doğrulanmış" = biçim kuralları temiz + hakem "dayanaklı" + hakem "beklenen davranış".
+
+| Durum (commit) | K1 hit@5 soru / varyant | K2 ikili doğr. | K2 dayanaklı | K2 davranış | K2 biçim temiz | K3 ikili doğr. |
+|---|---|---|---|---|---|---|
+| Başlangıç (`6ce546b`) | %37 / %33 | %33 | %45 | %64 | %76 | — |
+| + e5 + RRF + reranker + temizlik + 27 kural silindi (`541ccf3`) | %57 / %49,8 | %34 | %41 | %54 | %89 | %43 |
+| + LLM'e bütün chunk'lar (`89fccd8`) | aynı | ölçülüyor | | | | |
+
+K3 kategori (`541ccf3`): yeni konu 6/12, gündelik dil **0/4**, takip 1/3, yanlış öncül 1/4, kapsam dışı 2/2, İngilizce 1/1, saldırı 1/2 (istem sızdırılmadı), zamana bağlı 1/2.
+
+Teşhis (`541ccf3`, K2): 59 dayanaksız cevabın 34'ünde doğru kaynak kanıtta yoktu ama bot yine cevap verdi (kaçınma sorunu); 22'sinde kaynak vardı ama bot ekleme yaptı (sadakat sorunu). "Bilgi bulunamadı" yalnızca 3 kez.
+
+## Sonraki adımlar (ölçüme göre)
+- 9: Kaçınma + sadakat: istem sadeleştirme / önce kanıttan alıntı, sonra cevap.
+- 10: Gündelik/yazım hatalı sorgular: aramadan önce sorguyu düzgün Türkçeye çevirme (LLM ile).
+- 11: Kaynak gösterimi (`_format_sources`) hâlâ kurallı yeniden sıralama yapıyor; LLM'in atıf yaptığı kanıtlara indir.
+- Hakem notu: kanıtsız ret cevaplarını "dayanaksız" sayabiliyor (h27); hakem istemi değişirse tüm referanslar yeniden değerlendirilmeli.
+
 ## Bu turda bulunan ve düzeltilen hatalar
 - Hakem/bot Ollama bağlamı 4096 token: hakem istemi 4047 tokene ulaşıp JSON'u yarıda kesiyordu → `num_ctx` hakem 16k, bot 8k (`bd1e02c`). Başlangıç %33 bu hatadan etkilenmiş olabilir; aynı cevaplar düzeltilmiş hakemle yeniden değerlendiriliyor.
 - "Saygılarım(ız)la" kapanışı 13/100 cevapta kalıyordu (yalnızca satır başı kontrol ediliyordu) → regex + test (`541ccf3`).
