@@ -1,0 +1,34 @@
+# Yeniden Ayağa Kaldırma — Checkpoint Takibi
+
+Dal: `rag-yeniden`. Her tamamlanan adım ayrı commit; geri dönmek için `git log` → `git checkout <commit>`.
+
+Hedef: ezber (elle yazılmış soru-özel kurallar) yerine öğrenen arama + kanıta dayalı cevap,
+her adım ölçülerek.
+
+## Test katmanları
+
+| Katman | Ne ölçer | Komut | Süre |
+|---|---|---|---|
+| 1 | Arama: doğru kaynak ilk 5'te mi (golden 100 soru + 309 varyant) | `python -m pytest tests -q` | ~25 sn |
+| 2 | Cevap: kural kontrolü + farklı modelle hakem (ikili doğrulama) | `python tests/eval_answers.py` | ~30 dk |
+| 3 | Hiç görülmemiş sorularla genelleme | (adım 7) | — |
+
+## Adımlar
+
+| # | İş | Durum | Sonuç |
+|---|---|---|---|
+| 0 | Ortam (.venv py3.12), ChromaDB, başlangıç ölçümü | ✅ | hit@5 %37 / %33 (6 dk 20 sn) |
+| 1 | Katman 1: e5-small embedding + RRF, kural tabanlı aramayı sil (−684 satır) | ✅ | hit@5 %49 / %42,1 (23 sn) |
+| 2 | Katman 2: `tests/eval_answers.py` (kural + qwen3.6:35b hakem) | ✅ | 3 soruluk deneme çalıştı |
+| 3 | Çok dilli reranker seç ve bağla | 🔄 | mMiniLM: %57 / %48,9 (1 sn/sorgu); bge-m3 ölçülüyor |
+| 4 | Veri temizliği: menü/navigasyon artığı chunk'lar | 🔄 (ajan, analiz) | — |
+| 5 | Katman 2 tam koşu (100 soru) → cevap kalitesi başlangıcı | ⏳ | — |
+| 6 | Hazır metin üreten `_extract_*` kurallarını kademeli kaldır, her adımda Katman 1+2 | ⏳ | — |
+| 7 | Katman 3: bağımsız soru seti (gerçek öğrenci soruları) | ⏳ | kullanıcıdan 20–30 soru |
+| 8 | README + tez rakamlarını güncelle | ⏳ | — |
+
+## Bilinen sorunlar
+- Eski 118 soruluk regresyon olgu kontrolü %100 → %88,2 (adım 1 sonrası): "kaç zorunlu staj var",
+  "staj geç teslim" — doğru chunk ilk 7'ye giremiyor. Adım 3 ve 4 hedefliyor.
+- Golden etiketleri gürültülü (aynı bilgi birden çok URL'de); mutlak hit@5 gerçekten düşük görünür,
+  önce/sonra karşılaştırması geçerlidir.

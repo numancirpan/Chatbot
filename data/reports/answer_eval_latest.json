@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "n": 3,
+    "bot_model": "qwen2.5:7b",
+    "judge_model": "qwen3.6:35b-a3b",
+    "grounded_rate": 1.0,
+    "answered_rate": 0.0,
+    "double_verified_rate": 0.0,
+    "clean_rate": 1.0,
+    "source_hit_rate": 0.0
+  },
+  "rows": [
+    {
+      "id": "staj_001",
+      "question": "Zorunlu staj kaç gün?",
+      "answer": "Sayın öğrencimiz,\nBu bilgi bölüm veya fakülteye göre değişebilmektedir. Lütfen bölüm/program belirterek tekrar sorunuz.",
+      "flags": [],
+      "source_hit": false,
+      "grounded": true,
+      "answers_question": false,
+      "unsupported": [],
+      "seconds": 40.6
+    },
+    {
+      "id": "staj_002",
+      "question": "Staj başvurusu nasıl yapılır?",
+      "answer": "Sayın öğrencimiz,\nBu bilgi bölüm veya fakülteye göre değişebilmektedir. Lütfen bölüm/program belirterek tekrar sorunuz.",
+      "flags": [],
+      "source_hit": false,
+      "grounded": true,
+      "answers_question": false,
+      "unsupported": [],
+      "seconds": 4.7
+    },
+    {
+      "id": "staj_003",
+      "question": "Staj için hangi belgeler gerekli?",
+      "answer": "Sayın öğrencimiz,\nBu bilgi bölüm veya fakülteye göre değişebilmektedir. Lütfen bölüm/program belirterek tekrar sorunuz.",
+      "flags": [],
+      "source_hit": false,
+      "grounded": true,
+      "answers_question": false,
+      "unsupported": [],
+      "seconds": 5.2
+    }
+  ]
+}

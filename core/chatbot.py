@@ -44,8 +44,19 @@ KNOWLEDGE_BASE_FILE = os.path.join(ROOT_DIR, "data", "knowledge_base.json")
 DB_DIR = os.path.join(ROOT_DIR, "db", "chroma_db")
 MAX_MEMORY_TURNS = 5
 COLLECTION_NAME = "langchain"
-EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
-ENABLE_RERANKER = os.getenv("CHATBOT_ENABLE_RERANKER", "1").strip().lower() not in {"0", "false", "no"}
+EMBEDDING_MODEL_NAME = "intfloat/multilingual-e5-small"
+
+
+def build_embedding_function():
+    """DB kurulumu ve sorgu ayni ayari kullanmali; e5 'query:'/'passage:' onekleriyle egitildi."""
+    from langchain_huggingface import HuggingFaceEmbeddings
+
+    return HuggingFaceEmbeddings(
+        model_name=EMBEDDING_MODEL_NAME,
+        model_kwargs={"local_files_only": True},
+        encode_kwargs={"prompt": "passage: ", "normalize_embeddings": True},
+        query_encode_kwargs={"prompt": "query: ", "normalize_embeddings": True},
+    )
 DEFAULT_PROGRAM_SCOPE = ""
 GENERAL_SCOPE = "genel"
 OTHER_SCOPE = "diger_birim"
@@ -1269,300 +1280,6 @@ def is_follow_up_query(query: str) -> bool:
     return False
 
 
-def build_query_variants(query: str) -> List[str]:
-    normalized = normalize_text(query)
-    variants = [query]
-    variants.extend(build_intent_query_expansions(query))
-
-    if "staj" in normalized:
-        variants.extend(["staj süresi", "staj iş günü", "staj kaç iş günü"])
-        if any(marker in normalized for marker in ["kac gun", "sure", "suresi", "ne kadar"]):
-            variants.extend(
-                [
-                    "staj süresi iş günü",
-                    "staj süresi kaç iş günü",
-                    "staj iş günü süresi",
-                ]
-            )
-        if any(marker in normalized for marker in ["hangi donem", "hangi donemlerde", "hangi yariyil", "ne zaman"]):
-            variants.extend(
-                [
-                    "staj hangi dönemde yapılır",
-                    "staj hangi yarıyılda yapılır",
-                    "staj yaz dönemi",
-                    "staj 4. ve 6. yarıyıl",
-                    "staj 5. ve 7. yarıyıl",
-                ]
-            )
-        if any(marker in normalized for marker in ["saydir", "obs", "staj 1", "staj1", "takip eden yariyil"]):
-            variants.extend(
-                [
-                    "staj takip eden yarıyılda obs",
-                    "staj yaz döneminde yapıp sonraki yarıyılda ders alma",
-                    "bm399 yaz stajı obs",
-                ]
-            )
-        if asks_staj_missed_period(query):
-            variants.extend(
-                [
-                    "staj döneminde yapamazsam ne olur",
-                    "staj takip eden akademik yılların staj dönemlerinde yapılır",
-                    "ilk staj döneminde staj yapma hakkı kazanamayan 6. yarıyıldan sonra",
-                ]
-            )
-
-        if asks_staj_count(query):
-            variants.extend(
-                [
-                    "zorunlu staj sayisi",
-                    "kac zorunlu staj var",
-                    "staj i staj ii",
-                    "bm399 bm499",
-                    "5 ve 7 yariyillarda 25 is gunu staj",
-                ]
-            )
-        if asks_staj_report_submission(query):
-            variants.extend(
-                [
-                    "staj raporu teslimi nasil ve ne zaman olmali",
-                    "staj raporunuzu sbs ye yuklemeniz gerekmektedir",
-                    "sistemde yuklemek icin son bir tarih bulunmamaktadir",
-                    "guz donemi basladiktan yaklasik 30 gun sonra",
-                    "staj defterleri staj bitim tarihinden itibaren en gec 1 ay icinde teslim",
-                    "duzeltme yapmasi istenen ogrenci en cok 1 ay icinde duzeltme yapmakla yukumludur",
-                ]
-            )
-
-        if asks_makeup_exam_with_missing_internship(query):
-            variants.extend(
-                [
-                    "tek cift ders sinavi staj",
-                    "tek dersi ve staji kalan ogrenci",
-                    "staj dersine hic kayitlanmamis ise tek cift sinavina girme hakki yoktur",
-                    "staj dersini alip yz notu almis ise tek cift sinavina basvurabilir",
-                    "tek dersi ve bahar yariyilindan staji kalan ogrenci tek cift sinavina sadece dersten girebilir",
-                ]
-            )
-
-        if asks_disciplinary_scholarship_loss(query):
-            variants.extend(
-                [
-                "disiplin cezasi burs kesilmesi",
-                "disiplin cezasi burs kaybi",
-                "burs disiplin cezasi",
-                "uzaklastirma cezasi burs",
-            ]
-        )
-
-    if asks_exam_schedule_location(query):
-        variants.extend(
-            [
-                "final sinav programi duyurusu",
-                "sinav programi ilgili bolum duyuru sayfasi",
-                "programda meydana gelebilecek degisiklikleri takip etmek",
-                "sinav programlari icin ilgili duyuru sayfalari",
-            ]
-        )
-
-    if "yaz okulu" in normalized:
-        variants.extend(
-            [
-                "yaz okulu akademik takvim",
-                "yaz okulu baslangic",
-                "yaz okulu kayitlari",
-                "2025-2026 akademik takvim yaz okulu",
-            ]
-        )
-        if asks_yaz_okulu_duration(query):
-            variants.extend(
-                [
-                    "yaz okulu kac hafta",
-                    "yaz okulu 5 hafta 7 hafta",
-                    "yaz okulu suresi hafta",
-                ]
-            )
-        if asks_yaz_okulu_start(query):
-            variants.extend(
-                [
-                    "YAZ OKULU Baslangic",
-                    "yaz okulu ne zaman basliyor akademik takvim",
-                    "2025-2026 yaz okulu baslangic tarihi",
-                ]
-            )
-
-    if asks_yaz_staji_schedule(query):
-        variants.extend(
-            [
-                "2025-2026 yaz staji donemleri",
-                "yaz staji donemleri",
-                "muhendislik fakultesi yaz staji tarihleri",
-            ]
-        )
-
-    unique_variants = []
-    seen = set()
-    for variant in variants:
-        normalized_variant = normalize_text(variant)
-        if not normalized_variant or normalized_variant in seen:
-            continue
-        seen.add(normalized_variant)
-        unique_variants.append(variant)
-    if is_short_factual_query(query):
-        return unique_variants[:2]
-    if infer_query_topic(query) != "genel":
-        return unique_variants[:3]
-    return unique_variants[:2]
-
-
-def build_intent_query_expansions(query: str) -> List[str]:
-    expansions: List[str] = []
-    normalized = normalize_text(query)
-
-    if asks_staj_duration(query) or asks_staj_count(query) or asks_staj_timing(query):
-        expansions.extend(
-            [
-                "bilgisayar muhendisligi zorunlu staj suresi 25 is gunu",
-                "zorunlu staj bm399 bm499 staj i staj ii",
-                "staj 5 ve 7 yariyillarda 25 is gunu",
-            ]
-        )
-
-    if asks_staj_report_submission(query) or asks_post_upload_graduation(query):
-        expansions.extend(
-            [
-                "staj raporu sbs yukleme imza kase onayi",
-                "staj raporu guz donemi basladiktan yaklasik 30 gun sonra yuklenebilir",
-                "gec teslim staj komisyonu duzeltme bir ay icinde",
-            ]
-        )
-
-    if asks_registration_date_or_process(query) or asks_max_akts(query) or asks_upper_course_with_failed_course(query):
-        expansions.extend(
-            [
-                "ders kayit kayit yenileme obs danisman onayi",
-                "ders kayit tarihleri ekle sil haftasi",
-                "katki payi ogrenim ucreti ders kaydi oncesinde odeme",
-                "ders secimi obs uzerinden yapilir danisman onayi takip edilir",
-            ]
-        )
-
-    if asks_excuse_exam(query):
-        expansions.extend(
-            [
-                "mazeret sinavi basvurusu 3 is gunu mazeret belgeleri",
-                "saglik raporu mazeret sinavi basvuru suresi",
-                "ara sinav mazeret sinavi yonetim kurulu",
-                "yariyil sonu sinavi mazeret butunleme",
-            ]
-        )
-
-    if asks_attendance_limit(query) or asks_reported_absence(query) or asks_practical_course_attendance(query):
-        expansions.extend(
-            [
-                "devam zorunlulugu teorik yuzde 70 uygulamali yuzde 80",
-                "raporlu olunan sure devamsizlik suresinden sayilir",
-                "devamsizlik devam sartini yerine getirmeyen ogrenci",
-            ]
-        )
-
-    if asks_student_document(query) or asks_transcript_document(query) or asks_document_or_student_affairs_contact(query):
-        expansions.extend(
-            [
-                "ogrenci belgesi transkript e devlet kapisi",
-                "islak imzali onayli belge ogrenci isleri burosu",
-                "not durum belgesi transkript e devlet",
-            ]
-        )
-
-    if (
-        asks_gano_calculation(query)
-        or asks_butunleme_grade_effect(query)
-        or asks_course_success_grade(query)
-        or asks_required_final_grade(query)
-        or asks_butunleme_exam(query)
-    ):
-        expansions.extend(
-            [
-                "lisans egitim ogretim ve sinav yonetmeligi sinav ve not sistemi",
-                "butunleme sinavi yariyil sonu sinavi yerine basari notu hesabinda dikkate alinir",
-                "gano genel agirlikli not ortalamasi kredi akts agirliklari basari notlari",
-                "ders basari notu ara sinav yariyil sonu butunleme olcme degerlendirme",
-            ]
-        )
-
-    if asks_cap_gpa_requirement(query):
-        expansions.extend(
-            [
-                "cift anadal basvuru genel not ortalamasi 2,72 en ust yuzde 20",
-                "cift anadal programi basvuru kosullari basari siralamasi",
-            ]
-        )
-
-    if asks_transfer_dates(query):
-        expansions.extend(
-            [
-                "yatay gecis basvuru tarihleri akademik takvim duyuru",
-                "kurum ici kurumlar arasi yatay gecis basvuru",
-            ]
-        )
-
-    if asks_discipline_regulation_access(query) or asks_disciplinary_scholarship_loss(query):
-        expansions.extend(
-            [
-                "ogrenci disiplin yonetmeligi disiplin cezasi",
-                "disiplin cezasi burs kaybi uzaklastirma burs",
-                "2547 sayili kanun 54 madde disiplin",
-            ]
-        )
-
-    if asks_staj_insurance(query):
-        expansions.extend(
-            [
-                "zorunlu staj sigorta islemleri okul tarafindan yurutulur",
-                "gonullu staj sigorta zorunlu stajdan ayri",
-                "staj sigortasi basvuru sirasinda beyan",
-            ]
-        )
-
-    if asks_makeup_exam_with_missing_internship(query):
-        expansions.extend(
-            [
-                "tek cift ders sinavi staj dersi hic kayitlanmamis hakki yoktur",
-                "staj dersini alip yz notu almis ogrenci tek cift ders sinavina basvurabilir",
-                "tek dersi ve bahar yariyilindan staji kalan ogrenci sadece dersten girebilir",
-            ]
-        )
-
-    if asks_external_summer_school_course(query) or asks_yaz_okulu_equivalence_approval(query):
-        expansions.extend(
-            [
-                "yaz okulunda baska universiteden ders alma bolum baskanligi uygun gormesi",
-                "yaz okulu esdegerlik sartlari ders icerigi akts onay",
-                "universitemiz disinda yaz okulu dersi saydirma",
-            ]
-        )
-
-    if asks_graduation_with_incomplete_internship(query) or asks_graduation_requirements(query):
-        expansions.extend(
-            [
-                "mezuniyet icin dersler ve tum akademik yukumlulukler tamamlanmalidir",
-                "diploma mezuniyet belgeleri mezun olmaya hak kazanir",
-                "staj yukumlulugu eksikse diploma islemleri tamamlanmis sayilmaz",
-            ]
-        )
-
-    if "tek cift" in normalized or "tek/cift" in normalized or "tek ders" in normalized or "cift ders" in normalized:
-        expansions.extend(
-            [
-                "tek cift ders sinavi basvuru kosullari",
-                "hic alinmamis dersler icin tek cift ders sinav hakki verilmez",
-                "devam sartini yerine getirmeyen ogrenci tek cift ders sinavina alinmaz",
-            ]
-        )
-
-    return expansions
-
-
 def intent_candidate_markers(query: str) -> List[List[str]]:
     marker_groups: List[List[str]] = []
 
@@ -1675,29 +1392,6 @@ class BM25Search:
         return results
 
 
-class Reranker:
-    def __init__(self):
-        self.model: Optional[Any] = None
-
-    def _ensure_model(self):
-        if self.model is None:
-            from sentence_transformers import CrossEncoder
-
-            self.model = CrossEncoder(
-                "cross-encoder/ms-marco-MiniLM-L-6-v2",
-                max_length=512,
-                local_files_only=True,
-            )
-
-    def rerank(self, query: str, chunks: List[Dict], k: int = 5) -> List[Dict]:
-        if not chunks:
-            return []
-        self._ensure_model()
-        scores = self.model.predict([[query, chunk["content"]] for chunk in chunks])
-        ranked = sorted(zip(chunks, scores), key=lambda item: item[1], reverse=True)
-        return [chunk for chunk, _ in ranked[:k]]
-
-
 class RAGChatbot:
     def __init__(self, program_scope: str = DEFAULT_PROGRAM_SCOPE):
         self.program_scope = program_scope
@@ -1725,10 +1419,7 @@ class RAGChatbot:
             self.raw_records.append(enrich_chunk_metadata(mapped))
 
         self.bm25_search = BM25Search(self.chunks)
-        self.chunk_indexes_by_topic = self._build_topic_index(self.chunks)
-        self.chunk_indexes_by_scope = self._build_scope_index(self.chunks)
-        self.enable_reranker = ENABLE_RERANKER
-        self.reranker = Reranker() if self.enable_reranker else None
+        self.chunk_index_by_id = {chunk["chunk_id"]: i for i, chunk in enumerate(self.chunks)}
         self.embedding_function: Optional[Any] = None
         self.vector_store: Optional[Any] = None
         self.vector_count = self._read_vector_store_count()
@@ -1746,24 +1437,8 @@ class RAGChatbot:
         else:
             print("UYARI: ChromaDB bos veya okunamiyor. Arama BM25 uzerinden devam edecek.")
             print("DB'yi yenilemek icin: python pipeline/create_vector_db.py --rebuild")
-        search_stack = "BM25 + ChromaDB + sohbet hafizasi hazir"
-        if self.enable_reranker:
-            search_stack = "BM25 + Reranker + ChromaDB + sohbet hafizasi hazir"
-        print(search_stack)
+        print("BM25 + ChromaDB (RRF) + sohbet hafizasi hazir")
 
-    def _build_topic_index(self, chunks: List[Dict]) -> Dict[str, Set[int]]:
-        index: Dict[str, Set[int]] = {}
-        for i, chunk in enumerate(chunks):
-            topic = chunk.get("topic", infer_topic(chunk)) or "genel"
-            index.setdefault(topic, set()).add(i)
-        return index
-
-    def _build_scope_index(self, chunks: List[Dict]) -> Dict[str, Set[int]]:
-        index: Dict[str, Set[int]] = {}
-        for i, chunk in enumerate(chunks):
-            scope = chunk.get("program_scope", infer_chunk_scope(chunk)) or GENERAL_SCOPE
-            index.setdefault(scope, set()).add(i)
-        return index
 
     def _read_vector_store_count(self) -> int:
         sqlite_path = os.path.join(DB_DIR, "chroma.sqlite3")
@@ -1779,12 +1454,7 @@ class RAGChatbot:
 
     def _get_embedding_function(self):
         if self.embedding_function is None:
-            from langchain_huggingface import HuggingFaceEmbeddings
-
-            self.embedding_function = HuggingFaceEmbeddings(
-                model_name=EMBEDDING_MODEL_NAME,
-                model_kwargs={"local_files_only": True},
-            )
+            self.embedding_function = build_embedding_function()
         return self.embedding_function
 
     def _get_vector_store(self):
@@ -1894,336 +1564,29 @@ class RAGChatbot:
         except requests.exceptions.Timeout:
             print("Ollama kontrolu zaman asimina ugradi, islem devam ediyor.")
 
-    def _candidate_index_pool(self, query: str) -> Optional[Set[int]]:
-        index_pool: Optional[Set[int]] = None
-        effective_topic = self._resolve_topic(query)
-        effective_scope = self._resolve_program_scope(query)
 
-        if effective_topic and effective_topic != "genel":
-            topic_indexes = set(self.chunk_indexes_by_topic.get(effective_topic, set()))
-            topic_indexes.update(self.chunk_indexes_by_topic.get("genel", set()))
-            if topic_indexes:
-                index_pool = topic_indexes
+    def hybrid_search(self, query: str, k: int = 5, pool: int = 40) -> List[Dict]:
+        """BM25 ve e5 vektor siralamalarini Reciprocal Rank Fusion ile birlestirir; elle kural yok."""
+        rrf_c = 60  # RRF makalesindeki standart sabit
+        scores: Dict[int, float] = {}
+        for rank, result in enumerate(self.bm25_search.search(query, k=pool)):
+            index = self.chunk_index_by_id.get(result.get("chunk_id"))
+            if index is not None:
+                scores[index] = scores.get(index, 0.0) + 1.0 / (rrf_c + rank)
+        vector_store = self._get_vector_store()
+        if vector_store is not None:
+            try:
+                vector_docs = vector_store.similarity_search(query, k=pool)
+            except Exception as exc:
+                print(f"Vektor arama hatasi, BM25 ile devam: {exc}")
+                vector_docs = []
+            for rank, doc in enumerate(vector_docs):
+                index = self.chunk_index_by_id.get(doc.metadata.get("chunk_id"))
+                if index is not None:
+                    scores[index] = scores.get(index, 0.0) + 1.0 / (rrf_c + rank)
+        ranked = sorted(scores, key=scores.get, reverse=True)[:k]
+        return [self.chunks[index] for index in ranked]
 
-        if is_program_specific_query(query) and effective_scope:
-            scope_indexes = set(self.chunk_indexes_by_scope.get(effective_scope, set()))
-            scope_indexes.update(self.chunk_indexes_by_scope.get(GENERAL_SCOPE, set()))
-            if scope_indexes:
-                index_pool = scope_indexes if index_pool is None else index_pool & scope_indexes
-
-        if index_pool is not None and len(index_pool) < 24:
-            return None
-        return index_pool
-
-    def _iter_specialized_pool(self, query: str) -> List[Dict]:
-        effective_topic = self._resolve_topic(query)
-        effective_scope = self._resolve_program_scope(query)
-        pool = self.chunks + self.raw_records
-
-        if effective_topic and effective_topic != "genel":
-            filtered = [
-                chunk for chunk in pool
-                if chunk.get("topic", infer_topic(chunk)) in {effective_topic, "genel", ""}
-            ]
-            if filtered:
-                pool = filtered
-
-        if is_program_specific_query(query) and effective_scope:
-            filtered = [
-                chunk for chunk in pool
-                if chunk.get("program_scope", infer_chunk_scope(chunk)) in {effective_scope, GENERAL_SCOPE, ""}
-            ]
-            if filtered:
-                pool = filtered
-
-        return pool
-
-    def _should_use_vector_search(self, query: str) -> bool:
-        if is_short_factual_query(query):
-            return False
-        if (
-            asks_staj_timing(query)
-            or asks_staj_course_registration(query)
-            or asks_staj_count(query)
-            or asks_staj_missed_period(query)
-            or asks_staj_report_submission(query)
-            or asks_yaz_okulu_duration(query)
-            or asks_yaz_okulu_start(query)
-            or asks_yaz_staji_schedule(query)
-            or asks_registration_date_or_process(query)
-            or asks_max_akts(query)
-            or asks_attendance_limit(query)
-            or asks_excuse_exam(query)
-            or asks_student_document(query)
-            or asks_transcript_document(query)
-        ):
-            return False
-        return True
-
-    def _specialized_candidates(self, query: str) -> List[Dict]:
-        normalized_query = normalize_text(query)
-        candidates = []
-        candidate_pool = self._iter_specialized_pool(query)
-
-        if "yaz okulu" in normalized_query:
-            for chunk in candidate_pool:
-                content = chunk.get("content", "")
-                normalized_content = normalize_text(content)
-                kategori = chunk.get("kategori", "")
-                if asks_yaz_okulu_duration(query):
-                    if "yaz okulu" in normalized_content and ("hafta" in normalized_content or kategori == "akademik_takvim"):
-                        candidates.append(chunk)
-                elif asks_yaz_okulu_start(query):
-                    if (
-                        "yaz okulu" in normalized_content
-                        and (DATE_PATTERN.search(content) or "baslangic" in normalized_content or kategori == "akademik_takvim")
-                    ):
-                        candidates.append(chunk)
-                elif "yaz okulu" in normalized_content:
-                    candidates.append(chunk)
-
-        if asks_yaz_staji_schedule(query):
-            for chunk in candidate_pool:
-                content = chunk.get("content", "")
-                normalized_content = normalize_text(content)
-                if any(
-                    marker in normalized_content
-                    for marker in ["yaz staji", "staj donemleri", "yaz okulu sonrasi staj donemi"]
-                ):
-                    candidates.append(chunk)
-                elif DATE_RANGE_PATTERN.search(content) and "staj" in normalized_content:
-                    candidates.append(chunk)
-
-        if asks_staj_count(query):
-            for chunk in candidate_pool:
-                normalized_content = normalize_text(chunk.get("content", ""))
-                if "staj" not in normalized_content:
-                    continue
-                if any(
-                    marker in normalized_content
-                    for marker in [
-                        "bm399",
-                        "bm499",
-                        "staj i",
-                        "staj ii",
-                        "5 ve 7 yariyillarda",
-                        "5. ve 7. yariyillarda",
-                        "iki staj",
-                        "25 is gunu staj yapma zorunlulugu",
-                    ]
-                ):
-                    candidates.append(chunk)
-
-        if asks_staj_report_submission(query):
-            for chunk in candidate_pool:
-                normalized_content = normalize_text(chunk.get("content", ""))
-                if "staj" not in normalized_content:
-                    continue
-                if any(
-                    marker in normalized_content
-                    for marker in [
-                        "staj raporunuzu yazdiktan sonra",
-                        "sistemde yuklemek icin son bir tarih bulunmamaktadir",
-                        "yaklasik 30 gun sonrasina kadar yukleyebilirsiniz",
-                        "staj raporu icin okula imzalatmam gerekiyor mu",
-                        "staj bitim tarihinden itibaren en gec 1 bir ay icinde",
-                        "duzeltme yapmasi istenen ogrenci en cok 1 bir ay icinde",
-                    ]
-                ):
-                    candidates.append(chunk)
-
-        if asks_makeup_exam_with_missing_internship(query):
-            for chunk in candidate_pool:
-                normalized_content = normalize_text(chunk.get("content", ""))
-                if "tek cift" not in normalized_content:
-                    continue
-                if any(
-                    marker in normalized_content
-                    for marker in [
-                        "staj dersine hic kayitlanmamis",
-                        "staj dersini alip yz notu almis",
-                        "tek dersi ve staji kalan ogrenci",
-                        "tek dersi ve bahar yariyilindan staji kalan ogrenci",
-                    ]
-                ):
-                    candidates.append(chunk)
-
-        if asks_disciplinary_scholarship_loss(query):
-            for chunk in candidate_pool:
-                normalized_content = normalize_text(chunk.get("content", ""))
-                if "burs" in normalized_content and any(
-                    marker in normalized_content for marker in ["disiplin", "ceza", "uzaklastirma"]
-                ):
-                    candidates.append(chunk)
-
-        if asks_exam_schedule_location(query):
-            for chunk in candidate_pool:
-                normalized_content = normalize_text(chunk.get("content", ""))
-                if "sinav program" in normalized_content and any(
-                    marker in normalized_content for marker in ["duyuru", "yayin", "takip", "guncelleme"]
-                ):
-                    candidates.append(chunk)
-
-        for marker_group in intent_candidate_markers(query):
-            for chunk in candidate_pool:
-                normalized_content = normalize_text(chunk.get("content", ""))
-                if all(marker in normalized_content for marker in marker_group):
-                    candidates.append(chunk)
-
-        unique_candidates = []
-        seen = set()
-        for candidate in candidates:
-            fingerprint = hashlib.md5(candidate.get("content", "").encode("utf-8")).hexdigest()
-            if fingerprint in seen:
-                continue
-            seen.add(fingerprint)
-            unique_candidates.append(candidate)
-
-        return sorted(unique_candidates, key=lambda item: self._candidate_score(query, item), reverse=True)[:20]
-
-    def hybrid_search(self, query: str, k: int = 5) -> List[Dict]:
-        candidate_k = max(k * 4, 12)
-        bm25_results: List[Dict] = []
-        specialized_candidates = self._specialized_candidates(query)
-        candidate_index_pool = self._candidate_index_pool(query)
-        query_variants = build_query_variants(query)
-
-        for i, variant in enumerate(query_variants):
-            bm25_results.extend(self.bm25_search.search(variant, k=candidate_k, allowed_indexes=candidate_index_pool))
-
-        bm25_results.extend(specialized_candidates)
-
-        seen, unique = set(), []
-        for result in bm25_results:
-            content = result.get("content", "").strip()
-            if not content:
-                continue
-            fingerprint = hashlib.md5(content.encode("utf-8")).hexdigest()
-            if fingerprint in seen:
-                continue
-            seen.add(fingerprint)
-            unique.append(result)
-
-        unique = self._filter_candidates_by_scope(query, unique)
-        unique = self._filter_candidates_by_topic(query, unique)
-        scored = sorted(unique, key=lambda item: self._candidate_score(query, item), reverse=True)
-        top_candidates = scored[: max(candidate_k, 16)]
-
-        if self.vector_count > 0 and self._should_use_vector_search(query):
-            vector_results: List[Dict] = []
-            vector_store = self._get_vector_store()
-            if vector_store is not None:
-                try:
-                    vector_docs = vector_store.similarity_search(query_variants[0], k=candidate_k)
-                except Exception:
-                    vector_docs = []
-                vector_results.extend(
-                    [
-                        enrich_chunk_metadata(
-                            {
-                                "content": doc.page_content,
-                                "source_url": doc.metadata.get("source_url", ""),
-                                "kategori": doc.metadata.get("kategori", ""),
-                                "program_scope": doc.metadata.get("program_scope", ""),
-                                "topic": doc.metadata.get("topic", ""),
-                                "source_title": doc.metadata.get("source_title", ""),
-                                "years": doc.metadata.get("years", ""),
-                                "chunk_id": doc.metadata.get("chunk_id", ""),
-                            }
-                        )
-                        for doc in vector_docs
-                    ]
-                )
-            for result in vector_results:
-                content = result.get("content", "").strip()
-                if not content:
-                    continue
-                fingerprint = hashlib.md5(content.encode("utf-8")).hexdigest()
-                if fingerprint in seen:
-                    continue
-                seen.add(fingerprint)
-                unique.append(result)
-            unique = self._filter_candidates_by_scope(query, unique)
-            unique = self._filter_candidates_by_topic(query, unique)
-            scored = sorted(unique, key=lambda item: self._candidate_score(query, item), reverse=True)
-            top_candidates = scored[: max(candidate_k, 16)]
-
-        if asks_makeup_exam_with_missing_internship(query) or asks_staj_report_submission(query):
-            prioritized = []
-            prioritized_seen = set()
-            for candidate in specialized_candidates + top_candidates:
-                content = candidate.get("content", "").strip()
-                if not content:
-                    continue
-                fingerprint = hashlib.md5(content.encode("utf-8")).hexdigest()
-                if fingerprint in prioritized_seen:
-                    continue
-                prioritized_seen.add(fingerprint)
-                prioritized.append(candidate)
-            return prioritized[: max(k, 10)]
-
-        if (
-            is_short_factual_query(query)
-            or asks_staj_timing(query)
-            or asks_staj_course_registration(query)
-            or asks_staj_count(query)
-            or asks_staj_missed_period(query)
-            or asks_staj_report_submission(query)
-            or asks_yaz_okulu_duration(query)
-            or asks_yaz_okulu_start(query)
-            or asks_yaz_staji_schedule(query)
-        ):
-            return top_candidates[:k]
-        if len(top_candidates) <= k or not self.enable_reranker or self.reranker is None:
-            return top_candidates
-        return self.reranker.rerank(query, top_candidates, k=k)
-
-    def _filter_candidates_by_scope(self, query: str, candidates: List[Dict]) -> List[Dict]:
-        if not is_program_specific_query(query):
-            return candidates
-
-        effective_scope = self._resolve_program_scope(query)
-        if not effective_scope:
-            return candidates
-
-        scoped_candidates = [
-            candidate
-            for candidate in candidates
-            if candidate.get("program_scope", GENERAL_SCOPE) in {effective_scope, GENERAL_SCOPE}
-        ]
-        if not scoped_candidates:
-            return candidates
-
-        has_program_specific = any(
-            candidate.get("program_scope", GENERAL_SCOPE) == effective_scope for candidate in scoped_candidates
-        )
-        if has_program_specific:
-            return scoped_candidates
-
-        general_only = [
-            candidate for candidate in scoped_candidates if candidate.get("program_scope", GENERAL_SCOPE) == GENERAL_SCOPE
-        ]
-        return general_only or scoped_candidates
-
-    def _filter_candidates_by_topic(self, query: str, candidates: List[Dict]) -> List[Dict]:
-        effective_topic = self._resolve_topic(query)
-        if not effective_topic:
-            return candidates
-
-        topical_candidates = [
-            candidate
-            for candidate in candidates
-            if candidate.get("topic", infer_topic(candidate)) in {effective_topic, "genel", ""}
-        ]
-        if not topical_candidates:
-            return candidates
-
-        has_specific_topic = any(
-            candidate.get("topic", infer_topic(candidate)) == effective_topic for candidate in topical_candidates
-        )
-        if has_specific_topic:
-            return topical_candidates
-        return candidates
 
     def _candidate_score(self, query: str, candidate: Dict) -> float:
         normalized_query = normalize_text(query)

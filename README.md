@@ -79,15 +79,16 @@ Alternatif olarak HTTP API servisini başlatmak için:
 uvicorn api:app --reload
 ```
 
-Dusuk donanimda daha hizli calistirmak icin istege bagli olarak reranker'i kapatabilirsiniz:
+Arama, BM25 ve çok dilli `intfloat/multilingual-e5-small` vektör aramasının sıralamalarını
+Reciprocal Rank Fusion ile birleştirir. Embedding modeli değişirse DB yeniden üretilmelidir:
+`python pipeline/create_vector_db.py --rebuild`.
+
+### Testler (Katman 1 — Ollama gerekmez)
 
 ```bash
-$env:CHATBOT_ENABLE_RERANKER=0
-streamlit run chatbot_interface.py
+python -m pytest tests -q          # esik kontrolu
+python tests/test_retrieval.py     # hit@5 raporu ve kacirilan sorular
 ```
-
-Bu modda sistem BM25 + ChromaDB ile calisir; cevaplar biraz daha az hassas olabilir ama
-acilis ve zor sorgu gecikmesi belirgin sekilde azalir.
 
 ### 5. Dataset Audit Çalıştır
 ```bash
