@@ -45,6 +45,10 @@ DB_DIR = os.path.join(ROOT_DIR, "db", "chroma_db")
 MAX_MEMORY_TURNS = 5
 COLLECTION_NAME = "langchain"
 EMBEDDING_MODEL_NAME = "intfloat/multilingual-e5-small"
+RERANKER_MODEL_NAME = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+RERANK_POOL = 20
+# Dusuk donanimda reranker'i kapatmak icin: CHATBOT_ENABLE_RERANKER=0
+ENABLE_RERANKER = os.getenv("CHATBOT_ENABLE_RERANKER", "1").strip().lower() not in {"0", "false", "no"}
 
 
 def build_embedding_function():
@@ -1423,6 +1427,8 @@ class RAGChatbot:
         self.embedding_function: Optional[Any] = None
         self.vector_store: Optional[Any] = None
         self.vector_count = self._read_vector_store_count()
+        self.enable_reranker = ENABLE_RERANKER
+        self.reranker: Optional[Any] = None
         self.message_history = InMemoryChatMessageHistory()
         self.conversation_state = {
             "program_scope": self.program_scope or "",
@@ -1437,7 +1443,7 @@ class RAGChatbot:
         else:
             print("UYARI: ChromaDB bos veya okunamiyor. Arama BM25 uzerinden devam edecek.")
             print("DB'yi yenilemek icin: python pipeline/create_vector_db.py --rebuild")
-        print("BM25 + ChromaDB (RRF) + sohbet hafizasi hazir")
+        print("BM25 + ChromaDB (RRF)" + (" + Reranker" if self.enable_reranker else "") + " + sohbet hafizasi hazir")
 
 
     def _read_vector_store_count(self) -> int:
@@ -1584,8 +1590,17 @@ class RAGChatbot:
                 index = self.chunk_index_by_id.get(doc.metadata.get("chunk_id"))
                 if index is not None:
                     scores[index] = scores.get(index, 0.0) + 1.0 / (rrf_c + rank)
-        ranked = sorted(scores, key=scores.get, reverse=True)[:k]
-        return [self.chunks[index] for index in ranked]
+        pool_size = max(k, RERANK_POOL) if self.enable_reranker else k
+        candidates = [self.chunks[index] for index in sorted(scores, key=scores.get, reverse=True)[:pool_size]]
+        if not self.enable_reranker or len(candidates) <= 1:
+            return candidates[:k]
+        if self.reranker is None:
+            from sentence_transformers import CrossEncoder
+
+            self.reranker = CrossEncoder(RERANKER_MODEL_NAME, max_length=512, local_files_only=True)
+        rerank_scores = self.reranker.predict([[query, chunk["content"]] for chunk in candidates], batch_size=16)
+        order = sorted(range(len(candidates)), key=lambda i: rerank_scores[i], reverse=True)
+        return [candidates[i] for i in order[:k]]
 
 
     def _candidate_score(self, query: str, candidate: Dict) -> float:

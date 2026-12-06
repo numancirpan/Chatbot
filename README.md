@@ -83,12 +83,22 @@ Arama, BM25 ve çok dilli `intfloat/multilingual-e5-small` vektör aramasının 
 Reciprocal Rank Fusion ile birleştirir. Embedding modeli değişirse DB yeniden üretilmelidir:
 `python pipeline/create_vector_db.py --rebuild`.
 
-### Testler (Katman 1 — Ollama gerekmez)
+Ilk 20 aday cok dilli `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` ile yeniden siralanir.
+Dusuk donanimda kapatmak icin: `$env:CHATBOT_ENABLE_RERANKER=0` (daha hizli, hit@5 ~8 puan dusuk).
+
+### Testler
 
 ```bash
-python -m pytest tests -q          # esik kontrolu
-python tests/test_retrieval.py     # hit@5 raporu ve kacirilan sorular
+# Katman 1 — arama, Ollama gerekmez
+$env:CHATBOT_ENABLE_RERANKER=0; python -m pytest tests -q   # hizli mod, ~25 sn
+python -m pytest tests -q                                    # tam mod (uretim yolu), ~7 dk
+python tests/test_retrieval.py                               # hit@5 raporu ve kacirilan sorular
+
+# Katman 2 — cevap kalitesi, ikili dogrulama (Ollama + hakem model gerekir)
+python tests/eval_answers.py --limit 20
 ```
+
+Ilerleme ve olcumler: `CHECKPOINT.md`.
 
 ### 5. Dataset Audit Çalıştır
 ```bash
