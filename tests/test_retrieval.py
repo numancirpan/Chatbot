@@ -15,8 +15,11 @@ from core.chatbot import RAGChatbot  # noqa: E402
 
 K = 5
 # Esikler olculen mevcut degerin biraz altinda tutulur; dusus = regresyon.
-MIN_HIT_QUERY = 0.47  # olculen: 0.49 (RRF + e5-small, 2026-12-06)
-MIN_HIT_VARIANT = 0.40  # olculen: 0.421
+# Tam mod (reranker acik, uretim yolu) ve hizli mod (CHATBOT_ENABLE_RERANKER=0) ayri esik.
+THRESHOLDS = {
+    True: {"query": 0.55, "variant": 0.47},  # olculen: 0.57 / 0.489 (+ mMiniLM reranker)
+    False: {"query": 0.47, "variant": 0.40},  # olculen: 0.49 / 0.421 (RRF + e5-small, 2026-12-06)
+}
 
 
 def load_cases():
@@ -47,18 +50,20 @@ _cache = {}
 
 def _measure():
     if not _cache:
-        _cache["result"] = hit_rates(RAGChatbot(), load_cases())
+        bot = RAGChatbot()
+        _cache["result"] = hit_rates(bot, load_cases())
+        _cache["min"] = THRESHOLDS[bot.enable_reranker]
     return _cache["result"]
 
 
 def test_query_hit_rate():
     rate, _, _ = _measure()
-    assert rate["query"] >= MIN_HIT_QUERY, rate
+    assert rate["query"] >= _cache["min"]["query"], rate
 
 
 def test_variant_hit_rate():
     rate, _, _ = _measure()
-    assert rate["variant"] >= MIN_HIT_VARIANT, rate
+    assert rate["variant"] >= _cache["min"]["variant"], rate
 
 
 if __name__ == "__main__":
