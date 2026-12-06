@@ -22,7 +22,7 @@ her adım ölçülerek.
 | 2 | Katman 2: `tests/eval_answers.py` (kural + qwen3.6:35b hakem) | ✅ | 3 soruluk deneme çalıştı |
 | 3 | Çok dilli reranker (mMiniLM) bağla | ✅ | hit@5 %57 / %48,9 (tam mod ~7 dk). bge-m3 CPU'da >5 sn/sorgu, elendi |
 | 4 | Veri temizliği: menü/navigasyon artığı chunk'lar | 🔄 (ajan, analiz) | — |
-| 5 | Katman 2 tam koşu (100 soru) → cevap kalitesi başlangıcı | ⏳ | — |
+| 5 | Katman 2 tam koşu (100 soru) → cevap kalitesi başlangıcı | 🔄 | arka planda, ~60-70 dk |
 | 6 | Hazır metin üreten `_extract_*` kurallarını kademeli kaldır, her adımda Katman 1+2 | ⏳ | — |
 | 7 | Katman 3: bağımsız soru seti (gerçek öğrenci soruları) | ⏳ | kullanıcıdan 20–30 soru |
 | 8 | README + tez rakamlarını güncelle | ⏳ | — |
