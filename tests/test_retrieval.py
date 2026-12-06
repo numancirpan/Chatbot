@@ -1,0 +1,68 @@
+"""Katman 1: Ollama gerektirmeyen retrieval olcumu.
+
+Golden setteki her soru ve her varyant icin dogru kaynak URL'si ilk K sonucta mi?
+Calistirma:  python -m pytest tests -q      (esik kontrolu)
+             python tests/test_retrieval.py (ayrintili rapor)
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from core.chatbot import RAGChatbot  # noqa: E402
+
+K = 5
+# Esikler olculen mevcut degerin biraz altinda tutulur; dusus = regresyon.
+MIN_HIT_QUERY = 0.47  # olculen: 0.49 (RRF + e5-small, 2026-12-06)
+MIN_HIT_VARIANT = 0.40  # olculen: 0.421
+
+
+def load_cases():
+    chunk_urls = {c["source_url"] for c in json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))}
+    golden = json.loads((ROOT / "data" / "golden_questions.json").read_text(encoding="utf-8"))
+    # Kaynagi chunk'larda olmayan sorular olculemez, disarida birakilir.
+    return [c for c in golden if c["source_url"] in chunk_urls]
+
+
+def hit_rates(bot, cases, k=K):
+    hits = {"query": [], "variant": []}
+    misses = []
+    for case in cases:
+        for kind, questions in (("query", [case["query"]]), ("variant", case.get("query_variants", []))):
+            for q in questions:
+                bot.clear_memory()
+                urls = [r.get("source_url") for r in bot.hybrid_search(q, k=k)[:k]]
+                ok = case["source_url"] in urls
+                hits[kind].append(ok)
+                if not ok:
+                    misses.append((case["id"], kind, q))
+    rate = {kind: sum(v) / len(v) for kind, v in hits.items()}
+    return rate, misses, {kind: len(v) for kind, v in hits.items()}
+
+
+_cache = {}
+
+
+def _measure():
+    if not _cache:
+        _cache["result"] = hit_rates(RAGChatbot(), load_cases())
+    return _cache["result"]
+
+
+def test_query_hit_rate():
+    rate, _, _ = _measure()
+    assert rate["query"] >= MIN_HIT_QUERY, rate
+
+
+def test_variant_hit_rate():
+    rate, _, _ = _measure()
+    assert rate["variant"] >= MIN_HIT_VARIANT, rate
+
+
+if __name__ == "__main__":
+    rate, misses, counts = _measure()
+    print(f"hit@{K}: query={rate['query']:.1%} (n={counts['query']})  variant={rate['variant']:.1%} (n={counts['variant']})")
+    for m in misses:
+        print("MISS", *m)

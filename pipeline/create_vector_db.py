@@ -16,7 +16,6 @@ import sys
 from typing import Dict
 
 from langchain_chroma import Chroma
-from langchain_huggingface import HuggingFaceEmbeddings
 
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,19 +23,12 @@ DATA_DIR = os.path.join(ROOT_DIR, "data")
 DB_DIR = os.path.join(ROOT_DIR, "db", "chroma_db")
 CHUNKS_FILE = os.path.join(DATA_DIR, "chunks.json")
 COLLECTION_NAME = "langchain"
-EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from core.chatbot import enrich_chunk_metadata
+from core.chatbot import build_embedding_function, enrich_chunk_metadata
 
-
-def build_embedding_function() -> HuggingFaceEmbeddings:
-    return HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL_NAME,
-        model_kwargs={"local_files_only": True},
-    )
 
 
 def chroma_counts() -> Dict[str, int]:

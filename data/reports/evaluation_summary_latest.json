@@ -1,29 +1,105 @@
 {
-  "generated_at": "2026-04-30T15:47:31",
-  "source_report": "C:\\Users\\numan\\OneDrive\\Belgeler\\GitHub\\Chatbot\\data\\reports\\manual_regression_latest.json",
+  "generated_at": "2026-12-06T23:21:00",
+  "source_report": "D:\\Chatbot\\data\\reports\\manual_regression_latest.json",
   "total_answers": 118,
   "metrics": {
-    "clean_answer_rate": 100.0,
-    "source_coverage_rate": 89.83,
-    "answerable_source_coverage_rate": 100.0,
+    "clean_answer_rate": 97.46,
+    "source_coverage_rate": 85.59,
+    "answerable_source_coverage_rate": 95.28,
     "no_direct_answer_rate": 0.0,
     "noisy_source_rate": 0.0,
-    "student_affairs_redirect_rate": 0.0,
+    "student_affairs_redirect_rate": 2.54,
     "scope_clarification_rate": 0.0,
-    "expectation_pass_rate": 100.0
+    "expectation_pass_rate": 88.24
   },
   "expectation_checks": {
     "total": 34,
-    "passed": 34,
-    "failed": 0,
-    "failures": []
+    "passed": 30,
+    "failed": 4,
+    "failures": [
+      {
+        "id": "bm_staj_sayisi_iki",
+        "passed": false,
+        "group": "Bilgisayar Muhendisligi Staj",
+        "question": "Bilgisayar muhendisliginde kac zorunlu staj var?",
+        "missing_required": [
+          "2"
+        ],
+        "missing_any_groups": [
+          [
+            "Staj 1",
+            "BM399"
+          ],
+          [
+            "Staj 2",
+            "BM499"
+          ]
+        ],
+        "forbidden_hits": [],
+        "missing_source_title": true,
+        "sources": []
+      },
+      {
+        "id": "bm_staj_gec_teslim_surec",
+        "passed": false,
+        "group": "Bilgisayar Muhendisligi Staj",
+        "question": "Stajimi zamaninda teslim etmezsem bilgisayar muhendisligi icin surec nasil isler?",
+        "missing_required": [],
+        "missing_any_groups": [
+          [
+            "sabit bir son tarih bulunmadigi",
+            "yaklasik 30 gun"
+          ],
+          [
+            "staj komisyonu"
+          ],
+          [
+            "gec teslim icin otomatik",
+            "acikca belirtilmiyor"
+          ]
+        ],
+        "forbidden_hits": [],
+        "missing_source_title": false,
+        "sources": [
+          "Bilgisayar Mühendisliği - Staj SSS"
+        ]
+      },
+      {
+        "id": "bm_tek_cift_staj_genel",
+        "passed": false,
+        "group": "Karma Orta-Zor Sorular",
+        "question": "Bilgisayar muhendisligi ogrencisiyim, stajimi yapmadim ve tek dersim kaldi; tek/cift ders sinavina girebilir miyim?",
+        "missing_required": [],
+        "missing_any_groups": [],
+        "forbidden_hits": [],
+        "missing_source_title": true,
+        "sources": [
+          "Tek/Çift Ders Sınavları Hakkında SSS",
+          "2025-2026 Akademik Takvim",
+          "BUTUNLEME, TEK DERS VE CIFT DERS SINAVLARI"
+        ]
+      },
+      {
+        "id": "mezuniyet_sadece_ders_yeterli_degil",
+        "passed": false,
+        "group": "Karma Orta-Zor Sorular",
+        "question": "Mezuniyet icin sadece dersleri gecmek neden yeterli olmayabilir?",
+        "missing_required": [],
+        "missing_any_groups": [],
+        "forbidden_hits": [],
+        "missing_source_title": true,
+        "sources": []
+      }
+    ]
   },
   "by_group": {
     "Bilgisayar Muhendisligi Staj": {
       "total": 17,
-      "clean": 17,
-      "flag_counts": {},
-      "clean_rate": 100.0
+      "clean": 14,
+      "flag_counts": {
+        "student_affairs_redirect": 3
+      },
+      "clean_rate": 82.35
     },
     "Yaz Okulu": {
       "total": 12,

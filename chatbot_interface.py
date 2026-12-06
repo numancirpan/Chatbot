@@ -35,8 +35,7 @@ with st.sidebar:
     st.markdown("### ⚙️ Sistem Mimarisi")
     st.markdown("- **Dil Modeli:** Qwen2.5:7b (Ollama)")
     st.markdown("- **Vektör Veritabanı:** ChromaDB (Persistent)")
-    st.markdown("- **Arama:** Hibrit (BM25 + Vektör)")
-    st.markdown("- **Sıralama:** Cross-Encoder Reranker")
+    st.markdown("- **Arama:** Hibrit (BM25 + e5 Vektör, RRF)")
     st.divider()
     st.caption("Düzce Üniversitesi")
 
