@@ -23,9 +23,13 @@ her adım ölçülerek.
 | 3 | Çok dilli reranker (mMiniLM) bağla | ✅ | hit@5 %57 / %48,9 (tam mod ~7 dk). bge-m3 CPU'da >5 sn/sorgu, elendi |
 | 4 | Veri temizliği: menü/navigasyon artığı chunk'lar | ✅ uygulandı (1298 → 1196), Katman 2/3 ölçülüyor | 102/1298 işaretli (58 kopya, 17 bozuk metin, 11 yakın kopya, 9 tekrar, 6 bölüm listesi, 3 tarih listesi); yanlış pozitif yok, bağımsız kontrol edildi. Katman 1: %57 / %49,8 |
 | 5 | Katman 2 tam koşu (100 soru) → cevap kalitesi başlangıcı | ✅ | dayanaklı %58, cevaplı %70, **ikili doğrulanmış %33**, yasak ifade 13, geri soru 7 (temizlik öncesi) |
-| 6 | Hazır metin üreten `_extract_*` kurallarını kademeli kaldır, her adımda Katman 1+2 | 🔄 envanter ✅ (`data/reports/extractor_inventory.md`) | 32 adımın 18'i aramayı yok sayıp tüm veriye bakıyor; başka bölüm sorusuna BM cevabı veriyor (doğrulandı); kodda sabit Bahar 2026 tarihleri |
+| 6 | Hazır metin kurallarını kaldır | ✅ kod (`1a2e677`), 🔄 ölçüm | 27 `_extract_*` + 12 ölü yardımcı silindi; chatbot.py 4958 → ~2700 satır (başlangıçtan). Envanter: `data/reports/extractor_inventory.md` |
 | 7 | Katman 3: bağımsız soru seti | 🔄 set hazır (`data/heldout_questions.json`, 30 soru, 8 kategori); ölçüm 4'ten sonra | Bu sete bakarak kural/ayar YAZILMAZ |
 | 8 | README + tez rakamlarını güncelle | ⏳ | — |
+
+## Bu turda bulunan ve düzeltilen hatalar
+- Hakem/bot Ollama bağlamı 4096 token: hakem istemi 4047 tokene ulaşıp JSON'u yarıda kesiyordu → `num_ctx` hakem 16k, bot 8k (`bd1e02c`). Başlangıç %33 bu hatadan etkilenmiş olabilir; aynı cevaplar düzeltilmiş hakemle yeniden değerlendiriliyor.
+- "Saygılarım(ız)la" kapanışı 13/100 cevapta kalıyordu (yalnızca satır başı kontrol ediliyordu) → regex + test (`541ccf3`).
 
 ## Bilinen sorunlar
 - Eski 118 soruluk regresyon olgu kontrolü %100 → %88,2 (adım 1 sonrası): "kaç zorunlu staj var",
