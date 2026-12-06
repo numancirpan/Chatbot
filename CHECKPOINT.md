@@ -21,8 +21,8 @@ her adım ölçülerek.
 | 1 | Katman 1: e5-small embedding + RRF, kural tabanlı aramayı sil (−684 satır) | ✅ | hit@5 %49 / %42,1 (23 sn) |
 | 2 | Katman 2: `tests/eval_answers.py` (kural + qwen3.6:35b hakem) | ✅ | 3 soruluk deneme çalıştı |
 | 3 | Çok dilli reranker (mMiniLM) bağla | ✅ | hit@5 %57 / %48,9 (tam mod ~7 dk). bge-m3 CPU'da >5 sn/sorgu, elendi |
-| 4 | Veri temizliği: menü/navigasyon artığı chunk'lar | 🔄 analiz ✅ (`pipeline/noise_audit.py`), uygulama 5'ten sonra | 102/1298 işaretli (58 kopya, 17 bozuk metin, 11 yakın kopya, 9 tekrar, 6 bölüm listesi, 3 tarih listesi); yanlış pozitif yok, bağımsız kontrol edildi |
-| 5 | Katman 2 tam koşu (100 soru) → cevap kalitesi başlangıcı | 🔄 | iki aşamalı koşu (önce cevaplar, sonra hakem): ~4 dk/soru → ~12 sn/soru |
+| 4 | Veri temizliği: menü/navigasyon artığı chunk'lar | ✅ uygulandı (1298 → 1196), Katman 2/3 ölçülüyor | 102/1298 işaretli (58 kopya, 17 bozuk metin, 11 yakın kopya, 9 tekrar, 6 bölüm listesi, 3 tarih listesi); yanlış pozitif yok, bağımsız kontrol edildi. Katman 1: %57 / %49,8 |
+| 5 | Katman 2 tam koşu (100 soru) → cevap kalitesi başlangıcı | ✅ | dayanaklı %58, cevaplı %70, **ikili doğrulanmış %33**, yasak ifade 13, geri soru 7 (temizlik öncesi) |
 | 6 | Hazır metin üreten `_extract_*` kurallarını kademeli kaldır, her adımda Katman 1+2 | 🔄 envanter ✅ (`data/reports/extractor_inventory.md`) | 32 adımın 18'i aramayı yok sayıp tüm veriye bakıyor; başka bölüm sorusuna BM cevabı veriyor (doğrulandı); kodda sabit Bahar 2026 tarihleri |
 | 7 | Katman 3: bağımsız soru seti | 🔄 set hazır (`data/heldout_questions.json`, 30 soru, 8 kategori); ölçüm 4'ten sonra | Bu sete bakarak kural/ayar YAZILMAZ |
 | 8 | README + tez rakamlarını güncelle | ⏳ | — |
