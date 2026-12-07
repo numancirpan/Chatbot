@@ -137,8 +137,17 @@ def main() -> int:
         print("UYARI: hakem ile cevap modeli ayni; bu ikili dogrulama sayilmaz.")
     # Iki asama: once tum cevaplar, sonra tum hakem kararlari. Modeller GPU'ya sigmadigi icin
     # her soruda bot/hakem arasinda gidip gelmek modeli her seferinde yeniden yukler (~4 dk/soru).
+    # Her cevap aninda diske eklenir; kesilen kosu ayni modelle yeniden baslatilinca kaldigi yerden surer.
+    partial = ROOT / "data" / "reports" / f"{report_name}_eval_partial.jsonl"
     rows = []
+    if partial.exists():
+        rows = [json.loads(line) for line in partial.read_text(encoding="utf-8").splitlines() if line.strip()]
+        rows = [r for r in rows if r.get("bot_model") == bot.model_name]
+        print(f"{len(rows)} kayitli cevap bulundu, devam ediliyor.")
+    done_ids = {r["id"] for r in rows}
     for n, case in enumerate(cases, 1):
+        if case["id"] in done_ids:
+            continue
         bot.clear_memory()
         started = time.time()
         for turn in case["turns"]:
@@ -155,7 +164,10 @@ def main() -> int:
             "flags": deterministic_flags(result["cevap"]),
             "source_hit": case.get("source_url") in [s.get("url") for s in result["kaynaklar"]] if case.get("source_url") else None,
             "answer_seconds": round(time.time() - started, 1),
+            "bot_model": bot.model_name,
         })
+        with partial.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rows[-1], ensure_ascii=False) + "\n")
         print(f"[cevap {n}/{len(cases)}] {case['id']} {rows[-1]['answer_seconds']}s", flush=True)
     out = ROOT / "data" / "reports" / f"{report_name}_eval_latest.json"
     out.write_text(json.dumps({"summary": "hakem bekleniyor", "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -187,6 +199,7 @@ def main() -> int:
         summary["source_hit_rate"] = sum(r["source_hit"] for r in rows) / total
     out.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
+    partial.unlink(missing_ok=True)
     return 0
 
 
