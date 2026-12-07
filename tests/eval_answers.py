@@ -114,7 +114,8 @@ def judge(model: str, row: dict) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0)
-    parser.add_argument("--judge-model", default="qwen3.6:35b-a3b")
+    # Hakem, cevap modelinden (qwen) farkli bir aileden olmali.
+    parser.add_argument("--judge-model", default="gemma3:12b")
     parser.add_argument("--cases", help="Katman 3 dosyasi (turns/behavior bicimi); verilmezse golden set")
     args = parser.parse_args()
 

@@ -43,8 +43,12 @@ pip install requests beautifulsoup4 PyMuPDF python-docx fastapi uvicorn
 ### 2. Ollama'yı Başlat (ayrı terminal)
 ```bash
 ollama serve
-ollama pull qwen2.5:7b
+ollama pull qwen3.6:35b-a3b   # cevap modeli (~22 GB, 8 GB GPU + RAM ile calisir)
+ollama pull gemma3:12b        # yalnizca Katman 2/3 hakemi icin
 ```
+
+Dusuk donanimda daha kucuk modelle: `$env:CHATBOT_MODEL="qwen2.5:7b"` (daha hizli, daha cok
+kanitla celisen cevap; olcumler `CHECKPOINT.md`).
 
 ### 3. Veri Pipeline'ını Çalıştır (sadece ilk kez)
 ```bash

@@ -15,7 +15,9 @@ from rank_bm25 import BM25Okapi
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 OLLAMA_TAGS_URL = "http://localhost:11434/api/tags"
-PREFERRED_MODELS = ["llama3", "llama3:8b", "qwen2.5:7b"]
+# Ilk kurulu olan kullanilir; qwen2.5:7b alintisiyla celisen cevaplar uretebiliyordu (CHECKPOINT.md).
+PREFERRED_MODELS = ["qwen3.6:35b-a3b", "qwen2.5:7b"]
+MODEL_OVERRIDE = os.getenv("CHATBOT_MODEL", "").strip()
 NO_ANSWER_TEXT = (
     "Bu konuda resmi belgelerde bilgiye ulaşılamadım. "
     "Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
@@ -1459,6 +1461,8 @@ class RAGChatbot:
         return False
 
     def _resolve_model_name(self) -> str:
+        if MODEL_OVERRIDE:
+            return MODEL_OVERRIDE
         try:
             response = requests.get(OLLAMA_TAGS_URL, timeout=5)
             response.raise_for_status()
@@ -2079,6 +2083,7 @@ KANITLAR:
             "prompt": prompt,
             "stream": False,
             "format": ANSWER_SCHEMA,
+            "think": False,
             "options": {
                 "temperature": 0.05,
                 "num_ctx": 8192,  # varsayilan 4096; cok turlu sohbette istem kesilmesin
@@ -2087,7 +2092,7 @@ KANITLAR:
             },
         }
 
-        response = requests.post(OLLAMA_URL, json=payload, timeout=120)
+        response = requests.post(OLLAMA_URL, json=payload, timeout=300)
         response.raise_for_status()
         answer = extract_final_answer(response.json()["response"])
 

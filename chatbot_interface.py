@@ -33,7 +33,7 @@ with st.sidebar:
     )
     st.title("TÜBİTAK 2209-A Projesi")
     st.markdown("### ⚙️ Sistem Mimarisi")
-    st.markdown("- **Dil Modeli:** Qwen2.5:7b (Ollama)")
+    st.markdown(f"- **Dil Modeli:** {chatbot.model_name} (Ollama)")
     st.markdown("- **Vektör Veritabanı:** ChromaDB (Persistent)")
     st.markdown("- **Arama:** Hibrit (BM25 + e5 Vektör, RRF)")
     st.divider()
