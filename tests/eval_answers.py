@@ -114,8 +114,8 @@ def judge(model: str, row: dict) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0)
-    # Hakem, cevap modelinden (qwen) farkli bir aileden olmali.
-    parser.add_argument("--judge-model", default="gemma3:12b")
+    # gemma3:12b denendi: yanlis sayi/tarihleri kaciriyor (5 anlasmazliktan 3'unde qwen3.6 hakli, CHECKPOINT.md).
+    parser.add_argument("--judge-model", default="qwen3.6:35b-a3b")
     parser.add_argument("--cases", help="Katman 3 dosyasi (turns/behavior bicimi); verilmezse golden set")
     args = parser.parse_args()
 
@@ -172,6 +172,8 @@ def main() -> int:
     out = ROOT / "data" / "reports" / f"{report_name}_eval_latest.json"
     out.write_text(json.dumps({"summary": "hakem bekleniyor", "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # Hakem yuklenmeden once cevap modeli bosaltilir; ikisi birlikte 31 GB RAM'i asabiliyor.
+    requests.post("http://localhost:11434/api/generate", json={"model": bot.model_name, "keep_alive": 0}, timeout=60)
     for n, row in enumerate(rows, 1):
         row.update(judge(args.judge_model, row))
         row["double_verified"] = is_double_verified(row)
