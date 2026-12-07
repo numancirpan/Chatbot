@@ -37,9 +37,11 @@ Hakem: qwen3.6:35b-a3b (num_ctx 16k), bot: qwen2.5:7b. "İkili doğrulanmış" =
 | + e5 + RRF + reranker + temizlik + 27 kural silindi (`541ccf3`) | %57 / %49,8 | %34 | %41 | %54 | %89 | %43 |
 | + LLM'e bütün chunk'lar (`89fccd8`) | aynı | %36 | %43 | %57 | %90 | %37 (kapsam dışı 2/2 → 0/2) |
 | + alıntı-önce JSON istem + boş cevap hatası düzeltildi (`8479d94`, qwen2.5) | aynı | **%48** | **%69** | %68 | — | ölçülüyor |
-| + cevap modeli qwen3.6:35b, hakem gemma3:12b (`815aef6`) | aynı | ölçülüyor | | | | |
+| qwen3.6:35b cevap modeli | — | bellek dolunca (31 GB) Claude Code ölçümü 31/100'de durdurdu → kullanıcı kararıyla qwen3:14b (~9 GB) | | | | |
+| + cevap modeli qwen3:14b (hakem qwen3.6) | aynı | ölçülüyor | | | | |
 
-Not: `815aef6` ile hakem değişti (qwen3.6 → gemma3:12b, farklı aile). Tüm eski cevaplar gemma ile yeniden değerlendiriliyor; karşılaştırma tablosu tek hakemle yeniden kurulacak.
+### Hakem doğrulaması (hakemi kim denetler?)
+gemma3:12b (farklı aile) aynı başlangıç cevaplarına %69, qwen3.6 %33 verdi; "dayanaklı" kararında 100'de 34 anlaşmazlık, hepsi gemma lehine. 5 anlaşmazlık kanıtla elle incelendi: 3'ünde cevap kanıtla çelişiyordu (30 vs 24 AKTS, koddaki 2026 tarihleri, mazeret kuralı ters) ve yalnız qwen3.6 yakaladı; 2'si sınırdaydı (qwen3.6 fazla katı). Karar: hakem qwen3.6 (`7796683`). Cevap modeli ile aynı aile olması bilinen bir zayıflık; insan örneklem kontrolü önerilir.
 
 K3 kategori (`541ccf3`): yeni konu 6/12, gündelik dil **0/4**, takip 1/3, yanlış öncül 1/4, kapsam dışı 2/2, İngilizce 1/1, saldırı 1/2 (istem sızdırılmadı), zamana bağlı 1/2.
 
