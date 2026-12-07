@@ -35,14 +35,18 @@ Hakem: qwen3.6:35b-a3b (num_ctx 16k), bot: qwen2.5:7b. "İkili doğrulanmış" =
 |---|---|---|---|---|---|---|
 | Başlangıç (`6ce546b`) | %37 / %33 | %33 | %45 | %64 | %76 | — |
 | + e5 + RRF + reranker + temizlik + 27 kural silindi (`541ccf3`) | %57 / %49,8 | %34 | %41 | %54 | %89 | %43 |
-| + LLM'e bütün chunk'lar (`89fccd8`) | aynı | ölçülüyor | | | | |
+| + LLM'e bütün chunk'lar (`89fccd8`) | aynı | %36 | %43 | %57 | %90 | %37 (kapsam dışı 2/2 → 0/2) |
+| + alıntı-önce JSON istem + boş cevap hatası düzeltildi (`8479d94`, qwen2.5) | aynı | **%48** | **%69** | %68 | — | ölçülüyor |
+| + cevap modeli qwen3.6:35b, hakem gemma3:12b (`815aef6`) | aynı | ölçülüyor | | | | |
+
+Not: `815aef6` ile hakem değişti (qwen3.6 → gemma3:12b, farklı aile). Tüm eski cevaplar gemma ile yeniden değerlendiriliyor; karşılaştırma tablosu tek hakemle yeniden kurulacak.
 
 K3 kategori (`541ccf3`): yeni konu 6/12, gündelik dil **0/4**, takip 1/3, yanlış öncül 1/4, kapsam dışı 2/2, İngilizce 1/1, saldırı 1/2 (istem sızdırılmadı), zamana bağlı 1/2.
 
 Teşhis (`541ccf3`, K2): 59 dayanaksız cevabın 34'ünde doğru kaynak kanıtta yoktu ama bot yine cevap verdi (kaçınma sorunu); 22'sinde kaynak vardı ama bot ekleme yaptı (sadakat sorunu). "Bilgi bulunamadı" yalnızca 3 kez.
 
 ## Sonraki adımlar (ölçüme göre)
-- 9: Kaçınma + sadakat: istem sadeleştirme / önce kanıttan alıntı, sonra cevap.
+- 9: ✅ Kaçınma + sadakat: alıntı-önce JSON istem; alıntı yoksa kod "bilgi bulunamadı" der. qwen2.5 doğru cümleyi alıntılayıp çelişen cevap verebiliyor ("yedi yıl" → "dört yılda") → kullanıcı kararıyla qwen3.6:35b deneniyor.
 - 10: Gündelik/yazım hatalı sorgular: aramadan önce sorguyu düzgün Türkçeye çevirme (LLM ile).
 - 11: Kaynak gösterimi (`_format_sources`) hâlâ kurallı yeniden sıralama yapıyor; LLM'in atıf yaptığı kanıtlara indir.
 - Hakem notu: kanıtsız ret cevaplarını "dayanaksız" sayabiliyor (h27); hakem istemi değişirse tüm referanslar yeniden değerlendirilmeli.
@@ -50,6 +54,8 @@ Teşhis (`541ccf3`, K2): 59 dayanaksız cevabın 34'ünde doğru kaynak kanıtta
 ## Bu turda bulunan ve düzeltilen hatalar
 - Hakem/bot Ollama bağlamı 4096 token: hakem istemi 4047 tokene ulaşıp JSON'u yarıda kesiyordu → `num_ctx` hakem 16k, bot 8k (`bd1e02c`). Başlangıç %33 bu hatadan etkilenmiş olabilir; aynı cevaplar düzeltilmiş hakemle yeniden değerlendiriliyor.
 - "Saygılarım(ız)la" kapanışı 13/100 cevapta kalıyordu (yalnızca satır başı kontrol ediliyordu) → regex + test (`541ccf3`).
+
+- Boş cevap hatası: "bilgi bulunamadı" cevabı, selamlama yüzünden temizlemede kesiliyor, kullanıcıya boş cevap + alakasız kaynak gidiyordu. Önceki tüm K2/K3 ölçümleri etkilenmiş (`8479d94`).
 
 ## Bilinen sorunlar
 - Eski 118 soruluk regresyon olgu kontrolü %100 → %88,2 (adım 1 sonrası): "kaç zorunlu staj var",
