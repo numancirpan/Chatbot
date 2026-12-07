@@ -31,3 +31,21 @@ def test_cleanup_strips_closing_phrases():
     assert cleanup(None, "Staj 25 iş günüdür.\nSaygılarımızla,") == "Staj 25 iş günüdür."
     assert cleanup(None, "İletişime geçiniz. Saygılarımla.") == "İletişime geçiniz."
     assert cleanup(None, "Saygın bir kurum.") == "Saygın bir kurum."
+
+
+def test_extract_final_answer():
+    import json
+    from core.chatbot import NO_ANSWER_TEXT, extract_final_answer
+
+    ok = json.dumps({"alinti": ["Azami süre yedi yıldır. [Kaynak 1]"], "cevap": "Azami süre 7 yıldır [Kaynak 1]."})
+    assert extract_final_answer(ok) == "Azami süre 7 yıldır [Kaynak 1]."
+    # Alinti yoksa model ne yazarsa yazsin kanit yok sayilir.
+    assert extract_final_answer(json.dumps({"alinti": [], "cevap": "Uydurma bir cevap."})) == NO_ANSWER_TEXT
+    assert extract_final_answer(json.dumps({"alinti": ["yok"], "cevap": "x"})) == NO_ANSWER_TEXT
+    assert extract_final_answer("Bicimsiz ama gecerli cevap.") == "Bicimsiz ama gecerli cevap."
+
+
+def test_cleanup_keeps_no_answer_after_greeting():
+    from core.chatbot import NO_ANSWER_TEXT, RAGChatbot
+
+    assert NO_ANSWER_TEXT in RAGChatbot._cleanup_response(None, "Sayın öğrencimiz,\n" + NO_ANSWER_TEXT)
