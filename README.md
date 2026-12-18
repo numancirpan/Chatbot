@@ -43,8 +43,12 @@ pip install requests beautifulsoup4 PyMuPDF python-docx fastapi uvicorn
 ### 2. Ollama'yı Başlat (ayrı terminal)
 ```bash
 ollama serve
-ollama pull qwen2.5:7b
+ollama pull qwen3.6:35b-a3b   # cevap modeli (~22 GB, 8 GB GPU + RAM ile calisir)
+ollama pull gemma3:12b        # yalnizca Katman 2/3 hakemi icin
 ```
+
+Dusuk donanimda daha kucuk modelle: `$env:CHATBOT_MODEL="qwen2.5:7b"` (daha hizli, daha cok
+kanitla celisen cevap; olcumler `CHECKPOINT.md`).
 
 ### 3. Veri Pipeline'ını Çalıştır (sadece ilk kez)
 ```bash
@@ -79,15 +83,26 @@ Alternatif olarak HTTP API servisini başlatmak için:
 uvicorn api:app --reload
 ```
 
-Dusuk donanimda daha hizli calistirmak icin istege bagli olarak reranker'i kapatabilirsiniz:
+Arama, BM25 ve çok dilli `intfloat/multilingual-e5-small` vektör aramasının sıralamalarını
+Reciprocal Rank Fusion ile birleştirir. Embedding modeli değişirse DB yeniden üretilmelidir:
+`python pipeline/create_vector_db.py --rebuild`.
+
+Ilk 20 aday cok dilli `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` ile yeniden siralanir.
+Dusuk donanimda kapatmak icin: `$env:CHATBOT_ENABLE_RERANKER=0` (daha hizli, hit@5 ~8 puan dusuk).
+
+### Testler
 
 ```bash
-$env:CHATBOT_ENABLE_RERANKER=0
-streamlit run chatbot_interface.py
+# Katman 1 — arama, Ollama gerekmez
+$env:CHATBOT_ENABLE_RERANKER=0; python -m pytest tests -q   # hizli mod, ~25 sn
+python -m pytest tests -q                                    # tam mod (uretim yolu), ~7 dk
+python tests/test_retrieval.py                               # hit@5 raporu ve kacirilan sorular
+
+# Katman 2 — cevap kalitesi, ikili dogrulama (Ollama + hakem model gerekir)
+python tests/eval_answers.py --limit 20
 ```
 
-Bu modda sistem BM25 + ChromaDB ile calisir; cevaplar biraz daha az hassas olabilir ama
-acilis ve zor sorgu gecikmesi belirgin sekilde azalir.
+Ilerleme ve olcumler: `CHECKPOINT.md`.
 
 ### 5. Dataset Audit Çalıştır
 ```bash

@@ -99,7 +99,6 @@ def run_query_audit(bot: RAGChatbot, chunks, query: str):
     topic, groups = bucket_chunks(chunks, query)
     search_query = bot._build_search_query(query)
     results = bot.hybrid_search(search_query, k=7)
-    direct_answer = bot._extract_direct_answer(search_query, results)
 
     print("\n" + "=" * 100)
     print(f"QUERY: {query}")
@@ -108,7 +107,6 @@ def run_query_audit(bot: RAGChatbot, chunks, query: str):
     print(f"retrieval_titles={[item.get('source_title') for item in results[:7]]}")
     print(f"retrieval_topics={[item.get('topic') for item in results[:7]]}")
     print(f"retrieval_scopes={[item.get('program_scope') for item in results[:7]]}")
-    print(f"direct_answer={short_text(direct_answer or 'yok', 500)}")
 
     for key in ["all_hits", "topic_hits", "scope_hits", "focus_hits"]:
         print(f"{key}_count={len(groups[key])}")
