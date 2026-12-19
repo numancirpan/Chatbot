@@ -5,10 +5,19 @@ Bu sayfa ana README'den taşındı: chatbot'u çalıştırmak için gerekmeyen, 
 ## Veriyi güncellemek
 
 ```bash
-python pipeline/crawler.py          # Yeni veriyi çek
-python pipeline/smart_chunker.py    # Yeniden chunk'la
-python pipeline/create_vector_db.py --rebuild  # DB'yi yenile
+python pipeline/crawler.py                     # 1) Siteyi tara -> data/knowledge_base.json
+python pipeline/merge_supplemental_sources.py  # 2) Elle eklenen kaynakları birleştir
+python pipeline/smart_chunker.py               # 3) Chunk'la -> data/chunks.json
+python pipeline/noise_audit.py --apply         # 4) Menü/kopya artığı chunk'ları temizle
+python pipeline/create_vector_db.py --rebuild  # 5) Vektör DB'yi yenile
+python pipeline/data_diff.py ESKI_KLASOR data  # İsteğe bağlı: eski veriyle farkı göster
 ```
+
+2–4. adımlar mevcut `knowledge_base.json` üzerinde çalıştırıldığında repodaki `chunks.json` bayt bayt aynı çıkar; yani bu sıra şu anki verinin üretildiği sıradır.
+
+### GitHub Actions ile
+
+Bilgisayar açık değilken: GitHub'da **Actions > data-refresh > Run workflow**. İş 1–4. adımları çalıştırır, eski veriyle farkı ve yeni veriyle Katman 1 ölçümünü özet sayfasına yazar. Repoya bir şey yazmaz; yeni `knowledge_base.json` ve `chunks.json` dosyaları işin sayfasındaki **yeni-veri** artifact'ından indirilir, uygunsa bir PR ile eklenir.
 
 Kaynak kurallari `source_rules.json` dosyasindan yonetilir.
 Bu dosyada yalnizca acikca gurultulu veya alakasiz URL oruntulerini dislayin;
