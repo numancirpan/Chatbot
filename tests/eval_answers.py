@@ -180,6 +180,7 @@ def main() -> int:
         "n": total,
         "bot_model": bot.model_name,
         "judge_model": args.judge_model,
+        "query_rewrite": settings.QUERY_REWRITE,
         "grounded_rate": sum(r["grounded"] for r in rows) / total,
         "answered_rate": sum(r["answers_question"] for r in rows) / total,
         "behavior_ok_rate": sum(r["behavior_ok"] for r in rows) / total,
