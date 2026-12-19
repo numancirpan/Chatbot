@@ -1,0 +1,53 @@
+# Docker kurulumunun calistigini dogrular: imajlari olusturur, API'yi sahte LLM ile
+# ayaga kaldirip /health ve /chat'e istek atar, arayuzun sunuldugunu kontrol eder.
+name: docker
+
+on:
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - docker-compose.yml
+      - frontend/**
+      - requirements.txt
+      - core/**
+      - api.py
+      - .github/workflows/docker.yml
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Imajlari olustur
+        run: docker compose build
+      - name: Ayaga kaldir (sahte LLM ile)
+        run: |
+          echo "LLM_PROVIDER=stub" > .env
+          docker compose up -d
+      - name: API ve arayuz cevap veriyor mu
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:8000/health && break
+            sleep 5
+          done
+          curl -fsS http://localhost:8000/health | tee health.json
+          python3 -c "import json; d=json.load(open('health.json')); assert d['status']=='ok' and d['vector_count']>0 and d['chunk_count']>0, d"
+          curl -fsS -X POST http://localhost:8000/chat -H 'Content-Type: application/json' \
+            -d '{"query": "Yaz okulunda en fazla kaç AKTS ders alınabilir?", "session_id": "ci"}' | tee chat.json
+          python3 -c "import json; d=json.load(open('chat.json')); assert d['cevap'] and d['kaynaklar'], d"
+          curl -fsS http://localhost:5173/ | grep -q '<div id="root">'
+      - name: Loglar (hata olursa)
+        if: failure()
+        run: docker compose logs --tail=200
+      - name: Kapat
+        if: always()
+        run: docker compose down -v
