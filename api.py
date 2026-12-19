@@ -54,6 +54,7 @@ class SourceItem(BaseModel):
     baslik: str
     url: str
     guven_skoru: float | None = None
+    kaynak_no: int | None = Field(default=None, description="Cevaptaki [Kaynak n] etiketinin numarasi")
 
 
 class ChatResponse(BaseModel):
