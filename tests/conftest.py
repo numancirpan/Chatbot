@@ -35,6 +35,12 @@ class RecordingProvider:
             raise self.error
         return json.dumps(self.answer, ensure_ascii=False)
 
+    def stream_json(self, model, prompt, schema, *, options=None, timeout=None):
+        # Gercek akisi taklit eder: ayni metni 7'ser karakterlik parcalar halinde verir.
+        text = self.generate_json(model, prompt, schema, options=options, timeout=timeout)
+        for start in range(0, len(text), 7):
+            yield text[start : start + 7]
+
     def list_models(self):
         return []
 

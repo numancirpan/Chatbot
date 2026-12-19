@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import json
+import queue
 from collections import OrderedDict
-from threading import Lock
-from typing import Any, Dict, List
+from threading import Lock, Thread
+from typing import Any, Dict, Iterator, List
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from core import settings
@@ -131,3 +134,37 @@ def reset_memory(payload: ResetMemoryRequest | None = None) -> Dict[str, str]:
     with _chat_lock:
         bot.clear_memory()
     return {"status": "ok"}
+
+
+def _sse(event: str, data: Any) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@app.post("/chat/stream")
+def chat_stream(payload: ChatRequest) -> StreamingResponse:
+    """/chat ile ayni cevap, ama Server-Sent Events olarak adim adim.
+
+    Olaylar: status (ne yapiliyor), evidence (incelenen kaynaklar), token (cevap parcasi),
+    done (son cevap; /chat ile ayni bicim) ve hata olursa error.
+    """
+    bot = get_session(payload.session_id, payload.program_scope)
+    events: "queue.Queue[tuple[str, Any] | None]" = queue.Queue()
+
+    def work() -> None:
+        try:
+            with _chat_lock:
+                result = bot.chat(payload.query, on_event=lambda kind, data: events.put((kind, data)))
+            events.put(("done", ChatResponse(**result).model_dump()))
+        except Exception as exc:  # akis basladiktan sonra HTTP kodu degistirilemez; hata olay olarak gider
+            events.put(("error", {"detail": str(exc)}))
+        finally:
+            events.put(None)
+
+    Thread(target=work, daemon=True).start()
+
+    def stream() -> Iterator[str]:
+        while (item := events.get()) is not None:
+            yield _sse(*item)
+
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+

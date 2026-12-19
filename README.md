@@ -148,7 +148,7 @@ npm install
 npm run dev
 ```
 
-Arayüz http://localhost:5173 adresinde açılır. API adresi varsayılan olarak
+Arayüz http://localhost:5173 adresinde açılır. Cevap `/chat/stream` ucundan yazıldıkça ekrana gelir; arama ve incelenen kaynaklar beklerken gösterilir. API adresi varsayılan olarak
 `http://localhost:8000`'dir; değiştirmek için `frontend/.env` dosyasına
 `VITE_API_BASE_URL=...` yazılır. Her sohbet sekmesi kendi `session_id`'si ile
 gider; API modelleri bir kez yükler, her oturuma yalnızca kendi sohbet geçmişini verir.
