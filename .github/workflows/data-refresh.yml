@@ -1,0 +1,92 @@
+# Veri yenileme: yalnizca elle tetiklenir (Actions > data-refresh > Run workflow).
+# Siteyi tarar, chunk'lari yeniden uretir, gurultu temizligini uygular, eski veriyle
+# farki ve yeni veriyle Katman 1 olcumunu ozet sayfasina yazar.
+# Repoya hicbir sey yazmaz: yeni knowledge_base.json ve chunks.json "artifact" olarak
+# indirilir; begenilirse elle bir PR ile eklenir.
+name: data-refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_depth:
+        description: "Crawler derinligi (varsayilan 2)"
+        type: number
+        default: 2
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.12"
+  HF_HOME: ${{ github.workspace }}/.hf-cache
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Bagimliliklari kur
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+
+      - name: Eski veriyi sakla
+        run: |
+          mkdir -p "$RUNNER_TEMP/old"
+          cp data/knowledge_base.json data/chunks.json "$RUNNER_TEMP/old/"
+
+      # Sira: tara -> elle eklenen kaynaklari birlestir -> chunk'la -> gurultuyu temizle
+      - name: 1) Siteyi tara
+        run: python pipeline/crawler.py --max-depth ${{ inputs.max_depth }}
+      - name: 2) Ek kaynaklari birlestir
+        run: python pipeline/merge_supplemental_sources.py
+      - name: 3) Chunk'la
+        run: python pipeline/smart_chunker.py
+      - name: 4) Gurultu temizligi
+        run: python pipeline/noise_audit.py --apply
+
+      - name: Veri farki
+        run: |
+          python pipeline/data_diff.py "$RUNNER_TEMP/old" data >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+
+      - name: Yeni veriyi artifact olarak kaydet
+        uses: actions/upload-artifact@v4
+        with:
+          name: yeni-veri
+          path: |
+            data/knowledge_base.json
+            data/chunks.json
+          retention-days: 14
+
+      - name: Model onbellegi
+        uses: actions/cache@v4
+        with:
+          path: .hf-cache
+          key: hf-${{ hashFiles('core/retrieval.py') }}
+          restore-keys: hf-
+      - name: Modelleri indir
+        run: |
+          python - <<'PY'
+          from sentence_transformers import SentenceTransformer
+          from core.retrieval import EMBEDDING_MODEL_NAME
+          SentenceTransformer(EMBEDDING_MODEL_NAME)
+          PY
+      - name: Yeni veriyle ChromaDB olustur
+        run: python pipeline/create_vector_db.py --rebuild
+
+      # Esik altina dusse de artifact zaten kaydedildi; olcum ozet sayfasinda gorunur.
+      - name: Katman 1 - hizli mod (yeni veriyle)
+        env:
+          CHATBOT_ENABLE_RERANKER: "0"
+          RETRIEVAL_REPORT_TITLE: "Katman 1 - hizli mod, yeni veri"
+        run: |
+          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
+          cat "$GITHUB_STEP_SUMMARY"
