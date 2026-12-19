@@ -43,3 +43,46 @@ export async function resetSessionMemory(sessionId) {
 
   return parseResponse(response);
 }
+
+// /chat/stream: cevabı Server-Sent Events olarak adım adım alır.
+// onEvent(tur, veri) her olayda çağrılır: "status", "evidence", "token"; sonunda "done" sonucu döner.
+export async function streamChatMessage({ query, sessionId, programScope, onEvent }) {
+  const response = await fetch(`${API_BASE_URL}/chat/stream`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query, program_scope: programScope || null, session_id: sessionId }),
+  });
+
+  if (!response.ok || !response.body) {
+    await parseResponse(response);
+    throw new Error("Akış başlatılamadı.");
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let result = null;
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+
+    let boundary;
+    while ((boundary = buffer.indexOf("\n\n")) !== -1) {
+      const block = buffer.slice(0, boundary);
+      buffer = buffer.slice(boundary + 2);
+      const event = block.match(/^event: (.*)$/m)?.[1];
+      const dataLine = block.match(/^data: (.*)$/m)?.[1];
+      if (!event || dataLine === undefined) continue;
+      const data = JSON.parse(dataLine);
+
+      if (event === "done") result = data;
+      else if (event === "error") throw new Error(data.detail || "Cevap üretilirken hata oluştu.");
+      else onEvent?.(event, data);
+    }
+  }
+
+  if (!result) throw new Error("Akış beklenmedik şekilde bitti.");
+  return result;
+}

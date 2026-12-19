@@ -3,7 +3,7 @@ import json
 import os
 import sqlite3
 from collections import Counter
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.messages import AIMessage, HumanMessage
@@ -94,6 +94,7 @@ from core.sources import (  # noqa: F401
 )
 from core.prompts import (  # noqa: F401
     ANSWER_SCHEMA,
+    AnswerStreamReader,
     CITATION_PATTERN,
     FALLBACK_PATTERNS,
     LLM_UNAVAILABLE_TEXT,
@@ -137,6 +138,10 @@ MAX_MEMORY_TURNS = 5
 
 # Dusuk donanimda reranker'i kapatmak icin: CHATBOT_ENABLE_RERANKER=0 (.env ya da ortam degiskeni)
 ENABLE_RERANKER = settings.ENABLE_RERANKER
+
+
+# on_event(tur, veri): tur 'status' (metin), 'evidence' (kaynak basliklari) ya da 'token' (cevap parcasi)
+EventCallback = Callable[[str, Any], None]
 
 
 class RAGChatbot:
@@ -622,7 +627,7 @@ class RAGChatbot:
             parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{item.get('content', '')}")
         return "\n\n---\n\n".join(parts)
 
-    def generate_response(self, query: str, context: List[Dict]) -> str:
+    def generate_response(self, query: str, context: List[Dict], on_event: Optional[EventCallback] = None) -> str:
         self.last_answer_context = []
         self.last_cited_indexes = []
         if not context:
@@ -637,6 +642,8 @@ class RAGChatbot:
             return f"Sayın öğrencimiz,\n{NO_ANSWER_TEXT}"
 
         self.last_answer_context = evidence_context
+        if on_event:
+            on_event("evidence", [item.get("source_title") or infer_source_title(item) for item in evidence_context])
         context_text = self._format_evidence_text(evidence_context)
         memory_text = self._memory_as_text(query)
 
@@ -669,7 +676,10 @@ KANITLAR:
             "stop": ["Öğrenci Sorusu:", "Resmi Belgeler:"],
         }
         try:
-            raw = get_provider().generate_json(self.model_name, prompt, ANSWER_SCHEMA, options=options)
+            if on_event:
+                raw = self._stream_answer(prompt, options, on_event)
+            else:
+                raw = get_provider().generate_json(self.model_name, prompt, ANSWER_SCHEMA, options=options)
         except LLMError as exc:
             # LLM kapaliysa API 500 vermez: kanit secildigi icin ilgili kaynaklar yine gosterilir.
             print(f"UYARI: {exc}")
@@ -700,7 +710,23 @@ KANITLAR:
 
         return cleaned if cleaned.startswith("Sayın") else f"Sayın öğrencimiz,\n{cleaned}"
 
-    def chat(self, query: str) -> Dict:
+    def _stream_answer(self, prompt: str, options: Dict, on_event: EventCallback) -> str:
+        """LLM ciktisini parca parca alir, cevap metnini geldikce on_event("token", ...) ile iletir.
+
+        Dondurulen ham metin generate_json'in dondurecegiyle aynidir; son cevap ondan uretilir.
+        """
+        on_event("status", "Cevap yazılıyor")
+        reader = AnswerStreamReader()
+        parts = []
+        for chunk in get_provider().stream_json(self.model_name, prompt, ANSWER_SCHEMA, options=options):
+            parts.append(chunk)
+            visible = reader.feed(chunk)
+            if visible:
+                on_event("token", visible)
+        return "".join(parts)
+
+    def chat(self, query: str, on_event: Optional[EventCallback] = None) -> Dict:
+        """Soruyu cevaplar. on_event verilirse ara adimlar (durum, kanitlar, cevap parcalari) bildirilir."""
         casual_answer = build_casual_response(query)
         if casual_answer:
             self._save_to_memory(query, casual_answer)
@@ -715,8 +741,10 @@ KANITLAR:
         retrieval_query = search_query
         if settings.QUERY_REWRITE:
             retrieval_query = self._build_search_query(self._rewrite_for_search(query))
+        if on_event:
+            on_event("status", "Resmi kaynaklarda aranıyor")
         results = self.hybrid_search(retrieval_query, k=7)
-        answer = self._finalize_answer(self.generate_response(search_query, results))
+        answer = self._finalize_answer(self.generate_response(search_query, results, on_event))
         source_context = self.last_answer_context or results
         sources = self._format_sources(source_context, answer, search_query)
         answer = self._attach_source_summary(answer, sources)

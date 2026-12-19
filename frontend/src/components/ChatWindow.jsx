@@ -141,7 +141,7 @@ export default function ChatWindow({
             ))}
           </div>
         ) : null}
-        {session?.loading ? <LoadingState /> : null}
+        {session?.loading && !session?.stage?.typing ? <LoadingState stage={session?.stage} /> : null}
         {session?.error ? <ErrorState message={session.error} /> : null}
       </section>
 

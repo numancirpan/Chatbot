@@ -104,6 +104,29 @@ export function useChatSessions() {
     );
   };
 
+  // Akış sırasında asistan mesajının metnini ve kaynaklarını yerinde günceller.
+  const updateMessage = (sessionId, messageId, patch) => {
+    updateSessions((current) =>
+      current.map((session) =>
+        session.id === sessionId
+          ? {
+              ...session,
+              messages: session.messages.map((message) =>
+                message.id === messageId ? { ...message, ...patch } : message,
+              ),
+            }
+          : session,
+      ),
+    );
+  };
+
+  // Yükleme ekranında gösterilen adım ("Resmi kaynaklarda aranıyor", incelenen kaynaklar).
+  const setSessionStage = (sessionId, stage) => {
+    updateSessions((current) =>
+      current.map((session) => (session.id === sessionId ? { ...session, stage } : session)),
+    );
+  };
+
   const renameSessionFromMessage = (sessionId, message) => {
     const cleanTitle = message.trim().replace(/\s+/g, " ").slice(0, 52);
     if (!cleanTitle) return;
@@ -179,6 +202,8 @@ export function useChatSessions() {
     setActiveSessionId,
     createNewSession,
     appendMessage,
+    updateMessage,
+    setSessionStage,
     renameSessionFromMessage,
     setSessionLoading,
     setSessionError,

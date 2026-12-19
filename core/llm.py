@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterator, List, Optional
 
 import requests
 
@@ -47,6 +47,21 @@ class LLMProvider:
         `chat=True`: istem tek bir kullanici mesaji olarak sohbet ucuna gider (hakem boyle calisir).
         """
         raise NotImplementedError
+
+    def stream_json(
+        self,
+        model: str,
+        prompt: str,
+        schema: Dict[str, Any],
+        *,
+        options: Optional[Dict[str, Any]] = None,
+        timeout: Optional[int] = None,
+    ) -> Iterator[str]:
+        """Ayni istegi parca parca dondurur; parcalar birlestirilince generate_json'in metni olur.
+
+        Akis desteklemeyen saglayicilar butun metni tek parca olarak verir.
+        """
+        yield self.generate_json(model, prompt, schema, options=options, timeout=timeout)
 
     def list_models(self) -> List[str]:
         return []
@@ -85,6 +100,33 @@ class OllamaProvider(LLMProvider):
         if not isinstance(text, str):
             raise LLMError("Ollama cevabinda metin yok")
         return text
+
+    def stream_json(self, model, prompt, schema, *, options=None, timeout=None):
+        payload = {
+            "model": model,
+            "prompt": prompt,
+            "format": schema,
+            "stream": True,
+            "think": False,
+            "options": options or {},
+        }
+        try:
+            with requests.post(
+                f"{self.base_url}/api/generate", json=payload, stream=True, timeout=timeout or settings.LLM_TIMEOUT_SECONDS
+            ) as response:
+                response.raise_for_status()
+                for line in response.iter_lines():
+                    if not line:
+                        continue
+                    data = json.loads(line)
+                    if data.get("error"):
+                        raise LLMError(f"Ollama hatasi: {data['error']}")
+                    if data.get("response"):
+                        yield data["response"]
+                    if data.get("done"):
+                        break
+        except (requests.RequestException, ValueError) as exc:
+            raise LLMError(f"Ollama akis istegi basarisiz ({self.base_url}): {exc}") from exc
 
     def list_models(self) -> List[str]:
         try:
