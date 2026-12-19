@@ -93,11 +93,15 @@ jobs:
         env:
           CHATBOT_ENABLE_RERANKER: "0"
           RETRIEVAL_REPORT_TITLE: "Katman 1 - hizli mod (reranker kapali)"
-        run: RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
+        run: |
+          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
+          cat "$GITHUB_STEP_SUMMARY"
 
       - name: Katman 1 - tam mod (reranker acik)
         if: github.event_name == 'push' || inputs.reranker
         env:
           CHATBOT_ENABLE_RERANKER: "1"
           RETRIEVAL_REPORT_TITLE: "Katman 1 - tam mod (reranker acik)"
-        run: RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
+        run: |
+          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
+          cat "$GITHUB_STEP_SUMMARY"
