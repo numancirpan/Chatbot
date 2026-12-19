@@ -5,6 +5,7 @@ Calistirma:  python -m pytest tests -q      (esik kontrolu)
              python tests/test_retrieval.py (ayrintili rapor)
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -55,11 +56,38 @@ def hit_rates(bot, cases, k=K):
 _cache = {}
 
 
+def _write_report(result, minimum):
+    """RETRIEVAL_REPORT ortam degiskeni bir dosya gosteriyorsa sonucu oraya ekler.
+
+    GitHub Actions bu dosyayi calismanin ozet sayfasinda gosterir; boylece her PR'daki
+    hit@5 rakami olcum kosusunu ikinci kez calistirmadan gorulur.
+    """
+    path = os.getenv("RETRIEVAL_REPORT")
+    if not path:
+        return
+    rate, misses, counts = result
+    title = os.getenv("RETRIEVAL_REPORT_TITLE", "Katman 1")
+    lines = [
+        f"### {title}",
+        "",
+        "| | hit@5 | esik | n |",
+        "| --- | --- | --- | --- |",
+        f"| soru | {rate['query']:.1%} | {minimum['query']:.0%} | {counts['query']} |",
+        f"| varyant | {rate['variant']:.1%} | {minimum['variant']:.0%} | {counts['variant']} |",
+        "",
+        f"Kacirilan: {len(misses)}",
+        "",
+    ]
+    with open(path, "a", encoding="utf-8") as handle:
+        handle.write("\n".join(lines))
+
+
 def _measure():
     if not _cache:
         bot = RAGChatbot()
         _cache["result"] = hit_rates(bot, load_cases())
         _cache["min"] = THRESHOLDS[bot.enable_reranker]
+        _write_report(_cache["result"], _cache["min"])
     return _cache["result"]
 
 
