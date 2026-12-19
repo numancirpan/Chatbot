@@ -386,12 +386,6 @@ class RAGChatbot:
             lines.append(f"{prefix}: {message.content}")
         return "\n".join(lines)
 
-    def _last_user_query(self) -> Optional[str]:
-        for message in reversed(self.message_history.messages):
-            if isinstance(message, HumanMessage) and message.content.strip():
-                return message.content.strip()
-        return None
-
     def _last_anchor_user_query(self) -> Optional[str]:
         fallback = None
         for message in reversed(self.message_history.messages):
@@ -408,7 +402,6 @@ class RAGChatbot:
         return fallback
 
     def _build_search_query(self, query: str) -> str:
-        previous_user_query = self._last_user_query()
         anchor_user_query = self._last_anchor_user_query()
         if not self._should_carry_context(query):
             return query
