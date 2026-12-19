@@ -12,7 +12,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from core.chatbot import enrich_chunk_metadata, normalize_text, repair_text_encoding
-from pipeline.evaluate_golden import DEFAULT_GOLDEN_FILE, case_expected_source_terms, case_turns
+from pipeline.evaluate_golden import DEFAULT_GOLDEN_FILE, case_expected_source_terms
 
 CHUNKS_FILE = ROOT_DIR / "data" / "chunks.json"
 RETRIEVAL_OUTPUT = ROOT_DIR / "data" / "retrieval_finetune_data.json"

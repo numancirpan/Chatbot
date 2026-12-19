@@ -11,9 +11,14 @@ import os
 import requests
 
 ROOT_DIR    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+from core.settings import OLLAMA_BASE_URL  # noqa: E402
+
 CHUNKS_FILE = os.path.join(ROOT_DIR, "data", "chunks.json")
-OLLAMA_URL  = "http://localhost:11434/api/generate"
-MODEL_ADI   = "qwen2.5:7b"
+OLLAMA_URL  = f"{OLLAMA_BASE_URL}/api/generate"
+MODEL_ADI   = os.environ.get("VERI_KALITE_MODEL", "qwen2.5:7b")
 
 
 def kalite_degerlendir(n: int = 5):
