@@ -60,8 +60,10 @@ function initializeSessions() {
 function persistSessions(nextSessions) {
   const serializable = nextSessions
     .filter((session) => !isBlankSession(session))
-    .map(({ loading, error, ...session }) => ({
+    // Yükleme ve akış durumu kaydedilmez: sayfa yenilenirse yarım kalmış bir istek bekleniyor görünmesin.
+    .map(({ loading, error, stage, ...session }) => ({
       ...session,
+      messages: session.messages.map(({ streaming, ...message }) => message),
       loading: false,
       error: error || "",
     }));
