@@ -77,6 +77,61 @@ def extract_final_answer(raw: str) -> str:
 CITATION_PATTERN = re.compile(r"\[\s*Kaynak\s*(\d+)\s*\]", re.IGNORECASE)
 
 
+class AnswerStreamReader:
+    """Akan JSON ciktisindan "cevap" alaninin metnini, geldikce cikarir.
+
+    Model once {"alinti": [...], sonra "cevap": "..." yazar. Bu sinif gelen parcalari biriktirir;
+    "cevap" degerinin baslangicini bulunca yeni gelen harfleri (JSON kacislari cozulmus olarak)
+    dondurur. Son cevap yine extract_final_answer ile butun metinden uretilir; bu yalnizca
+    ekranda yazilirken gostermek icindir.
+    """
+
+    _ESCAPES = {"n": "\n", "t": "\t", "r": "", '"': '"', "\\": "\\", "/": "/", "b": "", "f": ""}
+
+    def __init__(self):
+        self.buffer = ""
+        self.position = None  # "cevap" degerinin ilk harfinin konumu
+        self.done = False
+
+    def feed(self, chunk: str) -> str:
+        self.buffer += chunk
+        if self.done:
+            return ""
+        if self.position is None:
+            match = re.search(r'"cevap"\s*:\s*"', self.buffer)
+            if not match:
+                return ""
+            self.position = match.end()
+        out = []
+        i = self.position
+        while i < len(self.buffer):
+            char = self.buffer[i]
+            if char == "\\":
+                if i + 1 >= len(self.buffer):
+                    break  # kacis yarim kaldi; sonraki parcayi bekle
+                code = self.buffer[i + 1]
+                if code == "u":
+                    if i + 6 > len(self.buffer):
+                        break
+                    try:
+                        out.append(chr(int(self.buffer[i + 2 : i + 6], 16)))
+                    except ValueError:
+                        pass
+                    i += 6
+                    continue
+                out.append(self._ESCAPES.get(code, code))
+                i += 2
+                continue
+            if char == '"':
+                self.done = True
+                i += 1
+                break
+            out.append(char)
+            i += 1
+        self.position = i
+        return "".join(out)
+
+
 def extract_cited_indexes(raw: str, answer: str = "") -> List[int]:
     """LLM ciktisindaki [Kaynak n] etiketlerini ilk gorulme sirasiyla dondurur.
 
