@@ -155,31 +155,6 @@ TOPIC_LABELS = {
     "yaz_okulu": "Yaz Okulu",
     "muafiyet_intibak": "Muafiyet / Intibak",
 }
-SOURCE_STOPWORDS = {
-    "sayin",
-    "ogrencimiz",
-    "gore",
-    "icin",
-    "olan",
-    "olarak",
-    "ancak",
-    "veya",
-    "dair",
-    "ilgili",
-    "resmi",
-    "belge",
-    "belgelerde",
-    "kaynak",
-    "kaynakta",
-    "bilgi",
-    "bulunmaktadir",
-    "belirtilmektedir",
-    "lütfen",
-    "lutfen",
-    "birimi",
-    "iletisim",
-    "geciniz",
-}
 GENERIC_SOURCE_TITLES = {
     "ogrenci isleri",
     "merkezi mevzuat",
@@ -212,8 +187,6 @@ FALLBACK_PATTERNS = [
     "Bu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz.",
     "Bu konuda resmi belgelerde bilgiye ulasilamadim. Lutfen Ogrenci Isleri birimi ile iletisime geciniz.",
 ]
-DATE_PATTERN = re.compile(r"\b(\d{1,2}\.\d{1,2}\.\d{4})\b")
-DATE_RANGE_PATTERN = re.compile(r"(\d{1,2}\.\d{1,2}\.\d{4})\s*/\s*(\d{1,2}\.\d{1,2}\.\d{4})")
 GREETING_PATTERN = re.compile(r"^\s*say[ıi]n\s+[öo][gğ]rencimiz\s*,?\s*", re.IGNORECASE)
 # LLM kurala ragmen kapanis ekliyor; satir sonundaki "Saygilarimla/Saygilarimizla" her bicimiyle silinir.
 CLOSING_PATTERN = re.compile(r"\s*sayg[ıi]lar[ıi]m(?:[ıi]z)?la\W*$", re.IGNORECASE)
@@ -268,6 +241,31 @@ def extract_final_answer(raw: str) -> str:
     if not quotes:
         return NO_ANSWER_TEXT
     return str(data.get("cevap", "")).strip() or NO_ANSWER_TEXT
+
+
+CITATION_PATTERN = re.compile(r"\[\s*Kaynak\s*(\d+)\s*\]", re.IGNORECASE)
+
+
+def extract_cited_indexes(raw: str, answer: str = "") -> List[int]:
+    """LLM ciktisindaki [Kaynak n] etiketlerini ilk gorulme sirasiyla dondurur.
+
+    Once alintilara (her alinti kanit numarasiyla biter), sonra cevap metnine bakilir.
+    """
+    texts: List[str] = []
+    try:
+        data = json.loads(raw)
+        if isinstance(data, dict):
+            texts += [q for q in data.get("alinti", []) if isinstance(q, str)]
+    except (json.JSONDecodeError, TypeError):
+        texts.append(raw or "")
+    texts.append(answer or "")
+    indexes: List[int] = []
+    for text in texts:
+        for match in CITATION_PATTERN.finditer(text):
+            index = int(match.group(1))
+            if index not in indexes:
+                indexes.append(index)
+    return indexes
 
 
 def build_casual_response(query: str) -> Optional[str]:
@@ -496,27 +494,6 @@ def asks_makeup_exam_with_missing_internship(query: str) -> bool:
     ]
     return any(marker in normalized for marker in exam_markers) and any(
         marker in normalized for marker in internship_markers
-    )
-
-
-def asks_yaz_okulu_start(query: str) -> bool:
-    normalized = normalize_text(query)
-    return "yaz okulu" in normalized and any(
-        marker in normalized for marker in ["ne zaman", "hangi tarihte", "baslangic", "basliyor", "baslar"]
-    )
-
-
-def asks_yaz_okulu_final_week(query: str) -> bool:
-    normalized = normalize_text(query)
-    return "yaz okulu" in normalized and "final" in normalized and any(
-        marker in normalized for marker in ["dahil", "icinde", "kapsaminda", "var mi"]
-    )
-
-
-def asks_yaz_staji_schedule(query: str) -> bool:
-    normalized = normalize_text(query)
-    return "yaz staji" in normalized and any(
-        marker in normalized for marker in ["ne zaman", "hangi tarihte", "baslangic", "basliyor", "donem"]
     )
 
 
@@ -1352,6 +1329,7 @@ class RAGChatbot:
             "topic": "",
         }
         self.last_answer_context: List[Dict] = []
+        self.last_cited_indexes: List[int] = []
 
         self._ollama_kontrol()
         print(f"{len(self.chunks)} chunk yuklendi")
@@ -1397,6 +1375,7 @@ class RAGChatbot:
         session.message_history = InMemoryChatMessageHistory()
         session.conversation_state = {"program_scope": program_scope or "", "topic": ""}
         session.last_answer_context = []
+        session.last_cited_indexes = []
         return session
 
     def _get_embedding_function(self):
@@ -1689,197 +1668,31 @@ class RAGChatbot:
             return inferred
         return result.get("kategori", "Genel").replace("_", " ").title()
 
-    def _important_terms(self, text: str) -> set:
-        return {
-            token
-            for token in tokenize(text)
-            if len(token) >= 3 and token not in SOURCE_STOPWORDS and not token.isdigit()
-        }
+    def _format_sources(self, results: List[Dict], answer: str, query: str = "", limit: int = 5) -> List[Dict]:
+        """Cevabin dayandigi kaynaklari dondurur: LLM'in [Kaynak n] ile atif yaptigi kanitlar.
 
-    def _source_support_score(self, query: str, answer: str, result: Dict) -> float:
-        content = result.get("content", "")
-        normalized_content = normalize_text(content)
-        content_terms = set(normalized_content.split())
-        query_terms = self._important_terms(query)
-        answer_terms = self._important_terms(answer)
-        score = 0.0
-
-        score += 3.0 * len(query_terms & content_terms)
-        score += 2.0 * len(answer_terms & content_terms)
-
-        for value in re.findall(r"\b\d+(?:[./-]\d+)*(?:\s*-\s*\d+(?:[./-]\d+)*)?\b", answer):
-            if value and value in content:
-                score += 8.0
-
-        effective_scope = self._resolve_program_scope(query)
-        candidate_scope = result.get("program_scope", infer_chunk_scope(result))
-        if effective_scope and candidate_scope == effective_scope:
-            score += 10.0
-        elif candidate_scope == GENERAL_SCOPE:
-            score += 2.0
-
-        if asks_staj_report_submission(query) and any(
-            marker in normalized_content
-            for marker in [
-                "staj raporunuzu",
-                "sbs ye yukle",
-                "yaklasik 30 gun",
-                "staj defter",
-                "duzeltme yapmasi istenen ogrenci",
-            ]
-        ):
-            score += 25.0
-        if asks_disciplinary_scholarship_loss(query) and "burs" in normalized_content:
-            score += 8.0
-        if asks_yaz_okulu_start(query) and "yaz okulu" in normalized_content and DATE_PATTERN.search(content):
-            score += 18.0
-        if asks_yaz_okulu_final_week(query) and "yaz okulu final haftasi dahil" in normalized_content:
-            score += 28.0
-        if asks_yaz_staji_schedule(query) and "staj" in normalized_content and DATE_RANGE_PATTERN.search(content):
-            score += 18.0
-        if asks_staj_duration(query) and "staj" in normalized_content and "is gunu" in normalized_content:
-            score += 18.0
-        if asks_registration_date_or_process(query) or asks_max_akts(query) or asks_upper_course_with_failed_course(query):
-            if any(marker in normalized_content for marker in ["ders kayit", "ekle sil", "akts", "danisman onay"]):
-                score += 24.0
-            if "ekle-sil-akts" in result.get("source_url", "").lower():
-                score += 70.0
-        if asks_transfer_dates(query):
-            if "yatay gecis" in normalized_content and any(
-                marker in normalized_content for marker in ["basvuru", "takvim", "ilan edilen"]
-            ):
-                score += 26.0
-            if "yatay-gecis-yonergesi#basvuru-takvim" in result.get("source_url", "").lower():
-                score += 90.0
-        if (
-            asks_gano_calculation(query)
-            or asks_butunleme_grade_effect(query)
-            or asks_course_success_grade(query)
-            or asks_required_final_grade(query)
-            or asks_butunleme_exam(query)
-        ):
-            if any(marker in normalized_content for marker in ["sinav ve not sistemi", "basari notu", "gano", "butunleme"]):
-                score += 28.0
-            if any(marker in result.get("source_url", "").lower() for marker in ["#sinav-not-sistemi", "#tek-cift-butunleme"]):
-                score += 90.0
-        if asks_yaz_okulu_attendance(query):
-            if "yaz okulu" in normalized_content and "devam" in normalized_content:
-                score += 24.0
-            elif "yaz okulu" in normalized_content:
-                score -= 10.0
-        if asks_external_summer_school_course(query):
-            if any(
-                marker in normalized_content
-                for marker in ["diger universitelerden", "diger universite", "universitemiz disinda", "esdeger"]
-            ):
-                score += 24.0
-        if asks_post_upload_graduation(query):
-            if "mezun durumundaysaniz" in normalized_content and "staj komisyonuna" in normalized_content:
-                score += 26.0
-            if "mail" in normalized_content or "e posta" in normalized_content:
-                score += 14.0
-        if asks_staj_insurance(query):
-            if "sigorta" in normalized_content:
-                score += 24.0
-        if asks_graduation_with_incomplete_internship(query) or asks_graduation_requirements(query):
-            if _is_graduation_whitelisted_source(result):
-                score += 20.0
-            else:
-                score -= 24.0
-            if any(
-                marker in normalized_content
-                for marker in ["mezun olmaya hak kazanir", "butun calismalari tamamlamis", "diploma", "mezuniyet"]
-            ):
-                score += 24.0
-            if any(
-                marker in normalized_content
-                for marker in ["staj yapacaginiz firmada", "elektrik elektronik muhendisi", "muhendisi olmasi gerekir"]
-            ):
-                score -= 24.0
-
-        source_title = normalize_text(self._source_title(result))
-        for marker_group in intent_candidate_markers(query):
-            if all(marker in normalized_content for marker in marker_group):
-                score += 20.0
-        if any(marker in source_title for marker in ["fakulte bolum", "bolum", "ogrenci isleri"]):
-            score -= 6.0
-        if asks_yaz_okulu_attendance(query) and "merkezi mevzuat" in source_title:
-            score -= 8.0
-        if (asks_graduation_with_incomplete_internship(query) or asks_graduation_requirements(query)) and any(
-            marker in source_title for marker in ["cap", "yandal"]
-        ):
-            score -= 30.0
-        if asks_student_document(query):
-            if "ogrenci belgesi" in normalized_content:
-                score += 18.0
-            if "e devlet" in normalized_content:
-                score += 16.0
-        if asks_transcript_document(query):
-            if "transkript" in normalized_content or "not durum belgesi" in normalized_content:
-                score += 18.0
-            if "e devlet" in normalized_content:
-                score += 16.0
-
-        return score
-
-    def _format_sources(self, results: List[Dict], answer: str, query: str = "", limit: int = 3) -> List[Dict]:
+        Siralama ve secim elle yazilmis kurallarla degil, modelin kendi atiflariyla yapilir.
+        Atif yoksa (or. LLM'e ulasilamadi) reranker sirasindaki ilk kanitlar gosterilir.
+        """
         if not self._answer_should_show_sources(answer):
             return []
-        best_by_url = {}
-        query = query or self._last_user_query() or ""
-        for result in results:
-            url = result.get("source_url", "").strip()
-            if not url:
-                continue
-            source_key = url.lower().rstrip("/")
-            score = self._source_support_score(query, answer, result)
-            current = best_by_url.get(source_key)
-            if current and current["score"] >= score:
-                continue
-            normalized_result = dict(result)
-            normalized_result["source_url"] = url
-            best_by_url[source_key] = {"result": normalized_result, "score": score}
+        evidence = results or []
+        cited = [index for index in self.last_cited_indexes if 1 <= index <= len(evidence)]
+        numbered = [(index, evidence[index - 1]) for index in cited] or list(enumerate(evidence[:limit], start=1))
 
-        ranked = sorted(best_by_url.values(), key=lambda item: item["score"], reverse=True)
-        answer_dates = DATE_PATTERN.findall(answer)
-        has_date_support = bool(answer_dates) and any(
-            any(date in item["result"].get("content", "") for date in answer_dates) for item in ranked
-        )
-        effective_scope = self._resolve_program_scope(query)
-        scoped_source_count = sum(
-            1
-            for item in ranked
-            if effective_scope and item["result"].get("program_scope", infer_chunk_scope(item["result"])) == effective_scope
-        )
-        answer_mentions_general_rule = "genel" in normalize_text(answer)
         sources = []
-        seen_titles = set()
-        for item in ranked:
-            if item["score"] <= 0:
+        seen_urls = set()
+        for index, result in numbered:
+            url = (result.get("source_url") or "").strip()
+            if not url or url.lower().rstrip("/") in seen_urls:
                 continue
-            result = item["result"]
-            if self._is_noisy_source_for_query(query, result):
-                continue
-            if has_date_support and not any(date in result.get("content", "") for date in answer_dates):
-                continue
-            candidate_scope = result.get("program_scope", infer_chunk_scope(result))
-            if (
-                effective_scope
-                and scoped_source_count >= 2
-                and candidate_scope != effective_scope
-                and not answer_mentions_general_rule
-            ):
-                continue
-            title = self._source_title(result)
-            title_key = normalize_text(title)
-            if title_key in seen_titles:
-                continue
-            seen_titles.add(title_key)
+            seen_urls.add(url.lower().rstrip("/"))
             sources.append(
                 {
                     "kategori": result.get("kategori", "Genel"),
-                    "baslik": title,
-                    "url": result.get("source_url", ""),
+                    "baslik": self._source_title(result),
+                    "url": url,
+                    "kaynak_no": index,
                 }
             )
             if len(sources) >= limit:
@@ -1887,128 +1700,11 @@ class RAGChatbot:
         return sources
 
     def _attach_source_summary(self, answer: str, sources: List[Dict]) -> str:
-        if not sources:
+        if not sources or "Dayanak:" in answer:
             return answer
-        if "Dayanak:" in answer:
-            return answer
-
-        refs = []
-        for index, source in enumerate(sources, start=1):
-            title = source.get("baslik", "Kaynak")
-            refs.append(f"[Kaynak {index}] {title}")
+        # Numara, cevaptaki [Kaynak n] etiketiyle ayni kalir; yeniden numaralandirilmaz.
+        refs = [f"[Kaynak {source.get('kaynak_no', i)}] {source.get('baslik', 'Kaynak')}" for i, source in enumerate(sources, 1)]
         return f"{answer}\n\nDayanak: " + "; ".join(refs)
-
-    def _is_noisy_source_for_query(self, query: str, result: Dict) -> bool:
-        title = normalize_text(self._source_title(result))
-        url = (result.get("source_url") or "").lower()
-
-        if any(
-            marker in title
-            for marker in [
-                "yonetim dekanlik",
-                "ogrenci panolari",
-                "ucretli staj",
-                "komisyonu tarafindan ogrenci panolari",
-                "yaz okulu egitimi",
-            ]
-        ):
-            return True
-        if asks_external_summer_school_course(query) or asks_yaz_okulu_attendance(query):
-            if "cap ve yandal" in title:
-                return True
-            if "yaz okulu egitimi" in title:
-                return True
-        if asks_practical_course_attendance(query):
-            if any(
-                marker in title
-                for marker in [
-                    "isyeri egitimi",
-                    "teknoloji fakultesi",
-                    "t.c.",
-                    "tc",
-                    "uzaktan ogretim",
-                ]
-            ):
-                return True
-        if asks_exam_schedule_location(query):
-            content = normalize_text(result.get("content", "")[:1000])
-            if "sinav program" in title or ("sinav program" in content and "duyuru" in content):
-                return False
-            return True
-        if asks_registration_date_or_process(query):
-            if "mevzuat komisyonu" in title or re.fullmatch(r"\d{1,2}\s+\w+\s+20\d{2}\s+\w+", title):
-                return True
-        if any(
-            detector(query)
-            for detector in [
-                asks_attendance_limit,
-                asks_butunleme_exam,
-                asks_butunleme_grade_effect,
-                asks_excuse_exam,
-                asks_gano_calculation,
-                asks_course_success_grade,
-                asks_required_final_grade,
-                asks_reported_absence,
-                asks_student_document,
-                asks_transcript_document,
-                asks_document_or_student_affairs_contact,
-                asks_discipline_regulation_access,
-                asks_cap_gpa_requirement,
-                asks_transfer_dates,
-                asks_registration_date_or_process,
-                asks_max_akts,
-                asks_upper_course_with_failed_course,
-                asks_exam_schedule_location,
-                asks_final_exam_dates,
-                asks_single_course_exam,
-                asks_military_deferral,
-            ]
-        ):
-            if any(
-                marker in title
-                for marker in [
-                    "avrupa birligi",
-                    "akreditasyon",
-                    "yabanci uyruklu",
-                    "isyeri egitimi",
-                    "teknoloji fakultesi",
-                    "rooms to let",
-                    "t.c.",
-                    "tc",
-                    "cap ve yandal",
-                    "ozel ogrenci",
-                    "ders gorevlendirmeleri",
-                    "ikinci ogretimde ilk yuzde",
-                ]
-            ):
-                if not (asks_cap_gpa_requirement(query) and "cap ve yandal" in title):
-                    return True
-            if asks_cap_gpa_requirement(query) and any(marker in title for marker in ["baslangic", "bitis", "akademik takvim"]):
-                return True
-        if asks_staj_insurance(query) or asks_staj_report_submission(query) or asks_post_upload_graduation(query) or asks_staj_course_registration(query):
-            if any(marker in title for marker in ["yonetim dekanlik", "ucretli staj", "ogrenci panolari"]):
-                return True
-            if asks_staj_course_registration(query) and any(marker in title for marker in ["ogrenci belgesi", "transkript"]):
-                return True
-        if asks_graduation_with_incomplete_internship(query) or asks_graduation_requirements(query):
-            if not _is_graduation_whitelisted_source(result) and "akademik takvim" not in title:
-                return True
-        if "/duyuru/" in url and not any(
-            detector(query)
-            for detector in [
-                asks_yaz_staji_schedule,
-                asks_registration_date_or_process,
-                asks_max_akts,
-                asks_upper_course_with_failed_course,
-                asks_exam_schedule_location,
-                asks_final_exam_dates,
-                asks_excuse_exam,
-                asks_transfer_dates,
-            ]
-        ):
-            return True
-        return False
-
 
     def _should_require_program_scope(self, query: str) -> bool:
         return is_program_specific_query(query)
@@ -2060,6 +1756,7 @@ class RAGChatbot:
 
     def generate_response(self, query: str, context: List[Dict]) -> str:
         self.last_answer_context = []
+        self.last_cited_indexes = []
         if not context:
             return f"Sayın öğrencimiz,\n{NO_ANSWER_TEXT}"
 
@@ -2110,6 +1807,7 @@ KANITLAR:
             print(f"UYARI: {exc}")
             return f"Sayın öğrencimiz,\n{LLM_UNAVAILABLE_TEXT}"
         answer = extract_final_answer(raw)
+        self.last_cited_indexes = extract_cited_indexes(raw, answer)
 
         english_markers = [
             "According",
