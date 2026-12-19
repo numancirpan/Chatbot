@@ -13,12 +13,14 @@ from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.messages import AIMessage, HumanMessage
 from rank_bm25 import BM25Okapi
 
+from core import settings
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-OLLAMA_TAGS_URL = "http://localhost:11434/api/tags"
+
+OLLAMA_URL = f"{settings.OLLAMA_BASE_URL}/api/generate"
+OLLAMA_TAGS_URL = f"{settings.OLLAMA_BASE_URL}/api/tags"
 # Ilk kurulu olan kullanilir; qwen2.5:7b alintisiyla celisen cevaplar uretebiliyordu (CHECKPOINT.md).
 PREFERRED_MODELS = ["qwen3.6:35b-a3b", "qwen2.5:7b"]
-MODEL_OVERRIDE = os.getenv("CHATBOT_MODEL", "").strip()
+MODEL_OVERRIDE = settings.ANSWER_MODEL
 NO_ANSWER_TEXT = (
     "Bu konuda resmi belgelerde bilgiye ulaşılamadım. "
     "Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
@@ -33,8 +35,8 @@ COLLECTION_NAME = "langchain"
 EMBEDDING_MODEL_NAME = "intfloat/multilingual-e5-small"
 RERANKER_MODEL_NAME = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 RERANK_POOL = 20
-# Dusuk donanimda reranker'i kapatmak icin: CHATBOT_ENABLE_RERANKER=0
-ENABLE_RERANKER = os.getenv("CHATBOT_ENABLE_RERANKER", "1").strip().lower() not in {"0", "false", "no"}
+# Dusuk donanimda reranker'i kapatmak icin: CHATBOT_ENABLE_RERANKER=0 (.env ya da ortam degiskeni)
+ENABLE_RERANKER = settings.ENABLE_RERANKER
 
 
 def build_embedding_function():
@@ -1502,7 +1504,7 @@ class RAGChatbot:
 
     def _ollama_kontrol(self):
         try:
-            requests.get("http://localhost:11434", timeout=0.5)
+            requests.get(settings.OLLAMA_BASE_URL, timeout=0.5)
             print(f"Ollama calisiyor (model: {self.model_name})")
         except requests.exceptions.ConnectionError:
             print("Ollama bulunamadi! 'ollama serve' komutunu calistirin.")
@@ -2107,13 +2109,13 @@ KANITLAR:
             "think": False,
             "options": {
                 "temperature": 0.05,
-                "num_ctx": 8192,  # varsayilan 4096; cok turlu sohbette istem kesilmesin
+                "num_ctx": settings.ANSWER_NUM_CTX,  # varsayilan 4096; cok turlu sohbette istem kesilmesin
                 "repeat_penalty": 1.2,
                 "stop": ["Öğrenci Sorusu:", "Resmi Belgeler:"],
             },
         }
 
-        response = requests.post(OLLAMA_URL, json=payload, timeout=300)
+        response = requests.post(OLLAMA_URL, json=payload, timeout=settings.LLM_TIMEOUT_SECONDS)
         response.raise_for_status()
         answer = extract_final_answer(response.json()["response"])
 

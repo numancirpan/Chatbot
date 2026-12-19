@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from core import settings
 from core.chatbot import RAGChatbot
 
 
@@ -17,10 +18,10 @@ app = FastAPI(
     description="RAG motorunu HTTP uzerinden sunar; React arayuzu (frontend/) bu API'yi kullanir.",
 )
 
-# React gelistirme sunucusu (Vite) varsayilan olarak 5173 portunda calisir.
+# React gelistirme sunucusu (Vite) varsayilan olarak 5173 portunda calisir; .env ile degistirilebilir.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
