@@ -22,3 +22,4 @@ frontend/.env.*
 
 # Yerel ayarlar (ornek: .env.example)
 .env
+.hf-cache/
