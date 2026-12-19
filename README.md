@@ -41,6 +41,21 @@ TEZ4/
     └── crawler_log.txt      ← Crawler logları
 ```
 
+## 🐳 Docker ile tek komutta çalıştırma
+
+Python ve Node kurmadan API ile arayüzü birlikte açar:
+
+```bash
+ollama serve                  # LLM senin bilgisayarında (ayrı terminal)
+docker compose up --build     # ilk seferde modelleri indirip ChromaDB'yi kurar
+```
+
+- Arayüz: http://localhost:5173
+- API ve dokümantasyonu: http://localhost:8000/docs
+- Ollama'yı da konteynerde çalıştırmak için: `docker compose --profile ollama up --build`
+  ve `.env` dosyasına `OLLAMA_BASE_URL=http://ollama:11434`.
+- LLM olmadan denemek için `.env` dosyasına `LLM_PROVIDER=stub` (cevaplar sahte, kaynaklar gerçek).
+
 ## 🚀 Kurulum ve Çalıştırma
 
 ### 1. Gereksinimleri Yükle
