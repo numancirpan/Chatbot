@@ -35,10 +35,14 @@ TEZ4/
 
 ### 1. Gereksinimleri Yükle
 ```bash
-pip install streamlit langchain-chroma langchain-huggingface
-pip install sentence-transformers rank-bm25 chromadb
-pip install requests beautifulsoup4 PyMuPDF python-docx fastapi uvicorn
+python -m venv .venv            # Python 3.12 onerilir
+.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
 ```
+
+Testleri de calistiracaksan `pip install -r requirements-dev.txt` (pytest ve httpx ekler).
+Surumler sabit; yeni bir paket surumune gecmek icin `requirements.txt` guncellenir ve
+GitHub Actions testleri gecmelidir.
 
 ### 2. Ollama'yı Başlat (ayrı terminal)
 ```bash
