@@ -83,6 +83,19 @@ Alternatif olarak HTTP API servisini başlatmak için:
 uvicorn api:app --reload
 ```
 
+React arayüzü (`frontend/`) bu API'yi kullanır. API çalışırken ayrı bir terminalde:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Arayüz http://localhost:5173 adresinde açılır. API adresi varsayılan olarak
+`http://localhost:8000`'dir; değiştirmek için `frontend/.env` dosyasına
+`VITE_API_BASE_URL=...` yazılır. Her sohbet sekmesi kendi `session_id`'si ile
+gider; API modelleri bir kez yükler, her oturuma yalnızca kendi sohbet geçmişini verir.
+
 Arama, BM25 ve çok dilli `intfloat/multilingual-e5-small` vektör aramasının sıralamalarını
 Reciprocal Rank Fusion ile birleştirir. Embedding modeli değişirse DB yeniden üretilmelidir:
 `python pipeline/create_vector_db.py --rebuild`.

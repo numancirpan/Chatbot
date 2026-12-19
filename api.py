@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from collections import OrderedDict
 from threading import Lock
 from typing import Any, Dict, List
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from core.chatbot import RAGChatbot
@@ -11,23 +13,46 @@ from core.chatbot import RAGChatbot
 
 app = FastAPI(
     title="Duzce University RAG Chatbot API",
-    version="1.0.0",
-    description="Streamlit arayuzundeki RAG motorunu HTTP uzerinden sunar.",
+    version="1.1.0",
+    description="RAG motorunu HTTP uzerinden sunar; React arayuzu (frontend/) bu API'yi kullanir.",
 )
 
-_bot_lock = Lock()
-_bot_instance: RAGChatbot | None = None
+# React gelistirme sunucusu (Vite) varsayilan olarak 5173 portunda calisir.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Agir kaynaklar (chunk'lar, BM25, ChromaDB, modeller) tek bir motorda durur.
+# Her sohbet oturumu bu motordan new_session() ile turetilir ve yalnizca kendi
+# gecmisini tasir; boylece her yeni sekme modelleri yeniden yuklemez.
+MAX_SESSIONS = 200
+DEFAULT_SESSION_ID = "_default"
+
+_engine_lock = Lock()
+_chat_lock = Lock()  # modeller es zamanli cagrilara karsi korunur: ayni anda tek soru
+_engine: RAGChatbot | None = None
+_sessions: "OrderedDict[str, RAGChatbot]" = OrderedDict()
 
 
 class ChatRequest(BaseModel):
     query: str = Field(..., min_length=2, description="Ogrencinin sorusu")
     program_scope: str | None = Field(default=None, description="Opsiyonel program/birim kapsami")
+    session_id: str | None = Field(default=None, description="Opsiyonel sohbet oturumu kimligi")
+
+
+class ResetMemoryRequest(BaseModel):
+    session_id: str | None = Field(default=None, description="Opsiyonel sohbet oturumu kimligi")
 
 
 class SourceItem(BaseModel):
     kategori: str
     baslik: str
     url: str
+    guven_skoru: float | None = None
 
 
 class ChatResponse(BaseModel):
@@ -36,37 +61,71 @@ class ChatResponse(BaseModel):
     kaynaklar: List[SourceItem]
 
 
-def get_bot(program_scope: str | None = None) -> RAGChatbot:
-    global _bot_instance
-    with _bot_lock:
-        if _bot_instance is None or (program_scope and _bot_instance.program_scope != program_scope):
-            _bot_instance = RAGChatbot(program_scope=program_scope or "")
-        return _bot_instance
+def _normalize_session_id(session_id: str | None) -> str:
+    normalized = (session_id or "").strip()
+    if not normalized:
+        return DEFAULT_SESSION_ID
+    if len(normalized) > 128:
+        raise HTTPException(status_code=400, detail="session_id en fazla 128 karakter olabilir")
+    return normalized
+
+
+def get_engine() -> RAGChatbot:
+    global _engine
+    with _engine_lock:
+        if _engine is None:
+            _engine = RAGChatbot()
+        return _engine
+
+
+def get_session(session_id: str | None = None, program_scope: str | None = None) -> RAGChatbot:
+    key = _normalize_session_id(session_id)
+    engine = get_engine()
+    with _engine_lock:
+        bot = _sessions.get(key)
+        if bot is None:
+            bot = engine.new_session(program_scope=(program_scope or "").strip())
+            _sessions[key] = bot
+            # En uzun suredir kullanilmayan oturum atilir; bellek sinirsiz buyumez.
+            while len(_sessions) > MAX_SESSIONS:
+                _sessions.popitem(last=False)
+        else:
+            _sessions.move_to_end(key)
+            if program_scope is not None:
+                scope = program_scope.strip()
+                bot.program_scope = scope
+                if not bot.conversation_state.get("program_scope"):
+                    bot.conversation_state["program_scope"] = scope
+        return bot
 
 
 @app.get("/health")
 def health() -> Dict[str, Any]:
-    bot = get_bot()
+    engine = get_engine()
     return {
         "status": "ok",
-        "vector_count": bot.vector_count,
-        "chunk_count": len(bot.chunks),
-        "memory_turns": len(bot.memory) // 2,
+        "vector_count": engine.vector_count,
+        "chunk_count": len(engine.chunks),
+        "session_count": len(_sessions),
     }
 
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(payload: ChatRequest) -> ChatResponse:
     try:
-        bot = get_bot(payload.program_scope)
-        result = bot.chat(payload.query)
+        bot = get_session(payload.session_id, payload.program_scope)
+        with _chat_lock:
+            result = bot.chat(payload.query)
         return ChatResponse(**result)
+    except HTTPException:
+        raise
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 @app.post("/reset-memory")
-def reset_memory() -> Dict[str, str]:
-    bot = get_bot()
-    bot.clear_memory()
+def reset_memory(payload: ResetMemoryRequest | None = None) -> Dict[str, str]:
+    bot = get_session(payload.session_id if payload else None)
+    with _chat_lock:
+        bot.clear_memory()
     return {"status": "ok"}

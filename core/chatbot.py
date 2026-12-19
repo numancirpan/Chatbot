@@ -1,3 +1,4 @@
+import copy
 import json
 import hashlib
 import os
@@ -1370,6 +1371,30 @@ class RAGChatbot:
         except Exception:
             return 0
 
+    def _get_reranker(self):
+        if self.reranker is None:
+            from sentence_transformers import CrossEncoder
+
+            self.reranker = CrossEncoder(RERANKER_MODEL_NAME, max_length=512, local_files_only=True)
+        return self.reranker
+
+    def new_session(self, program_scope: str = DEFAULT_PROGRAM_SCOPE) -> "RAGChatbot":
+        """Ayni arama kaynaklarini paylasan, sohbet gecmisi bos yeni bir oturum dondurur.
+
+        chunk'lar, BM25, ChromaDB ve modeller bellekte bir kez durur; her oturuma
+        yalnizca kendi sohbet gecmisi ve konusma durumu verilir. Agir kaynaklar
+        once burada yuklenir ki kopyalar ayni nesneleri paylassin.
+        """
+        self._get_vector_store()
+        if self.enable_reranker:
+            self._get_reranker()
+        session = copy.copy(self)
+        session.program_scope = program_scope
+        session.message_history = InMemoryChatMessageHistory()
+        session.conversation_state = {"program_scope": program_scope or "", "topic": ""}
+        session.last_answer_context = []
+        return session
+
     def _get_embedding_function(self):
         if self.embedding_function is None:
             self.embedding_function = build_embedding_function()
@@ -1508,11 +1533,7 @@ class RAGChatbot:
         candidates = [self.chunks[index] for index in sorted(scores, key=scores.get, reverse=True)[:pool_size]]
         if not self.enable_reranker or len(candidates) <= 1:
             return candidates[:k]
-        if self.reranker is None:
-            from sentence_transformers import CrossEncoder
-
-            self.reranker = CrossEncoder(RERANKER_MODEL_NAME, max_length=512, local_files_only=True)
-        rerank_scores = self.reranker.predict([[query, chunk["content"]] for chunk in candidates], batch_size=16)
+        rerank_scores = self._get_reranker().predict([[query, chunk["content"]] for chunk in candidates], batch_size=16)
         order = sorted(range(len(candidates)), key=lambda i: rerank_scores[i], reverse=True)
         return [candidates[i] for i in order[:k]]
 
