@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+nvenv
+**/__pycache__
+**/node_modules
+frontend/dist
+db/
+logs/
+outputs/
+.hf-cache
+.env
+data/exports
+data/reports
+data/*finetune*
+data/embeddings.npy
+data/metadata.json
