@@ -18,7 +18,17 @@ TEZ4/
 │   └── chroma_db/           ← ChromaDB (otomatik oluşur)
 │
 ├── core/
-│   └── chatbot.py           ← RAG motoru
+│   ├── chatbot.py           ← RAGChatbot: arama → kanıt → cevap akışı, sohbet hafızası
+│   ├── retrieval.py         ← BM25, e5 embedding, model ve ChromaDB sabitleri
+│   ├── intents.py           ← Soru konusu, program kapsamı, takip sorusu tespiti
+│   ├── sources.py           ← Kaynak başlığı ve chunk metadata'sı
+│   ├── prompts.py           ← Sistem cevapları, JSON şemaları, istemler, atıf ayıklama
+│   ├── text.py              ← Türkçe metin normalleştirme ve yardımcılar
+│   ├── llm.py               ← LLM sağlayıcıları (ollama / openai / stub)
+│   └── settings.py          ← Ayarlar (.env)
+│
+├── frontend/                ← React arayüzü (Vite)
+├── tests/                   ← Birim testleri ve Katman 1-3 ölçümleri
 │
 ├── pipeline/                ← Veri hazırlama (1 kez çalıştırılır)
 │   ├── crawler.py           ← Siteyi tara → data/knowledge_base.json
