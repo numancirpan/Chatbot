@@ -73,6 +73,7 @@ cp .env.example .env    # Windows: copy .env.example .env
 | `CHATBOT_ANSWER_NUM_CTX` / `CHATBOT_JUDGE_NUM_CTX` | `8192` / `16384` | Ollama bağlam uzunluğu |
 | `CHATBOT_LLM_TIMEOUT` | `300` | LLM isteği zaman aşımı (saniye) |
 | `CHATBOT_ENABLE_RERANKER` | `1` | `0` = reranker kapalı (hızlı, daha az isabetli) |
+| `CHATBOT_QUERY_REWRITE` | `0` | `1` = aramadan önce soruyu LLM ile düzgün Türkçeye çevir (günlük dil, yazım hatası) |
 | `CHATBOT_CORS_ORIGINS` | `http://localhost:5173,...` | React arayüzünün adresleri |
 
 Ortam değişkeni tanımlıysa `.env`'deki değerin önüne geçer. `.env` Git'e girmez.

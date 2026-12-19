@@ -221,6 +221,24 @@ def tokenize(text: str) -> List[str]:
     return normalize_text(text).split()
 
 
+REWRITE_SCHEMA = {
+    "type": "object",
+    "properties": {"sorgu": {"type": "string"}},
+    "required": ["sorgu"],
+}
+REWRITE_PROMPT = """Bir üniversite öğrenci işleri arama sistemine gelen soruyu, resmi yönetmeliklerde aramaya uygun hale getir.
+
+Kurallar:
+- Yazım hatalarını ve günlük dili düzelt, kısaltmaları aç (ör. "but" -> "bütünleme", "gno" -> "genel not ortalaması").
+- Sorunun anlamını değiştirme, cevap yazma, yeni bilgi ekleme.
+- "o", "bu", "peki onu" gibi göndermeleri önceki sorulara bakarak açık yaz.
+- Tek bir Türkçe soru döndür.
+
+Önceki sorular:
+{history}
+
+Soru: {query}"""
+
 ANSWER_SCHEMA = {
     "type": "object",
     "properties": {
@@ -1583,6 +1601,25 @@ class RAGChatbot:
             rewritten_query = f"{rewritten_query.strip()} {' '.join(additions)}".strip()
         return rewritten_query
 
+    def _rewrite_for_search(self, query: str) -> str:
+        """Gundelik ya da yazim hatali soruyu aramadan once duzgun Turkceye cevirir (CHATBOT_QUERY_REWRITE=1).
+
+        LLM'e ulasilamazsa ya da cevap tuhafsa (bos, cok uzun) orijinal soru kullanilir.
+        """
+        previous = [m.content for m in self.message_history.messages if isinstance(m, HumanMessage)][-2:]
+        prompt = REWRITE_PROMPT.format(history="\n".join(f"- {q}" for q in previous) or "Yok", query=query)
+        try:
+            raw = get_provider().generate_json(
+                self.model_name, prompt, REWRITE_SCHEMA, options={"temperature": 0, "num_ctx": 2048}, timeout=60
+            )
+            rewritten = str(json.loads(raw).get("sorgu", "")).strip()
+        except (LLMError, json.JSONDecodeError, AttributeError) as exc:
+            print(f"UYARI: sorgu duzeltme atlandi: {exc}")
+            return query
+        if not rewritten or len(rewritten) > max(200, 4 * len(query)):
+            return query
+        return rewritten
+
     def _save_to_memory(self, query: str, answer: str) -> None:
         self.message_history.add_message(HumanMessage(content=query))
         self.message_history.add_message(AIMessage(content=answer))
@@ -1843,7 +1880,11 @@ KANITLAR:
             }
 
         search_query = self._build_search_query(query)
-        results = self.hybrid_search(search_query, k=7)
+        # Arama, istenirse LLM'in duzelttigi soruyla yapilir; cevap istemi kullanicinin sorusuyla kalir.
+        retrieval_query = search_query
+        if settings.QUERY_REWRITE:
+            retrieval_query = self._build_search_query(self._rewrite_for_search(query))
+        results = self.hybrid_search(retrieval_query, k=7)
         answer = self._finalize_answer(self.generate_response(search_query, results))
         source_context = self.last_answer_context or results
         sources = self._format_sources(source_context, answer, search_query)

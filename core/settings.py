@@ -92,5 +92,9 @@ LLM_TIMEOUT_SECONDS = _number("CHATBOT_LLM_TIMEOUT", 300)
 # Dusuk donanimda kapatilabilir: daha hizli, hit@5 ~8 puan dusuk.
 ENABLE_RERANKER = _flag("CHATBOT_ENABLE_RERANKER", True)
 
+# Aramadan once soruyu LLM ile duzgun Turkceye cevirir (gundelik dil, yazim hatasi). Her soruda +1 LLM cagrisi.
+# Varsayilan kapali: Katman 3 olcumunde etkisi gorulunce acilacak.
+QUERY_REWRITE = _flag("CHATBOT_QUERY_REWRITE", False)
+
 # --- API ---
 CORS_ORIGINS = _items("CHATBOT_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
