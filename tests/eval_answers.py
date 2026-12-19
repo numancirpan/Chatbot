@@ -16,16 +16,15 @@ import sys
 import time
 from pathlib import Path
 
-import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from core.chatbot import NO_ANSWER_TEXT, SCOPE_CLARIFICATION_TEXT, RAGChatbot, normalize_text  # noqa: E402
+from core.chatbot import LLM_UNAVAILABLE_TEXT, NO_ANSWER_TEXT, SCOPE_CLARIFICATION_TEXT, RAGChatbot, normalize_text  # noqa: E402
 from core import settings  # noqa: E402
+from core.llm import LLMError, get_provider  # noqa: E402
 from tests.test_retrieval import load_cases  # noqa: E402
 
-OLLAMA_CHAT_URL = f"{settings.OLLAMA_BASE_URL}/api/chat"
 FORBIDDEN = ["saygilarimla", "saygilarimizla", "according", "please", "however"]
 
 JUDGE_PROMPT = """Bir universite chatbot cevabini denetliyorsun. Yalnizca asagidaki KANITLARA bak.
@@ -74,6 +73,9 @@ def deterministic_flags(answer: str) -> list:
     # Bolume gore degisen konularda geri soru sormak hata degil; ayri sayilir.
     if normalize_text(SCOPE_CLARIFICATION_TEXT)[:40] in normalized:
         flags.append("clarification")
+    # LLM'e ulasilamadan donen cevap model hatasi degil, olcum hatasidir; ayri gorunsun.
+    if normalize_text(LLM_UNAVAILABLE_TEXT)[:40] in normalized:
+        flags.append("llm_unavailable")
     if len(normalized) < 30:
         flags.append("too_short")
     flags += [f"forbidden:{term}" for term in FORBIDDEN if term in normalized]
@@ -94,20 +96,12 @@ def judge(model: str, row: dict) -> dict:
         evidence=row["evidence"],
         answer=row["answer"],
     )
-    payload = {
-        "model": model,
-        "messages": [{"role": "user", "content": prompt}],
-        "format": JUDGE_SCHEMA,
-        "stream": False,
-        "think": False,
-        # Ollama varsayilani 4096 token; uzun kanitta istem kesiliyor ve JSON yarida kaliyordu.
-        "options": {"temperature": 0, "num_ctx": settings.JUDGE_NUM_CTX},
-    }
-    response = requests.post(OLLAMA_CHAT_URL, json=payload, timeout=600)
-    response.raise_for_status()
+    # Ollama varsayilani 4096 token; uzun kanitta istem kesiliyor ve JSON yarida kaliyordu.
+    options = {"temperature": 0, "num_ctx": settings.JUDGE_NUM_CTX}
     try:
-        return json.loads(response.json()["message"]["content"])
-    except json.JSONDecodeError as exc:
+        raw = get_provider().generate_json(model, prompt, JUDGE_SCHEMA, options=options, timeout=600, chat=True)
+        return json.loads(raw)
+    except (LLMError, json.JSONDecodeError) as exc:
         # Tek bozuk karar tum kosuyu dusurmesin; dogrulanmamis sayilir.
         return {"grounded": False, "answers_question": False, "behavior_ok": False, "unsupported": [], "judge_error": str(exc)}
 
@@ -174,7 +168,7 @@ def main() -> int:
     out.write_text(json.dumps({"summary": "hakem bekleniyor", "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Hakem yuklenmeden once cevap modeli bosaltilir; ikisi birlikte 31 GB RAM'i asabiliyor.
-    requests.post(f"{settings.OLLAMA_BASE_URL}/api/generate", json={"model": bot.model_name, "keep_alive": 0}, timeout=60)
+    get_provider().unload(bot.model_name)
     for n, row in enumerate(rows, 1):
         row.update(judge(args.judge_model, row))
         row["double_verified"] = is_double_verified(row)

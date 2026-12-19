@@ -71,3 +71,17 @@ def test_too_long_session_id_is_rejected(client):
 def test_too_short_query_is_rejected(client):
     http, _ = client
     assert http.post("/chat", json={"query": "a"}).status_code == 422
+
+
+def test_llm_down_returns_sources_instead_of_500(no_models, llm_down, monkeypatch):
+    import api
+    from core.chatbot import LLM_UNAVAILABLE_TEXT
+
+    monkeypatch.setattr(api, "_engine", None)
+    monkeypatch.setattr(api, "_sessions", type(api._sessions)())
+    response = TestClient(api.app).post("/chat", json={"query": "Yaz okulunda en fazla kaç AKTS ders alınabilir?", "session_id": "A"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert LLM_UNAVAILABLE_TEXT in body["cevap"]
+    assert body["kaynaklar"], "LLM kapaliyken de ilgili kaynaklar listelenmeli"
