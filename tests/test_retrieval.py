@@ -8,10 +8,15 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from core.chatbot import RAGChatbot  # noqa: E402
+
+# Bu dosyadaki testler gercek modelleri ve ChromaDB'yi kullanir; hizli kosuda atlanir.
+pytestmark = pytest.mark.models
 
 K = 5
 # Esikler olculen mevcut degerin biraz altinda tutulur; dusus = regresyon.
