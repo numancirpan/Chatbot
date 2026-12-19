@@ -62,21 +62,17 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .hf-cache
-          key: hf-${{ hashFiles('core/chatbot.py') }}
+          key: hf-${{ hashFiles('core/retrieval.py') }}
           restore-keys: hf-
       - name: Modelleri indir
         # Kod modelleri local_files_only=True ile yukler; once indirilmeleri gerekir.
         run: |
           python - <<'PY'
-          import re
-          from pathlib import Path
           from sentence_transformers import CrossEncoder, SentenceTransformer
-          src = Path("core/chatbot.py").read_text(encoding="utf-8")
-          emb = re.search(r'EMBEDDING_MODEL_NAME = "([^"]+)"', src).group(1)
-          rr = re.search(r'RERANKER_MODEL_NAME = "([^"]+)"', src).group(1)
-          SentenceTransformer(emb)
-          CrossEncoder(rr)
-          print("modeller hazir:", emb, rr)
+          from core.retrieval import EMBEDDING_MODEL_NAME, RERANKER_MODEL_NAME
+          SentenceTransformer(EMBEDDING_MODEL_NAME)
+          CrossEncoder(RERANKER_MODEL_NAME)
+          print("modeller hazir:", EMBEDDING_MODEL_NAME, RERANKER_MODEL_NAME)
           PY
 
       - name: ChromaDB onbellegi
@@ -84,7 +80,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: db/chroma_db
-          key: chroma-${{ hashFiles('data/chunks.json', 'pipeline/create_vector_db.py', 'core/chatbot.py') }}
+          key: chroma-${{ hashFiles('data/chunks.json', 'pipeline/create_vector_db.py', 'core/retrieval.py', 'core/sources.py') }}
       - name: ChromaDB olustur
         if: steps.chroma-cache.outputs.cache-hit != 'true'
         run: python pipeline/create_vector_db.py --rebuild
