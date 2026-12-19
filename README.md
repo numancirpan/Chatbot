@@ -50,6 +50,27 @@ ollama pull gemma3:12b        # yalnizca Katman 2/3 hakemi icin
 Dusuk donanimda daha kucuk modelle: `$env:CHATBOT_MODEL="qwen2.5:7b"` (daha hizli, daha cok
 kanitla celisen cevap; olcumler `CHECKPOINT.md`).
 
+### Ayarlar (`.env`)
+
+Makineye göre değişen her şey `core/settings.py` üzerinden okunur. Örnek dosyayı kopyalayıp
+değerleri değiştir:
+
+```bash
+cp .env.example .env    # Windows: copy .env.example .env
+```
+
+| Değişken | Varsayılan | Ne işe yarar |
+| --- | --- | --- |
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama sunucusunun adresi |
+| `CHATBOT_MODEL` | boş (kurulu ilk tercih) | Cevap modeli, ör. `qwen3:14b` |
+| `CHATBOT_JUDGE_MODEL` | `qwen3.6:35b-a3b` | Katman 2/3 hakem modeli |
+| `CHATBOT_ANSWER_NUM_CTX` / `CHATBOT_JUDGE_NUM_CTX` | `8192` / `16384` | Ollama bağlam uzunluğu |
+| `CHATBOT_LLM_TIMEOUT` | `300` | LLM isteği zaman aşımı (saniye) |
+| `CHATBOT_ENABLE_RERANKER` | `1` | `0` = reranker kapalı (hızlı, daha az isabetli) |
+| `CHATBOT_CORS_ORIGINS` | `http://localhost:5173,...` | React arayüzünün adresleri |
+
+Ortam değişkeni tanımlıysa `.env`'deki değerin önüne geçer. `.env` Git'e girmez.
+
 ### 3. Veri Pipeline'ını Çalıştır (sadece ilk kez)
 ```bash
 # Siteyi tara

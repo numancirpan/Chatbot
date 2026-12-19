@@ -1,0 +1,89 @@
+"""Projenin tek ayar noktasi.
+
+Her deger su siraya gore okunur:
+  1. Ortam degiskeni (or. PowerShell'de `$env:CHATBOT_MODEL="qwen3:14b"`)
+  2. Proje kokundeki `.env` dosyasi (ornek: `.env.example`)
+  3. Asagidaki varsayilan
+
+Boylece makineye gore ayar degistirmek icin kod degismez; `.env` Git'e girmez.
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[1]
+ENV_FILE = ROOT_DIR / ".env"
+
+_TRUE = {"1", "true", "yes", "evet", "on"}
+_FALSE = {"0", "false", "no", "hayir", "off"}
+
+
+def load_env_file(path: Path) -> dict[str, str]:
+    """KEY=VALUE satirlarini okur. Bos satir ve # ile baslayan yorumlar atlanir.
+
+    Ortamda zaten tanimli olan degiskenlere dokunmaz: ortam degiskeni .env'den
+    once gelir. Kucuk tutmak icin python-dotenv yerine bu yeterli.
+    """
+    loaded: dict[str, str] = {}
+    if not path.exists():
+        return loaded
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+            value = value[1:-1]
+        if key and key not in os.environ:
+            os.environ[key] = value
+            loaded[key] = value
+    return loaded
+
+
+def _text(name: str, default: str) -> str:
+    return os.getenv(name, default).strip()
+
+
+def _flag(name: str, default: bool) -> bool:
+    value = os.getenv(name, "").strip().lower()
+    if value in _TRUE:
+        return True
+    if value in _FALSE:
+        return False
+    return default
+
+
+def _number(name: str, default: int) -> int:
+    value = os.getenv(name, "").strip()
+    try:
+        return int(value) if value else default
+    except ValueError:
+        return default
+
+
+def _items(name: str, default: str) -> list[str]:
+    return [item.strip() for item in _text(name, default).split(",") if item.strip()]
+
+
+load_env_file(ENV_FILE)
+
+# --- LLM (Ollama) ---
+OLLAMA_BASE_URL = _text("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+# Bos birakilirsa core/chatbot.py PREFERRED_MODELS icinden kurulu ilk modeli secer.
+ANSWER_MODEL = _text("CHATBOT_MODEL", "")
+JUDGE_MODEL = _text("CHATBOT_JUDGE_MODEL", "qwen3.6:35b-a3b")
+# Ollama'nin varsayilan baglami 4096 token; uzun kanitta istem kesiliyordu (CHECKPOINT.md).
+ANSWER_NUM_CTX = _number("CHATBOT_ANSWER_NUM_CTX", 8192)
+JUDGE_NUM_CTX = _number("CHATBOT_JUDGE_NUM_CTX", 16384)
+LLM_TIMEOUT_SECONDS = _number("CHATBOT_LLM_TIMEOUT", 300)
+
+# --- Arama ---
+# Dusuk donanimda kapatilabilir: daha hizli, hit@5 ~8 puan dusuk.
+ENABLE_RERANKER = _flag("CHATBOT_ENABLE_RERANKER", True)
+
+# --- API ---
+CORS_ORIGINS = _items("CHATBOT_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")

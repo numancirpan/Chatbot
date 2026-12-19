@@ -22,9 +22,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from core.chatbot import NO_ANSWER_TEXT, SCOPE_CLARIFICATION_TEXT, RAGChatbot, normalize_text  # noqa: E402
+from core import settings  # noqa: E402
 from tests.test_retrieval import load_cases  # noqa: E402
 
-OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
+OLLAMA_CHAT_URL = f"{settings.OLLAMA_BASE_URL}/api/chat"
 FORBIDDEN = ["saygilarimla", "saygilarimizla", "according", "please", "however"]
 
 JUDGE_PROMPT = """Bir universite chatbot cevabini denetliyorsun. Yalnizca asagidaki KANITLARA bak.
@@ -100,7 +101,7 @@ def judge(model: str, row: dict) -> dict:
         "stream": False,
         "think": False,
         # Ollama varsayilani 4096 token; uzun kanitta istem kesiliyor ve JSON yarida kaliyordu.
-        "options": {"temperature": 0, "num_ctx": 16384},
+        "options": {"temperature": 0, "num_ctx": settings.JUDGE_NUM_CTX},
     }
     response = requests.post(OLLAMA_CHAT_URL, json=payload, timeout=600)
     response.raise_for_status()
@@ -115,7 +116,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0)
     # gemma3:12b denendi: yanlis sayi/tarihleri kaciriyor (5 anlasmazliktan 3'unde qwen3.6 hakli, CHECKPOINT.md).
-    parser.add_argument("--judge-model", default="qwen3.6:35b-a3b")
+    parser.add_argument("--judge-model", default=settings.JUDGE_MODEL)
     parser.add_argument("--cases", help="Katman 3 dosyasi (turns/behavior bicimi); verilmezse golden set")
     args = parser.parse_args()
 
@@ -173,7 +174,7 @@ def main() -> int:
     out.write_text(json.dumps({"summary": "hakem bekleniyor", "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Hakem yuklenmeden once cevap modeli bosaltilir; ikisi birlikte 31 GB RAM'i asabiliyor.
-    requests.post("http://localhost:11434/api/generate", json={"model": bot.model_name, "keep_alive": 0}, timeout=60)
+    requests.post(f"{settings.OLLAMA_BASE_URL}/api/generate", json={"model": bot.model_name, "keep_alive": 0}, timeout=60)
     for n, row in enumerate(rows, 1):
         row.update(judge(args.judge_model, row))
         row["double_verified"] = is_double_verified(row)
