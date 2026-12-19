@@ -131,6 +131,9 @@ Dusuk donanimda kapatmak icin: `$env:CHATBOT_ENABLE_RERANKER=0` (daha hizli, hit
 ### Testler
 
 ```bash
+# Birim testleri — model, ChromaDB ve Ollama gerekmez (~10 sn)
+python -m pytest -m "not models" -q
+
 # Katman 1 — arama, Ollama gerekmez
 $env:CHATBOT_ENABLE_RERANKER=0; python -m pytest tests -q   # hizli mod, ~25 sn
 python -m pytest tests -q                                    # tam mod (uretim yolu), ~7 dk
