@@ -8,19 +8,21 @@ import unicodedata
 from collections import Counter
 from typing import Any, Dict, List, Optional, Set
 
-import requests
 from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.messages import AIMessage, HumanMessage
 from rank_bm25 import BM25Okapi
 
 from core import settings
+from core.llm import LLMError, get_provider
 
 
-OLLAMA_URL = f"{settings.OLLAMA_BASE_URL}/api/generate"
-OLLAMA_TAGS_URL = f"{settings.OLLAMA_BASE_URL}/api/tags"
 # Ilk kurulu olan kullanilir; qwen2.5:7b alintisiyla celisen cevaplar uretebiliyordu (CHECKPOINT.md).
 PREFERRED_MODELS = ["qwen3.6:35b-a3b", "qwen2.5:7b"]
 MODEL_OVERRIDE = settings.ANSWER_MODEL
+LLM_UNAVAILABLE_TEXT = (
+    "Şu anda cevap üreten dil modeline ulaşılamıyor. "
+    "Sorunuzla en ilgili resmi kaynaklar aşağıda listelenmiştir."
+)
 NO_ANSWER_TEXT = (
     "Bu konuda resmi belgelerde bilgiye ulaşılamadım. "
     "Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
@@ -1490,26 +1492,20 @@ class RAGChatbot:
     def _resolve_model_name(self) -> str:
         if MODEL_OVERRIDE:
             return MODEL_OVERRIDE
-        try:
-            response = requests.get(OLLAMA_TAGS_URL, timeout=5)
-            response.raise_for_status()
-            models = response.json().get("models", [])
-            available = {item.get("name", "") for item in models}
-            for preferred in PREFERRED_MODELS:
-                if preferred in available:
-                    return preferred
-        except Exception:
-            pass
+        available = set(get_provider().list_models())
+        for preferred in PREFERRED_MODELS:
+            if preferred in available:
+                return preferred
         return PREFERRED_MODELS[-1]
 
     def _ollama_kontrol(self):
-        try:
-            requests.get(settings.OLLAMA_BASE_URL, timeout=0.5)
-            print(f"Ollama calisiyor (model: {self.model_name})")
-        except requests.exceptions.ConnectionError:
-            print("Ollama bulunamadi! 'ollama serve' komutunu calistirin.")
-        except requests.exceptions.Timeout:
-            print("Ollama kontrolu zaman asimina ugradi, islem devam ediyor.")
+        provider = get_provider()
+        if provider.is_available():
+            print(f"LLM hazir ({provider.name}, model: {self.model_name})")
+        elif provider.name == "ollama":
+            print("Ollama bulunamadi! 'ollama serve' komutunu calistirin. Cevaplar yalnizca kaynak listesiyle donecek.")
+        else:
+            print(f"LLM saglayicisina ({provider.name}) ulasilamadi.")
 
 
     def hybrid_search(self, query: str, k: int = 5, pool: int = 40) -> List[Dict]:
@@ -2101,23 +2097,19 @@ KANITLAR:
 
 Öğrenci Sorusu: {query}"""
 
-        payload = {
-            "model": self.model_name,
-            "prompt": prompt,
-            "stream": False,
-            "format": ANSWER_SCHEMA,
-            "think": False,
-            "options": {
-                "temperature": 0.05,
-                "num_ctx": settings.ANSWER_NUM_CTX,  # varsayilan 4096; cok turlu sohbette istem kesilmesin
-                "repeat_penalty": 1.2,
-                "stop": ["Öğrenci Sorusu:", "Resmi Belgeler:"],
-            },
+        options = {
+            "temperature": 0.05,
+            "num_ctx": settings.ANSWER_NUM_CTX,  # varsayilan 4096; cok turlu sohbette istem kesilmesin
+            "repeat_penalty": 1.2,
+            "stop": ["Öğrenci Sorusu:", "Resmi Belgeler:"],
         }
-
-        response = requests.post(OLLAMA_URL, json=payload, timeout=settings.LLM_TIMEOUT_SECONDS)
-        response.raise_for_status()
-        answer = extract_final_answer(response.json()["response"])
+        try:
+            raw = get_provider().generate_json(self.model_name, prompt, ANSWER_SCHEMA, options=options)
+        except LLMError as exc:
+            # LLM kapaliysa API 500 vermez: kanit secildigi icin ilgili kaynaklar yine gosterilir.
+            print(f"UYARI: {exc}")
+            return f"Sayın öğrencimiz,\n{LLM_UNAVAILABLE_TEXT}"
+        answer = extract_final_answer(raw)
 
         english_markers = [
             "According",

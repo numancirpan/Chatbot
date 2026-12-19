@@ -71,7 +71,14 @@ def _items(name: str, default: str) -> list[str]:
 
 load_env_file(ENV_FILE)
 
-# --- LLM (Ollama) ---
+# --- LLM ---
+# ollama (varsayilan, yerel) | openai (OpenAI uyumlu servis) | stub (sahte, testler icin)
+LLM_PROVIDER = _text("LLM_PROVIDER", "ollama").lower()
+# Yalnizca LLM_PROVIDER=openai icin: servisin adresi (or. https://.../v1) ve anahtari
+LLM_API_BASE_URL = _text("LLM_API_BASE_URL", "")
+LLM_API_KEY = _text("LLM_API_KEY", "")
+
+# --- Ollama ---
 OLLAMA_BASE_URL = _text("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 # Bos birakilirsa core/chatbot.py PREFERRED_MODELS icinden kurulu ilk modeli secer.
 ANSWER_MODEL = _text("CHATBOT_MODEL", "")

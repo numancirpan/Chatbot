@@ -65,6 +65,8 @@ cp .env.example .env    # Windows: copy .env.example .env
 
 | Değişken | Varsayılan | Ne işe yarar |
 | --- | --- | --- |
+| `LLM_PROVIDER` | `ollama` | `ollama` (yerel), `openai` (OpenAI uyumlu servis) ya da `stub` (sahte, testler için) |
+| `LLM_API_BASE_URL` / `LLM_API_KEY` | boş | Yalnızca `LLM_PROVIDER=openai` için servis adresi ve anahtarı |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama sunucusunun adresi |
 | `CHATBOT_MODEL` | boş (kurulu ilk tercih) | Cevap modeli, ör. `qwen3:14b` |
 | `CHATBOT_JUDGE_MODEL` | `qwen3.6:35b-a3b` | Katman 2/3 hakem modeli |
@@ -74,6 +76,10 @@ cp .env.example .env    # Windows: copy .env.example .env
 | `CHATBOT_CORS_ORIGINS` | `http://localhost:5173,...` | React arayüzünün adresleri |
 
 Ortam değişkeni tanımlıysa `.env`'deki değerin önüne geçer. `.env` Git'e girmez.
+
+LLM'e ulaşılamazsa (ör. Ollama kapalı) API hata vermez: cevap yerine "dil modeline
+ulaşılamıyor" notu ve soruyla en ilgili resmi kaynaklar döner. Katman 2/3 ölçümünde bu
+cevaplar `llm_unavailable` olarak işaretlenir.
 
 ### 3. Veri Pipeline'ını Çalıştır (sadece ilk kez)
 ```bash

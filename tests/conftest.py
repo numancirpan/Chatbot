@@ -16,33 +16,54 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 
-class FakeOllamaResponse:
-    """Ollama'nin /api/generate cevabini taklit eder: alinti-once JSON bicimi."""
+class RecordingProvider:
+    """Ollama yerine gecen sahte LLM: sabit alinti-once JSON doner, istemleri kaydeder."""
 
-    def __init__(self, payload: dict):
-        self._payload = payload
+    name = "fake"
 
-    def raise_for_status(self):
+    def __init__(self, answer: dict | None = None, error: Exception | None = None):
+        self.answer = answer or {
+            "alinti": ["Test kanit cumlesi. [Kaynak 1]"],
+            "cevap": "Sayın öğrencimiz, bu bir test cevabıdır [Kaynak 1].",
+        }
+        self.error = error
+        self.calls = []
+
+    def generate_json(self, model, prompt, schema, *, options=None, timeout=None, chat=False):
+        self.calls.append({"model": model, "prompt": prompt, "options": options or {}, "chat": chat})
+        if self.error:
+            raise self.error
+        return json.dumps(self.answer, ensure_ascii=False)
+
+    def list_models(self):
+        return []
+
+    def is_available(self):
+        return self.error is None
+
+    def unload(self, model):
         return None
-
-    def json(self):
-        return {"response": json.dumps(self._payload, ensure_ascii=False)}
 
 
 @pytest.fixture
 def fake_llm(monkeypatch):
-    """core.chatbot'un Ollama cagrilarini yakalar; gonderilen istemleri listeler."""
+    """core.chatbot'un LLM cagrilarini sahte saglayiciya yonlendirir; gonderilen istemleri listeler."""
     import core.chatbot as chatbot
 
-    calls = []
-    answer = {"alinti": ["Test kanit cumlesi. [Kaynak 1]"], "cevap": "Sayın öğrencimiz, bu bir test cevabıdır [Kaynak 1]."}
+    provider = RecordingProvider()
+    monkeypatch.setattr(chatbot, "get_provider", lambda: provider)
+    return provider.calls
 
-    def fake_post(url, *args, **kwargs):
-        calls.append(kwargs.get("json", {}))
-        return FakeOllamaResponse(answer)
 
-    monkeypatch.setattr(chatbot.requests, "post", fake_post)
-    return calls
+@pytest.fixture
+def llm_down(monkeypatch):
+    """LLM'e hic ulasilamiyormus gibi davranir (Ollama kapali)."""
+    import core.chatbot as chatbot
+    from core.llm import LLMError
+
+    provider = RecordingProvider(error=LLMError("baglanti reddedildi"))
+    monkeypatch.setattr(chatbot, "get_provider", lambda: provider)
+    return provider
 
 
 @pytest.fixture
