@@ -1,0 +1,45 @@
+# Tek komutla API + arayuz:   docker compose up --build
+# Arayuz: http://localhost:5173   API: http://localhost:8000/docs
+#
+# LLM varsayilan olarak senin bilgisayarindaki Ollama'dir (ollama serve).
+# Ollama'yi da konteynerde calistirmak icin:  docker compose --profile ollama up --build
+# ve .env'de OLLAMA_BASE_URL=http://ollama:11434 yaz.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  ollama:

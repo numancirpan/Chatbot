@@ -1,0 +1,103 @@
+# Her PR'da ve main'e her gonderimde calisir.
+# 1) unit: model ve Ollama olmadan birim testleri (saniyeler)
+# 2) retrieval: gercek e5 + ChromaDB ile Katman 1 arama olcumu (hit@5); rakamlar ozet sayfasina yazilir
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      reranker:
+        description: "Reranker acik tam mod da calissin mi? (yavas, ~10+ dk)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  HF_HOME: ${{ github.workspace }}/.hf-cache
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Bagimliliklari kur
+        # GPU olmayan runner'da 2 GB'lik CUDA torch yerine kucuk CPU surumu
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+      - name: Birim testleri (modelsiz)
+        run: python -m pytest -m "not models" -q
+
+  retrieval:
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Bagimliliklari kur
+        # GPU olmayan runner'da 2 GB'lik CUDA torch yerine kucuk CPU surumu
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+
+      - name: Model onbellegi
+        uses: actions/cache@v4
+        with:
+          path: .hf-cache
+          key: hf-${{ hashFiles('core/retrieval.py') }}
+          restore-keys: hf-
+      - name: Modelleri indir
+        # Kod modelleri local_files_only=True ile yukler; once indirilmeleri gerekir.
+        run: |
+          python - <<'PY'
+          from sentence_transformers import CrossEncoder, SentenceTransformer
+          from core.retrieval import EMBEDDING_MODEL_NAME, RERANKER_MODEL_NAME
+          SentenceTransformer(EMBEDDING_MODEL_NAME)
+          CrossEncoder(RERANKER_MODEL_NAME)
+          print("modeller hazir:", EMBEDDING_MODEL_NAME, RERANKER_MODEL_NAME)
+          PY
+
+      - name: ChromaDB onbellegi
+        id: chroma-cache
+        uses: actions/cache@v4
+        with:
+          path: db/chroma_db
+          key: chroma-${{ hashFiles('data/chunks.json', 'pipeline/create_vector_db.py', 'core/retrieval.py', 'core/sources.py') }}
+      - name: ChromaDB olustur
+        if: steps.chroma-cache.outputs.cache-hit != 'true'
+        run: python pipeline/create_vector_db.py --rebuild
+
+      - name: Katman 1 - hizli mod (reranker kapali)
+        env:
+          CHATBOT_ENABLE_RERANKER: "0"
+          RETRIEVAL_REPORT_TITLE: "Katman 1 - hizli mod (reranker kapali)"
+        run: |
+          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
+          cat "$GITHUB_STEP_SUMMARY"
+
+      - name: Katman 1 - tam mod (reranker acik)
+        if: github.event_name == 'push' || inputs.reranker
+        env:
+          CHATBOT_ENABLE_RERANKER: "1"
+          RETRIEVAL_REPORT_TITLE: "Katman 1 - tam mod (reranker acik)"
+        run: |
+          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
+          cat "$GITHUB_STEP_SUMMARY"

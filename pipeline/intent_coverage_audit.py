@@ -14,7 +14,6 @@ if str(ROOT_DIR) not in sys.path:
 
 from core.chatbot import (  # noqa: E402
     build_casual_response,
-    build_intent_query_expansions,
     infer_query_topic,
     intent_candidate_markers,
     normalize_text,
@@ -29,7 +28,6 @@ INTENT_CASES: List[Dict] = [
             "Staj kaç gün?",
             "Bilgisayar mühendisliği zorunlu staj kaç gün?",
         ],
-        "required_expansion_any": ["25 is gunu", "zorunlu staj", "staj suresi"],
         "required_marker_any": ["25 is gunu", "bm399"],
     },
     {
@@ -39,7 +37,6 @@ INTENT_CASES: List[Dict] = [
             "Stajımı zamanında teslim etmezsem bilgisayar mühendisliği için süreç nasıl işler?",
             "Staj raporu SBS'ye ne zaman yüklenmeli?",
         ],
-        "required_expansion_any": ["staj raporu", "sbs", "30 gun", "gec teslim"],
         "required_marker_any": ["staj raporu", "sbs", "30 gun"],
     },
     {
@@ -49,7 +46,6 @@ INTENT_CASES: List[Dict] = [
             "Bilgisayar mühendisliği için staj sigortasını kim yapıyor?",
             "Zorunlu staj dışında gönüllü staj yaparsam sigortamı okul yapar mı?",
         ],
-        "required_expansion_any": ["sigorta", "zorunlu staj", "gonullu staj"],
         "required_marker_any": ["sigorta", "zorunlu staj"],
     },
     {
@@ -59,7 +55,6 @@ INTENT_CASES: List[Dict] = [
             "2025-2026 bahar döneminde ders kaydımı ne zaman yapmalıyım ve ekle-sil haftası hangi tarihlerde?",
             "Ders kaydı ne zaman başlıyor?",
         ],
-        "required_expansion_any": ["ders kaydi", "kayit yenileme", "akademik takvim", "ekle sil"],
         "required_marker_any": ["ders kaydi", "kayit yenileme", "ekle sil"],
     },
     {
@@ -69,7 +64,6 @@ INTENT_CASES: List[Dict] = [
             "Ders kaydımı yaptım ama danışman onayı verilmeden ekle-sil haftası bitti. Kaydım geçerli sayılır mı?",
             "Danışman onayı olmadan ders kaydım tamamlanır mı?",
         ],
-        "required_expansion_any": ["danisman onayi", "ders kaydi", "kayit yenileme"],
         "required_marker_any": ["danisman onay", "ders kaydi"],
     },
     {
@@ -79,7 +73,6 @@ INTENT_CASES: List[Dict] = [
             "Mazeret sınavına başvururken raporumu 3 iş günü içinde veremedim; yine de sınava girme hakkım olur mu?",
             "Mazeret sınavı için kaç gün içinde başvuru yapılmalı?",
         ],
-        "required_expansion_any": ["mazeret sinavi", "3 is gunu", "rapor"],
         "required_marker_any": ["mazeret sinavi", "3 gun"],
     },
     {
@@ -89,7 +82,6 @@ INTENT_CASES: List[Dict] = [
             "İlk kez aldığım bir uygulamalı derste devam zorunluluğu kaçtır ve raporlu olduğum günler devamsızlıktan sayılır mı?",
             "Uygulamalı derslerde devam zorunluluğu kaçtır?",
         ],
-        "required_expansion_any": ["devam zorunlulugu", "yuzde 70", "yuzde 80", "raporlu"],
         "required_marker_any": ["devam zorunlulugu", "raporlu", "80"],
     },
     {
@@ -99,7 +91,6 @@ INTENT_CASES: List[Dict] = [
             "Yaz okulunda başka üniversiteden aldığım dersi saydırmak istiyorum; ders içerikleri benziyor ama AKTS farklıysa ne olur?",
             "Başka üniversiteden alacağım yaz okulu dersinin sayılması için hangi şartlar gerekir?",
         ],
-        "required_expansion_any": ["baska universite", "esdeger", "akts", "bolum baskanligi"],
         "required_marker_any": ["baska universite", "esdeger"],
     },
     {
@@ -109,7 +100,6 @@ INTENT_CASES: List[Dict] = [
             "Mezuniyet için tüm derslerimi geçtim ama zorunlu stajım eksik. Geçici mezuniyet belgesi alabilir miyim?",
             "Bilgisayar mühendisliği öğrencisi mezuniyet için staj eksikse diplomasını alabilir mi?",
         ],
-        "required_expansion_any": ["mezuniyet", "diploma", "staj", "akademik yukumluluk"],
         "required_marker_any": ["mezuniyet", "diploma", "akademik yukumluluk"],
     },
     {
@@ -119,7 +109,6 @@ INTENT_CASES: List[Dict] = [
             "Bilgisayar mühendisliği öğrencisiyim; staj dersine daha önce hiç kayıtlanmadıysam tek/çift ders sınavına girebilir miyim?",
             "Tek ders sınavına girmek için stajımı tamamlamış olmam gerekir mi?",
         ],
-        "required_expansion_any": ["tek cift", "staj dersi", "yz"],
         "required_marker_any": ["tek", "cift", "yz"],
     },
     {
@@ -129,7 +118,6 @@ INTENT_CASES: List[Dict] = [
             "Öğrenci belgesi veya transkript almam gerekirse önce nereden almalıyım, e-Devlet belgesi yeterli olur mu?",
             "Transkript nereden alınır?",
         ],
-        "required_expansion_any": ["ogrenci belgesi", "transkript", "e devlet"],
         "required_marker_any": ["ogrenci belgesi", "transkript"],
     },
     {
@@ -139,7 +127,6 @@ INTENT_CASES: List[Dict] = [
             "Çift anadal başvurusu yapmak için genel not ortalamam kaç olmalı, ayrıca başarı sıralaması şartı var mı?",
             "ÇAP başvurusu için ortalama şartı nedir?",
         ],
-        "required_expansion_any": ["cift anadal", "cap", "not ortalamasi", "yuzde 20"],
         "required_marker_any": ["cift anadal", "yuzde 20"],
     },
     {
@@ -149,7 +136,6 @@ INTENT_CASES: List[Dict] = [
             "Yatay geçiş başvuruları ne zaman yapılır?",
             "Kurum içi yatay geçiş için takvimi nereden takip etmeliyim?",
         ],
-        "required_expansion_any": ["yatay gecis", "basvuru", "takvim"],
         "required_marker_any": ["yatay gecis", "basvuru"],
     },
     {
@@ -159,7 +145,6 @@ INTENT_CASES: List[Dict] = [
             "Disiplin cezası alan öğrenci bursunu kaybeder mi?",
             "Disiplin işlemleriyle ilgili mevzuata nereden ulaşabilirim?",
         ],
-        "required_expansion_any": ["disiplin", "burs", "yonetmelik"],
         "required_marker_any": ["disiplin", "burs"],
     },
     {
@@ -197,7 +182,6 @@ def marker_terms(marker_groups: List[List[str]]) -> List[str]:
 
 def audit_query(case: Dict, query: str) -> Dict:
     topic = infer_query_topic(query)
-    expansions = build_intent_query_expansions(query)
     markers = intent_candidate_markers(query)
     casual = build_casual_response(query)
 
@@ -210,20 +194,16 @@ def audit_query(case: Dict, query: str) -> Dict:
             errors.append("academic_query_marked_casual")
         if topic != case["topic"]:
             errors.append(f"topic_mismatch:{topic}")
-        if case.get("required_expansion_any") and not contains_any(expansions, case["required_expansion_any"]):
-            errors.append("required_expansion_missing")
         if case.get("required_marker_any") and not contains_any(marker_terms(markers), case["required_marker_any"]):
             errors.append("required_marker_missing")
 
     return {
         "query": query,
         "topic": topic,
-        "expansion_count": len(expansions),
         "marker_group_count": len(markers),
         "casual_response": bool(casual),
         "errors": errors,
         "passed": not errors,
-        "expansions": expansions,
         "marker_groups": markers,
     }
 
@@ -257,7 +237,7 @@ def to_markdown(report: Dict) -> str:
             lines.extend(
                 [
                     f"- {query_status}: {item['query']}",
-                    f"  Topic: {item['topic']} | Expansions: {item['expansion_count']} | Marker groups: {item['marker_group_count']} | Casual: {item['casual_response']} | Errors: {errors}",
+                    f"  Topic: {item['topic']} | Marker groups: {item['marker_group_count']} | Casual: {item['casual_response']} | Errors: {errors}",
                 ]
             )
         lines.append("")

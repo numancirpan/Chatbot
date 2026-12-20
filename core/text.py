@@ -1,0 +1,56 @@
+"""Metin araclari: Turkce karakter normallestirme, kelimelere bolme, bozuk kodlama onarimi."""
+
+import re
+import unicodedata
+from typing import List
+
+
+GREETING_PATTERN = re.compile(r"^\s*say[ıi]n\s+[öo][gğ]rencimiz\s*,?\s*", re.IGNORECASE)
+
+
+# LLM kurala ragmen kapanis ekliyor; satir sonundaki "Saygilarimla/Saygilarimizla" her bicimiyle silinir.
+CLOSING_PATTERN = re.compile(r"\s*sayg[ıi]lar[ıi]m(?:[ıi]z)?la\W*$", re.IGNORECASE)
+
+
+SENTENCE_SPLIT_PATTERN = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def normalize_text(text: str) -> str:
+    translation_table = str.maketrans(
+        {
+            "ç": "c",
+            "ğ": "g",
+            "ı": "i",
+            "İ": "i",
+            "ö": "o",
+            "ş": "s",
+            "ü": "u",
+            "Ç": "c",
+            "Ğ": "g",
+            "Ö": "o",
+            "Ş": "s",
+            "Ü": "u",
+        }
+    )
+    text = text.translate(translation_table).lower()
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def tokenize(text: str) -> List[str]:
+    return normalize_text(text).split()
+
+
+def repair_text_encoding(text: str) -> str:
+    repaired = text
+    suspicious_markers = ("Ã", "Ä", "Å", "Â")
+    for _ in range(3):
+        if not any(marker in repaired for marker in suspicious_markers):
+            break
+        try:
+            repaired = repaired.encode("latin1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            break
+    return repaired
