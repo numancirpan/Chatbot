@@ -64,7 +64,7 @@ Dil modeli sunucuda çalışmayacak; ücretsiz hiçbir barındırma Ollama'yı (
 3. Backend Render free (ya da Railway), ön yüz Cloudflare Pages. Kayıtlar ücretsiz bir Postgres'te (Neon ya da Supabase free).
 4. Kural: K1 hit@5 bugünkünden en fazla 1 puan düşebilir; düşerse yol B ya da C.
 
-**B. Oracle Always Free — SEÇİLDİ.** Docker Compose olduğu gibi çalışır; modeller değişmeden sığar. Kurulum: [docs/deploy/oracle.md](../deploy/oracle.md). Tek adres altında ön yüz + API, HTTPS Caddy ile (`<ip>.sslip.io`). Hesap açılışında ARM kapasitesi bulunamazsa geçici olarak yol A'ya dönülür.
+**B. Oracle Always Free — SEÇİLDİ.** Docker Compose olduğu gibi çalışır; modeller değişmeden sığar. Kurulum rehberi Claude dokümanında ("Chatbot Demo Yol Haritası", bölüm 8); Numan'ın isteğiyle repoya konmuyor. Tek adres altında ön yüz + API, HTTPS Caddy ile (`<ip>.sslip.io`). Hesap açılışında ARM kapasitesi bulunamazsa geçici olarak yol A'ya dönülür.
 
 Yol A (hafifletme) artık zorunlu değil; soğuk açılışı ve belleği azaltmak için Faz 4'te isteğe bağlı.
 
@@ -72,7 +72,7 @@ Yol A (hafifletme) artık zorunlu değil; soğuk açılışı ve belleği azaltm
 
 ### 3.4 Dil modeli (LLM) — karar: cevap Gemini, hakem qwen3.6 (20 Ara)
 
-Neden: Oracle'daki ARM işlemcide 7B bir model saniyede birkaç kelime üretir, demo için çok yavaş. Gemini ücretsiz, hızlı, çok dilli ve 7B/14B yerel modellerden güçlü. Hakem Numan'ın bilgisayarındaki qwen3.6 kalır: cevap modeli artık farklı aileden olduğu için "hakem ve model aynı aile" zayıflığı da kalkar. Resmi kapı ölçümleri hakemle Numan'ın bilgisayarında; cevaplar bulutta (GitHub Actions + Gemini) üretilip dosya olarak verilir. Bulutta günlük ölçüm için farklı aileden ücretsiz bir ikinci hakem, qwen3.6 ile uyumu ölçüldükten sonra eklenebilir. Anahtar adımları: [docs/deploy/gemini.md](../deploy/gemini.md).
+Neden: Oracle'daki ARM işlemcide 7B bir model saniyede birkaç kelime üretir, demo için çok yavaş. Gemini ücretsiz, hızlı, çok dilli ve 7B/14B yerel modellerden güçlü. Hakem Numan'ın bilgisayarındaki qwen3.6 kalır: cevap modeli artık farklı aileden olduğu için "hakem ve model aynı aile" zayıflığı da kalkar. Resmi kapı ölçümleri hakemle Numan'ın bilgisayarında; cevaplar bulutta (GitHub Actions + Gemini) üretilip dosya olarak verilir. Bulutta günlük ölçüm için farklı aileden ücretsiz bir ikinci hakem, qwen3.6 ile uyumu ölçüldükten sonra eklenebilir. Anahtar adımları Claude dokümanında (bölüm 8).
 
 
 - Kod hazır: `LLM_PROVIDER=openai` + `LLM_API_BASE_URL` + `LLM_API_KEY` her OpenAI uyumlu servisle çalışır.
@@ -109,8 +109,8 @@ Her iş ayrı PR, açıklamasında Önce/Sonra, dosya dosya ne değişti ve nas�
 ### Faz 0 · Kararlar ve hazırlık (21–22 Ara)
 - 0.1 Belge düzeni: ROADMAP, günlük plan, rapor (bu PR).
 - 0.2 Bellek ölçümü: bugünkü motor ve ONNX/int8 hali, GitHub Actions'ta (16 GB koşucu, model indirme orada açık).
-- 0.3 Barındırma kararı: **B, Oracle** (20 Ara). Hesap ve sunucu Numan'ın ([rehber](../deploy/oracle.md)).
-- 0.4 Gemini API anahtarı: Numan oluşturur; sunucuda `.env`, GitHub'da `GEMINI_API_KEY` sırrı ([rehber](../deploy/gemini.md)).
+- 0.3 Barındırma kararı: **B, Oracle** (20 Ara). Hesap ve sunucu Numan'ın (rehber Claude dokümanında).
+- 0.4 Gemini API anahtarı: Numan oluşturur; sunucuda `.env`, GitHub'da `GEMINI_API_KEY` sırrı (rehber Claude dokümanında).
 - 0.5 Geçmişteki commit'lerden Claude yazar/ortak yazar satırlarının kaldırılması (Numan istedi, zorla gönderim onayı bekliyor).
 - 0.6 Golden set ve koddaki ezber kalıntıları: ne kaldırılacağı Numan'la netleşecek (golden bir sınav setidir, uygulama okumaz).
 
@@ -119,7 +119,7 @@ Her iş ayrı PR, açıklamasında Önce/Sonra, dosya dosya ne değişti ve nas�
 - 1.2 Üretim dosyaları: `docker-compose.prod.yml`, Caddy (HTTPS, `/api` → FastAPI, `/` → React), `.env.production.example`, CORS.
 - 1.3 ARM (linux/arm64) imaj derlemesi CI'da.
 - 1.4 K2 cevaplarını bulutta üreten iş (Gemini + `GEMINI_API_KEY`), hakem Numan'ın bilgisayarında dosyadan okur.
-- 1.5 Oracle'a ilk dağıtım, uçtan uca deneme, rehbere "Uygulamayı başlat" bölümü.
+- 1.5 Oracle'a ilk dağıtım, uçtan uca deneme; Claude dokümanındaki rehbere "Uygulamayı başlat" bölümü.
 
 ### Faz 2 · Kalite: %48 → %80 (28 Ara – 10 Oca)
 - 2.1 K2/K3'ü canlı modelle ölç (başlangıç çizgisi). Hakemin nerede çalışacağı Numan'la netleşir.
@@ -168,7 +168,7 @@ Veri bakımı ve otomatik yenileme, diğer mühendislik bölümleri, tüm fakül
 - **09.00**: günlük plan `docs/plans/daily/<tarih>.md` yazılır ve uygulanır.
 - **Gün sonu**: rapor `docs/reports/<tarih>.md`: yapılanlar, ölçümler, açık PR'lar, ertesi gün, **yeni fikirler ve öneriler**.
 - Her iş ayrı PR. Numan akşam bakar ve birleştirir; itiraz yoksa ertesi gün devam edilir.
-- Plan ve raporlar ayrıca Claude dokümanında ("Chatbot Demo Yol Haritası") güncel tutulur.
+- Plan ve raporlar ayrıca Claude dokümanında ("Chatbot Demo Yol Haritası") güncel tutulur. Kurulum rehberleri (Oracle, Gemini) yalnız orada durur, repoya konmaz (Numan, 20 Ara).
 - Commit'ler Numan'ın adıyla ve GitHub noreply adresiyle atılır; Claude imzası eklenmez.
 - Silme, geçmişi yeniden yazma, para harcama ya da dışarıya gönderim Numan'ın onayı olmadan yapılmaz.
 
