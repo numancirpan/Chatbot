@@ -1,6 +1,6 @@
 # Yol Haritası: Demo Canlıya (Bilgisayar Mühendisliği)
 
-Sürüm 1 · 20 Aralık 2026 · Hedef tarih: **20 Ocak 2027**
+Sürüm 2 · 20 Aralık 2026 · Hedef tarih: **20 Ocak 2027**
 
 Bu dosya uzun plandır. Günlük kısa planlar `docs/plans/daily/YYYY-AA-GG.md`, gün sonu
 raporları `docs/reports/YYYY-AA-GG.md` altında durur. Eski planlar ve raporlar **silinmez**;
@@ -11,16 +11,16 @@ plan değişirse bu dosyaya yeni sürüm notu eklenir, eski hali git geçmişind
 | Konu | Karar (Numan, 20 Ara) |
 |---|---|
 | Ne çıkacak | Herkesin açıp kullanabileceği **demo**: yalnız Bilgisayar Mühendisliği verisi. İleride tüm mühendislik, sonra tüm fakülte. |
-| Barındırma | **Ücretsiz** servis. Üniversite sunucusu, demo kabul edilirse sonra. |
+| Barındırma | **Oracle Cloud Always Free** (ARM, 4 çekirdek, 24 GB). Kartla kimlik doğrulamayı Numan kabul etti (20 Ara). Üniversite sunucusu, demo kabul edilirse sonra. |
 | Bütçe | **0 TL.** Demo için para harcanmayacak. |
-| Dil modeli | Ücretsizse API (Gemini olabilir). Ücretliyse Ollama ile devam. |
+| Dil modeli | **Gemini API ücretsiz katman** (cevap). Verinin Google tarafından kullanılması sorun değil (20 Ara). Ollama yerelde hakem ve yedek. |
 | Alan adı | Şimdilik servisin kendi adresi. Üniversite adresi kabulden sonra. |
 | Kalite | Gerçek kullanıcı için **en az %80** (ölçümü 4. bölümde). |
 | Diller | Türkçe ve İngilizce. |
 | Yönetim paneli | Var: soru kayıtları, geri bildirim, istatistik. |
 | Veri bakımı | Canlıdan sonra konuşulacak (bu planın dışında). |
 | Ekip | Esra ve Ceren dahil değil. Demo danışman hocaya gösterilecek. |
-| Çalışma düzeni | Her sabah 09.00'da günlük plan çalışır; akşam Numan bakar, PR'ları birleştirir. İtiraz yoksa ertesi gün devam. |
+| Çalışma düzeni | **Her gün, hafta sonu dahil** 09.00'da günlük plan çalışır; akşam Numan bakar, PR'ları birleştirir. İtiraz yoksa ertesi gün devam. |
 
 ## 2. Bugünkü durum (main @ `21dc4f9`, 20 Ara)
 
@@ -56,7 +56,7 @@ Dil modeli sunucuda çalışmayacak; ücretsiz hiçbir barındırma Ollama'yı (
 | Google Cloud Run / Azure / e2-micro | 1 GB+ | **Evet** | — | Kart istediği için şimdilik dışarıda. |
 | Ön yüz (React) için: Cloudflare Pages / GitHub Pages / Vercel | statik | Hayır | Yok | Hepsi uygun. |
 
-### 3.3 Önerilen yol (21 Ara ölçümüyle kesinleşecek)
+### 3.3 Seçilen yol: B (Oracle), 20 Ara
 
 **A. Kartsız, hafifletilmiş backend (öneri):**
 1. Chunk vektörleri bir kez hesaplanıp dosyaya yazılır (1196 × 384 ≈ 1,8 MB). Sunucuda ChromaDB yerine numpy ile benzerlik.
@@ -64,11 +64,16 @@ Dil modeli sunucuda çalışmayacak; ücretsiz hiçbir barındırma Ollama'yı (
 3. Backend Render free (ya da Railway), ön yüz Cloudflare Pages. Kayıtlar ücretsiz bir Postgres'te (Neon ya da Supabase free).
 4. Kural: K1 hit@5 bugünkünden en fazla 1 puan düşebilir; düşerse yol B ya da C.
 
-**B. Oracle Always Free** (Numan kartla kimlik doğrulamayı kabul ederse): Docker Compose olduğu gibi çalışır, sorun yaşanmaz; hesap açılışında kapasite bulunamayabilir.
+**B. Oracle Always Free — SEÇİLDİ.** Docker Compose olduğu gibi çalışır; modeller değişmeden sığar. Kurulum: [docs/deploy/oracle.md](../deploy/oracle.md). Tek adres altında ön yüz + API, HTTPS Caddy ile (`<ip>.sslip.io`). Hesap açılışında ARM kapasitesi bulunamazsa geçici olarak yol A'ya dönülür.
+
+Yol A (hafifletme) artık zorunlu değil; soğuk açılışı ve belleği azaltmak için Faz 4'te isteğe bağlı.
 
 **C. Yedek: Streamlit Community Cloud**: modeller değişmeden sığar; React yerine Streamlit arayüzü ve yönetim sayfası.
 
-### 3.4 Dil modeli (LLM)
+### 3.4 Dil modeli (LLM) — karar: cevap Gemini, hakem qwen3.6 (20 Ara)
+
+Neden: Oracle'daki ARM işlemcide 7B bir model saniyede birkaç kelime üretir, demo için çok yavaş. Gemini ücretsiz, hızlı, çok dilli ve 7B/14B yerel modellerden güçlü. Hakem Numan'ın bilgisayarındaki qwen3.6 kalır: cevap modeli artık farklı aileden olduğu için "hakem ve model aynı aile" zayıflığı da kalkar. Resmi kapı ölçümleri hakemle Numan'ın bilgisayarında; cevaplar bulutta (GitHub Actions + Gemini) üretilip dosya olarak verilir. Bulutta günlük ölçüm için farklı aileden ücretsiz bir ikinci hakem, qwen3.6 ile uyumu ölçüldükten sonra eklenebilir. Anahtar adımları: [docs/deploy/gemini.md](../deploy/gemini.md).
+
 
 - Kod hazır: `LLM_PROVIDER=openai` + `LLM_API_BASE_URL` + `LLM_API_KEY` her OpenAI uyumlu servisle çalışır.
 - **Gemini API** (ücretsiz katman, OpenAI uyumlu adres var): kota model başına değişiyor ve günlük sınır var; ücretsiz katmanda gönderilen içerik Google ürünlerini geliştirmede kullanılabiliyor (KVKK metnine yazılacak). Kesin kotalar Numan'ın AI Studio panelinden okunacak.
@@ -104,15 +109,17 @@ Her iş ayrı PR, açıklamasında Önce/Sonra, dosya dosya ne değişti ve nas�
 ### Faz 0 · Kararlar ve hazırlık (21–22 Ara)
 - 0.1 Belge düzeni: ROADMAP, günlük plan, rapor (bu PR).
 - 0.2 Bellek ölçümü: bugünkü motor ve ONNX/int8 hali, GitHub Actions'ta (16 GB koşucu, model indirme orada açık).
-- 0.3 Barındırma kararı (yol A / B / C) — Numan.
-- 0.4 Ücretsiz API anahtarı: Gemini (AI Studio) ve/veya Groq — hesap ve anahtar Numan'ın; anahtar repoya değil, barındırma servisinin gizli değişkenine.
+- 0.3 Barındırma kararı: **B, Oracle** (20 Ara). Hesap ve sunucu Numan'ın ([rehber](../deploy/oracle.md)).
+- 0.4 Gemini API anahtarı: Numan oluşturur; sunucuda `.env`, GitHub'da `GEMINI_API_KEY` sırrı ([rehber](../deploy/gemini.md)).
+- 0.5 Geçmişteki commit'lerden Claude yazar/ortak yazar satırlarının kaldırılması (Numan istedi, zorla gönderim onayı bekliyor).
+- 0.6 Golden set ve koddaki ezber kalıntıları: ne kaldırılacağı Numan'la netleşecek (golden bir sınav setidir, uygulama okumaz).
 
-### Faz 1 · Hafif ve dağıtılabilir backend (22–28 Ara)
-- 1.1 Önceden hesaplanmış vektörler + numpy arama (`CHATBOT_VECTOR_BACKEND=numpy|chroma`), K1 aynı kalmalı.
-- 1.2 ONNX int8 embedding ve reranker, K1 farkı ≤ 1 puan.
-- 1.3 Üretim ayarları: `.env.production.example`, sağlık kontrolü, CORS canlı adrese.
-- 1.4 Gemini/Groq sağlayıcı ayarı + yedek sağlayıcı + kota dolunca davranış (birim testli).
-- 1.5 Deneme ortamına ilk dağıtım (backend + ön yüz), uçtan uca deneme.
+### Faz 1 · Oracle'a dağıtım (21–28 Ara)
+- 1.1 Gemini sağlayıcı: OpenAI uyumlu adresle JSON şemalı cevap, kota dolunca (429) bekleme/yedek davranışı, birim testli.
+- 1.2 Üretim dosyaları: `docker-compose.prod.yml`, Caddy (HTTPS, `/api` → FastAPI, `/` → React), `.env.production.example`, CORS.
+- 1.3 ARM (linux/arm64) imaj derlemesi CI'da.
+- 1.4 K2 cevaplarını bulutta üreten iş (Gemini + `GEMINI_API_KEY`), hakem Numan'ın bilgisayarında dosyadan okur.
+- 1.5 Oracle'a ilk dağıtım, uçtan uca deneme, rehbere "Uygulamayı başlat" bölümü.
 
 ### Faz 2 · Kalite: %48 → %80 (28 Ara – 10 Oca)
 - 2.1 K2/K3'ü canlı modelle ölç (başlangıç çizgisi). Hakemin nerede çalışacağı Numan'la netleşir.
@@ -167,3 +174,4 @@ Veri bakımı ve otomatik yenileme, diğer mühendislik bölümleri, tüm fakül
 
 ## Sürüm notları
 - v1 (20 Ara 2026): ilk sürüm.
+- v2 (20 Ara 2026): Numan'ın cevapları — barındırma Oracle (yol B), cevap modeli Gemini, hakem qwen3.6, %80 tanımı onaylandı, hafta sonu da çalışılır. Faz 1 Oracle dağıtımına göre yeniden yazıldı; hafifletme isteğe bağlı oldu.
