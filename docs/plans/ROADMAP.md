@@ -22,7 +22,7 @@ plan değişirse bu dosyaya yeni sürüm notu eklenir, eski hali git geçmişind
 | Ekip | Esra ve Ceren dahil değil. Demo danışman hocaya gösterilecek. |
 | Çalışma düzeni | Her sabah 09.00'da günlük plan çalışır; akşam Numan bakar, PR'ları birleştirir. İtiraz yoksa ertesi gün devam. |
 
-## 2. Bugünkü durum (main @ `0661abe`, 20 Ara)
+## 2. Bugünkü durum (main @ `21dc4f9`, 20 Ara)
 
 - Arama: BM25 + `intfloat/multilingual-e5-small` (RRF) + `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` reranker, ChromaDB, 1196 chunk.
 - Cevap: LLM sağlayıcı katmanı var (`ollama` / `openai` uyumlu / `stub`), alıntı-önce JSON istem, `[Kaynak n]` atıfları, akışlı cevap (`/chat/stream`).
