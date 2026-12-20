@@ -281,28 +281,6 @@ def asks_staj_insurance(query: str) -> bool:
     return "staj" in normalized and "sigorta" in normalized
 
 
-def asks_external_summer_school_course(query: str) -> bool:
-    normalized = normalize_text(query)
-    if "yaz okulu" not in normalized:
-        return False
-    if re.search(r"\b\w*niversit\w*\b", normalized):
-        return True
-    return any(
-        marker in normalized
-        for marker in [
-            "baska universite",
-            "baska universit",
-            "diger universite",
-            "universiteden",
-            "niversiteden",
-            "universitelerden",
-            "universitemiz disinda",
-            "misafir ogrenci",
-            "disaridan ders",
-        ]
-    )
-
-
 def asks_graduation_with_incomplete_internship(query: str) -> bool:
     normalized = normalize_text(query)
     graduation_markers = ["mezun", "mezuniyet", "diploma"]
@@ -349,38 +327,9 @@ def asks_post_upload_graduation(query: str) -> bool:
     )
 
 
-def asks_practical_course_attendance(query: str) -> bool:
-    normalized = normalize_text(query)
-    return "uygulamali ders" in normalized and any(
-        marker in normalized for marker in ["devam", "devamsizlik", "devam zorunlulugu", "kactir", "nedir"]
-    )
-
-
-def asks_attendance_limit(query: str) -> bool:
-    normalized = normalize_text(query)
-    return any(marker in normalized for marker in ["devamsizlik siniri", "devam siniri", "devam zorunlulugu"]) and "yaz okulu" not in normalized
-
-
-def asks_reported_absence(query: str) -> bool:
-    normalized = normalize_text(query)
-    return any(marker in normalized for marker in ["raporlu", "rapor"]) and any(
-        marker in normalized for marker in ["devamsizlik", "devam", "dusulur", "sayilir"]
-    )
-
-
-def asks_butunleme_exam(query: str) -> bool:
-    normalized = normalize_text(query)
-    return "butunleme" in normalized and "not" not in normalized
-
-
 def asks_butunleme_grade_effect(query: str) -> bool:
     normalized = normalize_text(query)
     return "but" in normalized and "not" in normalized and any(marker in normalized for marker in ["ortalama", "etkiler", "gano", "agno"])
-
-
-def asks_excuse_exam(query: str) -> bool:
-    normalized = normalize_text(query)
-    return "mazeret" in normalized and "sinav" in normalized
 
 
 def asks_gano_calculation(query: str) -> bool:
@@ -726,90 +675,3 @@ def is_follow_up_query(query: str) -> bool:
     ):
         return True
     return False
-
-
-def intent_candidate_markers(query: str) -> List[List[str]]:
-    marker_groups: List[List[str]] = []
-
-    if asks_staj_duration(query) or asks_staj_count(query) or asks_staj_timing(query):
-        marker_groups.extend([["staj", "25 is gunu"], ["bm399", "bm499"], ["zorunlu staj", "25"]])
-
-    if asks_staj_report_submission(query) or asks_post_upload_graduation(query):
-        marker_groups.extend([["staj raporu", "sbs"], ["staj raporu", "30 gun"], ["gec teslim", "staj"]])
-
-    if asks_registration_date_or_process(query) or asks_max_akts(query) or asks_upper_course_with_failed_course(query):
-        marker_groups.extend(
-            [
-                ["ders kayit", "danisman onay"],
-                ["ekle sil", "ders kayit"],
-                ["katki payi", "ogrenim ucreti"],
-                ["obs", "ders secimi"],
-            ]
-        )
-
-    if asks_excuse_exam(query):
-        marker_groups.extend(
-            [
-                ["mazeret sinavi", "3 is gunu"],
-                ["mazeret belgeleri", "ogrenci isleri"],
-                ["ara sinav", "mazeret sinavi"],
-            ]
-        )
-
-    if asks_attendance_limit(query) or asks_reported_absence(query) or asks_practical_course_attendance(query):
-        marker_groups.extend(
-            [
-                ["devam zorunlulugu", "yuzde 70"],
-                ["uygulamali", "yuzde 80"],
-                ["raporlu", "devamsizlik"],
-            ]
-        )
-
-    if asks_student_document(query) or asks_transcript_document(query) or asks_document_or_student_affairs_contact(query):
-        marker_groups.extend(
-            [
-                ["ogrenci belgesi", "e devlet"],
-                ["transkript", "e devlet"],
-                ["islak imzali", "ogrenci isleri"],
-            ]
-        )
-
-    if (
-        asks_gano_calculation(query)
-        or asks_butunleme_grade_effect(query)
-        or asks_course_success_grade(query)
-        or asks_required_final_grade(query)
-        or asks_butunleme_exam(query)
-    ):
-        marker_groups.extend(
-            [
-                ["sinav", "not sistemi"],
-                ["butunleme", "basari notu"],
-                ["gano", "akts"],
-                ["ders basari notu", "olcme"],
-            ]
-        )
-
-    if asks_cap_gpa_requirement(query):
-        marker_groups.append(["cift anadal", "2 72"])
-        marker_groups.append(["cift anadal", "yuzde 20"])
-
-    if asks_transfer_dates(query):
-        marker_groups.extend([["yatay gecis", "basvuru"], ["yatay gecis", "akademik takvim"]])
-
-    if asks_discipline_regulation_access(query) or asks_disciplinary_scholarship_loss(query):
-        marker_groups.extend([["disiplin", "2547"], ["disiplin", "burs"], ["disiplin", "ceza"]])
-
-    if asks_staj_insurance(query):
-        marker_groups.extend([["staj", "sigorta"], ["gonullu staj", "sigorta"], ["zorunlu staj", "sigorta"]])
-
-    if asks_makeup_exam_with_missing_internship(query):
-        marker_groups.extend([["tek", "cift", "staj"], ["staj dersi", "yz"], ["kayitlanmamis", "hakki yoktur"]])
-
-    if asks_external_summer_school_course(query) or asks_yaz_okulu_equivalence_approval(query):
-        marker_groups.extend([["yaz okulu", "esdeger"], ["yaz okulu", "baska universite"], ["yaz okulu", "bolum baskanligi"]])
-
-    if asks_graduation_with_incomplete_internship(query) or asks_graduation_requirements(query):
-        marker_groups.extend([["mezuniyet", "akademik yukumluluk"], ["diploma", "mezun"], ["mezun", "butun calismalari"]])
-
-    return marker_groups

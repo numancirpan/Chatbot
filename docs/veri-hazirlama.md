@@ -53,31 +53,10 @@ sağlamadığını kontrol eder. Hızlı kontrol için:
 python pipeline/rag_smoke_test.py
 ```
 
-Fine-tune veri setlerinin güncel durumunu özetlemek için:
-
-```bash
-python pipeline/finetune_dataset_audit.py
-```
-
-`build_finetune_datasets.py` veri üretimini Ollama'ya bağlı olmadan offline yapar; soru
-varyantları ve takip soruları kullanılarak daha geniş retrieval/generation örnekleri üretir.
-
-Üretilen `data/retrieval_finetune_data.json`, `data/generation_finetune_data.json` ve `data/exports/` repoda tutulmaz (`.gitignore`). Gerektiğinde bu betiklerle yeniden oluşturulabilir (ilk betik uzun sürer), ya da son halleri git geçmişinden geri alınabilir (`git checkout f7160ed -- data/exports data/retrieval_finetune_data.json data/generation_finetune_data.json`):
-
-```bash
-python pipeline/build_finetune_datasets.py
-python pipeline/export_finetune_jsonl.py
-```
-
-Fine-tune export dosyalarini olusturmak icin:
-
-```bash
-python pipeline/export_finetune_jsonl.py
-```
-
-Bu exportlar `data/exports/` altina yazilir. Her kayitta deterministik `train` /
-`validation` split bilgisi ve generation tarafinda secilen `evidence_sentences`
-alanlari bulunur.
+Fine-tune (eğitim verisi) betikleri kaldırıldı (20 Ara 2026): `build_finetune_datasets.py`
+golden setin sorularından ve takip sorularından eğitim örnekleri üretiyordu. Ölçüm setinden
+eğitim verisi üretmek modelin sınav sorularını ezberlemesi demektir; golden yalnız ölçüm için
+kalır. Eski betikler git geçmişinde durur.
 
 ## Dışarıda hazırlanan fine-tune JSON'larındaki URL'leri düzeltmek
 
