@@ -59,7 +59,7 @@ Teşhis (`541ccf3`, K2): 59 dayanaksız cevabın 34'ünde doğru kaynak kanıtta
 
 - Boş cevap hatası: "bilgi bulunamadı" cevabı, selamlama yüzünden temizlemede kesiliyor, kullanıcıya boş cevap + alakasız kaynak gidiyordu. Önceki tüm K2/K3 ölçümleri etkilenmiş (`8479d94`).
 
-## 19 Aralık seansı (portföy hazırlığı, PR #6–#17)
+## 19 Aralık seansı (portföy hazırlığı, PR #6–#20)
 
 | PR | İş | Ölçüme etkisi |
 |---|---|---|
@@ -75,6 +75,11 @@ Teşhis (`541ccf3`, K2): 59 dayanaksız cevabın 34'ünde doğru kaynak kanıtta
 | #15 | Docker Compose | yok |
 | #16 | Cevap akışı `/chat/stream` | yok (akışlı = akışsız son cevap) |
 | #17 | README yeniden yazıldı, eski veri betikleri `docs/veri-hazirlama.md` | yok |
+| #18 | Bozuk `intent_coverage_audit.py` onarıldı, sabit Ollama adresi ve ölü kod kaldırıldı | yok (457 turda birebir aynı) |
+| #19 | Üretilmiş büyük dosyalar (~31 MB) repodan çıktı | yok (uygulama okumuyor) |
+| #20 | Elle tetiklenen `data-refresh` işi (tara → birleştir → chunk'la → gürültü temizliği → fark + K1) | yok; mevcut veriyle aynı chunk'ları üretiyor |
+
+K1 tam mod CI'da (19 Aralık, reranker açık): %58,0 / %50,2 — yerel checkpoint %57 / %49,8 ile tutarlı.
 
 Not: CI'da ChromaDB her kurulduğunda hızlı mod varyant oranı ±1 varyant (%42,4–42,7) oynayabiliyor; indeks kurulumu tam belirlenimci değil.
 
