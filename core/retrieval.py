@@ -1,0 +1,61 @@
+"""Arama bilesenleri: e5 embedding fonksiyonu, BM25 arama ve ChromaDB/model sabitleri."""
+
+import os
+from typing import Dict, List, Optional, Set
+
+from rank_bm25 import BM25Okapi
+
+from core.text import tokenize
+
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_DIR = os.path.join(ROOT_DIR, "db", "chroma_db")
+
+
+COLLECTION_NAME = "langchain"
+
+
+EMBEDDING_MODEL_NAME = "intfloat/multilingual-e5-small"
+
+
+RERANKER_MODEL_NAME = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+
+
+RERANK_POOL = 20
+
+
+def build_embedding_function():
+    """DB kurulumu ve sorgu ayni ayari kullanmali; e5 'query:'/'passage:' onekleriyle egitildi."""
+    from langchain_huggingface import HuggingFaceEmbeddings
+
+    return HuggingFaceEmbeddings(
+        model_name=EMBEDDING_MODEL_NAME,
+        model_kwargs={"local_files_only": True},
+        encode_kwargs={"prompt": "passage: ", "normalize_embeddings": True},
+        query_encode_kwargs={"prompt": "query: ", "normalize_embeddings": True},
+    )
+
+
+class BM25Search:
+    def __init__(self, chunks: List[Dict]):
+        self.chunks = chunks
+        self.bm25 = BM25Okapi([tokenize(chunk["content"]) for chunk in chunks])
+
+    def search(self, query: str, k: int = 5, allowed_indexes: Optional[Set[int]] = None) -> List[Dict]:
+        query_tokens = tokenize(query)
+        if not query_tokens:
+            return []
+        scores = self.bm25.get_scores(query_tokens)
+        if allowed_indexes:
+            ranked_indexes = sorted(allowed_indexes, key=lambda i: scores[i], reverse=True)
+        else:
+            ranked_indexes = scores.argsort()[::-1].tolist()
+
+        results = []
+        for index in ranked_indexes:
+            if len(results) >= k:
+                break
+            if scores[index] <= 0 and results:
+                break
+            results.append(self.chunks[index])
+        return results

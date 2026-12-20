@@ -1,211 +1,149 @@
-# TEZ4 — Düzce Üniversitesi Öğrenci İşleri RAG Chatbot
+# Düzce Üniversitesi Öğrenci İşleri RAG Chatbot
 
-## 📁 Klasör Yapısı
+Düzce Üniversitesi öğrencilerinin yönetmelik, staj, sınav, ders kaydı ve mezuniyet gibi sorularını
+**üniversitenin resmi belgelerine dayanarak** cevaplayan, Türkçe bir RAG (Retrieval-Augmented
+Generation) asistanı. Bilgisayar Mühendisliği bitirme projesi olarak geliştirildi.
 
-```
-TEZ4/
-├── api.py                  ← FastAPI servis katmanı
-├── config.json              ← Taranacak URL'ler
-├── chatbot_interface.py     ← Streamlit arayüzü (ANA UYGULAMA)
-│
-├── data/                    ← Tüm veri dosyaları (otomatik oluşur)
-│   ├── knowledge_base.json  ← Ham crawler çıktısı
-│   ├── chunks.json          ← İşlenmiş chunk'lar
-│   ├── retrieval_finetune_data.json   ← Retrieval eğitim verisi
-│   └── generation_finetune_data.json  ← Generation eğitim verisi
-│
-├── db/
-│   └── chroma_db/           ← ChromaDB (otomatik oluşur)
-│
-├── core/
-│   └── chatbot.py           ← RAG motoru
-│
-├── pipeline/                ← Veri hazırlama (1 kez çalıştırılır)
-│   ├── crawler.py           ← Siteyi tara → data/knowledge_base.json
-│   ├── smart_chunker.py     ← Temizle & böl → data/chunks.json
-│   ├── create_vector_db.py  ← ChromaDB oluştur → db/chroma_db/
-│   ├── build_finetune_datasets.py  ← Fine-tune JSON'larını üret
-│   └── veri_kalite_test.py  ← Chunk kalitesini puanla
-│
-└── logs/
-    └── crawler_log.txt      ← Crawler logları
+- Cevaplar yalnızca resmi belgelerden alınan kanıtlara dayanır; her iddia `[Kaynak n]` ile belgeye bağlanır.
+- Kanıt yoksa uydurmaz: "Bu konuda resmi belgelerde bilgiye ulaşılamadı" der.
+- Model yerel çalışır (Ollama); öğrenci soruları dışarıya gitmez.
+
+## Nasıl çalışır
+
+```mermaid
+flowchart LR
+    S([Öğrenci sorusu]) --> Q[Sorgu hazırlama<br/>takip sorusu, kapsam]
+    Q --> B[BM25<br/>kelime araması]
+    Q --> E[e5 vektör araması<br/>ChromaDB]
+    B --> R[RRF ile birleştirme]
+    E --> R
+    R --> X[Çok dilli reranker<br/>ilk 20 aday]
+    X --> K[İlk 5 kanıt]
+    K --> L[LLM - Ollama<br/>önce alıntı, sonra cevap]
+    L --> C([Cevap + atıf yapılan kaynaklar])
 ```
 
-## 🚀 Kurulum ve Çalıştırma
+1. **Veri:** `pipeline/crawler.py` üniversitenin mevzuat, akademik takvim, fakülte ve duyuru sayfalarını (PDF ve Word dahil) tarar; `smart_chunker.py` metni anlamlı parçalara böler. Şu an 1.196 parça.
+2. **Arama:** kelime tabanlı BM25 ile çok dilli `intfloat/multilingual-e5-small` vektör araması paralel çalışır, sonuçlar Reciprocal Rank Fusion ile birleşir. İlk 20 aday `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` ile yeniden sıralanır.
+3. **Cevap:** LLM'e ilk 5 kanıt bütün halinde verilir. Model JSON biçiminde önce soruyu cevaplayan cümleleri kanıtlardan **aynen alıntılar**, sonra cevabı yazar. Alıntı yoksa kod "bilgi bulunamadı" der; böylece model kanıtsız cevap veremez.
+4. **Kaynaklar:** kullanıcıya gösterilen kaynaklar, modelin `[Kaynak n]` ile atıf yaptığı kanıtlardır.
 
-### 1. Gereksinimleri Yükle
+## Ölçüm
+
+Kalite üç katmanda ölçülür. Kural ya da ayar, Katman 3 setine bakılarak **yazılmaz**.
+
+| Katman | Ne ölçer | Sonuç |
+| --- | --- | --- |
+| 1 — Arama | Doğru kaynak ilk 5 sonuçta mı (100 soru + 309 varyant) | soru **%57**, varyant **%49,8** (başlangıç %37 / %33) |
+| 2 — Cevap | 100 soru; biçim kuralları + farklı bir modelle hakem: dayanaklı mı, beklenen davranış mı ("ikili doğrulama") | ikili doğrulanmış **%48**, dayanaklı **%69** (başlangıç %33 / %45) |
+| 3 — Görülmemiş sorular | 30 soru: yeni konu, günlük dil, takip, yanlış öncül, kapsam dışı, İngilizce, istem saldırısı | ikili doğrulanmış **%43** |
+
+Cevap modeli `qwen2.5:7b`, hakem `qwen3.6:35b-a3b`. Ayrıntılı ölçüm geçmişi ve her adımın etkisi: [`CHECKPOINT.md`](CHECKPOINT.md).
+Katman 1 her PR'da GitHub Actions'ta otomatik çalışır.
+
+## Teknolojiler
+
+Python 3.12 · FastAPI · React + Vite · Ollama · ChromaDB · sentence-transformers · rank-bm25 · LangChain · pytest · GitHub Actions · Docker
+
+## Hızlı başlangıç (Docker)
+
 ```bash
-pip install streamlit langchain-chroma langchain-huggingface
-pip install sentence-transformers rank-bm25 chromadb
-pip install requests beautifulsoup4 PyMuPDF python-docx fastapi uvicorn
+ollama serve                  # LLM senin bilgisayarında (ayrı terminal)
+ollama pull qwen2.5:7b
+docker compose up --build     # ilk seferde modelleri indirip ChromaDB'yi kurar
 ```
 
-### 2. Ollama'yı Başlat (ayrı terminal)
+- Arayüz: http://localhost:5173
+- API ve dokümantasyonu: http://localhost:8000/docs
+- Ollama'yı da konteynerde çalıştırmak için: `docker compose --profile ollama up --build` ve `.env` dosyasına `OLLAMA_BASE_URL=http://ollama:11434`.
+- LLM olmadan denemek için `.env` dosyasına `LLM_PROVIDER=stub` (cevaplar sahte, arama ve kaynaklar gerçek).
+
+## Geliştirme kurulumu
+
+```bash
+python -m venv .venv            # Python 3.12 önerilir
+.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements-dev.txt
+python pipeline/create_vector_db.py --rebuild   # ChromaDB Git'te yok, yerelde üretilir
+```
+
+Ollama (ayrı terminal):
+
 ```bash
 ollama serve
-ollama pull qwen3.6:35b-a3b   # cevap modeli (~22 GB, 8 GB GPU + RAM ile calisir)
-ollama pull gemma3:12b        # yalnizca Katman 2/3 hakemi icin
+ollama pull qwen2.5:7b        # cevap modeli
+ollama pull qwen3.6:35b-a3b   # yalnızca Katman 2/3 hakemi için (~22 GB)
 ```
 
-Dusuk donanimda daha kucuk modelle: `$env:CHATBOT_MODEL="qwen2.5:7b"` (daha hizli, daha cok
-kanitla celisen cevap; olcumler `CHECKPOINT.md`).
-
-### 3. Veri Pipeline'ını Çalıştır (sadece ilk kez)
-```bash
-# Siteyi tara
-python pipeline/crawler.py
-
-# Akıllı chunk'lama yap
-python pipeline/smart_chunker.py
-
-# ChromaDB oluştur
-python pipeline/create_vector_db.py
-
-# Fine-tune veri setlerini üret
-python pipeline/build_finetune_datasets.py
-```
-
-Not: `db/chroma_db/` Git'e eklenmez. Yeni makinede, DB silindiyse veya ChromaDB kayıt sayısı
-`0` görünüyorsa aşağıdaki komutla yerelde yeniden üretin:
+Uygulama:
 
 ```bash
-python pipeline/create_vector_db.py --rebuild
+uvicorn api:app --reload                      # API: http://localhost:8000
+cd frontend && npm install && npm run dev     # arayüz: http://localhost:5173
 ```
 
-### 4. Uygulamayı Başlat
-```bash
-streamlit run chatbot_interface.py
-```
-
-Alternatif olarak HTTP API servisini başlatmak için:
-
-```bash
-uvicorn api:app --reload
-```
-
-React arayüzü (`frontend/`) bu API'yi kullanır. API çalışırken ayrı bir terminalde:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Arayüz http://localhost:5173 adresinde açılır. API adresi varsayılan olarak
-`http://localhost:8000`'dir; değiştirmek için `frontend/.env` dosyasına
-`VITE_API_BASE_URL=...` yazılır. Her sohbet sekmesi kendi `session_id`'si ile
+Cevap `/chat/stream` ucundan yazıldıkça ekrana gelir. Her sohbet sekmesi kendi `session_id`'si ile
 gider; API modelleri bir kez yükler, her oturuma yalnızca kendi sohbet geçmişini verir.
+Eski Streamlit arayüzü de duruyor: `streamlit run chatbot_interface.py`.
 
-Arama, BM25 ve çok dilli `intfloat/multilingual-e5-small` vektör aramasının sıralamalarını
-Reciprocal Rank Fusion ile birleştirir. Embedding modeli değişirse DB yeniden üretilmelidir:
-`python pipeline/create_vector_db.py --rebuild`.
+### Ayarlar (`.env`)
 
-Ilk 20 aday cok dilli `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` ile yeniden siralanir.
-Dusuk donanimda kapatmak icin: `$env:CHATBOT_ENABLE_RERANKER=0` (daha hizli, hit@5 ~8 puan dusuk).
+Makineye göre değişen her şey `core/settings.py` üzerinden okunur: `cp .env.example .env`
+(Windows: `copy .env.example .env`), sonra değerleri değiştir. Ortam değişkeni tanımlıysa
+`.env`'deki değerin önüne geçer; `.env` Git'e girmez.
 
-### Testler
+| Değişken | Varsayılan | Ne işe yarar |
+| --- | --- | --- |
+| `LLM_PROVIDER` | `ollama` | `ollama` (yerel), `openai` (OpenAI uyumlu servis) ya da `stub` (sahte, testler için) |
+| `LLM_API_BASE_URL` / `LLM_API_KEY` | boş | Yalnızca `LLM_PROVIDER=openai` için servis adresi ve anahtarı |
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama sunucusunun adresi |
+| `CHATBOT_MODEL` | boş (kurulu ilk tercih) | Cevap modeli, ör. `qwen3:14b` |
+| `CHATBOT_JUDGE_MODEL` | `qwen3.6:35b-a3b` | Katman 2/3 hakem modeli |
+| `CHATBOT_ANSWER_NUM_CTX` / `CHATBOT_JUDGE_NUM_CTX` | `8192` / `16384` | Ollama bağlam uzunluğu |
+| `CHATBOT_LLM_TIMEOUT` | `300` | LLM isteği zaman aşımı (saniye) |
+| `CHATBOT_ENABLE_RERANKER` | `1` | `0` = reranker kapalı (daha hızlı, hit@5 ~8 puan düşük) |
+| `CHATBOT_QUERY_REWRITE` | `0` | `1` = aramadan önce soruyu LLM ile düzgün Türkçeye çevir |
+| `CHATBOT_CORS_ORIGINS` | `http://localhost:5173,...` | React arayüzünün adresleri |
+
+LLM'e ulaşılamazsa (ör. Ollama kapalı) API hata vermez: "dil modeline ulaşılamıyor" notu ve
+soruyla en ilgili resmi kaynaklar döner.
+
+## Testler ve ölçüm
 
 ```bash
-# Katman 1 — arama, Ollama gerekmez
-$env:CHATBOT_ENABLE_RERANKER=0; python -m pytest tests -q   # hizli mod, ~25 sn
-python -m pytest tests -q                                    # tam mod (uretim yolu), ~7 dk
-python tests/test_retrieval.py                               # hit@5 raporu ve kacirilan sorular
+# Birim testleri: model, ChromaDB ve Ollama gerekmez (~20 sn)
+python -m pytest -m "not models" -q
 
-# Katman 2 — cevap kalitesi, ikili dogrulama (Ollama + hakem model gerekir)
+# Katman 1: arama, Ollama gerekmez
+$env:CHATBOT_ENABLE_RERANKER=0; python -m pytest -m models -q   # hızlı mod, ~25 sn
+python -m pytest -m models -q                                    # tam mod, ~7 dk
+python tests/test_retrieval.py                                   # hit@5 raporu ve kaçırılan sorular
+
+# Katman 2 ve 3: cevap kalitesi (Ollama + hakem model gerekir)
 python tests/eval_answers.py --limit 20
+python tests/eval_answers.py --cases data/heldout_questions.json
 ```
 
-Ilerleme ve olcumler: `CHECKPOINT.md`.
+## Klasör yapısı
 
-### 5. Dataset Audit Çalıştır
-```bash
-python pipeline/dataset_audit.py
+```
+├── api.py                 FastAPI: /chat, /chat/stream, /health, /reset-memory
+├── core/
+│   ├── chatbot.py         RAGChatbot: arama → kanıt → cevap akışı, sohbet hafızası
+│   ├── retrieval.py       BM25, e5 embedding, model ve ChromaDB sabitleri
+│   ├── intents.py         Soru konusu, program kapsamı, takip sorusu tespiti
+│   ├── sources.py         Kaynak başlığı ve chunk metadata'sı
+│   ├── prompts.py         Sistem cevapları, JSON şemaları, istemler, atıf ayıklama
+│   ├── text.py            Türkçe metin normalleştirme
+│   ├── llm.py             LLM sağlayıcıları (ollama / openai / stub)
+│   └── settings.py        Ayarlar (.env)
+├── frontend/              React arayüzü (Vite)
+├── pipeline/              Veri toplama, parçalama, ChromaDB, veri denetimleri
+├── data/                  Ham veri, chunk'lar, test soru setleri, ölçüm raporları
+├── tests/                 Birim testleri ve Katman 1-3 ölçümleri
+├── docs/                  Ek belgeler
+├── Dockerfile, docker-compose.yml
+└── CHECKPOINT.md          Adım adım geliştirme ve ölçüm geçmişi
 ```
 
-Bu komut ham kayıt, chunk ve ChromaDB kayıt sayılarını birlikte gösterir. ChromaDB sayısı
-`chunks.json` sayısından farklıysa vektör veritabanını yeniden oluşturun.
-
-### 6. Golden Evaluation Çalıştır
-```bash
-python pipeline/evaluate_golden.py
-```
-
-`data/golden_questions.json` gerçek kullanıcı sorularından oluşan küçük bir regresyon setidir.
-Bu test modeli eğitmez; cevapların beklenen bilgi, yasaklı ifade ve kaynak şartlarını sağlayıp
-sağlamadığını kontrol eder. Hızlı kontrol için:
-
-```bash
-python pipeline/rag_smoke_test.py
-```
-
-Fine-tune veri setlerinin güncel durumunu özetlemek için:
-
-```bash
-python pipeline/finetune_dataset_audit.py
-```
-
-`build_finetune_datasets.py` veri üretimini Ollama'ya bağlı olmadan offline yapar; soru
-varyantları ve takip soruları kullanılarak daha geniş retrieval/generation örnekleri üretir.
-
-Fine-tune export dosyalarini olusturmak icin:
-
-```bash
-python pipeline/export_finetune_jsonl.py
-```
-
-Bu exportlar `data/exports/` altina yazilir. Her kayitta deterministik `train` /
-`validation` split bilgisi ve generation tarafinda secilen `evidence_sentences`
-alanlari bulunur.
-
-### 7. Disaridan Hazirlanan Fine-Tune JSON URL'lerini Duzelt
-
-Masaustunde veya baska bir klasorde hazirladiginiz `golden_questions.json`,
-`retrieval_finetune_data.json` ve `generation_finetune_data.json` dosyalarindaki
-ornek/fake URL'leri, projedeki `data/chunks.json` ile eslestirerek duzeltebilirsiniz:
-
-```bash
-python pipeline/suggest_dataset_urls.py ^
-  --golden "C:\Users\Esra Kılıç\Desktop\Tübitak\golden_questions.json" ^
-  --retrieval "C:\Users\Esra Kılıç\Desktop\Tübitak\retrieval_finetune_data.json" ^
-  --generation "C:\Users\Esra Kılıç\Desktop\Tübitak\generation_finetune_data.json"
-```
-
-Bu komut orijinal dosyalari bozmaz; yanlarina `_url_suggestions.json` kopyalari uretir.
-Eger dogrudan kendi dosyalarinizin ustune yazmak isterseniz `--apply` ekleyin:
-
-```bash
-python pipeline/suggest_dataset_urls.py ^
-  --golden "C:\Users\Esra Kılıç\Desktop\Tübitak\golden_questions.json" ^
-  --retrieval "C:\Users\Esra Kılıç\Desktop\Tübitak\retrieval_finetune_data.json" ^
-  --generation "C:\Users\Esra Kılıç\Desktop\Tübitak\generation_finetune_data.json" ^
-  --apply
-```
-
-Not: Script, her kayda `url_candidates` alanini ekler. Otomatik secim faydali bir baslangictir
-ama nihai veri setinden once bu URL'leri gozle kontrol etmeniz onerilir.
-
-## Cevaplama Mimarisi
-
-Sistem model ağırlıklarına mevzuat ezberletmez. Bilgi `data/chunks.json` ve ChromaDB/BM25
-arama katmanından gelir. Chatbot cevap üretmeden önce ilgili kaynaklardan kanıt cümlelerini
-seçer; LLM yalnızca bu kanıtları resmi ve okunabilir Türkçe cevaba dönüştürmek için kullanılır.
-Kanıt bulunamazsa cevap vermek yerine resmi belgelerde bilgiye ulaşılamadığını belirtmelidir.
-
-## 🔄 Veriyi Güncellemek
-
-```bash
-python pipeline/crawler.py          # Yeni veriyi çek
-python pipeline/smart_chunker.py    # Yeniden chunk'la
-python pipeline/create_vector_db.py --rebuild  # DB'yi yenile
-```
-
-Kaynak kurallari `source_rules.json` dosyasindan yonetilir.
-Bu dosyada yalnizca acikca gurultulu veya alakasiz URL oruntulerini dislayin;
-veriyi gereksiz yere daraltmayin.
-
-## 🧪 Chunk Kalitesini Test Et
-
-```bash
-# İlk 10 chunk'ı puanla
-python pipeline/veri_kalite_test.py 10
-```
+Veriyi yeniden toplama, veri denetimleri ve ince ayar veri setleri: [`docs/veri-hazirlama.md`](docs/veri-hazirlama.md).

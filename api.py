@@ -1,13 +1,17 @@
 from __future__ import annotations
 
+import json
+import queue
 from collections import OrderedDict
-from threading import Lock
-from typing import Any, Dict, List
+from threading import Lock, Thread
+from typing import Any, Dict, Iterator, List
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+from core import settings
 from core.chatbot import RAGChatbot
 
 
@@ -17,10 +21,10 @@ app = FastAPI(
     description="RAG motorunu HTTP uzerinden sunar; React arayuzu (frontend/) bu API'yi kullanir.",
 )
 
-# React gelistirme sunucusu (Vite) varsayilan olarak 5173 portunda calisir.
+# React gelistirme sunucusu (Vite) varsayilan olarak 5173 portunda calisir; .env ile degistirilebilir.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -53,6 +57,7 @@ class SourceItem(BaseModel):
     baslik: str
     url: str
     guven_skoru: float | None = None
+    kaynak_no: int | None = Field(default=None, description="Cevaptaki [Kaynak n] etiketinin numarasi")
 
 
 class ChatResponse(BaseModel):
@@ -129,3 +134,37 @@ def reset_memory(payload: ResetMemoryRequest | None = None) -> Dict[str, str]:
     with _chat_lock:
         bot.clear_memory()
     return {"status": "ok"}
+
+
+def _sse(event: str, data: Any) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@app.post("/chat/stream")
+def chat_stream(payload: ChatRequest) -> StreamingResponse:
+    """/chat ile ayni cevap, ama Server-Sent Events olarak adim adim.
+
+    Olaylar: status (ne yapiliyor), evidence (incelenen kaynaklar), token (cevap parcasi),
+    done (son cevap; /chat ile ayni bicim) ve hata olursa error.
+    """
+    bot = get_session(payload.session_id, payload.program_scope)
+    events: "queue.Queue[tuple[str, Any] | None]" = queue.Queue()
+
+    def work() -> None:
+        try:
+            with _chat_lock:
+                result = bot.chat(payload.query, on_event=lambda kind, data: events.put((kind, data)))
+            events.put(("done", ChatResponse(**result).model_dump()))
+        except Exception as exc:  # akis basladiktan sonra HTTP kodu degistirilemez; hata olay olarak gider
+            events.put(("error", {"detail": str(exc)}))
+        finally:
+            events.put(None)
+
+    Thread(target=work, daemon=True).start()
+
+    def stream() -> Iterator[str]:
+        while (item := events.get()) is not None:
+            yield _sse(*item)
+
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+

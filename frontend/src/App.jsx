@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import ChatLayout from "./components/ChatLayout.jsx";
 import { useChatSessions } from "./hooks/useChatSessions.js";
-import { checkHealth, resetSessionMemory, sendChatMessage } from "./services/chatApi.js";
+import {
+  checkHealth,
+  resetSessionMemory,
+  sendChatMessage,
+  streamChatMessage,
+} from "./services/chatApi.js";
 
 export default function App() {
   const chat = useChatSessions();
@@ -56,20 +61,64 @@ export default function App() {
     chat.setSessionError(session.id, "");
     chat.renameSessionFromMessage(session.id, text);
 
-    try {
-      const response = await sendChatMessage({
-        query: text,
-        sessionId: session.id,
-        programScope: session.programScope || null,
-      });
+    const request = {
+      query: text,
+      sessionId: session.id,
+      programScope: session.programScope || null,
+    };
+    // Asistan mesajı ilk cevap parçası gelince eklenir; o zamana kadar yükleme ekranı görünür.
+    const assistantId = crypto.randomUUID();
+    let streamedText = "";
+    let gotToken = false;
 
-      chat.appendMessage(session.id, {
-        id: crypto.randomUUID(),
-        role: "assistant",
+    const onEvent = (kind, data) => {
+      if (kind === "status") chat.setSessionStage(session.id, { text: data });
+      if (kind === "evidence") chat.setSessionStage(session.id, { text: "Kaynaklar inceleniyor", sources: data });
+      if (kind === "token") {
+        streamedText += data;
+        if (!gotToken) {
+          gotToken = true;
+          // Yükleme ekranı kalkar, ama mesaj kutusu cevap bitene kadar kilitli kalır.
+          chat.setSessionStage(session.id, { typing: true });
+          chat.appendMessage(session.id, {
+            id: assistantId,
+            role: "assistant",
+            content: streamedText,
+            sources: [],
+            streaming: true,
+            createdAt: new Date().toISOString(),
+          });
+        } else {
+          chat.updateMessage(session.id, assistantId, { content: streamedText });
+        }
+      }
+    };
+
+    try {
+      let response;
+      try {
+        response = await streamChatMessage({ ...request, onEvent });
+      } catch (streamError) {
+        // Akış hiç başlamadıysa (ör. eski API) normal isteğe düşülür.
+        if (gotToken) throw streamError;
+        response = await sendChatMessage(request);
+      }
+
+      const finalMessage = {
         content: response.cevap,
         sources: response.kaynaklar || [],
-        createdAt: new Date().toISOString(),
-      });
+        streaming: false,
+      };
+      if (gotToken) {
+        chat.updateMessage(session.id, assistantId, finalMessage);
+      } else {
+        chat.appendMessage(session.id, {
+          id: assistantId,
+          role: "assistant",
+          createdAt: new Date().toISOString(),
+          ...finalMessage,
+        });
+      }
     } catch (error) {
       chat.setSessionError(
         session.id,
@@ -77,6 +126,7 @@ export default function App() {
       );
     } finally {
       chat.setSessionLoading(session.id, false);
+      chat.setSessionStage(session.id, null);
     }
   };
 

@@ -25,7 +25,7 @@ her adım ölçülerek.
 | 5 | Katman 2 tam koşu (100 soru) → cevap kalitesi başlangıcı | ✅ | dayanaklı %58, cevaplı %70, **ikili doğrulanmış %33**, yasak ifade 13, geri soru 7 (temizlik öncesi) |
 | 6 | Hazır metin kurallarını kaldır | ✅ kod (`1a2e677`), 🔄 ölçüm | 27 `_extract_*` + 12 ölü yardımcı silindi; chatbot.py 4958 → ~2700 satır (başlangıçtan). Envanter: `data/reports/extractor_inventory.md` |
 | 7 | Katman 3: bağımsız soru seti | 🔄 set hazır (`data/heldout_questions.json`, 30 soru, 8 kategori); ölçüm 4'ten sonra | Bu sete bakarak kural/ayar YAZILMAZ |
-| 8 | README + tez rakamlarını güncelle | ⏳ | — |
+| 8 | README + tez rakamlarını güncelle | 🔄 README yeniden yazıldı (19 Ara, PR #17) | tez rakamları qwen3:14b hakem sonucundan sonra |
 
 ## Ölçüm geçmişi
 
@@ -58,6 +58,25 @@ Teşhis (`541ccf3`, K2): 59 dayanaksız cevabın 34'ünde doğru kaynak kanıtta
 - "Saygılarım(ız)la" kapanışı 13/100 cevapta kalıyordu (yalnızca satır başı kontrol ediliyordu) → regex + test (`541ccf3`).
 
 - Boş cevap hatası: "bilgi bulunamadı" cevabı, selamlama yüzünden temizlemede kesiliyor, kullanıcıya boş cevap + alakasız kaynak gidiyordu. Önceki tüm K2/K3 ölçümleri etkilenmiş (`8479d94`).
+
+## 19 Aralık seansı (portföy hazırlığı, PR #6–#17)
+
+| PR | İş | Ölçüme etkisi |
+|---|---|---|
+| #6 | React arayüzü main'e, oturumlu API, /health hatası | yok |
+| #7 | Ayarlar `core/settings.py` + `.env` | yok (varsayılanlar aynı) |
+| #8 | Bağımlılık sürümleri sabit | yok |
+| #9 | Modelsiz birim testleri (`pytest -m "not models"`) | yok |
+| #10 | GitHub Actions: birim + Katman 1 (hızlı mod CI'da %48 / %42,7) | yok |
+| #11 | LLM sağlayıcı katmanı (ollama / openai / stub); Ollama kapalıyken 500 yerine kaynaklı cevap | istek içeriği aynı |
+| #12 | Kaynaklar LLM'in `[Kaynak n]` atıflarından (adım 11), −351 satır kural | K2 `source_hit_rate` değişebilir, ölçülecek |
+| #13 | Sorgu düzeltme `CHATBOT_QUERY_REWRITE` (adım 10), varsayılan kapalı | açıkken K3 ölçülecek |
+| #14 | `core/chatbot.py` modüllere bölündü (732 satır) | yok (457 turda birebir aynı, CI K1 aynı) |
+| #15 | Docker Compose | yok |
+| #16 | Cevap akışı `/chat/stream` | yok (akışlı = akışsız son cevap) |
+| #17 | README yeniden yazıldı, eski veri betikleri `docs/veri-hazirlama.md` | yok |
+
+Not: CI'da ChromaDB her kurulduğunda hızlı mod varyant oranı ±1 varyant (%42,4–42,7) oynayabiliyor; indeks kurulumu tam belirlenimci değil.
 
 ## Bilinen sorunlar
 - Eski 118 soruluk regresyon olgu kontrolü %100 → %88,2 (adım 1 sonrası): "kaç zorunlu staj var",

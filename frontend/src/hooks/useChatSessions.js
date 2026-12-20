@@ -60,8 +60,10 @@ function initializeSessions() {
 function persistSessions(nextSessions) {
   const serializable = nextSessions
     .filter((session) => !isBlankSession(session))
-    .map(({ loading, error, ...session }) => ({
+    // Yükleme ve akış durumu kaydedilmez: sayfa yenilenirse yarım kalmış bir istek bekleniyor görünmesin.
+    .map(({ loading, error, stage, ...session }) => ({
       ...session,
+      messages: session.messages.map(({ streaming, ...message }) => message),
       loading: false,
       error: error || "",
     }));
@@ -101,6 +103,29 @@ export function useChatSessions() {
             }
           : session,
       ),
+    );
+  };
+
+  // Akış sırasında asistan mesajının metnini ve kaynaklarını yerinde günceller.
+  const updateMessage = (sessionId, messageId, patch) => {
+    updateSessions((current) =>
+      current.map((session) =>
+        session.id === sessionId
+          ? {
+              ...session,
+              messages: session.messages.map((message) =>
+                message.id === messageId ? { ...message, ...patch } : message,
+              ),
+            }
+          : session,
+      ),
+    );
+  };
+
+  // Yükleme ekranında gösterilen adım ("Resmi kaynaklarda aranıyor", incelenen kaynaklar).
+  const setSessionStage = (sessionId, stage) => {
+    updateSessions((current) =>
+      current.map((session) => (session.id === sessionId ? { ...session, stage } : session)),
     );
   };
 
@@ -179,6 +204,8 @@ export function useChatSessions() {
     setActiveSessionId,
     createNewSession,
     appendMessage,
+    updateMessage,
+    setSessionStage,
     renameSessionFromMessage,
     setSessionLoading,
     setSessionError,
