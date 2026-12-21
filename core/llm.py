@@ -16,6 +16,7 @@ cagiran kod (or. API) LLM kapaliyken 500 vermek yerine kontrollu bir cevap doneb
 from __future__ import annotations
 
 import json
+import time
 from functools import lru_cache
 from typing import Any, Dict, Iterator, List, Optional
 
@@ -165,6 +166,32 @@ class OpenAICompatibleProvider(LLMProvider):
             headers["Authorization"] = f"Bearer {self.api_key}"
         return headers
 
+    # Gecici sayilan durumlar: kota/hiz siniri (429) ve sunucu tarafi hatalar. Gemini'nin
+    # ucretsiz katmani dakikalik siniri asinca 429 dondurur; kisa bir bekleme cogu zaman yeter.
+    RETRY_STATUSES = {429, 500, 502, 503, 504}
+    MAX_WAIT_SECONDS = 30
+
+    def _wait_seconds(self, attempt: int, response: Any = None) -> float:
+        """Servis Retry-After basligi verdiyse ona uyar; yoksa 2, 4, 8... saniye bekler."""
+        retry_after = None
+        if response is not None:
+            retry_after = (getattr(response, "headers", None) or {}).get("Retry-After")
+        try:
+            wait = float(retry_after) if retry_after is not None else settings.LLM_RETRY_BASE_SECONDS * (2**attempt)
+        except ValueError:
+            wait = settings.LLM_RETRY_BASE_SECONDS * (2**attempt)
+        return max(0.0, min(wait, self.MAX_WAIT_SECONDS))
+
+    @staticmethod
+    def _strip_code_fence(text: str) -> str:
+        """Bazi servisler JSON'u ```json ... ``` icine koyabiliyor; cevabin kendisini birakir."""
+        stripped = text.strip()
+        if stripped.startswith("```"):
+            stripped = stripped.split("\n", 1)[1] if "\n" in stripped else ""
+            if stripped.rstrip().endswith("```"):
+                stripped = stripped.rstrip()[:-3]
+        return stripped.strip()
+
     def generate_json(self, model, prompt, schema, *, options=None, timeout=None, chat=False) -> str:
         options = options or {}
         payload: Dict[str, Any] = {
@@ -178,17 +205,37 @@ class OpenAICompatibleProvider(LLMProvider):
         }
         if options.get("stop"):
             payload["stop"] = options["stop"]
-        try:
-            response = requests.post(
-                f"{self.base_url}/chat/completions",
-                json=payload,
-                headers=self._headers(),
-                timeout=timeout or settings.LLM_TIMEOUT_SECONDS,
-            )
-            response.raise_for_status()
-            return response.json()["choices"][0]["message"]["content"]
-        except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
-            raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}): {exc}") from exc
+
+        url = f"{self.base_url}/chat/completions"
+        attempts = max(0, settings.LLM_MAX_RETRIES) + 1
+        last_error = "bilinmeyen hata"
+        for attempt in range(attempts):
+            response = None
+            try:
+                response = requests.post(
+                    url,
+                    json=payload,
+                    headers=self._headers(),
+                    timeout=timeout or settings.LLM_TIMEOUT_SECONDS,
+                )
+            except (requests.ConnectionError, requests.Timeout) as exc:
+                last_error = f"baglanti/zaman asimi: {exc}"
+            else:
+                status = getattr(response, "status_code", 200)
+                if status in self.RETRY_STATUSES:
+                    last_error = "kota ya da hiz siniri doldu (HTTP 429)" if status == 429 else f"sunucu hatasi (HTTP {status})"
+                else:
+                    try:
+                        response.raise_for_status()
+                        content = response.json()["choices"][0]["message"]["content"]
+                    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
+                        raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}): {exc}") from exc
+                    if not isinstance(content, str):
+                        raise LLMError(f"LLM servisi cevabinda metin yok ({self.base_url})")
+                    return self._strip_code_fence(content)
+            if attempt < attempts - 1:
+                time.sleep(self._wait_seconds(attempt, response))
+        raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}")
 
     def list_models(self) -> List[str]:
         try:
