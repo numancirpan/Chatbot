@@ -87,6 +87,10 @@ JUDGE_MODEL = _text("CHATBOT_JUDGE_MODEL", "qwen3.6:35b-a3b")
 ANSWER_NUM_CTX = _number("CHATBOT_ANSWER_NUM_CTX", 8192)
 JUDGE_NUM_CTX = _number("CHATBOT_JUDGE_NUM_CTX", 16384)
 LLM_TIMEOUT_SECONDS = _number("CHATBOT_LLM_TIMEOUT", 300)
+# Yalnizca LLM_PROVIDER=openai: kota (429) ya da gecici sunucu hatasinda (5xx, baglanti) kac kez
+# yeniden denenecegi ve ilk bekleme suresi (saniye; her denemede ikiye katlanir, en fazla 30 sn).
+LLM_MAX_RETRIES = _number("CHATBOT_LLM_MAX_RETRIES", 2)
+LLM_RETRY_BASE_SECONDS = _number("CHATBOT_LLM_RETRY_BASE_SECONDS", 2)
 
 # --- Arama ---
 # Dusuk donanimda kapatilabilir: daha hizli, hit@5 ~8 puan dusuk.

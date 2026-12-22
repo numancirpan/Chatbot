@@ -10,9 +10,11 @@ from core.chatbot import ANSWER_SCHEMA
 
 
 class FakeResponse:
-    def __init__(self, payload, status=200):
+    def __init__(self, payload, status=200, headers=None):
         self.payload = payload
         self.status = status
+        self.status_code = status
+        self.headers = headers or {}
 
     def raise_for_status(self):
         if self.status >= 400:
@@ -89,6 +91,86 @@ def test_openai_compatible_bad_body_is_llm_error(captured):
     captured(FakeResponse({"error": "kota doldu"}))
     with pytest.raises(llm.LLMError):
         llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
+
+
+@pytest.fixture
+def sequence(monkeypatch):
+    """Her istekte siradaki cevabi doner; beklemeleri kaydeder, gercekten beklemez."""
+    calls, waits = [], []
+
+    def install(*responses):
+        queue = list(responses)
+
+        def fake_post(url, json=None, headers=None, timeout=None):
+            calls.append(url)
+            item = queue.pop(0)
+            if isinstance(item, Exception):
+                raise item
+            return item
+
+        monkeypatch.setattr(llm.requests, "post", fake_post)
+        monkeypatch.setattr(llm.time, "sleep", waits.append)
+        monkeypatch.setattr(llm.settings, "LLM_MAX_RETRIES", 2)
+        monkeypatch.setattr(llm.settings, "LLM_RETRY_BASE_SECONDS", 2)
+        return calls, waits
+
+    return install
+
+
+def _ok(text='{"cevap": "ok"}'):
+    return FakeResponse({"choices": [{"message": {"content": text}}]})
+
+
+def test_openai_retries_after_quota_and_respects_retry_after(sequence):
+    calls, waits = sequence(FakeResponse({}, status=429, headers={"Retry-After": "7"}), _ok())
+    text = llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
+    assert text == '{"cevap": "ok"}'
+    assert len(calls) == 2
+    assert waits == [7.0]
+
+
+def test_openai_backoff_without_retry_after_then_gives_up(sequence):
+    calls, waits = sequence(*[FakeResponse({}, status=503)] * 3)
+    with pytest.raises(llm.LLMError, match="3 deneme"):
+        llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
+    assert len(calls) == 3
+    assert waits == [2, 4]  # son denemeden sonra beklenmez
+
+
+def test_openai_quota_message_is_clear(sequence):
+    sequence(*[FakeResponse({}, status=429)] * 3)
+    with pytest.raises(llm.LLMError, match="HTTP 429"):
+        llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
+
+
+def test_openai_retries_connection_errors(sequence):
+    calls, waits = sequence(requests.ConnectionError("koptu"), _ok())
+    assert llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {}) == '{"cevap": "ok"}'
+    assert len(calls) == 2
+
+
+def test_openai_does_not_retry_client_errors(sequence):
+    calls, waits = sequence(FakeResponse({"error": "anahtar gecersiz"}, status=401))
+    with pytest.raises(llm.LLMError):
+        llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
+    assert len(calls) == 1 and waits == []
+
+
+def test_openai_long_retry_after_is_capped(sequence):
+    calls, waits = sequence(FakeResponse({}, status=429, headers={"Retry-After": "3600"}), _ok())
+    llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
+    assert waits == [30]
+
+
+def test_openai_strips_code_fence(sequence):
+    sequence(_ok('```json\n{"cevap": "ok"}\n```'))
+    assert llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {}) == '{"cevap": "ok"}'
+
+
+def test_gemini_style_base_url(sequence):
+    calls, _ = sequence(_ok())
+    llm.OpenAICompatibleProvider("https://generativelanguage.googleapis.com/v1beta/openai/", "k").generate_json("m", "x", {})
+    assert calls == ["https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"]
 
 
 def test_stub_follows_schema():
