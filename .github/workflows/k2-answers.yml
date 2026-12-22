@@ -1,0 +1,132 @@
+# Katman 2/3 cevaplarini bulutta Gemini ile uretir (hakem YOK).
+# Elle tetiklenir: Actions > k2-answers > Run workflow.
+# Cikti "k2-cevaplar" artifact'i: <set>_answers.json. Hakem Numan'in bilgisayarinda:
+#   python tests/eval_answers.py --judge-file answer_answers.json
+# GEMINI_API_KEY sirri yoksa is hicbir sey yapmadan biter (ozet sayfasinda yazar).
+name: k2-answers
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Gemini model adi (AI Studio'daki ad)"
+        type: string
+        required: true
+      limit:
+        description: "Kac soru (0 = hepsi). Ilk deneme icin 5."
+        type: number
+        default: 5
+      cases:
+        description: "Soru seti"
+        type: choice
+        options: [golden, heldout]
+        default: golden
+      reranker:
+        description: "Reranker acik mi (canli ortamla ayni: acik)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: k2-answers
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.12"
+  HF_HOME: ${{ github.workspace }}/.hf-cache
+
+jobs:
+  answers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Anahtar var mi
+        id: key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY sirri tanimli degil; is atlandi. (Settings > Secrets and variables > Actions)" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.skip != 'true'
+      - uses: actions/setup-python@v5
+        if: steps.key.outputs.skip != 'true'
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Bagimliliklari kur
+        if: steps.key.outputs.skip != 'true'
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+
+      - name: Model onbellegi
+        if: steps.key.outputs.skip != 'true'
+        uses: actions/cache@v4
+        with:
+          path: .hf-cache
+          key: hf-${{ hashFiles('core/retrieval.py') }}
+          restore-keys: hf-
+      - name: Modelleri indir
+        if: steps.key.outputs.skip != 'true'
+        run: |
+          python - <<'PY'
+          from sentence_transformers import CrossEncoder, SentenceTransformer
+          from core.retrieval import EMBEDDING_MODEL_NAME, RERANKER_MODEL_NAME
+          SentenceTransformer(EMBEDDING_MODEL_NAME)
+          CrossEncoder(RERANKER_MODEL_NAME)
+          PY
+      - name: ChromaDB onbellegi
+        if: steps.key.outputs.skip != 'true'
+        id: chroma-cache
+        uses: actions/cache@v4
+        with:
+          path: db/chroma_db
+          key: chroma-${{ hashFiles('data/chunks.json', 'pipeline/create_vector_db.py', 'core/retrieval.py', 'core/sources.py') }}
+      - name: ChromaDB olustur
+        if: steps.key.outputs.skip != 'true' && steps.chroma-cache.outputs.cache-hit != 'true'
+        run: python pipeline/create_vector_db.py --rebuild
+
+      - name: Cevaplari uret (Gemini)
+        if: steps.key.outputs.skip != 'true'
+        env:
+          LLM_PROVIDER: openai
+          LLM_API_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+          LLM_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CHATBOT_MODEL: ${{ inputs.model }}
+          CHATBOT_ENABLE_RERANKER: ${{ inputs.reranker && '1' || '0' }}
+          CHATBOT_LLM_TIMEOUT: "120"
+        run: |
+          CASES_ARG=""
+          if [ "${{ inputs.cases }}" = "heldout" ]; then CASES_ARG="--cases data/heldout_questions.json"; fi
+          python tests/eval_answers.py --answers-only --limit ${{ inputs.limit }} $CASES_ARG --out-dir k2-out
+
+      - name: Ozet
+        if: steps.key.outputs.skip != 'true'
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, glob, collections
+          path = glob.glob("k2-out/*_answers.json")[0]
+          data = json.load(open(path, encoding="utf-8"))
+          rows = data["rows"]
+          flags = collections.Counter(f for r in rows for f in r["flags"])
+          secs = [r["answer_seconds"] for r in rows]
+          print(f"### Katman {'3' if data['report_name'] != 'answer' else '2'} cevaplari ({data['bot_model']})\n")
+          print(f"- Soru: {len(rows)}")
+          print(f"- Ortalama cevap suresi: {sum(secs)/max(len(secs),1):.1f} sn (en uzun {max(secs, default=0):.1f})")
+          print(f"- LLM'e ulasilamayan: {flags.get('llm_unavailable', 0)}")
+          print(f"- 'Bilgi bulunamadi': {flags.get('no_answer', 0)}")
+          print(f"- Bicim uyarilari: {dict((k, v) for k, v in flags.items() if k.startswith('forbidden') or k == 'too_short')}")
+          print("\nHakem bu iste calismaz; artifact'i indirip yerelde `--judge-file` ile calistir.")
+          PY
+
+      - name: Cevaplari sakla
+        if: steps.key.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: k2-cevaplar
+          path: k2-out/*_answers.json
+          retention-days: 30
