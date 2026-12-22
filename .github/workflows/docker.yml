@@ -8,6 +8,8 @@ on:
       - Dockerfile
       - .dockerignore
       - docker-compose.yml
+      - docker-compose.prod.yml
+      - deploy/**
       - frontend/**
       - requirements.txt
       - core/**
@@ -51,3 +53,55 @@ jobs:
       - name: Kapat
         if: always()
         run: docker compose down -v
+
+  # Canli kurulumun aynisi: Caddy uzerinden tek adres. HTTPS yerine duz HTTP (:80) ile denenir.
+  prod-compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ayarlar (sahte LLM, HTTP)
+        run: |
+          printf 'SITE_ADDRESS=:80\nLLM_PROVIDER=stub\n' > .env
+      - name: Imajlari olustur ve ayaga kaldir
+        run: docker compose -f docker-compose.prod.yml up -d --build
+      - name: Caddy uzerinden API, akis ve arayuz
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost/api/health && break
+            sleep 5
+          done
+          curl -fsS http://localhost/api/health | tee health.json
+          python3 -c "import json; d=json.load(open('health.json')); assert d['status']=='ok' and d['vector_count']>0, d"
+          curl -fsS -X POST http://localhost/api/chat -H 'Content-Type: application/json' \
+            -d '{"query": "Yaz okulunda en fazla kaç AKTS ders alınabilir?", "session_id": "ci"}' | tee chat.json
+          python3 -c "import json; d=json.load(open('chat.json')); assert d['cevap'] and d['kaynaklar'], d"
+          curl -fsS -N -X POST http://localhost/api/chat/stream -H 'Content-Type: application/json' \
+            -d '{"query": "Staj başvurusu nasıl yapılır?", "session_id": "ci2"}' | head -c 400
+          echo
+          curl -fsS http://localhost/ | grep -q '<div id="root">'
+          # Derlenen arayuz API'yi /api yolundan cagirmali (localhost:8000 kalmamali)
+          docker compose -f docker-compose.prod.yml exec -T web sh -c "grep -rl 'localhost:8000' /usr/share/nginx/html" && exit 1 || true
+      - name: Loglar (hata olursa)
+        if: failure()
+        run: docker compose -f docker-compose.prod.yml logs --tail=200
+      - name: Kapat
+        if: always()
+        run: docker compose -f docker-compose.prod.yml down -v
+
+  # Oracle sunucusu ARM (aarch64). Imajlar ARM'da da derlenebiliyor mu?
+  # Acik depolarda GitHub'in ucretsiz ARM koşucusu kullanilir.
+  arm64-build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: API imaji (arm64)
+        run: docker build -t chatbot-api:arm64 .
+      - name: Arayuz imaji (arm64)
+        run: docker build --build-arg VITE_API_BASE_URL=/api -t chatbot-web:arm64 frontend
+      - name: Mimari kontrolu
+        run: |
+          docker image inspect chatbot-api:arm64 --format '{{.Architecture}}' | tee arch.txt
+          grep -q arm64 arch.txt
+          docker run --rm chatbot-api:arm64 python -c "import torch, platform; print(platform.machine(), torch.__version__)"

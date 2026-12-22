@@ -1,0 +1,18 @@
+# SITE_ADDRESS ornekleri:
+#   1-2-3-4.sslip.io  -> HTTPS (Let's Encrypt sertifikasi otomatik)
+#   :80               -> yalnizca HTTP (CI testi ya da yerel deneme)
+{$SITE_ADDRESS} {
+	encode gzip
+
+	# /api/chat -> api:8000/chat (onek silinir)
+	handle_path /api/* {
+		reverse_proxy api:8000 {
+			# /chat/stream cevabi parca parca gelsin, tamponlanmasin
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy web:80
+	}
+}

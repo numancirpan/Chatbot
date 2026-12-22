@@ -1,0 +1,54 @@
+# Canli ortam (Oracle sunucusu): tek adres, HTTPS.
+#
+#   cp .env.production.example .env   # degerleri doldur, sonra: chmod 600 .env
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Disariya yalnizca Caddy acilir (80 ve 443). Caddy HTTPS sertifikasini kendisi alir,
+# /api/* isteklerini FastAPI'ye, geri kalanini React arayuzune iletir.
+# Yerel gelistirme icin docker-compose.yml kullanilmaya devam eder.
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: true
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 90s
+      retries: 3
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        # Arayuz API'ye ayni adresin /api yolundan gider; ayri bir alan adi ya da CORS gerekmez.
+        VITE_API_BASE_URL: /api
+    restart: unless-stopped
+    expose:
+      - "80"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?SITE_ADDRESS .env icinde tanimli olmali}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+      - web
+
+volumes:
+  # Sertifikalar burada saklanir; konteyner yeniden kurulunca tekrar alinmaz.
+  caddy_data:
+  caddy_config:
