@@ -1,0 +1,328 @@
+{
+  "description": "Katman 2-EN (G5 kapisi): golden setten secilen 32 sorunun Ingilizce cevirisi (konu basina 2). Kaynak URL'leri golden'dakiyle ayni. Gorulmemis soru seti DEGILDIR (golden'in Ingilizce hali); dil isleme olcumu icindir. Bu sete bakarak kural ya da istem yazilmaz. Calistirma: python tests/eval_answers.py --cases data/english_questions.json",
+  "behaviors": {
+    "answer_en": "Soruyu Ingilizce cevaplar ve resmi kanita dayanir; kanit yoksa bilgi bulunamadigini Ingilizce soyler."
+  },
+  "cases": [
+    {
+      "id": "en_staj_001",
+      "category": "staj",
+      "behavior": "answer_en",
+      "turns": [
+        "How many days is the mandatory internship?"
+      ],
+      "source_url": "https://bm.mf.duzce.edu.tr/sayfa/4a82/staj",
+      "golden_id": "staj_001"
+    },
+    {
+      "id": "en_staj_002",
+      "category": "staj",
+      "behavior": "answer_en",
+      "turns": [
+        "How do I apply for an internship?"
+      ],
+      "source_url": "https://bm.mf.duzce.edu.tr/sayfa/878b/stajlar-hakkinda-sikca-sorulan-sorular",
+      "golden_id": "staj_002"
+    },
+    {
+      "id": "en_ders_kaydi_001",
+      "category": "ders_kaydi",
+      "behavior": "answer_en",
+      "turns": [
+        "How do I renew my registration for the semester?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/e61c395b-bd05-4300-b312-0753ab748943",
+      "golden_id": "ders_kaydi_001"
+    },
+    {
+      "id": "en_ders_kaydi_002",
+      "category": "ders_kaydi",
+      "behavior": "answer_en",
+      "turns": [
+        "When does course registration start?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/264a1c72-d5aa-4885-961e-75e0ba94acd5",
+      "golden_id": "ders_kaydi_002"
+    },
+    {
+      "id": "en_add_drop_001",
+      "category": "add_drop",
+      "behavior": "answer_en",
+      "turns": [
+        "When is the add-drop week?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/264a1c72-d5aa-4885-961e-75e0ba94acd5",
+      "golden_id": "add_drop_001"
+    },
+    {
+      "id": "en_add_drop_002",
+      "category": "add_drop",
+      "behavior": "answer_en",
+      "turns": [
+        "Can I add a course during the add-drop period?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/e61c395b-bd05-4300-b312-0753ab748943",
+      "golden_id": "add_drop_002"
+    },
+    {
+      "id": "en_devamsizlik_001",
+      "category": "devamsizlik",
+      "behavior": "answer_en",
+      "turns": [
+        "What is the attendance limit?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/e61c395b-bd05-4300-b312-0753ab748943",
+      "golden_id": "devamsizlik_001"
+    },
+    {
+      "id": "en_devamsizlik_002",
+      "category": "devamsizlik",
+      "behavior": "answer_en",
+      "turns": [
+        "What happens if I fail a course because of absences?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/3fde6de1-6503-4417-b064-65c06de89f1d",
+      "golden_id": "devamsizlik_002"
+    },
+    {
+      "id": "en_sinavlar_001",
+      "category": "sinavlar",
+      "behavior": "answer_en",
+      "turns": [
+        "Who is eligible to take a make-up exam for an excused absence?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/0a10d86d-7915-4164-b60b-2e4d3ac59f19",
+      "golden_id": "sinavlar_001"
+    },
+    {
+      "id": "en_sinavlar_002",
+      "category": "sinavlar",
+      "behavior": "answer_en",
+      "turns": [
+        "Is there a resit exam?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/0070ab4a-559e-41a3-b1c7-1c28b68f0514",
+      "golden_id": "sinavlar_002"
+    },
+    {
+      "id": "en_not_sistemi_ortalama_001",
+      "category": "not_sistemi_ortalama",
+      "behavior": "answer_en",
+      "turns": [
+        "How is the cumulative GPA (GANO) calculated?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/e61c395b-bd05-4300-b312-0753ab748943",
+      "golden_id": "not_sistemi_ortalama_001"
+    },
+    {
+      "id": "en_not_sistemi_ortalama_002",
+      "category": "not_sistemi_ortalama",
+      "behavior": "answer_en",
+      "turns": [
+        "Can I pass a course with a DC grade?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/3fde6de1-6503-4417-b064-65c06de89f1d",
+      "golden_id": "not_sistemi_ortalama_002"
+    },
+    {
+      "id": "en_mezuniyet_001",
+      "category": "mezuniyet",
+      "behavior": "answer_en",
+      "turns": [
+        "What are the graduation requirements?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/0bf859f9-969c-4171-b6ae-356555f8dd99",
+      "golden_id": "mezuniyet_001"
+    },
+    {
+      "id": "en_mezuniyet_002",
+      "category": "mezuniyet",
+      "behavior": "answer_en",
+      "turns": [
+        "What GPA do I need to graduate?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/2b51265c-b4f6-4ba4-b61d-7a8f4c6dd0ff",
+      "golden_id": "mezuniyet_002"
+    },
+    {
+      "id": "en_cap_yandal_001",
+      "category": "cap_yandal",
+      "behavior": "answer_en",
+      "turns": [
+        "How do I apply for the double major program (ÇAP)?"
+      ],
+      "source_url": "https://bm.mf.duzce.edu.tr/sayfa/fdcb/cift-anadal-ve-yandal",
+      "golden_id": "cap_yandal_001"
+    },
+    {
+      "id": "en_cap_yandal_002",
+      "category": "cap_yandal",
+      "behavior": "answer_en",
+      "turns": [
+        "What GPA is required for the double major program?"
+      ],
+      "source_url": "https://bm.mf.duzce.edu.tr/sayfa/fdcb/cift-anadal-ve-yandal",
+      "golden_id": "cap_yandal_002"
+    },
+    {
+      "id": "en_yatay_gecis_001",
+      "category": "yatay_gecis",
+      "behavior": "answer_en",
+      "turns": [
+        "How do I apply for a horizontal transfer?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/cd218698-9e13-4d5b-911a-deeb096326de",
+      "golden_id": "yatay_gecis_001"
+    },
+    {
+      "id": "en_yatay_gecis_002",
+      "category": "yatay_gecis",
+      "behavior": "answer_en",
+      "turns": [
+        "What are the requirements for an internal horizontal transfer?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/5f02abd3-26b9-499e-9719-bb7062f10337",
+      "golden_id": "yatay_gecis_002"
+    },
+    {
+      "id": "en_harc_ucret_001",
+      "category": "harc_ucret",
+      "behavior": "answer_en",
+      "turns": [
+        "When do I have to pay the tuition fee?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/c4035fe1-0ea7-42b8-a7dc-8929456f9745",
+      "golden_id": "harc_ucret_001"
+    },
+    {
+      "id": "en_harc_ucret_002",
+      "category": "harc_ucret",
+      "behavior": "answer_en",
+      "turns": [
+        "How much is the tuition fee?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/c4035fe1-0ea7-42b8-a7dc-8929456f9745",
+      "golden_id": "harc_ucret_002"
+    },
+    {
+      "id": "en_burs_001",
+      "category": "burs",
+      "behavior": "answer_en",
+      "turns": [
+        "How do I apply for a scholarship?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/22a1f570-c7f7-4dd8-8598-616f2ae00e21",
+      "golden_id": "burs_001"
+    },
+    {
+      "id": "en_burs_002",
+      "category": "burs",
+      "behavior": "answer_en",
+      "turns": [
+        "What are the requirements to get a scholarship?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/6ed94076-f5da-44ae-aa4a-244b58ad825e",
+      "golden_id": "burs_002"
+    },
+    {
+      "id": "en_ogrenci_belgesi_transkript_001",
+      "category": "ogrenci_belgesi_transkript",
+      "behavior": "answer_en",
+      "turns": [
+        "How can I get a student certificate?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/b67441bf-8724-4f5a-b340-a963f8354d6a",
+      "golden_id": "ogrenci_belgesi_transkript_001"
+    },
+    {
+      "id": "en_ogrenci_belgesi_transkript_002",
+      "category": "ogrenci_belgesi_transkript",
+      "behavior": "answer_en",
+      "turns": [
+        "Where can I get my transcript?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/5c5910a2-7cf3-475c-86ff-83539c7b73da",
+      "golden_id": "ogrenci_belgesi_transkript_002"
+    },
+    {
+      "id": "en_askerlik_tecili_001",
+      "category": "askerlik_tecili",
+      "behavior": "answer_en",
+      "turns": [
+        "How do I get my military service deferred?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458",
+      "golden_id": "askerlik_tecili_001"
+    },
+    {
+      "id": "en_askerlik_tecili_002",
+      "category": "askerlik_tecili",
+      "behavior": "answer_en",
+      "turns": [
+        "Which documents are needed for military service deferment?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458",
+      "golden_id": "askerlik_tecili_002"
+    },
+    {
+      "id": "en_disiplin_islemleri_001",
+      "category": "disiplin_islemleri",
+      "behavior": "answer_en",
+      "turns": [
+        "What types of disciplinary penalties are there?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/a3dc4e5a-a9d6-45f0-8ec8-0b6d8293987c",
+      "golden_id": "disiplin_islemleri_001"
+    },
+    {
+      "id": "en_disiplin_islemleri_002",
+      "category": "disiplin_islemleri",
+      "behavior": "answer_en",
+      "turns": [
+        "How does the disciplinary process work?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d1618f0a-1e79-4d1b-9995-3c9dc779a864",
+      "golden_id": "disiplin_islemleri_002"
+    },
+    {
+      "id": "en_yaz_okulu_001",
+      "category": "yaz_okulu",
+      "behavior": "answer_en",
+      "turns": [
+        "How do I apply for summer school?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/0a10d86d-7915-4164-b60b-2e4d3ac59f19",
+      "golden_id": "yaz_okulu_001"
+    },
+    {
+      "id": "en_yaz_okulu_002",
+      "category": "yaz_okulu",
+      "behavior": "answer_en",
+      "turns": [
+        "What is the maximum number of courses I can take in summer school?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/0a10d86d-7915-4164-b60b-2e4d3ac59f19",
+      "golden_id": "yaz_okulu_002"
+    },
+    {
+      "id": "en_muafiyet_intibak_001",
+      "category": "muafiyet_intibak",
+      "behavior": "answer_en",
+      "turns": [
+        "How do I apply for a course exemption?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/b67441bf-8724-4f5a-b340-a963f8354d6a",
+      "golden_id": "muafiyet_intibak_001"
+    },
+    {
+      "id": "en_muafiyet_intibak_002",
+      "category": "muafiyet_intibak",
+      "behavior": "answer_en",
+      "turns": [
+        "How is course equivalence (intibak) determined?"
+      ],
+      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/b67441bf-8724-4f5a-b340-a963f8354d6a",
+      "golden_id": "muafiyet_intibak_002"
+    }
+  ]
+}
