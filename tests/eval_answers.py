@@ -32,6 +32,8 @@ from core.llm import LLMError, get_provider  # noqa: E402
 from tests.test_retrieval import load_cases  # noqa: E402
 
 FORBIDDEN = ["saygilarimla", "saygilarimizla", "according", "please", "however"]
+# Turkce cevapta Ingilizce kacak sayilan kelimeler; Ingilizce set (behavior *_en) icin yasak degil.
+ENGLISH_LEAK = {"according", "please", "however"}
 
 JUDGE_PROMPT = """Bir universite chatbot cevabini denetliyorsun. Yalnizca asagidaki KANITLARA bak.
 Kendi bilgini KULLANMA.
@@ -71,7 +73,7 @@ JUDGE_SCHEMA = {
 }
 
 
-def deterministic_flags(answer: str) -> list:
+def deterministic_flags(answer: str, allow_english: bool = False) -> list:
     normalized = normalize_text(answer)
     flags = []
     if normalize_text(NO_ANSWER_TEXT) in normalized:
@@ -84,7 +86,10 @@ def deterministic_flags(answer: str) -> list:
         flags.append("llm_unavailable")
     if len(normalized) < 30:
         flags.append("too_short")
-    flags += [f"forbidden:{term}" for term in FORBIDDEN if term in normalized]
+    flags += [
+        f"forbidden:{term}" for term in FORBIDDEN
+        if term in normalized and not (allow_english and term in ENGLISH_LEAK)
+    ]
     return flags
 
 
@@ -153,7 +158,7 @@ def collect_answers(bot, cases: list, partial: Path) -> list:
             "question": case["turns"][-1],
             "answer": result["cevap"],
             "evidence": bot._format_evidence_text(bot.last_answer_context),
-            "flags": deterministic_flags(result["cevap"]),
+            "flags": deterministic_flags(result["cevap"], allow_english=case["behavior"].endswith("_en")),
             "source_hit": case.get("source_url") in [s.get("url") for s in result["kaynaklar"]] if case.get("source_url") else None,
             "answer_seconds": round(time.time() - started, 1),
             "bot_model": bot.model_name,

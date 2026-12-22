@@ -79,3 +79,21 @@ def test_judge_file_does_not_start_the_bot(fakes, tmp_path, monkeypatch):
 def test_answers_only_and_judge_file_are_exclusive(tmp_path):
     with pytest.raises(SystemExit):
         ev.main(["--answers-only", "--judge-file", str(tmp_path / "x.json")])
+
+
+def test_english_words_are_not_format_errors_for_english_set():
+    answer = "According to the regulation, the internship is 25 working days. Please check the official page."
+    assert any(f.startswith("forbidden:") for f in ev.deterministic_flags(answer))
+    assert not any(f.startswith("forbidden:") for f in ev.deterministic_flags(answer, allow_english=True))
+    # Turkce kapanis Ingilizce sette de hata
+    assert "forbidden:saygilarimla" in ev.deterministic_flags("Staj 25 is gunudur. Saygilarimla", allow_english=True)
+
+
+def test_english_set_is_valid():
+    data = json.loads((ev.ROOT / "data" / "english_questions.json").read_text(encoding="utf-8"))
+    golden = {c["id"]: c for c in json.loads((ev.ROOT / "data" / "golden_questions.json").read_text(encoding="utf-8"))}
+    assert len(data["cases"]) >= 30
+    for case in data["cases"]:
+        assert case["behavior"] in data["behaviors"]
+        assert len(case["turns"]) == 1 and case["turns"][0].strip()
+        assert golden[case["golden_id"]]["source_url"] == case["source_url"]
