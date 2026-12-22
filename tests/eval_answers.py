@@ -9,6 +9,12 @@ Ollama gerekir. Calistirma:
   python tests/eval_answers.py --limit 20                              # Katman 2: golden set
   python tests/eval_answers.py --cases data/heldout_questions.json     # Katman 3: gorulmemis sorular
 Rapor: data/reports/<set>_eval_latest.json
+
+Iki asamali calistirma (cevaplar bulutta, hakem yerelde):
+  python tests/eval_answers.py --answers-only                          # yalniz cevaplar -> <set>_answers.json
+  python tests/eval_answers.py --judge-file data/reports/answer_answers.json   # yalniz hakem
+Ilk adim GitHub Actions'ta Gemini ile (k2-answers isi), ikinci adim Ollama'li bilgisayarda calisir.
+Iki asamanin sonucu tek komutluk kosuyla ayni rapor bicimindedir.
 """
 import argparse
 import json
@@ -106,34 +112,25 @@ def judge(model: str, row: dict) -> dict:
         return {"grounded": False, "answers_question": False, "behavior_ok": False, "unsupported": [], "judge_error": str(exc)}
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=0)
-    # gemma3:12b denendi: yanlis sayi/tarihleri kaciriyor (5 anlasmazliktan 3'unde qwen3.6 hakli, CHECKPOINT.md).
-    parser.add_argument("--judge-model", default=settings.JUDGE_MODEL)
-    parser.add_argument("--cases", help="Katman 3 dosyasi (turns/behavior bicimi); verilmezse golden set")
-    args = parser.parse_args()
-
-    if args.cases:
-        data = json.loads(Path(args.cases).read_text(encoding="utf-8"))
+def load_eval_cases(cases_path: str | None):
+    """Golden set (Katman 2) ya da turns/behavior bicimindeki bir dosya (Katman 3)."""
+    if cases_path:
+        data = json.loads(Path(cases_path).read_text(encoding="utf-8"))
         BEHAVIORS.update(data["behaviors"])
-        cases = data["cases"]
-        report_name = Path(args.cases).stem.replace("_questions", "")
-    else:
-        cases = [
-            {"id": c["id"], "category": c["topic"], "behavior": "answer", "turns": [c["query"]], "source_url": c["source_url"]}
-            for c in load_cases()
-        ]
-        report_name = "answer"
-    cases = cases[: args.limit or None]
+        return data["cases"], Path(cases_path).stem.replace("_questions", "")
+    cases = [
+        {"id": c["id"], "category": c["topic"], "behavior": "answer", "turns": [c["query"]], "source_url": c["source_url"]}
+        for c in load_cases()
+    ]
+    return cases, "answer"
 
-    bot = RAGChatbot()
-    if bot.model_name == args.judge_model:
-        print("UYARI: hakem ile cevap modeli ayni; bu ikili dogrulama sayilmaz.")
-    # Iki asama: once tum cevaplar, sonra tum hakem kararlari. Modeller GPU'ya sigmadigi icin
-    # her soruda bot/hakem arasinda gidip gelmek modeli her seferinde yeniden yukler (~4 dk/soru).
-    # Her cevap aninda diske eklenir; kesilen kosu ayni modelle yeniden baslatilinca kaldigi yerden surer.
-    partial = ROOT / "data" / "reports" / f"{report_name}_eval_partial.jsonl"
+
+def collect_answers(bot, cases: list, partial: Path) -> list:
+    """Her soruyu sorar, cevabi ve LLM'e verilen kanitlari kaydeder.
+
+    Her cevap aninda `partial` dosyasina eklenir; kesilen kosu ayni modelle yeniden baslatilinca
+    kaldigi yerden surer.
+    """
     rows = []
     if partial.exists():
         rows = [json.loads(line) for line in partial.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -164,22 +161,24 @@ def main() -> int:
         with partial.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(rows[-1], ensure_ascii=False) + "\n")
         print(f"[cevap {n}/{len(cases)}] {case['id']} {rows[-1]['answer_seconds']}s", flush=True)
-    out = ROOT / "data" / "reports" / f"{report_name}_eval_latest.json"
-    out.write_text(json.dumps({"summary": "hakem bekleniyor", "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
+    return rows
 
-    # Hakem yuklenmeden once cevap modeli bosaltilir; ikisi birlikte 31 GB RAM'i asabiliyor.
-    get_provider().unload(bot.model_name)
+
+def judge_rows(rows: list, judge_model: str) -> list:
     for n, row in enumerate(rows, 1):
-        row.update(judge(args.judge_model, row))
+        row.update(judge(judge_model, row))
         row["double_verified"] = is_double_verified(row)
         mark = "OK " if row["double_verified"] else "BAD"
         print(f"[hakem {n}/{len(rows)}] {mark} {row['id']} grounded={row['grounded']} behavior_ok={row['behavior_ok']} flags={row['flags']}", flush=True)
+    return rows
 
+
+def summarize(rows: list, bot_model: str, judge_model: str) -> dict:
     total = len(rows)
     summary = {
         "n": total,
-        "bot_model": bot.model_name,
-        "judge_model": args.judge_model,
+        "bot_model": bot_model,
+        "judge_model": judge_model,
         "query_rewrite": settings.QUERY_REWRITE,
         "grounded_rate": sum(r["grounded"] for r in rows) / total,
         "answered_rate": sum(r["answers_question"] for r in rows) / total,
@@ -195,9 +194,63 @@ def main() -> int:
     }
     if rows[0]["source_hit"] is not None:
         summary["source_hit_rate"] = sum(r["source_hit"] for r in rows) / total
+    return summary
+
+
+def main(argv: list | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=0)
+    # gemma3:12b denendi: yanlis sayi/tarihleri kaciriyor (5 anlasmazliktan 3'unde qwen3.6 hakli, CHECKPOINT.md).
+    parser.add_argument("--judge-model", default=settings.JUDGE_MODEL)
+    parser.add_argument("--cases", help="Katman 3 dosyasi (turns/behavior bicimi); verilmezse golden set")
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument("--answers-only", action="store_true", help="Yalniz cevaplari uret, hakemi calistirma")
+    stage.add_argument("--judge-file", help="--answers-only ile uretilmis cevap dosyasini hakeme ver (bot calismaz)")
+    parser.add_argument("--out-dir", default=str(ROOT / "data" / "reports"), help="Raporlarin yazilacagi klasor")
+    args = parser.parse_args(argv)
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.judge_file:
+        data = json.loads(Path(args.judge_file).read_text(encoding="utf-8"))
+        rows, report_name = data["rows"], data["report_name"]
+        rows = rows[: args.limit or None]
+        bot_model = rows[0]["bot_model"] if rows else ""
+        print(f"{len(rows)} cevap dosyadan okundu ({args.judge_file}), cevap modeli: {bot_model}")
+        if bot_model == args.judge_model:
+            print("UYARI: hakem ile cevap modeli ayni; bu ikili dogrulama sayilmaz.")
+    else:
+        cases, report_name = load_eval_cases(args.cases)
+        cases = cases[: args.limit or None]
+        bot = RAGChatbot()
+        bot_model = bot.model_name
+        if not args.answers_only and bot_model == args.judge_model:
+            print("UYARI: hakem ile cevap modeli ayni; bu ikili dogrulama sayilmaz.")
+        # Iki asama: once tum cevaplar, sonra tum hakem kararlari. Modeller GPU'ya sigmadigi icin
+        # her soruda bot/hakem arasinda gidip gelmek modeli her seferinde yeniden yukler (~4 dk/soru).
+        partial = out_dir / f"{report_name}_eval_partial.jsonl"
+        rows = collect_answers(bot, cases, partial)
+        if args.answers_only:
+            answers = out_dir / f"{report_name}_answers.json"
+            answers.write_text(
+                json.dumps({"report_name": report_name, "bot_model": bot_model, "rows": rows}, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            partial.unlink(missing_ok=True)
+            print(f"{len(rows)} cevap yazildi: {answers}")
+            return 0
+        out = out_dir / f"{report_name}_eval_latest.json"
+        out.write_text(json.dumps({"summary": "hakem bekleniyor", "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
+        # Hakem yuklenmeden once cevap modeli bosaltilir; ikisi birlikte 31 GB RAM'i asabiliyor.
+        get_provider().unload(bot_model)
+
+    out = out_dir / f"{report_name}_eval_latest.json"
+    rows = judge_rows(rows, args.judge_model)
+    summary = summarize(rows, bot_model, args.judge_model)
     out.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
-    partial.unlink(missing_ok=True)
+    if not args.judge_file:
+        (out_dir / f"{report_name}_eval_partial.jsonl").unlink(missing_ok=True)
     return 0
 
 
