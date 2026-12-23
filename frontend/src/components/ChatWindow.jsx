@@ -3,41 +3,8 @@ import ErrorState from "./ErrorState.jsx";
 import LoadingState from "./LoadingState.jsx";
 import MessageInput from "./MessageInput.jsx";
 import MessageList from "./MessageList.jsx";
+import { LANGUAGES, SUGGESTED_QUESTIONS, translate, useI18n } from "../i18n.jsx";
 
-const SUGGESTED_QUESTIONS = [
-  {
-    category: "Staj",
-    items: [
-      "Zorunlu staj kaç iş günü?",
-      "Staj defteri ne zaman teslim edilir?",
-      "Staj için hangi belgeler gerekir?",
-    ],
-  },
-  {
-    category: "Ders Kaydı",
-    items: [
-      "Ders kaydında danışman onayı gerekiyor mu?",
-      "Kayıt yenileme ne zaman tamamlanır?",
-      "Üstten ders alma şartı nedir?",
-    ],
-  },
-  {
-    category: "Yaz Okulu",
-    items: [
-      "Yaz okulunda en fazla kaç AKTS alınabilir?",
-      "Yaz okulu dersleri nasıl onaylanır?",
-      "Başka üniversiteden yaz okulu alınabilir mi?",
-    ],
-  },
-  {
-    category: "Belgeler",
-    items: [
-      "Transkript nereden alınır?",
-      "Öğrenci belgesi nasıl alınır?",
-      "Askerlik tecil belgesi için ne gerekir?",
-    ],
-  },
-];
 
 export default function ChatWindow({
   session,
@@ -49,6 +16,7 @@ export default function ChatWindow({
   onProgramScopeChange,
   onToggleSidebar,
 }) {
+  const { t, language, setLanguage } = useI18n();
   const [confirmClear, setConfirmClear] = useState(false);
   const hasMessages = Boolean(session?.messages?.length);
 
@@ -64,18 +32,28 @@ export default function ChatWindow({
           className="icon-button mobile-menu"
           type="button"
           onClick={onToggleSidebar}
-          aria-label="Sohbet listesini aç"
-          title="Sohbet listesi"
+          aria-label={t("sidebar.open")}
+          title={t("sidebar.list")}
         >
           ☰
         </button>
         <div className="topbar-title">
-          <h1>{session?.title || "Yeni sohbet"}</h1>
+          <h1>{!session?.title || session.title === translate("tr", "chat.new") ? t("chat.new") : session.title}</h1>
           <p className={`health ${health.status}`}>{health.message}</p>
         </div>
-        <div className="topbar-controls" aria-label="Sohbet kontrolleri">
+        <div className="topbar-controls" aria-label={t("topbar.controls")}>
           <label className="scope-select">
-            <span>Program</span>
+            <span>{t("topbar.language")}</span>
+            <select value={language} onChange={(event) => setLanguage(event.target.value)}>
+              {LANGUAGES.map((code) => (
+                <option key={code} value={code}>
+                  {code === "tr" ? "Türkçe" : "English"}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="scope-select">
+            <span>{t("topbar.program")}</span>
             <select
               value={session?.programScope || ""}
               onChange={(event) => onProgramScopeChange(event.target.value)}
@@ -83,7 +61,7 @@ export default function ChatWindow({
             >
               {programOptions.map((option) => (
                 <option key={option.value || "general"} value={option.value}>
-                  {option.label}
+                  {t(`program.${option.value || "general"}`)}
                 </option>
               ))}
             </select>
@@ -96,21 +74,21 @@ export default function ChatWindow({
               disabled={session?.loading || !hasMessages}
               aria-expanded={confirmClear}
             >
-              Temizle
+              {t("clear.button")}
             </button>
             {confirmClear ? (
-              <div className="clear-confirm" role="dialog" aria-label="Sohbeti temizle">
-                <span>Bu sohbet temizlensin mi?</span>
+              <div className="clear-confirm" role="dialog" aria-label={t("clear.dialog")}>
+                <span>{t("clear.question")}</span>
                 <div>
                   <button
                     type="button"
                     className="confirm-cancel"
                     onClick={() => setConfirmClear(false)}
                   >
-                    Vazgeç
+                    {t("clear.cancel")}
                   </button>
                   <button type="button" className="confirm-danger" onClick={handleClear}>
-                    Temizle
+                    {t("clear.button")}
                   </button>
                 </div>
               </div>
@@ -122,8 +100,8 @@ export default function ChatWindow({
       <section className="conversation" aria-live="polite">
         <MessageList messages={session?.messages || []} onFeedback={onFeedback} />
         {!hasMessages ? (
-          <div className="prompt-groups" aria-label="Örnek sorular">
-            {SUGGESTED_QUESTIONS.map((group) => (
+          <div className="prompt-groups" aria-label={t("prompts.aria")}>
+            {SUGGESTED_QUESTIONS[language].map((group) => (
               <section className="prompt-group" key={group.category}>
                 <h3>{group.category}</h3>
                 <div className="prompt-grid">

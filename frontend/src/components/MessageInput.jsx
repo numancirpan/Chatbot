@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
+import { useI18n } from "../i18n.jsx";
 
 export default function MessageInput({ disabled, onSend }) {
+  const { t } = useI18n();
   const [value, setValue] = useState("");
   const textareaRef = useRef(null);
 
@@ -43,14 +45,14 @@ export default function MessageInput({ disabled, onSend }) {
               submit(event);
             }
           }}
-          placeholder="Sorunuzu yazın..."
+          placeholder={t("input.placeholder")}
           rows={1}
           disabled={disabled}
-          aria-label="Sorunuzu yazın"
+          aria-label={t("input.placeholder")}
         />
       </div>
-      <button type="submit" disabled={disabled || !value.trim()} title="Gönder">
-        <span>Gönder</span>
+      <button type="submit" disabled={disabled || !value.trim()} title={t("input.send")}>
+        <span>{t("input.send")}</span>
       </button>
     </form>
   );
