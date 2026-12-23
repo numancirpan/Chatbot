@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
+sys.path.insert(0, str(ROOT))
 
 import smart_chunker as sc  # noqa: E402
 
@@ -58,3 +59,13 @@ def test_block_repeated_within_one_page_is_kept_once():
     data[2]["icerik"] += "\n\n" + data[2]["icerik"].split("\n\n")[3]
     cleaned, _ = sc.strip_site_boilerplate(data)
     assert cleaned[2]["icerik"].count("24 AKTS") == 1
+
+
+def test_index_text_adds_title_once():
+    from core.retrieval import index_text
+
+    chunk = {"source_title": "Çift Anadal ve Yandal", "content": "b) İki programda ortak sayılan dersler..."}
+    assert index_text(chunk) == "Çift Anadal ve Yandal\nb) İki programda ortak sayılan dersler..."
+    already = {"source_title": "Yaz Okulu Yönergesi", "content": "Yaz Okulu Yönergesi MADDE 1- ..."}
+    assert index_text(already) == already["content"]  # baslik zaten basta: tekrar eklenmez
+    assert index_text({"content": "metin"}) == "metin"

@@ -107,6 +107,7 @@ from core.retrieval import (  # noqa: F401
     RERANKER_MODEL_NAME,
     RERANK_POOL,
     build_embedding_function,
+    index_text,
 )
 
 
@@ -357,7 +358,7 @@ class RAGChatbot:
         candidates = [self.chunks[index] for index in sorted(scores, key=scores.get, reverse=True)[:pool_size]]
         if not self.enable_reranker or len(candidates) <= 1:
             return candidates[:k]
-        rerank_scores = self._get_reranker().predict([[query, chunk["content"]] for chunk in candidates], batch_size=16)
+        rerank_scores = self._get_reranker().predict([[query, index_text(chunk)] for chunk in candidates], batch_size=16)
         order = sorted(range(len(candidates)), key=lambda i: rerank_scores[i], reverse=True)
         return [candidates[i] for i in order[:k]]
 

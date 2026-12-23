@@ -36,10 +36,25 @@ def build_embedding_function():
     )
 
 
+def index_text(chunk: Dict) -> str:
+    """Aramada kullanilan metin: belge basligi + parcanin metni.
+
+    Bir parca cogu zaman konusunun adini tasimaz ("b) Iki programda da ortak sayilan dersler...");
+    konuyu soyleyen sayfanin basligidir ("Cift Anadal ve Yandal"). Baslik onceden site menusuyle
+    kaza eseri metne giriyordu; menu temizlenince bilerek ekleniyor. BM25, e5 vektorleri ve
+    reranker ayni metni gorur. Cevap isteminde ve kaynak listesinde parcanin kendisi kullanilir.
+    """
+    content = chunk.get("content", "")
+    title = " ".join(str(chunk.get("source_title", "")).split())
+    if not title or title.lower() in content[:200].lower():
+        return content
+    return f"{title}\n{content}"
+
+
 class BM25Search:
     def __init__(self, chunks: List[Dict]):
         self.chunks = chunks
-        self.bm25 = BM25Okapi([tokenize(chunk["content"]) for chunk in chunks])
+        self.bm25 = BM25Okapi([tokenize(index_text(chunk)) for chunk in chunks])
 
     def search(self, query: str, k: int = 5, allowed_indexes: Optional[Set[int]] = None) -> List[Dict]:
         query_tokens = tokenize(query)
