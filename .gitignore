@@ -31,3 +31,6 @@ data/generation_finetune_data.json
 data/embeddings.npy
 data/metadata.json
 outputs/*.xlsx
+
+# Kullanici geri bildirimleri (SQLite; core/feedback.py)
+var/

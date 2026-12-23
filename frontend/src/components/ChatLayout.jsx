@@ -2,7 +2,7 @@ import { useState } from "react";
 import ChatWindow from "./ChatWindow.jsx";
 import Sidebar from "./Sidebar.jsx";
 
-export default function ChatLayout({ chat, health, onSend, onClearSession }) {
+export default function ChatLayout({ chat, health, onSend, onFeedback, onClearSession }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
@@ -35,6 +35,7 @@ export default function ChatLayout({ chat, health, onSend, onClearSession }) {
         health={health}
         programOptions={chat.programOptions}
         onSend={onSend}
+        onFeedback={onFeedback}
         onClearSession={onClearSession}
         onProgramScopeChange={(programScope) =>
           chat.setSessionProgramScope(chat.activeSession.id, programScope)

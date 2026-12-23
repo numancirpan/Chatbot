@@ -44,6 +44,7 @@ export default function ChatWindow({
   health,
   programOptions,
   onSend,
+  onFeedback,
   onClearSession,
   onProgramScopeChange,
   onToggleSidebar,
@@ -119,7 +120,7 @@ export default function ChatWindow({
       </header>
 
       <section className="conversation" aria-live="polite">
-        <MessageList messages={session?.messages || []} />
+        <MessageList messages={session?.messages || []} onFeedback={onFeedback} />
         {!hasMessages ? (
           <div className="prompt-groups" aria-label="Örnek sorular">
             {SUGGESTED_QUESTIONS.map((group) => (

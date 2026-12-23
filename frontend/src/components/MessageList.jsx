@@ -1,6 +1,6 @@
 import MessageBubble from "./MessageBubble.jsx";
 
-export default function MessageList({ messages }) {
+export default function MessageList({ messages, onFeedback }) {
   if (!messages.length) {
     return (
       <div className="empty-state">
@@ -17,7 +17,11 @@ export default function MessageList({ messages }) {
   return (
     <div className="message-list">
       {messages.map((message) => (
-        <MessageBubble key={message.id} message={message} />
+        <MessageBubble
+          key={message.id}
+          message={message}
+          onFeedback={onFeedback ? (msg, rating, note) => onFeedback(msg, rating, note, messages) : null}
+        />
       ))}
     </div>
   );

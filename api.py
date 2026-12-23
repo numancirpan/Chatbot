@@ -4,7 +4,7 @@ import json
 import queue
 from collections import OrderedDict
 from threading import Lock, Thread
-from typing import Any, Dict, Iterator, List
+from typing import Any, Dict, Iterator, List, Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from core import settings
 from core.chatbot import RAGChatbot
+from core.feedback import FeedbackStore
 
 
 app = FastAPI(
@@ -40,6 +41,7 @@ _engine_lock = Lock()
 _chat_lock = Lock()  # modeller es zamanli cagrilara karsi korunur: ayni anda tek soru
 _engine: RAGChatbot | None = None
 _sessions: "OrderedDict[str, RAGChatbot]" = OrderedDict()
+_feedback_store: FeedbackStore | None = None
 
 
 class ChatRequest(BaseModel):
@@ -66,6 +68,15 @@ class ChatResponse(BaseModel):
     kaynaklar: List[SourceItem]
 
 
+class FeedbackRequest(BaseModel):
+    rating: Literal["up", "down"] = Field(..., description="up: begendim, down: begenmedim")
+    query: str = Field(..., min_length=1, max_length=2000, description="Cevabi alinan soru")
+    answer: str = Field(..., min_length=1, max_length=8000, description="Botun verdigi cevap")
+    note: str = Field(default="", max_length=1000, description="Istege bagli kisa not")
+    sources: List[str] = Field(default_factory=list, max_length=10, description="Cevaptaki kaynak adresleri")
+    language: Literal["tr", "en"] = Field(default="tr", description="Arayuz dili")
+
+
 def _normalize_session_id(session_id: str | None) -> str:
     normalized = (session_id or "").strip()
     if not normalized:
@@ -81,6 +92,14 @@ def get_engine() -> RAGChatbot:
         if _engine is None:
             _engine = RAGChatbot()
         return _engine
+
+
+def get_feedback_store() -> FeedbackStore:
+    global _feedback_store
+    with _engine_lock:
+        if _feedback_store is None:
+            _feedback_store = FeedbackStore(settings.FEEDBACK_DB_PATH)
+        return _feedback_store
 
 
 def get_session(session_id: str | None = None, program_scope: str | None = None) -> RAGChatbot:
@@ -134,6 +153,22 @@ def reset_memory(payload: ResetMemoryRequest | None = None) -> Dict[str, str]:
     with _chat_lock:
         bot.clear_memory()
     return {"status": "ok"}
+
+
+@app.post("/feedback")
+def feedback(payload: FeedbackRequest) -> Dict[str, Any]:
+    """Bir cevaba begendim/begenmedim ve istege bagli not. IP ya da oturum kimligi saklanmaz."""
+    sources = [url[:500] for url in payload.sources if url.startswith(("http://", "https://"))]
+    feedback_id = get_feedback_store().add(
+        rating=payload.rating,
+        query=payload.query,
+        answer=payload.answer,
+        note=payload.note,
+        sources=sources,
+        language=payload.language,
+        model=settings.ANSWER_MODEL,
+    )
+    return {"status": "ok", "id": feedback_id}
 
 
 def _sse(event: str, data: Any) -> str:
