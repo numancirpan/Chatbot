@@ -3,11 +3,16 @@
 #   cp .env.production.example .env   # degerleri doldur, sonra: chmod 600 .env
 #   docker compose -f docker-compose.prod.yml up -d --build
 #
+# Otomatik guncelleme: main'e her birlestirmede GitHub Actions imajlari kendi makinesinde
+# derleyip ghcr.io'ya koyar, sunucu yalnizca indirir (deploy/deploy.sh). Boylece 1 GB'lik
+# sunucu agir derlemeyi yapmaz. Elle derlemek icin yukaridaki --build komutu yine calisir.
+#
 # Disariya yalnizca Caddy acilir (80 ve 443). Caddy HTTPS sertifikasini kendisi alir,
 # /api/* isteklerini FastAPI'ye, geri kalanini React arayuzune iletir.
 # Yerel gelistirme icin docker-compose.yml kullanilmaya devam eder.
 services:
   api:
+    image: ghcr.io/numancirpan/chatbot-api:${IMAGE_TAG:-latest}
     build: .
     restart: unless-stopped
     env_file:
@@ -26,6 +31,7 @@ services:
       retries: 3
 
   web:
+    image: ghcr.io/numancirpan/chatbot-web:${IMAGE_TAG:-latest}
     build:
       context: ./frontend
       args:
