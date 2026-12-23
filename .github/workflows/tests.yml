@@ -96,7 +96,7 @@ jobs:
       - name: Arama ornekleri (hizli mod)
         env:
           CHATBOT_ENABLE_RERANKER: "0"
-        run: python tests/probe_retrieval.py >> "$GITHUB_STEP_SUMMARY"
+        run: python tests/probe_retrieval.py | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Katman 1 - tam mod (reranker acik)
         if: github.event_name == 'push' || inputs.reranker
