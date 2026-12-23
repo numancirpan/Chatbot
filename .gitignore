@@ -34,3 +34,6 @@ outputs/*.xlsx
 
 # Kullanici geri bildirimleri (SQLite; core/feedback.py)
 var/
+
+# refresh_data.py yedegi (eski veri)
+data/onceki/

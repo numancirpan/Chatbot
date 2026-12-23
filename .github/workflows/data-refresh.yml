@@ -1,4 +1,7 @@
 # Veri yenileme: yalnizca elle tetiklenir (Actions > data-refresh > Run workflow).
+# DIKKAT (23 Aralik 2026 denemesi): GitHub'in makinelerinden panel.duzce.edu.tr ve cdn.duzce.edu.tr
+# baglanti zaman asimina dusuyor; PDF/DOCX belgelerin hicbiri inmedi (180 yerine 45 kayit).
+# Gercek yenileme kendi bilgisayarinda yapilir: python pipeline/refresh_data.py
 # Siteyi tarar, chunk'lari yeniden uretir, gurultu temizligini uygular, eski veriyle
 # farki ve yeni veriyle Katman 1 olcumunu ozet sayfasina yazar.
 # Repoya hicbir sey yazmaz: yeni knowledge_base.json ve chunks.json "artifact" olarak
@@ -12,17 +15,6 @@ on:
         description: "Crawler derinligi (varsayilan 2)"
         type: number
         default: 2
-  # Tarama ya da chunk'lama kodu degisen PR'da yeni kodla bastan tarar; boylece degisikligin
-  # gercek veriye etkisi (fark + Katman 1) birlestirmeden once PR'da gorulur.
-  pull_request:
-    paths:
-      - "pipeline/crawler.py"
-      - "pipeline/smart_chunker.py"
-      - "pipeline/noise_audit.py"
-      - "pipeline/merge_supplemental_sources.py"
-      - "config.json"
-      - "source_rules.json"
-      - ".github/workflows/data-refresh.yml"
 
 concurrency:
   group: data-refresh
@@ -55,7 +47,7 @@ jobs:
 
       # Sira: tara -> elle eklenen kaynaklari birlestir -> chunk'la -> gurultuyu temizle
       - name: 1) Siteyi tara
-        run: python pipeline/crawler.py --max-depth ${{ inputs.max_depth || 2 }}
+        run: python pipeline/crawler.py --max-depth ${{ inputs.max_depth }}
       - name: 2) Ek kaynaklari birlestir
         run: python pipeline/merge_supplemental_sources.py
       - name: 3) Chunk'la
