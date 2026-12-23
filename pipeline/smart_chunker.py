@@ -15,7 +15,8 @@ import hashlib
 import json
 import os
 import re
-from typing import Dict, List
+from collections import Counter
+from typing import Dict, List, Tuple
 from urllib.parse import unquote, urlparse
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,6 +28,8 @@ MIN_CHUNK = 120
 MAX_CHUNK = 1200
 CHUNK_OVERLAP = 120
 MAX_TITLE_LENGTH = 140
+# Ayni sitenin en az bu kadar sayfasinda birebir tekrar eden blok menu/yan panel sayilir.
+BOILERPLATE_MIN_PAGES = 3
 GENERIC_SOURCE_TITLES = {
     "ogrenci isleri",
     "merkezi mevzuat",
@@ -571,6 +574,89 @@ def announcement_chunks(text: str, meta: Dict) -> List[Dict]:
     return chunks
 
 
+def _block_key(block: str) -> str:
+    return " ".join(block.split()).lower()
+
+
+def _title_from_slug(url: str, blocks: List[str]) -> str:
+    """Sayfanin basligini, menude de gecen kisa bloklar arasindan URL'deki kelimelere en cok
+    benzeyenle bulur. Sitede sayfa basligi menudeki ogeyle ayni oldugu icin menu silinince
+    baslik da gider; bu fonksiyon onu Turkce harfleriyle geri kazanir.
+    Ornek: .../sletmede-mesleki-egitim-staj-ve-uygulamali-ders-hakkinda-bilgilendirme ->
+    "Isletmede Mesleki Egitim, Staj ve Uygulamali Ders Hakkinda Bilgilendirme" (Turkce harflerle).
+    """
+    slug_tokens = [t for phrase in slug_candidates(url) for t in normalize_text(phrase).split() if len(t) > 2]
+    if len(slug_tokens) < 2:
+        return ""
+    best, best_score = "", 0.0
+    for block in blocks:
+        text = " ".join(block.split())
+        if not text or len(text) > MAX_TITLE_LENGTH:
+            continue
+        block_tokens = normalize_text(text).split()
+        matched = sum(any(st in bt for bt in block_tokens) for st in slug_tokens)
+        # Hem URL'nin kelimeleri blokta olmali hem de blok fazladan kelime tasimamali.
+        score = matched / len(slug_tokens) * min(1.0, matched / max(1, len(block_tokens)) * 1.5)
+        if score > best_score:
+            best, best_score = text, score
+    return best if best_score >= 0.6 else ""
+
+
+def strip_site_boilerplate(records: List[Dict], min_pages: int = BOILERPLATE_MIN_PAGES) -> Tuple[List[Dict], int]:
+    """HTML sayfalarindaki site menulerini ve yan panelleri siler.
+
+    Crawler sayfayi bloklar halinde kaydeder (bos satirla ayrilmis). Ayni sitenin (host)
+    sayfalarinin en az yarisinda (ve en az `min_pages` sayfada) birebir tekrar eden blok, sayfanin
+    kendi icerigi degil menu ya da yan paneldir. Ornek: ogrenciisleri sitesinde 15 sayfada ayni
+    "E-Posta Sorgulama ... Harc Ucretleri" menu satiri. Bu bloklar aramayi yaniltir (her sayfa her
+    menu kelimesiyle eslesir) ve yanlis baslik cikarilmasina yol acar. Yalniz birkac sayfada tekrar
+    eden gercek icerik (or. ayni sinav kurallari) "yarisi" sarti sayesinde korunur.
+    Menuyle birlikte giden sayfa basligi, URL'ye en cok benzeyen menu ogesinden geri alinir
+    ("baslik" alani, kayitta yoksa). PDF/DOCX belgelerine dokunulmaz.
+    Donus: (temizlenmis kayitlar, silinen karakter sayisi).
+    """
+    counts: Counter = Counter()
+    host_pages: Counter = Counter()
+    for record in records:
+        if record.get("icerik_tipi", "html") != "html":
+            continue
+        host = urlparse(record.get("url", "")).netloc.lower()
+        host_pages[host] += 1
+        keys = {_block_key(block) for block in record.get("icerik", "").split("\n\n") if block.strip()}
+        for key in keys:
+            counts[(host, key)] += 1
+
+    cleaned: List[Dict] = []
+    removed = 0
+    for record in records:
+        if record.get("icerik_tipi", "html") != "html":
+            cleaned.append(record)
+            continue
+        host = urlparse(record.get("url", "")).netloc.lower()
+        limit = max(min_pages, -(-host_pages[host] // 2))  # en az min_pages, en az sayfalarin yarisi
+        kept, dropped, seen = [], [], set()
+        for block in record.get("icerik", "").split("\n\n"):
+            if not block.strip():
+                continue
+            key = _block_key(block)
+            if key in seen:  # ayni sayfada ikinci kez gelen blok (sablon tekrari)
+                removed += len(block)
+                continue
+            seen.add(key)
+            if counts[(host, key)] >= limit:
+                removed += len(block)
+                dropped.append(block)
+                continue
+            kept.append(block)
+        updated = {**record, "icerik": "\n\n".join(kept)}
+        if dropped and not record.get("baslik"):
+            title = _title_from_slug(record.get("url", ""), dropped)
+            if title:
+                updated["baslik"] = title
+        cleaned.append(updated)
+    return cleaned, removed
+
+
 def process_entry(entry: Dict) -> List[Dict]:
     raw = entry.get("icerik", "").strip()
     url = entry.get("url", "")
@@ -588,7 +674,18 @@ def process_entry(entry: Dict) -> List[Dict]:
     if not cleaned or len(cleaned) < MIN_CHUNK:
         return []
 
-    source_title = extract_title(cleaned, url, raw_category, content_type)
+    # Crawler sayfa basligini (h1/title) ya da belgeye giden baglantinin metnini kaydettiyse o
+    # kullanilir; yoksa baslik icerikten cikarilir.
+    crawled_title = " ".join(str(entry.get("baslik", "")).split())
+    if (
+        crawled_title
+        and len(crawled_title.split()) >= 3  # "Yonerge", "Duyuru" gibi tek kelimeler bilgi vermez
+        and normalize_text(crawled_title) not in GENERIC_SOURCE_TITLES
+        and len(crawled_title) <= MAX_TITLE_LENGTH
+    ):
+        source_title = crawled_title
+    else:
+        source_title = extract_title(cleaned, url, raw_category, content_type)
     category = category_from_content(url, raw_category, source_title, cleaned)
 
     meta = {
@@ -630,6 +727,8 @@ if __name__ == "__main__":
     with open(INPUT_FILE, "r", encoding="utf-8") as f:
         records = json.load(f)
     print(f"{len(records)} kayit yuklendi")
+    records, boilerplate_chars = strip_site_boilerplate(records)
+    print(f"Site menusu/yan panel: {boilerplate_chars} karakter silindi")
 
     all_chunks: List[Dict] = []
     category_counter: Dict[str, int] = {}

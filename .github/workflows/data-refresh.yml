@@ -12,6 +12,17 @@ on:
         description: "Crawler derinligi (varsayilan 2)"
         type: number
         default: 2
+  # Tarama ya da chunk'lama kodu degisen PR'da yeni kodla bastan tarar; boylece degisikligin
+  # gercek veriye etkisi (fark + Katman 1) birlestirmeden once PR'da gorulur.
+  pull_request:
+    paths:
+      - "pipeline/crawler.py"
+      - "pipeline/smart_chunker.py"
+      - "pipeline/noise_audit.py"
+      - "pipeline/merge_supplemental_sources.py"
+      - "config.json"
+      - "source_rules.json"
+      - ".github/workflows/data-refresh.yml"
 
 concurrency:
   group: data-refresh
@@ -44,7 +55,7 @@ jobs:
 
       # Sira: tara -> elle eklenen kaynaklari birlestir -> chunk'la -> gurultuyu temizle
       - name: 1) Siteyi tara
-        run: python pipeline/crawler.py --max-depth ${{ inputs.max_depth }}
+        run: python pipeline/crawler.py --max-depth ${{ inputs.max_depth || 2 }}
       - name: 2) Ek kaynaklari birlestir
         run: python pipeline/merge_supplemental_sources.py
       - name: 3) Chunk'la
