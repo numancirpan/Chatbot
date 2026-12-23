@@ -1,0 +1,114 @@
+# Otomatik yayin: main'e her birlestirmede
+#   1. api ve arayuz imajlarini GitHub'in makinesinde derler, ghcr.io'ya koyar (sunucu derlemez),
+#   2. Oracle sunucusuna SSH ile baglanip deploy/deploy.sh'yi calistirir (kodu ceker, imajlari indirir),
+#   3. sitenin saglik ucunu dogrular.
+#
+# Sunucu bilgileri depo sirlarindadir (Settings -> Secrets and variables -> Actions):
+#   DEPLOY_HOST         sunucunun IP'si
+#   DEPLOY_USER         SSH kullanicisi (ubuntu)
+#   DEPLOY_SSH_KEY      yalnizca bu is icin olusturulan ozel anahtar
+#   DEPLOY_KNOWN_HOSTS  sunucunun parmak izi (ssh-keyscan ciktisi), sahte sunucuya baglanmamak icin
+# ve bir degisken (Variables sekmesi):
+#   DEPLOY_SITE         sitenin adresi, or. 92-5-161-175.sslip.io (saglik kontrolu icin)
+# Sirlar yoksa 1. adim yine calisir, 2. ve 3. atlanir.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+  workflow_dispatch:
+
+# Ust uste iki birlestirme olursa ikincisi birincinin bitmesini bekler
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: api imaji
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/numancirpan/chatbot-api:latest
+            ghcr.io/numancirpan/chatbot-api:${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+      - name: Arayuz imaji
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          build-args: VITE_API_BASE_URL=/api
+          push: true
+          tags: |
+            ghcr.io/numancirpan/chatbot-web:latest
+            ghcr.io/numancirpan/chatbot-web:${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+  server:
+    needs: images
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_SITE: ${{ vars.DEPLOY_SITE }}
+    steps:
+      - name: Sirlar var mi?
+        id: check
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_USER" ] || [ -z "$KEY" ] || [ -z "$KNOWN" ]; then
+            echo "Sunucu sirlari tanimli degil; yayin atlandi (imajlar yine de ghcr.io'da)." >> "$GITHUB_STEP_SUMMARY"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: SSH ayari
+        if: steps.check.outputs.ok == 'true'
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
+      - name: Sunucuyu guncelle
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
+            "$DEPLOY_USER@$DEPLOY_HOST" 'bash ~/chatbot/deploy/deploy.sh'
+      - name: Saglik kontrolu
+        if: steps.check.outputs.ok == 'true' && env.DEPLOY_SITE != ''
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS "https://$DEPLOY_SITE/api/health" && exit 0
+            sleep 10
+          done
+          echo "Site saglik kontrolune cevap vermedi." && exit 1
+      - name: Anahtari sil
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
