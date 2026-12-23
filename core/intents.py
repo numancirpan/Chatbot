@@ -648,6 +648,17 @@ def is_scope_clarification_query(query: str) -> bool:
     return not any(marker in normalized for marker in topic_markers)
 
 
+def is_elliptical_query(query: str) -> bool:
+    """Kendi basina konusu olmayan kisa soru: "spesifik gün istiyorum", "daha net söyler misin".
+
+    Konu (staj, yaz okulu...) ve bolum gecmeyen, en fazla 6 kelimelik soru; sohbet gecmisi varsa
+    bir onceki sorunun devami sayilir. Selamlasma ve tesekkur bunlardan once ayri cevaplanir.
+    """
+    if len(tokenize(query)) > 6:
+        return False
+    return infer_query_topic(query) == "genel" and not infer_query_scope(query)
+
+
 def is_follow_up_query(query: str) -> bool:
     normalized = normalize_text(query)
     follow_up_markers = [
