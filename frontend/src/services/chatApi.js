@@ -32,6 +32,24 @@ export async function sendChatMessage({ query, sessionId, programScope }) {
   return parseResponse(response);
 }
 
+// Bir cevaba beğendim/beğenmedim ve isteğe bağlı not gönderir (sunucu IP saklamaz).
+export async function sendFeedback({ rating, query, answer, note, sources, language }) {
+  const response = await fetch(`${API_BASE_URL}/feedback`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      rating,
+      query,
+      answer,
+      note: note || "",
+      sources: (sources || []).map((source) => source.url).filter(Boolean).slice(0, 10),
+      language: language || "tr",
+    }),
+  });
+
+  return parseResponse(response);
+}
+
 export async function resetSessionMemory(sessionId) {
   const response = await fetch(`${API_BASE_URL}/reset-memory`, {
     method: "POST",

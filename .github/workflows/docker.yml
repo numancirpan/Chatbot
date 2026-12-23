@@ -79,9 +79,26 @@ jobs:
           curl -fsS -N -X POST http://localhost/api/chat/stream -H 'Content-Type: application/json' \
             -d '{"query": "Staj başvurusu nasıl yapılır?", "session_id": "ci2"}' | head -c 400
           echo
+          curl -fsS -X POST http://localhost/api/feedback -H 'Content-Type: application/json' \
+            -d '{"rating": "up", "query": "Staj başvurusu nasıl yapılır?", "answer": "test"}' | tee feedback.json
+          python3 -c "import json; d=json.load(open('feedback.json')); assert d['status']=='ok', d"
           curl -fsS http://localhost/ | grep -q '<div id="root">'
           # Derlenen arayuz API'yi /api yolundan cagirmali (localhost:8000 kalmamali)
           docker compose -f docker-compose.prod.yml exec -T web sh -c "grep -rl 'localhost:8000' /usr/share/nginx/html" && exit 1 || true
+      - name: Bellek kullanimi (Oracle 1 GB sunucu icin olcum)
+        run: |
+          # Reranker acik (varsayilan) ve kapali halde, birkac sorudan sonra konteynerlerin bellegi
+          docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}' | tee mem-reranker-on.txt
+          echo 'CHATBOT_ENABLE_RERANKER=0' >> .env
+          docker compose -f docker-compose.prod.yml up -d api
+          for i in $(seq 1 60); do curl -fsS http://localhost/api/health && break; sleep 5; done
+          curl -fsS -X POST http://localhost/api/chat -H 'Content-Type: application/json' \
+            -d '{"query": "Yaz okulunda en fazla kaç AKTS ders alınabilir?", "session_id": "mem"}' > /dev/null
+          docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}' | tee mem-reranker-off.txt
+          {
+            echo '### Bellek (reranker açık)'; echo '```'; cat mem-reranker-on.txt; echo '```'
+            echo '### Bellek (reranker kapalı)'; echo '```'; cat mem-reranker-off.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Loglar (hata olursa)
         if: failure()
         run: docker compose -f docker-compose.prod.yml logs --tail=200

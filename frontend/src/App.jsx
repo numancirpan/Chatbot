@@ -4,6 +4,7 @@ import { useChatSessions } from "./hooks/useChatSessions.js";
 import {
   checkHealth,
   resetSessionMemory,
+  sendFeedback,
   sendChatMessage,
   streamChatMessage,
 } from "./services/chatApi.js";
@@ -130,6 +131,26 @@ export default function App() {
     }
   };
 
+  // Cevabın sorusu, mesaj listesinde ondan önceki son kullanıcı mesajıdır.
+  const handleFeedback = async (message, rating, note, messages) => {
+    const session = chat.activeSession;
+    if (!session) return;
+    const index = messages.findIndex((item) => item.id === message.id);
+    const question = messages
+      .slice(0, index)
+      .reverse()
+      .find((item) => item.role === "user");
+
+    await sendFeedback({
+      rating,
+      query: question?.content || "(soru bulunamadı)",
+      answer: message.content,
+      note,
+      sources: message.sources,
+    });
+    chat.updateMessage(session.id, message.id, { feedback: rating });
+  };
+
   const handleClearSession = async () => {
     const session = chat.activeSession;
     if (!session) return;
@@ -151,6 +172,7 @@ export default function App() {
         chat={chat}
         health={health}
         onSend={handleSend}
+        onFeedback={handleFeedback}
         onClearSession={handleClearSession}
       />
       {toast ? (

@@ -15,6 +15,9 @@ services:
         required: true
     expose:
       - "8000"
+    volumes:
+      # Geri bildirimler (SQLite) imaj yeniden kurulunca da kalir.
+      - feedback_data:/app/var
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
       interval: 30s
@@ -49,6 +52,7 @@ services:
       - web
 
 volumes:
+  feedback_data:
   # Sertifikalar burada saklanir; konteyner yeniden kurulunca tekrar alinmaz.
   caddy_data:
   caddy_config:

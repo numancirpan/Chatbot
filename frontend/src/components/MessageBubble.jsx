@@ -1,4 +1,5 @@
 import { useState } from "react";
+import FeedbackBar from "./FeedbackBar.jsx";
 
 const NO_ANSWER_TERMS = [
   "kesin cevap veremiyorum",
@@ -116,7 +117,7 @@ function formatTime(value) {
   }).format(new Date(value));
 }
 
-export default function MessageBubble({ message }) {
+export default function MessageBubble({ message, onFeedback }) {
   const isUser = message.role === "user";
   const noAnswer = isNoAnswerMessage(message);
 
@@ -130,6 +131,9 @@ export default function MessageBubble({ message }) {
         {noAnswer ? <NoAnswerNotice /> : null}
         <p>{message.content}</p>
         <SourceList sources={message.sources} />
+        {!isUser && !message.streaming && onFeedback ? (
+          <FeedbackBar message={message} onFeedback={onFeedback} />
+        ) : null}
       </div>
     </article>
   );
