@@ -1,0 +1,15 @@
+{
+  "description": "Arama örnek raporu için gündelik öğrenci soruları (tests/probe_retrieval.py). Yalnızca teşhis içindir: eşik, ayar ya da puan bu sorulara göre yapılmaz. Golden ve heldout setlerinden bağımsızdır.",
+  "questions": [
+    "Zorunlu staj kaç iş günü?",
+    "Bilgisayar mühendisliğinde staj kaç gün?",
+    "Yaz okulunda en fazla kaç AKTS alabilirim?",
+    "Devamsızlık sınırı nedir?",
+    "Bütünleme sınavına kimler girebilir?",
+    "Transkript nereden alınır?",
+    "Çift anadal için not ortalaması kaç olmalı?",
+    "Kayıt dondurma nasıl yapılır?",
+    "Mazeret sınavı için ne gerekir?",
+    "Harç ücretini nereden öğrenebilirim?"
+  ]
+}
