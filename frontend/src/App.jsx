@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import ChatLayout from "./components/ChatLayout.jsx";
+import { useI18n } from "./i18n.jsx";
 import { useChatSessions } from "./hooks/useChatSessions.js";
 import {
   checkHealth,
@@ -10,8 +11,9 @@ import {
 } from "./services/chatApi.js";
 
 export default function App() {
+  const { t } = useI18n();
   const chat = useChatSessions();
-  const [health, setHealth] = useState({ status: "checking", message: "" });
+  const [health, setHealth] = useState({ status: "checking", count: 0 });
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
@@ -22,7 +24,7 @@ export default function App() {
         if (isMounted) {
           setHealth({
             status: "ok",
-            message: `${data.chunk_count ?? 0} chunk hazır`,
+            count: data.chunk_count ?? 0,
           });
         }
       })
@@ -30,7 +32,7 @@ export default function App() {
         if (isMounted) {
           setHealth({
             status: "error",
-            message: "Backend bağlantısı bekleniyor",
+            count: 0,
           });
         }
       });
@@ -74,7 +76,7 @@ export default function App() {
 
     const onEvent = (kind, data) => {
       if (kind === "status") chat.setSessionStage(session.id, { text: data });
-      if (kind === "evidence") chat.setSessionStage(session.id, { text: "Kaynaklar inceleniyor", sources: data });
+      if (kind === "evidence") chat.setSessionStage(session.id, { text: t("loading.sources"), sources: data });
       if (kind === "token") {
         streamedText += data;
         if (!gotToken) {
@@ -123,7 +125,7 @@ export default function App() {
     } catch (error) {
       chat.setSessionError(
         session.id,
-        error.message || "Mesaj gönderilirken bir hata oluştu.",
+        error.message || t("error.send"),
       );
     } finally {
       chat.setSessionLoading(session.id, false);
@@ -132,7 +134,7 @@ export default function App() {
   };
 
   // Cevabın sorusu, mesaj listesinde ondan önceki son kullanıcı mesajıdır.
-  const handleFeedback = async (message, rating, note, messages) => {
+  const handleFeedback = async (message, rating, note, language, messages) => {
     const session = chat.activeSession;
     if (!session) return;
     const index = messages.findIndex((item) => item.id === message.id);
@@ -147,6 +149,7 @@ export default function App() {
       answer: message.content,
       note,
       sources: message.sources,
+      language,
     });
     chat.updateMessage(session.id, message.id, { feedback: rating });
   };
@@ -158,9 +161,9 @@ export default function App() {
     chat.clearSessionMessages(session.id);
     try {
       await resetSessionMemory(session.id);
-      setToast({ type: "success", message: "Sohbet temizlendi." });
+      setToast({ type: "success", message: t("clear.done") });
     } catch {
-      const message = "Sohbet temizlendi, ancak backend hafızası sıfırlanamadı.";
+      const message = t("clear.memoryFailed");
       chat.setSessionError(session.id, message);
       setToast({ type: "warning", message });
     }
@@ -170,7 +173,15 @@ export default function App() {
     <>
       <ChatLayout
         chat={chat}
-        health={health}
+        health={{
+          status: health.status,
+          message:
+            health.status === "ok"
+              ? t("health.ready", { n: health.count })
+              : health.status === "error"
+                ? t("health.waiting")
+                : "",
+        }}
         onSend={handleSend}
         onFeedback={handleFeedback}
         onClearSession={handleClearSession}
@@ -178,7 +189,7 @@ export default function App() {
       {toast ? (
         <div className={`toast ${toast.type}`} role="status">
           <span>{toast.message}</span>
-          <button type="button" onClick={() => setToast(null)} aria-label="Bildirimi kapat">
+          <button type="button" onClick={() => setToast(null)} aria-label={t("toast.close")}>
             x
           </button>
         </div>

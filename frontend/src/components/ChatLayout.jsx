@@ -1,8 +1,10 @@
 import { useState } from "react";
 import ChatWindow from "./ChatWindow.jsx";
 import Sidebar from "./Sidebar.jsx";
+import { useI18n } from "../i18n.jsx";
 
 export default function ChatLayout({ chat, health, onSend, onFeedback, onClearSession }) {
+  const { t } = useI18n();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
@@ -27,7 +29,7 @@ export default function ChatLayout({ chat, health, onSend, onFeedback, onClearSe
           className="sidebar-overlay"
           type="button"
           onClick={() => setSidebarOpen(false)}
-          aria-label="Sohbet menüsünü kapat"
+          aria-label={t("sidebar.closeOverlay")}
         />
       ) : null}
       <ChatWindow

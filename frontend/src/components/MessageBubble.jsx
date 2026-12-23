@@ -1,5 +1,6 @@
 import { useState } from "react";
 import FeedbackBar from "./FeedbackBar.jsx";
+import { useI18n } from "../i18n.jsx";
 
 const NO_ANSWER_TERMS = [
   "kesin cevap veremiyorum",
@@ -19,18 +20,19 @@ function isNoAnswerMessage(message) {
   return NO_ANSWER_TERMS.some((term) => content.includes(term));
 }
 
-function confidenceMeta(source) {
+function confidenceMeta(source, t) {
   const rawScore = Number(source.guven_skoru ?? source.confidence ?? source.score);
   if (!Number.isFinite(rawScore)) {
-    return { label: "Güven bilgisi yok", tone: "neutral" };
+    return { label: t("confidence.none"), tone: "neutral" };
   }
 
-  if (rawScore >= 75) return { label: "Güven yüksek", tone: "high" };
-  if (rawScore >= 45) return { label: "Güven orta", tone: "medium" };
-  return { label: "Güven düşük", tone: "low" };
+  if (rawScore >= 75) return { label: t("confidence.high"), tone: "high" };
+  if (rawScore >= 45) return { label: t("confidence.medium"), tone: "medium" };
+  return { label: t("confidence.low"), tone: "low" };
 }
 
 function SourceList({ sources }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(true);
   const uniqueSources = [];
   const seen = new Set();
@@ -53,25 +55,25 @@ function SourceList({ sources }) {
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
       >
-        <span>Resmi kaynaklar</span>
+        <span>{t("sources.title")}</span>
         <small>{uniqueSources.length}</small>
         <span className="sources-caret">⌄</span>
       </button>
       {open ? (
         <div className="source-list">
           {uniqueSources.map((source, index) => {
-            const label = source.baslik || source.kategori || `Kaynak ${index + 1}`;
-            const meta = source.kategori || "Resmi kaynak";
-            const confidence = confidenceMeta(source);
+            const label = source.baslik || source.kategori || t("sources.item", { n: index + 1 });
+            const meta = source.kategori || t("sources.fallback");
+            const confidence = confidenceMeta(source, t);
             const content = (
               <>
-                <span className="source-badge">Resmi</span>
+                <span className="source-badge">{t("sources.badge")}</span>
                 <span className="source-title">{label}</span>
                 <span className="source-meta">{meta}</span>
                 <span className={`source-confidence ${confidence.tone}`}>
                   {confidence.label}
                 </span>
-                {source.url?.startsWith("http") ? <span className="source-open">Aç ↗</span> : null}
+                {source.url?.startsWith("http") ? <span className="source-open">{t("sources.open")}</span> : null}
               </>
             );
 
@@ -98,26 +100,25 @@ function SourceList({ sources }) {
 }
 
 function NoAnswerNotice() {
+  const { t } = useI18n();
   return (
     <div className="no-answer-notice" role="note">
-      <strong>Yeterli resmi kanıt bulunamadı</strong>
-      <span>
-        Bu cevapta model tahmin yürütmek yerine kaynak eksikliğini bildiriyor. Daha net sonuç için
-        soruyu program, dönem veya işlem adıyla daraltabilirsiniz.
-      </span>
+      <strong>{t("noAnswer.title")}</strong>
+      <span>{t("noAnswer.body")}</span>
     </div>
   );
 }
 
-function formatTime(value) {
+function formatTime(value, locale) {
   if (!value) return "";
-  return new Intl.DateTimeFormat("tr-TR", {
+  return new Intl.DateTimeFormat(locale, {
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date(value));
 }
 
 export default function MessageBubble({ message, onFeedback }) {
+  const { t, locale } = useI18n();
   const isUser = message.role === "user";
   const noAnswer = isNoAnswerMessage(message);
 
@@ -125,8 +126,8 @@ export default function MessageBubble({ message, onFeedback }) {
     <article className={`message-row ${isUser ? "user" : "assistant"}`}>
       <div className={`message-bubble ${noAnswer ? "no-answer" : ""}`}>
         <div className="message-author">
-          <span>{isUser ? "Siz" : "Asistan"}</span>
-          <time>{formatTime(message.createdAt)}</time>
+          <span>{isUser ? t("message.you") : t("message.assistant")}</span>
+          <time>{formatTime(message.createdAt, locale)}</time>
         </div>
         {noAnswer ? <NoAnswerNotice /> : null}
         <p>{message.content}</p>

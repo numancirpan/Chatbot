@@ -1,15 +1,15 @@
 import MessageBubble from "./MessageBubble.jsx";
+import { useI18n } from "../i18n.jsx";
 
 export default function MessageList({ messages, onFeedback }) {
+  const { t } = useI18n();
+
   if (!messages.length) {
     return (
       <div className="empty-state">
-        <p className="eyebrow">Düzce Üniversitesi Öğrenci İşleri</p>
-        <h2>Resmi kaynaklara dayalı soru-cevap asistanı</h2>
-        <p>
-          Staj, ders kaydı, sınavlar, yaz okulu ve belge işlemleri için konu
-          başlığı seçebilir ya da doğrudan sorunuzu yazabilirsiniz.
-        </p>
+        <p className="eyebrow">{t("empty.eyebrow")}</p>
+        <h2>{t("empty.title")}</h2>
+        <p>{t("empty.body")}</p>
       </div>
     );
   }
@@ -20,7 +20,7 @@ export default function MessageList({ messages, onFeedback }) {
         <MessageBubble
           key={message.id}
           message={message}
-          onFeedback={onFeedback ? (msg, rating, note) => onFeedback(msg, rating, note, messages) : null}
+          onFeedback={onFeedback ? (msg, rating, note, language) => onFeedback(msg, rating, note, language, messages) : null}
         />
       ))}
     </div>
