@@ -28,8 +28,9 @@ def server(monkeypatch):
 
         def do_POST(self):
             requests_seen.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
-            status, parts = script.pop(0)
+            status, parts, *content_type = script.pop(0)
             self.send_response(status)
+            self.send_header("Content-Type", content_type[0] if content_type else "text/event-stream")
             self.send_header("Transfer-Encoding", "chunked")
             self.send_header("Connection", "close")
             self.end_headers()
@@ -107,6 +108,14 @@ def test_akis_desteklenmiyorsa_tek_parca(server):
     script.extend([(400, [b"{}"]), (200, [json.dumps({"choices": [{"message": {"content": ANSWER}}]}).encode()])])
     assert list(provider.stream_json("m", "istem", {})) == [ANSWER]
     assert "stream" not in seen[1]
+
+
+def test_servis_akisi_yok_sayarsa_tek_parca(server):
+    provider, script, seen = server
+    body = json.dumps({"choices": [{"message": {"content": ANSWER}}]}).encode()
+    script.append((200, [body], "application/json; charset=utf-8"))
+    assert list(provider.stream_json("m", "istem", {})) == [ANSWER]
+    assert len(seen) == 1
 
 
 def test_yetki_hatasi_yeniden_denenmez(server):

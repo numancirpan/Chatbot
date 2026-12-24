@@ -256,7 +256,7 @@ class OpenAICompatibleProvider(LLMProvider):
 
         Yeniden deneme yalniz ilk parcadan ONCE yapilir: ekrana yazi gittikten sonra bastan baslamak
         ayni cumleyi iki kez gosterirdi. Akis yarida koparsa LLMError; cagiran kod kesinti cevabini verir.
-        Servis akisli istegi tanimazsa (HTTP 400) cevap eski yoldan, tek parca alinir.
+        Servis akisli istegi tanimazsa (HTTP 400) ya da duz JSON dondururse cevap tek parca alinir.
         """
         payload = {**self._payload(model, prompt, schema, options), "stream": True}
         # Sikistirilmis akista parcalar tamponda bekleyebilir; duz metin istenir.
@@ -303,6 +303,9 @@ class OpenAICompatibleProvider(LLMProvider):
         yield self.generate_json(model, prompt, schema, options=options, timeout=timeout)
 
     def _stream_pieces(self, response) -> Iterator[str]:
+        if response.headers.get("Content-Type", "").startswith("application/json"):
+            yield response.json()["choices"][0]["message"]["content"]
+            return
         finished = False
         for line in response.iter_lines():
             if not line.startswith(b"data:"):
