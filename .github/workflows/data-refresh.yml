@@ -1,4 +1,7 @@
 # Veri yenileme: yalnizca elle tetiklenir (Actions > data-refresh > Run workflow).
+# DIKKAT (23 Aralik 2026 denemesi): GitHub'in makinelerinden panel.duzce.edu.tr ve cdn.duzce.edu.tr
+# baglanti zaman asimina dusuyor; PDF/DOCX belgelerin hicbiri inmedi (180 yerine 45 kayit).
+# Gercek yenileme kendi bilgisayarinda yapilir: python pipeline/refresh_data.py
 # Siteyi tarar, chunk'lari yeniden uretir, gurultu temizligini uygular, eski veriyle
 # farki ve yeni veriyle Katman 1 olcumunu ozet sayfasina yazar.
 # Repoya hicbir sey yazmaz: yeni knowledge_base.json ve chunks.json "artifact" olarak

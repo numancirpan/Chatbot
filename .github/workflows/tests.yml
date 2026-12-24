@@ -93,6 +93,11 @@ jobs:
           RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
           cat "$GITHUB_STEP_SUMMARY"
 
+      - name: Arama ornekleri (hizli mod)
+        env:
+          CHATBOT_ENABLE_RERANKER: "0"
+        run: python tests/probe_retrieval.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Katman 1 - tam mod (reranker acik)
         if: github.event_name == 'push' || inputs.reranker
         env:

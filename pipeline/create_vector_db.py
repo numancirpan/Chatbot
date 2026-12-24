@@ -28,6 +28,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
 from core.chatbot import build_embedding_function, enrich_chunk_metadata
+from core.retrieval import index_text
 
 
 
@@ -123,7 +124,7 @@ def build(rebuild: bool = False):
     batch_size = 100
     for i in range(0, len(chunks), batch_size):
         batch = chunks[i:i + batch_size]
-        texts = [chunk["content"] for chunk in batch]
+        texts = [index_text(chunk) for chunk in batch]
         metas = [
             {
                 "source_url": chunk.get("source_url", ""),

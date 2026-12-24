@@ -33,6 +33,14 @@ CONFIG_FILE  = os.path.join(ROOT_DIR, "config.json")
 RULES_FILE   = os.path.join(ROOT_DIR, "source_rules.json")
 OUTPUT_FILE  = os.path.join(DATA_DIR, "knowledge_base.json")
 
+# Bir belgeden alinacak en fazla karakter. Eskiden 15.000'di ve uzun yonetmeliklerin sonraki
+# maddeleri kesiliyordu (180 belgenin 44'u). Bu sinir yalnizca bozuk/dev dosyalara karsi.
+MAX_TEXT_CHARS = 400_000
+# Sitenin menu, yan panel, ust/alt bilgi kutulari (class/id adina gore); sayfa metnine katilmaz.
+CHROME_PATTERN = re.compile(r"(menu|navbar|nav-|sidebar|side-bar|breadcrumb|dropdown|footer|header|topbar)", re.I)
+# "Tiklayiniz" gibi baglanti metinleri baslik olamaz; bunlarda baglantinin cumlesi kullanilir.
+GENERIC_LINK_TEXTS = {"tiklayiniz", "tiklayin", "buraya tiklayiniz", "buraya tiklayin", "indir", "link", "tikla", "detay", "devami"}
+
 os.makedirs(DATA_DIR, exist_ok=True)
 os.makedirs(LOGS_DIR, exist_ok=True)
 
@@ -46,6 +54,90 @@ logging.basicConfig(
 )
 
 
+def _norm(text: str) -> str:
+    table = str.maketrans("çğıİöşüÇĞÖŞÜ", "cgiiosucgosu")
+    return " ".join(text.translate(table).lower().split())
+
+
+def _remove_page_chrome(soup: BeautifulSoup) -> None:
+    """Script/stil ve sitenin menu, yan panel, ust/alt bilgi alanlarini agactan cikarir."""
+    for tag in soup(['script', 'style', 'nav', 'footer', 'header', 'aside', 'noscript', 'form']):
+        tag.decompose()
+    for tag in list(soup.find_all(True)):
+        if getattr(tag, "decomposed", False):  # ust ogesiyle birlikte zaten silindi
+            continue
+        attrs = tag.attrs or {}
+        names = " ".join([attrs.get("id", "") or ""] + list(attrs.get("class", []) or []))
+        if names and CHROME_PATTERN.search(names) and tag.name not in {"html", "body", "main", "article"}:
+            tag.decompose()
+
+
+def html_title(html: str) -> str:
+    """Sayfanin basligi: icerik alanindaki ilk h1, yoksa <title> (site adi soneki atilarak)."""
+    soup = BeautifulSoup(html, 'html.parser')
+    root = soup.find('main') or soup.find('article') or soup.find(id=re.compile(r'(content|main|article)', re.I))
+    for scope in (root, soup):
+        if scope is None:
+            continue
+        h1 = scope.find('h1')
+        if h1:
+            text = ' '.join(h1.get_text(' ', strip=True).split())
+            if 4 <= len(text) <= 140:
+                return text
+    if soup.title and soup.title.string:
+        text = ' '.join(soup.title.string.split())
+        text = re.split(r'\s+[|–-]\s+', text)[0].strip()
+        if 4 <= len(text) <= 140:
+            return text
+    return ""
+
+
+def html_text(html: str) -> str:
+    """Sayfanin kendi metni: menu/yan panel cikarilir, basliklar ve paragraflar bloklar halinde.
+
+    Ic ice listelerde (alt menulu ogeler) yalnizca en icteki ogeler alinir; boylece bir ust menu
+    ogesi butun alt ogeleri tek satirda tekrar etmez.
+    """
+    soup = BeautifulSoup(html, 'html.parser')
+    _remove_page_chrome(soup)
+    root = (
+        soup.find('main')
+        or soup.find('article')
+        or soup.find(id=re.compile(r'(content|main|article)', re.I))
+        or soup.body
+        or soup
+    )
+    for br in root.find_all('br'):
+        br.replace_with('\n')
+
+    blocks = []
+    for tag in root.find_all(['h1', 'h2', 'h3', 'h4', 'p', 'li', 'tr']):
+        if tag.name == 'li' and tag.find(['ul', 'ol']):
+            continue
+        text = ' '.join(tag.get_text(separator=' ', strip=True).split())
+        if len(text) >= 20:
+            blocks.append(text)
+    if blocks:
+        return '\n\n'.join(blocks)
+    return '\n\n'.join(
+        line.strip() for line in root.get_text(separator='\n', strip=True).splitlines() if line.strip()
+    )
+
+
+def link_title(tag) -> str:
+    """Belgeye giden baglantinin metni; "tiklayiniz" gibi genelse baglantinin cumlesi."""
+    text = ' '.join(tag.get_text(' ', strip=True).split())
+    if _norm(text).strip(' .') in GENERIC_LINK_TEXTS or len(text) < 6:
+        parent = tag.find_parent(['p', 'li', 'td', 'div'])
+        if parent is None:
+            return ""
+        text = ' '.join(parent.get_text(' ', strip=True).split())
+        text = re.sub(r'\s*(i[çc]in\s+)?(buraya\s+)?t[ıi]klay[ıi]n[ıi]z\.?\s*$', '', text, flags=re.I).strip()
+    if 6 <= len(text) <= 140:
+        return text
+    return ""
+
+
 class AdvancedUniversityCrawler:
     def __init__(self):
         self.config = self._load_config()
@@ -53,6 +145,8 @@ class AdvancedUniversityCrawler:
         self.results = []
         self.failed_urls = []
         self.visited_urls: Set[str] = set()
+        # Belgeye (PDF/DOCX) giden baglantinin metni: belgenin basligi olarak kaydedilir.
+        self.link_titles: Dict[str, str] = {}
         self.session = requests.Session()
         self.session.headers.update({'User-Agent': 'Mozilla/5.0'})
         self.previous_data = self._load_previous_data()
@@ -168,6 +262,9 @@ class AdvancedUniversityCrawler:
             full = urldefrag(full)[0].rstrip('/')
             if self._is_allowed_link(full, base_url):
                 links.append(full)
+                title = link_title(tag)
+                if title and full not in self.link_titles:
+                    self.link_titles[full] = title
         return list(set(links))
 
     def _is_allowed_link(self, url: str, source_url: str) -> bool:
@@ -198,34 +295,10 @@ class AdvancedUniversityCrawler:
         return any(keyword in searchable_text for keyword in self.focus_keywords)
 
     def _html_text(self, html: str) -> str:
-        soup = BeautifulSoup(html, 'html.parser')
-        for tag in soup(['script', 'style', 'nav', 'footer', 'header', 'aside', 'noscript', 'form']):
-            tag.decompose()
-        root = (
-            soup.find('main')
-            or soup.find('article')
-            or soup.find(id=re.compile(r'(content|main|article)', re.I))
-            or soup.body
-            or soup
-        )
+        return html_text(html)
 
-        for br in root.find_all('br'):
-            br.replace_with('\n')
-
-        blocks = []
-        for tag in root.find_all(['h1', 'h2', 'h3', 'h4', 'p', 'li', 'tr']):
-            text = ' '.join(tag.get_text(separator=' ', strip=True).split())
-            if len(text) >= 20:
-                blocks.append(text)
-
-        if blocks:
-            return '\n\n'.join(blocks)
-
-        return '\n\n'.join(
-            line.strip()
-            for line in root.get_text(separator='\n', strip=True).splitlines()
-            if line.strip()
-        )
+    def _html_title(self, html: str) -> str:
+        return html_title(html)
 
     def _pdf_text(self, url: str) -> str:
         if not PDF_SUPPORT:
@@ -234,7 +307,7 @@ class AdvancedUniversityCrawler:
             r = self.session.get(url, timeout=30, verify=False)
             r.raise_for_status()
             doc = fitz.open(stream=r.content, filetype="pdf")
-            return "".join(p.get_text() for p in doc)[:15000]
+            return "".join(p.get_text() for p in doc)[:MAX_TEXT_CHARS]
         except Exception as e:
             logging.warning(f"PDF hatası: {url} - {str(e)[:50]}")
             return ""
@@ -247,7 +320,7 @@ class AdvancedUniversityCrawler:
             r = self.session.get(url, timeout=30, verify=False)
             r.raise_for_status()
             doc = Document(io.BytesIO(r.content))
-            return "\n".join(p.text for p in doc.paragraphs)[:15000]
+            return "\n".join(p.text for p in doc.paragraphs)[:MAX_TEXT_CHARS]
         except Exception as e:
             logging.warning(f"DOCX hatası: {url} - {str(e)[:50]}")
             return ""
@@ -270,16 +343,20 @@ class AdvancedUniversityCrawler:
             pass
 
         ul = url.lower()
+        title = ""
         if 'application/pdf' in ct or ul.endswith('.pdf'):
             text, ctype = self._pdf_text(url), "pdf"
+            title = self.link_titles.get(url, "")
         elif 'word' in ct or ul.endswith(('.doc', '.docx')):
             text, ctype = self._docx_text(url), "docx"
+            title = self.link_titles.get(url, "")
         else:
             html = self._fetch(url)
             if not html:
                 self.failed_urls.append(url)
                 return None
             text, ctype = self._html_text(html), "html"
+            title = self._html_title(html)
 
         if not text or len(text) < 20:
             self.failed_urls.append(url)
@@ -290,7 +367,8 @@ class AdvancedUniversityCrawler:
         return {
             "url": url,
             "kategori": category,
-            "icerik": text[:15000],
+            "icerik": text[:MAX_TEXT_CHARS],
+            "baslik": title,
             "icerik_hash": h,
             "cekim_tarihi": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "durum": "basarili",
