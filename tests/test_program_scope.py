@@ -47,6 +47,15 @@ def test_tum_bolumlerde_ayni_staj_kurali_bolum_sormadan_modele_gider(engine, fak
     assert fake_llm and f"Öğrenci Sorusu: {question}" in fake_llm[-1]["prompt"]
 
 
+@pytest.mark.parametrize("scope", ["", BM])
+def test_staj_sigortasi_sorusunda_bolumun_sss_cevabi_kanitta(engine, fake_llm, scope):
+    # Canli test (24 Ara): BM seciliyken cevap FR22 formundaki "5510 sayili kanun" satirindan yazildi;
+    # bolumun staj SSS'si "okul sigortayi karsiliyor" diyor. Bu satir modele giden kanitta olmali.
+    engine.new_session(scope).chat("Staj sigortasını kim yapıyor?")
+    evidence = " ".join(fake_llm[-1]["prompt"].split("KANITLAR:")[1].split())
+    assert "okul sigortayı karşılıyor" in evidence
+
+
 @pytest.mark.parametrize("question", INTERNSHIP)
 def test_bolum_seciliyse_soru_modele_o_bolumle_gider(engine, fake_llm, question):
     result = engine.new_session(BM).chat(question)
