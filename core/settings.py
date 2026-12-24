@@ -115,5 +115,7 @@ QUERY_REWRITE = _flag("CHATBOT_QUERY_REWRITE", False)
 
 # --- API ---
 CORS_ORIGINS = _items("CHATBOT_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
+# Yonetim paneli sifresi (core/admin.py). Bos ya da 12 karakterden kisaysa panel kapali kalir.
+ADMIN_PASSWORD = _text("CHATBOT_ADMIN_PASSWORD", "")
 # Kullanici geri bildirimlerinin SQLite dosyasi (core/feedback.py). Docker'da var/ bir birime baglanir.
 FEEDBACK_DB_PATH = _text("CHATBOT_FEEDBACK_DB", str(ROOT_DIR / "var" / "feedback.db"))
