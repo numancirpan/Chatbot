@@ -70,5 +70,10 @@ def looks_binary(text: str) -> bool:
         return False
     if sample.startswith(BINARY_SIGNATURES):
         return True
-    bad = sum(1 for ch in sample if (ord(ch) < 32 and ch not in "\n\r\t\f") or ch == "\ufffd")
+    # C0 denetim karakterleri (sekme/satir sonu haric), C1 denetim karakterleri (0x80-0x9F) ve U+FFFD:
+    # duzgun Turkce/Ingilizce metinde gecmezler.
+    bad = sum(
+        1 for ch in sample
+        if (ord(ch) < 32 and ch not in "\n\r\t\f") or 0x80 <= ord(ch) <= 0x9F or ch == "\ufffd"
+    )
     return bad / len(sample) > BINARY_CHAR_RATIO
