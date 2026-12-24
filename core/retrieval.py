@@ -55,9 +55,9 @@ def index_text(chunk: Dict) -> str:
 
 
 # Turkce sondan eklemeli: "takvim", "takvimi", "takvimde" ayri kelime sayilirsa "akademik takvim"
-# sorusu "Akademik Takvimi" basligini bulamaz. BM25 her kelimenin ilk BM25_PREFIX harfini kullanir
+# sorusu "Akademik Takvimi" basligini bulamaz. BM25 her kelimenin ilk BM25_PREFIX harfini kullanir (4: CI olcumunde 5 harften iyi cikti, PR #49)
 # (Turkce bilgi erisiminde bilinen basit kok yaklasimi). Sayilar ve kisa kelimeler oldugu gibi kalir.
-BM25_PREFIX = int(os.getenv("CHATBOT_BM25_PREFIX", "5"))
+BM25_PREFIX = int(os.getenv("CHATBOT_BM25_PREFIX", "4"))
 
 
 def search_tokens(text: str, prefix: int = None) -> List[str]:
