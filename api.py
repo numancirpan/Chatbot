@@ -70,6 +70,9 @@ class ChatResponse(BaseModel):
     query: str
     cevap: str
     kaynaklar: List[SourceItem]
+    durum: Literal["yanit", "kaynak_yok", "bolum_gerekli", "kota", "kesinti", "sohbet"] = Field(
+        default="yanit", description="Cevabin turu; anlamlari core/chatbot.py last_status aciklamasinda"
+    )
 
 
 class FeedbackRequest(BaseModel):

@@ -26,7 +26,14 @@ from core import settings
 
 
 class LLMError(RuntimeError):
-    """LLM'e ulasilamadi, zaman asimi oldu ya da cevap beklenen bicimde degil."""
+    """LLM'e ulasilamadi, zaman asimi oldu ya da cevap beklenen bicimde degil.
+
+    quota: neden kota ya da hiz siniriysa (HTTP 429) True; arayuz bunu kesintiden ayirir.
+    """
+
+    def __init__(self, message: str = "", *, quota: bool = False):
+        super().__init__(message)
+        self.quota = quota
 
 
 class LLMProvider:
@@ -209,6 +216,7 @@ class OpenAICompatibleProvider(LLMProvider):
         url = f"{self.base_url}/chat/completions"
         attempts = max(0, settings.LLM_MAX_RETRIES) + 1
         last_error = "bilinmeyen hata"
+        quota = False
         for attempt in range(attempts):
             response = None
             try:
@@ -220,8 +228,10 @@ class OpenAICompatibleProvider(LLMProvider):
                 )
             except (requests.ConnectionError, requests.Timeout) as exc:
                 last_error = f"baglanti/zaman asimi: {exc}"
+                quota = False
             else:
                 status = getattr(response, "status_code", 200)
+                quota = status == 429
                 if status in self.RETRY_STATUSES:
                     last_error = "kota ya da hiz siniri doldu (HTTP 429)" if status == 429 else f"sunucu hatasi (HTTP {status})"
                 else:
@@ -235,7 +245,7 @@ class OpenAICompatibleProvider(LLMProvider):
                     return self._strip_code_fence(content)
             if attempt < attempts - 1:
                 time.sleep(self._wait_seconds(attempt, response))
-        raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}")
+        raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}", quota=quota)
 
     def list_models(self) -> List[str]:
         try:

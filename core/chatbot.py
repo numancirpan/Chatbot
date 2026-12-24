@@ -701,14 +701,25 @@ class RAGChatbot:
             parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{item.get('content', '')}")
         return "\n\n---\n\n".join(parts)
 
+    # Son cevabin turu (API'de "durum"). Arayuz cevap metnine bakarak tahmin etmesin diye kod soyler:
+    #   yanit         belgeye dayanan cevap
+    #   kaynak_yok    belgelerde dayanak bulunamadi
+    #   bolum_gerekli bolum belli degil, ogrenciye soruldu
+    #   kota          dil modelinin kullanim siniri doldu (HTTP 429); ilgili kaynaklar yine listelenir
+    #   kesinti       dil modeline ulasilamadi; ilgili kaynaklar yine listelenir
+    #   sohbet        selamlama, tesekkur gibi aramasiz cevap
+    last_status = "yanit"
+
     def generate_response(self, query: str, context: List[Dict], on_event: Optional[EventCallback] = None) -> str:
         self.last_answer_context = []
         self.last_cited_indexes = []
+        self.last_status = "yanit"
         if not context:
             return self._with_greeting(self._text("no_answer"))
 
         scope_guard = self._scope_guard_answer(query, context)
         if scope_guard:
+            self.last_status = "kaynak_yok" if self._resolve_program_scope(query) else "bolum_gerekli"
             return scope_guard
 
         evidence_context = self._select_evidence_context(query, context)
@@ -768,6 +779,7 @@ KANITLAR:
             else:
                 raw = get_provider().generate_json(self.model_name, prompt, ANSWER_SCHEMA, options=options)
         except LLMError as exc:
+            self.last_status = "kota" if exc.quota else "kesinti"
             # LLM kapaliysa API 500 vermez: kanit secildigi icin ilgili kaynaklar yine gosterilir.
             print(f"UYARI: {exc}")
             return self._with_greeting(self._text("llm_unavailable"))
@@ -830,6 +842,7 @@ KANITLAR:
                 "query": query,
                 "cevap": casual_answer,
                 "kaynaklar": [],
+                "durum": "sohbet",
             }
 
         search_query = self._build_search_query(query)
@@ -841,6 +854,8 @@ KANITLAR:
             on_event("status", self._text("status_search"))
         results = self.hybrid_search(retrieval_query, k=7)
         answer = self._finalize_answer(self.generate_response(search_query, results, on_event))
+        if self.last_status == "yanit" and not self._answer_should_show_sources(answer):
+            self.last_status = "kaynak_yok"
         source_context = self.last_answer_context or results
         sources = self._format_sources(source_context, answer, search_query)
         answer = self._attach_source_summary(answer, sources)
@@ -849,6 +864,7 @@ KANITLAR:
             "query": query,
             "cevap": answer,
             "kaynaklar": sources,
+            "durum": self.last_status,
         }
 
 
