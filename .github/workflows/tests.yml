@@ -111,7 +111,7 @@ jobs:
         env:
           CHATBOT_ENABLE_RERANKER: "0"
           CHATBOT_VECTOR_BACKEND: light
-          RETRIEVAL_REPORT_TITLE: "Katman 1 - hafif arama (ONNX int8 + numpy)"
+          RETRIEVAL_REPORT_TITLE: "Katman 1 - hafif arama (belge fp32, sorgu int8 + numpy)"
         run: |
           RETRIEVAL_REPORT=k1-hafif.md python -m pytest -m models -q || status=$?
           cat k1-hafif.md | tee -a "$GITHUB_STEP_SUMMARY"
@@ -121,17 +121,17 @@ jobs:
         if: ${{ !cancelled() }}
         run: python tests/memory_profile.py | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # Karsilastirma: belge vektorleri tam hassasiyetli modelle, sorgu yine int8. Bilgi icin; esigi
-      # gecmese de is kirmizi olmaz.
-      - name: Katman 1 - hafif arama, belge vektorleri fp32 (karsilastirma)
+      # Karsilastirma: belge vektorleri de int8 modelle (varsayilan: belgeler fp32, sorgu int8).
+      # Bilgi icin; esigi gecmese de is kirmizi olmaz.
+      - name: Katman 1 - hafif arama, belge vektorleri int8 (karsilastirma)
         if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           CHATBOT_ENABLE_RERANKER: "0"
           CHATBOT_VECTOR_BACKEND: light
-          RETRIEVAL_REPORT_TITLE: "Katman 1 - hafif arama, belge fp32 + sorgu int8"
+          RETRIEVAL_REPORT_TITLE: "Katman 1 - hafif arama, belge int8 + sorgu int8"
         run: |
-          python pipeline/build_vectors.py --passage-model fp32 --check | tee -a "$GITHUB_STEP_SUMMARY"
+          python pipeline/build_vectors.py --passage-model int8 --skip-download --check | tee -a "$GITHUB_STEP_SUMMARY"
           RETRIEVAL_REPORT=k1-fp32.md python -m pytest -m models -q || status=$?
           cat k1-fp32.md | tee -a "$GITHUB_STEP_SUMMARY"
           exit ${status:-0}

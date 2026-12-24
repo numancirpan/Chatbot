@@ -23,6 +23,9 @@ ONNX_DIR = os.path.join(ROOT_DIR, "models", "e5-onnx")
 VECTOR_DIR = os.path.join(ROOT_DIR, "db", "vectors")
 VECTORS_FILE = "vectors.npy"
 IDS_FILE = "ids.json"
+# Kelime gomme tablosu (250 bin satir x 384) modelden ayrilip float16 numpy dosyasi olarak
+# diskte tutulur ve bellege eslenir (mmap): yalniz sorgudaki kelimelerin satirlari okunur.
+WORD_TABLE_FILE = "word_embeddings.npy"
 # Once ORT bicimi (bellekte dosya kadar yer tutar), sonra sikistirilmis ONNX, en son tam model.
 MODEL_FILES = ("model_int8.ort", "model_int8.onnx", "model.onnx")
 MAX_LENGTH = 512  # sentence-transformers'in e5-small icin kullandigi uzunluk
@@ -101,6 +104,14 @@ class OnnxE5Encoder:
         # yolu ile yuklenir.
         self.session = ort.InferenceSession(model_path, options, providers=["CPUExecutionProvider"])
         self.input_names = {item.name for item in self.session.get_inputs()}
+        # Kelime tablosu modelden ayrildiysa model kelime kimlikleri yerine gomme vektorlerini ister.
+        self.embeds_input = next(
+            (item.name for item in self.session.get_inputs() if item.type == "tensor(float)"), None
+        )
+        self.word_table = None
+        table_path = os.path.join(model_dir, WORD_TABLE_FILE)
+        if self.embeds_input and os.path.exists(table_path):
+            self.word_table = np.load(table_path, mmap_mode="r")
         self.model_path = model_path
 
     def encode(self, texts: Sequence[str], prefix: str = "", batch_size: int = 16) -> np.ndarray:
@@ -112,7 +123,11 @@ class OnnxE5Encoder:
             encodings = self.tokenizer.encode_batch(batch)
             input_ids = np.array([item.ids for item in encodings], dtype=np.int64)
             attention_mask = np.array([item.attention_mask for item in encodings], dtype=np.int64)
-            feeds = {"input_ids": input_ids, "attention_mask": attention_mask}
+            feeds = {"attention_mask": attention_mask}
+            if "input_ids" in self.input_names:
+                feeds["input_ids"] = input_ids
+            if self.word_table is not None:
+                feeds[self.embeds_input] = np.asarray(self.word_table[input_ids], dtype=np.float32)
             if "token_type_ids" in self.input_names:
                 feeds["token_type_ids"] = np.zeros_like(input_ids)
             hidden = self.session.run(None, feeds)[0]  # (batch, tokens, boyut)

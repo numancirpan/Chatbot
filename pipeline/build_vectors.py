@@ -37,6 +37,7 @@ from core.light_search import (  # noqa: E402
     QUERY_PREFIX,
     VECTOR_DIR,
     VECTORS_FILE,
+    WORD_TABLE_FILE,
     OnnxE5Encoder,
 )
 from core.retrieval import EMBEDDING_MODEL_NAME, index_text  # noqa: E402
@@ -83,17 +84,62 @@ def prepare_model(model_dir: str, quantize: bool, fp32_dir: str = "") -> None:
     from onnxruntime.quantization import QuantType, quantize_dynamic
 
     target = os.path.join(model_dir, "model_int8.onnx")
+    cut = os.path.join(model_dir, "model_cut.onnx")
+    if split_word_embeddings(source, cut, os.path.join(model_dir, WORD_TABLE_FILE)):
+        source_size = os.path.getsize(source)
+        source = cut
+    else:
+        source_size = os.path.getsize(source)
     # Dinamik int8: agirliklar 8 bit saklanir, aktivasyonlar calisma aninda olceklenir.
     # per_channel: her cikis kanali kendi olcegini alir; tek olcege gore daha az hassasiyet kaybi.
     quantize_dynamic(source, target, weight_type=QuantType.QInt8, per_channel=True)
-    stale = os.path.join(model_dir, "model.onnx")
-    if os.path.exists(stale):
-        os.remove(stale)
-    print(f"sikistirildi: {os.path.getsize(source) / 1e6:.0f} MB -> {os.path.getsize(target) / 1e6:.0f} MB")
-    convert_to_ort_format(target)
+    for stale in (os.path.join(model_dir, "model.onnx"), cut):
+        if os.path.exists(stale):
+            os.remove(stale)
+    print(f"sikistirildi: {source_size / 1e6:.0f} MB -> {os.path.getsize(target) / 1e6:.0f} MB")
+    if convert_to_ort_format(target):
+        os.remove(target)  # ORT bicimi varken .onnx imaji buyutmekten baska ise yaramaz
 
 
-def convert_to_ort_format(onnx_path: str) -> None:
+def split_word_embeddings(onnx_path: str, out_path: str, table_path: str) -> bool:
+    """Kelime gomme tablosunu modelden ayirir.
+
+    Tablo 250 bin kelime x 384 boyut; modelin agirliklarinin ~%80'i. ONNX Runtime onu bellege
+    tam aciyor (int8 dosya 118 MB iken api ~410 MB tutuyordu). Tablo float16 numpy dosyasina
+    yazilir, modelden cikarilir ve kelime aramasi (Gather) Python'da bellege eslenmis dosyadan
+    yapilir. Modelin geri kalani (transformer katmanlari) int8'e sikistirilir.
+    """
+    import onnx
+    from onnx import TensorProto, helper, numpy_helper
+
+    model = onnx.load(onnx_path)
+    graph = model.graph
+    initializers = {item.name: item for item in graph.initializer}
+    target = None
+    for node in graph.node:
+        if node.op_type == "Gather" and node.input and node.input[0] in initializers:
+            dims = list(initializers[node.input[0]].dims)
+            if len(dims) == 2 and dims[0] >= 10000:
+                target = node
+                break
+    if target is None:
+        print("kelime tablosu bulunamadi, model oldugu gibi sikistirilacak")
+        return False
+    table = numpy_helper.to_array(initializers[target.input[0]])
+    np.save(table_path, table.astype(np.float16))
+    graph.node.remove(target)
+    graph.initializer.remove(initializers[target.input[0]])
+    graph.input.append(helper.make_tensor_value_info(target.output[0], TensorProto.FLOAT, ["batch", "tokens", table.shape[1]]))
+    used = {name for node in graph.node for name in node.input}
+    for item in list(graph.input):
+        if item.name == "input_ids" and item.name not in used:
+            graph.input.remove(item)  # konum kimlikleri hesaplanmiyorsa input_ids artik gereksiz
+    onnx.save(model, out_path)
+    print(f"kelime tablosu ayrildi: {table.shape[0]} x {table.shape[1]} -> {os.path.getsize(table_path) / 1e6:.0f} MB (float16, mmap)")
+    return True
+
+
+def convert_to_ort_format(onnx_path: str) -> bool:
     """ONNX Runtime'in kendi bicimine (.ort) cevirir: calisirken agirliklar dosya baytlarindan
     dogrudan okunur ve bellekte ikinci kopya olusmaz. Olmazsa .onnx ile devam edilir."""
     import subprocess
@@ -104,12 +150,13 @@ def convert_to_ort_format(onnx_path: str) -> None:
     ort_path = os.path.splitext(onnx_path)[0] + ".ort"
     if result.returncode != 0 or not os.path.exists(ort_path):
         print("ORT bicimine cevrilemedi, .onnx kullanilacak:\n" + result.stdout[-1500:] + result.stderr[-1500:])
-        return
+        return False
     # Cevirici yanina yardimci dosyalar da yazar; yalniz .ort gerekli
     for name in os.listdir(os.path.dirname(onnx_path)):
         if name.endswith((".config", ".with_runtime_opt.ort")):
             os.remove(os.path.join(os.path.dirname(onnx_path), name))
     print(f"ORT bicimi: {os.path.getsize(ort_path) / 1e6:.0f} MB")
+    return True
 
 
 def load_chunks():
@@ -159,7 +206,7 @@ def main() -> None:
     parser.add_argument(
         "--passage-model",
         choices=["int8", "fp32"],
-        default="int8",
+        default="fp32",
         help="belge vektorlerini hangi modelle hesapla (sorgu her zaman --model-dir'deki modelle)",
     )
     args = parser.parse_args()

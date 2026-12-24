@@ -46,11 +46,9 @@ print(json.dumps({"steps": steps, "ms_per_search": elapsed * 1000}))
 """
 
 CONFIGS = [
-    ("ONNX dosyasi", {"CHATBOT_ONNX_FORMAT": "onnx"}),
-    ("ONNX, on paketleme kapali", {"CHATBOT_ONNX_FORMAT": "onnx", "CHATBOT_ONNX_PREPACKING": "0"}),
-    ("ORT bicimi", {"CHATBOT_ONNX_FORMAT": "auto"}),
-    ("ORT, on paketleme kapali", {"CHATBOT_ONNX_FORMAT": "auto", "CHATBOT_ONNX_PREPACKING": "0"}),
-    ("ORT, on paketleme kapali, 1 is parcacigi", {"CHATBOT_ONNX_FORMAT": "auto", "CHATBOT_ONNX_PREPACKING": "0", "CHATBOT_ONNX_THREADS": "1"}),
+    ("varsayilan", {}),
+    ("on paketleme kapali", {"CHATBOT_ONNX_PREPACKING": "0"}),
+    ("on paketleme kapali, 1 is parcacigi", {"CHATBOT_ONNX_PREPACKING": "0", "CHATBOT_ONNX_THREADS": "1"}),
 ]
 
 

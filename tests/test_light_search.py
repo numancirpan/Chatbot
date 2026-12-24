@@ -116,3 +116,48 @@ def test_ort_bicimi_ayni_sonucu_verir(model_dir):
     assert from_ort.model_path.endswith(".ort") and from_onnx.model_path.endswith(".onnx")
     texts = ["staj", "yaz okulu sınav"]
     assert np.allclose(from_ort.encode(texts, "passage: "), from_onnx.encode(texts, "passage: "), atol=1e-5)
+
+
+def test_kelime_tablosu_ayrilinca_sonuc_ayni(tmp_path):
+    """Buyuk kelime tablosu modelden ayrilip mmap'li numpy dosyasina tasininca vektorler degismemeli."""
+    from onnx import TensorProto, helper, numpy_helper
+    from tokenizers import Tokenizer, models, pre_tokenizers
+
+    from pipeline.build_vectors import split_word_embeddings
+
+    rows = 10001  # gercek tablo 250 bin satir; ayirma 10 bin ve ustu tablolara uygulanir
+    rng = np.random.default_rng(1)
+    table = rng.normal(size=(rows, DIM)).astype(np.float32)
+    bias = rng.normal(size=(DIM,)).astype(np.float32)
+    graph = helper.make_graph(
+        [
+            helper.make_node("Gather", ["table", "input_ids"], ["words"], axis=0),
+            helper.make_node("Add", ["words", "bias"], ["last_hidden_state"]),
+        ],
+        "tiny-e5",
+        [
+            helper.make_tensor_value_info("input_ids", TensorProto.INT64, ["b", "t"]),
+            helper.make_tensor_value_info("attention_mask", TensorProto.INT64, ["b", "t"]),
+        ],
+        [helper.make_tensor_value_info("last_hidden_state", TensorProto.FLOAT, ["b", "t", DIM])],
+        initializer=[numpy_helper.from_array(table, "table"), numpy_helper.from_array(bias, "bias")],
+    )
+    model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", 13)])
+    model.ir_version = 8
+    full, cut = tmp_path / "full", tmp_path / "cut"
+    full.mkdir(), cut.mkdir()
+    onnx.save(model, full / "model.onnx")
+    tokenizer = Tokenizer(models.WordLevel(VOCAB, unk_token="[UNK]"))
+    tokenizer.pre_tokenizer = pre_tokenizers.WhitespaceSplit()
+    for folder in (full, cut):
+        tokenizer.save(str(folder / "tokenizer.json"))
+
+    assert split_word_embeddings(str(full / "model.onnx"), str(cut / "model.onnx"), str(cut / light_search.WORD_TABLE_FILE))
+    assert np.load(cut / light_search.WORD_TABLE_FILE).dtype == np.float16
+
+    texts = ["staj", "yaz okulu sınav"]
+    original = light_search.OnnxE5Encoder(str(full)).encode(texts, "passage: ")
+    split = light_search.OnnxE5Encoder(str(cut))
+    assert split.word_table is not None and "input_ids" not in split.input_names
+    # float16 tablo yuzunden kucuk fark olur
+    assert np.allclose(split.encode(texts, "passage: "), original, atol=2e-3)
