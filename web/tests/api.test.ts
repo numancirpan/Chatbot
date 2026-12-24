@@ -44,12 +44,19 @@ describe("cevap metni", () => {
     expect(answerKind(ANSWER, [source])).toBe("answer");
     expect(answerKind(NO_ANSWER, [])).toBe("noSource");
     expect(answerKind(BUSY, [source])).toBe("busy");
-    expect(answerKind("Bu bilgi bölüm veya fakülteye göre değişebilmektedir. Lütfen bölüm/program belirterek tekrar sorunuz.", [])).toBe("clarify");
+    expect(answerKind("Bu bilgi bölüm veya fakülteye göre değişebilmektedir. Lütfen bölüm/program belirterek tekrar sorunuz.", [])).toBe(
+      "clarify",
+    );
     expect(answerKind("Merhaba, buradayim.", [])).toBe("plain");
   });
 
   it("İngilizce sabit metinleri de tanır", () => {
-    expect(answerKind("Dear student,\nI could not find this information in the official documents. Please contact the Student Affairs Office.", [])).toBe("noSource");
+    expect(
+      answerKind(
+        "Dear student,\nI could not find this information in the official documents. Please contact the Student Affairs Office.",
+        [],
+      ),
+    ).toBe("noSource");
     expect(answerKind("The language model that writes answers cannot be reached right now.", [source])).toBe("busy");
     expect(answerKind("Please ask again and mention your department or program.", [])).toBe("clarify");
   });

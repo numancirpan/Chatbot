@@ -103,7 +103,14 @@ describe("sohbet deposu", () => {
     await store.rate(last(store).id, "down", "Tarih eksik");
     expect(calls.at(-1)).toMatchObject({
       path: "/feedback",
-      body: { rating: "down", query: "Kaç AKTS?", answer: ANSWER, note: "Tarih eksik", sources: ["https://content.duzce.edu.tr/file/1"], language: "tr" },
+      body: {
+        rating: "down",
+        query: "Kaç AKTS?",
+        answer: ANSWER,
+        note: "Tarih eksik",
+        sources: ["https://content.duzce.edu.tr/file/1"],
+        language: "tr",
+      },
     });
     expect(last(store).feedback).toBe("down");
   });

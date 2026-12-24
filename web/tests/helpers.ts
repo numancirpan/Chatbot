@@ -1,9 +1,16 @@
 import { vi } from "vitest";
 
-export const SOURCE = { kategori: "yaz_okulu", baslik: "D.Ü. Yaz Okulu Yönergesi", url: "https://content.duzce.edu.tr/file/1", kaynak_no: 1 };
+export const SOURCE = {
+  kategori: "yaz_okulu",
+  baslik: "D.Ü. Yaz Okulu Yönergesi",
+  url: "https://content.duzce.edu.tr/file/1",
+  kaynak_no: 1,
+};
 export const ANSWER = "Sayın öğrencimiz,\nEn fazla 24 AKTS alabilirsiniz. [Kaynak 1]\n\nDayanak: [Kaynak 1] D.Ü. Yaz Okulu Yönergesi";
-export const NO_ANSWER = "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz.";
-export const BUSY = "Sayın öğrencimiz,\nŞu anda cevap üreten dil modeline ulaşılamıyor. Sorunuzla en ilgili resmi kaynaklar aşağıda listelenmiştir.";
+export const NO_ANSWER =
+  "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz.";
+export const BUSY =
+  "Sayın öğrencimiz,\nŞu anda cevap üreten dil modeline ulaşılamıyor. Sorunuzla en ilgili resmi kaynaklar aşağıda listelenmiştir.";
 
 export const event = (name: string, data: unknown) => `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`;
 
@@ -40,7 +47,11 @@ export function mockApi(chat: (call: Call) => Response | Promise<Response> = () 
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string, init?: RequestInit) => {
-      const call: Call = { path: url.replace("/api", ""), body: init?.body ? JSON.parse(init.body as string) : {}, signal: init?.signal ?? null };
+      const call: Call = {
+        path: url.replace("/api", ""),
+        body: init?.body ? JSON.parse(init.body as string) : {},
+        signal: init?.signal ?? null,
+      };
       calls.push(call);
       return call.path === "/chat/stream" ? chat(call) : new Response("{}");
     }),
