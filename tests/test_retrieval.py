@@ -61,6 +61,17 @@ def hit_rates(bot, cases, k=K):
 _cache = {}
 
 
+def _write_scope_report(rate, counts):
+    """Ayni sorular, arayuzde Bilgisayar Muhendisligi secili gibi. Yalniz bilgi; esik yok."""
+    path = os.getenv("RETRIEVAL_REPORT")
+    if path:
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write(
+                f"Bolum secili (Bilgisayar Muhendisligi): soru {rate['query']:.1%} (n={counts['query']}), "
+                f"varyant {rate['variant']:.1%} (n={counts['variant']})\n\n"
+            )
+
+
 def _write_report(result, minimum):
     """RETRIEVAL_REPORT ortam degiskeni bir dosya gosteriyorsa sonucu oraya ekler.
 
@@ -99,6 +110,9 @@ def _measure():
         _cache["result"] = hit_rates(bot, load_cases())
         _cache["min"] = THRESHOLDS[bot.enable_reranker]
         _write_report(_cache["result"], _cache["min"])
+        if os.getenv("RETRIEVAL_REPORT") and not bot.enable_reranker:
+            scoped, _, counts = hit_rates(bot.new_session("bilgisayar_muhendisligi"), load_cases())
+            _write_scope_report(scoped, counts)
     return _cache["result"]
 
 
