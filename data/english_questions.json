@@ -41,7 +41,7 @@
       "turns": [
         "When does course registration start?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/264a1c72-d5aa-4885-961e-75e0ba94acd5",
+      "source_url": "akademik-takvim:guncel",
       "golden_id": "ders_kaydi_002"
     },
     {
@@ -51,7 +51,7 @@
       "turns": [
         "When is the add-drop week?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/264a1c72-d5aa-4885-961e-75e0ba94acd5",
+      "source_url": "akademik-takvim:guncel",
       "golden_id": "add_drop_001"
     },
     {
@@ -81,7 +81,7 @@
       "turns": [
         "What happens if I fail a course because of absences?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/3fde6de1-6503-4417-b064-65c06de89f1d",
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
       "golden_id": "devamsizlik_002"
     },
     {
@@ -91,7 +91,7 @@
       "turns": [
         "Who is eligible to take a make-up exam for an excused absence?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/0a10d86d-7915-4164-b60b-2e4d3ac59f19",
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
       "golden_id": "sinavlar_001"
     },
     {
@@ -101,7 +101,7 @@
       "turns": [
         "Is there a resit exam?"
       ],
-      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/0070ab4a-559e-41a3-b1c7-1c28b68f0514",
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
       "golden_id": "sinavlar_002"
     },
     {
@@ -121,7 +121,7 @@
       "turns": [
         "Can I pass a course with a DC grade?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/3fde6de1-6503-4417-b064-65c06de89f1d",
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
       "golden_id": "not_sistemi_ortalama_002"
     },
     {
@@ -131,7 +131,7 @@
       "turns": [
         "What are the graduation requirements?"
       ],
-      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/0bf859f9-969c-4171-b6ae-356555f8dd99",
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
       "golden_id": "mezuniyet_001"
     },
     {
@@ -141,7 +141,7 @@
       "turns": [
         "What GPA do I need to graduate?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/2b51265c-b4f6-4ba4-b61d-7a8f4c6dd0ff",
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
       "golden_id": "mezuniyet_002"
     },
     {
@@ -171,7 +171,7 @@
       "turns": [
         "How do I apply for a horizontal transfer?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/cd218698-9e13-4d5b-911a-deeb096326de",
+      "source_url": "https://content.duzce.edu.tr/file/5f02abd3-26b9-499e-9719-bb7062f10337",
       "golden_id": "yatay_gecis_001"
     },
     {
@@ -191,7 +191,7 @@
       "turns": [
         "When do I have to pay the tuition fee?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/c4035fe1-0ea7-42b8-a7dc-8929456f9745",
+      "source_url": "https://content.duzce.edu.tr/file/750c8153-7baa-41c6-8e9f-6c77e946bd14",
       "golden_id": "harc_ucret_001"
     },
     {
@@ -201,7 +201,7 @@
       "turns": [
         "How much is the tuition fee?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/c4035fe1-0ea7-42b8-a7dc-8929456f9745",
+      "source_url": "https://content.duzce.edu.tr/file/750c8153-7baa-41c6-8e9f-6c77e946bd14",
       "golden_id": "harc_ucret_002"
     },
     {
@@ -211,7 +211,7 @@
       "turns": [
         "How do I apply for a scholarship?"
       ],
-      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/22a1f570-c7f7-4dd8-8598-616f2ae00e21",
+      "source_url": "https://content.duzce.edu.tr/file/839f5e5e-8ca6-47cc-a059-fb694eabea59",
       "golden_id": "burs_001"
     },
     {
@@ -221,7 +221,7 @@
       "turns": [
         "What are the requirements to get a scholarship?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/6ed94076-f5da-44ae-aa4a-244b58ad825e",
+      "source_url": "https://content.duzce.edu.tr/file/839f5e5e-8ca6-47cc-a059-fb694eabea59",
       "golden_id": "burs_002"
     },
     {
@@ -231,7 +231,7 @@
       "turns": [
         "How can I get a student certificate?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/b67441bf-8724-4f5a-b340-a963f8354d6a",
+      "source_url": "https://ef.duzce.edu.tr/duyuru/4266/fakultemz-ogrenc-sler-letsm-blgler",
       "golden_id": "ogrenci_belgesi_transkript_001"
     },
     {
@@ -241,7 +241,7 @@
       "turns": [
         "Where can I get my transcript?"
       ],
-      "source_url": "https://cdn.duzce.edu.tr/File/GetFile/5c5910a2-7cf3-475c-86ff-83539c7b73da",
+      "source_url": "https://ef.duzce.edu.tr/duyuru/4266/fakultemz-ogrenc-sler-letsm-blgler",
       "golden_id": "ogrenci_belgesi_transkript_002"
     },
     {
@@ -251,7 +251,7 @@
       "turns": [
         "How do I get my military service deferred?"
       ],
-      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458",
+      "source_url": "",
       "golden_id": "askerlik_tecili_001"
     },
     {
@@ -261,7 +261,7 @@
       "turns": [
         "Which documents are needed for military service deferment?"
       ],
-      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458",
+      "source_url": "",
       "golden_id": "askerlik_tecili_002"
     },
     {
@@ -281,7 +281,7 @@
       "turns": [
         "How does the disciplinary process work?"
       ],
-      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d1618f0a-1e79-4d1b-9995-3c9dc779a864",
+      "source_url": "https://content.duzce.edu.tr/file/a3dc4e5a-a9d6-45f0-8ec8-0b6d8293987c",
       "golden_id": "disiplin_islemleri_002"
     },
     {

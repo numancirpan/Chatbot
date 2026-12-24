@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 from core.chatbot import LLM_UNAVAILABLE_TEXT, NO_ANSWER_TEXT, SCOPE_CLARIFICATION_TEXT, RAGChatbot, normalize_text  # noqa: E402
 from core import settings  # noqa: E402
-from core.doc_urls import source_key  # noqa: E402
+from core.doc_urls import resolve_source_url, source_key  # noqa: E402
 from core.llm import LLMError, get_provider  # noqa: E402
 from tests.test_retrieval import load_cases  # noqa: E402
 
@@ -123,7 +123,9 @@ def load_eval_cases(cases_path: str | None):
     if cases_path:
         data = json.loads(Path(cases_path).read_text(encoding="utf-8"))
         BEHAVIORS.update(data["behaviors"])
-        return data["cases"], Path(cases_path).stem.replace("_questions", "")
+        chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+        cases = [dict(c, source_url=resolve_source_url(c.get("source_url", ""), chunks)) for c in data["cases"]]
+        return cases, Path(cases_path).stem.replace("_questions", "")
     cases = [
         {"id": c["id"], "category": c["topic"], "behavior": "answer", "turns": [c["query"]], "source_url": c["source_url"]}
         for c in load_cases()
