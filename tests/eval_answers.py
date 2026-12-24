@@ -17,7 +17,10 @@ Ilk adim GitHub Actions'ta Gemini ile (k2-answers isi), ikinci adim Ollama'li bi
 Iki asamanin sonucu tek komutluk kosuyla ayni rapor bicimindedir.
 """
 import argparse
+import contextlib
+import io
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -133,11 +136,53 @@ def load_eval_cases(cases_path: str | None):
     return cases, "answer"
 
 
-def collect_answers(bot, cases: list, partial: Path) -> list:
+UNANSWERED_FLAGS = {"no_answer", "clarification", "llm_unavailable"}
+
+
+def ask_case(bot, case: dict) -> dict:
+    """Bir soruyu sorar ve satiri kurar. Dil modeli hatasi (core/chatbot.py "UYARI:" satiri) satira yazilir."""
+    bot.clear_memory()
+    started = time.time()
+    printed = io.StringIO()
+    with contextlib.redirect_stdout(printed):
+        for turn in case["turns"]:
+            result = bot.chat(turn)
+    warnings = [line for line in printed.getvalue().splitlines() if line.startswith("UYARI:")]
+    expected = source_key(case["source_url"]) if case.get("source_url") else None
+    evidence_keys = [source_key(item.get("source_url", "")) for item in bot.last_answer_context]
+    row = {
+        "id": case["id"],
+        "category": case["category"],
+        "behavior": case["behavior"],
+        "behavior_text": BEHAVIORS[case["behavior"]],
+        "turns": case["turns"],
+        "question": case["turns"][-1],
+        "answer": result["cevap"],
+        "evidence": bot._format_evidence_text(bot.last_answer_context),
+        "flags": deterministic_flags(result["cevap"], allow_english=case["behavior"].endswith("_en")),
+        # Belge kimligiyle karsilastirilir (eski cdn ve yeni content adresi ayni belge; core/doc_urls.py)
+        "source_hit": expected in [source_key(s.get("url")) for s in result["kaynaklar"]] if expected else None,
+        # Beklenen belge LLM'e verilen kanitlar arasinda miydi? (cevap verilmese de aramanin isabeti)
+        "evidence_hit": expected in evidence_keys if expected else None,
+        "answer_seconds": round(time.time() - started, 1),
+        "bot_model": bot.model_name,
+    }
+    if warnings:
+        row["llm_error"] = warnings[-1][len("UYARI:"):].strip()
+    return row
+
+
+def _write_partial(partial: Path, rows: list) -> None:
+    partial.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+
+
+def collect_answers(bot, cases: list, partial: Path, pace: float = 0.0, retries: int = 0, retry_wait: float = 60.0) -> list:
     """Her soruyu sorar, cevabi ve LLM'e verilen kanitlari kaydeder.
 
     Her cevap aninda `partial` dosyasina eklenir; kesilen kosu ayni modelle yeniden baslatilinca
-    kaldigi yerden surer.
+    kaldigi yerden surer. pace: iki soru arasi en az bu kadar saniye (Gemini ucretsiz katmaninin
+    dakikalik siniri; 24 Aralik kosusunda 10 soru HTTP 429 ile cevapsiz kaldi). retries: dil
+    modeline ulasilamayan sorular, retry_wait saniye beklenip bu kadar tur yeniden sorulur.
     """
     rows = []
     if partial.exists():
@@ -148,28 +193,27 @@ def collect_answers(bot, cases: list, partial: Path) -> list:
     for n, case in enumerate(cases, 1):
         if case["id"] in done_ids:
             continue
-        bot.clear_memory()
         started = time.time()
-        for turn in case["turns"]:
-            result = bot.chat(turn)
-        rows.append({
-            "id": case["id"],
-            "category": case["category"],
-            "behavior": case["behavior"],
-            "behavior_text": BEHAVIORS[case["behavior"]],
-            "turns": case["turns"],
-            "question": case["turns"][-1],
-            "answer": result["cevap"],
-            "evidence": bot._format_evidence_text(bot.last_answer_context),
-            "flags": deterministic_flags(result["cevap"], allow_english=case["behavior"].endswith("_en")),
-            # Belge kimligiyle karsilastirilir (eski cdn ve yeni content adresi ayni belge; core/doc_urls.py)
-            "source_hit": source_key(case["source_url"]) in [source_key(s.get("url")) for s in result["kaynaklar"]] if case.get("source_url") else None,
-            "answer_seconds": round(time.time() - started, 1),
-            "bot_model": bot.model_name,
-        })
+        rows.append(ask_case(bot, case))
         with partial.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(rows[-1], ensure_ascii=False) + "\n")
         print(f"[cevap {n}/{len(cases)}] {case['id']} {rows[-1]['answer_seconds']}s", flush=True)
+        time.sleep(max(0.0, pace - (time.time() - started)))
+
+    by_id = {case["id"]: case for case in cases}
+    for round_no in range(1, retries + 1):
+        failed = [i for i, r in enumerate(rows) if "llm_unavailable" in r["flags"] and r["id"] in by_id]
+        if not failed:
+            break
+        print(f"{len(failed)} soruda dil modeline ulasilamadi; {retry_wait:.0f} sn sonra yeniden soruluyor (tur {round_no}/{retries}).", flush=True)
+        time.sleep(retry_wait)
+        for i in failed:
+            started = time.time()
+            rows[i] = ask_case(bot, by_id[rows[i]["id"]])
+            rows[i]["retried"] = round_no
+            print(f"[yeniden {round_no}] {rows[i]['id']} flags={rows[i]['flags']}", flush=True)
+            time.sleep(max(0.0, pace - (time.time() - started)))
+        _write_partial(partial, rows)
     return rows
 
 
@@ -203,6 +247,14 @@ def summarize(rows: list, bot_model: str, judge_model: str) -> dict:
     }
     if rows[0]["source_hit"] is not None:
         summary["source_hit_rate"] = sum(r["source_hit"] for r in rows) / total
+        # Kaynak isabeti yalniz cevap verilen satirlarda anlamli: "bulunamadi" cevabi kaynak gostermez.
+        answered = [r for r in rows if not UNANSWERED_FLAGS & set(r["flags"])]
+        summary["answered_with_text"] = len(answered)
+        if answered:
+            summary["source_hit_rate_answered"] = sum(bool(r["source_hit"]) for r in answered) / len(answered)
+    if rows[0].get("evidence_hit") is not None:
+        summary["evidence_hit_rate"] = sum(bool(r.get("evidence_hit")) for r in rows) / total
+    summary["llm_unavailable"] = sum("llm_unavailable" in r["flags"] for r in rows)
     return summary
 
 
@@ -216,6 +268,10 @@ def main(argv: list | None = None) -> int:
     stage.add_argument("--answers-only", action="store_true", help="Yalniz cevaplari uret, hakemi calistirma")
     stage.add_argument("--judge-file", help="--answers-only ile uretilmis cevap dosyasini hakeme ver (bot calismaz)")
     parser.add_argument("--out-dir", default=str(ROOT / "data" / "reports"), help="Raporlarin yazilacagi klasor")
+    parser.add_argument("--pace", type=float, default=float(os.environ.get("CHATBOT_EVAL_PACE_SECONDS", "4")),
+                        help="Iki soru arasi en az saniye (Gemini dakikalik siniri icin; Ollama'da 0)")
+    parser.add_argument("--retry-unavailable", type=int, default=2, help="Dil modeline ulasilamayan sorulari kac tur yeniden sor")
+    parser.add_argument("--retry-wait", type=float, default=60, help="Yeniden sormadan once bekleme (sn)")
     args = parser.parse_args(argv)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -238,7 +294,7 @@ def main(argv: list | None = None) -> int:
         # Iki asama: once tum cevaplar, sonra tum hakem kararlari. Modeller GPU'ya sigmadigi icin
         # her soruda bot/hakem arasinda gidip gelmek modeli her seferinde yeniden yukler (~4 dk/soru).
         partial = out_dir / f"{report_name}_eval_partial.jsonl"
-        rows = collect_answers(bot, cases, partial)
+        rows = collect_answers(bot, cases, partial, pace=args.pace, retries=args.retry_unavailable, retry_wait=args.retry_wait)
         if args.answers_only:
             answers = out_dir / f"{report_name}_answers.json"
             answers.write_text(
