@@ -33,7 +33,7 @@ services:
   web:
     image: ghcr.io/numancirpan/chatbot-web:${IMAGE_TAG:-latest}
     build:
-      context: ./frontend
+      context: ./web
       args:
         # Arayuz API'ye ayni adresin /api yolundan gider; ayri bir alan adi ya da CORS gerekmez.
         VITE_API_BASE_URL: /api

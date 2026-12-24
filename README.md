@@ -79,7 +79,7 @@ Uygulama:
 
 ```bash
 uvicorn api:app --reload                      # API: http://localhost:8000
-cd frontend && npm install && npm run dev     # arayüz: http://localhost:5173
+cd web && npm install && npm run dev          # arayüz: http://localhost:5174
 ```
 
 Cevap `/chat/stream` ucundan yazıldıkça ekrana gelir. Her sohbet sekmesi kendi `session_id`'si ile
@@ -137,7 +137,8 @@ python tests/eval_answers.py --cases data/heldout_questions.json
 │   ├── text.py            Türkçe metin normalleştirme
 │   ├── llm.py             LLM sağlayıcıları (ollama / openai / stub)
 │   └── settings.py        Ayarlar (.env)
-├── frontend/              React arayüzü (Vite)
+├── web/                   React arayüzü (TypeScript, Vite); üniversiteye özel ayarlar: src/config/site.ts
+├── frontend/              Önceki arayüz; artık yayınlanmıyor
 ├── pipeline/              Veri toplama, parçalama, ChromaDB, veri denetimleri
 ├── data/                  Ham veri, chunk'lar, test soru setleri, ölçüm raporları
 ├── tests/                 Birim testleri ve Katman 1-3 ölçümleri
