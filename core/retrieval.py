@@ -54,13 +54,27 @@ def index_text(chunk: Dict) -> str:
     return f"{title}\n{content}"
 
 
+# Turkce sondan eklemeli: "takvim", "takvimi", "takvimde" ayri kelime sayilirsa "akademik takvim"
+# sorusu "Akademik Takvimi" basligini bulamaz. BM25 her kelimenin ilk BM25_PREFIX harfini kullanir
+# (Turkce bilgi erisiminde bilinen basit kok yaklasimi). Sayilar ve kisa kelimeler oldugu gibi kalir.
+BM25_PREFIX = int(os.getenv("CHATBOT_BM25_PREFIX", "5"))
+
+
+def search_tokens(text: str, prefix: int = None) -> List[str]:
+    prefix = BM25_PREFIX if prefix is None else prefix
+    tokens = tokenize(text)
+    if prefix <= 0:
+        return tokens
+    return [token if token.isdigit() else token[:prefix] for token in tokens]
+
+
 class BM25Search:
     def __init__(self, chunks: List[Dict]):
         self.chunks = chunks
-        self.bm25 = BM25Okapi([tokenize(index_text(chunk)) for chunk in chunks])
+        self.bm25 = BM25Okapi([search_tokens(index_text(chunk)) for chunk in chunks])
 
     def search(self, query: str, k: int = 5, allowed_indexes: Optional[Set[int]] = None) -> List[Dict]:
-        query_tokens = tokenize(query)
+        query_tokens = search_tokens(query)
         if not query_tokens:
             return []
         scores = self.bm25.get_scores(query_tokens)
