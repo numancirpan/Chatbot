@@ -548,6 +548,11 @@ class RAGChatbot:
         return not any(marker and marker in normalized_answer for marker in no_source_markers)
 
     def _source_title(self, result: Dict) -> str:
+        # Parcanin kendi basligi (smart_chunker'in belge basligi) once gelir. infer_source_title icerikteki
+        # kelimelere bakip "transkript" gecen her belgeye "Ogrenci Belgesi ve Transkript Islemleri" diyordu.
+        explicit = " ".join(str(result.get("source_title", "")).split())
+        if explicit and normalize_text(explicit) not in GENERIC_SOURCE_TITLES:
+            return repair_text_encoding(explicit)
         inferred = infer_source_title(result)
         if inferred:
             return inferred
