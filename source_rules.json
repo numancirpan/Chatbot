@@ -71,5 +71,7 @@
     "tyyc eslestirme",
     "yayin yonergesi",
     "yetki devri"
-  ]
+  ],
+  "calendar_min_start_year_comment": "Akademik takvimlerden yalniz bu yilla baslayan ve sonraki egitim-ogretim yillari alinir. Eski takvimler guncel tarih sorularinda yanlis yilin tarihlerini one cikariyordu. Her guz bir artirilir.",
+  "calendar_min_start_year": 2025
 }
