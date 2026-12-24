@@ -63,8 +63,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Ayarlar (sahte LLM, HTTP)
+        # HTTPS_PORT: runner'da 443 bazen baska bir surec tarafindan tutuluyor ("address already in use").
+        # Test HTTP (80) uzerinden yapilir; 443 yalniz sunucuda gerekir.
         run: |
-          printf 'SITE_ADDRESS=:80\nLLM_PROVIDER=stub\n' > .env
+          printf 'SITE_ADDRESS=:80\nLLM_PROVIDER=stub\nHTTPS_PORT=8443\n' > .env
       - name: Imajlari olustur ve ayaga kaldir
         run: docker compose -f docker-compose.prod.yml up -d --build
       - name: Caddy uzerinden API, akis ve arayuz
