@@ -28,6 +28,7 @@ from core.text import looks_binary  # noqa: E402
 
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 INPUT_FILE = os.path.join(DATA_DIR, "knowledge_base.json")
+RULES_FILE = os.path.join(ROOT_DIR, "source_rules.json")
 OUTPUT_FILE = os.path.join(DATA_DIR, "chunks.json")
 
 MIN_CHUNK = 120
@@ -839,6 +840,21 @@ def process_entry(entry: Dict) -> List[Dict]:
     return paragraph_chunks(cleaned, meta)
 
 
+def load_title_exclusions(path: str = RULES_FILE) -> List[str]:
+    """source_rules.json'daki 'exclude_title_contains' listesi (normalize edilmis ifadeler)."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return [normalize_text(item) for item in json.load(f).get("exclude_title_contains", []) if item]
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def is_out_of_scope(title: str, exclusions: List[str]) -> bool:
+    """Ogrenci sorulariyla ilgisi olmayan belge mi (personel, hastane, idari isleyis)?"""
+    normalized = normalize_text(title)
+    return any(item in normalized for item in exclusions)
+
+
 def dedupe_chunks(chunks: List[Dict]) -> List[Dict]:
     seen = set()
     cleaned = []
@@ -868,12 +884,20 @@ if __name__ == "__main__":
 
     all_chunks: List[Dict] = []
     category_counter: Dict[str, int] = {}
+    exclusions = load_title_exclusions()
+    out_of_scope: Counter = Counter()
     for record in records:
         produced = process_entry(record)
+        if produced and is_out_of_scope(produced[0]["source_title"], exclusions):
+            out_of_scope[produced[0]["source_title"]] += len(produced)
+            continue
         all_chunks.extend(produced)
         for chunk in produced:
             category_counter[chunk["kategori"]] = category_counter.get(chunk["kategori"], 0) + 1
 
+    if out_of_scope:
+        print(f"Kapsam disi (source_rules.json exclude_title_contains): {len(out_of_scope)} belge, "
+              f"{sum(out_of_scope.values())} parca alinmadi")
     before = len(all_chunks)
     all_chunks = dedupe_chunks(all_chunks)
     print(f"{before - len(all_chunks)} tekrar kaldirildi")

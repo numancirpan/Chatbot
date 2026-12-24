@@ -163,3 +163,13 @@ def test_ikili_dosya_metin_sayilmaz():
     assert looks_binary("Personel Hizmetleri " + "\x8e\x95\x92\x9d\x92\x9b\x96" * 30)
     assert not looks_binary("MADDE 20 – (1) Bütünleme sınavı, yarıyıl sonu sınavından sonra yapılır.\n" * 20)
     assert not looks_binary("")
+
+
+def test_kapsam_disi_baslik():
+    import smart_chunker as sc
+    ex = sc.load_title_exclusions()
+    assert sc.is_out_of_scope("Düzce Üniversitesi Sağlık Araştırma ve Uygulama Merkezi Yoğun Bakımlar Yönergesi", ex)
+    assert sc.is_out_of_scope("Düzce Üniversitesi Güvenlik Yönergesi", ex)
+    assert not sc.is_out_of_scope("Düzce Üniversitesi Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", ex)
+    assert not sc.is_out_of_scope("2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi", ex)
+    assert not sc.is_out_of_scope("Düzce Üniversitesi Yemek Bursu Yönergesi", ex)
