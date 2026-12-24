@@ -3,7 +3,7 @@
 # 1. asama (hazirlik): e5 modelinin ONNX hali indirilir, int8'e sikistirilir ve her parcanin
 #    vektoru hesaplanir (pipeline/build_vectors.py). Internet yalniz bu asamada gerekir.
 # 2. asama (calisan imaj): yalniz sikistirilmis model, vektorler ve kod kopyalanir.
-#    torch, sentence-transformers ve ChromaDB yok; api ~780 MB yerine ~300 MB tutar.
+#    torch, sentence-transformers ve ChromaDB yok; api ~780 MB yerine ~390 MB tutar.
 #    Reranker torch ister, bu imajda kapali (CHATBOT_ENABLE_RERANKER=0).
 #
 # Reranker'li tam kurulum gerekirse imaj disinda: pip install -r requirements.txt
@@ -36,7 +36,7 @@ RUN pip install -r requirements-api.txt
 COPY core/ core/
 COPY data/chunks.json data/knowledge_base.json data/
 COPY api.py .
-COPY --from=hazirlik /app/models/ models/
+COPY --from=hazirlik /app/models/e5-onnx/ models/e5-onnx/
 COPY --from=hazirlik /app/db/vectors/ db/vectors/
 
 EXPOSE 8000
