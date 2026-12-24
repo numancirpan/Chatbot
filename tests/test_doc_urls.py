@@ -114,3 +114,15 @@ def test_golden_eski_adresle_de_olculur(monkeypatch, tmp_path):
     (fake_root / "data" / "golden_questions.json").write_text(json.dumps(golden), encoding="utf-8")
     monkeypatch.setattr(retrieval, "ROOT", fake_root)
     assert len(retrieval.load_cases()) == len(golden)
+
+
+def test_guncel_akademik_takvim():
+    from core.doc_urls import CURRENT_CALENDAR, resolve_source_url
+    chunks = [
+        {"source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi", "source_url": "https://x/2026"},
+        {"source_title": "2027-2028 Eğitim-Öğretim Yılı Lisansüstü Akademik Takvimi", "source_url": "https://x/lu"},
+        {"source_title": "2025-2026 Eğitim-Öğretim Yılı Tıp Fakültesi Akademik Takvimi", "source_url": "https://x/tip"},
+    ]
+    assert resolve_source_url(CURRENT_CALENDAR, chunks) == "https://x/2026"
+    assert resolve_source_url("https://x/baska", chunks) == "https://x/baska"
+    assert resolve_source_url(CURRENT_CALENDAR, []) == ""

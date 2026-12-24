@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from core.chatbot import RAGChatbot  # noqa: E402
-from core.doc_urls import source_key  # noqa: E402
+from core.doc_urls import resolve_source_url, source_key  # noqa: E402
 
 # Bu dosyadaki testler gercek modelleri ve ChromaDB'yi kullanir; hizli kosuda atlanir.
 pytestmark = pytest.mark.models
@@ -35,7 +35,9 @@ def load_cases():
     golden = json.loads((ROOT / "data" / "golden_questions.json").read_text(encoding="utf-8"))
     # Kaynagi chunk'larda olmayan sorular olculemez, disarida birakilir. Adresler belge kimligiyle
     # karsilastirilir: golden eski cdn adresini tutar, veri yeni content adresini (core/doc_urls.py).
-    return [c for c in golden if source_key(c["source_url"]) in chunk_urls]
+    # Tarih sorulari "akademik-takvim:guncel" ile verideki en yeni takvime baglanir (core/doc_urls.py).
+    golden = [dict(c, source_url=resolve_source_url(c["source_url"], chunks)) for c in golden]
+    return [c for c in golden if c["source_url"] and source_key(c["source_url"]) in chunk_urls]
 
 
 def hit_rates(bot, cases, k=K):

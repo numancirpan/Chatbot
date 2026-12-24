@@ -16,6 +16,8 @@ from __future__ import annotations
 import re
 from urllib.parse import urldefrag, urlparse
 
+from core.text import normalize_text
+
 OLD_CDN_HOST = "cdn.duzce.edu.tr"
 CONTENT_HOST = "content.duzce.edu.tr"
 DOCUMENT_HOSTS = {OLD_CDN_HOST, CONTENT_HOST, "panel.duzce.edu.tr"}
@@ -60,3 +62,28 @@ def source_key(url: str) -> str:
     if guid:
         return f"belge:{guid}" + (f"#{fragment.lower()}" if fragment else "")
     return text.rstrip("/").lower()
+
+
+# Golden'daki tarih sorulari belirli bir yilin takvimine degil, verideki en yeni lisans takvimine
+# baglanir; boylece her guz yeni takvim gelince golden'a dokunmak gerekmez.
+CURRENT_CALENDAR = "akademik-takvim:guncel"
+_CALENDAR_TITLE = re.compile(r"\b(20\d\d)[\s-]+20\d\d\s+egitim\s+ogretim\s+yili\s+akademik\s+takvimi\b")
+
+
+def current_calendar_url(chunks) -> str:
+    """Parcalar icindeki en yeni genel (lisans) akademik takvimin adresi; yoksa bos metin.
+
+    Lisansustu, Tip Fakultesi ya da hazirlik takvimleri sayilmaz: basliklari yil ile
+    "Akademik Takvimi" arasinda baska kelime tasir.
+    """
+    best = (0, "")
+    for chunk in chunks:
+        match = _CALENDAR_TITLE.search(normalize_text(chunk.get("source_title", "")))
+        if match and int(match.group(1)) > best[0]:
+            best = (int(match.group(1)), chunk["source_url"])
+    return best[1]
+
+
+def resolve_source_url(url: str, chunks) -> str:
+    """Golden kaynagi: CURRENT_CALENDAR isareti verideki guncel takvime cevrilir, digerleri aynen."""
+    return current_calendar_url(chunks) if url == CURRENT_CALENDAR else url
