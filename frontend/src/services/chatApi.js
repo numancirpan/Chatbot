@@ -16,7 +16,8 @@ export async function checkHealth() {
   return parseResponse(response);
 }
 
-export async function sendChatMessage({ query, sessionId, programScope }) {
+// language: arayüz dili ("tr" | "en"); cevap bu dilde gelir.
+export async function sendChatMessage({ query, sessionId, programScope, language }) {
   const response = await fetch(`${API_BASE_URL}/chat`, {
     method: "POST",
     headers: {
@@ -26,6 +27,7 @@ export async function sendChatMessage({ query, sessionId, programScope }) {
       query,
       program_scope: programScope || null,
       session_id: sessionId,
+      language: language || "tr",
     }),
   });
 
@@ -64,11 +66,11 @@ export async function resetSessionMemory(sessionId) {
 
 // /chat/stream: cevabı Server-Sent Events olarak adım adım alır.
 // onEvent(tur, veri) her olayda çağrılır: "status", "evidence", "token"; sonunda "done" sonucu döner.
-export async function streamChatMessage({ query, sessionId, programScope, onEvent }) {
+export async function streamChatMessage({ query, sessionId, programScope, language, onEvent }) {
   const response = await fetch(`${API_BASE_URL}/chat/stream`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ query, program_scope: programScope || null, session_id: sessionId }),
+    body: JSON.stringify({ query, program_scope: programScope || null, session_id: sessionId, language: language || "tr" }),
   });
 
   if (!response.ok || !response.body) {
