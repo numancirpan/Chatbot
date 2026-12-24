@@ -16,7 +16,7 @@ import json
 import os
 import re
 from collections import Counter
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 from urllib.parse import unquote, urlparse
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -529,6 +529,8 @@ def category_from_content(url: str, mevcut: str, title: str, text: str) -> str:
         return "staj"
     if mevcut == "duyuru" or "/duyuru/" in ul:
         return "duyuru"
+    if calendar_start_year(title) is not None:
+        return "akademik_takvim"  # takvim metni her konudan soz eder; anahtar kelimeye birakilmaz
 
     for kategori, keywords in TOPIC_KEYWORDS.items():
         if any(keyword in normalized_text_content for keyword in keywords):
@@ -840,6 +842,24 @@ def process_entry(entry: Dict) -> List[Dict]:
     return paragraph_chunks(cleaned, meta)
 
 
+CALENDAR_TITLE = re.compile(r"\b(20\d\d)\s*-\s*20\d\d\b.*\bakademik takvim")
+
+
+def calendar_start_year(title: str) -> Optional[int]:
+    """'2024-2025 Egitim-Ogretim Yili Akademik Takvimi' -> 2024; takvim degilse None."""
+    match = CALENDAR_TITLE.search(normalize_text(title or ""))
+    return int(match.group(1)) if match else None
+
+
+def load_calendar_min_year(path: str = RULES_FILE) -> int:
+    """source_rules.json'daki 'calendar_min_start_year'; yoksa 0 (hepsi alinir)."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return int(json.load(f).get("calendar_min_start_year", 0))
+    except (FileNotFoundError, json.JSONDecodeError, ValueError):
+        return 0
+
+
 def load_title_exclusions(path: str = RULES_FILE) -> List[str]:
     """source_rules.json'daki 'exclude_title_contains' listesi (normalize edilmis ifadeler)."""
     try:
@@ -885,11 +905,17 @@ if __name__ == "__main__":
     all_chunks: List[Dict] = []
     category_counter: Dict[str, int] = {}
     exclusions = load_title_exclusions()
+    calendar_min_year = load_calendar_min_year()
     out_of_scope: Counter = Counter()
+    old_calendars: Counter = Counter()
     for record in records:
         produced = process_entry(record)
         if produced and is_out_of_scope(produced[0]["source_title"], exclusions):
             out_of_scope[produced[0]["source_title"]] += len(produced)
+            continue
+        year = calendar_start_year(produced[0]["source_title"]) if produced else None
+        if year is not None and year < calendar_min_year:
+            old_calendars[produced[0]["source_title"]] += len(produced)
             continue
         all_chunks.extend(produced)
         for chunk in produced:
@@ -898,6 +924,9 @@ if __name__ == "__main__":
     if out_of_scope:
         print(f"Kapsam disi (source_rules.json exclude_title_contains): {len(out_of_scope)} belge, "
               f"{sum(out_of_scope.values())} parca alinmadi")
+    if old_calendars:
+        print(f"Eski akademik takvim ({calendar_min_year} oncesi): {len(old_calendars)} takvim, "
+              f"{sum(old_calendars.values())} parca alinmadi")
     before = len(all_chunks)
     all_chunks = dedupe_chunks(all_chunks)
     print(f"{before - len(all_chunks)} tekrar kaldirildi")

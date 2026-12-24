@@ -173,3 +173,12 @@ def test_kapsam_disi_baslik():
     assert not sc.is_out_of_scope("Düzce Üniversitesi Lisans Eğitim-Öğretim ve Sınav Yönetmeliği", ex)
     assert not sc.is_out_of_scope("2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi", ex)
     assert not sc.is_out_of_scope("Düzce Üniversitesi Yemek Bursu Yönergesi", ex)
+
+
+def test_akademik_takvim_yili():
+    import smart_chunker as sc
+    assert sc.calendar_start_year("2024-2025 Eğitim-Öğretim Yılı Akademik Takvimi") == 2024
+    assert sc.calendar_start_year("2025-2026 Eğitim-Öğretim Yılı Tıp Fakültesi Akademik Takvimi") == 2025
+    assert sc.calendar_start_year("Akademik Takvim") is None
+    assert sc.calendar_start_year("2025 26 Guz Final Sinav Programi") is None
+    assert sc.category_from_content("https://x/file/1", "belge_pdf", "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi", "Yatay geçiş başvuruları") == "akademik_takvim"
