@@ -54,3 +54,21 @@ def repair_text_encoding(text: str) -> str:
         except (UnicodeEncodeError, UnicodeDecodeError):
             break
     return repaired
+
+
+# Ikili dosyanin (eski .doc/.xls, zip/xlsx, bozuk yazi tipli PDF) metin diye okunmasi:
+# denetim karakterleri ve cozulemeyen karakter (U+FFFD) orani.
+BINARY_SAMPLE_CHARS = 3000
+BINARY_CHAR_RATIO = 0.05
+BINARY_SIGNATURES = ("\ufffd\ufffd\x11\u0871", "\xd0\xcf\x11\xe0", "PK\x03\x04")
+
+
+def looks_binary(text: str) -> bool:
+    """Metin aslinda okunamayan bir dosyanin baytlari mi? (Aralik 2026 taramasinda 13 kayit boyleydi.)"""
+    sample = str(text or "")[:BINARY_SAMPLE_CHARS]
+    if not sample:
+        return False
+    if sample.startswith(BINARY_SIGNATURES):
+        return True
+    bad = sum(1 for ch in sample if (ord(ch) < 32 and ch not in "\n\r\t\f") or ch == "\ufffd")
+    return bad / len(sample) > BINARY_CHAR_RATIO

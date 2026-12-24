@@ -152,3 +152,14 @@ def test_veri_yenileme_fark_tablosunu_yazar(tmp_path, monkeypatch):
     assert refresh_data.main([]) == 0
     report = (data / "reports" / "veri_farki.md").read_text(encoding="utf-8")
     assert report.strip()
+
+
+def test_ikili_dosya_metin_sayilmaz():
+    from core.text import looks_binary
+
+    ole = "\ufffd\ufffd\x11\u0871\x1a\ufffd" + "\x00" * 40 + "Excel sayfasi"
+    assert looks_binary(ole)
+    assert looks_binary("PK\x03\x04\x14\x00\x06\x00" + "x" * 100)
+    assert looks_binary("Personel Hizmetleri " + "\x8e\x95\x92\x9d\x92\x9b\x96" * 30)
+    assert not looks_binary("MADDE 20 – (1) Bütünleme sınavı, yarıyıl sonu sınavından sonra yapılır.\n" * 20)
+    assert not looks_binary("")
