@@ -18,6 +18,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 from core.doc_urls import CONTENT_HOST, OLD_CDN_HOST, current_document_url, is_document_path, source_key  # noqa: E402
+from core.text import looks_binary  # noqa: E402
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -375,6 +376,10 @@ class AdvancedUniversityCrawler:
             self._record_error(url, "Belge", e)
             return "", "pdf"
         content = r.content
+        if content[:4] == b"\xd0\xcf\x11\xe0":
+            # Eski Office bicimi (.doc/.xls): okuyacak kutuphane yok; baytlar metin diye kaydedilmez
+            self.fetch_errors[url] = "okunamayan_dosya: eski Office bicimi (.doc/.xls)"
+            return "", "pdf"
         try:
             if content[:4] == b"%PDF" and PDF_SUPPORT:
                 doc = fitz.open(stream=content, filetype="pdf")
@@ -428,6 +433,11 @@ class AdvancedUniversityCrawler:
         if not text or len(text) < 20:
             self.failed_urls.append(url)
             self.fetch_errors.setdefault(url, f"metin_yok: {ctype} dosyasindan metin cikmadi")
+            return None
+        if looks_binary(text):
+            # Ikili dosyanin baytlari ya da yazi tipi bozuk PDF: bilgi tabanina girmez
+            self.failed_urls.append(url)
+            self.fetch_errors[url] = f"okunamayan_dosya: {ctype} olarak okunan metin anlamsiz karakterlerden olusuyor"
             return None
 
         h = self._hash(text)

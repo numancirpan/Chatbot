@@ -20,6 +20,12 @@ from typing import Dict, List, Tuple
 from urllib.parse import unquote, urlparse
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys  # noqa: E402
+
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+from core.text import looks_binary  # noqa: E402
+
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 INPUT_FILE = os.path.join(DATA_DIR, "knowledge_base.json")
 OUTPUT_FILE = os.path.join(DATA_DIR, "chunks.json")
@@ -797,6 +803,8 @@ def process_entry(entry: Dict) -> List[Dict]:
 
     if not raw or len(raw) < MIN_CHUNK:
         return []
+    if looks_binary(raw):
+        return []  # ikili dosyanin baytlari (eski .doc/.xls, zip) ya da bozuk PDF metni
 
     cleaned = trim_to_relevant_start(clean_text(raw), url)
     if not cleaned or len(cleaned) < MIN_CHUNK:
