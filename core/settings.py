@@ -91,6 +91,15 @@ LLM_TIMEOUT_SECONDS = _number("CHATBOT_LLM_TIMEOUT", 300)
 # yeniden denenecegi ve ilk bekleme suresi (saniye; her denemede ikiye katlanir, en fazla 30 sn).
 LLM_MAX_RETRIES = _number("CHATBOT_LLM_MAX_RETRIES", 2)
 LLM_RETRY_BASE_SECONDS = _number("CHATBOT_LLM_RETRY_BASE_SECONDS", 2)
+# Kota (429) sonrasi ilk bekleme (saniye; her denemede ikiye katlanir). Gemini'nin dakikalik
+# siniri 2-4 sn'de acilmiyordu (K2, 24 Ara: 10 soru bu yuzden cevapsiz kaldi).
+LLM_QUOTA_WAIT_SECONDS = _number("CHATBOT_LLM_QUOTA_WAIT_SECONDS", 10)
+# Bir sorunun LLM icin toplam bekleyebilecegi sure (sira + yeniden deneme). Asilacaksa beklemeden
+# "su an yogunluk var" cevabi verilir; ogrenci belirsiz sure beklemez.
+LLM_MAX_WAIT_SECONDS = _number("CHATBOT_LLM_MAX_WAIT_SECONDS", 25)
+# Dakikada en fazla kac LLM istegi gonderilsin (yalniz LLM_PROVIDER=openai). 0 = sinir yok.
+# Gemini ucretsiz katmaninin dakikalik sinirinin biraz altinda tutulur; 429 hic alinmaz.
+LLM_REQUESTS_PER_MINUTE = _number("CHATBOT_LLM_RPM", 12)
 
 # --- Arama ---
 # Dusuk donanimda kapatilabilir: daha hizli, hit@5 ~8 puan dusuk.
