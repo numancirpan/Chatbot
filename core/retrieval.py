@@ -1,6 +1,7 @@
 """Arama bilesenleri: e5 embedding fonksiyonu, BM25 arama ve ChromaDB/model sabitleri."""
 
 import os
+import re
 from typing import Dict, List, Optional, Set
 
 from rank_bm25 import BM25Okapi
@@ -46,6 +47,8 @@ def index_text(chunk: Dict) -> str:
     """
     content = chunk.get("content", "")
     title = " ".join(str(chunk.get("source_title", "")).split())
+    # Her belge Duzce Universitesi'ne ait; bu on ek ayirt edici degil, yalniz metni uzatir.
+    title = re.sub(r"^(?:T\.\s*C\.\s*)?D[uü]zce [UÜ]niversitesi(?:'n[ie]n)?\s+", "", title, flags=re.IGNORECASE)
     if not title or title.lower() in content[:200].lower():
         return content
     return f"{title}\n{content}"
