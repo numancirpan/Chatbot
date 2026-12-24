@@ -1,0 +1,12 @@
+# Sunucudaki api imaji icin (Dockerfile): torch, sentence-transformers ve ChromaDB yok.
+# Arama: BM25 + ONNX int8 e5 sorgu gommesi + numpy belge vektorleri (core/light_search.py).
+# Surumler requirements.txt ile ayni tutulur.
+numpy==2.5.5
+rank-bm25==0.2.2
+onnxruntime==1.32.0
+tokenizers==0.23.3
+langchain-core==1.9.5
+requests==2.34.2
+urllib3==2.8.1
+fastapi==0.168.3
+uvicorn==0.58.0

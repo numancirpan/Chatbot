@@ -96,6 +96,19 @@ LLM_RETRY_BASE_SECONDS = _number("CHATBOT_LLM_RETRY_BASE_SECONDS", 2)
 # Dusuk donanimda kapatilabilir: daha hizli, hit@5 ~8 puan dusuk.
 ENABLE_RERANKER = _flag("CHATBOT_ENABLE_RERANKER", True)
 
+# Vektor arama nerede yapilsin:
+#   light  -> ONNX (int8) sorgu gommesi + numpy belge vektorleri (core/light_search.py); torch gerekmez
+#   chroma -> sentence-transformers + ChromaDB (eski yol)
+#   auto   -> light dosyalari varsa light, yoksa chroma
+VECTOR_BACKEND = _text("CHATBOT_VECTOR_BACKEND", "auto").lower()
+# Hafif aramada ONNX Runtime ayarlari. 0 = cekirdek sayisi kadar is parcacigi.
+# Optimizasyon: all (varsayilan) | extended | basic | none. Bellek olcumleri tests/memory_profile.py ile.
+ONNX_THREADS = _number("CHATBOT_ONNX_THREADS", 0)
+ONNX_OPTIMIZATION = _text("CHATBOT_ONNX_OPTIMIZATION", "all").lower()
+# auto: ORT bicimi varsa onu kullan (daha az bellek) | onnx: ONNX dosyasini kullan
+ONNX_FORMAT = _text("CHATBOT_ONNX_FORMAT", "auto").lower()
+ONNX_PREPACKING = _flag("CHATBOT_ONNX_PREPACKING", True)
+
 # Aramadan once soruyu LLM ile duzgun Turkceye cevirir (gundelik dil, yazim hatasi). Her soruda +1 LLM cagrisi.
 # Varsayilan kapali: Katman 3 olcumunde etkisi gorulunce acilacak.
 QUERY_REWRITE = _flag("CHATBOT_QUERY_REWRITE", False)

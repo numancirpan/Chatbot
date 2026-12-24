@@ -9,6 +9,7 @@ from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.messages import AIMessage, HumanMessage
 
 from core import settings
+from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider
 
 # Fonksiyonlar ve sabitler konu konu ayri modullerde. Eski kod ve betikler
@@ -139,6 +140,14 @@ ENABLE_RERANKER = settings.ENABLE_RERANKER
 EventCallback = Callable[[str, Any], None]
 
 
+def choose_vector_backend() -> str:
+    """CHATBOT_VECTOR_BACKEND: light | chroma | auto (light dosyalari varsa light)."""
+    backend = settings.VECTOR_BACKEND
+    if backend in {"light", "chroma"}:
+        return backend
+    return "light" if light_files_exist() else "chroma"
+
+
 class RAGChatbot:
     def __init__(self, program_scope: str = DEFAULT_PROGRAM_SCOPE):
         self.program_scope = program_scope
@@ -169,6 +178,7 @@ class RAGChatbot:
         self.chunk_index_by_id = {chunk["chunk_id"]: i for i, chunk in enumerate(self.chunks)}
         self.embedding_function: Optional[Any] = None
         self.vector_store: Optional[Any] = None
+        self.vector_backend = choose_vector_backend()
         self.vector_count = self._read_vector_store_count()
         self.enable_reranker = ENABLE_RERANKER
         self.reranker: Optional[Any] = None
@@ -182,15 +192,20 @@ class RAGChatbot:
 
         self._ollama_kontrol()
         print(f"{len(self.chunks)} chunk yuklendi")
-        if self.vector_count:
+        if self.vector_count and self.vector_backend == "light":
+            print(f"Hafif vektor arama hazir (ONNX + numpy, {self.vector_count} kayit)")
+        elif self.vector_count:
             print(f"ChromaDB hazir ({self.vector_count} kayit)")
         else:
             print("UYARI: ChromaDB bos veya okunamiyor. Arama BM25 uzerinden devam edecek.")
             print("DB'yi yenilemek icin: python pipeline/create_vector_db.py --rebuild")
-        print("BM25 + ChromaDB (RRF)" + (" + Reranker" if self.enable_reranker else "") + " + sohbet hafizasi hazir")
+        vector_label = "ONNX vektor" if self.vector_backend == "light" else "ChromaDB"
+        print(f"BM25 + {vector_label} (RRF)" + (" + Reranker" if self.enable_reranker else "") + " + sohbet hafizasi hazir")
 
 
     def _read_vector_store_count(self) -> int:
+        if self.vector_backend == "light":
+            return read_vector_count()
         sqlite_path = os.path.join(DB_DIR, "chroma.sqlite3")
         if not os.path.exists(sqlite_path):
             return 0
@@ -233,6 +248,8 @@ class RAGChatbot:
         return self.embedding_function
 
     def _get_vector_store(self):
+        if self.vector_store is None and self.vector_count > 0 and self.vector_backend == "light":
+            self.vector_store = NumpyVectorStore()
         if self.vector_store is None and self.vector_count > 0:
             from langchain_chroma import Chroma
 
