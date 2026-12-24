@@ -116,11 +116,13 @@ jobs:
           RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
 
       - name: Bellek dokumu (hafif arama)
+        if: ${{ !cancelled() }}
         run: python tests/memory_profile.py | tee -a "$GITHUB_STEP_SUMMARY"
 
       # Karsilastirma: belge vektorleri tam hassasiyetli modelle, sorgu yine int8. Bilgi icin; esigi
       # gecmese de is kirmizi olmaz.
       - name: Katman 1 - hafif arama, belge vektorleri fp32 (karsilastirma)
+        if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           CHATBOT_ENABLE_RERANKER: "0"
