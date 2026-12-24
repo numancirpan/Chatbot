@@ -61,9 +61,7 @@ function save(sessions: ChatSession[]): void {
     ...session,
     // Sayfa yenilenirse yarım kalan cevap sonsuza dek "yazılıyor" görünmesin.
     messages: session.messages.map((message) =>
-      message.role === "assistant" && message.status === "running"
-        ? { ...message, status: "stopped", stage: undefined }
-        : message,
+      message.role === "assistant" && message.status === "running" ? { ...message, status: "stopped", stage: undefined } : message,
     ),
   }));
   writeItem(STORAGE_KEY, JSON.stringify(plain));
@@ -93,9 +91,7 @@ export function createChatStore(programScope: string) {
       sessionId,
       (session) => ({
         ...session,
-        messages: session.messages.map((item) =>
-          item.id === messageId && item.role === "assistant" ? { ...item, ...patch } : item,
-        ),
+        messages: session.messages.map((item) => (item.id === messageId && item.role === "assistant" ? { ...item, ...patch } : item)),
       }),
       persist,
     );
@@ -106,7 +102,14 @@ export function createChatStore(programScope: string) {
     const controller = new AbortController();
     running.set(sessionId, controller);
     const answer: AssistantMessage = {
-      id, role: "assistant", text: "", sources: [], createdAt: Date.now(), language, status: "running", stage: { step: "search" },
+      id,
+      role: "assistant",
+      text: "",
+      sources: [],
+      createdAt: Date.now(),
+      language,
+      status: "running",
+      stage: { step: "search" },
     };
     update(sessionId, (session) => ({ ...session, messages: [...session.messages, answer], updatedAt: Date.now() }));
 

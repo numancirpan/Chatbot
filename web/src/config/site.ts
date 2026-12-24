@@ -88,7 +88,10 @@ export const site: SiteConfig = {
     },
     {
       topic: { tr: "Yaz okulu", en: "Summer school" },
-      question: { tr: "Başka üniversiteden yaz okulu dersi alabilir miyim?", en: "Can I take summer school courses at another university?" },
+      question: {
+        tr: "Başka üniversiteden yaz okulu dersi alabilir miyim?",
+        en: "Can I take summer school courses at another university?",
+      },
     },
     {
       topic: { tr: "Çift anadal", en: "Double major" },
