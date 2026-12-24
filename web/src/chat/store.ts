@@ -1,4 +1,5 @@
 import type { Language } from "@/config/site";
+import type { AnswerKind } from "@/lib/answer";
 import { ApiError, resetMemory, sendFeedback, streamChat, type Source } from "@/lib/api";
 import { readItem, writeItem } from "@/lib/storage";
 import { createId } from "@/lib/utils";
@@ -18,6 +19,8 @@ export interface AssistantMessage {
   role: "assistant";
   text: string;
   sources: Source[];
+  /** Cevap tamamlanınca bellidir. */
+  kind?: AnswerKind;
   createdAt: number;
   language: Language;
   status: "running" | "done" | "stopped" | "error";
@@ -131,7 +134,7 @@ export function createChatStore(programScope: string) {
           },
         },
       );
-      patchAnswer(sessionId, id, { text: result.text, sources: result.sources, status: "done", stage: undefined });
+      patchAnswer(sessionId, id, { text: result.text, sources: result.sources, kind: result.kind, status: "done", stage: undefined });
     } catch (error) {
       if (controller.signal.aborted) patchAnswer(sessionId, id, { status: "stopped", stage: undefined });
       else patchAnswer(sessionId, id, { status: "error", stage: undefined, error: error instanceof ApiError ? error.kind : "server" });

@@ -12,7 +12,7 @@ describe("streamChat", () => {
     const tokens: string[] = [];
     const evidence = vi.fn();
     const answer = await streamChat(params, { onToken: (text) => tokens.push(text), onEvidence: evidence });
-    expect(answer).toEqual({ text: ANSWER, sources: [source] });
+    expect(answer).toEqual({ text: ANSWER, sources: [source], kind: "answer" });
     expect(tokens.join("")).toBe(ANSWER);
     expect(evidence).toHaveBeenCalledWith(["D.Ü. Yaz Okulu Yönergesi"]);
   });
@@ -40,7 +40,19 @@ describe("streamChat", () => {
 });
 
 describe("cevap metni", () => {
-  it("türü sabit metinlerden tanır", () => {
+  it.each([
+    ["yanit", "answer"],
+    ["kaynak_yok", "noSource"],
+    ["bolum_gerekli", "clarify"],
+    ["kota", "quota"],
+    ["kesinti", "busy"],
+    ["sohbet", "plain"],
+  ])("sunucu %s derse tür %s olur, metne bakılmaz", async (durum, kind) => {
+    mockApi(() => new Response(streamOf(answerEvents(BUSY, [], durum).join(""))));
+    expect((await streamChat(params)).kind).toBe(kind);
+  });
+
+  it("sunucu türü söylemezse sabit metinlerden tanır", () => {
     expect(answerKind(ANSWER, [source])).toBe("answer");
     expect(answerKind(NO_ANSWER, [])).toBe("noSource");
     expect(answerKind(BUSY, [source])).toBe("busy");

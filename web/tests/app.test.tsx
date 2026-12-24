@@ -79,7 +79,16 @@ describe("cevap durumları", () => {
     expect(await screen.findByText("Bu yanıt bir belgeye dayanmıyor.")).toBeInTheDocument();
   });
 
-  it("model kapalıysa (kota) uyarı, belgeler ve yeniden dene gösterir; beğeni istemez", async () => {
+  it("kota dolduysa bunu ayrıca söyler", async () => {
+    mockApi(() => new Response(streamOf(answerEvents(BUSY, [SOURCE], "kota").join(""))));
+    open();
+    await ask("Sınav ne zaman?");
+    expect(await screen.findByText("Kullanım sınırı doldu")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Yaz Okulu Yönergesi/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Yeniden dene" })).toBeInTheDocument();
+  });
+
+  it("model kapalıysa uyarı, belgeler ve yeniden dene gösterir; beğeni istemez", async () => {
     mockApi(respond(BUSY, [SOURCE]));
     open();
     await ask("Sınav ne zaman?");

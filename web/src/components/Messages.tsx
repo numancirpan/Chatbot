@@ -7,7 +7,7 @@ import { Markdown } from "@/components/Markdown";
 import { Sources } from "@/components/Sources";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
-import { answerKind, copyText } from "@/lib/answer";
+import { copyText } from "@/lib/answer";
 
 export function UserMessage() {
   return (
@@ -92,16 +92,16 @@ function CopyButton({ message }: { message: AssistantMessage }) {
 export function AnswerMessage({ message, isLast }: { message: AssistantMessage; isLast: boolean }) {
   const { t } = useI18n();
   const feedback = useFeedback(message);
-  const kind = answerKind(message.text, message.sources);
+  const kind = message.kind;
   const done = message.status === "done";
-  const busy = done && kind === "busy";
+  const busy = done && (kind === "busy" || kind === "quota");
 
   return (
     <MessagePrimitive.Root className="space-y-3">
       {message.status === "running" && !message.text ? <Waiting stage={message.stage} /> : null}
       {busy ? (
-        <Notice title={t("busy.title")} action={isLast ? <Retry /> : null}>
-          {t("busy.body")}
+        <Notice title={t(kind === "quota" ? "quota.title" : "busy.title")} action={isLast ? <Retry /> : null}>
+          {t(kind === "quota" ? "quota.body" : "busy.body")}
         </Notice>
       ) : (
         <MessagePrimitive.Parts components={{ Text: Markdown }} />

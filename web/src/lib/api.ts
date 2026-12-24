@@ -1,4 +1,5 @@
 import type { Language } from "@/config/site";
+import { answerKind, type AnswerKind } from "@/lib/answer";
 
 // Mevcut FastAPI uçlarının istemcisi: POST /chat/stream, /feedback, /reset-memory ve GET /health.
 // Canlıda arayüz ve API aynı adreste (/api). Başka adres gerekirse derlerken VITE_API_BASE_URL verilir.
@@ -15,11 +16,15 @@ export interface Source {
 export interface Answer {
   text: string;
   sources: Source[];
+  kind: AnswerKind;
 }
 
-/** network: sunucuya hiç ulaşılamadı. server: sunucu hata döndürdü ya da akış yarıda kesildi. */
+/** network: sunucuya hiç ulaşılamadı. server: sunucu hata döndürdü ya da akış yarıda kesildi (status: HTTP kodu). */
 export class ApiError extends Error {
-  constructor(readonly kind: "network" | "server") {
+  constructor(
+    readonly kind: "network" | "server",
+    readonly status?: number,
+  ) {
     super(kind);
     this.name = "ApiError";
   }
@@ -41,7 +46,7 @@ export interface ChatParams {
   signal?: AbortSignal;
 }
 
-async function request(path: string, init?: RequestInit): Promise<Response> {
+export async function request(path: string, init?: RequestInit): Promise<Response> {
   let response: Response;
   try {
     response = await fetch(BASE + path, init);
@@ -49,7 +54,7 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
     if (init?.signal?.aborted) throw error; // kullanıcı durdurdu; hata değil
     throw new ApiError("network");
   }
-  if (!response.ok) throw new ApiError("server");
+  if (!response.ok) throw new ApiError("server", response.status);
   return response;
 }
 
@@ -63,6 +68,7 @@ const post = (path: string, body: unknown, signal?: AbortSignal) =>
 
 interface RawAnswer {
   cevap?: unknown;
+  durum?: string;
   kaynaklar?: { baslik?: string; kategori?: string; url?: string; kaynak_no?: number | null }[];
 }
 
@@ -73,7 +79,7 @@ function toAnswer(raw: RawAnswer): Answer {
     url: item.url ?? "",
     number: item.kaynak_no ?? index + 1,
   }));
-  return { text: raw.cevap, sources };
+  return { text: raw.cevap, sources, kind: answerKind(raw.cevap, sources, raw.durum) };
 }
 
 /**

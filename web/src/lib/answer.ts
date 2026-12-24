@@ -1,16 +1,26 @@
 import type { Source } from "@/lib/api";
 
-// Sunucu cevabın türünü ayrı bir alanla bildirmiyor; tür, sabit metinlerinden anlaşılıyor
-// (core/prompts.py). API'ye bir durum alanı eklenirse bu dosyadaki tahmin kalkar.
+// Sunucu cevabın türünü "durum" alanında söyler. Alan yoksa (eski sürüm sunucu) tür, sabit
+// metinlerinden tahmin edilir (core/prompts.py).
 
 /**
  * answer:   belgeye dayanan cevap
  * noSource: belgelerde yanıt yok
  * clarify:  bot bölüm soruyor
- * busy:     dil modeline ulaşılamadı (kota dolu ya da servis kapalı; ikisi ayırt edilemiyor)
+ * quota:    dil modelinin kullanım sınırı doldu
+ * busy:     dil modeline ulaşılamadı
  * plain:    selamlaşma gibi, belgeye dayanmayan cevap
  */
-export type AnswerKind = "answer" | "noSource" | "clarify" | "busy" | "plain";
+export type AnswerKind = "answer" | "noSource" | "clarify" | "quota" | "busy" | "plain";
+
+const SERVER_KINDS: Record<string, AnswerKind> = {
+  yanit: "answer",
+  kaynak_yok: "noSource",
+  bolum_gerekli: "clarify",
+  kota: "quota",
+  kesinti: "busy",
+  sohbet: "plain",
+};
 
 const MARKERS: [AnswerKind, string[]][] = [
   ["busy", ["dil modeline ulaşılamıyor", "language model that writes answers cannot be reached"]],
@@ -26,7 +36,9 @@ const MARKERS: [AnswerKind, string[]][] = [
   ],
 ];
 
-export function answerKind(text: string, sources: Source[]): AnswerKind {
+export function answerKind(text: string, sources: Source[], status?: string): AnswerKind {
+  const known = status ? SERVER_KINDS[status] : undefined;
+  if (known) return known;
   const normalized = text.toLocaleLowerCase("tr-TR").replace(/ı/g, "i");
   for (const [kind, markers] of MARKERS) {
     if (markers.some((marker) => normalized.includes(marker.toLocaleLowerCase("tr-TR").replace(/ı/g, "i")))) return kind;
