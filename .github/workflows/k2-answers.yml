@@ -19,7 +19,7 @@ on:
       cases:
         description: "Soru seti"
         type: choice
-        options: [golden, heldout]
+        options: [golden, heldout, english]
         default: golden
       reranker:
         description: "Reranker acik mi (canli ortamla ayni: acik)"
@@ -102,6 +102,7 @@ jobs:
         run: |
           CASES_ARG=""
           if [ "${{ inputs.cases }}" = "heldout" ]; then CASES_ARG="--cases data/heldout_questions.json"; fi
+          if [ "${{ inputs.cases }}" = "english" ]; then CASES_ARG="--cases data/english_questions.json"; fi
           python tests/eval_answers.py --answers-only --limit ${{ inputs.limit }} $CASES_ARG --out-dir k2-out
 
       - name: Ozet

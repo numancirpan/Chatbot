@@ -103,6 +103,7 @@ Makineye göre değişen her şey `core/settings.py` üzerinden okunur: `cp .env
 | `CHATBOT_LLM_TIMEOUT` | `300` | LLM isteği zaman aşımı (saniye) |
 | `CHATBOT_ENABLE_RERANKER` | `1` | `0` = reranker kapalı (daha hızlı, hit@5 ~8 puan düşük) |
 | `CHATBOT_QUERY_REWRITE` | `0` | `1` = aramadan önce soruyu LLM ile düzgün Türkçeye çevir |
+| `CHATBOT_TRANSLATE_ENGLISH` | `1` | İngilizce soruyu yalnızca arama için LLM ile Türkçeye çevir (İngilizce soruda +1 LLM isteği) |
 | `CHATBOT_CORS_ORIGINS` | `http://localhost:5173,...` | React arayüzünün adresleri |
 
 LLM'e ulaşılamazsa (ör. Ollama kapalı) API hata vermez: "dil modeline ulaşılamıyor" notu ve
