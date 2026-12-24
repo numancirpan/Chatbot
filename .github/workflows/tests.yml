@@ -91,10 +91,13 @@ jobs:
           CHATBOT_VECTOR_BACKEND: chroma
           RETRIEVAL_REPORT_TITLE: "Katman 1 - hizli mod (reranker kapali)"
         run: |
-          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
-          cat "$GITHUB_STEP_SUMMARY"
+          RETRIEVAL_REPORT=k1-hizli.md python -m pytest -m models -q || status=$?
+          cat k1-hizli.md | tee -a "$GITHUB_STEP_SUMMARY"
+          exit ${status:-0}
 
+      # Asagidaki adimlar bir olcum esigin altinda kalsa da calisir: veri PR'inda hepsi gorulsun.
       - name: Arama ornekleri (hizli mod)
+        if: ${{ !cancelled() }}
         env:
           CHATBOT_ENABLE_RERANKER: "0"
           CHATBOT_VECTOR_BACKEND: chroma
@@ -103,11 +106,13 @@ jobs:
       # Sunucudaki yol: torch'suz, ONNX int8 sorgu gommesi + numpy belge vektorleri.
       # --check: ONNX vektorlerinin sentence-transformers ile benzerligini ozete yazar.
       - name: Hafif arama dosyalari (ONNX int8 + numpy)
+        if: ${{ !cancelled() }}
         run: |
           python pipeline/build_vectors.py --check | tee build-vectors.txt
           { echo '### Hafif arama dosyalari'; echo '```'; cat build-vectors.txt; du -sh models/e5-onnx db/vectors; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Katman 1 - hafif arama (sunucudaki yol)
+        if: ${{ !cancelled() }}
         env:
           CHATBOT_ENABLE_RERANKER: "0"
           CHATBOT_VECTOR_BACKEND: light
@@ -143,5 +148,6 @@ jobs:
           CHATBOT_VECTOR_BACKEND: chroma
           RETRIEVAL_REPORT_TITLE: "Katman 1 - tam mod (reranker acik)"
         run: |
-          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
-          cat "$GITHUB_STEP_SUMMARY"
+          RETRIEVAL_REPORT=k1-hizli.md python -m pytest -m models -q || status=$?
+          cat k1-hizli.md | tee -a "$GITHUB_STEP_SUMMARY"
+          exit ${status:-0}
