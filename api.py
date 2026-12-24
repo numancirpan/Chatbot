@@ -48,6 +48,10 @@ class ChatRequest(BaseModel):
     query: str = Field(..., min_length=2, description="Ogrencinin sorusu")
     program_scope: str | None = Field(default=None, description="Opsiyonel program/birim kapsami")
     session_id: str | None = Field(default=None, description="Opsiyonel sohbet oturumu kimligi")
+    language: Literal["tr", "en"] | None = Field(
+        default=None,
+        description="Cevap dili (arayuz dili). Verilmezse soru Ingilizceyse Ingilizce, degilse Turkce cevaplanir.",
+    )
 
 
 class ResetMemoryRequest(BaseModel):
@@ -139,7 +143,7 @@ def chat(payload: ChatRequest) -> ChatResponse:
     try:
         bot = get_session(payload.session_id, payload.program_scope)
         with _chat_lock:
-            result = bot.chat(payload.query)
+            result = bot.chat(payload.query, language=payload.language)
         return ChatResponse(**result)
     except HTTPException:
         raise
@@ -188,7 +192,11 @@ def chat_stream(payload: ChatRequest) -> StreamingResponse:
     def work() -> None:
         try:
             with _chat_lock:
-                result = bot.chat(payload.query, on_event=lambda kind, data: events.put((kind, data)))
+                result = bot.chat(
+                    payload.query,
+                    on_event=lambda kind, data: events.put((kind, data)),
+                    language=payload.language,
+                )
             events.put(("done", ChatResponse(**result).model_dump()))
         except Exception as exc:  # akis basladiktan sonra HTTP kodu degistirilemez; hata olay olarak gider
             events.put(("error", {"detail": str(exc)}))

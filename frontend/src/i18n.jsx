@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
-// Arayüz metinleri: Türkçe (varsayılan) ve İngilizce. Botun cevap dili bu dosyanın işi değil;
-// o, sunucu tarafında İngilizce soru desteğiyle (yol haritası G5) gelecek.
+// Arayüz metinleri: Türkçe (varsayılan) ve İngilizce. Seçilen dil sohbet isteğinde "language"
+// alanıyla sunucuya da gider (services/chatApi.js); cevabı sunucu o dilde yazar.
 const STORAGE_KEY = "duzce-rag-language";
 export const LANGUAGES = ["tr", "en"];
 

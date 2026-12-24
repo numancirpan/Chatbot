@@ -11,7 +11,7 @@ import {
 } from "./services/chatApi.js";
 
 export default function App() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const chat = useChatSessions();
   const [health, setHealth] = useState({ status: "checking", count: 0 });
   const [toast, setToast] = useState(null);
@@ -68,6 +68,7 @@ export default function App() {
       query: text,
       sessionId: session.id,
       programScope: session.programScope || null,
+      language,
     };
     // Asistan mesajı ilk cevap parçası gelince eklenir; o zamana kadar yükleme ekranı görünür.
     const assistantId = crypto.randomUUID();
