@@ -77,3 +77,16 @@ def test_chat_lists_only_cited_source(no_models, monkeypatch):
     from core.doc_urls import current_document_url
 
     assert result["kaynaklar"][0]["url"] == current_document_url(bot.last_answer_context[1]["source_url"])
+
+
+def test_kaynak_adi_parcanin_kendi_basligi():
+    from core.chatbot import RAGChatbot
+
+    chunk = {
+        "source_title": "Düzce Üniversitesi Çift Anadal Programı Yönergesi",
+        "source_url": "https://content.duzce.edu.tr/file/x",
+        "content": "Öğrenci transkriptinde çift anadal dersleri ayrıca gösterilir.",
+        "kategori": "cap_yandal",
+    }
+    assert RAGChatbot._source_title(None, chunk) == "Düzce Üniversitesi Çift Anadal Programı Yönergesi"
+    assert RAGChatbot._source_title(None, dict(chunk, source_title="")) == "Öğrenci Belgesi ve Transkript İşlemleri"

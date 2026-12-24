@@ -452,6 +452,64 @@ def canonical_title_from_signals(url: str, text: str) -> str:
     return ""
 
 
+# Resmi yazilarin antet ve e-imza satirlari baslik degildir ("Bu belge, guvenli elektronik imza ile
+# imzalanmistir.", "Evrak Tarih ve Sayisi", "DUZCE UNIVERSITESI REKTORLUGU"...). Baslik aranirken atlanir.
+LETTERHEAD_PATTERNS = [
+    re.compile(pattern)
+    for pattern in [
+        r"guvenli elektronik imza",
+        r"^evrak tarih ve sayisi",
+        r"^belge dogrulama",
+        r"^belge takip",
+        r"^bilgi icin\b",
+        r"^unvani\b",
+        r"^adres\b",
+        r"^telefon\b",
+        r"^e posta\b",
+        r"^kep adresi",
+        r"^sayi\b",
+        r"^t c$",
+        r"^duzce universitesi rektorlugu$",
+        r"geregini bilgilerinize",
+        r"^son guncelleme\b",
+        r"^ek \d+$",
+        r"arz ederim",
+        r"^web\b",
+        r"dekanligi(?: ?na)?$",
+        r"baskanligi(?: ?na)?$",
+        r"mudurlugu(?: ?ne)?$",
+    ]
+]
+KONU_LINE = re.compile(r"^\s*konu\s*[|:]+\s*:?\s*(.+)$", re.IGNORECASE)
+
+
+def is_letterhead_line(line: str) -> bool:
+    normalized = normalize_text(line)
+    return any(pattern.search(normalized) for pattern in LETTERHEAD_PATTERNS)
+
+
+def strip_letterhead(text: str) -> str:
+    """Baslik aramak icin: antet ve e-imza satirlari cikarilmis metin (parca metni degismez)."""
+    return "\n".join(line for line in text.splitlines() if not is_letterhead_line(line))
+
+
+def subject_line(text: str, max_lines: int = 60) -> str:
+    """Resmi yazinin "Konu : ..." satiri (yoksa bos). Ust yazilarda belgenin asil adi budur.
+
+    PDF tablosundan gelen metinde "Konu" ile degeri ayri satirlarda olabilir ("Konu" / ": Zorunlu Staj ...").
+    """
+    lines = [line.strip() for line in text.splitlines()[:max_lines]]
+    for index, line in enumerate(lines):
+        match = KONU_LINE.match(line)
+        if not match and re.fullmatch(r"konu\s*[|:]*", line, re.IGNORECASE) and index + 1 < len(lines):
+            match = re.match(r"^[|:\s]*(.+)$", lines[index + 1])
+        if match:
+            subject = " ".join(match.group(1).split()).strip(" .:|")
+            if len(subject) >= 6:
+                return subject[:MAX_TITLE_LENGTH]
+    return ""
+
+
 def extract_title(text: str, url: str, kategori: str, icerik_tipi: str) -> str:
     canonical_title = canonical_title_from_signals(url, text)
     if canonical_title:
@@ -816,15 +874,22 @@ def process_entry(entry: Dict) -> List[Dict]:
     # Crawler sayfa basligini (h1/title) ya da belgeye giden baglantinin metnini kaydettiyse o
     # kullanilir; yoksa baslik icerikten cikarilir.
     crawled_title = " ".join(str(entry.get("baslik", "")).split())
-    if (
+    usable_crawled = (
         crawled_title
-        and len(crawled_title.split()) >= 3  # "Yonerge", "Duyuru" gibi tek kelimeler bilgi vermez
         and normalize_text(crawled_title) not in GENERIC_SOURCE_TITLES
+        and normalize_text(crawled_title) != "duzce universitesi"
         and len(crawled_title) <= MAX_TITLE_LENGTH
-    ):
+    )
+    if usable_crawled and len(crawled_title.split()) >= 3:  # "Yonerge", "Duyuru" gibi tek kelimeler bilgi vermez
         source_title = crawled_title
     else:
-        source_title = extract_title(cleaned, url, raw_category, content_type)
+        # Ust yazida "Konu" satiri, yoksa antet ve e-imza satirlari atlanarak metnin basi.
+        source_title = subject_line(cleaned) or extract_title(strip_letterhead(cleaned), url, raw_category, content_type)
+        fallback_titles = {normalize_text(t) for t in slug_candidates(url)} | {normalize_text(raw_category.replace("_", " "))}
+        if usable_crawled and len(crawled_title.split()) == 2 and (
+            is_letterhead_line(source_title) or normalize_text(source_title) in fallback_titles
+        ):
+            source_title = crawled_title  # "Mezuniyet Islemleri" gibi iki kelimelik baglanti metni
     category = category_from_content(url, raw_category, source_title, cleaned)
 
     meta = {

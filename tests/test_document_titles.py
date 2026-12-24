@@ -58,3 +58,25 @@ def test_aramada_universite_on_eki_atilir():
 
     chunk = {"content": "MADDE 20 - Bütünleme sınavı...", "source_title": "Düzce Üniversitesi Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"}
     assert index_text(chunk).startswith("Lisans Eğitim-Öğretim ve Sınav Yönetmeliği\n")
+
+
+def test_e_imza_satiri_baslik_olmaz():
+    import pipeline.smart_chunker as sc
+
+    letter = "Bu belge, güvenli elektronik imza ile imzalanmıştır.\nBelge Doğrulama Kodu :*X* Pin Kodu :1\nT.C.\nDÜZCE ÜNİVERSİTESİ REKTÖRLÜĞÜ\nKonu\n: Zorunlu Staj Bilgilendirmesi\nİLGİLİ MAKAMA\n" + "metin " * 40
+    assert sc.subject_line(letter) == "Zorunlu Staj Bilgilendirmesi"
+    assert sc.subject_line("Konu : Ödeme Beyanı ve Fatura Talebi Hk.\nmetin") == "Ödeme Beyanı ve Fatura Talebi Hk"
+    stripped = sc.strip_letterhead("Bu belge,güvenli elektronik imza ile imzalanmıştır.\nEvrak Tarih ve Sayısı: 26.06.2025-589386\nDÜZCE ÜNİVERSİTESİ ULUSLARARASI ÖĞRENCİ KABULÜ YÖNERGESİ")
+    assert stripped == "DÜZCE ÜNİVERSİTESİ ULUSLARARASI ÖĞRENCİ KABULÜ YÖNERGESİ"
+    chunks = sc.process_entry({"url": "https://content.duzce.edu.tr/file/9ded02e1-090a-4fcc-87b5-9a7773f3b937", "icerik": letter, "icerik_tipi": "pdf", "kategori": "belge_pdf"})
+    assert chunks and chunks[0]["source_title"] == "Zorunlu Staj Bilgilendirmesi"
+
+
+def test_staj_kurali_istemde(no_models, fake_llm):
+    import core.chatbot as chatbot
+
+    bot = chatbot.RAGChatbot()
+    bot.conversation_state["program_scope"] = "bilgisayar_muhendisligi"
+    bot.chat("Bilgisayar mühendisliği zorunlu staj kaç iş günü?")
+    prompt = fake_llm[-1]["prompt"]
+    assert "genel kural gibi yazma" in prompt and "BM399 ve BM499" in prompt
