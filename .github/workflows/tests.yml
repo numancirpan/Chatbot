@@ -118,6 +118,18 @@ jobs:
       - name: Bellek dokumu (hafif arama)
         run: python tests/memory_profile.py | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # Karsilastirma: belge vektorleri tam hassasiyetli modelle, sorgu yine int8. Bilgi icin; esigi
+      # gecmese de is kirmizi olmaz.
+      - name: Katman 1 - hafif arama, belge vektorleri fp32 (karsilastirma)
+        continue-on-error: true
+        env:
+          CHATBOT_ENABLE_RERANKER: "0"
+          CHATBOT_VECTOR_BACKEND: light
+          RETRIEVAL_REPORT_TITLE: "Katman 1 - hafif arama, belge fp32 + sorgu int8"
+        run: |
+          python pipeline/build_vectors.py --passage-model fp32 --check | tee -a "$GITHUB_STEP_SUMMARY"
+          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
+
       - name: Katman 1 - tam mod (reranker acik)
         if: github.event_name == 'push' || inputs.reranker
         env:

@@ -67,10 +67,16 @@ def download_first(sources):
     raise RuntimeError("Model dosyasi indirilemedi:\n" + "\n".join(errors))
 
 
-def prepare_model(model_dir: str, quantize: bool) -> None:
+def prepare_model(model_dir: str, quantize: bool, fp32_dir: str = "") -> None:
     os.makedirs(model_dir, exist_ok=True)
-    shutil.copyfile(download_first(TOKENIZER_SOURCES), os.path.join(model_dir, "tokenizer.json"))
+    tokenizer = download_first(TOKENIZER_SOURCES)
+    shutil.copyfile(tokenizer, os.path.join(model_dir, "tokenizer.json"))
     source = download_first(ONNX_SOURCES)
+    if fp32_dir:
+        # Belge vektorleri icin tam hassasiyetli model (imaja girmez, yalniz hazirlikta kullanilir)
+        os.makedirs(fp32_dir, exist_ok=True)
+        shutil.copyfile(tokenizer, os.path.join(fp32_dir, "tokenizer.json"))
+        shutil.copyfile(source, os.path.join(fp32_dir, "model.onnx"))
     if not quantize:
         shutil.copyfile(source, os.path.join(model_dir, "model.onnx"))
         return
@@ -78,7 +84,8 @@ def prepare_model(model_dir: str, quantize: bool) -> None:
 
     target = os.path.join(model_dir, "model_int8.onnx")
     # Dinamik int8: agirliklar 8 bit saklanir, aktivasyonlar calisma aninda olceklenir.
-    quantize_dynamic(source, target, weight_type=QuantType.QInt8)
+    # per_channel: her cikis kanali kendi olcegini alir; tek olcege gore daha az hassasiyet kaybi.
+    quantize_dynamic(source, target, weight_type=QuantType.QInt8, per_channel=True)
     stale = os.path.join(model_dir, "model.onnx")
     if os.path.exists(stale):
         os.remove(stale)
@@ -94,6 +101,7 @@ def load_chunks():
 
 
 def build_vectors(model_dir: str, vector_dir: str) -> OnnxE5Encoder:
+    """Belge vektorlerini model_dir'deki modelle hesaplar."""
     chunks = load_chunks()
     encoder = OnnxE5Encoder(model_dir)
     started = time.time()
@@ -128,13 +136,23 @@ def main() -> None:
     parser.add_argument("--no-quantize", action="store_true", help="int8'e sikistirma (daha cok bellek)")
     parser.add_argument("--skip-download", action="store_true", help="models/e5-onnx hazirsa yalniz vektorleri yaz")
     parser.add_argument("--check", action="store_true", help="sentence-transformers ile karsilastir")
+    parser.add_argument(
+        "--passage-model",
+        choices=["int8", "fp32"],
+        default="int8",
+        help="belge vektorlerini hangi modelle hesapla (sorgu her zaman --model-dir'deki modelle)",
+    )
     args = parser.parse_args()
 
+    fp32_dir = os.path.join(os.path.dirname(args.model_dir), "e5-onnx-fp32") if args.passage_model == "fp32" else ""
     if not args.skip_download:
-        prepare_model(args.model_dir, quantize=not args.no_quantize)
-    encoder = build_vectors(args.model_dir, args.vector_dir)
+        prepare_model(args.model_dir, quantize=not args.no_quantize, fp32_dir=fp32_dir)
+    encoder = build_vectors(fp32_dir or args.model_dir, args.vector_dir)
     if args.check:
         check_against_sentence_transformers(encoder)
+        if fp32_dir:
+            print("sorgu modeli (int8):")
+            check_against_sentence_transformers(OnnxE5Encoder(args.model_dir))
 
 
 if __name__ == "__main__":
