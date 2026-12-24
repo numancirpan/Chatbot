@@ -9,6 +9,7 @@ from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.messages import AIMessage, HumanMessage
 
 from core import settings
+from core.doc_urls import current_document_url, source_key
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider
 
@@ -567,10 +568,12 @@ class RAGChatbot:
         sources = []
         seen_urls = set()
         for index, result in numbered:
-            url = (result.get("source_url") or "").strip()
-            if not url or url.lower().rstrip("/") in seen_urls:
+            # Belgeler cdn.duzce.edu.tr'den content.duzce.edu.tr'ye tasindi; eski adres acilmiyor.
+            # Veride eski adres kalsa da kullaniciya yeni adres gosterilir.
+            url = current_document_url((result.get("source_url") or "").strip())
+            if not url or source_key(url) in seen_urls:
                 continue
-            seen_urls.add(url.lower().rstrip("/"))
+            seen_urls.add(source_key(url))
             sources.append(
                 {
                     "kategori": result.get("kategori", "Genel"),
@@ -634,7 +637,7 @@ class RAGChatbot:
         parts = []
         for index, item in enumerate(evidence_context, start=1):
             title = item.get("source_title") or infer_source_title(item)
-            url = item.get("source_url", "")
+            url = current_document_url(item.get("source_url", ""))
             parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{item.get('content', '')}")
         return "\n\n---\n\n".join(parts)
 

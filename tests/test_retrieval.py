@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from core.chatbot import RAGChatbot  # noqa: E402
+from core.doc_urls import source_key  # noqa: E402
 
 # Bu dosyadaki testler gercek modelleri ve ChromaDB'yi kullanir; hizli kosuda atlanir.
 pytestmark = pytest.mark.models
@@ -30,10 +31,11 @@ THRESHOLDS = {
 
 def load_cases():
     chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
-    chunk_urls = {u for c in chunks for u in [c["source_url"], *c.get("alt_urls", [])]}
+    chunk_urls = {source_key(u) for c in chunks for u in [c["source_url"], *c.get("alt_urls", [])]}
     golden = json.loads((ROOT / "data" / "golden_questions.json").read_text(encoding="utf-8"))
-    # Kaynagi chunk'larda olmayan sorular olculemez, disarida birakilir.
-    return [c for c in golden if c["source_url"] in chunk_urls]
+    # Kaynagi chunk'larda olmayan sorular olculemez, disarida birakilir. Adresler belge kimligiyle
+    # karsilastirilir: golden eski cdn adresini tutar, veri yeni content adresini (core/doc_urls.py).
+    return [c for c in golden if source_key(c["source_url"]) in chunk_urls]
 
 
 def hit_rates(bot, cases, k=K):
@@ -44,8 +46,8 @@ def hit_rates(bot, cases, k=K):
             for q in questions:
                 bot.clear_memory()
                 # alt_urls: noise_audit --apply ile silinen kopyalarin URL'leri
-                urls = [u for r in bot.hybrid_search(q, k=k)[:k] for u in [r.get("source_url"), *r.get("alt_urls", [])]]
-                ok = case["source_url"] in urls
+                urls = [source_key(u) for r in bot.hybrid_search(q, k=k)[:k] for u in [r.get("source_url"), *r.get("alt_urls", [])] if u]
+                ok = source_key(case["source_url"]) in urls
                 hits[kind].append(ok)
                 if not ok:
                     misses.append((case["id"], kind, q))

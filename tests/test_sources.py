@@ -73,4 +73,7 @@ def test_chat_lists_only_cited_source(no_models, monkeypatch):
     result = bot.chat("Yaz okulunda en fazla kaç AKTS ders alınabilir?")
     assert len(result["kaynaklar"]) == 1
     assert result["kaynaklar"][0]["kaynak_no"] == 2
-    assert result["kaynaklar"][0]["url"] == bot.last_answer_context[1]["source_url"]
+    # Kullaniciya belgenin guncel adresi gosterilir (eski cdn adresi content adresine cevrilir)
+    from core.doc_urls import current_document_url
+
+    assert result["kaynaklar"][0]["url"] == current_document_url(bot.last_answer_context[1]["source_url"])

@@ -52,3 +52,103 @@ def test_link_title_uses_sentence_for_generic_link_text():
 
 def test_long_documents_are_not_cut_at_15000():
     assert crawler.MAX_TEXT_CHARS >= 200_000
+
+
+# --- Tarama guvenligi: atlanan baglantilarin nedeni, son katmandaki belgeler, eski kayitlarin korunmasi
+
+
+def _offline_crawler(previous=None):
+    """Ag ve dosya okumadan, yalniz kurallari denemek icin crawler nesnesi."""
+    c = crawler.AdvancedUniversityCrawler.__new__(crawler.AdvancedUniversityCrawler)
+    c.config = {"merkezi_mevzuat": ["https://www.duzce.edu.tr/sayfa/a7b8/universitemiz-mevzuati"]}
+    c.rules = {"exclude_exact_urls": [], "exclude_url_contains": [], "exclude_host_path_contains": {}}
+    c.results, c.failed_urls, c.kept_records = [], [], []
+    c.visited_urls, c.link_titles, c.fetch_errors = set(), {}, {}
+    c.link_log = []
+    c.previous_data = previous or {}
+    c.base_urls = c._extract_base_urls()
+    c.seed_urls = c._extract_seed_urls()
+    c.seed_hosts = c._extract_seed_hosts()
+    c.allowed_document_hosts = {"cdn.duzce.edu.tr", "panel.duzce.edu.tr"}
+    c.focus_keywords = ["mevzuat", "staj"]
+    c.exclude_keywords = ["personel"]
+    return c
+
+
+def test_baglanti_karari_nedeniyle_kaydedilir():
+    c = _offline_crawler()
+    source = "https://www.duzce.edu.tr/sayfa/a7b8/universitemiz-mevzuati"
+    assert c._link_decision("https://cdn.duzce.edu.tr/File/GetFile/abc", source) == (True, "belge")
+    assert c._link_decision("https://baska.example.com/x.pdf", source) == (False, "belge_sunucusu_izinli_degil")
+    assert c._link_decision("https://www.duzce.edu.tr/sayfa/1/personel", source) == (False, "dislanan_kelime")
+    assert c._link_decision("https://www.duzce.edu.tr/sayfa/2/haberler", source) == (False, "odak_kelime_yok")
+    assert c._link_decision("mailto:a@b.c", source) == (False, "http_degil")
+
+
+def test_son_katmandaki_sayfanin_belgeleri_alinir(monkeypatch):
+    c = _offline_crawler()
+    page = '<a href="https://cdn.duzce.edu.tr/File/GetFile/y1">Yönetmelik</a><a href="/sayfa/9/staj-sss">SSS</a>'
+    monkeypatch.setattr(c, "_fetch", lambda url: page)
+    processed = []
+
+    def fake_process(url, category):
+        processed.append(url)
+        c.visited_urls.add(url)
+        kind = "pdf" if "GetFile" in url else "html"
+        return {"url": url, "icerik_tipi": kind}
+
+    monkeypatch.setattr(c, "process_url", fake_process)
+    c._crawl("https://www.duzce.edu.tr/sayfa/a7b8/universitemiz-mevzuati", "merkezi_mevzuat", depth=2, max_depth=2)
+    assert "https://cdn.duzce.edu.tr/File/GetFile/y1" in processed  # belge alindi
+    assert "https://www.duzce.edu.tr/sayfa/9/staj-sss" not in processed  # sayfa derinlik sinirinda
+    assert any(reason == "derinlik_siniri" for *_, reason in c.link_log)
+
+
+def test_alinamayan_ve_bulunamayan_eski_kayit_korunur():
+    previous = {
+        "https://cdn.duzce.edu.tr/File/GetFile/a": {"url": "https://cdn.duzce.edu.tr/File/GetFile/a", "icerik": "eski a"},
+        "https://cdn.duzce.edu.tr/File/GetFile/b": {"url": "https://cdn.duzce.edu.tr/File/GetFile/b", "icerik": "eski b"},
+        "https://bm.mf.duzce.edu.tr/sayfa/1/staj": {"url": "https://bm.mf.duzce.edu.tr/sayfa/1/staj", "icerik": "eski staj"},
+    }
+    c = _offline_crawler(previous)
+    c.results = [{"url": "https://bm.mf.duzce.edu.tr/sayfa/1/staj", "icerik": "yeni staj"}]
+    c.visited_urls = {"https://cdn.duzce.edu.tr/File/GetFile/a", "https://bm.mf.duzce.edu.tr/sayfa/1/staj"}
+    c.fetch_errors = {"https://cdn.duzce.edu.tr/File/GetFile/a": "PDF: ConnectTimeout: zaman asimi"}
+    c.keep_previous_records()
+    kept = {r["url"]: r for r in c.kept_records}
+    assert set(kept) == {"https://cdn.duzce.edu.tr/File/GetFile/a", "https://cdn.duzce.edu.tr/File/GetFile/b"}
+    assert kept["https://cdn.duzce.edu.tr/File/GetFile/a"]["korunma_nedeni"].startswith("PDF: ConnectTimeout")
+    assert kept["https://cdn.duzce.edu.tr/File/GetFile/b"]["korunma_nedeni"].startswith("bulunamadi")
+    assert all(r["durum"] == "onceki_kayit" and r["icerik"].startswith("eski") for r in kept.values())
+    report = c.report_markdown()
+    assert "Onceki haliyle korunan kayitlar (2)" in report and "ConnectTimeout" in report
+
+
+def test_sert_dusus_algilanir():
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import refresh_data
+
+    assert refresh_data.drop_is_sharp(180, 69)
+    assert not refresh_data.drop_is_sharp(180, 150)
+    assert not refresh_data.drop_is_sharp(0, 10)
+
+
+def test_veri_yenileme_fark_tablosunu_yazar(tmp_path, monkeypatch):
+    """Tarama adimlari atlanarak betigin sonu denenir: fark tablosu ayni surecte yazilmali."""
+    import shutil
+
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import refresh_data
+
+    data = tmp_path / "data"
+    data.mkdir()
+    for name in refresh_data.DATA_FILES:
+        shutil.copy2(ROOT / "data" / name, data / name)
+    monkeypatch.setattr(refresh_data, "DATA", data)
+    monkeypatch.setattr(refresh_data, "BACKUP", data / "onceki")
+    monkeypatch.setattr(refresh_data, "REPORTS", data / "reports")
+    monkeypatch.setattr(refresh_data, "run", lambda *args: None)
+
+    assert refresh_data.main([]) == 0
+    report = (data / "reports" / "veri_farki.md").read_text(encoding="utf-8")
+    assert report.strip()

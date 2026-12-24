@@ -539,7 +539,7 @@ def category_from_content(url: str, mevcut: str, title: str, text: str) -> str:
         return "akademik_takvim"
     if mevcut not in {"", "genel", "belgeler", "merkezi_mevzuat", "fakulte_bolum"}:
         return mevcut
-    if "pdf" in ul or "getfile" in ul:
+    if "pdf" in ul or "getfile" in ul or "content.duzce.edu.tr/file/" in ul:
         return "belge_pdf"
     return mevcut or "genel"
 

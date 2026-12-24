@@ -5,12 +5,19 @@ import json
 import time
 import logging
 from datetime import datetime
-from typing import List, Dict, Set
+from collections import Counter
+from typing import List, Dict, Set, Tuple
 import urllib3
 import hashlib
 import re
 from urllib.parse import urljoin, urlparse, urldefrag
 import os
+import sys
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+from core.doc_urls import CONTENT_HOST, OLD_CDN_HOST, current_document_url, is_document_path, source_key  # noqa: E402
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -26,12 +33,13 @@ try:
 except ImportError:
     DOCX_SUPPORT = False
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR  = os.path.join(ROOT_DIR, "data")
 LOGS_DIR  = os.path.join(ROOT_DIR, "logs")
 CONFIG_FILE  = os.path.join(ROOT_DIR, "config.json")
 RULES_FILE   = os.path.join(ROOT_DIR, "source_rules.json")
 OUTPUT_FILE  = os.path.join(DATA_DIR, "knowledge_base.json")
+# Taramanin ozeti: hangi baglantilar bulundu, hangileri neden atlandi, hangi belgeler alinamadi.
+REPORT_FILE  = os.path.join(DATA_DIR, "reports", "tarama_raporu.md")
 
 # Bir belgeden alinacak en fazla karakter. Eskiden 15.000'di ve uzun yonetmeliklerin sonraki
 # maddeleri kesiliyordu (180 belgenin 44'u). Bu sinir yalnizca bozuk/dev dosyalara karsi.
@@ -145,6 +153,11 @@ class AdvancedUniversityCrawler:
         self.results = []
         self.failed_urls = []
         self.visited_urls: Set[str] = set()
+        # Bulunan her baglanti icin karar: (kaynak sayfa, baglanti, karar, neden)
+        self.link_log: List[Tuple[str, str, str, str]] = []
+        # Alinamayan adresler ve hatanin tamami (eskiden 50 karakterde kesiliyordu)
+        self.fetch_errors: Dict[str, str] = {}
+        self.kept_records: List[Dict] = []
         # Belgeye (PDF/DOCX) giden baglantinin metni: belgenin basligi olarak kaydedilir.
         self.link_titles: Dict[str, str] = {}
         self.session = requests.Session()
@@ -155,6 +168,7 @@ class AdvancedUniversityCrawler:
         self.seed_hosts = self._extract_seed_hosts()
         self.allowed_document_hosts = {
             "cdn.duzce.edu.tr",
+            "content.duzce.edu.tr",  # Aralik 2026'dan beri belgeler burada (core/doc_urls.py)
             "panel.duzce.edu.tr",
             "w3.api.duzce.edu.tr",
         }
@@ -244,13 +258,26 @@ class AdvancedUniversityCrawler:
 
         return False
 
+    def _get(self, url: str, timeout: int):
+        """GET; baglanti hatasinda (zaman asimi, kopma) bir kez daha, daha uzun sureyle dener."""
+        try:
+            return self.session.get(url, timeout=timeout, verify=False, allow_redirects=True)
+        except (requests.ConnectionError, requests.Timeout):
+            time.sleep(2)
+            return self.session.get(url, timeout=timeout * 2, verify=False, allow_redirects=True)
+
+    def _record_error(self, url: str, kind: str, error: Exception) -> None:
+        message = f"{kind}: {type(error).__name__}: {str(error)[:300]}"
+        self.fetch_errors[url] = message
+        logging.warning(f"{kind} hatası: {url} - {str(error)[:200]}")
+
     def _fetch(self, url: str) -> str:
         try:
-            r = self.session.get(url, timeout=15, verify=False, allow_redirects=True)
+            r = self._get(url, timeout=15)
             r.raise_for_status()
             return r.text
         except Exception as e:
-            logging.warning(f"Fetch hatası: {url} - {str(e)[:50]}")
+            self._record_error(url, "Fetch", e)
             return ""
 
     def _links(self, html: str, base_url: str) -> List[str]:
@@ -259,40 +286,54 @@ class AdvancedUniversityCrawler:
         for tag in soup.find_all('a', href=True):
             href = tag['href']
             full = href if href.startswith('http') else urljoin(base_url, href)
-            full = urldefrag(full)[0].rstrip('/')
-            if self._is_allowed_link(full, base_url):
+            # Eski cdn belge adresi yeni content adresine cevrilir (ayni kimlik)
+            full = current_document_url(urldefrag(full)[0].rstrip('/'))
+            allowed, reason = self._link_decision(full, base_url)
+            self.link_log.append((base_url, full, "alindi" if allowed else "atlandi", reason))
+            if allowed:
                 links.append(full)
                 title = link_title(tag)
                 if title and full not in self.link_titles:
                     self.link_titles[full] = title
         return list(set(links))
 
+    @staticmethod
+    def is_document_url(url: str) -> bool:
+        lower_url = url.rstrip('/').lower()
+        return lower_url.endswith(('.pdf', '.doc', '.docx')) or 'getfile' in lower_url or is_document_path(url)
+
     def _is_allowed_link(self, url: str, source_url: str) -> bool:
+        return self._link_decision(url, source_url)[0]
+
+    def _link_decision(self, url: str, source_url: str) -> Tuple[bool, str]:
+        """Baglanti izlenecek mi, izlenmeyecekse neden. Neden tarama raporuna yazilir."""
         parsed = urlparse(url)
         if parsed.scheme not in {"http", "https"}:
-            return False
+            return False, "http_degil"
 
         normalized_url = url.rstrip('/')
         host = parsed.netloc.lower()
-        lower_url = normalized_url.lower()
         searchable_text = f"{parsed.path}?{parsed.query}".lower()
         if normalized_url in self.seed_urls:
-            return True
+            return True, "baslangic_adresi"
 
         if self._is_excluded_by_rules(normalized_url, searchable_text):
-            return False
+            return False, "kural_disi (source_rules.json)"
 
         if any(keyword in searchable_text for keyword in self.exclude_keywords):
-            return False
+            return False, "dislanan_kelime"
 
-        is_document = lower_url.endswith(('.pdf', '.doc', '.docx')) or 'getfile' in lower_url
-        if is_document:
-            return host in self.seed_hosts or host in self.allowed_document_hosts
+        if self.is_document_url(url):
+            if host in self.seed_hosts or host in self.allowed_document_hosts:
+                return True, "belge"
+            return False, "belge_sunucusu_izinli_degil"
 
         if host not in self.seed_hosts and host not in self.allowed_document_hosts:
-            return False
+            return False, "site_izinli_degil"
 
-        return any(keyword in searchable_text for keyword in self.focus_keywords)
+        if any(keyword in searchable_text for keyword in self.focus_keywords):
+            return True, "odak_kelime"
+        return False, "odak_kelime_yok"
 
     def _html_text(self, html: str) -> str:
         return html_text(html)
@@ -304,12 +345,12 @@ class AdvancedUniversityCrawler:
         if not PDF_SUPPORT:
             return ""
         try:
-            r = self.session.get(url, timeout=30, verify=False)
+            r = self._get(url, timeout=30)
             r.raise_for_status()
             doc = fitz.open(stream=r.content, filetype="pdf")
             return "".join(p.get_text() for p in doc)[:MAX_TEXT_CHARS]
         except Exception as e:
-            logging.warning(f"PDF hatası: {url} - {str(e)[:50]}")
+            self._record_error(url, "PDF", e)
             return ""
 
     def _docx_text(self, url: str) -> str:
@@ -317,16 +358,38 @@ class AdvancedUniversityCrawler:
             return ""
         try:
             import io
-            r = self.session.get(url, timeout=30, verify=False)
+            r = self._get(url, timeout=30)
             r.raise_for_status()
             doc = Document(io.BytesIO(r.content))
             return "\n".join(p.text for p in doc.paragraphs)[:MAX_TEXT_CHARS]
         except Exception as e:
-            logging.warning(f"DOCX hatası: {url} - {str(e)[:50]}")
+            self._record_error(url, "DOCX", e)
             return ""
 
+    def _sniffed_document_text(self, url: str) -> Tuple[str, str]:
+        """Uzantisi olmayan belge adresi: PDF (%PDF), DOCX (PK) ya da sayfa olarak okunur."""
+        try:
+            r = self._get(url, timeout=30)
+            r.raise_for_status()
+        except Exception as e:
+            self._record_error(url, "Belge", e)
+            return "", "pdf"
+        content = r.content
+        try:
+            if content[:4] == b"%PDF" and PDF_SUPPORT:
+                doc = fitz.open(stream=content, filetype="pdf")
+                return "".join(p.get_text() for p in doc)[:MAX_TEXT_CHARS], "pdf"
+            if content[:2] == b"PK" and DOCX_SUPPORT:
+                import io
+                doc = Document(io.BytesIO(content))
+                return "\n".join(p.text for p in doc.paragraphs)[:MAX_TEXT_CHARS], "docx"
+        except Exception as e:
+            self._record_error(url, "Belge", e)
+            return "", "pdf"
+        return self._html_text(r.text), "html"
+
     def process_url(self, url: str, category: str):
-        url = urldefrag(url)[0].rstrip('/')
+        url = current_document_url(urldefrag(url)[0].rstrip('/'))
         searchable_text = f"{urlparse(url).path}?{urlparse(url).query}".lower()
         if self._is_excluded_by_rules(url, searchable_text):
             return None
@@ -350,6 +413,10 @@ class AdvancedUniversityCrawler:
         elif 'word' in ct or ul.endswith(('.doc', '.docx')):
             text, ctype = self._docx_text(url), "docx"
             title = self.link_titles.get(url, "")
+        elif self.is_document_url(url) and 'text/html' not in ct:
+            # content.duzce.edu.tr/file/<kimlik> gibi uzantisiz adres: tur dosyanin ilk baytlarindan
+            text, ctype = self._sniffed_document_text(url)
+            title = self.link_titles.get(url, "")
         else:
             html = self._fetch(url)
             if not html:
@@ -360,6 +427,7 @@ class AdvancedUniversityCrawler:
 
         if not text or len(text) < 20:
             self.failed_urls.append(url)
+            self.fetch_errors.setdefault(url, f"metin_yok: {ctype} dosyasindan metin cikmadi")
             return None
 
         h = self._hash(text)
@@ -382,13 +450,24 @@ class AdvancedUniversityCrawler:
         result = self.process_url(url, category)
         if result:
             self.results.append(result)
-        if depth < max_depth and (not result or result.get('icerik_tipi') == 'html'):
+        if not result or result.get('icerik_tipi') == 'html':
             html = self._fetch(url)
             if html:
                 for link in self._links(html, url):
-                    if link not in self.visited_urls:
+                    if link in self.visited_urls:
+                        continue
+                    if depth < max_depth:
                         time.sleep(0.2)
                         self._crawl(link, category, depth + 1, max_depth)
+                    elif self.is_document_url(link):
+                        # Son katmandaki sayfanin belgeleri de alinir (belgeden yeni baglanti cikmaz).
+                        # Eskiden atlaniyordu: mevzuat listesi son katmana dusunce PDF'leri hic alinmiyordu.
+                        time.sleep(0.2)
+                        document = self.process_url(link, category)
+                        if document:
+                            self.results.append(document)
+                    else:
+                        self.link_log.append((url, link, "atlandi", "derinlik_siniri"))
 
     def crawl_all(self, max_depth: int = 2):
         logging.info(f"🚀 Crawler başlatıldı. Derinlik: {max_depth}")
@@ -396,10 +475,90 @@ class AdvancedUniversityCrawler:
             for url in urls:
                 self._crawl(url, category, 0, max_depth)
 
-    def save(self):
+    def retry_moved_documents(self) -> None:
+        """Hicbir sayfanin artik baglanti vermedigi eski cdn belgelerini yeni content adresinden dener.
+
+        Belgeler cdn.duzce.edu.tr'den content.duzce.edu.tr'ye ayni kimlikle tasindi. Eski kayitlarin
+        bir kismina yeni sayfalardan ulasilamayabilir; adresleri cevrilerek dogrudan indirilir.
+        "#bolum" iceren adresler elle yazilmis ek kaynaklardir (supplemental_sources.json), indirilmez.
+        """
+        fresh = {source_key(record["url"]) for record in self.results}
+        for url, previous in self.previous_data.items():
+            if "#" in url or urlparse(url).netloc.lower() != OLD_CDN_HOST or source_key(url) in fresh:
+                continue
+            new_url = current_document_url(url)
+            if new_url == url or new_url in self.visited_urls:
+                continue
+            time.sleep(0.2)
+            record = self.process_url(new_url, previous.get("kategori", "merkezi_mevzuat"))
+            if record:
+                record["eski_url"] = url
+                self.results.append(record)
+                fresh.add(source_key(new_url))
+            elif new_url in self.fetch_errors:
+                self.fetch_errors[url] = f"yeni adres de alinamadi ({new_url}): {self.fetch_errors[new_url]}"
+
+    def keep_previous_records(self) -> None:
+        """Bu taramada alinamayan ya da artik bulunamayan eski kayitlari korur.
+
+        Eskiden bir belge alinamayinca (sunucu cevap vermedi, adres degisti) bilgi tabanindan
+        sessizce dusuyordu: 23 Aralik'taki taramada 180 kayit 69'a indi. Artik eski kayit
+        "durum": "onceki_kayit" ve nedeniyle birlikte kalir; tarama raporunda listelenir.
+        """
+        # Eski cdn ve yeni content adresi ayni kimligi tasiyorsa ayni belgedir: eski kayit
+        # tutulmaz, yeni tam metin yerini alir.
+        fresh = {source_key(record["url"]) for record in self.results}
+        for url, previous in self.previous_data.items():
+            if source_key(url) in fresh:
+                continue
+            record = dict(previous)
+            record["durum"] = "onceki_kayit"
+            record["korunma_nedeni"] = self.fetch_errors.get(url) or (
+                "alinamadi" if url in self.visited_urls else "bulunamadi: bu taramada hicbir sayfa bu adrese baglanti vermedi"
+            )
+            self.kept_records.append(record)
+
+    def save(self, keep_missing: bool = True):
+        self.retry_moved_documents()
+        if keep_missing:
+            self.keep_previous_records()
+        records = self.results + self.kept_records
         with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-            json.dump(self.results, f, ensure_ascii=False, indent=2)
-        logging.info(f"✅ {len(self.results)} kayıt → {OUTPUT_FILE}")
+            json.dump(records, f, ensure_ascii=False, indent=2)
+        logging.info(f"✅ {len(records)} kayıt ({len(self.results)} yeni, {len(self.kept_records)} önceki) → {OUTPUT_FILE}")
+        self.write_report()
+
+    def report_markdown(self) -> str:
+        lines = ["# Tarama raporu", "", f"Tarih: {datetime.now().strftime('%Y-%m-%d %H:%M')}", ""]
+        stats = self.stats()
+        lines += [
+            "| | sayi |", "|---|---|",
+            f"| Onceki tarama | {len(self.previous_data)} |",
+            f"| Bu taramada alinan | {stats['toplam']} (PDF {stats['pdf']}) |",
+            f"| Alinamadigi ya da bulunamadigi icin onceki haliyle korunan | {stats['korunan']} |",
+            f"| Alinamayan adres | {len(self.fetch_errors)} |", "",
+        ]
+        decisions = Counter((urlparse(link).netloc.lower(), decision, reason) for _, link, decision, reason in self.link_log)
+        lines += ["## Bulunan baglantilar (site, karar, neden)", "", "| site | karar | neden | sayi |", "|---|---|---|---|"]
+        for (host, decision, reason), count in sorted(decisions.items(), key=lambda item: (-item[1], item[0])):
+            lines.append(f"| {host} | {decision} | {reason} | {count} |")
+        skipped_documents = sorted({(link, reason, source) for source, link, decision, reason in self.link_log
+                                    if decision == "atlandi" and self.is_document_url(link)})
+        lines += ["", f"## Atlanan belge baglantilari ({len(skipped_documents)})", ""]
+        lines += [f"- {link} ({reason}; bulundugu sayfa: {source})" for link, reason, source in skipped_documents[:200]]
+        lines += ["", f"## Alinamayan adresler ({len(self.fetch_errors)})", ""]
+        lines += [f"- {url}: {error}" for url, error in sorted(self.fetch_errors.items())]
+        by_reason = Counter(record["korunma_nedeni"].split(":")[0] for record in self.kept_records)
+        lines += ["", f"## Onceki haliyle korunan kayitlar ({len(self.kept_records)})", ""]
+        lines += [f"- {reason}: {count}" for reason, count in by_reason.most_common()]
+        lines += [f"- {record['url']} ({record['korunma_nedeni'][:120]})" for record in self.kept_records[:300]]
+        return "\n".join(lines) + "\n"
+
+    def write_report(self) -> None:
+        os.makedirs(os.path.dirname(REPORT_FILE), exist_ok=True)
+        with open(REPORT_FILE, 'w', encoding='utf-8') as f:
+            f.write(self.report_markdown())
+        logging.info(f"Tarama raporu → {REPORT_FILE}")
 
     def stats(self) -> Dict:
         return {
@@ -407,15 +566,19 @@ class AdvancedUniversityCrawler:
             "basarisiz": len(self.failed_urls),
             "pdf": len([r for r in self.results if r.get('icerik_tipi') == 'pdf']),
             "degisen": len([r for r in self.results if r.get('degisiklik')]),
+            "korunan": len(self.kept_records),
+            "onceki": len(self.previous_data),
         }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-depth", type=int, default=2)
+    parser.add_argument("--drop-missing", action="store_true",
+                        help="alinamayan/bulunamayan eski kayitlari koruma (varsayilan: korunur)")
     args = parser.parse_args()
 
     c = AdvancedUniversityCrawler()
     c.crawl_all(max_depth=args.max_depth)
-    c.save()
-    print(c.stats())
+    c.save(keep_missing=not args.drop_missing)
+    print(json.dumps(c.stats(), ensure_ascii=False))
