@@ -714,22 +714,133 @@ def hard_split(text: str, max_length: int) -> List[str]:
     return parts
 
 
+_ARTICLE_START = re.compile(r"(?=^(?:MADDE|Madde)\s+\d+)", re.M)
+_ARTICLE_NO = re.compile(r"^(?:MADDE|Madde)\s+(\d+)", re.M)
+_PARAGRAPH_HEADING = re.compile(r"^\((\d+)\)\s+(.{3,100})$\n(?=[a-hçğ]\)\s|[A-ZÇĞİÖŞÜ])", re.M)
+_PARAGRAPH_HEADING_MAX_WORDS = 9
+_ITEM_HEAD = re.compile(r"^([a-hçğıöşü])\)\s+([^:\n]{3,90}):", re.M)
+
+
+def _is_heading_line(line: str) -> bool:
+    """Madde basligi mi? ("Kayit islemleri", "Disiplin amirleri"): kisa, cumle gibi bitmiyor."""
+    line = line.strip()
+    return (
+        2 <= len(line) <= 80
+        and len(line.split()) <= 8
+        and not re.search(r"[.;:,)?!]$", line)
+        and not _ARTICLE_NO.match(line)
+        and not re.match(r"^\(?\d+\)|^[a-hçğıöşü]\)", line)
+        and bool(re.match(r"[A-ZÇĞİÖŞÜ]", line))
+        and bool(re.search(r"[A-Za-zÇĞİÖŞÜçğıöşü]{3}", line))
+    )
+
+
+def _article_sections(text: str) -> List[str]:
+    """Metni maddelere boler. Maddenin basligi PDF'te "MADDE n" satirinin hemen ustunde durur;
+    duz bolmede onceki maddenin sonuna yapisiyordu ("... ertelenemez. Kayit islemleri").
+    Baslik satiri ait oldugu maddeye tasinir."""
+    sections = [section for section in _ARTICLE_START.split(text)]
+    for i in range(len(sections) - 1):
+        lines = sections[i].rstrip().split("\n")
+        # Onceki satir cumle gibi bitmeli; bitmiyorsa son satir asagi kayan cumlenin devamidir.
+        if (
+            len(lines) >= 2
+            and _is_heading_line(lines[-1])
+            and re.search(r"[.;:]$", lines[-2].strip())
+            and _ARTICLE_NO.match(sections[i + 1].lstrip())
+        ):
+            sections[i] = "\n".join(lines[:-1])
+            sections[i + 1] = f"{lines[-1].strip()}\n{sections[i + 1].lstrip()}"
+    return sections
+
+
+def _squash(text: str) -> str:
+    return " ".join(text.split())
+
+
+def _paragraph_headings(section: str) -> List[Tuple[int, str, str]]:
+    """Uzun maddelerde fikra basliklari: "(1) Disiplin cezalari ve ... disiplin suclari" gibi
+    kendi satirinda duran kisa basliklar. (konum, fikra no, baslik); konum _squash edilmis metinde."""
+    squashed = _squash(section)
+    headings = []
+    for match in _PARAGRAPH_HEADING.finditer(section):
+        title = match.group(2).strip()
+        # Satira sigmayip asagi kayan cumle baslik sayilmaz: baslik noktalama ile bitmez, ardindan
+        # bent ("a)") ya da buyuk harfle yeni satir gelir.
+        if (
+            re.search(r"[.;:,]$", title)
+            or "," in title
+            or title.startswith("(")
+            or len(title.split()) > _PARAGRAPH_HEADING_MAX_WORDS
+        ):
+            continue
+        position = squashed.find(_squash(f"({match.group(1)}) {match.group(2)}"))
+        if position >= 0:
+            headings.append((position, match.group(1), title))
+    return headings
+
+
 def regulation_chunks(text: str, meta: Dict) -> List[Dict]:
+    """Yonetmelik/kanun metni: her madde ayri, uzun maddeler cumle sinirindan bolunur.
+
+    Bolunen maddenin devam parcasi neyin devami oldugunu soylemiyordu: 2547 s. Kanun md. 54'te
+    ceza turleri 5 parcaya yayiliyor ve "Disiplin cezasi turleri nelerdir?" sorusunda usul
+    parcalari one cikiyordu (K2 24 Ara, disiplin_islemleri_001). Bu yuzden:
+    - her parcaya "baglam" yazilir: madde no, madde basligi ve parcanin icinde bulundugu fikra basligi
+      (aramada ve cevap isteminde kullanilir, parcanin metni degismez);
+    - fikrada "a) Kinama: ..." gibi tanimli bentler varsa ve fikra birden fazla parcaya bolunduyse,
+      bentlerin adlarini sirayla veren bir ozet parca eklenir (metin belgedeki ifadelerin aynisi).
+    """
     chunks = []
-    for section in re.compile(r"(?=(?:MADDE|Madde)\s+\d+)", re.M).split(text):
+    for section in _article_sections(text):
         section = section.strip()
         if len(section) < MIN_CHUNK:
             continue
-        match = re.match(r"(?:MADDE|Madde)\s+(\d+)", section)
-        for sub in split_sentences(section, MAX_CHUNK):
+        match = _ARTICLE_NO.search(section)
+        article_no = match.group(1) if match else ""
+        first_line = section.split("\n", 1)[0].strip()
+        article_title = first_line if match and not _ARTICLE_NO.match(first_line) and _is_heading_line(first_line) else ""
+        article_label = " – ".join(part for part in [f"Madde {article_no}" if article_no else "", article_title] if part)
+        headings = _paragraph_headings(section)
+        squashed = _squash(section)
+        subs = split_sentences(section, MAX_CHUNK)
+        cursor = 0
+        sub_paragraphs = []
+        for sub in subs:
+            start = squashed.find(_squash(sub)[:60], cursor)
+            if start >= 0:
+                cursor = start
+            active = [h for h in headings if h[0] <= max(start, 0)]
+            paragraph = active[-1] if active else None
+            sub_paragraphs.append(paragraph)
+            context = article_label
+            if paragraph:
+                context = f"{context}, ({paragraph[1]}) {paragraph[2]}" if context else f"({paragraph[1]}) {paragraph[2]}"
             chunk = {
                 "content": sub,
                 **meta,
-                "madde_no": match.group(1) if match else "",
+                "madde_no": article_no,
                 "chunk_tipi": "yonetmelik_maddesi",
+                "baglam": context,
             }
             if not should_skip_chunk(sub, meta):
                 chunks.append(chunk)
+        for index, (position, number, title) in enumerate(headings):
+            end = headings[index + 1][0] if index + 1 < len(headings) else len(squashed)
+            parts = sum(1 for p in sub_paragraphs if p and p[0] == position)
+            items = [m for m in _ITEM_HEAD.finditer(section) if position <= squashed.find(_squash(m.group(0))) < end]
+            if parts < 2 or len(items) < 3:
+                continue
+            lines = [f"({number}) {title}"] + [f"{m.group(1)}) {m.group(2).strip()}" for m in items]
+            chunks.append(
+                {
+                    "content": "\n".join(lines),
+                    **meta,
+                    "madde_no": article_no,
+                    "chunk_tipi": "madde_ozeti",
+                    "baglam": f"{article_label}, ({number}) {title}" if article_label else f"({number}) {title}",
+                }
+            )
     return chunks or paragraph_chunks(text, meta)
 
 

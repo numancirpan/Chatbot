@@ -38,7 +38,7 @@ def build_embedding_function():
 
 
 def index_text(chunk: Dict) -> str:
-    """Aramada kullanilan metin: belge basligi + parcanin metni.
+    """Aramada kullanilan metin: belge basligi + madde baglami + parcanin metni.
 
     Bir parca cogu zaman konusunun adini tasimaz ("b) Iki programda da ortak sayilan dersler...");
     konuyu soyleyen sayfanin basligidir ("Cift Anadal ve Yandal"). Baslik onceden site menusuyle
@@ -49,9 +49,11 @@ def index_text(chunk: Dict) -> str:
     title = " ".join(str(chunk.get("source_title", "")).split())
     # Her belge Duzce Universitesi'ne ait; bu on ek ayirt edici degil, yalniz metni uzatir.
     title = re.sub(r"^(?:T\.\s*C\.\s*)?D[uü]zce [UÜ]niversitesi(?:'n[ie]n)?\s+", "", title, flags=re.IGNORECASE)
-    if not title or title.lower() in content[:200].lower():
-        return content
-    return f"{title}\n{content}"
+    # Bolunmus maddenin devam parcasi neyin devami oldugunu soylemez; smart_chunker'in "baglam"i
+    # (madde no, madde basligi, fikra basligi) eklenir: "Madde 54, (1) Disiplin cezalari ...".
+    context = " ".join(str(chunk.get("baglam", "")).split())
+    head = [part for part in (title, context) if part and part.lower() not in content[:200].lower()]
+    return "\n".join([*head, content])
 
 
 # Turkce sondan eklemeli: "takvim", "takvimi", "takvimde" ayri kelime sayilirsa "akademik takvim"
