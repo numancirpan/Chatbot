@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -17,6 +18,10 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT_DIR / "data"
 KNOWLEDGE_BASE_PATH = DATA_DIR / "knowledge_base.json"
 SUPPLEMENTAL_PATH = DATA_DIR / "supplemental_sources.json"
+
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+from core.doc_urls import source_key  # noqa: E402
 
 
 def content_hash(text: str) -> str:
@@ -32,7 +37,9 @@ def write_json(path: Path, payload) -> None:
 
 
 def normalized_url(record: dict) -> str:
-    return str(record.get("url", "")).strip().rstrip("/").lower()
+    """Eslestirme anahtari. Belgede kimlik (+ #bolum): ek kaynaktaki eski cdn adresi, taramadan
+    gelen yeni content adresli kaydi gunceller, yanina ikinci bir kopya eklenmez."""
+    return source_key(str(record.get("url", "")))
 
 
 def main() -> int:

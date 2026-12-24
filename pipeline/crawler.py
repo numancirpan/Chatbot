@@ -12,6 +12,12 @@ import hashlib
 import re
 from urllib.parse import urljoin, urlparse, urldefrag
 import os
+import sys
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+from core.doc_urls import CONTENT_HOST, OLD_CDN_HOST, current_document_url, is_document_path, source_key  # noqa: E402
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -27,7 +33,6 @@ try:
 except ImportError:
     DOCX_SUPPORT = False
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR  = os.path.join(ROOT_DIR, "data")
 LOGS_DIR  = os.path.join(ROOT_DIR, "logs")
 CONFIG_FILE  = os.path.join(ROOT_DIR, "config.json")
@@ -163,6 +168,7 @@ class AdvancedUniversityCrawler:
         self.seed_hosts = self._extract_seed_hosts()
         self.allowed_document_hosts = {
             "cdn.duzce.edu.tr",
+            "content.duzce.edu.tr",  # Aralik 2026'dan beri belgeler burada (core/doc_urls.py)
             "panel.duzce.edu.tr",
             "w3.api.duzce.edu.tr",
         }
@@ -280,7 +286,8 @@ class AdvancedUniversityCrawler:
         for tag in soup.find_all('a', href=True):
             href = tag['href']
             full = href if href.startswith('http') else urljoin(base_url, href)
-            full = urldefrag(full)[0].rstrip('/')
+            # Eski cdn belge adresi yeni content adresine cevrilir (ayni kimlik)
+            full = current_document_url(urldefrag(full)[0].rstrip('/'))
             allowed, reason = self._link_decision(full, base_url)
             self.link_log.append((base_url, full, "alindi" if allowed else "atlandi", reason))
             if allowed:
@@ -293,7 +300,7 @@ class AdvancedUniversityCrawler:
     @staticmethod
     def is_document_url(url: str) -> bool:
         lower_url = url.rstrip('/').lower()
-        return lower_url.endswith(('.pdf', '.doc', '.docx')) or 'getfile' in lower_url
+        return lower_url.endswith(('.pdf', '.doc', '.docx')) or 'getfile' in lower_url or is_document_path(url)
 
     def _is_allowed_link(self, url: str, source_url: str) -> bool:
         return self._link_decision(url, source_url)[0]
@@ -359,8 +366,30 @@ class AdvancedUniversityCrawler:
             self._record_error(url, "DOCX", e)
             return ""
 
+    def _sniffed_document_text(self, url: str) -> Tuple[str, str]:
+        """Uzantisi olmayan belge adresi: PDF (%PDF), DOCX (PK) ya da sayfa olarak okunur."""
+        try:
+            r = self._get(url, timeout=30)
+            r.raise_for_status()
+        except Exception as e:
+            self._record_error(url, "Belge", e)
+            return "", "pdf"
+        content = r.content
+        try:
+            if content[:4] == b"%PDF" and PDF_SUPPORT:
+                doc = fitz.open(stream=content, filetype="pdf")
+                return "".join(p.get_text() for p in doc)[:MAX_TEXT_CHARS], "pdf"
+            if content[:2] == b"PK" and DOCX_SUPPORT:
+                import io
+                doc = Document(io.BytesIO(content))
+                return "\n".join(p.text for p in doc.paragraphs)[:MAX_TEXT_CHARS], "docx"
+        except Exception as e:
+            self._record_error(url, "Belge", e)
+            return "", "pdf"
+        return self._html_text(r.text), "html"
+
     def process_url(self, url: str, category: str):
-        url = urldefrag(url)[0].rstrip('/')
+        url = current_document_url(urldefrag(url)[0].rstrip('/'))
         searchable_text = f"{urlparse(url).path}?{urlparse(url).query}".lower()
         if self._is_excluded_by_rules(url, searchable_text):
             return None
@@ -383,6 +412,10 @@ class AdvancedUniversityCrawler:
             title = self.link_titles.get(url, "")
         elif 'word' in ct or ul.endswith(('.doc', '.docx')):
             text, ctype = self._docx_text(url), "docx"
+            title = self.link_titles.get(url, "")
+        elif self.is_document_url(url) and 'text/html' not in ct:
+            # content.duzce.edu.tr/file/<kimlik> gibi uzantisiz adres: tur dosyanin ilk baytlarindan
+            text, ctype = self._sniffed_document_text(url)
             title = self.link_titles.get(url, "")
         else:
             html = self._fetch(url)
@@ -442,6 +475,29 @@ class AdvancedUniversityCrawler:
             for url in urls:
                 self._crawl(url, category, 0, max_depth)
 
+    def retry_moved_documents(self) -> None:
+        """Hicbir sayfanin artik baglanti vermedigi eski cdn belgelerini yeni content adresinden dener.
+
+        Belgeler cdn.duzce.edu.tr'den content.duzce.edu.tr'ye ayni kimlikle tasindi. Eski kayitlarin
+        bir kismina yeni sayfalardan ulasilamayabilir; adresleri cevrilerek dogrudan indirilir.
+        "#bolum" iceren adresler elle yazilmis ek kaynaklardir (supplemental_sources.json), indirilmez.
+        """
+        fresh = {source_key(record["url"]) for record in self.results}
+        for url, previous in self.previous_data.items():
+            if "#" in url or urlparse(url).netloc.lower() != OLD_CDN_HOST or source_key(url) in fresh:
+                continue
+            new_url = current_document_url(url)
+            if new_url == url or new_url in self.visited_urls:
+                continue
+            time.sleep(0.2)
+            record = self.process_url(new_url, previous.get("kategori", "merkezi_mevzuat"))
+            if record:
+                record["eski_url"] = url
+                self.results.append(record)
+                fresh.add(source_key(new_url))
+            elif new_url in self.fetch_errors:
+                self.fetch_errors[url] = f"yeni adres de alinamadi ({new_url}): {self.fetch_errors[new_url]}"
+
     def keep_previous_records(self) -> None:
         """Bu taramada alinamayan ya da artik bulunamayan eski kayitlari korur.
 
@@ -449,9 +505,11 @@ class AdvancedUniversityCrawler:
         sessizce dusuyordu: 23 Aralik'taki taramada 180 kayit 69'a indi. Artik eski kayit
         "durum": "onceki_kayit" ve nedeniyle birlikte kalir; tarama raporunda listelenir.
         """
-        fresh = {record["url"] for record in self.results}
+        # Eski cdn ve yeni content adresi ayni kimligi tasiyorsa ayni belgedir: eski kayit
+        # tutulmaz, yeni tam metin yerini alir.
+        fresh = {source_key(record["url"]) for record in self.results}
         for url, previous in self.previous_data.items():
-            if url in fresh:
+            if source_key(url) in fresh:
                 continue
             record = dict(previous)
             record["durum"] = "onceki_kayit"
@@ -461,6 +519,7 @@ class AdvancedUniversityCrawler:
             self.kept_records.append(record)
 
     def save(self, keep_missing: bool = True):
+        self.retry_moved_documents()
         if keep_missing:
             self.keep_previous_records()
         records = self.results + self.kept_records

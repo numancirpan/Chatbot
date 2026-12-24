@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 from core.chatbot import LLM_UNAVAILABLE_TEXT, NO_ANSWER_TEXT, SCOPE_CLARIFICATION_TEXT, RAGChatbot, normalize_text  # noqa: E402
 from core import settings  # noqa: E402
+from core.doc_urls import source_key  # noqa: E402
 from core.llm import LLMError, get_provider  # noqa: E402
 from tests.test_retrieval import load_cases  # noqa: E402
 
@@ -159,7 +160,8 @@ def collect_answers(bot, cases: list, partial: Path) -> list:
             "answer": result["cevap"],
             "evidence": bot._format_evidence_text(bot.last_answer_context),
             "flags": deterministic_flags(result["cevap"], allow_english=case["behavior"].endswith("_en")),
-            "source_hit": case.get("source_url") in [s.get("url") for s in result["kaynaklar"]] if case.get("source_url") else None,
+            # Belge kimligiyle karsilastirilir (eski cdn ve yeni content adresi ayni belge; core/doc_urls.py)
+            "source_hit": source_key(case["source_url"]) in [source_key(s.get("url")) for s in result["kaynaklar"]] if case.get("source_url") else None,
             "answer_seconds": round(time.time() - started, 1),
             "bot_model": bot.model_name,
         })
