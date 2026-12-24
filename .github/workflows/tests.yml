@@ -113,7 +113,9 @@ jobs:
           CHATBOT_VECTOR_BACKEND: light
           RETRIEVAL_REPORT_TITLE: "Katman 1 - hafif arama (ONNX int8 + numpy)"
         run: |
-          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
+          RETRIEVAL_REPORT=k1-hafif.md python -m pytest -m models -q || status=$?
+          cat k1-hafif.md | tee -a "$GITHUB_STEP_SUMMARY"
+          exit ${status:-0}
 
       - name: Bellek dokumu (hafif arama)
         if: ${{ !cancelled() }}
@@ -130,7 +132,9 @@ jobs:
           RETRIEVAL_REPORT_TITLE: "Katman 1 - hafif arama, belge fp32 + sorgu int8"
         run: |
           python pipeline/build_vectors.py --passage-model fp32 --check | tee -a "$GITHUB_STEP_SUMMARY"
-          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
+          RETRIEVAL_REPORT=k1-fp32.md python -m pytest -m models -q || status=$?
+          cat k1-fp32.md | tee -a "$GITHUB_STEP_SUMMARY"
+          exit ${status:-0}
 
       - name: Katman 1 - tam mod (reranker acik)
         if: github.event_name == 'push' || inputs.reranker

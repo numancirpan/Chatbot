@@ -90,6 +90,26 @@ def prepare_model(model_dir: str, quantize: bool, fp32_dir: str = "") -> None:
     if os.path.exists(stale):
         os.remove(stale)
     print(f"sikistirildi: {os.path.getsize(source) / 1e6:.0f} MB -> {os.path.getsize(target) / 1e6:.0f} MB")
+    convert_to_ort_format(target)
+
+
+def convert_to_ort_format(onnx_path: str) -> None:
+    """ONNX Runtime'in kendi bicimine (.ort) cevirir: calisirken agirliklar dosya baytlarindan
+    dogrudan okunur ve bellekte ikinci kopya olusmaz. Olmazsa .onnx ile devam edilir."""
+    import subprocess
+
+    command = [sys.executable, "-m", "onnxruntime.tools.convert_onnx_models_to_ort", onnx_path,
+               "--optimization_style", "Fixed"]
+    result = subprocess.run(command, capture_output=True, text=True)
+    ort_path = os.path.splitext(onnx_path)[0] + ".ort"
+    if result.returncode != 0 or not os.path.exists(ort_path):
+        print("ORT bicimine cevrilemedi, .onnx kullanilacak:\n" + result.stdout[-1500:] + result.stderr[-1500:])
+        return
+    # Cevirici yanina yardimci dosyalar da yazar; yalniz .ort gerekli
+    for name in os.listdir(os.path.dirname(onnx_path)):
+        if name.endswith((".config", ".with_runtime_opt.ort")):
+            os.remove(os.path.join(os.path.dirname(onnx_path), name))
+    print(f"ORT bicimi: {os.path.getsize(ort_path) / 1e6:.0f} MB")
 
 
 def load_chunks():

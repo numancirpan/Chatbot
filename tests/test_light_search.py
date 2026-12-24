@@ -102,3 +102,17 @@ def test_arka_uc_secimi(monkeypatch):
     assert chatbot.choose_vector_backend() == "light"
     monkeypatch.setattr(chatbot, "light_files_exist", lambda: False)
     assert chatbot.choose_vector_backend() == "chroma"
+
+
+def test_ort_bicimi_ayni_sonucu_verir(model_dir):
+    from pipeline.build_vectors import convert_to_ort_format
+
+    path, _ = model_dir
+    (path / "model.onnx").rename(path / "model_int8.onnx")
+    convert_to_ort_format(str(path / "model_int8.onnx"))
+    assert (path / "model_int8.ort").exists()
+    from_ort = light_search.OnnxE5Encoder(str(path), model_format="auto")
+    from_onnx = light_search.OnnxE5Encoder(str(path), model_format="onnx")
+    assert from_ort.model_path.endswith(".ort") and from_onnx.model_path.endswith(".onnx")
+    texts = ["staj", "yaz okulu sınav"]
+    assert np.allclose(from_ort.encode(texts, "passage: "), from_onnx.encode(texts, "passage: "), atol=1e-5)

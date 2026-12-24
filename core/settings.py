@@ -105,6 +105,9 @@ VECTOR_BACKEND = _text("CHATBOT_VECTOR_BACKEND", "auto").lower()
 # Optimizasyon: all (varsayilan) | extended | basic | none. Bellek olcumleri tests/memory_profile.py ile.
 ONNX_THREADS = _number("CHATBOT_ONNX_THREADS", 0)
 ONNX_OPTIMIZATION = _text("CHATBOT_ONNX_OPTIMIZATION", "all").lower()
+# auto: ORT bicimi varsa onu kullan (daha az bellek) | onnx: ONNX dosyasini kullan
+ONNX_FORMAT = _text("CHATBOT_ONNX_FORMAT", "auto").lower()
+ONNX_PREPACKING = _flag("CHATBOT_ONNX_PREPACKING", True)
 
 # Aramadan once soruyu LLM ile duzgun Turkceye cevirir (gundelik dil, yazim hatasi). Her soruda +1 LLM cagrisi.
 # Varsayilan kapali: Katman 3 olcumunde etkisi gorulunce acilacak.

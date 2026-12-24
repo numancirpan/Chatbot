@@ -41,14 +41,16 @@ for q in QUERIES:
     bot.hybrid_search(q, k=5)
 elapsed = (time.time() - started) / len(QUERIES)
 steps.append(("5 aramadan sonra", rss()))
+steps.append(("model dosyasi: " + os.path.basename(bot.vector_store.encoder.model_path), 0))
 print(json.dumps({"steps": steps, "ms_per_search": elapsed * 1000}))
 """
 
 CONFIGS = [
-    ("varsayilan", {}),
-    ("1 is parcacigi", {"CHATBOT_ONNX_THREADS": "1"}),
-    ("1 is parcacigi, temel optimizasyon", {"CHATBOT_ONNX_THREADS": "1", "CHATBOT_ONNX_OPTIMIZATION": "basic"}),
-    ("1 is parcacigi, optimizasyon yok", {"CHATBOT_ONNX_THREADS": "1", "CHATBOT_ONNX_OPTIMIZATION": "none"}),
+    ("ONNX dosyasi", {"CHATBOT_ONNX_FORMAT": "onnx"}),
+    ("ONNX, on paketleme kapali", {"CHATBOT_ONNX_FORMAT": "onnx", "CHATBOT_ONNX_PREPACKING": "0"}),
+    ("ORT bicimi", {"CHATBOT_ONNX_FORMAT": "auto"}),
+    ("ORT, on paketleme kapali", {"CHATBOT_ONNX_FORMAT": "auto", "CHATBOT_ONNX_PREPACKING": "0"}),
+    ("ORT, on paketleme kapali, 1 is parcacigi", {"CHATBOT_ONNX_FORMAT": "auto", "CHATBOT_ONNX_PREPACKING": "0", "CHATBOT_ONNX_THREADS": "1"}),
 ]
 
 
@@ -65,8 +67,9 @@ def main() -> None:
     print("### Bellek dokumu (hafif arama, MB)\n")
     print("| adim | " + " | ".join(name for name, _ in results) + " |")
     print("| --- |" + " --- |" * len(results))
-    for index, step in enumerate(step_names):
+    for index, step in enumerate(step_names[:-1]):
         print(f"| {step} | " + " | ".join(f"{r['steps'][index][1]:.0f}" for _, r in results) + " |")
+    print("| model dosyasi | " + " | ".join(r["steps"][-1][0].split(": ")[1] for _, r in results) + " |")
     print("| arama basina sure (ms) | " + " | ".join(f"{r['ms_per_search']:.0f}" for _, r in results) + " |")
 
 

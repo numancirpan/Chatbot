@@ -23,7 +23,8 @@ ONNX_DIR = os.path.join(ROOT_DIR, "models", "e5-onnx")
 VECTOR_DIR = os.path.join(ROOT_DIR, "db", "vectors")
 VECTORS_FILE = "vectors.npy"
 IDS_FILE = "ids.json"
-MODEL_FILES = ("model_int8.onnx", "model.onnx")  # once sikistirilmis olan
+# Once ORT bicimi (bellekte dosya kadar yer tutar), sonra sikistirilmis ONNX, en son tam model.
+MODEL_FILES = ("model_int8.ort", "model_int8.onnx", "model.onnx")
 MAX_LENGTH = 512  # sentence-transformers'in e5-small icin kullandigi uzunluk
 QUERY_PREFIX = "query: "
 PASSAGE_PREFIX = "passage: "
@@ -56,6 +57,8 @@ class OnnxE5Encoder:
         max_length: int = MAX_LENGTH,
         threads: Optional[int] = None,
         optimization: Optional[str] = None,
+        model_format: Optional[str] = None,
+        prepacking: Optional[bool] = None,
     ):
         import onnxruntime as ort
 
@@ -63,6 +66,8 @@ class OnnxE5Encoder:
 
         threads = settings.ONNX_THREADS if threads is None else threads
         optimization = (settings.ONNX_OPTIMIZATION if optimization is None else optimization).lower()
+        model_format = (settings.ONNX_FORMAT if model_format is None else model_format).lower()
+        prepacking = settings.ONNX_PREPACKING if prepacking is None else prepacking
         from tokenizers import Tokenizer
 
         self.tokenizer = Tokenizer.from_file(os.path.join(model_dir, "tokenizer.json"))
@@ -71,10 +76,14 @@ class OnnxE5Encoder:
         pad_id = self.tokenizer.token_to_id(pad_token) or 0
         self.tokenizer.enable_padding(pad_id=pad_id, pad_token=pad_token)
 
-        model_path = next(
-            os.path.join(model_dir, name) for name in MODEL_FILES if os.path.exists(os.path.join(model_dir, name))
-        )
+        candidates = [name for name in MODEL_FILES if os.path.exists(os.path.join(model_dir, name))]
+        if model_format == "onnx":
+            candidates = [name for name in candidates if name.endswith(".onnx")] or candidates
+        model_path = os.path.join(model_dir, candidates[0])
         options = ort.SessionOptions()
+        if not prepacking:
+            # Onceden paketleme agirliklarin hizli bir kopyasini cikarir; kapatmak bellegi azaltir.
+            options.add_session_config_entry("session.disable_prepacking", "1")
         if threads:
             options.intra_op_num_threads = threads
             options.inter_op_num_threads = 1
@@ -87,6 +96,9 @@ class OnnxE5Encoder:
         # Bellek: ara tamponlari tekrar kullanan arena kapali kalirsa uzun bir istekten sonra
         # bellek geri verilir. 1 GB sunucuda tepe degerden cok kalici kullanim onemli.
         options.enable_cpu_mem_arena = False
+        # Not: ORT bicimini Python'dan bayt olarak verip "agirliklari baytlardan oku" ayarini
+        # kullanmak guvenli degil (baglama bayti kopyalayip birakiyor, sonuc bozuluyor); dosya
+        # yolu ile yuklenir.
         self.session = ort.InferenceSession(model_path, options, providers=["CPUExecutionProvider"])
         self.input_names = {item.name for item in self.session.get_inputs()}
         self.model_path = model_path
