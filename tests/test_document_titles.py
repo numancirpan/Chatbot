@@ -51,3 +51,10 @@ def test_turkce_buyuk_kucuk_harf():
         "İşletme Fakültesi Uygulamalı Eğitimler Yönergesi"
     )
     assert turkish_title_case("DUZCE UNIVERSITESI YATAY GECIS ESASLARI") == "Duzce Universitesi Yatay Gecis Esaslari"
+
+
+def test_aramada_universite_on_eki_atilir():
+    from core.retrieval import index_text
+
+    chunk = {"content": "MADDE 20 - Bütünleme sınavı...", "source_title": "Düzce Üniversitesi Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"}
+    assert index_text(chunk).startswith("Lisans Eğitim-Öğretim ve Sınav Yönetmeliği\n")
