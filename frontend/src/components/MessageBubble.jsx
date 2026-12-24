@@ -22,9 +22,8 @@ function isNoAnswerMessage(message) {
 
 function confidenceMeta(source, t) {
   const rawScore = Number(source.guven_skoru ?? source.confidence ?? source.score);
-  if (!Number.isFinite(rawScore)) {
-    return { label: t("confidence.none"), tone: "neutral" };
-  }
+  // Sunucu güven puanı göndermiyor; puan yoksa rozet hiç gösterilmez ("Güven bilgisi yok" yazmaz).
+  if (!Number.isFinite(rawScore)) return null;
 
   if (rawScore >= 75) return { label: t("confidence.high"), tone: "high" };
   if (rawScore >= 45) return { label: t("confidence.medium"), tone: "medium" };
@@ -70,9 +69,9 @@ function SourceList({ sources }) {
                 <span className="source-badge">{t("sources.badge")}</span>
                 <span className="source-title">{label}</span>
                 <span className="source-meta">{meta}</span>
-                <span className={`source-confidence ${confidence.tone}`}>
-                  {confidence.label}
-                </span>
+                {confidence ? (
+                  <span className={`source-confidence ${confidence.tone}`}>{confidence.label}</span>
+                ) : null}
                 {source.url?.startsWith("http") ? <span className="source-open">{t("sources.open")}</span> : null}
               </>
             );
