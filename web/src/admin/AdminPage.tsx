@@ -67,9 +67,10 @@ function Login({ expired, onLogin }: { expired: boolean; onLogin: () => void }) 
   );
 }
 
-function Figure({ label, children, wide = false }: { label: string; children: ReactNode; wide?: boolean }) {
+/** wide: iki sütun kaplar; "mobile" yalnızca dar ekranda, satırda boş hücre kalmasın diye. */
+function Figure({ label, children, wide }: { label: string; children: ReactNode; wide?: "always" | "mobile" }) {
   return (
-    <div className={cn("bg-card px-4 py-3", wide && "col-span-2")}>
+    <div className={cn("bg-card px-4 py-3", wide && "col-span-2", wide === "mobile" && "md:col-span-1")}>
       <dt className="text-sm text-muted-foreground">{label}</dt>
       <dd className="font-semibold break-words">{children}</dd>
     </div>
@@ -85,10 +86,12 @@ function Overview({ stats }: { stats: Stats }) {
   return (
     <div className="space-y-4">
       <dl className={cn(grid, "md:grid-cols-5")}>
-        <Figure label={t("admin.total")}>{number(stats.feedback.total)}</Figure>
+        <Figure label={t("admin.total")} wide="mobile">
+          {number(stats.feedback.total)}
+        </Figure>
         <Figure label={t("admin.up")}>{number(stats.feedback.up)}</Figure>
         <Figure label={t("admin.down")}>{number(stats.feedback.down)}</Figure>
-        <Figure label={t("admin.month")} wide>
+        <Figure label={t("admin.month")} wide="always">
           {t("admin.monthValue", month)}
         </Figure>
       </dl>
@@ -96,10 +99,10 @@ function Overview({ stats }: { stats: Stats }) {
         <dl className={cn(grid, "md:grid-cols-5")}>
           <Figure label={t("admin.documents")}>{number(stats.data.documents)}</Figure>
           <Figure label={t("admin.chunks")}>{number(stats.data.chunks)}</Figure>
-          <Figure label={t("admin.crawled")}>
+          <Figure label={t("admin.crawled")} wide="mobile">
             {Number.isNaN(crawled.getTime()) ? "–" : crawled.toLocaleDateString(language, { dateStyle: "medium" })}
           </Figure>
-          <Figure label={t("admin.model")} wide>
+          <Figure label={t("admin.model")} wide="always">
             {stats.model || "–"}
           </Figure>
         </dl>
