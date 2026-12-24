@@ -46,11 +46,12 @@ def hit_rates(bot, cases, k=K):
             for q in questions:
                 bot.clear_memory()
                 # alt_urls: noise_audit --apply ile silinen kopyalarin URL'leri
-                urls = [source_key(u) for r in bot.hybrid_search(q, k=k)[:k] for u in [r.get("source_url"), *r.get("alt_urls", [])] if u]
+                results = bot.hybrid_search(q, k=k)[:k]
+                urls = [source_key(u) for r in results for u in [r.get("source_url"), *r.get("alt_urls", [])] if u]
                 ok = source_key(case["source_url"]) in urls
                 hits[kind].append(ok)
                 if not ok:
-                    misses.append((case["id"], kind, q))
+                    misses.append((case["id"], kind, q, [str(r.get("source_title", ""))[:60] for r in results[:3]]))
     rate = {kind: sum(v) / len(v) for kind, v in hits.items()}
     return rate, misses, {kind: len(v) for kind, v in hits.items()}
 
@@ -80,6 +81,12 @@ def _write_report(result, minimum):
         f"Kacirilan: {len(misses)}",
         "",
     ]
+    query_misses = [m for m in misses if m[1] == "query"]
+    if query_misses:
+        # Yalniz teshis: hangi ana soru kacti ve yerine ilk uc sirada hangi belgeler geldi.
+        lines += ["<details><summary>Kacirilan ana sorular</summary>", "", "| id | ilk 3 sonuc |", "| --- | --- |"]
+        lines += [f"| {m[0]} | {' / '.join(t.replace('|', ' ') for t in m[3])} |" for m in query_misses]
+        lines += ["", "</details>", ""]
     with open(path, "a", encoding="utf-8") as handle:
         handle.write("\n".join(lines))
 
