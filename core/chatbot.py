@@ -11,7 +11,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from core import settings
 from core.doc_urls import current_document_url, source_key
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
-from core.llm import LLMError, get_provider
+from core.llm import LLMError, get_provider, strip_code_fence
 
 # Fonksiyonlar ve sabitler konu konu ayri modullerde. Eski kod ve betikler
 # `from core.chatbot import ...` ile kullanmaya devam edebilsin diye hepsi buradan da disari veriliyor.
@@ -750,7 +750,7 @@ KANITLAR:
             visible = reader.feed(chunk)
             if visible:
                 on_event("token", visible)
-        return "".join(parts)
+        return strip_code_fence("".join(parts))
 
     def chat(self, query: str, on_event: Optional[EventCallback] = None) -> Dict:
         """Soruyu cevaplar. on_event verilirse ara adimlar (durum, kanitlar, cevap parcalari) bildirilir."""

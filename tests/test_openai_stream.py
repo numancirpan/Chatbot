@@ -1,0 +1,131 @@
+"""OpenAI uyumlu akis (Gemini): gercek bir yerel HTTP sunucusuna karsi, ag disina cikmadan."""
+
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
+
+from core import llm
+from core.llm import LLMError
+
+ANSWER = json.dumps({"alinti": ["Üst sınır 24 AKTS'dir. [Kaynak 1]"], "cevap": "Üst sınır 24 AKTS'dir. [Kaynak 1]"}, ensure_ascii=False)
+PIECES = [ANSWER[i : i + 9] for i in range(0, len(ANSWER), 9)]
+
+
+def event(piece=None, finish=None):
+    choice = {"index": 0, "delta": {"content": piece} if piece else {}, "finish_reason": finish}
+    return b"data: " + json.dumps({"choices": [choice]}, ensure_ascii=False).encode() + b"\n\n"
+
+
+@pytest.fixture
+def server(monkeypatch):
+    """Siradaki senaryoyu oynatir: (durum kodu, govde parcalari). threading.Event parcasi beklenir."""
+    script, requests_seen = [], []
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def do_POST(self):
+            requests_seen.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            status, parts = script.pop(0)
+            self.send_response(status)
+            self.send_header("Transfer-Encoding", "chunked")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            for part in parts:
+                if isinstance(part, threading.Event):
+                    part.wait(5)
+                    continue
+                self.wfile.write(f"{len(part):x}\r\n".encode() + part + b"\r\n")
+                self.wfile.flush()
+            self.wfile.write(b"0\r\n\r\n")
+
+        def log_message(self, *args):
+            pass
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    monkeypatch.setattr(llm.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(llm.settings, "LLM_MAX_RETRIES", 1)
+    provider = llm.OpenAICompatibleProvider(f"http://127.0.0.1:{httpd.server_port}/v1", "k")
+    yield provider, script, requests_seen
+    httpd.shutdown()
+    httpd.server_close()
+
+
+GOOD = [*[event(p) for p in PIECES], event(finish="stop"), b"data: [DONE]\n\n"]
+
+
+def test_parcalar_akis_bitmeden_gelir(server):
+    provider, script, seen = server
+    rest = threading.Event()
+    script.append((200, [GOOD[0], rest, *GOOD[1:]]))
+    stream = provider.stream_json("m", "istem", {"type": "object"})
+    assert next(stream) == PIECES[0]  # sunucu kalanini henuz gondermedi
+    rest.set()
+    assert PIECES[0] + "".join(stream) == ANSWER
+    assert seen[0]["stream"] is True and seen[0]["response_format"]["type"] == "json_schema"
+
+
+def test_ilk_parcadan_once_kota_yeniden_denenir(server):
+    provider, script, seen = server
+    script.extend([(429, [b"{}"]), (200, GOOD)])
+    assert "".join(provider.stream_json("m", "istem", {})) == ANSWER
+    assert len(seen) == 2
+
+
+def test_kota_surerse_neden_kota(server):
+    provider, script, _ = server
+    script.extend([(429, [b"{}"]), (429, [b"{}"])])
+    with pytest.raises(LLMError, match="HTTP 429") as caught:
+        list(provider.stream_json("m", "istem", {}))
+    assert caught.value.quota is True
+
+
+def test_yarida_kopan_akis_bastan_baslamaz(server):
+    provider, script, seen = server
+    script.append((200, GOOD[:3]))
+    received = []
+    with pytest.raises(LLMError, match="yarida"):
+        for piece in provider.stream_json("m", "istem", {}):
+            received.append(piece)
+    assert received == PIECES[:3] and len(seen) == 1
+
+
+def test_akis_icinde_gelen_kota_hatasi(server):
+    provider, script, _ = server
+    script.append((200, [b'data: [{"error": {"code": 429, "message": "quota"}}]\n\n']))
+    with pytest.raises(LLMError) as caught:
+        list(provider.stream_json("m", "istem", {}))
+    assert caught.value.quota is True
+
+
+def test_akis_desteklenmiyorsa_tek_parca(server):
+    provider, script, seen = server
+    script.extend([(400, [b"{}"]), (200, [json.dumps({"choices": [{"message": {"content": ANSWER}}]}).encode()])])
+    assert list(provider.stream_json("m", "istem", {})) == [ANSWER]
+    assert "stream" not in seen[1]
+
+
+def test_yetki_hatasi_yeniden_denenmez(server):
+    provider, script, seen = server
+    script.append((401, [b"{}"]))
+    with pytest.raises(LLMError):
+        list(provider.stream_json("m", "istem", {}))
+    assert len(seen) == 1
+
+
+def test_sohbet_akisi_ve_son_cevap_ayni(server, no_models, monkeypatch):
+    import core.chatbot as chatbot
+
+    provider, script, _ = server
+    fenced = [event("```json\n"), *GOOD[:-2], event("\n```", "stop"), GOOD[-1]]
+    script.append((200, fenced))
+    monkeypatch.setattr(chatbot, "get_provider", lambda: provider)
+    events = []
+    result = chatbot.RAGChatbot().chat("Yaz okulunda en fazla kaç AKTS alınabilir?", on_event=lambda k, d: events.append((k, d)))
+    tokens = [data for kind, data in events if kind == "token"]
+    assert len(tokens) > 1 and "".join(tokens) == "Üst sınır 24 AKTS'dir. [Kaynak 1]"
+    assert "Üst sınır 24 AKTS'dir." in result["cevap"] and result["kaynaklar"]

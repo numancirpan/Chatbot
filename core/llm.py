@@ -158,6 +158,16 @@ class OllamaProvider(LLMProvider):
             pass
 
 
+def strip_code_fence(text: str) -> str:
+    """Bazi servisler JSON'u ```json ... ``` icine koyabiliyor; cevabin kendisini birakir."""
+    stripped = text.strip()
+    if stripped.startswith("```"):
+        stripped = stripped.split("\n", 1)[1] if "\n" in stripped else ""
+        if stripped.rstrip().endswith("```"):
+            stripped = stripped.rstrip()[:-3]
+    return stripped.strip()
+
+
 class OpenAICompatibleProvider(LLMProvider):
     """OpenAI'nin `/chat/completions` bicimini konusan herhangi bir servis."""
 
@@ -190,16 +200,7 @@ class OpenAICompatibleProvider(LLMProvider):
         return max(0.0, min(wait, self.MAX_WAIT_SECONDS))
 
     @staticmethod
-    def _strip_code_fence(text: str) -> str:
-        """Bazi servisler JSON'u ```json ... ``` icine koyabiliyor; cevabin kendisini birakir."""
-        stripped = text.strip()
-        if stripped.startswith("```"):
-            stripped = stripped.split("\n", 1)[1] if "\n" in stripped else ""
-            if stripped.rstrip().endswith("```"):
-                stripped = stripped.rstrip()[:-3]
-        return stripped.strip()
-
-    def generate_json(self, model, prompt, schema, *, options=None, timeout=None, chat=False) -> str:
+    def _payload(model, prompt, schema, options) -> Dict[str, Any]:
         options = options or {}
         payload: Dict[str, Any] = {
             "model": model,
@@ -212,7 +213,10 @@ class OpenAICompatibleProvider(LLMProvider):
         }
         if options.get("stop"):
             payload["stop"] = options["stop"]
+        return payload
 
+    def generate_json(self, model, prompt, schema, *, options=None, timeout=None, chat=False) -> str:
+        payload = self._payload(model, prompt, schema, options)
         url = f"{self.base_url}/chat/completions"
         attempts = max(0, settings.LLM_MAX_RETRIES) + 1
         last_error = "bilinmeyen hata"
@@ -242,10 +246,83 @@ class OpenAICompatibleProvider(LLMProvider):
                         raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}): {exc}") from exc
                     if not isinstance(content, str):
                         raise LLMError(f"LLM servisi cevabinda metin yok ({self.base_url})")
-                    return self._strip_code_fence(content)
+                    return strip_code_fence(content)
             if attempt < attempts - 1:
                 time.sleep(self._wait_seconds(attempt, response))
         raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}", quota=quota)
+
+    def stream_json(self, model, prompt, schema, *, options=None, timeout=None) -> Iterator[str]:
+        """Cevabi yazildikca verir (Server-Sent Events: "data: {...}" satirlari, sonda "data: [DONE]").
+
+        Yeniden deneme yalniz ilk parcadan ONCE yapilir: ekrana yazi gittikten sonra bastan baslamak
+        ayni cumleyi iki kez gosterirdi. Akis yarida koparsa LLMError; cagiran kod kesinti cevabini verir.
+        Servis akisli istegi tanimazsa (HTTP 400) cevap eski yoldan, tek parca alinir.
+        """
+        payload = {**self._payload(model, prompt, schema, options), "stream": True}
+        # Sikistirilmis akista parcalar tamponda bekleyebilir; duz metin istenir.
+        headers = {**self._headers(), "Accept-Encoding": "identity"}
+        attempts = max(0, settings.LLM_MAX_RETRIES) + 1
+        last_error = "bilinmeyen hata"
+        quota = False
+        for attempt in range(attempts):
+            response = None
+            started = False
+            try:
+                with requests.post(
+                    f"{self.base_url}/chat/completions",
+                    json=payload,
+                    headers=headers,
+                    timeout=timeout or settings.LLM_TIMEOUT_SECONDS,
+                    stream=True,
+                ) as response:
+                    status = response.status_code
+                    quota = status == 429
+                    if status in self.RETRY_STATUSES:
+                        last_error = "kota ya da hiz siniri doldu (HTTP 429)" if quota else f"sunucu hatasi (HTTP {status})"
+                    elif status == 400:
+                        break
+                    else:
+                        response.raise_for_status()
+                        for piece in self._stream_pieces(response):
+                            started = True
+                            yield piece
+                        if not started:
+                            raise LLMError(f"LLM servisi akisinda metin yok ({self.base_url})")
+                        return
+            except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError) as exc:
+                if started:
+                    raise LLMError(f"LLM servisi akisi yarida kesildi ({self.base_url}): {exc}") from exc
+                last_error = f"baglanti/zaman asimi: {exc}"
+                quota = False
+            except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+                raise LLMError(f"LLM servisi akis istegi basarisiz ({self.base_url}): {exc}") from exc
+            if attempt < attempts - 1:
+                time.sleep(self._wait_seconds(attempt, response))
+        else:
+            raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}", quota=quota)
+        yield self.generate_json(model, prompt, schema, options=options, timeout=timeout)
+
+    def _stream_pieces(self, response) -> Iterator[str]:
+        finished = False
+        for line in response.iter_lines():
+            if not line.startswith(b"data:"):
+                continue
+            data = line[len(b"data:"):].strip()
+            if data == b"[DONE]":
+                return
+            event = json.loads(data)
+            if isinstance(event, list):  # Gemini hatayi liste icinde gonderebiliyor
+                event = event[0]
+            if event.get("error"):
+                error = event["error"]
+                raise LLMError(f"LLM servisi akis hatasi: {error}", quota=isinstance(error, dict) and error.get("code") == 429)
+            for choice in event.get("choices") or []:
+                piece = (choice.get("delta") or {}).get("content")
+                if piece:
+                    yield piece
+                finished = finished or bool(choice.get("finish_reason"))
+        if not finished:
+            raise requests.exceptions.ChunkedEncodingError("akis bitis isareti gelmeden kapandi")
 
     def list_models(self) -> List[str]:
         try:
