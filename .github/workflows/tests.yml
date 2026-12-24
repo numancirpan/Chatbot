@@ -88,6 +88,7 @@ jobs:
       - name: Katman 1 - hizli mod (reranker kapali)
         env:
           CHATBOT_ENABLE_RERANKER: "0"
+          CHATBOT_VECTOR_BACKEND: chroma
           RETRIEVAL_REPORT_TITLE: "Katman 1 - hizli mod (reranker kapali)"
         run: |
           RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
@@ -96,12 +97,29 @@ jobs:
       - name: Arama ornekleri (hizli mod)
         env:
           CHATBOT_ENABLE_RERANKER: "0"
+          CHATBOT_VECTOR_BACKEND: chroma
         run: python tests/probe_retrieval.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Sunucudaki yol: torch'suz, ONNX int8 sorgu gommesi + numpy belge vektorleri.
+      # --check: ONNX vektorlerinin sentence-transformers ile benzerligini ozete yazar.
+      - name: Hafif arama dosyalari (ONNX int8 + numpy)
+        run: |
+          python pipeline/build_vectors.py --check | tee build-vectors.txt
+          { echo '### Hafif arama dosyalari'; echo '```'; cat build-vectors.txt; du -sh models/e5-onnx db/vectors; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Katman 1 - hafif arama (sunucudaki yol)
+        env:
+          CHATBOT_ENABLE_RERANKER: "0"
+          CHATBOT_VECTOR_BACKEND: light
+          RETRIEVAL_REPORT_TITLE: "Katman 1 - hafif arama (ONNX int8 + numpy)"
+        run: |
+          RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
 
       - name: Katman 1 - tam mod (reranker acik)
         if: github.event_name == 'push' || inputs.reranker
         env:
           CHATBOT_ENABLE_RERANKER: "1"
+          CHATBOT_VECTOR_BACKEND: chroma
           RETRIEVAL_REPORT_TITLE: "Katman 1 - tam mod (reranker acik)"
         run: |
           RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q

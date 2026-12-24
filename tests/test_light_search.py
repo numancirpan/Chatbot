@@ -1,0 +1,104 @@
+"""Hafif arama (core/light_search.py): kucuk bir sahte ONNX modeli ve sozlukle dener.
+
+Gercek e5 modeli burada indirilmez; GitHub Actions'taki K1 adimi gercek modelle olcer.
+"""
+
+import json
+
+import numpy as np
+import pytest
+
+onnx = pytest.importorskip("onnx")
+pytest.importorskip("onnxruntime")
+tokenizers = pytest.importorskip("tokenizers")
+
+from core import light_search  # noqa: E402
+
+VOCAB = {"<pad>": 0, "[UNK]": 1, "query:": 2, "passage:": 3, "staj": 4, "yaz": 5, "okulu": 6, "sınav": 7}
+DIM = 4
+
+
+@pytest.fixture()
+def model_dir(tmp_path):
+    from onnx import TensorProto, helper, numpy_helper
+    from tokenizers import Tokenizer, models, pre_tokenizers
+
+    rng = np.random.default_rng(0)
+    table = rng.normal(size=(len(VOCAB), DIM)).astype(np.float32)
+    graph = helper.make_graph(
+        [helper.make_node("Gather", ["table", "input_ids"], ["last_hidden_state"], axis=0)],
+        "tiny-e5",
+        [
+            helper.make_tensor_value_info("input_ids", TensorProto.INT64, ["b", "t"]),
+            helper.make_tensor_value_info("attention_mask", TensorProto.INT64, ["b", "t"]),
+        ],
+        [helper.make_tensor_value_info("last_hidden_state", TensorProto.FLOAT, ["b", "t", DIM])],
+        initializer=[numpy_helper.from_array(table, "table")],
+    )
+    model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", 13)])
+    model.ir_version = 8
+    onnx.save(model, tmp_path / "model.onnx")
+
+    tokenizer = Tokenizer(models.WordLevel(VOCAB, unk_token="[UNK]"))
+    tokenizer.pre_tokenizer = pre_tokenizers.WhitespaceSplit()
+    tokenizer.save(str(tmp_path / "tokenizer.json"))
+    return tmp_path, table
+
+
+def _expected(table, words):
+    vec = table[[VOCAB[w] for w in words]].mean(axis=0)
+    return vec / np.linalg.norm(vec)
+
+
+def test_ortalama_havuzlama_ve_normalize(model_dir):
+    path, table = model_dir
+    encoder = light_search.OnnxE5Encoder(str(path))
+    got = encoder.encode(["staj", "yaz okulu sınav"], prefix="passage: ")
+    # Kisa metin dolgu (pad) aldi; dolgu ortalamaya katilmamali
+    assert np.allclose(got[0], _expected(table, ["passage:", "staj"]), atol=1e-5)
+    assert np.allclose(got[1], _expected(table, ["passage:", "yaz", "okulu", "sınav"]), atol=1e-5)
+    assert np.allclose(np.linalg.norm(got, axis=1), 1.0, atol=1e-5)
+
+
+def test_sorgu_oneki(model_dir):
+    path, table = model_dir
+    encoder = light_search.OnnxE5Encoder(str(path))
+    assert np.allclose(encoder.encode_query("staj"), _expected(table, ["query:", "staj"]), atol=1e-5)
+
+
+def test_numpy_arama_en_yakini_once_verir(model_dir, tmp_path_factory):
+    path, _ = model_dir
+    encoder = light_search.OnnxE5Encoder(str(path))
+    texts = ["staj", "yaz okulu", "sınav"]
+    vector_dir = tmp_path_factory.mktemp("vectors")
+    np.save(vector_dir / light_search.VECTORS_FILE, encoder.encode(texts, prefix="passage: "))
+    (vector_dir / light_search.IDS_FILE).write_text(json.dumps(["c-staj", "c-yaz", "c-sinav"]))
+
+    store = light_search.NumpyVectorStore(encoder=encoder, vector_dir=str(vector_dir))
+    assert len(store) == 3
+    docs = store.similarity_search("yaz okulu", k=2)
+    assert docs[0].metadata["chunk_id"] == "c-yaz"
+    assert len(docs) == 2 and docs[0].score >= docs[1].score
+    assert len(store.similarity_search("staj", k=10)) == 3  # k parca sayisindan buyukse hepsi
+
+
+def test_dosya_kontrolu_ve_sayim(model_dir, tmp_path_factory):
+    path, _ = model_dir
+    vector_dir = tmp_path_factory.mktemp("bos")
+    assert not light_search.light_files_exist(str(path), str(vector_dir))
+    np.save(vector_dir / light_search.VECTORS_FILE, np.zeros((2, DIM), dtype=np.float32))
+    (vector_dir / light_search.IDS_FILE).write_text(json.dumps(["a", "b"]))
+    assert light_search.light_files_exist(str(path), str(vector_dir))
+    assert light_search.read_vector_count(str(vector_dir)) == 2
+
+
+def test_arka_uc_secimi(monkeypatch):
+    from core import chatbot, settings
+
+    monkeypatch.setattr(settings, "VECTOR_BACKEND", "chroma")
+    assert chatbot.choose_vector_backend() == "chroma"
+    monkeypatch.setattr(settings, "VECTOR_BACKEND", "auto")
+    monkeypatch.setattr(chatbot, "light_files_exist", lambda: True)
+    assert chatbot.choose_vector_backend() == "light"
+    monkeypatch.setattr(chatbot, "light_files_exist", lambda: False)
+    assert chatbot.choose_vector_backend() == "chroma"

@@ -1,0 +1,138 @@
+"""Torch'suz vektor arama: sorgu gommesi ONNX (int8) ile, belge vektorleri numpy dosyasindan.
+
+Neden: 1 GB RAM'li Oracle sunucusunda api konteyneri torch + sentence-transformers + ChromaDB
+ile ~780 MB tutuyordu. Ayni e5 modeli ONNX'e cevrilip int8'e sikistirilinca ve belge vektorleri
+imaj olusturulurken bir kez hesaplanip numpy dosyasina yazilinca torch ve ChromaDB'ye gerek
+kalmiyor. Arama ayni: e5 "query:"/"passage:" onekleri, ortalama havuzlama, normalize, kosinus.
+
+Dosyalar (imaj olusturulurken `python pipeline/build_vectors.py` uretir, repoda tutulmaz):
+  models/e5-onnx/model_int8.onnx, models/e5-onnx/tokenizer.json
+  db/vectors/vectors.npy (float32, satir basina bir parca), db/vectors/ids.json (chunk_id listesi)
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from typing import Dict, List, Optional, Sequence
+
+import numpy as np
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ONNX_DIR = os.path.join(ROOT_DIR, "models", "e5-onnx")
+VECTOR_DIR = os.path.join(ROOT_DIR, "db", "vectors")
+VECTORS_FILE = "vectors.npy"
+IDS_FILE = "ids.json"
+MODEL_FILES = ("model_int8.onnx", "model.onnx")  # once sikistirilmis olan
+MAX_LENGTH = 512  # sentence-transformers'in e5-small icin kullandigi uzunluk
+QUERY_PREFIX = "query: "
+PASSAGE_PREFIX = "passage: "
+
+
+def light_files_exist(model_dir: str = ONNX_DIR, vector_dir: str = VECTOR_DIR) -> bool:
+    has_model = any(os.path.exists(os.path.join(model_dir, name)) for name in MODEL_FILES)
+    return (
+        has_model
+        and os.path.exists(os.path.join(model_dir, "tokenizer.json"))
+        and os.path.exists(os.path.join(vector_dir, VECTORS_FILE))
+        and os.path.exists(os.path.join(vector_dir, IDS_FILE))
+    )
+
+
+def read_vector_count(vector_dir: str = VECTOR_DIR) -> int:
+    try:
+        with open(os.path.join(vector_dir, IDS_FILE), "r", encoding="utf-8") as f:
+            return len(json.load(f))
+    except Exception:
+        return 0
+
+
+class OnnxE5Encoder:
+    """e5 modelini ONNX Runtime ile calistirir; sentence-transformers'in yaptigini taklit eder."""
+
+    def __init__(self, model_dir: str = ONNX_DIR, max_length: int = MAX_LENGTH, threads: int = 0):
+        import onnxruntime as ort
+        from tokenizers import Tokenizer
+
+        self.tokenizer = Tokenizer.from_file(os.path.join(model_dir, "tokenizer.json"))
+        self.tokenizer.enable_truncation(max_length=max_length)
+        pad_token = "<pad>" if self.tokenizer.token_to_id("<pad>") is not None else "[PAD]"
+        pad_id = self.tokenizer.token_to_id(pad_token) or 0
+        self.tokenizer.enable_padding(pad_id=pad_id, pad_token=pad_token)
+
+        model_path = next(
+            os.path.join(model_dir, name) for name in MODEL_FILES if os.path.exists(os.path.join(model_dir, name))
+        )
+        options = ort.SessionOptions()
+        if threads:
+            options.intra_op_num_threads = threads
+        # Bellek: ara tamponlari tekrar kullanan arena kapali kalirsa uzun bir istekten sonra
+        # bellek geri verilir. 1 GB sunucuda tepe degerden cok kalici kullanim onemli.
+        options.enable_cpu_mem_arena = False
+        self.session = ort.InferenceSession(model_path, options, providers=["CPUExecutionProvider"])
+        self.input_names = {item.name for item in self.session.get_inputs()}
+        self.model_path = model_path
+
+    def encode(self, texts: Sequence[str], prefix: str = "", batch_size: int = 16) -> np.ndarray:
+        if not texts:
+            return np.zeros((0, 0), dtype=np.float32)
+        parts = []
+        for start in range(0, len(texts), batch_size):
+            batch = [f"{prefix}{text}" for text in texts[start : start + batch_size]]
+            encodings = self.tokenizer.encode_batch(batch)
+            input_ids = np.array([item.ids for item in encodings], dtype=np.int64)
+            attention_mask = np.array([item.attention_mask for item in encodings], dtype=np.int64)
+            feeds = {"input_ids": input_ids, "attention_mask": attention_mask}
+            if "token_type_ids" in self.input_names:
+                feeds["token_type_ids"] = np.zeros_like(input_ids)
+            hidden = self.session.run(None, feeds)[0]  # (batch, tokens, boyut)
+            mask = attention_mask[..., None].astype(np.float32)
+            pooled = (hidden * mask).sum(axis=1) / np.clip(mask.sum(axis=1), 1e-9, None)
+            norms = np.linalg.norm(pooled, axis=1, keepdims=True)
+            parts.append((pooled / np.clip(norms, 1e-12, None)).astype(np.float32))
+        return np.vstack(parts)
+
+    def encode_query(self, query: str) -> np.ndarray:
+        return self.encode([query], prefix=QUERY_PREFIX)[0]
+
+
+class _Doc:
+    """hybrid_search LangChain Document bekledigi icin yalniz metadata tasiyan kucuk nesne."""
+
+    __slots__ = ("metadata", "score")
+
+    def __init__(self, chunk_id: str, score: float):
+        self.metadata: Dict[str, str] = {"chunk_id": chunk_id}
+        self.score = score
+
+
+class NumpyVectorStore:
+    """ChromaDB'nin `similarity_search(query, k)` arayuzunu numpy ile saglar."""
+
+    def __init__(
+        self,
+        encoder: Optional[OnnxE5Encoder] = None,
+        vector_dir: str = VECTOR_DIR,
+        model_dir: str = ONNX_DIR,
+    ):
+        with open(os.path.join(vector_dir, IDS_FILE), "r", encoding="utf-8") as f:
+            self.ids: List[str] = json.load(f)
+        self.vectors = np.load(os.path.join(vector_dir, VECTORS_FILE)).astype(np.float32, copy=False)
+        if len(self.ids) != len(self.vectors):
+            raise ValueError(f"vektor sayisi ({len(self.vectors)}) ile kimlik sayisi ({len(self.ids)}) farkli")
+        self.encoder = encoder or OnnxE5Encoder(model_dir)
+
+    def __len__(self) -> int:
+        return len(self.ids)
+
+    def search_vector(self, query_vector: np.ndarray, k: int) -> List[_Doc]:
+        if not len(self.ids):
+            return []
+        scores = self.vectors @ query_vector.astype(np.float32)
+        k = min(k, len(scores))
+        top = np.argpartition(-scores, k - 1)[:k]
+        top = top[np.argsort(-scores[top])]
+        return [_Doc(self.ids[i], float(scores[i])) for i in top]
+
+    def similarity_search(self, query: str, k: int = 4) -> List[_Doc]:
+        return self.search_vector(self.encoder.encode_query(query), k)
