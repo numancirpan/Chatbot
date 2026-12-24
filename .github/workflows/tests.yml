@@ -115,6 +115,9 @@ jobs:
         run: |
           RETRIEVAL_REPORT="$GITHUB_STEP_SUMMARY" python -m pytest -m models -q
 
+      - name: Bellek dokumu (hafif arama)
+        run: python tests/memory_profile.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Katman 1 - tam mod (reranker acik)
         if: github.event_name == 'push' || inputs.reranker
         env:

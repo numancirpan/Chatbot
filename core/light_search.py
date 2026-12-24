@@ -50,8 +50,19 @@ def read_vector_count(vector_dir: str = VECTOR_DIR) -> int:
 class OnnxE5Encoder:
     """e5 modelini ONNX Runtime ile calistirir; sentence-transformers'in yaptigini taklit eder."""
 
-    def __init__(self, model_dir: str = ONNX_DIR, max_length: int = MAX_LENGTH, threads: int = 0):
+    def __init__(
+        self,
+        model_dir: str = ONNX_DIR,
+        max_length: int = MAX_LENGTH,
+        threads: Optional[int] = None,
+        optimization: Optional[str] = None,
+    ):
         import onnxruntime as ort
+
+        from core import settings
+
+        threads = settings.ONNX_THREADS if threads is None else threads
+        optimization = (settings.ONNX_OPTIMIZATION if optimization is None else optimization).lower()
         from tokenizers import Tokenizer
 
         self.tokenizer = Tokenizer.from_file(os.path.join(model_dir, "tokenizer.json"))
@@ -66,6 +77,13 @@ class OnnxE5Encoder:
         options = ort.SessionOptions()
         if threads:
             options.intra_op_num_threads = threads
+            options.inter_op_num_threads = 1
+        levels = {
+            "none": ort.GraphOptimizationLevel.ORT_DISABLE_ALL,
+            "basic": ort.GraphOptimizationLevel.ORT_ENABLE_BASIC,
+            "extended": ort.GraphOptimizationLevel.ORT_ENABLE_EXTENDED,
+        }
+        options.graph_optimization_level = levels.get(optimization, ort.GraphOptimizationLevel.ORT_ENABLE_ALL)
         # Bellek: ara tamponlari tekrar kullanan arena kapali kalirsa uzun bir istekten sonra
         # bellek geri verilir. 1 GB sunucuda tepe degerden cok kalici kullanim onemli.
         options.enable_cpu_mem_arena = False
