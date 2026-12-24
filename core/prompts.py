@@ -25,9 +25,73 @@ SCOPE_CLARIFICATION_TEXT = (
 )
 
 
+# Arayuz Ingilizce secildiyse (ya da soru Ingilizceyse) cevap ve sabit metinler Ingilizce olur.
+# Belgeler Turkce kalir: arama Turkce belgelerde yapilir, belge basliklari cevrilmez.
+NO_ANSWER_TEXT_EN = (
+    "I could not find this information in the official documents. "
+    "Please contact the Student Affairs Office."
+)
+
+ANSWER_TEXTS = {
+    "tr": {
+        "greeting": "Sayın öğrencimiz,",
+        "no_answer": NO_ANSWER_TEXT,
+        "scope": SCOPE_CLARIFICATION_TEXT,
+        "scope_not_found": (
+            "Belirttiğiniz bölüm veya program için açık ve doğrudan bir resmi dayanak bulamadım. "
+            "Yanlış yönlendirmemek için kesin bir cevap veremiyorum."
+        ),
+        "llm_unavailable": LLM_UNAVAILABLE_TEXT,
+        "sources_label": "Dayanak",
+        "status_search": "Resmi kaynaklarda aranıyor",
+        "status_write": "Cevap yazılıyor",
+    },
+    "en": {
+        "greeting": "Dear student,",
+        "no_answer": NO_ANSWER_TEXT_EN,
+        "scope": (
+            "This information may differ by department or faculty. "
+            "Please ask again and mention your department or program."
+        ),
+        "scope_not_found": (
+            "I could not find a clear official source for the department or program you mentioned. "
+            "To avoid misleading you, I cannot give a definite answer."
+        ),
+        "llm_unavailable": (
+            "The language model that writes answers cannot be reached right now. "
+            "The official sources most relevant to your question are listed below."
+        ),
+        "sources_label": "Sources",
+        "status_search": "Searching the official sources",
+        "status_write": "Writing the answer",
+    },
+}
+
+ENGLISH_HINT_WORDS = {
+    "the", "what", "how", "when", "where", "which", "who", "why", "is", "are", "can", "could",
+    "do", "does", "did", "my", "i", "for", "of", "to", "and", "in", "should", "will", "there", "much", "many",
+}
+
+
+def normalize_language(language: Optional[str]) -> str:
+    return "en" if str(language or "").strip().lower().startswith("en") else "tr"
+
+
+def looks_english(query: str) -> bool:
+    """Arayuz dili verilmediginde: soru Ingilizce mi? Turkce harf yoksa ve en az iki Ingilizce
+    ishlev kelimesi varsa evet ("Is the internship mandatory?"). "staj kac gun" gibi
+    Turkce harfsiz Turkce sorular bu kelimeleri tasimaz."""
+    text = str(query or "")
+    if re.search(r"[çğıöşüÇĞİÖŞÜ]", text):
+        return False
+    words = re.findall(r"[a-z]+", text.lower())
+    return sum(1 for word in words if word in ENGLISH_HINT_WORDS) >= 2
+
+
 FALLBACK_PATTERNS = [
     "Bu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz.",
     "Bu konuda resmi belgelerde bilgiye ulasilamadim. Lutfen Ogrenci Isleri birimi ile iletisime geciniz.",
+    NO_ANSWER_TEXT_EN,
 ]
 
 
@@ -154,7 +218,37 @@ def extract_cited_indexes(raw: str, answer: str = "") -> List[int]:
     return indexes
 
 
-def build_casual_response(query: str) -> Optional[str]:
+CASUAL_EN = {
+    "greeting": (
+        "Hello, I am here. I can help with Düzce University student affairs topics such as internships, "
+        "course registration, exams, documents and regulations, based on the official sources."
+    ),
+    "thanks": "You are welcome. For your next question we can look at the sources together.",
+    "identity": (
+        "I am an AI assistant built to help with student affairs processes. When I find a basis in the "
+        "official documents I answer clearly; when I do not, I say so instead of guessing."
+    ),
+    "mood": (
+        "That sounds hard. Taking a breath and splitting the problem into small parts may help. "
+        "If you like, we can work through the student affairs part step by step."
+    ),
+    "off_topic": (
+        "This question is outside my student affairs scope. I can still help with internships, course "
+        "registration, exams, documents, summer school or regulations, based on the official sources."
+    ),
+}
+
+
+def build_casual_response(query: str, language: str = "tr") -> Optional[str]:
+    kind = _casual_kind(query)
+    if kind is None:
+        return None
+    if normalize_language(language) == "en":
+        return CASUAL_EN[kind]
+    return CASUAL_TR[kind]
+
+
+def _casual_kind(query: str) -> Optional[str]:
     normalized = normalize_text(query)
     tokens = set(normalized.split())
 
@@ -186,8 +280,8 @@ def build_casual_response(query: str) -> Optional[str]:
     if tokens & academic_markers:
         return None
 
-    greetings = {"merhaba", "selam", "selamlar", "hey", "naber", "nasilsin"}
-    thanks = {"tesekkur", "tesekkurler", "sagol", "sagolun", "eyvallah"}
+    greetings = {"merhaba", "selam", "selamlar", "hey", "naber", "nasilsin", "hello", "hi"}
+    thanks = {"tesekkur", "tesekkurler", "sagol", "sagolun", "eyvallah", "thanks"}
     identity_markers = ["sen kimsin", "ne yapabilirsin", "kimsin", "chatbot musun", "asistan misin"]
     off_topic_markers = {
         "hava",
@@ -210,25 +304,34 @@ def build_casual_response(query: str) -> Optional[str]:
     }
 
     if normalized in greetings or tokens & greetings:
-        return (
-            "Merhaba, buradayim. Duzce Universitesi ogrenci isleriyle ilgili staj, ders kaydi, "
-            "sinavlar, belgeler ve mevzuat konularinda resmi kaynaklara dayanarak yardimci olabilirim."
-        )
-    if tokens & thanks:
-        return "Rica ederim, her zaman. Istersen bir sonraki sorunda birlikte kaynaga bakarak ilerleyebiliriz."
+        return "greeting"
+    if tokens & thanks or "thank you" in normalized:
+        return "thanks"
     if any(marker in normalized for marker in identity_markers):
-        return (
-            "Ben ogrenci isleri sureclerinde yardimci olmak icin gelistirilmis bir yapay zeka asistanim. "
-            "Resmi belgelerde dayanak buldugumda net cevap veririm; bulamazsam tahmin etmek yerine bunu acikca soylerim."
-        )
+        return "identity"
     if any(marker in normalized for marker in ["canim sikildi", "moralim bozuk", "stresliyim", "yoruldum"]):
-        return (
-            "Bunu duymak zor. Biraz nefes alip konuyu kucuk parcalara bolmek iyi gelebilir. "
-            "Istersen ogrenci isleriyle ilgili takildigin kismi beraber sade sade cozebiliriz."
-        )
+        return "mood"
     if tokens & off_topic_markers:
-        return (
-            "Bu soru ogrenci isleri kapsamimin disinda kaliyor. Yine de burada kalip sana staj, ders kaydi, "
-            "sinavlar, belgeler, yaz okulu veya mevzuat konularinda resmi kaynaklara dayanarak yardimci olabilirim."
-        )
+        return "off_topic"
     return None
+
+
+CASUAL_TR = {
+    "greeting": (
+        "Merhaba, buradayim. Duzce Universitesi ogrenci isleriyle ilgili staj, ders kaydi, "
+        "sinavlar, belgeler ve mevzuat konularinda resmi kaynaklara dayanarak yardimci olabilirim."
+    ),
+    "thanks": "Rica ederim, her zaman. Istersen bir sonraki sorunda birlikte kaynaga bakarak ilerleyebiliriz.",
+    "identity": (
+        "Ben ogrenci isleri sureclerinde yardimci olmak icin gelistirilmis bir yapay zeka asistanim. "
+        "Resmi belgelerde dayanak buldugumda net cevap veririm; bulamazsam tahmin etmek yerine bunu acikca soylerim."
+    ),
+    "mood": (
+        "Bunu duymak zor. Biraz nefes alip konuyu kucuk parcalara bolmek iyi gelebilir. "
+        "Istersen ogrenci isleriyle ilgili takildigin kismi beraber sade sade cozebiliriz."
+    ),
+    "off_topic": (
+        "Bu soru ogrenci isleri kapsamimin disinda kaliyor. Yine de burada kalip sana staj, ders kaydi, "
+        "sinavlar, belgeler, yaz okulu veya mevzuat konularinda resmi kaynaklara dayanarak yardimci olabilirim."
+    ),
+}

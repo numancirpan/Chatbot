@@ -34,6 +34,7 @@ def fakes(no_models, monkeypatch):
     judge = FakeJudge()
     monkeypatch.setattr(chatbot, "get_provider", lambda: bot_llm)
     monkeypatch.setattr(ev, "get_provider", lambda: judge)
+    monkeypatch.setenv("CHATBOT_EVAL_PACE_SECONDS", "0")  # testte sorular arasi bekleme yok
     return bot_llm, judge
 
 
@@ -97,3 +98,42 @@ def test_english_set_is_valid():
         assert case["behavior"] in data["behaviors"]
         assert len(case["turns"]) == 1 and case["turns"][0].strip()
         assert golden[case["golden_id"]]["source_url"] == case["source_url"]
+
+
+def test_unavailable_rows_are_retried_and_error_recorded(no_models, monkeypatch, tmp_path):
+    import core.chatbot as chatbot
+    from core.llm import LLMError
+
+    failing = RecordingProvider(error=LLMError("3 deneme: kota ya da hiz siniri doldu (HTTP 429)"))
+    working = RecordingProvider()
+    current = {"provider": failing}
+    monkeypatch.setattr(chatbot, "get_provider", lambda: current["provider"])
+    monkeypatch.setattr(ev.time, "sleep", lambda seconds: current.update(provider=working) if seconds >= 30 else None)
+
+    cases, _ = ev.load_eval_cases(None)
+    cases = [c for c in cases if c["category"] == "devamsizlik"][:2]  # staj sorulari bolum sorusuyla LLM'e gitmeden biter
+    rows = ev.collect_answers(chatbot.RAGChatbot(), cases, tmp_path / "p.jsonl", pace=0, retries=1, retry_wait=60)
+
+    assert all("llm_unavailable" not in r["flags"] for r in rows)
+    assert all(r.get("retried") == 1 for r in rows)
+    assert "llm_error" not in rows[0]
+    assert len((tmp_path / "p.jsonl").read_text(encoding="utf-8").splitlines()) == 2
+
+    current["provider"] = failing
+    row = ev.ask_case(chatbot.RAGChatbot(), cases[0])
+    assert "HTTP 429" in row["llm_error"] and "llm_unavailable" in row["flags"]
+    assert row["evidence_hit"] in (True, False)
+
+
+def test_summary_counts_source_hits_over_answered_rows():
+    base = {"grounded": True, "answers_question": True, "behavior_ok": True, "double_verified": True, "category": "x"}
+    rows = [
+        dict(base, flags=[], source_hit=True, evidence_hit=True),
+        dict(base, flags=[], source_hit=False, evidence_hit=True),
+        dict(base, flags=["no_answer"], source_hit=False, evidence_hit=False),
+        dict(base, flags=["llm_unavailable"], source_hit=False, evidence_hit=True),
+    ]
+    summary = ev.summarize(rows, "bot", "judge")
+    assert summary["source_hit_rate"] == 0.25
+    assert summary["answered_with_text"] == 2 and summary["source_hit_rate_answered"] == 0.5
+    assert summary["evidence_hit_rate"] == 0.75 and summary["llm_unavailable"] == 1

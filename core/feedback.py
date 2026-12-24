@@ -84,12 +84,30 @@ class FeedbackStore:
         up, down = counts.get("up", 0), counts.get("down", 0)
         return {"total": up + down, "up": up, "down": down}
 
-    def recent(self, limit: int = 50, rating: str | None = None) -> list[dict[str, Any]]:
-        sql = "SELECT * FROM feedback"
+    def daily(self, days: int = 30) -> list[dict[str, Any]]:
+        """Son `days` gunun begeni sayilari (UTC gunu); kayit olmayan gun listede yer almaz."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT substr(created_at, 1, 10) AS day, SUM(rating = 'up') AS up, SUM(rating = 'down') AS down"
+                " FROM feedback WHERE substr(created_at, 1, 10) > date('now', ?) GROUP BY day ORDER BY day",
+                (f"-{int(days)} days",),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def by_language(self) -> dict[str, int]:
+        with self._connect() as conn:
+            return dict(conn.execute("SELECT language, COUNT(*) FROM feedback GROUP BY language").fetchall())
+
+    def recent(self, limit: int = 50, rating: str | None = None, before_id: int | None = None) -> list[dict[str, Any]]:
+        """En yeniden eskiye. before_id: bu numaradan onceki kayitlar (sonraki sayfa)."""
+        sql = "SELECT * FROM feedback WHERE 1 = 1"
         params: list[Any] = []
         if rating:
-            sql += " WHERE rating = ?"
+            sql += " AND rating = ?"
             params.append(rating)
+        if before_id is not None:
+            sql += " AND id < ?"
+            params.append(before_id)
         sql += " ORDER BY id DESC LIMIT ?"
         params.append(limit)
         with self._connect() as conn:

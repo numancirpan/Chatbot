@@ -116,8 +116,68 @@ def test_chat_stream_endpoint(no_models, fake_llm, monkeypatch):
     assert events[0] == ("status", "Resmi kaynaklarda aranıyor")
     kind, final = events[-1]
     assert kind == "done"
-    assert set(final) == {"query", "cevap", "kaynaklar"}
+    assert set(final) == {"query", "cevap", "kaynaklar", "durum"}
     assert final["kaynaklar"]
     assert any(kind == "token" for kind, _ in events)
     # oturum gecmisine normal /chat gibi yazildi
     assert len(api._sessions["S"].message_history.messages) == 2
+
+
+ENGLISH_ANSWER = {"alinti": ["Test kanit cumlesi. [Kaynak 1]"], "cevap": "Sayın öğrencimiz, the limit is 24 ECTS [Kaynak 1]. However, please check with your faculty."}
+
+
+def test_english_interface_answers_in_english(no_models, monkeypatch):
+    import core.chatbot as chatbot
+
+    provider = RecordingProvider(answer=ENGLISH_ANSWER)
+    monkeypatch.setattr(chatbot, "get_provider", lambda: provider)
+    events = []
+    result = chatbot.RAGChatbot().chat(QUESTION, on_event=lambda k, d: events.append((k, d)), language="en")
+
+    assert result["cevap"].startswith("Dear student,\nThe limit is 24 ECTS")
+    assert "However, please check" in result["cevap"]  # Ingilizce satir filtresi Ingilizce cevapta calismaz
+    assert "\n\nSources: [Kaynak 1]" in result["cevap"] and "Dayanak" not in result["cevap"]
+    assert "İNGİLİZCE" in provider.calls[-1]["prompt"]
+    assert events[0] == ("status", "Searching the official sources")
+
+
+def test_turkish_interface_unchanged(no_models, fake_llm):
+    import core.chatbot as chatbot
+
+    result = chatbot.RAGChatbot().chat(QUESTION, language="tr")
+    assert result["cevap"].startswith("Sayın öğrencimiz")
+    assert "Dayanak: [Kaynak 1]" in result["cevap"]
+    assert "İNGİLİZCE" not in fake_llm[-1]["prompt"]
+
+
+def test_english_fixed_texts(no_models, llm_down):
+    import core.chatbot as chatbot
+
+    down = chatbot.RAGChatbot().chat(QUESTION, language="en")
+    assert down["cevap"].startswith("Dear student,\nThe language model that writes answers cannot be reached")
+    assert chatbot.RAGChatbot().chat("hello", language="en")["cevap"].startswith("Hello, I am here.")
+    assert chatbot.RAGChatbot().chat("merhaba", language="en")["cevap"].startswith("Hello, I am here.")
+
+
+def test_english_question_without_language_is_detected(no_models, fake_llm):
+    import core.chatbot as chatbot
+
+    chatbot.RAGChatbot().chat("How many ECTS can I take in summer school?")
+    assert "İNGİLİZCE" in fake_llm[-1]["prompt"]
+
+
+def test_chat_stream_endpoint_english(no_models, monkeypatch):
+    import api
+    import core.chatbot as chatbot
+
+    monkeypatch.setattr(chatbot, "get_provider", lambda: RecordingProvider(answer=ENGLISH_ANSWER))
+    monkeypatch.setattr(api, "_engine", None)
+    monkeypatch.setattr(api, "_sessions", type(api._sessions)())
+    http = TestClient(api.app)
+
+    events = _read_sse(http.post("/chat/stream", json={"query": QUESTION, "session_id": "E", "language": "en"}).text)
+    assert events[0] == ("status", "Searching the official sources")
+    assert events[-1][1]["cevap"].startswith("Dear student,")
+    plain = http.post("/chat", json={"query": QUESTION, "session_id": "E2", "language": "en"}).json()
+    assert plain["cevap"].startswith("Dear student,")
+    assert http.post("/chat", json={"query": QUESTION, "language": "de"}).status_code == 422

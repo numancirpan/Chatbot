@@ -5,7 +5,7 @@ import unicodedata
 from typing import List
 
 
-GREETING_PATTERN = re.compile(r"^\s*say[ıi]n\s+[öo][gğ]rencimiz\s*,?\s*", re.IGNORECASE)
+GREETING_PATTERN = re.compile(r"^\s*(?:say[ıi]n\s+[öo][gğ]rencimiz|dear\s+student)\s*,?\s*", re.IGNORECASE)
 
 
 # LLM kurala ragmen kapanis ekliyor; satir sonundaki "Saygilarimla/Saygilarimizla" her bicimiyle silinir.

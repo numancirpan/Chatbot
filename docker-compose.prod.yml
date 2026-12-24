@@ -46,7 +46,8 @@ services:
     restart: unless-stopped
     ports:
       - "80:80"
-      - "443:443"
+      # Sunucuda HTTPS_PORT tanimli degil: 443. CI'da GitHub runner'inda 443 bazen dolu, orada baska port.
+      - "${HTTPS_PORT:-443}:443"
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:?SITE_ADDRESS .env icinde tanimli olmali}
     volumes:

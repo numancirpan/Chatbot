@@ -161,3 +161,12 @@ def test_kelime_tablosu_ayrilinca_sonuc_ayni(tmp_path):
     assert split.word_table is not None and "input_ids" not in split.input_names
     # float16 tablo yuzunden kucuk fark olur
     assert np.allclose(split.encode(texts, "passage: "), original, atol=2e-3)
+
+
+def test_bm25_kok_on_ek():
+    from core.retrieval import search_tokens
+
+    assert search_tokens("Akademik Takvimi", prefix=5) == search_tokens("akademik takvim", prefix=5) == ["akade", "takvi"]
+    assert search_tokens("2026-2027 takvimde", prefix=5) == ["2026", "2027", "takvi"]
+    assert search_tokens("staj gün", prefix=5) == ["staj", "gun"]
+    assert search_tokens("Takvimi", prefix=0) == ["takvimi"]
