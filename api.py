@@ -6,12 +6,13 @@ from collections import OrderedDict
 from threading import Lock, Thread
 from typing import Any, Dict, Iterator, List, Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from core import settings
+from core.admin import TOKEN_SECONDS, AdminAuth, TooManyAttempts
 from core.chatbot import RAGChatbot
 from core.feedback import FeedbackStore
 
@@ -42,6 +43,7 @@ _chat_lock = Lock()  # modeller es zamanli cagrilara karsi korunur: ayni anda te
 _engine: RAGChatbot | None = None
 _sessions: "OrderedDict[str, RAGChatbot]" = OrderedDict()
 _feedback_store: FeedbackStore | None = None
+_admin_auth: AdminAuth | None = None
 
 
 class ChatRequest(BaseModel):
@@ -82,6 +84,10 @@ class FeedbackRequest(BaseModel):
     note: str = Field(default="", max_length=1000, description="Istege bagli kisa not")
     sources: List[str] = Field(default_factory=list, max_length=10, description="Cevaptaki kaynak adresleri")
     language: Literal["tr", "en"] = Field(default="tr", description="Arayuz dili")
+
+
+class AdminLoginRequest(BaseModel):
+    password: str = Field(..., min_length=1, max_length=200)
 
 
 def _normalize_session_id(session_id: str | None) -> str:
@@ -176,6 +182,87 @@ def feedback(payload: FeedbackRequest) -> Dict[str, Any]:
         model=settings.ANSWER_MODEL,
     )
     return {"status": "ok", "id": feedback_id}
+
+
+def get_admin_auth() -> AdminAuth:
+    """Panel kapaliysa (sifre yok) adres hic yokmus gibi 404 doner."""
+    global _admin_auth
+    with _engine_lock:
+        if _admin_auth is None:
+            _admin_auth = AdminAuth(settings.ADMIN_PASSWORD)
+        auth = _admin_auth
+    if not auth.enabled:
+        raise HTTPException(status_code=404, detail="Not Found")
+    return auth
+
+
+def require_admin(
+    response: Response, authorization: str = Header(default=""), auth: AdminAuth = Depends(get_admin_auth)
+) -> str:
+    scheme, _, token = authorization.partition(" ")
+    if scheme.lower() != "bearer" or not auth.valid(token.strip()):
+        raise HTTPException(status_code=401, detail="Giris gerekli", headers={"WWW-Authenticate": "Bearer"})
+    response.headers["Cache-Control"] = "no-store"
+    return token.strip()
+
+
+def _client_address(request: Request) -> str:
+    # Sunucuda istek Caddy'den gelir. Caddy gercek adresi X-Forwarded-For'un SONUNA yazar;
+    # bastaki degerleri istemci uydurabilir, o yuzden okunmaz.
+    forwarded = request.headers.get("x-forwarded-for", "").split(",")[-1].strip()
+    return forwarded or (request.client.host if request.client else "")
+
+
+@app.post("/admin/login")
+def admin_login(
+    payload: AdminLoginRequest, request: Request, response: Response, auth: AdminAuth = Depends(get_admin_auth)
+) -> Dict[str, Any]:
+    try:
+        token = auth.login(payload.password, _client_address(request))
+    except TooManyAttempts as exc:
+        raise HTTPException(
+            status_code=429, detail="Cok fazla yanlis deneme", headers={"Retry-After": str(exc.retry_after)}
+        ) from exc
+    if token is None:
+        raise HTTPException(status_code=401, detail="Sifre yanlis")
+    response.headers["Cache-Control"] = "no-store"
+    return {"token": token, "expires_in": TOKEN_SECONDS}
+
+
+@app.post("/admin/logout")
+def admin_logout(token: str = Depends(require_admin), auth: AdminAuth = Depends(get_admin_auth)) -> Dict[str, str]:
+    auth.logout(token)
+    return {"status": "ok"}
+
+
+@app.get("/admin/feedback", dependencies=[Depends(require_admin)])
+def admin_feedback(
+    rating: Literal["up", "down"] | None = None,
+    limit: int = Query(default=20, ge=1, le=100),
+    before_id: int | None = Query(default=None, ge=1),
+) -> Dict[str, Any]:
+    """Geri bildirimler, yeniden eskiye. next_before_id doluysa sonraki sayfa onunla istenir."""
+    rows = get_feedback_store().recent(limit=limit + 1, rating=rating, before_id=before_id)
+    items = rows[:limit]
+    return {"items": items, "next_before_id": items[-1]["id"] if len(rows) > limit else None}
+
+
+@app.get("/admin/stats", dependencies=[Depends(require_admin)])
+def admin_stats() -> Dict[str, Any]:
+    """Geri bildirim sayilari ve sistemdeki verinin durumu. Sorular kaydedilmedigi icin soru sayisi yoktur."""
+    store = get_feedback_store()
+    engine = get_engine()
+    return {
+        "feedback": {**store.summary(), "by_language": store.by_language(), "daily": store.daily(30)},
+        "data": {
+            "documents": len({chunk.get("source_url", "") for chunk in engine.chunks}),
+            "chunks": len(engine.chunks),
+            "vectors": engine.vector_count,
+            "last_crawled": max((str(chunk.get("cekim_tarihi") or "") for chunk in engine.chunks), default=""),
+        },
+        "model": engine.model_name,
+        "active_sessions": len(_sessions),
+    }
 
 
 def _sse(event: str, data: Any) -> str:
