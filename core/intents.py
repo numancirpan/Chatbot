@@ -66,6 +66,15 @@ PROGRAM_SCOPE_LABELS = {
 }
 
 
+# Secilen bolumun bagli oldugu fakulte (normalize edilmis tek kelime). Bolum burada yoksa
+# aramada fakulte elemesi yapilmaz; emin olunmayan bir eslesme dogru belgeyi saklayabilir.
+SCOPE_FACULTIES = {
+    "bilgisayar_muhendisligi": "muhendislik",
+    "orman_muhendisligi": "orman",
+    "orman_endustri_muhendisligi": "orman",
+}
+
+
 OTHER_UNIT_HINTS = [
     "orman muhendisligi",
     "orman endustri muhendisligi",
@@ -482,6 +491,31 @@ def infer_chunk_scope(chunk: Dict) -> str:
         return OTHER_SCOPE
 
     return GENERAL_SCOPE
+
+
+_TITLE_UNIT_PATTERN = re.compile(r"((?:\w+ ){1,2})(?:fakultesi|yuksekokulu)\b")
+_TITLE_UNIT_FILLERS = {"u", "ve", "universitesi", "yili", "formu", "defteri", "meslek"}
+# Hazirlik sinifi her bolumu ilgilendirir: Yabanci Diller Yuksekokulu baska birim sayilmaz.
+_SHARED_UNITS = {"diller"}
+
+
+def belongs_to_other_faculty(chunk: Dict, scope: str, query: str = "") -> bool:
+    """Belgenin BASLIGI, secilen bolumun fakultesi disinda bir birimi mi adlandiriyor?
+
+    "Orman Fakultesi Staj Yonergesi" Bilgisayar Muhendisligi ogrencisi icin baska birimin
+    belgesidir. Yalniz basliga bakilir: metinde baska birimin adi gecmesi belgeyi disarida birakmaz.
+    Soru o birimi kendisi aniyorsa ("Tip Fakultesine yatay gecis") belge kalir.
+    """
+    own = SCOPE_FACULTIES.get(scope)
+    if not own:
+        return False
+    match = _TITLE_UNIT_PATTERN.search(normalize_text(chunk.get("source_title", "")))
+    if not match:
+        return False
+    words = set(match.group(1).split()) - _TITLE_UNIT_FILLERS
+    if not words or own in words or words & _SHARED_UNITS:
+        return False
+    return not words & set(normalize_text(query).split())
 
 
 def infer_query_scope(query: str) -> str:

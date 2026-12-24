@@ -1,6 +1,7 @@
 import copy
 import json
 import os
+import re
 import sqlite3
 from collections import Counter
 from typing import Any, Callable, Dict, List, Optional
@@ -69,6 +70,7 @@ from core.intents import (  # noqa: F401
     asks_upper_course_with_failed_course,
     asks_yaz_okulu_attendance,
     asks_yaz_okulu_equivalence_approval,
+    belongs_to_other_faculty,
     infer_chunk_scope,
     infer_query_scope,
     infer_query_topic,
@@ -271,6 +273,16 @@ class RAGChatbot:
             or self.conversation_state.get("program_scope", "")
         )
 
+    def _selected_scope(self, query: str) -> str:
+        """Arayuzde secilen bolum; soru baska bir bolumu aniyorsa bos. Taninmayan deger yok sayilir."""
+        if self.program_scope not in PROGRAM_SCOPE_LABELS:
+            return ""
+        named = infer_query_scope(query)
+        # "Staj yaptigim isletme" is yeridir; Isletme bolumu ancak acikca yazildiysa sayilir.
+        if named == "isletme" and not re.search(r"isletme (?:bolum|fakulte)", normalize_text(query)):
+            named = ""
+        return self.program_scope if named in {"", self.program_scope} else ""
+
     def _resolve_topic(self, query: str) -> str:
         query_topic = infer_query_topic(query)
         if query_topic != "genel":
@@ -364,24 +376,39 @@ class RAGChatbot:
 
 
     def hybrid_search(self, query: str, k: int = 5, pool: int = 40) -> List[Dict]:
-        """BM25 ve e5 vektor siralamalarini Reciprocal Rank Fusion ile birlestirir; elle kural yok."""
+        """BM25 ve e5 vektor siralamalarini Reciprocal Rank Fusion ile birlestirir.
+
+        Arayuzde bolum secilmediyse baska kural yoktur. Secildiyse iki sey eklenir:
+        - bolume gore degisen sorularda (staj) ayni arama bir de bolum adiyla yapilir ve siralamalar
+          birlestirilir; yalniz bolum adli arama, konudan cok bolum adini gecen belgeleri one cikariyordu;
+        - basligi baska bir fakulteyi adlandiran belgeler elenir (belongs_to_other_faculty).
+        """
         rrf_c = 60  # RRF makalesindeki standart sabit
         scores: Dict[int, float] = {}
-        for rank, result in enumerate(self.bm25_search.search(query, k=pool)):
-            index = self.chunk_index_by_id.get(result.get("chunk_id"))
-            if index is not None:
+        scope = self._selected_scope(query)
+        queries = [query]
+        if scope and is_program_specific_query(query) and infer_query_scope(query) != scope:
+            queries.append(f"{query} {self._scope_label(scope)}")
+
+        def add_ranking(chunk_ids: List[Any]) -> None:
+            indexes = [self.chunk_index_by_id[chunk_id] for chunk_id in chunk_ids if chunk_id in self.chunk_index_by_id]
+            if scope:
+                indexes = [i for i in indexes if not belongs_to_other_faculty(self.chunks[i], scope, query)]
+            for rank, index in enumerate(indexes[:pool]):
                 scores[index] = scores.get(index, 0.0) + 1.0 / (rrf_c + rank)
+
+        depth = pool * 2 if scope else pool  # eleme sonrasi da pool kadar aday kalsin
         vector_store = self._get_vector_store()
-        if vector_store is not None:
+        for text in queries:
+            add_ranking([result.get("chunk_id") for result in self.bm25_search.search(text, k=depth)])
+            if vector_store is None:
+                continue
             try:
-                vector_docs = vector_store.similarity_search(query, k=pool)
+                vector_docs = vector_store.similarity_search(text, k=depth)
             except Exception as exc:
                 print(f"Vektor arama hatasi, BM25 ile devam: {exc}")
                 vector_docs = []
-            for rank, doc in enumerate(vector_docs):
-                index = self.chunk_index_by_id.get(doc.metadata.get("chunk_id"))
-                if index is not None:
-                    scores[index] = scores.get(index, 0.0) + 1.0 / (rrf_c + rank)
+            add_ranking([doc.metadata.get("chunk_id") for doc in vector_docs])
         pool_size = max(k, RERANK_POOL) if self.enable_reranker else k
         candidates = [self.chunks[index] for index in sorted(scores, key=scores.get, reverse=True)[:pool_size]]
         if not self.enable_reranker or len(candidates) <= 1:
@@ -622,6 +649,10 @@ class RAGChatbot:
     def _scope_guard_answer(self, query: str, context: List[Dict]) -> Optional[str]:
         if not self._should_require_program_scope(query):
             return None
+        # Bolum arayuzde secildiyse soruyu geri cevirme: kanitta o bolume ait bilgi yoksa bunu
+        # istemdeki bolum kuralina gore model soyler ve varsa genel kurali yazar.
+        if self._selected_scope(query):
+            return None
         effective_scope = self._resolve_program_scope(query)
         if effective_scope and any(
             chunk.get("program_scope", GENERAL_SCOPE) == effective_scope for chunk in context
@@ -639,6 +670,19 @@ class RAGChatbot:
             if chunk.get("program_scope", GENERAL_SCOPE) not in {GENERAL_SCOPE, OTHER_SCOPE, ""}
         }
         return self._with_greeting(self._text("scope"))
+
+
+    def _scope_rule(self, query: str) -> str:
+        """Bolum arayuzde secildiyse istemin kurallarina eklenen satir; secilmediyse bos."""
+        scope = self._selected_scope(query)
+        if not scope:
+            return ""
+        label = self._scope_label(scope)
+        return (
+            f"- Öğrencinin bölümü: {label} (arayüzde seçti). Bölümünü sorma. Sohbette başka bir bölüm konuşulmuyorsa "
+            f"cevabı {label} için yaz. Başka bir fakülteye ya da bölüme ait değeri {label} kuralı gibi yazma. Kanıtlarda "
+            f"{label} için bilgi yoksa bunu açıkça söyle, tüm üniversite için geçerli kural varsa onu yaz.\n"
+        )
 
 
     def _select_evidence_context(self, query: str, context: List[Dict], limit: int = 5) -> List[Dict]:
@@ -703,7 +747,7 @@ Kurallar:
 - Bir fakülteye ya da bölüme özgü belgedeki değeri (ör. "Orman Fakültesi Staj Yönergesi"ndeki gün sayısı) genel kural gibi yazma. Öğrenci bölümünü belirtmediyse ve kanıtlarda tüm üniversite için geçerli bir değer yoksa, bu bilginin bölüme göre değiştiğini söyle ve öğrencinin bölümünü sor; bölüm adıyla geçen değerleri yalnızca o bölümün adıyla an.
 - Kanıtlarda birden fazla staj ya da ders geçiyorsa (ör. BM399 ve BM499, Staj 1 ve Staj 2) her birinin süresini ayrı yaz; kanıtta toplam ya da birleştirme bilgisi varsa onu da ekle.
 - Kapanış ifadesi ("Saygılarımla" vb.) kullanma.
-
+{self._scope_rule(query)}
 Sohbet Geçmişi:
 {memory_text}
 
