@@ -103,8 +103,8 @@
     "intent": "kayit_tarihleri",
     "topic": "ders_kaydi",
     "topic_label": "Ders Kaydı / Kayıt Yenileme",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/264a1c72-d5aa-4885-961e-75e0ba94acd5",
-    "source_title": "Akademik Takvim",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "query": "Ders kaydı ne zaman başlar?",
     "query_variants": [
       "Ders kaydı ne zaman başlıyor?",
@@ -150,8 +150,8 @@
     "intent": "add_drop_tarihleri",
     "topic": "add_drop",
     "topic_label": "Add-Drop",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/264a1c72-d5aa-4885-961e-75e0ba94acd5",
-    "source_title": "2024-2025 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "query": "Add-drop haftası ne zaman?",
     "query_variants": [
       "Add-drop haftası ne zaman?",
@@ -240,8 +240,8 @@
     "intent": "devamsizlik_sonuc",
     "topic": "devamsizlik",
     "topic_label": "Devamsızlık",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/3fde6de1-6503-4417-b064-65c06de89f1d",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Devamsızlıktan kalınca ne olur?",
     "query_variants": [
       "Devamsızlıktan kalınca ne olur?",
@@ -262,8 +262,8 @@
     "intent": "uygulamali_ders_devam",
     "topic": "devamsizlik",
     "topic_label": "Devamsızlık",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/5c5910a2-7cf3-475c-86ff-83539c7b73da",
-    "source_title": "Kayıt Yenileme İşlemleri",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Uygulamalı derslerde devamsızlık nasıl hesaplanır?",
     "query_variants": [
       "Uygulamalı derslerde devamsızlık nasıl hesaplanır?",
@@ -284,8 +284,8 @@
     "intent": "mazeret_sinavi",
     "topic": "sinavlar",
     "topic_label": "Sınavlar",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/0a10d86d-7915-4164-b60b-2e4d3ac59f19",
-    "source_title": "Yaz Okulu Uygulama Esasları",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Mazeret sınavına kimler girebilir?",
     "query_variants": [
       "Mazeret sınavına kimler girebilir?",
@@ -307,8 +307,8 @@
     "intent": "butunleme",
     "topic": "sinavlar",
     "topic_label": "Sınavlar",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/0070ab4a-559e-41a3-b1c7-1c28b68f0514",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Bütünleme sınavı var mı?",
     "query_variants": [
       "Bütünleme sınavı var mı?",
@@ -329,8 +329,8 @@
     "intent": "sinav_tarihleri",
     "topic": "sinavlar",
     "topic_label": "Sınavlar",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/264a1c72-d5aa-4885-961e-75e0ba94acd5",
-    "source_title": "2024-2025 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "query": "Final tarihleri nereden öğrenilir?",
     "query_variants": [
       "Final tarihleri nereden öğrenilir?",
@@ -373,8 +373,8 @@
     "intent": "dc_ile_gecme",
     "topic": "not_sistemi_ortalama",
     "topic_label": "Not Sistemi / Ortalama",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/3fde6de1-6503-4417-b064-65c06de89f1d",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "DC ile geçilir mi?",
     "query_variants": [
       "DC ile geçilir mi?",
@@ -395,8 +395,8 @@
     "intent": "ff_sonucu",
     "topic": "not_sistemi_ortalama",
     "topic_label": "Not Sistemi / Ortalama",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/06193c82-1968-4c61-9891-d55538ef9528",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "FF alınca ne olur?",
     "query_variants": [
       "FF alınca ne olur?",
@@ -417,8 +417,8 @@
     "intent": "mezuniyet_sartlari",
     "topic": "mezuniyet",
     "topic_label": "Mezuniyet",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/0bf859f9-969c-4171-b6ae-356555f8dd99",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Mezuniyet şartları nelerdir?",
     "query_variants": [
       "Mezuniyet şartları nelerdir?",
@@ -441,8 +441,8 @@
     "intent": "mezuniyet_ortalama",
     "topic": "mezuniyet",
     "topic_label": "Mezuniyet",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/2b51265c-b4f6-4ba4-b61d-7a8f4c6dd0ff",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Mezun olmak için ortalama kaç olmalı?",
     "query_variants": [
       "Mezun olmak için ortalama kaç olmalı?",
@@ -463,8 +463,8 @@
     "intent": "mezuniyet_basvuru",
     "topic": "mezuniyet",
     "topic_label": "Mezuniyet",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/2b51265c-b4f6-4ba4-b61d-7a8f4c6dd0ff",
-    "source_title": "Öğrenci İşleri Duyuruları",
+    "source_url": "https://content.duzce.edu.tr/file/11b477ce-2133-4e09-847b-f2ec4269c2bd",
+    "source_title": "FR02 - Mezuniyet Başvurusu Formu",
     "query": "Mezuniyet başvurusu nasıl yapılır?",
     "query_variants": [
       "Mezuniyet başvurusu nasıl yapılır?",
@@ -551,8 +551,8 @@
     "intent": "yatay_gecis_basvuru",
     "topic": "yatay_gecis",
     "topic_label": "Yatay Geçiş",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/cd218698-9e13-4d5b-911a-deeb096326de",
-    "source_title": "Yatay Geçiş Başvuru Esasları",
+    "source_url": "https://content.duzce.edu.tr/file/5f02abd3-26b9-499e-9719-bb7062f10337",
+    "source_title": "D.Ü. Kurum İçi ve Kurumlar Arası Yatay Geçiş Esaslarına İlişkin Yönerge",
     "query": "Yatay geçiş başvurusu nasıl yapılır?",
     "query_variants": [
       "Yatay geçiş başvurusu nasıl yapılır?",
@@ -617,8 +617,8 @@
     "intent": "harc_tarihi",
     "topic": "harc_ucret",
     "topic_label": "Harç / Ücret",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/c4035fe1-0ea7-42b8-a7dc-8929456f9745",
-    "source_title": "Katkı Payı ve Öğrenim Ücreti",
+    "source_url": "https://content.duzce.edu.tr/file/750c8153-7baa-41c6-8e9f-6c77e946bd14",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Harç Ücretleri",
     "query": "Harç ne zaman yatırılır?",
     "query_variants": [
       "Harç ne zaman yatırılır?",
@@ -639,8 +639,8 @@
     "intent": "ucret_miktari",
     "topic": "harc_ucret",
     "topic_label": "Harç / Ücret",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/c4035fe1-0ea7-42b8-a7dc-8929456f9745",
-    "source_title": "Katkı Payı ve Öğrenim Ücreti",
+    "source_url": "https://content.duzce.edu.tr/file/750c8153-7baa-41c6-8e9f-6c77e946bd14",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Harç Ücretleri",
     "query": "Öğrenim ücreti ne kadar?",
     "query_variants": [
       "Öğrenim ücreti ne kadar?",
@@ -683,8 +683,8 @@
     "intent": "burs_basvuru",
     "topic": "burs",
     "topic_label": "Burs",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/22a1f570-c7f7-4dd8-8598-616f2ae00e21",
-    "source_title": "Burs Başvuru Duyuruları",
+    "source_url": "https://content.duzce.edu.tr/file/839f5e5e-8ca6-47cc-a059-fb694eabea59",
+    "source_title": "Düzce Üniversitesi Yemek Bursu Yönergesi",
     "query": "Burs başvurusu nasıl yapılır?",
     "query_variants": [
       "Burs başvurusu nasıl yapılır?",
@@ -705,8 +705,8 @@
     "intent": "burs_sartlari",
     "topic": "burs",
     "topic_label": "Burs",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/6ed94076-f5da-44ae-aa4a-244b58ad825e",
-    "source_title": "Burs Başvuru Duyuruları",
+    "source_url": "https://content.duzce.edu.tr/file/839f5e5e-8ca6-47cc-a059-fb694eabea59",
+    "source_title": "Düzce Üniversitesi Yemek Bursu Yönergesi",
     "query": "Burs almak için hangi şartlar gerekiyor?",
     "query_variants": [
       "Burs almak için hangi şartlar gerekiyor?",
@@ -727,8 +727,8 @@
     "intent": "burs_kesilme",
     "topic": "burs",
     "topic_label": "Burs",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/22a1f570-c7f7-4dd8-8598-616f2ae00e21",
-    "source_title": "Burs Başvuru Duyuruları",
+    "source_url": "https://content.duzce.edu.tr/file/839f5e5e-8ca6-47cc-a059-fb694eabea59",
+    "source_title": "Düzce Üniversitesi Yemek Bursu Yönergesi",
     "query": "Burs hangi durumlarda kesilir?",
     "query_variants": [
       "Burs hangi durumlarda kesilir?",
@@ -749,8 +749,8 @@
     "intent": "ogrenci_belgesi",
     "topic": "ogrenci_belgesi_transkript",
     "topic_label": "Öğrenci Belgesi / Transkript",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/b67441bf-8724-4f5a-b340-a963f8354d6a",
-    "source_title": "Ders Muafiyeti ve İntibak Esasları",
+    "source_url": "https://ef.duzce.edu.tr/duyuru/4266/fakultemz-ogrenc-sler-letsm-blgler",
+    "source_title": "Öğrenci İşleri İletişim ve Belge İşlemleri",
     "query": "Öğrenci belgesi nasıl alınır?",
     "query_variants": [
       "Öğrenci belgesi nasıl alınır?",
@@ -771,8 +771,8 @@
     "intent": "transkript",
     "topic": "ogrenci_belgesi_transkript",
     "topic_label": "Öğrenci Belgesi / Transkript",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/5c5910a2-7cf3-475c-86ff-83539c7b73da",
-    "source_title": "Kayıt Yenileme İşlemleri",
+    "source_url": "https://ef.duzce.edu.tr/duyuru/4266/fakultemz-ogrenc-sler-letsm-blgler",
+    "source_title": "Öğrenci İşleri İletişim ve Belge İşlemleri",
     "query": "Transkript nereden alınır?",
     "query_variants": [
       "Transkript nereden alınır?",
@@ -793,7 +793,7 @@
     "intent": "ingilizce_transkript",
     "topic": "ogrenci_belgesi_transkript",
     "topic_label": "Öğrenci Belgesi / Transkript",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/b67441bf-8724-4f5a-b340-a963f8354d6a",
+    "source_url": "",
     "source_title": "Ders Muafiyeti ve İntibak Esasları",
     "query": "İngilizce transkript alabilir miyim?",
     "query_variants": [
@@ -808,14 +808,15 @@
     "expected_points": [
       "ingilizce belge durumu",
       "başvuru yöntemi"
-    ]
+    ],
+    "kaynak_notu": "Verideki belgelerin hicbiri bu soruyu cevaplamiyor (Aralik 2026 taramasi); kaynak bulunana kadar K1 olcumune girmez."
   },
   {
     "id": "askerlik_tecili_001",
     "intent": "tecili_nasil",
     "topic": "askerlik_tecili",
     "topic_label": "Askerlik Tecili",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458",
+    "source_url": "",
     "source_title": "Askerlik Tecil İşlemleri",
     "query": "Askerlik tecili nasıl yapılır?",
     "query_variants": [
@@ -830,14 +831,15 @@
     "expected_points": [
       "tecil süreci",
       "ilgili kurum veya belge"
-    ]
+    ],
+    "kaynak_notu": "Verideki belgelerin hicbiri bu soruyu cevaplamiyor (Aralik 2026 taramasi); kaynak bulunana kadar K1 olcumune girmez."
   },
   {
     "id": "askerlik_tecili_002",
     "intent": "gerekli_belgeler",
     "topic": "askerlik_tecili",
     "topic_label": "Askerlik Tecili",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458",
+    "source_url": "",
     "source_title": "Askerlik Tecil İşlemleri",
     "query": "Tecil için hangi belgeler gerekir?",
     "query_variants": [
@@ -852,14 +854,15 @@
     "expected_points": [
       "gerekli belgeler",
       "teslim bilgisi"
-    ]
+    ],
+    "kaynak_notu": "Verideki belgelerin hicbiri bu soruyu cevaplamiyor (Aralik 2026 taramasi); kaynak bulunana kadar K1 olcumune girmez."
   },
   {
     "id": "askerlik_tecili_003",
     "intent": "ogrenci_isleri_rolu",
     "topic": "askerlik_tecili",
     "topic_label": "Askerlik Tecili",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458",
+    "source_url": "",
     "source_title": "Askerlik Tecil İşlemleri",
     "query": "Tecili öğrenci işleri mi yapıyor?",
     "query_variants": [
@@ -874,7 +877,8 @@
     "expected_points": [
       "öğrenci işleri rolü",
       "öğrenci yükümlülüğü"
-    ]
+    ],
+    "kaynak_notu": "Verideki belgelerin hicbiri bu soruyu cevaplamiyor (Aralik 2026 taramasi); kaynak bulunana kadar K1 olcumune girmez."
   },
   {
     "id": "disiplin_islemleri_001",
@@ -903,8 +907,8 @@
     "intent": "disiplin_sureci",
     "topic": "disiplin_islemleri",
     "topic_label": "Disiplin İşlemleri",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d1618f0a-1e79-4d1b-9995-3c9dc779a864",
-    "source_title": "Öğrenci Disiplin Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/a3dc4e5a-a9d6-45f0-8ec8-0b6d8293987c",
+    "source_title": "2547 Sayılı Yükseköğretim Kanunu 54. Madde (Öğrenci Disiplin İşleri)",
     "query": "Disiplin süreci nasıl işler?",
     "query_variants": [
       "Disiplin süreci nasıl işler?",
@@ -925,8 +929,8 @@
     "intent": "itiraz_hakki",
     "topic": "disiplin_islemleri",
     "topic_label": "Disiplin İşlemleri",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/b67441bf-8724-4f5a-b340-a963f8354d6a",
-    "source_title": "Ders Muafiyeti ve İntibak Esasları",
+    "source_url": "https://content.duzce.edu.tr/file/a3dc4e5a-a9d6-45f0-8ec8-0b6d8293987c",
+    "source_title": "2547 Sayılı Yükseköğretim Kanunu 54. Madde (Öğrenci Disiplin İşleri)",
     "query": "Disiplin kararına itiraz edilebilir mi?",
     "query_variants": [
       "Disiplin kararına itiraz edilebilir mi?",
@@ -947,8 +951,8 @@
     "intent": "akademik_takvim",
     "topic": "akademik_takvim_duyurular",
     "topic_label": "Akademik Takvim / Duyurular",
-    "source_url": "https://ogrenciisleri.duzce.edu.tr/duyurular",
-    "source_title": "Akademik Takvim",
+    "source_url": "https://ogrenciisleri.duzce.edu.tr/sayfa/2bd9/akademik-takvim",
+    "source_title": "Akademik Takvim (Öğrenci İşleri sayfası)",
     "query": "Akademik takvim nerede yayınlanır?",
     "query_variants": [
       "Akademik takvim nerede yayınlanır?",
@@ -991,8 +995,8 @@
     "intent": "ders_baslangici",
     "topic": "akademik_takvim_duyurular",
     "topic_label": "Akademik Takvim / Duyurular",
-    "source_url": "https://ogrenciisleri.duzce.edu.tr/duyurular",
-    "source_title": "Akademik Takvim",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "query": "Dersler ne zaman başlıyor?",
     "query_variants": [
       "Dersler ne zaman başlıyor?",
@@ -1241,8 +1245,8 @@
     "intent": "ders_kaydi_mazeret",
     "topic": "ders_kaydi",
     "topic_label": "Ders Kaydı / Kayıt Yenileme",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/264a1c72-d5aa-4885-961e-75e0ba94acd5",
-    "source_title": "Akademik Takvim",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "query": "Mazeretli ders kaydı ne zaman yapılır?",
     "query_variants": [
       "mazeretli kayıt tarihleri ne zaman",
@@ -1289,8 +1293,8 @@
     "intent": "add_drop_son_gun",
     "topic": "add_drop",
     "topic_label": "Add-Drop",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/264a1c72-d5aa-4885-961e-75e0ba94acd5",
-    "source_title": "2024-2025 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "query": "Add-drop işlemleri hangi gün sona erer?",
     "query_variants": [
       "add-drop son gün ne zaman",
@@ -1385,8 +1389,8 @@
     "intent": "devamsizlik_final",
     "topic": "devamsizlik",
     "topic_label": "Devamsızlık",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/3fde6de1-6503-4417-b064-65c06de89f1d",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Devamsızlıktan kalan öğrenci finale girebilir mi?",
     "query_variants": [
       "devamsızlıktan kalınca final hakkı olur mu",
@@ -1433,8 +1437,8 @@
     "intent": "sinavlar_mazeret_basvuru",
     "topic": "sinavlar",
     "topic_label": "Sınavlar",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/0a10d86d-7915-4164-b60b-2e4d3ac59f19",
-    "source_title": "Yaz Okulu Uygulama Esasları",
+    "source_url": "https://ogrenciisleri.duzce.edu.tr/Sayfa/af7f/s_s_s_",
+    "source_title": "Öğrenci İşleri Sıkça Sorulan Sorular",
     "query": "Mazeret sınavı için nasıl başvuru yapılır?",
     "query_variants": [
       "mazeret sınav başvurusu nasıl oluyor",
@@ -1457,8 +1461,8 @@
     "intent": "sinavlar_but_final",
     "topic": "sinavlar",
     "topic_label": "Sınavlar",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/0070ab4a-559e-41a3-b1c7-1c28b68f0514",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Bütünleme notu final notunun yerine geçer mi?",
     "query_variants": [
       "büt notu finalin yerine yazılır mı",
@@ -1481,8 +1485,8 @@
     "intent": "sinavlar_yaz_okulu_but",
     "topic": "sinavlar",
     "topic_label": "Sınavlar",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/264a1c72-d5aa-4885-961e-75e0ba94acd5",
-    "source_title": "2024-2025 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "source_url": "https://content.duzce.edu.tr/file/0a10d86d-7915-4164-b60b-2e4d3ac59f19",
+    "source_title": "D.Ü. Yaz Okulu Yönergesi",
     "query": "Yaz okulunda bütünleme sınavı olur mu?",
     "query_variants": [
       "yaz okulunda büt var mı",
@@ -1529,8 +1533,8 @@
     "intent": "not_sistemi_kosullu_gecis",
     "topic": "not_sistemi_ortalama",
     "topic_label": "Not Sistemi / Ortalama",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/3fde6de1-6503-4417-b064-65c06de89f1d",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "DD ve DC notlarıyla koşullu geçiş nasıl oluyor?",
     "query_variants": [
       "dc dd ile ders geçilir mi",
@@ -1553,8 +1557,8 @@
     "intent": "not_sistemi_tekrar",
     "topic": "not_sistemi_ortalama",
     "topic_label": "Not Sistemi / Ortalama",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/06193c82-1968-4c61-9891-d55538ef9528",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Not yükseltmek için başarılı olduğum dersi tekrar alabilir miyim?",
     "query_variants": [
       "geçtiğim dersi not yükseltmek için tekrar seçebilir miyim",
@@ -1577,8 +1581,8 @@
     "intent": "mezuniyet_eksik_ders",
     "topic": "mezuniyet",
     "topic_label": "Mezuniyet",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/0bf859f9-969c-4171-b6ae-356555f8dd99",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Bir dersim eksikken mezun olabilir miyim?",
     "query_variants": [
       "tek ders kalınca mezun sayılır mıyım",
@@ -1601,8 +1605,8 @@
     "intent": "mezuniyet_staj",
     "topic": "mezuniyet",
     "topic_label": "Mezuniyet",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/2b51265c-b4f6-4ba4-b61d-7a8f4c6dd0ff",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Mezuniyet için stajın tamamlanmış olması gerekir mi?",
     "query_variants": [
       "stajı yapmadan mezun olunur mu",
@@ -1721,8 +1725,8 @@
     "intent": "yatay_gecis_takvim",
     "topic": "yatay_gecis",
     "topic_label": "Yatay Geçiş",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/cd218698-9e13-4d5b-911a-deeb096326de",
-    "source_title": "Yatay Geçiş Başvuru Esasları",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "query": "Yatay geçiş başvuruları ne zaman açıklanır?",
     "query_variants": [
       "yatay geçiş takvimi ne zaman yayımlanır",
@@ -1793,7 +1797,7 @@
     "intent": "harc_ucret_son_gun",
     "topic": "harc_ucret",
     "topic_label": "Harç / Ücret",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/c4035fe1-0ea7-42b8-a7dc-8929456f9745",
+    "source_url": "",
     "source_title": "Katkı Payı ve Öğrenim Ücreti",
     "query": "Harç ödeme için son gün ne zaman?",
     "query_variants": [
@@ -1810,15 +1814,16 @@
       "son ödeme tarihi",
       "akademik takvim",
       "kayıt yenileme ilişkisi"
-    ]
+    ],
+    "kaynak_notu": "Verideki belgelerin hicbiri bu soruyu cevaplamiyor (Aralik 2026 taramasi); kaynak bulunana kadar K1 olcumune girmez."
   },
   {
     "id": "harc_ucret_005",
     "intent": "harc_ucret_iade",
     "topic": "harc_ucret",
     "topic_label": "Harç / Ücret",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/c4035fe1-0ea7-42b8-a7dc-8929456f9745",
-    "source_title": "Katkı Payı ve Öğrenim Ücreti",
+    "source_url": "https://content.duzce.edu.tr/file/d6d1f724-38cd-428c-ad3b-935962d29dd2",
+    "source_title": "Harç İadesi Başvuru Dilekçesi",
     "query": "Fazla yatırılan harç iade edilir mi?",
     "query_variants": [
       "yanlış yatırılan katkı payı geri alınır mı",
@@ -1865,8 +1870,8 @@
     "intent": "burs_belge",
     "topic": "burs",
     "topic_label": "Burs",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/22a1f570-c7f7-4dd8-8598-616f2ae00e21",
-    "source_title": "Burs Başvuru Duyuruları",
+    "source_url": "https://content.duzce.edu.tr/file/839f5e5e-8ca6-47cc-a059-fb694eabea59",
+    "source_title": "Düzce Üniversitesi Yemek Bursu Yönergesi",
     "query": "Burs başvurusunda hangi belgeler istenir?",
     "query_variants": [
       "burs için gerekli evraklar neler",
@@ -1889,7 +1894,7 @@
     "intent": "burs_sonuclar",
     "topic": "burs",
     "topic_label": "Burs",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/6ed94076-f5da-44ae-aa4a-244b58ad825e",
+    "source_url": "",
     "source_title": "Burs Başvuru Duyuruları",
     "query": "Burs sonuçları ne zaman açıklanır?",
     "query_variants": [
@@ -1906,15 +1911,16 @@
       "sonuç tarihi",
       "duyuru",
       "ilan yöntemi"
-    ]
+    ],
+    "kaynak_notu": "Verideki belgelerin hicbiri bu soruyu cevaplamiyor (Aralik 2026 taramasi); kaynak bulunana kadar K1 olcumune girmez."
   },
   {
     "id": "burs_006",
     "intent": "burs_basarisizlik",
     "topic": "burs",
     "topic_label": "Burs",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/22a1f570-c7f7-4dd8-8598-616f2ae00e21",
-    "source_title": "Burs Başvuru Duyuruları",
+    "source_url": "https://content.duzce.edu.tr/file/839f5e5e-8ca6-47cc-a059-fb694eabea59",
+    "source_title": "Düzce Üniversitesi Yemek Bursu Yönergesi",
     "query": "Başarısız olursam bursum kesilir mi?",
     "query_variants": [
       "ortalama düşünce burs kesilir mi",
@@ -1937,8 +1943,8 @@
     "intent": "ogrenci_belgesi_e_devlet",
     "topic": "ogrenci_belgesi_transkript",
     "topic_label": "Öğrenci Belgesi / Transkript",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/b67441bf-8724-4f5a-b340-a963f8354d6a",
-    "source_title": "Ders Muafiyeti ve İntibak Esasları",
+    "source_url": "https://ef.duzce.edu.tr/duyuru/4266/fakultemz-ogrenc-sler-letsm-blgler",
+    "source_title": "Öğrenci İşleri İletişim ve Belge İşlemleri",
     "query": "Öğrenci belgesini e-Devlet üzerinden alabilir miyim?",
     "query_variants": [
       "öğrenci belgesi e devletten çıkar mı",
@@ -1961,7 +1967,7 @@
     "intent": "transkript_ucret",
     "topic": "ogrenci_belgesi_transkript",
     "topic_label": "Öğrenci Belgesi / Transkript",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/b67441bf-8724-4f5a-b340-a963f8354d6a",
+    "source_url": "",
     "source_title": "Ders Muafiyeti ve İntibak Esasları",
     "query": "İngilizce transkript ücretli mi?",
     "query_variants": [
@@ -1978,15 +1984,16 @@
       "İngilizce transkript",
       "ücret",
       "talep süreci"
-    ]
+    ],
+    "kaynak_notu": "Verideki belgelerin hicbiri bu soruyu cevaplamiyor (Aralik 2026 taramasi); kaynak bulunana kadar K1 olcumune girmez."
   },
   {
     "id": "ogrenci_belgesi_transkript_006",
     "intent": "transkript_onayli",
     "topic": "ogrenci_belgesi_transkript",
     "topic_label": "Öğrenci Belgesi / Transkript",
-    "source_url": "https://cdn.duzce.edu.tr/File/GetFile/5c5910a2-7cf3-475c-86ff-83539c7b73da",
-    "source_title": "Kayıt Yenileme İşlemleri",
+    "source_url": "https://ef.duzce.edu.tr/duyuru/4266/fakultemz-ogrenc-sler-letsm-blgler",
+    "source_title": "Öğrenci İşleri İletişim ve Belge İşlemleri",
     "query": "Onaylı transkripti nereden alırım?",
     "query_variants": [
       "imzalı kaşeli transkript nasıl alınır",
@@ -2009,7 +2016,7 @@
     "intent": "askerlik_tecili_sure",
     "topic": "askerlik_tecili",
     "topic_label": "Askerlik Tecili",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458",
+    "source_url": "",
     "source_title": "Askerlik Tecil İşlemleri",
     "query": "Öğrencilik nedeniyle tecil ne zamana kadar sürer?",
     "query_variants": [
@@ -2026,14 +2033,15 @@
       "tecil süresi",
       "öğrencilik durumu",
       "bitiş"
-    ]
+    ],
+    "kaynak_notu": "Verideki belgelerin hicbiri bu soruyu cevaplamiyor (Aralik 2026 taramasi); kaynak bulunana kadar K1 olcumune girmez."
   },
   {
     "id": "askerlik_tecili_005",
     "intent": "askerlik_mezuniyet",
     "topic": "askerlik_tecili",
     "topic_label": "Askerlik Tecili",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458",
+    "source_url": "",
     "source_title": "Askerlik Tecil İşlemleri",
     "query": "Mezun olunca askerlik tecilim hemen bozulur mu?",
     "query_variants": [
@@ -2050,14 +2058,15 @@
       "mezuniyet sonrası",
       "tecil durumu",
       "askerlik şubesi"
-    ]
+    ],
+    "kaynak_notu": "Verideki belgelerin hicbiri bu soruyu cevaplamiyor (Aralik 2026 taramasi); kaynak bulunana kadar K1 olcumune girmez."
   },
   {
     "id": "askerlik_tecili_006",
     "intent": "askerlik_ilisik",
     "topic": "askerlik_tecili",
     "topic_label": "Askerlik Tecili",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458",
+    "source_url": "",
     "source_title": "Askerlik Tecil İşlemleri",
     "query": "Kaydım silinirse askerlik tecilim ne olur?",
     "query_variants": [
@@ -2074,7 +2083,8 @@
       "ilişik kesme",
       "tecil iptali",
       "bildirim"
-    ]
+    ],
+    "kaynak_notu": "Verideki belgelerin hicbiri bu soruyu cevaplamiyor (Aralik 2026 taramasi); kaynak bulunana kadar K1 olcumune girmez."
   },
   {
     "id": "disiplin_islemleri_004",
@@ -2105,8 +2115,8 @@
     "intent": "disiplin_savunma",
     "topic": "disiplin_islemleri",
     "topic_label": "Disiplin İşlemleri",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d1618f0a-1e79-4d1b-9995-3c9dc779a864",
-    "source_title": "Öğrenci Disiplin Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/a3dc4e5a-a9d6-45f0-8ec8-0b6d8293987c",
+    "source_title": "2547 Sayılı Yükseköğretim Kanunu 54. Madde (Öğrenci Disiplin İşleri)",
     "query": "Savunma alınmadan disiplin cezası verilebilir mi?",
     "query_variants": [
       "disiplin sürecinde savunma zorunlu mu",
@@ -2129,8 +2139,8 @@
     "intent": "disiplin_itiraz_sure",
     "topic": "disiplin_islemleri",
     "topic_label": "Disiplin İşlemleri",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d1618f0a-1e79-4d1b-9995-3c9dc779a864",
-    "source_title": "Öğrenci Disiplin Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/a3dc4e5a-a9d6-45f0-8ec8-0b6d8293987c",
+    "source_title": "2547 Sayılı Yükseköğretim Kanunu 54. Madde (Öğrenci Disiplin İşleri)",
     "query": "Disiplin kararına kaç gün içinde itiraz edilir?",
     "query_variants": [
       "disiplin cezası itiraz süresi nedir",
@@ -2153,8 +2163,8 @@
     "intent": "akademik_takvim_kayit",
     "topic": "akademik_takvim_duyurular",
     "topic_label": "Akademik Takvim / Duyurular",
-    "source_url": "https://ogrenciisleri.duzce.edu.tr/duyurular",
-    "source_title": "Akademik Takvim",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "query": "Kayıt yenileme tarihleri akademik takvimde yazar mı?",
     "query_variants": [
       "ders kaydı tarihleri akademik takvimde olur mu",
@@ -2201,8 +2211,8 @@
     "intent": "akademik_takvim_sinav",
     "topic": "akademik_takvim_duyurular",
     "topic_label": "Akademik Takvim / Duyurular",
-    "source_url": "https://ogrenciisleri.duzce.edu.tr/duyurular",
-    "source_title": "Akademik Takvim",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "query": "Final ve bütünleme tarihleri akademik takvimde yer alır mı?",
     "query_variants": [
       "sınav tarihleri akademik takvimde olur mu",
@@ -2393,8 +2403,8 @@
     "intent": "mezuniyet_temin_sartlar",
     "topic": "mezuniyet",
     "topic_label": "Mezuniyet",
-    "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/0bf859f9-969c-4171-b6ae-356555f8dd99",
-    "source_title": "Lisans Eğitim Öğretim Yönetmeliği",
+    "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+    "source_title": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
     "query": "Bilgisayar mühendisliğinde mezun olabilmek için staj dışında hangi temel şartlar sağlanmalı?",
     "query_variants": [
       "mezuniyet için staj dışında hangi koşullar var",
