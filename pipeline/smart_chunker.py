@@ -276,9 +276,131 @@ def clean_text(text: str) -> str:
     return cleaned.strip()
 
 
+# Belge basliginin aranacagi bas kisim (karakter). Resmi Gazete ust bilgisi ve uzun
+# basliklar buna sigar; metnin govdesindeki gecisler sigmaz.
+TITLE_HEAD_CHARS = 400
+
+# Basliktan once gelen ust bilgi satirlari: "T.C.", sayfa numarasi, Resmi Gazete tarihi ve
+# sayisi, "YÖNETMELİK", "Düzce Üniversitesinden:", komisyon tutanagi, "EK-2".
+HEADER_LINE_PATTERN = re.compile(
+    r"^(?:t\.?\s*c\.?|\d{1,3}|ek\s*-?\s*\d+|yonetmelik|yonerge|resm\w? ?gazete.*|sayi\s*:?.*"
+    r"|duzce universitesinden\s*:?|.*mevzuat komisyonu.*|.*toplanti tutanagi.*"
+    r"|\d{1,2}\s+(?:ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+\d{4}.*)$"
+)
+# Baslik blogunun bittigi yer: ilk bolum, "Amac" ya da ilk madde.
+TITLE_STOP_PATTERN = re.compile(r"^(?:birinci bolum|bolum\s*1|amac\b.*|madde\s*\d+.*|genel hukumler)$")
+# Bir belge basligini bitiren turler.
+DOCUMENT_TYPE_PATTERN = re.compile(
+    r"\b(?:yonetmeligi|yonergesi|esaslari|esaslar|ilkeleri|talimati|kilavuzu|proseduru|usulleri"
+    r"|(?:hakkinda|iliskin|dair) (?:yonetmelik|yonerge))\b"
+)
+# Resmi belgelerin basligi uzun olabilir (pedagojik formasyon esaslari ~150 karakter).
+MAX_FORMAL_TITLE_LENGTH = 200
+SMALL_TITLE_WORDS = {"ve", "ile", "ilə", "icin", "için", "veya", "ya", "da", "de", "ki"}
+
+
+def turkish_title_case(text: str) -> str:
+    """BÜYÜK HARFLİ başlığı 'Lisans Eğitim-Öğretim ve Sınav Yönetmeliği' biçimine çevirir."""
+
+    # Turkce harfi hic olmayan ("DUZCE UNIVERSITESI") metinde I harfi "ı" degil "i" okunur.
+    turkish = any(ch in text for ch in "İŞĞÜÖÇışğüöç")
+
+    def lower_tr(word: str) -> str:
+        if turkish:
+            word = word.replace("I", "ı").replace("İ", "i")
+        return word.lower()
+
+    def cap_tr(word: str) -> str:
+        if not word:
+            return word
+        first = {"i": "İ", "ı": "I"}.get(word[0], word[0].upper()) if turkish else word[0].upper()
+        return first + word[1:]
+
+    words = []
+    for index, word in enumerate(text.split()):
+        lowered = lower_tr(word)
+        if index and lowered in SMALL_TITLE_WORDS:
+            words.append(lowered)
+            continue
+        # "EĞİTİM-ÖĞRETİM", "TEZİ/ÇALIŞMASI", "(MEYOK)" gibi parcalarin her biri buyuk harfle baslar
+        words.append(re.sub(r"(^|[-/(])(\w)", lambda m: m.group(1) + cap_tr(m.group(2)), lowered))
+    return " ".join(words)
+
+
+def _mostly_upper(line: str) -> bool:
+    letters = [ch for ch in line if ch.isalpha()]
+    return bool(letters) and sum(ch.isupper() for ch in letters) / len(letters) >= 0.8
+
+
+def formal_document_title(text: str, max_lines: int = 30) -> str:
+    """Yonetmelik/yonerge gibi resmi belgelerin, bazen birkac satira bolunmus basligini bulur.
+
+    Ornek: "11 Mayıs 2025 PAZAR / Resmî Gazete / ... / DÜZCE ÜNİVERSİTESİ LİSANS EĞİTİM-ÖĞRETİM VE /
+    SINAV YÖNETMELİĞİ / BİRİNCİ BÖLÜM" -> "Düzce Üniversitesi Lisans Eğitim-Öğretim ve Sınav Yönetmeliği".
+    Eskiden ilk satir alindigi icin bu belgenin basligi "11 Mayıs 2025 PAZAR" oluyordu.
+    """
+    # Bazi PDF'lerde Turkce harfler bozuk cikiyor: "EĞĠTĠM", "YURTDIġINDA".
+    text = str(text).replace("Ġ", "İ").replace("ġ", "ş")
+    lines: List[str] = []
+    for raw_line in text.splitlines():
+        line = " ".join(raw_line.split()).strip()
+        if not line:
+            continue
+        if TITLE_STOP_PATTERN.match(normalize_text(line)):
+            break
+        lines.append(line)
+        if len(lines) >= max_lines:
+            break
+
+    end = None
+    for index in range(len(lines) - 1, -1, -1):
+        normalized = normalize_text(lines[index])
+        if index and normalized in {"yonetmelik", "yonerge"}:
+            # "... HAKKINDA" / "YÖNETMELİK" iki satira bolunmus olabilir
+            normalized = f"{normalize_text(lines[index - 1])} {normalized}"  # "... İLİŞKİN" / "YÖNETMELİK"
+        if DOCUMENT_TYPE_PATTERN.search(normalized) and _mostly_upper(lines[index]):
+            end = index
+            break
+    if end is None:
+        return ""
+
+    block = [lines[end]]
+    for index in range(end - 1, max(end - 4, -1), -1):
+        line = lines[index]
+        if HEADER_LINE_PATTERN.match(normalize_text(line)) or not _mostly_upper(line):
+            break
+        block.insert(0, line)
+
+    title = ""
+    for part in block:
+        if title.endswith("-"):
+            title += part  # "EĞİTİM-" + "ÖĞRETİM"
+        else:
+            title = f"{title} {part}".strip()
+    words = title.split()
+    half = len(words) // 2
+    if len(words) % 2 == 0 and words[:half] == words[half:]:
+        title = " ".join(words[:half])  # baslik iki kez yazilmis (kapak + ilk sayfa)
+    title = re.sub(r"(\w)ÜNİVERSİTESİ", r"\1 ÜNİVERSİTESİ", title)  # "DÜZCEÜNİVERSİTESİ"
+    title = re.sub(r"^T\.\s*C\.\s*", "", title)
+    if normalize_text(title).startswith("icindekiler"):
+        return ""
+    title = turkish_title_case(title)
+    if len(title) > MAX_FORMAL_TITLE_LENGTH or len(title.split()) < 2:
+        return ""
+    return title
+
+
+def is_header_line(line: str) -> bool:
+    return bool(HEADER_LINE_PATTERN.match(normalize_text(line)))
+
+
 def canonical_title_from_signals(url: str, text: str) -> str:
     normalized_url = str(url).lower()
-    normalized_text = normalize_text(str(text)[:1800])
+    # Icerik kurallari yalnizca belgenin basina bakar. Eskiden ilk 1800 karaktere bakiliyordu;
+    # "transkript" ya da "Lisans ... Yonetmeligi" metnin icinde gecince belgeye yanlis baslik
+    # veriliyordu (or. On Lisans Yonetmeligi -> "Ogrenci Belgesi ve Transkript Islemleri").
+    normalized_text = normalize_text(str(text)[:TITLE_HEAD_CHARS])
     combined = f"{normalized_url} {normalized_text}"
 
     url_overrides = [
@@ -296,6 +418,10 @@ def canonical_title_from_signals(url: str, text: str) -> str:
     for marker, title in url_overrides:
         if marker in normalized_url:
             return title
+
+    formal = formal_document_title(text)
+    if formal:
+        return formal
 
     content_overrides = [
         ("tek cift ders sinavlari hakkinda sss", "Tek/Çift Ders Sınavları Hakkında SSS"),
@@ -327,8 +453,10 @@ def extract_title(text: str, url: str, kategori: str, icerik_tipi: str) -> str:
     lines = [" ".join(line.split()).strip() for line in text.splitlines()]
     candidates = []
     for line in lines[:25]:
-        if not line or is_noise_line(line):
+        if not line or is_noise_line(line) or is_header_line(line):
             continue
+        if line.startswith("*") or "…" in line or "...." in line:
+            continue  # form dipnotu ya da doldurulacak bos alan
         normalized = normalize_text(line)
         if len(normalized) < 4:
             continue
