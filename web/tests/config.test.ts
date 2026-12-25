@@ -55,6 +55,12 @@ describe("ayar dosyası", () => {
     }
   });
 
+  it("varsayılan bölüm listede ve hiçbir bölüm iki kez yok", () => {
+    const values = site.programs.map((program) => program.value);
+    expect(values).toContain(site.defaultProgram);
+    expect(new Set(values).size).toBe(values.length);
+  });
+
   it("Türkçe ve İngilizce metinlerde aynı yer tutucular var", () => {
     const slots = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
     for (const key of Object.keys(STRINGS.tr) as (keyof typeof STRINGS.tr)[]) {

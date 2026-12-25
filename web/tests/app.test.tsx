@@ -54,6 +54,51 @@ describe("karşılama", () => {
   });
 });
 
+describe("bölüm seçimi", () => {
+  const scope = (calls: ReturnType<typeof mockApi>) => calls.findLast((call) => call.path === "/chat/stream")!.body.program_scope;
+
+  it("varsayılan bölüm seçili gelir ve soruyla gider", async () => {
+    const calls = mockApi();
+    open();
+    expect(screen.getByLabelText("Bölüm")).toHaveValue(site.defaultProgram);
+    await ask("Staj kaç gün?");
+    await screen.findByText("Kaynaklar");
+    expect(scope(calls)).toBe(site.defaultProgram);
+    expect(localStorage.getItem("asistan.bolum")).toBeNull();
+  });
+
+  it("öğrencinin seçimi sonraki soruya uygulanır ve sayfa yenilenince varsayılanın önüne geçer", async () => {
+    const calls = mockApi();
+    const page = open();
+    await userEvent.selectOptions(screen.getByLabelText("Bölüm"), "Orman Mühendisliği");
+    await ask("Staj kaç gün?");
+    await screen.findByText("Kaynaklar");
+    expect(scope(calls)).toBe("orman_muhendisligi");
+    page.unmount();
+    open();
+    expect(screen.getByLabelText("Bölüm")).toHaveValue("orman_muhendisligi");
+  });
+
+  it("bölüm kaldırılabilir ve bu da hatırlanır", async () => {
+    const calls = mockApi();
+    const page = open();
+    await userEvent.selectOptions(screen.getByLabelText("Bölüm"), "Bölüm seçmeden");
+    await ask("Staj kaç gün?");
+    await screen.findByText("Kaynaklar");
+    expect(scope(calls)).toBeNull();
+    page.unmount();
+    open();
+    expect(screen.getByLabelText("Bölüm")).toHaveValue("");
+  });
+
+  it("listeden kalkmış eski seçim yerine varsayılan gelir", () => {
+    localStorage.setItem("asistan.bolum", "kapanan_bolum");
+    mockApi();
+    open();
+    expect(screen.getByLabelText("Bölüm")).toHaveValue(site.defaultProgram);
+  });
+});
+
 describe("cevap durumları", () => {
   it("tabloyu tablo olarak, kaynak etiketini düğme olarak gösterir", async () => {
     mockApi(respond("Süreler: [Kaynak 1]\n\n| Ders | Süre |\n|---|---|\n| BM399 | 25 iş günü |", [SOURCE]));

@@ -23,6 +23,8 @@ export interface AssistantMessage {
   kind?: AnswerKind;
   createdAt: number;
   language: Language;
+  /** Soru sorulurken seçili olan bölüm. */
+  program: string;
   status: "running" | "done" | "stopped" | "error";
   /** Beklerken gösterilen adım; yalnızca status "running" iken anlamlı. */
   stage?: { step: "search" } | { step: "read"; titles: string[] } | { step: "write" };
@@ -70,7 +72,13 @@ function save(sessions: ChatSession[]): void {
   writeItem(STORAGE_KEY, JSON.stringify(plain));
 }
 
-export function createChatStore(programScope: string) {
+/**
+ * Sunucu, sohbetin hafızasında ilk bölümü tutar ve bölüm kaldırılınca bile ona döner. Bölüm başına ayrı
+ * oturum açılınca seçim hemen geçerli olur ve bir bölümün cevapları ötekine karışmaz.
+ */
+const serverSession = (sessionId: string, program: string) => `${sessionId}.${program || "genel"}`;
+
+export function createChatStore() {
   let sessions = load();
   let active = emptySession();
   let state: ChatState = { sessions, active };
@@ -100,7 +108,7 @@ export function createChatStore(programScope: string) {
     );
   }
 
-  async function run(sessionId: string, query: string, language: Language) {
+  async function run(sessionId: string, query: string, language: Language, program: string) {
     const id = createId();
     const controller = new AbortController();
     running.set(sessionId, controller);
@@ -111,6 +119,7 @@ export function createChatStore(programScope: string) {
       sources: [],
       createdAt: Date.now(),
       language,
+      program,
       status: "running",
       stage: { step: "search" },
     };
@@ -120,7 +129,7 @@ export function createChatStore(programScope: string) {
     let reading = false;
     try {
       const result = await streamChat(
-        { query, sessionId, programScope, language, signal: controller.signal },
+        { query, sessionId: serverSession(sessionId, program), programScope: program, language, signal: controller.signal },
         {
           onEvidence: (titles) => {
             reading = true;
@@ -151,7 +160,7 @@ export function createChatStore(programScope: string) {
     getState: () => state,
 
     /** Yeni soru. Bu sohbette bir cevap yazılırken ya da soru sunucunun alt sınırından kısaysa gönderilmez. */
-    async send(input: string, language: Language) {
+    async send(input: string, language: Language, program: string) {
       const text = input.trim();
       const { id } = active;
       if (text.length < 2 || running.has(id)) return;
@@ -159,17 +168,17 @@ export function createChatStore(programScope: string) {
       const title = active.title || text.replace(/\s+/g, " ").slice(0, 60);
       active = { ...active, title, messages: [...active.messages, message], updatedAt: Date.now() };
       sessions = [active, ...sessions.filter((item) => item.id !== id)];
-      await run(id, text, language);
+      await run(id, text, language, program);
     },
 
     /** Son cevabı atıp aynı soruyu yeniden gönderir. API'de ayrı bir uç yok; sunucu bunu yeni soru sayar. */
-    async regenerate(language: Language) {
+    async regenerate(language: Language, program: string) {
       const { id, messages } = active;
       const index = messages.findLastIndex((item) => item.role === "user");
       const question = messages[index];
       if (!question || running.has(id)) return;
       update(id, (session) => ({ ...session, messages: session.messages.slice(0, index + 1) }), false);
-      await run(id, question.text, language);
+      await run(id, question.text, language, program);
     },
 
     stop() {
@@ -191,11 +200,13 @@ export function createChatStore(programScope: string) {
 
     remove(sessionId: string) {
       running.get(sessionId)?.abort();
+      const messages = sessions.find((item) => item.id === sessionId)?.messages ?? [];
+      const programs = new Set(messages.flatMap((item) => (item.role === "assistant" ? [item.program ?? ""] : [])));
       sessions = sessions.filter((item) => item.id !== sessionId);
       if (active.id === sessionId) active = emptySession();
       publish(true);
       // Sunucudaki kısa hafıza da silinsin; ulaşılamazsa zaten kendiliğinden düşer.
-      void resetMemory(sessionId).catch(() => undefined);
+      for (const program of programs) void resetMemory(serverSession(sessionId, program)).catch(() => undefined);
     },
 
     /** Başarısızsa hata fırlatır; düğme "gönderilemedi" der. */
