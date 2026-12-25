@@ -140,6 +140,33 @@ jobs:
           cat k1-hafif.md | tee -a "$GITHUB_STEP_SUMMARY"
           exit ${status:-0}
 
+      # PR'da: ayni makinede once PR'in, sonra main'in kodu olculur. int8 sorgu hesabi islemciye gore
+      # kucuk farklar verdigi icin onceki calismalarla karsilastirma birkac soru oynuyor; burada fark
+      # yalniz koddan gelir. PR olcumu iki kez alinir: ayni makinede sonucun sabit oldugu da gorulur.
+      # Yalniz bilgi; is kirmizi olmaz, esik yok.
+      - name: Katman 1 - main ile ayni makinede karsilastirma (hafif arama)
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        continue-on-error: true
+        env:
+          CHATBOT_ENABLE_RERANKER: "0"
+          CHATBOT_VECTOR_BACKEND: light
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python tests/k1_compare.py snapshot k1-pr.json
+          python tests/k1_compare.py snapshot k1-pr-tekrar.json
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git worktree add --detach ../main-kodu "$BASE_SHA"
+          # Ayni ONNX modelleri; belge vektorleri main'in parcalarindan (parcalar ve kod ayniysa kopyalanir)
+          cp -r models ../main-kodu/
+          if cmp -s data/chunks.json ../main-kodu/data/chunks.json && cmp -s pipeline/build_vectors.py ../main-kodu/pipeline/build_vectors.py; then
+            mkdir -p ../main-kodu/db && cp -r db/vectors ../main-kodu/db/
+          else
+            (cd ../main-kodu && python pipeline/build_vectors.py --skip-download)
+          fi
+          cp tests/k1_compare.py ../main-kodu/tests/k1_compare.py
+          (cd ../main-kodu && python tests/k1_compare.py snapshot "$GITHUB_WORKSPACE/k1-main.json")
+          python tests/k1_compare.py compare k1-main.json k1-pr.json --repeat k1-pr-tekrar.json | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Bellek dokumu (hafif arama)
         if: ${{ !cancelled() }}
         run: python tests/memory_profile.py | tee -a "$GITHUB_STEP_SUMMARY"
