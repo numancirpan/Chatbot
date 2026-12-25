@@ -193,6 +193,21 @@ def slug_candidates(url: str) -> List[str]:
     return candidates
 
 
+# Adres adinda Turkce harfler yok; baslikta sik gecen kelimeler duzeltilir ("sikca" -> "sıkça").
+_SLUG_TURKISH = {
+    "sikca": "sıkça", "kayitlari": "kayıtları", "kayit": "kayıt", "esnasinda": "esnasında",
+    "cevaplari": "cevapları", "ogrenci": "öğrenci", "islemleri": "işlemleri", "sinav": "sınav",
+    "sinavlari": "sınavları", "gecis": "geçiş", "ucret": "ücret", "ucretleri": "ücretleri",
+}
+
+
+def slug_title(phrase: str) -> str:
+    """Adresteki adi okunur basliga cevirir: "ders kayitlari ... sorular" -> "Ders kayıtları ... sorular"."""
+    words = [_SLUG_TURKISH.get(word.lower(), word) for word in phrase.split()]
+    text = " ".join(words)
+    return text[:1].upper() + text[1:]
+
+
 def trim_to_relevant_start(text: str, url: str) -> str:
     normalized_text = normalize_text(text)
     best_index = None
@@ -648,6 +663,10 @@ def extract_title(text: str, url: str, kategori: str, icerik_tipi: str) -> str:
     if "cift anadal" in normalized_joined or "yandal" in normalized_joined:
         return "CAP ve Yandal"
     first = candidates[0]
+    if icerik_tipi == "html" and first.lstrip("-•* ").endswith("?") and url_titles:
+        # Sikca sorulan sorular sayfasinin ilk sorusu baslik olmaz ("Çakışan dersleri seçebilir miyim?"
+        # sayfanin 9 parcasinin hepsine baslik oluyordu); sayfanin adresindeki adi kullanilir.
+        return slug_title(url_titles[0])
     if "akademik takvim" in normalized_joined:
         return "Akademik Takvim"
     if re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{4}", first):

@@ -30,9 +30,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from core.prompts import LLM_BUSY_TEXT  # noqa: E402
-from core.chatbot import LLM_UNAVAILABLE_TEXT, NO_ANSWER_TEXT, SCOPE_CLARIFICATION_TEXT, RAGChatbot, normalize_text  # noqa: E402
+from core.chatbot import LLM_UNAVAILABLE_TEXT, NO_ANSWER_TEXT, SCOPE_CLARIFICATION_TEXT, RAGChatbot, content_key, normalize_text  # noqa: E402
 from core import settings  # noqa: E402
-from core.doc_urls import resolve_source_url, source_key  # noqa: E402
+from core.doc_urls import document_guid, resolve_source_url, source_key  # noqa: E402
 from core.llm import LLMError, get_provider  # noqa: E402
 from tests.test_retrieval import load_cases  # noqa: E402
 
@@ -137,6 +137,56 @@ def load_eval_cases(cases_path: str | None):
     return cases, "answer"
 
 
+class CopyIndex:
+    """Ayni belgenin kopyalarini tanir (ek olcum; golden ve mevcut oranlar degismez).
+
+    Sitede ayni yonetmelik birden cok adreste duruyor (eski ve yeni dosya kimligi). Golden tek adres
+    verdigi icin kopyadan cevap veren bot "kaynak isabeti yok" sayiliyordu. Iki adres kopya sayilir:
+    - en az bir parcasinin metni ayniysa (content_key), ya da
+    - ikisi de belge dosyasiysa ve basliklari ayniysa ("D.Ü." / "Düzce Üniversitesi" on eki yok sayilir).
+    Konusu ayni ama metni farkli "esdeger" belgeler sayilmaz; onlar icin golden'a dokunmak gerekir.
+    """
+
+    def __init__(self, chunks: list):
+        self.titles: dict = {}
+        self.contents: dict = {}
+        for chunk in chunks:
+            key = source_key(chunk.get("source_url", ""))
+            self.titles.setdefault(key, self._title_key(chunk.get("source_title", "")))
+            text_key = content_key(chunk)
+            if text_key:
+                self.contents.setdefault(key, set()).add(text_key)
+
+    @staticmethod
+    def _title_key(title: str) -> str:
+        text = normalize_text(title)
+        for prefix in ("d u ", "du ", "duzce universitesi "):
+            if text.startswith(prefix):
+                text = text[len(prefix):]
+        return text.strip()
+
+    def is_copy(self, url_a: str, url_b: str) -> bool:
+        a, b = source_key(url_a), source_key(url_b)
+        if not a or not b:
+            return False
+        if a == b:
+            return True
+        if self.contents.get(a, set()) & self.contents.get(b, set()):
+            return True
+        both_documents = document_guid(url_a) and document_guid(url_b)
+        return bool(both_documents and self.titles.get(a) and self.titles.get(a) == self.titles.get(b))
+
+
+_COPY_INDEX = None
+
+
+def copy_index() -> CopyIndex:
+    global _COPY_INDEX
+    if _COPY_INDEX is None:
+        _COPY_INDEX = CopyIndex(json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8")))
+    return _COPY_INDEX
+
+
 UNANSWERED_FLAGS = {"no_answer", "clarification", "llm_unavailable"}
 
 
@@ -165,6 +215,9 @@ def ask_case(bot, case: dict) -> dict:
         "source_hit": expected in [source_key(s.get("url")) for s in result["kaynaklar"]] if expected else None,
         # Beklenen belge LLM'e verilen kanitlar arasinda miydi? (cevap verilmese de aramanin isabeti)
         "evidence_hit": expected in evidence_keys if expected else None,
+        # Ayni olcumler, beklenen belgenin kopyalari da isabet sayilarak (CopyIndex). Ek alan.
+        "source_hit_copy": any(copy_index().is_copy(case["source_url"], s.get("url", "")) for s in result["kaynaklar"]) if expected else None,
+        "evidence_hit_copy": any(copy_index().is_copy(case["source_url"], item.get("source_url", "")) for item in bot.last_answer_context) if expected else None,
         "answer_seconds": round(time.time() - started, 1),
         "bot_model": bot.model_name,
     }
@@ -260,6 +313,13 @@ def summarize(rows: list, bot_model: str, judge_model: str, program_scope: str =
             summary["source_hit_rate_answered"] = sum(bool(r["source_hit"]) for r in answered) / len(answered)
     if rows[0].get("evidence_hit") is not None:
         summary["evidence_hit_rate"] = sum(bool(r.get("evidence_hit")) for r in rows) / total
+    # Kopyalari da isabet sayan ek olcumler (eski cevap dosyalarinda bu alanlar yoktur).
+    if rows[0].get("source_hit_copy") is not None:
+        answered = [r for r in rows if not UNANSWERED_FLAGS & set(r["flags"])]
+        if answered:
+            summary["source_hit_copy_rate_answered"] = sum(bool(r.get("source_hit_copy")) for r in answered) / len(answered)
+    if rows[0].get("evidence_hit_copy") is not None:
+        summary["evidence_hit_copy_rate"] = sum(bool(r.get("evidence_hit_copy")) for r in rows) / total
     summary["llm_unavailable"] = sum("llm_unavailable" in r["flags"] for r in rows)
     return summary
 

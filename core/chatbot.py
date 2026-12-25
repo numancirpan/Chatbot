@@ -4,7 +4,7 @@ import os
 import re
 import sqlite3
 from collections import Counter
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, Iterable, List, Optional
 
 from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.messages import AIMessage, HumanMessage
@@ -80,6 +80,7 @@ from core.intents import (  # noqa: F401
     is_follow_up_query,
     asks_university_wide_staj_rule,
     is_program_specific_query,
+    names_other_level,
     names_unnamed_unit,
     is_scope_clarification_query,
 )
@@ -160,6 +161,31 @@ def choose_vector_backend() -> str:
 
 # Bolum secilmemisken tek bir fakultenin belgesinin RRF puani bu katsayiyla carpilir.
 OTHER_UNIT_PENALTY = float(os.getenv("CHATBOT_OTHER_UNIT_PENALTY", "0.75"))
+# Lisans disi duzeyin (ön lisans, lisansüstü) ya da ayri programin (formasyon) belgesi; bolum secili olsa da uygulanir.
+OTHER_LEVEL_PENALTY = float(os.getenv("CHATBOT_OTHER_LEVEL_PENALTY", "0.75"))
+
+
+def content_key(chunk: Dict) -> str:
+    """Ayni metnin kopyalarini tanimak icin: harf ve rakamlarin ilk 200'u.
+
+    Ayni belge sitede iki adreste (or. eski ve yeni dosya kimligi) duruyor; ikisinin parcasi
+    kanitlara birlikte girince 5 yerden 2'si ayni metne gidiyor, baska bir belge disarida kaliyordu.
+    """
+    return re.sub(r"\W+", "", normalize_text(chunk.get("content", "")))[:200]
+
+
+def unique_chunks(chunks: Iterable[Dict], limit: int) -> List[Dict]:
+    """Siradaki parcalardan, metni daha once gelmis olanlari atlayarak ilk `limit` tanesini dondurur."""
+    seen, result = set(), []
+    for chunk in chunks:
+        key = content_key(chunk)
+        if key and key in seen:
+            continue
+        seen.add(key)
+        result.append(chunk)
+        if len(result) >= limit:
+            break
+    return result
 
 
 class RAGChatbot:
@@ -423,8 +449,12 @@ class RAGChatbot:
             for index in scores:
                 if names_unnamed_unit(self.chunks[index], query):
                     scores[index] *= OTHER_UNIT_PENALTY
+        # Ön lisans / lisansüstü belgesi lisans sorusunda geri plana alinir (bolum secili olsa da).
+        for index in scores:
+            if names_other_level(self.chunks[index], query):
+                scores[index] *= OTHER_LEVEL_PENALTY
         pool_size = max(k, RERANK_POOL) if self.enable_reranker else k
-        candidates = [self.chunks[index] for index in sorted(scores, key=scores.get, reverse=True)[:pool_size]]
+        candidates = unique_chunks((self.chunks[index] for index in sorted(scores, key=scores.get, reverse=True)), pool_size)
         if not self.enable_reranker or len(candidates) <= 1:
             return candidates[:k]
         rerank_scores = self._get_reranker().predict([[query, index_text(chunk)] for chunk in candidates], batch_size=16)

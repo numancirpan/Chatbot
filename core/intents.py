@@ -546,6 +546,42 @@ def names_unnamed_unit(chunk: Dict, query: str) -> bool:
     return not words & set(normalize_text(query).split())
 
 
+# Lisans disindaki egitim duzeyleri. Basliginda bunlardan biri olan belge (or. "Ön Lisans Eğitim Öğretim ve
+# Sınav Yönetmeliği") lisans yonetmeligiyle neredeyse ayni maddeleri tasidigi icin aramada one cikip lisans
+# ogrencisine yanlis duzeyin kurali olarak yaziliyordu (K2 25 Ara: devamsizlik, akademik takvim).
+_OTHER_LEVEL_TITLE = ("on lisans", "onlisans", "lisansustu", "yuksek lisans", "doktora")
+# Lisans ogrencisine ait olsa da ayri bir program; soru adini anmadikca geri plana alinir.
+_SEPARATE_PROGRAM_TITLE = ("pedagojik formasyon",)
+_LEVEL_QUERY_WORDS = (
+    "on lisans", "onlisans", "lisansustu", "yuksek lisans", "doktora", "master", "tezli", "tezsiz",
+    "formasyon", "meslek yuksekokulu", "myo",
+)
+
+
+def _has_plain_lisans(normalized_title: str) -> bool:
+    """Baslikta tek basina "lisans" var mi? ("önlisans/lisans" evet, "ön lisans" ve "lisansüstü" hayir)."""
+    words = normalized_title.split()
+    return any(word == "lisans" and (i == 0 or words[i - 1] != "on") for i, word in enumerate(words))
+
+
+def names_other_level(chunk: Dict, query: str) -> bool:
+    """Belgenin basligi lisans disinda bir duzeyi (ön lisans, lisansüstü) ya da ayri bir programi
+    (pedagojik formasyon) adlandiriyor ve soru o duzeyi anmiyor mu?
+
+    Iki duzeyi birlikte kapsayan belgeler ("Önlisans/Lisans Yatay Geçiş Yönetmeliği") sayilmaz.
+    Belge elenmez, yalniz puani dusurulur: baska kaynak yoksa yine gelir.
+    """
+    title = normalize_text(chunk.get("source_title", ""))
+    if not title:
+        return False
+    padded_query = f" {normalize_text(query)} "
+    if any(f" {word} " in padded_query or f" {word}" in padded_query for word in _LEVEL_QUERY_WORDS):
+        return False
+    if any(marker in title for marker in _SEPARATE_PROGRAM_TITLE):
+        return True
+    return any(marker in title for marker in _OTHER_LEVEL_TITLE) and not _has_plain_lisans(title)
+
+
 def infer_query_scope(query: str) -> str:
     normalized = normalize_text(query)
     for scope_name, hints in PROGRAM_SCOPE_HINTS.items():
