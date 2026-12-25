@@ -52,6 +52,9 @@ def test_two_stage_matches_single_run(fakes, tmp_path):
     answers = json.loads((staged / "answer_answers.json").read_text(encoding="utf-8"))
     assert answers["report_name"] == "answer" and len(answers["rows"]) == 3
     assert all("grounded" not in r for r in answers["rows"])  # hakem calismadi
+    # Hangi arama yoluyla uretildigi dosyada yazar; hakem asamasi bunu rapora tasir.
+    assert set(answers["search_setup"]) == {"vector_backend", "reranker"}
+    assert answers["search_setup"]["vector_backend"] in {"light", "chroma"}
     assert not (staged / "answer_eval_latest.json").exists()
 
     assert ev.main(["--judge-file", str(staged / "answer_answers.json"), "--out-dir", str(staged)]) == 0
@@ -60,6 +63,7 @@ def test_two_stage_matches_single_run(fakes, tmp_path):
     two = json.loads((staged / "answer_eval_latest.json").read_text(encoding="utf-8"))
     assert _comparable(one) == _comparable(two)
     assert two["summary"]["n"] == 3 and two["summary"]["double_verified_rate"] == 1.0
+    assert two["summary"]["search_setup"] == answers["search_setup"]
 
 
 def test_judge_file_does_not_start_the_bot(fakes, tmp_path, monkeypatch):
