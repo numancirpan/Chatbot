@@ -51,11 +51,10 @@ def test_satira_sigmayan_cumle_fikra_basligi_sayilmaz():
     assert all(", (" not in c["baglam"] for c in chunks)
 
 
-def test_aramada_baglam_kullanilir():
+def test_aramada_baglam_kullanilmaz():
+    # Baglam aramaya eklenince K1 dustu (PR #59); yalniz cevap istemine gider.
     chunk = {"source_title": "Örnek Yönerge", "baglam": "Madde 54, (1) Disiplin cezaları", "content": "c) Bir yarıyıl için uzaklaştırma..."}
-    assert index_text(chunk).splitlines()[:2] == ["Örnek Yönerge", "Madde 54, (1) Disiplin cezaları"]
-    chunk["content"] = "Madde 54, (1) Disiplin cezaları ve..."
-    assert index_text(chunk).splitlines()[0:2] == ["Örnek Yönerge", "Madde 54, (1) Disiplin cezaları ve..."]
+    assert index_text(chunk) == "Örnek Yönerge\nc) Bir yarıyıl için uzaklaştırma..."
 
 
 def test_cevap_isteminde_bolum_satiri():
