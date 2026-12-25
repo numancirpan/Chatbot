@@ -91,6 +91,15 @@ LLM_TIMEOUT_SECONDS = _number("CHATBOT_LLM_TIMEOUT", 300)
 # yeniden denenecegi ve ilk bekleme suresi (saniye; her denemede ikiye katlanir, en fazla 30 sn).
 LLM_MAX_RETRIES = _number("CHATBOT_LLM_MAX_RETRIES", 2)
 LLM_RETRY_BASE_SECONDS = _number("CHATBOT_LLM_RETRY_BASE_SECONDS", 2)
+# Kota (429) sonrasi ilk bekleme (saniye; her denemede ikiye katlanir). Gemini'nin dakikalik
+# siniri 2-4 sn'de acilmiyordu (K2, 24 Ara: 10 soru bu yuzden cevapsiz kaldi).
+LLM_QUOTA_WAIT_SECONDS = _number("CHATBOT_LLM_QUOTA_WAIT_SECONDS", 10)
+# Bir sorunun LLM icin toplam bekleyebilecegi sure (sira + yeniden deneme). Asilacaksa beklemeden
+# "su an yogunluk var" cevabi verilir; ogrenci belirsiz sure beklemez.
+LLM_MAX_WAIT_SECONDS = _number("CHATBOT_LLM_MAX_WAIT_SECONDS", 25)
+# Dakikada en fazla kac LLM istegi gonderilsin (yalniz LLM_PROVIDER=openai). 0 = sinir yok.
+# Gemini ucretsiz katmaninin dakikalik sinirinin biraz altinda tutulur; 429 hic alinmaz.
+LLM_REQUESTS_PER_MINUTE = _number("CHATBOT_LLM_RPM", 12)
 
 # --- Arama ---
 # Dusuk donanimda kapatilabilir: daha hizli, hit@5 ~8 puan dusuk.
@@ -112,6 +121,9 @@ ONNX_PREPACKING = _flag("CHATBOT_ONNX_PREPACKING", True)
 # Aramadan once soruyu LLM ile duzgun Turkceye cevirir (gundelik dil, yazim hatasi). Her soruda +1 LLM cagrisi.
 # Varsayilan kapali: Katman 3 olcumunde etkisi gorulunce acilacak.
 QUERY_REWRITE = _flag("CHATBOT_QUERY_REWRITE", False)
+# Belgeler Turkce oldugu icin Ingilizce soru yalniz arama icin LLM'e Turkceye cevirtilir.
+# Yalniz Ingilizce soruda +1 LLM cagrisi; Turkce sorulari etkilemez. Kota darsa 0 yapilabilir.
+TRANSLATE_ENGLISH = _flag("CHATBOT_TRANSLATE_ENGLISH", True)
 
 # --- API ---
 CORS_ORIGINS = _items("CHATBOT_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")

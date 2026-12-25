@@ -479,6 +479,18 @@ def is_program_specific_query(query: str) -> bool:
     return any(marker in normalized for marker in program_specific_markers)
 
 
+# Staj sorulari cogu zaman bolume gore degisir (sure, donem, defter). Bunlar degismez: staj
+# sigortasini (SGK) universite yapar ve stajin mezuniyet sarti olmasi Lisans Yonetmeligi'nde.
+# Boyle sorularda bolum sorulmaz; cevap genel belgelerden yazilir (K2 24 Ara: staj_004, mezuniyet_005).
+UNIVERSITY_WIDE_STAJ_MARKERS = ["sigorta", "sgk", "mezun", "diploma"]
+
+
+def asks_university_wide_staj_rule(query: str) -> bool:
+    """Staj sorusu ama cevabi tum bolumlerde ayni mi (sigorta, mezuniyet sarti)?"""
+    normalized = normalize_text(query)
+    return not infer_query_scope(query) and any(marker in normalized for marker in UNIVERSITY_WIDE_STAJ_MARKERS)
+
+
 def infer_chunk_scope(chunk: Dict) -> str:
     normalized_content = normalize_text(chunk.get("content", ""))
     normalized_url = chunk.get("source_url", "").lower()
@@ -514,6 +526,22 @@ def belongs_to_other_faculty(chunk: Dict, scope: str, query: str = "") -> bool:
         return False
     words = set(match.group(1).split()) - _TITLE_UNIT_FILLERS
     if not words or own in words or words & _SHARED_UNITS:
+        return False
+    return not words & set(normalize_text(query).split())
+
+
+def names_unnamed_unit(chunk: Dict, query: str) -> bool:
+    """Belgenin basligi soruda adi gecmeyen bir fakulteyi/yuksekokulu adlandiriyor mu?
+
+    Bolum secilmemisken genel bir soruda ("Saglik raporu devamsizligi siler mi?") "Orman Fakultesi
+    Staj Uygulama Yonergesi" gibi tek bir birimin belgesi ilk siraya cikip cevap o birimin kurali
+    olarak yaziliyordu (K2 25 Ara, devamsizlik_006). Hazirlik (Yabanci Diller) ortak sayilir.
+    """
+    match = _TITLE_UNIT_PATTERN.search(normalize_text(chunk.get("source_title", "")))
+    if not match:
+        return False
+    words = set(match.group(1).split()) - _TITLE_UNIT_FILLERS
+    if not words or words & _SHARED_UNITS:
         return False
     return not words & set(normalize_text(query).split())
 
@@ -720,3 +748,16 @@ def is_follow_up_query(query: str) -> bool:
     ):
         return True
     return False
+
+
+# Ogrencilerin kullandigi ama belgelerde gecmeyen terimler: aramaya belgedeki karsiligi eklenir.
+# Akademik takvimde "add-drop" yok, "Ders Ekleme / Silme" var.
+SEARCH_TERM_EXPANSIONS = {
+    "add drop": "ders ekleme silme",
+}
+
+
+def expand_search_terms(query: str) -> str:
+    normalized = normalize_text(query).replace("-", " ")
+    extra = [value for key, value in SEARCH_TERM_EXPANSIONS.items() if key in normalized]
+    return " ".join([query, *extra]) if extra else query

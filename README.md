@@ -79,7 +79,7 @@ Uygulama:
 
 ```bash
 uvicorn api:app --reload                      # API: http://localhost:8000
-cd frontend && npm install && npm run dev     # arayüz: http://localhost:5173
+cd web && npm install && npm run dev          # arayüz: http://localhost:5174
 ```
 
 Cevap `/chat/stream` ucundan yazıldıkça ekrana gelir. Her sohbet sekmesi kendi `session_id`'si ile
@@ -103,6 +103,7 @@ Makineye göre değişen her şey `core/settings.py` üzerinden okunur: `cp .env
 | `CHATBOT_LLM_TIMEOUT` | `300` | LLM isteği zaman aşımı (saniye) |
 | `CHATBOT_ENABLE_RERANKER` | `1` | `0` = reranker kapalı (daha hızlı, hit@5 ~8 puan düşük) |
 | `CHATBOT_QUERY_REWRITE` | `0` | `1` = aramadan önce soruyu LLM ile düzgün Türkçeye çevir |
+| `CHATBOT_TRANSLATE_ENGLISH` | `1` | İngilizce soruyu yalnızca arama için LLM ile Türkçeye çevir (İngilizce soruda +1 LLM isteği) |
 | `CHATBOT_CORS_ORIGINS` | `http://localhost:5173,...` | React arayüzünün adresleri |
 
 LLM'e ulaşılamazsa (ör. Ollama kapalı) API hata vermez: "dil modeline ulaşılamıyor" notu ve
@@ -137,7 +138,8 @@ python tests/eval_answers.py --cases data/heldout_questions.json
 │   ├── text.py            Türkçe metin normalleştirme
 │   ├── llm.py             LLM sağlayıcıları (ollama / openai / stub)
 │   └── settings.py        Ayarlar (.env)
-├── frontend/              React arayüzü (Vite)
+├── web/                   React arayüzü (TypeScript, Vite); üniversiteye özel ayarlar: src/config/site.ts
+├── frontend/              Önceki arayüz; artık yayınlanmıyor
 ├── pipeline/              Veri toplama, parçalama, ChromaDB, veri denetimleri
 ├── data/                  Ham veri, chunk'lar, test soru setleri, ölçüm raporları
 ├── tests/                 Birim testleri ve Katman 1-3 ölçümleri

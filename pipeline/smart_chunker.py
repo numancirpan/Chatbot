@@ -262,6 +262,46 @@ def trim_to_relevant_start(text: str, url: str) -> str:
     return text[max(0, raw_start - 120):].strip()
 
 
+_DATE_LINE = re.compile(r"^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*$")
+
+
+def looks_like_academic_calendar(text: str) -> bool:
+    """Akademik takvim PDF'i mi? Basinda "akademik takvim" gecer ve cok sayida yalniz-tarih satiri vardir."""
+    date_lines = sum(1 for line in text.splitlines() if _DATE_LINE.match(line))
+    return "akademik takvim" in normalize_text(text[:6000]) and date_lines >= 15
+
+
+def calendar_rows(text: str) -> str:
+    """Takvim tablosunda tarih ve aciklama ayri satirlarda gelir; tarihler aciklamaya baglanir.
+
+    PDF'ten cikan metinde "21.07.2026 / 30.07.2026 / Kurumlararasi Yatay Gecis Basvurulari" ayri
+    satirlardir ve clean_text yalniz-tarih satirlarini gurultu sayip atiyordu: takvimde olaylar
+    kaliyor, tarihleri kayboluyordu ("Add-drop haftasi ne zaman?" cevapsiz). Burada ardisik tarih
+    satirlari bir sonraki aciklama satirinin basina yazilir: "21.07.2026 – 30.07.2026: Kurumlararasi ...".
+    Tek tarih baslangic mi bitis mi bilinmedigi icin etiket eklenmez.
+    """
+    rows, dates = [], []
+    for raw_line in text.replace("\r\n", "\n").splitlines():
+        line = " ".join(raw_line.split())
+        if not line:
+            continue
+        if _DATE_LINE.match(line):
+            dates.append(line)
+            continue
+        if 1 <= len(dates) <= 2:
+            rows.append(f"{' – '.join(dates)}: {line}")
+        else:
+            # Ikiden fazla ardisik tarih tablonun "Baslangic" sutununun toplu dokumudur; hangi
+            # satira ait oldugu bilinmez, aciklamaya baglanmaz.
+            if dates:
+                rows.append(" ".join(dates))
+            rows.append(line)
+        dates = []
+    if dates:
+        rows.append(" – ".join(dates))
+    return "\n".join(rows)
+
+
 def clean_text(text: str) -> str:
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = text.replace("\u00a0", " ")
@@ -981,6 +1021,10 @@ def process_entry(entry: Dict) -> List[Dict]:
     cleaned = trim_to_relevant_start(clean_text(raw), url)
     if not cleaned or len(cleaned) < MIN_CHUNK:
         return []
+    # Baslik ve kategori ozgun metinden bulunur; takvimde yalniz parcalarin metni satir satir
+    # yeniden kurulur (calendar_rows). Yoksa baslik bir takvim satiri olup eski takvim filtresini atlatiyordu.
+    calendar = looks_like_academic_calendar(raw)
+    body = trim_to_relevant_start(clean_text(calendar_rows(raw)), url) if calendar else cleaned
 
     # Crawler sayfa basligini (h1/title) ya da belgeye giden baglantinin metnini kaydettiyse o
     # kullanilir; yoksa baslik icerikten cikarilir.
@@ -1011,6 +1055,8 @@ def process_entry(entry: Dict) -> List[Dict]:
         "cekim_tarihi": fetched_at,
     }
 
+    if calendar:
+        return paragraph_chunks(body, meta)  # "Ek Madde 1" gibi ifadeler madde sayilmaz
     if re.search(r"(?:MADDE|Madde)\s+\d+", cleaned):
         return regulation_chunks(cleaned, meta)
     if category == "duyuru" and len(cleaned) < MAX_CHUNK * 2:

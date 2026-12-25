@@ -58,6 +58,27 @@ def test_durum_onceki_sorudan_kalmaz(no_models, monkeypatch):
     assert bot.chat(QUESTION)["durum"] == "yanit"
 
 
+def test_kota_cevabi_yogunlugu_soyler(ask):
+    result = ask(error=LLMError("sinir", quota=True))
+    assert "çok sayıda soru" in result["cevap"] and result["kaynaklar"]
+    assert "ulaşılamıyor" in ask(error=LLMError("baglanti reddedildi"))["cevap"]
+
+
+def test_akista_sira_beklemesi_durum_olarak_gorunur(no_models, monkeypatch):
+    import core.chatbot as chatbot
+
+    class Waiting(RecordingProvider):
+        def stream_json(self, *args, **kwargs):
+            llm._notify_wait(12.4)  # saglayici dakikalik sinir icin sira bekliyormus gibi
+            yield from super().stream_json(*args, **kwargs)
+
+    monkeypatch.setattr(chatbot, "get_provider", lambda: Waiting())
+    events = []
+    result = chatbot.RAGChatbot("").chat(QUESTION, on_event=lambda kind, data: events.append((kind, data)))
+    statuses = [data for kind, data in events if kind == "status"]
+    assert any("yaklaşık 12 saniye" in text for text in statuses)
+    assert result["durum"] == "yanit"
+
 @pytest.mark.parametrize("statuses, quota", [([429, 429], True), ([503, 503], False), ([429, 503], False), ([503, 429], True)])
 def test_son_denemenin_nedeni_gecerli(monkeypatch, statuses, quota):
     class Response:

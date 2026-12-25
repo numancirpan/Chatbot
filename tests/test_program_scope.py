@@ -5,12 +5,17 @@ import pytest
 from core.intents import belongs_to_other_faculty
 
 BM = "bilgisayar_muhendisligi"
-INTERNSHIP = [
+# Bolume gore degisen staj sorulari: bolum secilmediyse once bolum sorulur.
+DEPARTMENT_INTERNSHIP = [
     "Zorunlu staj kaç iş günü?",
     "Staj defteri ne zaman teslim edilir?",
+]
+# Tum bolumlerde ayni olan staj kurallari: sigortayi universite yapar, staj mezuniyet sartidir.
+UNIVERSITY_WIDE_INTERNSHIP = [
     "Staj sigortasını kim yapıyor?",
     "Mezuniyet için stajın tamamlanmış olması gerekir mi?",
 ]
+INTERNSHIP = DEPARTMENT_INTERNSHIP + UNIVERSITY_WIDE_INTERNSHIP
 
 
 @pytest.fixture(scope="module")
@@ -28,11 +33,27 @@ def _titles(results):
     return [chunk["source_title"] for chunk in results]
 
 
-@pytest.mark.parametrize("question", INTERNSHIP)
+@pytest.mark.parametrize("question", DEPARTMENT_INTERNSHIP)
 def test_bolum_secili_degilse_staj_sorusunda_bolum_sorulur(engine, fake_llm, question):
     answer = engine.new_session("").chat(question)["cevap"]
     assert "bölüm/program belirterek" in answer
     assert not fake_llm  # soru modele gitmez, kota harcanmaz
+
+
+@pytest.mark.parametrize("question", UNIVERSITY_WIDE_INTERNSHIP)
+def test_tum_bolumlerde_ayni_staj_kurali_bolum_sormadan_modele_gider(engine, fake_llm, question):
+    result = engine.new_session("").chat(question)
+    assert "bölüm/program belirterek" not in result["cevap"]
+    assert fake_llm and f"Öğrenci Sorusu: {question}" in fake_llm[-1]["prompt"]
+
+
+@pytest.mark.parametrize("scope", ["", BM])
+def test_staj_sigortasi_sorusunda_bolumun_sss_cevabi_kanitta(engine, fake_llm, scope):
+    # Canli test (24 Ara): BM seciliyken cevap FR22 formundaki "5510 sayili kanun" satirindan yazildi;
+    # bolumun staj SSS'si "okul sigortayi karsiliyor" diyor. Bu satir modele giden kanitta olmali.
+    engine.new_session(scope).chat("Staj sigortasını kim yapıyor?")
+    evidence = " ".join(fake_llm[-1]["prompt"].split("KANITLAR:")[1].split())
+    assert "okul sigortayı karşılıyor" in evidence
 
 
 @pytest.mark.parametrize("question", INTERNSHIP)

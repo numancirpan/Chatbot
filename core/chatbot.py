@@ -11,8 +11,9 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from core import settings
 from core.doc_urls import current_document_url, source_key
+from core.intents import expand_search_terms
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
-from core.llm import LLMError, get_provider, strip_code_fence
+from core.llm import LLMError, get_provider, strip_code_fence, wait_notice
 
 # Fonksiyonlar ve sabitler konu konu ayri modullerde. Eski kod ve betikler
 # `from core.chatbot import ...` ile kullanmaya devam edebilsin diye hepsi buradan da disari veriliyor.
@@ -77,7 +78,9 @@ from core.intents import (  # noqa: F401
     infer_topic,
     is_elliptical_query,
     is_follow_up_query,
+    asks_university_wide_staj_rule,
     is_program_specific_query,
+    names_unnamed_unit,
     is_scope_clarification_query,
 )
 from core.sources import (  # noqa: F401
@@ -104,6 +107,7 @@ from core.prompts import (  # noqa: F401
     build_casual_response,
     extract_cited_indexes,
     looks_english,
+    needs_turkish_search,
     normalize_language,
     extract_final_answer,
 )
@@ -152,6 +156,10 @@ def choose_vector_backend() -> str:
     if backend in {"light", "chroma"}:
         return backend
     return "light" if light_files_exist() else "chroma"
+
+
+# Bolum secilmemisken tek bir fakultenin belgesinin RRF puani bu katsayiyla carpilir.
+OTHER_UNIT_PENALTY = float(os.getenv("CHATBOT_OTHER_UNIT_PENALTY", "0.75"))
 
 
 class RAGChatbot:
@@ -386,7 +394,7 @@ class RAGChatbot:
         rrf_c = 60  # RRF makalesindeki standart sabit
         scores: Dict[int, float] = {}
         scope = self._selected_scope(query)
-        queries = [query]
+        queries = [expand_search_terms(query)]
         if scope and is_program_specific_query(query) and infer_query_scope(query) != scope:
             queries.append(f"{query} {self._scope_label(scope)}")
 
@@ -409,6 +417,12 @@ class RAGChatbot:
                 print(f"Vektor arama hatasi, BM25 ile devam: {exc}")
                 vector_docs = []
             add_ranking([doc.metadata.get("chunk_id") for doc in vector_docs])
+        if not scope and not infer_query_scope(query):
+            # Bolum secilmemis ve soruda birim yok: tek bir fakultenin belgesi geri plana alinir
+            # (elenmez; baska kaynak yoksa yine gelir). Bkz. names_unnamed_unit.
+            for index in scores:
+                if names_unnamed_unit(self.chunks[index], query):
+                    scores[index] *= OTHER_UNIT_PENALTY
         pool_size = max(k, RERANK_POOL) if self.enable_reranker else k
         candidates = [self.chunks[index] for index in sorted(scores, key=scores.get, reverse=True)[:pool_size]]
         if not self.enable_reranker or len(candidates) <= 1:
@@ -480,7 +494,10 @@ class RAGChatbot:
         return rewritten_query
 
     def _rewrite_for_search(self, query: str) -> str:
-        """Gundelik ya da yazim hatali soruyu aramadan once duzgun Turkceye cevirir (CHATBOT_QUERY_REWRITE=1).
+        """Ingilizce, gundelik ya da yazim hatali soruyu aramadan once duzgun Turkceye cevirir.
+
+        Ingilizce sorularda hep (CHATBOT_TRANSLATE_ENGLISH=0 ile kapanir), Turkce sorularda yalniz
+        CHATBOT_QUERY_REWRITE=1 iken calisir.
 
         LLM'e ulasilamazsa ya da cevap tuhafsa (bos, cok uzun) orijinal soru kullanilir.
         """
@@ -643,7 +660,8 @@ class RAGChatbot:
         return f"{answer}\n\n{label}: " + "; ".join(refs)
 
     def _should_require_program_scope(self, query: str) -> bool:
-        return is_program_specific_query(query)
+        # Sigorta ve mezuniyet sarti gibi tum bolumlerde ayni kurallar icin bolum sorulmaz.
+        return is_program_specific_query(query) and not asks_university_wide_staj_rule(query)
 
 
     def _scope_guard_answer(self, query: str, context: List[Dict]) -> Optional[str]:
@@ -786,7 +804,7 @@ KANITLAR:
             self.last_status = "kota" if exc.quota else "kesinti"
             # LLM kapaliysa API 500 vermez: kanit secildigi icin ilgili kaynaklar yine gosterilir.
             print(f"UYARI: {exc}")
-            return self._with_greeting(self._text("llm_unavailable"))
+            return self._with_greeting(self._text("llm_busy" if exc.quota else "llm_unavailable"))
         answer = extract_final_answer(raw)
         self.last_cited_indexes = extract_cited_indexes(raw, answer)
 
@@ -826,11 +844,17 @@ KANITLAR:
         on_event("status", self._text("status_write"))
         reader = AnswerStreamReader()
         parts = []
-        for chunk in get_provider().stream_json(self.model_name, prompt, ANSWER_SCHEMA, options=options):
-            parts.append(chunk)
-            visible = reader.feed(chunk)
-            if visible:
-                on_event("token", visible)
+
+        def busy(seconds: float) -> None:
+            # Gemini'nin dakikalik siniri icin sira bekleniyorsa ogrenci neden beklendigini gorur.
+            on_event("status", self._text("status_wait").format(seconds=max(1, round(seconds))))
+
+        with wait_notice(busy):
+            for chunk in get_provider().stream_json(self.model_name, prompt, ANSWER_SCHEMA, options=options):
+                parts.append(chunk)
+                visible = reader.feed(chunk)
+                if visible:
+                    on_event("token", visible)
         return strip_code_fence("".join(parts))
 
     def chat(self, query: str, on_event: Optional[EventCallback] = None, language: Optional[str] = None) -> Dict:
@@ -850,12 +874,14 @@ KANITLAR:
             }
 
         search_query = self._build_search_query(query)
-        # Arama, istenirse LLM'in duzelttigi soruyla yapilir; cevap istemi kullanicinin sorusuyla kalir.
-        retrieval_query = search_query
-        if settings.QUERY_REWRITE:
-            retrieval_query = self._build_search_query(self._rewrite_for_search(query))
         if on_event:
             on_event("status", self._text("status_search"))
+        # Belgeler Turkce: Ingilizce soru yalniz arama icin LLM'e Turkceye cevirtilir. QUERY_REWRITE aciksa
+        # Turkce sorular da duzeltilir. Cevap istemi iki durumda da kullanicinin kendi sorusuyla kalir.
+        retrieval_query = search_query
+        translate = settings.TRANSLATE_ENGLISH and needs_turkish_search(query, self.answer_language)
+        if translate or settings.QUERY_REWRITE:
+            retrieval_query = self._build_search_query(self._rewrite_for_search(query))
         results = self.hybrid_search(retrieval_query, k=7)
         answer = self._finalize_answer(self.generate_response(search_query, results, on_event))
         if self.last_status == "yanit" and not self._answer_should_show_sources(answer):

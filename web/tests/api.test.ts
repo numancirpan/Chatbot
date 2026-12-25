@@ -1,0 +1,88 @@
+import { describe, expect, it, vi } from "vitest";
+import { answerKind, copyText, displayText, linkCitations } from "@/lib/answer";
+import { ApiError, streamChat } from "@/lib/api";
+import { ANSWER, answerEvents, BUSY, event, mockApi, NO_ANSWER, streamOf } from "./helpers";
+
+const params = { query: "Kaç AKTS?", sessionId: "s1", programScope: "bilgisayar_muhendisligi", language: "tr" as const };
+const source = { title: "D.Ü. Yaz Okulu Yönergesi", url: "https://content.duzce.edu.tr/file/1", number: 1 };
+
+describe("streamChat", () => {
+  it.each([1, 7, 64, 1_000_000])("akış %d baytlık parçalarla gelse de aynı sonucu verir", async (size) => {
+    mockApi(() => new Response(streamOf(answerEvents().join(""), size)));
+    const tokens: string[] = [];
+    const evidence = vi.fn();
+    const answer = await streamChat(params, { onToken: (text) => tokens.push(text), onEvidence: evidence });
+    expect(answer).toEqual({ text: ANSWER, sources: [source], kind: "answer" });
+    expect(tokens.join("")).toBe(ANSWER);
+    expect(evidence).toHaveBeenCalledWith(["D.Ü. Yaz Okulu Yönergesi"]);
+  });
+
+  it("isteği mevcut API'nin alanlarıyla gönderir", async () => {
+    const calls = mockApi();
+    await streamChat({ ...params, language: "en" });
+    expect(calls[0]).toMatchObject({
+      path: "/chat/stream",
+      body: { query: "Kaç AKTS?", session_id: "s1", program_scope: "bilgisayar_muhendisligi", language: "en" },
+    });
+  });
+
+  it.each([
+    ["error olayı", () => new Response(streamOf(event("error", { detail: "iç hata" }))), "server"],
+    ["500 yanıtı", () => new Response("{}", { status: 500 }), "server"],
+    ["done gelmeden biten akış", () => new Response(streamOf(event("token", "yarım"))), "server"],
+    ["ağ hatası", () => Promise.reject(new TypeError("Failed to fetch")), "network"],
+  ] as const)("%s → %s", async (_, chat, kind) => {
+    mockApi(chat);
+    const error = await streamChat(params).catch((caught: unknown) => caught);
+    expect(error).toBeInstanceOf(ApiError);
+    expect((error as ApiError).kind).toBe(kind);
+  });
+});
+
+describe("cevap metni", () => {
+  it.each([
+    ["yanit", "answer"],
+    ["kaynak_yok", "noSource"],
+    ["bolum_gerekli", "clarify"],
+    ["kota", "quota"],
+    ["kesinti", "busy"],
+    ["sohbet", "plain"],
+  ])("sunucu %s derse tür %s olur, metne bakılmaz", async (durum, kind) => {
+    mockApi(() => new Response(streamOf(answerEvents(BUSY, [], durum).join(""))));
+    expect((await streamChat(params)).kind).toBe(kind);
+  });
+
+  it("sunucu türü söylemezse sabit metinlerden tanır", () => {
+    expect(answerKind(ANSWER, [source])).toBe("answer");
+    expect(answerKind(NO_ANSWER, [])).toBe("noSource");
+    expect(answerKind(BUSY, [source])).toBe("busy");
+    expect(answerKind("Bu bilgi bölüm veya fakülteye göre değişebilmektedir. Lütfen bölüm/program belirterek tekrar sorunuz.", [])).toBe(
+      "clarify",
+    );
+    expect(answerKind("Merhaba, buradayim.", [])).toBe("plain");
+  });
+
+  it("İngilizce sabit metinleri de tanır", () => {
+    expect(
+      answerKind(
+        "Dear student,\nI could not find this information in the official documents. Please contact the Student Affairs Office.",
+        [],
+      ),
+    ).toBe("noSource");
+    expect(answerKind("The language model that writes answers cannot be reached right now.", [source])).toBe("busy");
+    expect(answerKind("Please ask again and mention your department or program.", [])).toBe("clarify");
+  });
+
+  it("selamlamayı ve sondaki kaynak yazısını ekranda göstermez", () => {
+    expect(displayText(ANSWER)).toBe("En fazla 24 AKTS alabilirsiniz. [Kaynak 1]");
+    expect(displayText("Dear student,\nYes. [Kaynak 2]\n\nSources: [Kaynak 2] X")).toBe("Yes. [Kaynak 2]");
+  });
+
+  it("kaynak etiketlerini bağlantıya çevirir", () => {
+    expect(linkCitations("A [Kaynak 1] B [Kaynak 2, Kaynak 3].")).toBe("A [1](#kaynak-1) B [2](#kaynak-2)[3](#kaynak-3).");
+  });
+
+  it("kopyalanan metin kaynak adreslerini taşır", () => {
+    expect(copyText(ANSWER, [source])).toBe(`En fazla 24 AKTS alabilirsiniz. [1]\n\n[1] ${source.title}\n${source.url}`);
+  });
+});

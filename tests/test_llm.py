@@ -10,11 +10,12 @@ from core.chatbot import ANSWER_SCHEMA
 
 
 class FakeResponse:
-    def __init__(self, payload, status=200, headers=None):
+    def __init__(self, payload, status=200, headers=None, text=""):
         self.payload = payload
         self.status = status
         self.status_code = status
         self.headers = headers or {}
+        self.text = text
 
     def raise_for_status(self):
         if self.status >= 400:
@@ -156,10 +157,66 @@ def test_openai_does_not_retry_client_errors(sequence):
     assert len(calls) == 1 and waits == []
 
 
-def test_openai_long_retry_after_is_capped(sequence):
+def test_openai_long_retry_after_gives_up_without_waiting(sequence):
+    # Retry-After bekleme ust sinirini (25 sn) asiyorsa ogrenci bosuna beklemez: hemen kota hatasi.
     calls, waits = sequence(FakeResponse({}, status=429, headers={"Retry-After": "3600"}), _ok())
-    llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
-    assert waits == [30]
+    with pytest.raises(llm.LLMError) as info:
+        llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
+    assert info.value.quota and len(calls) == 1 and waits == []
+
+
+def test_openai_quota_waits_longer_but_within_total_limit(sequence, monkeypatch):
+    # 429'da 10 sn, sonra 20 sn beklenirdi; toplam 25 sn'yi asacagi icin ikinci beklemeye girilmez.
+    monkeypatch.setattr(llm.settings, "LLM_QUOTA_WAIT_SECONDS", 10)
+    monkeypatch.setattr(llm.settings, "LLM_MAX_WAIT_SECONDS", 25)
+    calls, waits = sequence(*[FakeResponse({}, status=429)] * 3)
+    with pytest.raises(llm.LLMError, match="HTTP 429") as info:
+        llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
+    assert info.value.quota and waits == [10] and len(calls) == 2
+
+
+def test_openai_reads_gemini_retry_delay(sequence):
+    body = '[{"error": {"code": 429, "details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "17s"}]}}]'
+    calls, waits = sequence(FakeResponse({}, status=429, text=body), _ok())
+    assert llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {}) == '{"cevap": "ok"}'
+    assert waits == [17.0]
+
+
+def test_openai_wait_is_announced(sequence):
+    calls, waits = sequence(FakeResponse({}, status=429, headers={"Retry-After": "7"}), _ok())
+    seen = []
+    with llm.wait_notice(seen.append):
+        llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
+    assert seen == [7.0]
+
+
+def test_rate_gate_queues_then_refuses():
+    now = [0.0]
+    gate = llm.RateGate(2, clock=lambda: now[0])
+    assert gate.reserve(25) == 0.0
+    now[0] = 10.0
+    assert gate.reserve(25) == 0.0
+    now[0] = 40.0
+    assert gate.reserve(25) == 20.0  # ilk istegin yeri 60. saniyede bosalir
+    assert gate.reserve(25) is None  # sonraki yer 70. saniyede: 30 sn bekleme ust siniri asar
+    now[0] = 61.0
+    assert gate.reserve(25) == 9.0  # 10. saniyedeki istegin yeri 70'te bosalir
+
+
+def test_rate_gate_off_when_zero():
+    gate = llm.RateGate(0)
+    assert all(gate.reserve(0) == 0.0 for _ in range(100))
+
+
+def test_provider_refuses_when_gate_is_full(sequence, monkeypatch):
+    calls, waits = sequence(_ok())
+    provider = llm.OpenAICompatibleProvider("https://api.test/v1", "k")
+    provider.gate = llm.RateGate(1, clock=lambda: 0.0)
+    provider.gate.reserve(0)
+    monkeypatch.setattr(llm.settings, "LLM_MAX_WAIT_SECONDS", 25)
+    with pytest.raises(llm.LLMError) as info:
+        provider.generate_json("m", "istem", {})
+    assert info.value.quota and calls == []
 
 
 def test_openai_strips_code_fence(sequence):
