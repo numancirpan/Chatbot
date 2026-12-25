@@ -150,6 +150,23 @@ def test_openai_retries_connection_errors(sequence):
     assert len(calls) == 2
 
 
+def test_openai_retries_broken_body(sequence):
+    class Broken(FakeResponse):
+        def json(self):
+            raise ValueError("Expecting value: line 1 column 1")
+
+    calls, waits = sequence(Broken({}), _ok())
+    assert llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {}) == '{"cevap": "ok"}'
+    assert len(calls) == 2
+
+
+def test_openai_connect_timeout_is_short(captured):
+    sent = captured(_ok())
+    llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
+    connect, read = sent[0]["timeout"]
+    assert connect <= 10 and read == llm.settings.LLM_TIMEOUT_SECONDS
+
+
 def test_openai_does_not_retry_client_errors(sequence):
     calls, waits = sequence(FakeResponse({"error": "anahtar gecersiz"}, status=401))
     with pytest.raises(llm.LLMError):

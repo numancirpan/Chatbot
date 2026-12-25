@@ -94,11 +94,13 @@ class LLMError(RuntimeError):
     """LLM'e ulasilamadi, zaman asimi oldu ya da cevap beklenen bicimde degil.
 
     quota: neden kota ya da hiz siniriysa (HTTP 429) True; arayuz bunu kesintiden ayirir.
+    transient: hata gecici (servis mesgul, baglanti koptu); ilk parcadan once yeniden denenebilir.
     """
 
-    def __init__(self, message: str = "", *, quota: bool = False):
+    def __init__(self, message: str = "", *, quota: bool = False, transient: bool = False):
         super().__init__(message)
         self.quota = quota
+        self.transient = transient
 
 
 class LLMProvider:
@@ -246,8 +248,13 @@ class OpenAICompatibleProvider(LLMProvider):
 
     # Gecici sayilan durumlar: kota/hiz siniri (429) ve sunucu tarafi hatalar. Gemini'nin
     # ucretsiz katmani dakikalik siniri asinca 429 dondurur.
-    RETRY_STATUSES = {429, 500, 502, 503, 504}
+    RETRY_STATUSES = {408, 429, 500, 502, 503, 504}
+    # Akisin icinde hata olarak gelen gecici durumlar (Gemini: {"error": {"code": 503, "status": "UNAVAILABLE"}}).
+    TRANSIENT_ERROR_STATUSES = {"UNAVAILABLE", "RESOURCE_EXHAUSTED", "INTERNAL", "DEADLINE_EXCEEDED"}
     MAX_WAIT_SECONDS = 30
+    # Baglanti kurma icin ayri, kisa sure: sunucuya hic ulasilamiyorsa 300 sn beklemek yerine
+    # birkac saniyede yeniden denenir. Okuma suresi (cevabin yazilmasi) ayarda kalir.
+    CONNECT_TIMEOUT_SECONDS = 10
 
     def __init__(self, base_url: str, api_key: str):
         self.base_url = base_url.rstrip("/")
@@ -273,6 +280,10 @@ class OpenAICompatibleProvider(LLMProvider):
         except ValueError:
             wait = base * (2**attempt)
         return max(0.0, min(wait, self.MAX_WAIT_SECONDS))
+
+    def _timeout(self, timeout: Optional[int]):
+        read = timeout or settings.LLM_TIMEOUT_SECONDS
+        return (min(self.CONNECT_TIMEOUT_SECONDS, read), read)
 
     def _take_slot(self, waited: float) -> float:
         """Dakikalik sinir icin sira bekler; toplam bekleme ust siniri asilacaksa kota hatasi."""
@@ -320,9 +331,9 @@ class OpenAICompatibleProvider(LLMProvider):
                     url,
                     json=payload,
                     headers=self._headers(),
-                    timeout=timeout or settings.LLM_TIMEOUT_SECONDS,
+                    timeout=self._timeout(timeout),
                 )
-            except (requests.ConnectionError, requests.Timeout) as exc:
+            except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError) as exc:
                 last_error = f"baglanti/zaman asimi: {exc}"
                 quota = False
             else:
@@ -333,12 +344,21 @@ class OpenAICompatibleProvider(LLMProvider):
                 else:
                     try:
                         response.raise_for_status()
-                        content = response.json()["choices"][0]["message"]["content"]
-                    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
+                        body = response.json()
+                    except ValueError as exc:
+                        # 200 ile yarim ya da bozuk govde: baglanti cevap gelirken kopmus; yeniden denenir.
+                        last_error = f"bozuk cevap govdesi: {exc}"
+                        body = None
+                    except requests.RequestException as exc:
                         raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}): {exc}") from exc
-                    if not isinstance(content, str):
-                        raise LLMError(f"LLM servisi cevabinda metin yok ({self.base_url})")
-                    return strip_code_fence(content)
+                    if body is not None:
+                        try:
+                            content = body["choices"][0]["message"]["content"]
+                        except (KeyError, IndexError, TypeError) as exc:
+                            raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}): {exc}") from exc
+                        if not isinstance(content, str):
+                            raise LLMError(f"LLM servisi cevabinda metin yok ({self.base_url})")
+                        return strip_code_fence(content)
             if attempt < attempts - 1:
                 wait = self._wait_seconds(attempt, response, status)
                 if waited + wait > settings.LLM_MAX_WAIT_SECONDS:
@@ -374,7 +394,7 @@ class OpenAICompatibleProvider(LLMProvider):
                     f"{self.base_url}/chat/completions",
                     json=payload,
                     headers=headers,
-                    timeout=timeout or settings.LLM_TIMEOUT_SECONDS,
+                    timeout=self._timeout(timeout),
                     stream=True,
                 ) as response:
                     status = response.status_code
@@ -396,7 +416,20 @@ class OpenAICompatibleProvider(LLMProvider):
                     raise LLMError(f"LLM servisi akisi yarida kesildi ({self.base_url}): {exc}") from exc
                 last_error = f"baglanti/zaman asimi: {exc}"
                 quota = False
-            except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+            except LLMError as exc:
+                # Akisin icinde gelen hata (Gemini once 200 verip sonra {"error": ...} gonderebiliyor).
+                # Gecici ise ve ekrana henuz bir sey yazilmadiysa yeniden denenir.
+                if started or not exc.transient:
+                    raise
+                last_error = str(exc)
+                quota = exc.quota
+            except ValueError as exc:
+                # Ilk parcadan once bozuk akis satiri: baglanti yarim veri getirmis; yeniden denenir.
+                if started:
+                    raise LLMError(f"LLM servisi akisi yarida bozuldu ({self.base_url}): {exc}") from exc
+                last_error = f"bozuk akis satiri: {exc}"
+                quota = False
+            except (requests.RequestException, KeyError, IndexError, TypeError, AttributeError) as exc:
                 raise LLMError(f"LLM servisi akis istegi basarisiz ({self.base_url}): {exc}") from exc
             if attempt < attempts - 1:
                 wait = self._wait_seconds(attempt, response, status)
@@ -427,7 +460,13 @@ class OpenAICompatibleProvider(LLMProvider):
                 event = event[0]
             if event.get("error"):
                 error = event["error"]
-                raise LLMError(f"LLM servisi akis hatasi: {error}", quota=isinstance(error, dict) and error.get("code") == 429)
+                code = error.get("code") if isinstance(error, dict) else None
+                state = error.get("status") if isinstance(error, dict) else None
+                raise LLMError(
+                    f"LLM servisi akis hatasi: {error}",
+                    quota=code == 429,
+                    transient=code in self.RETRY_STATUSES or state in self.TRANSIENT_ERROR_STATUSES,
+                )
             for choice in event.get("choices") or []:
                 piece = (choice.get("delta") or {}).get("content")
                 if piece:
