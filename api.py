@@ -20,8 +20,10 @@ from core.chatbot import RAGChatbot
 from core.csv_export import csv_lines
 from core.doc_urls import current_document_url
 from core.feedback import FeedbackStore
-from core.question_log import ERROR, QuestionLog
+from core.question_groups import group_similar, summarize
+from core.question_log import ERROR, UNANSWERED, QuestionLog
 from core.sqlite_store import SqliteStore
+from core.candidates import CandidateStore, DuplicateCandidate, PersonalDataError
 
 
 @asynccontextmanager
@@ -30,6 +32,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     try:
         get_feedback_store()
         get_question_log()
+        get_candidate_store()
     except Exception as exc:  # kayit calismasa da sohbet calissin
         print(f"UYARI: kayit deposu acilamadi: {exc}")
     yield
@@ -63,12 +66,14 @@ _engine: RAGChatbot | None = None
 _sessions: "OrderedDict[str, RAGChatbot]" = OrderedDict()
 _feedback_store: FeedbackStore | None = None
 _question_log: QuestionLog | None = None
+_candidate_store: CandidateStore | None = None
 _admin_auth: AdminAuth | None = None
 
 
 AnswerStatus = Literal["yanit", "kaynak_yok", "bolum_gerekli", "kota", "kesinti", "sohbet"]
 QuestionStatus = Literal[AnswerStatus, "hata"]
 Review = Literal["yeni", "incelendi", "duzeltildi"]
+Reason = Literal["", "belge_yok", "arama_bulamadi", "model_kacindi", "cevap_yanlis", "kapsam_disi"]
 
 
 class ChatRequest(BaseModel):
@@ -121,6 +126,26 @@ class TrackingRequest(BaseModel):
 
     review: Review | None = None
     admin_note: str | None = Field(default=None, max_length=1000)
+    reason: Reason | None = None
+
+
+class GroupTrackingRequest(BaseModel):
+    """Bir gruptaki kayitlarin hepsine ayni neden ya da is durumu verilir."""
+
+    question_ids: List[int] = Field(default_factory=list, max_length=2000)
+    feedback_ids: List[int] = Field(default_factory=list, max_length=2000)
+    review: Review | None = None
+    reason: Reason | None = None
+
+
+class CandidateRequest(BaseModel):
+    query: str = Field(..., min_length=2, max_length=2000)
+    expected_answer: str = Field(..., min_length=2, max_length=4000)
+    source_url: str = Field(default="", max_length=500, pattern=r"^(https?://\S+)?$", description="Belge yoksa bos")
+    program: str = Field(default="", max_length=100)
+    language: Literal["tr", "en"] = "tr"
+    reason: Reason = ""
+    no_personal_data: Literal[True] = Field(..., description="Yonetici kisisel bilgi olmadigini onayladi")
 
 
 def _normalize_session_id(session_id: str | None) -> str:
@@ -154,6 +179,14 @@ def get_question_log() -> QuestionLog:
         if _question_log is None:
             _question_log = QuestionLog(settings.FEEDBACK_DB_PATH)
         return _question_log
+
+
+def get_candidate_store() -> CandidateStore:
+    global _candidate_store
+    with _engine_lock:
+        if _candidate_store is None:
+            _candidate_store = CandidateStore(settings.FEEDBACK_DB_PATH)
+        return _candidate_store
 
 
 def get_session(session_id: str | None = None, program_scope: str | None = None) -> RAGChatbot:
@@ -372,7 +405,7 @@ def _csv(store: SqliteStore, filters: Dict[str, Any], columns: List[str]) -> Str
 
 
 def _track(store: SqliteStore, record_id: int, payload: TrackingRequest) -> Dict[str, Any]:
-    item = store.track(record_id, review=payload.review, admin_note=payload.admin_note)
+    item = store.track(record_id, **payload.model_dump())
     if item is None:
         raise HTTPException(status_code=404, detail="Kayit yok ya da suresi doldugu icin silindi")
     return item
@@ -389,7 +422,7 @@ def admin_feedback(
 
 @app.get("/admin/feedback.csv", dependencies=[Depends(require_admin)])
 def admin_feedback_csv(filters: Dict[str, Any] = Depends(feedback_filters)) -> StreamingResponse:
-    columns = ["id", "created_at", "rating", "review", "query", "answer", "note", "admin_note", "sources", "language", "model"]
+    columns = ["id", "created_at", "rating", "review", "reason", "query", "answer", "note", "admin_note", "sources", "language", "model"]
     return _csv(get_feedback_store(), filters, columns)
 
 
@@ -409,13 +442,67 @@ def admin_questions(
 
 @app.get("/admin/questions.csv", dependencies=[Depends(require_admin)])
 def admin_questions_csv(filters: Dict[str, Any] = Depends(question_filters)) -> StreamingResponse:
-    columns = ["id", "created_at", "status", "review", "query", "admin_note", "program", "language", "duration_ms", "sources"]
+    columns = ["id", "created_at", "status", "review", "reason", "query", "admin_note", "program", "language", "duration_ms", "sources"]
     return _csv(get_question_log(), filters, columns)
 
 
 @app.patch("/admin/questions/{record_id}", dependencies=[Depends(require_admin)])
 def admin_track_question(record_id: int, payload: TrackingRequest) -> Dict[str, Any]:
     return _track(get_question_log(), record_id, payload)
+
+
+MAX_GROUPED = 2000  # her tablodan en yeni kayitlar; 1 GB'lik sunucuda gruplama kisa kalsin
+MAX_GROUPS = 50
+
+
+@app.get("/admin/groups", dependencies=[Depends(require_admin)])
+def admin_groups() -> Dict[str, Any]:
+    """Cevapsiz sorular ve begenilmeyen cevaplar, benzerlerine gore. "Duzeltildi" isaretlenenler girmez;
+    ayni soru yeniden gelirse yeni bir kayitla geri doner."""
+    questions = get_question_log().recent(MAX_GROUPED, statuses=UNANSWERED)
+    feedback = get_feedback_store().recent(MAX_GROUPED, rating="down")
+    records = [{**row, "kind": "question"} for row in questions] + [{**row, "kind": "feedback"} for row in feedback]
+    groups = group_similar(row for row in records if row["review"] != "duzeltildi")
+    return {"items": [summarize(group) for group in groups[:MAX_GROUPS]], "total": len(groups)}
+
+
+@app.patch("/admin/groups", dependencies=[Depends(require_admin)])
+def admin_track_group(payload: GroupTrackingRequest) -> Dict[str, int]:
+    change = {"review": payload.review, "reason": payload.reason}
+    changed = get_question_log().track_many(payload.question_ids, **change)
+    changed += get_feedback_store().track_many(payload.feedback_ids, **change)
+    return {"changed": len(changed)}
+
+
+@app.get("/admin/candidates", dependencies=[Depends(require_admin)])
+def admin_candidates() -> Dict[str, Any]:
+    return {"items": get_candidate_store().all()}
+
+
+@app.post("/admin/candidates", dependencies=[Depends(require_admin)], status_code=201)
+def admin_add_candidate(payload: CandidateRequest) -> Dict[str, Any]:
+    try:
+        return get_candidate_store().add(**payload.model_dump(exclude={"no_personal_data"}))
+    except PersonalDataError as exc:
+        raise HTTPException(status_code=400, detail="Soruda kisisel bilgi var") from exc
+    except DuplicateCandidate as exc:
+        raise HTTPException(status_code=409, detail="Bu soru zaten test adayi") from exc
+
+
+@app.delete("/admin/candidates/{candidate_id}", dependencies=[Depends(require_admin)])
+def admin_delete_candidate(candidate_id: int) -> Dict[str, str]:
+    if not get_candidate_store().delete(candidate_id):
+        raise HTTPException(status_code=404, detail="Aday yok")
+    return {"status": "ok"}
+
+
+@app.get("/admin/candidates.json", dependencies=[Depends(require_admin)])
+def admin_export_candidates() -> Response:
+    return Response(
+        json.dumps(get_candidate_store().export(), ensure_ascii=False, indent=2) + "\n",
+        media_type="application/json",
+        headers={"Content-Disposition": 'attachment; filename="test_candidates.json"', "Cache-Control": "no-store"},
+    )
 
 
 @app.get("/admin/stats", dependencies=[Depends(require_admin)])

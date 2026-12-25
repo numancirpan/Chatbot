@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { getQuestions, getQuestionsCsv, trackQuestion } from "@/admin/api";
-import { CsvButton } from "@/admin/CsvButton";
+import { csvName, DownloadButton } from "@/admin/DownloadButton";
 import { PagedList } from "@/admin/PagedList";
 import { toQuery, UNANSWERED_VIEW } from "@/admin/question-filters";
 import { QuestionFilterForm } from "@/admin/QuestionFilterForm";
@@ -19,7 +19,7 @@ export function QuestionList({ onExpired }: { onExpired: () => void }) {
   return (
     <>
       <QuestionFilterForm value={filters} onChange={change} />
-      <CsvButton name="sorular" load={() => getQuestionsCsv(toQuery(filters))} onExpired={onExpired} />
+      <DownloadButton label="admin.csv" filename={csvName("sorular")} load={() => getQuestionsCsv(toQuery(filters))} onExpired={onExpired} />
       <p className="mt-3 text-sm text-muted-foreground">{t("admin.questionsNote")}</p>
       <PagedList pages={pages} empty="admin.questionsEmpty">
         {(item) => (

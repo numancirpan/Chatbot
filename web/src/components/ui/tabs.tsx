@@ -5,16 +5,16 @@ import { cn } from "@/lib/utils";
 // shadcn/ui sekmeleri (Radix Tabs): ok tuşlarıyla gezilir, seçili olmayan sekmenin içeriği sayfada durmaz.
 export const Tabs = Radix.Root;
 
-/** Dar ekranda sekmeler sığmazsa sayfa değil, yalnızca bu şerit yana kayar. */
+/** Dar ekranda sekmeler sığmazsa ikinci satıra iner; yana kayan şeritte son sekme görünmeden kalırdı. */
 export function TabsList({ className, ...props }: ComponentProps<typeof Radix.List>) {
-  return <Radix.List className={cn("flex overflow-x-auto border-b", className)} {...props} />;
+  return <Radix.List className={cn("flex flex-wrap border-b", className)} {...props} />;
 }
 
 export function TabsTrigger({ className, ...props }: ComponentProps<typeof Radix.Trigger>) {
   return (
     <Radix.Trigger
       className={cn(
-        "h-12 shrink-0 border-b-[3px] border-transparent px-2.5 font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground focus-visible:-outline-offset-2 data-[state=active]:border-link data-[state=active]:text-foreground sm:px-5",
+        "h-12 shrink-0 border-b-[3px] border-transparent px-1.5 text-[0.9375rem] font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground focus-visible:-outline-offset-2 data-[state=active]:border-link data-[state=active]:text-foreground sm:px-5 sm:text-base",
         className,
       )}
       {...props}

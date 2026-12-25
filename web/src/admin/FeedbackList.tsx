@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { getFeedback, getFeedbackCsv, trackFeedback, type FeedbackQuery, type Rating } from "@/admin/api";
-import { CsvButton } from "@/admin/CsvButton";
+import { csvName, DownloadButton } from "@/admin/DownloadButton";
 import { FeedbackItem } from "@/admin/FeedbackItem";
 import { ReviewField, SearchField } from "@/admin/Field";
 import { PagedList } from "@/admin/PagedList";
@@ -42,7 +42,7 @@ export function FeedbackList({ onExpired }: { onExpired: () => void }) {
           </Button>
         ))}
       </div>
-      <CsvButton name="geri-bildirimler" load={() => getFeedbackCsv(query)} onExpired={onExpired} />
+      <DownloadButton label="admin.csv" filename={csvName("geri-bildirimler")} load={() => getFeedbackCsv(query)} onExpired={onExpired} />
       <PagedList pages={pages} empty="admin.empty">
         {(item) => (
           <>

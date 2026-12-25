@@ -53,3 +53,8 @@ def mask(text: str) -> str:
     text = _SPACED_ID.sub(_mask_spaced_id, text)
     text = _PHONE.sub(_mask_phone, text)
     return _LONG_NUMBER.sub(NUMBER, text)
+
+
+def has_personal_data(text: str) -> bool:
+    """Metinde maskelenecek bir sey ya da onceki maskelemeden kalan bir etiket var mi?"""
+    return mask(text) != text or any(label in text for label in (EMAIL, PHONE, NUMBER))
