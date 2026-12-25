@@ -55,7 +55,46 @@ describe("sohbet deposu", () => {
     await store.regenerate("tr", BM);
     expect(store.getState().active.messages).toHaveLength(2);
     expect(last(store).id).not.toBe(first);
-    expect(calls.map((call) => call.body.query)).toEqual(["Kaç AKTS?", "Kaç AKTS?"]);
+    const asked = calls.filter((call) => call.path === "/chat/stream");
+    expect(asked.map((call) => call.body.query)).toEqual(["Kaç AKTS?", "Kaç AKTS?"]);
+  });
+
+  it("ilk soruyu yeniden üretirken önce sunucu hafızasını siler; silinemezse yine sorar", async () => {
+    const calls = mockApi();
+    const store = create();
+    await store.send("Kaç AKTS?", "tr", BM);
+    await store.regenerate("tr", BM);
+    expect(calls.map((call) => call.path)).toEqual(["/chat/stream", "/reset-memory", "/chat/stream"]);
+    expect(calls[1]!.body.session_id).toBe(calls[2]!.body.session_id);
+
+    const working = fetch;
+    vi.stubGlobal("fetch", (url: string, init?: RequestInit) =>
+      url.endsWith("/reset-memory") ? Promise.reject(new TypeError("ağ yok")) : working(url, init),
+    );
+    await store.regenerate("tr", BM);
+    expect(last(store)).toMatchObject({ status: "done", text: ANSWER });
+  });
+
+  it("sonraki soruyu yeniden üretirken hafızayı korur; bölüm yeni seçildiyse siler", async () => {
+    const calls = mockApi();
+    const store = create();
+    await store.send("Staj kaç gün?", "tr", BM);
+    await store.send("Peki yaz okulunda?", "tr", BM);
+    await store.regenerate("tr", BM);
+    expect(calls.some((call) => call.path === "/reset-memory")).toBe(false);
+    await store.regenerate("tr", "isletme");
+    expect(calls.filter((call) => call.path === "/reset-memory")).toHaveLength(1);
+  });
+
+  it("hafıza silinirken durdurulursa soru gönderilmez", async () => {
+    const calls = mockApi();
+    const store = create();
+    await store.send("Kaç AKTS?", "tr", BM);
+    const pending = store.regenerate("tr", BM);
+    store.stop();
+    await pending;
+    expect(last(store).status).toBe("stopped");
+    expect(calls.filter((call) => call.path === "/chat/stream")).toHaveLength(1);
   });
 
   it("başka sohbete geçilse de cevap kendi sohbetine yazılır", async () => {

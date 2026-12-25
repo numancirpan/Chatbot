@@ -82,6 +82,15 @@ describe("cevap metni", () => {
     expect(linkCitations("A [Kaynak 1] B [Kaynak 2, Kaynak 3].")).toBe("A [1](#kaynak-1) B [2](#kaynak-2)[3](#kaynak-3).");
   });
 
+  it("yazı harf harf açılırken yarım etiketi göstermez", () => {
+    const text = "Süre 24 AKTS [Kaynak 1]. Ayrıntı [Source 2, Source 3]";
+    for (let end = 0; end <= text.length; end++) {
+      const shown = linkCitations(text.slice(0, end)).replace(/\[\d+\]\(#kaynak-\d+\)/g, "");
+      expect(shown).not.toMatch(/[[\]]/);
+    }
+    expect(linkCitations("Bkz. [Ek-1")).toBe("Bkz. [Ek-1");
+  });
+
   it("kopyalanan metin kaynak adreslerini taşır", () => {
     expect(copyText(ANSWER, [source])).toBe(`En fazla 24 AKTS alabilirsiniz. [1]\n\n[1] ${source.title}\n${source.url}`);
   });

@@ -156,8 +156,8 @@ export async function sendFeedback(params: FeedbackParams): Promise<void> {
 }
 
 /** Sunucunun bu sohbet için bellekte tuttuğu son mesajları siler. */
-export async function resetMemory(sessionId: string): Promise<void> {
-  await post("/reset-memory", { session_id: sessionId });
+export async function resetMemory(sessionId: string, signal?: AbortSignal): Promise<void> {
+  await post("/reset-memory", { session_id: sessionId }, signal);
 }
 
 export async function checkHealth(): Promise<void> {

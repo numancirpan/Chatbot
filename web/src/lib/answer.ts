@@ -56,9 +56,15 @@ export function displayText(text: string): string {
   return text.replace(TRAILING_SOURCES, "").replace(GREETING, "").trim();
 }
 
-/** [Kaynak 2] etiketlerini, tıklanınca kaynağa giden bağlantılara çevirir. */
+// Yazı harf harf açılırken sonda kalan yarım etiket: "[", "[Kayn", "[Kaynak 2, Kay".
+const OPEN_CITATION = /\s*\[(?:\s*[KS][^\]\n]{0,60})?$/i;
+
+/**
+ * [Kaynak 2] etiketlerini, tıklanınca kaynağa giden bağlantılara çevirir. Yarım etiket, tamamlanana
+ * kadar gösterilmez; bu yüzden ekrana o an çıkan metne uygulanır (Markdown.tsx).
+ */
 export function linkCitations(text: string): string {
-  return text.replace(CITATION, (_, inner: string) =>
+  return text.replace(OPEN_CITATION, "").replace(CITATION, (_, inner: string) =>
     (inner.match(/\d+/g) ?? []).map((number) => `[${number}](#kaynak-${number})`).join(""),
   );
 }
