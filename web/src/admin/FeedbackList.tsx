@@ -1,7 +1,10 @@
 import { useCallback, useState } from "react";
-import { getFeedback, type Rating } from "@/admin/api";
+import { getFeedback, getFeedbackCsv, trackFeedback, type FeedbackQuery, type Rating } from "@/admin/api";
+import { CsvButton } from "@/admin/CsvButton";
 import { FeedbackItem } from "@/admin/FeedbackItem";
+import { ReviewField, SearchField } from "@/admin/Field";
 import { PagedList } from "@/admin/PagedList";
+import { ReviewControls } from "@/admin/ReviewControls";
 import { usePages } from "@/admin/use-pages";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
@@ -16,26 +19,37 @@ const FILTERS: [Rating, StringKey][] = [
 /** Geri bildirimler sekmesi: süzgeç ve yeniden eskiye liste. Sekme her açıldığında güncel liste istenir. */
 export function FeedbackList({ onExpired }: { onExpired: () => void }) {
   const { t } = useI18n();
-  const [rating, setRating] = useState<Rating>(null);
-  const load = useCallback((beforeId: number | null) => getFeedback(rating, beforeId), [rating]);
+  const [query, setQuery] = useState<FeedbackQuery>({ rating: null, review: null, q: "" });
+  const load = useCallback((beforeId: number | null) => getFeedback(query, beforeId), [query]);
   const pages = usePages(load, onExpired);
+  const search = useCallback((q: string) => setQuery((now) => ({ ...now, q })), []);
 
   return (
     <>
-      <div role="group" aria-label={t("admin.filter")} className="flex flex-wrap gap-2">
+      <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
+        <SearchField onChange={search} />
+        <ReviewField value={query.review} onChange={(review) => setQuery({ ...query, review })} />
+      </div>
+      <div role="group" aria-label={t("admin.filter")} className="mt-3 flex flex-wrap gap-2">
         {FILTERS.map(([value, label]) => (
           <Button
             key={label}
-            variant={rating === value ? "default" : "outline"}
-            aria-pressed={rating === value}
-            onClick={() => setRating(value)}
+            variant={query.rating === value ? "default" : "outline"}
+            aria-pressed={query.rating === value}
+            onClick={() => setQuery({ ...query, rating: value })}
           >
             {t(label)}
           </Button>
         ))}
       </div>
+      <CsvButton name="geri-bildirimler" load={() => getFeedbackCsv(query)} onExpired={onExpired} />
       <PagedList pages={pages} empty="admin.empty">
-        {(item) => <FeedbackItem item={item} />}
+        {(item) => (
+          <>
+            <FeedbackItem item={item} />
+            <ReviewControls item={item} onSave={(change) => pages.update(trackFeedback(item.id, change))} />
+          </>
+        )}
       </PagedList>
     </>
   );

@@ -17,9 +17,11 @@ from pydantic import BaseModel, Field
 from core import settings
 from core.admin import TOKEN_SECONDS, AdminAuth, TooManyAttempts
 from core.chatbot import RAGChatbot
+from core.csv_export import csv_lines
 from core.doc_urls import current_document_url
 from core.feedback import FeedbackStore
 from core.question_log import ERROR, QuestionLog
+from core.sqlite_store import SqliteStore
 
 
 @asynccontextmanager
@@ -66,6 +68,7 @@ _admin_auth: AdminAuth | None = None
 
 AnswerStatus = Literal["yanit", "kaynak_yok", "bolum_gerekli", "kota", "kesinti", "sohbet"]
 QuestionStatus = Literal[AnswerStatus, "hata"]
+Review = Literal["yeni", "incelendi", "duzeltildi"]
 
 
 class ChatRequest(BaseModel):
@@ -111,6 +114,13 @@ class FeedbackRequest(BaseModel):
 
 class AdminLoginRequest(BaseModel):
     password: str = Field(..., min_length=1, max_length=200)
+
+
+class TrackingRequest(BaseModel):
+    """Yalniz gonderilen alan degisir."""
+
+    review: Review | None = None
+    admin_note: str | None = Field(default=None, max_length=1000)
 
 
 def _normalize_session_id(session_id: str | None) -> str:
@@ -318,34 +328,94 @@ def admin_logout(token: str = Depends(require_admin), auth: AdminAuth = Depends(
     return {"status": "ok"}
 
 
-@app.get("/admin/feedback", dependencies=[Depends(require_admin)])
-def admin_feedback(
+def feedback_filters(
     rating: Literal["up", "down"] | None = None,
-    limit: int = Query(default=20, ge=1, le=100),
-    before_id: int | None = Query(default=None, ge=1),
+    review: Review | None = None,
+    q: str = Query(default="", max_length=200, description="Soru, cevap ve notlarda gecen kelimeler"),
 ) -> Dict[str, Any]:
-    """Geri bildirimler, yeniden eskiye. next_before_id doluysa sonraki sayfa onunla istenir."""
-    rows = get_feedback_store().recent(limit=limit + 1, rating=rating, before_id=before_id)
-    items = rows[:limit]
-    return {"items": items, "next_before_id": items[-1]["id"] if len(rows) > limit else None}
+    return {"rating": rating, "review": review, "text": q}
 
 
-@app.get("/admin/questions", dependencies=[Depends(require_admin)])
-def admin_questions(
+def question_filters(
     status: List[QuestionStatus] = Query(default=[], description="Birden cok verilebilir; bossa hepsi"),
     program: str | None = Query(default=None, max_length=100, description="Bos metin: bolum secilmeden sorulanlar"),
     language: Literal["tr", "en"] | None = None,
     since: datetime | None = Query(default=None, description="Bu andan itibaren (dahil)"),
     until: datetime | None = Query(default=None, description="Bu ana kadar (haric)"),
+    review: Review | None = None,
+    q: str = Query(default="", max_length=200, description="Soruda ve yonetici notunda gecen kelimeler"),
+) -> Dict[str, Any]:
+    return {
+        "statuses": status,
+        "program": program,
+        "language": language,
+        "since": since,
+        "until": until,
+        "review": review,
+        "text": q,
+    }
+
+
+def _page(store: SqliteStore, filters: Dict[str, Any], limit: int, before_id: int | None) -> Dict[str, Any]:
+    """Yeniden eskiye bir sayfa. next_before_id doluysa sonraki sayfa onunla istenir."""
+    rows = store.recent(limit=limit + 1, before_id=before_id, **filters)
+    items = rows[:limit]
+    return {"items": items, "next_before_id": items[-1]["id"] if len(rows) > limit else None}
+
+
+def _csv(store: SqliteStore, filters: Dict[str, Any], columns: List[str]) -> StreamingResponse:
+    return StreamingResponse(
+        csv_lines(store.every(**filters), columns),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{store.TABLE}.csv"', "Cache-Control": "no-store"},
+    )
+
+
+def _track(store: SqliteStore, record_id: int, payload: TrackingRequest) -> Dict[str, Any]:
+    item = store.track(record_id, review=payload.review, admin_note=payload.admin_note)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Kayit yok ya da suresi doldugu icin silindi")
+    return item
+
+
+@app.get("/admin/feedback", dependencies=[Depends(require_admin)])
+def admin_feedback(
+    filters: Dict[str, Any] = Depends(feedback_filters),
     limit: int = Query(default=20, ge=1, le=100),
     before_id: int | None = Query(default=None, ge=1),
 ) -> Dict[str, Any]:
-    """Soru kayitlari, yeniden eskiye. Sayfalama /admin/feedback ile ayni."""
-    rows = get_question_log().recent(
-        limit + 1, statuses=status, program=program, language=language, since=since, until=until, before_id=before_id
-    )
-    items = rows[:limit]
-    return {"items": items, "next_before_id": items[-1]["id"] if len(rows) > limit else None}
+    return _page(get_feedback_store(), filters, limit, before_id)
+
+
+@app.get("/admin/feedback.csv", dependencies=[Depends(require_admin)])
+def admin_feedback_csv(filters: Dict[str, Any] = Depends(feedback_filters)) -> StreamingResponse:
+    columns = ["id", "created_at", "rating", "review", "query", "answer", "note", "admin_note", "sources", "language", "model"]
+    return _csv(get_feedback_store(), filters, columns)
+
+
+@app.patch("/admin/feedback/{record_id}", dependencies=[Depends(require_admin)])
+def admin_track_feedback(record_id: int, payload: TrackingRequest) -> Dict[str, Any]:
+    return _track(get_feedback_store(), record_id, payload)
+
+
+@app.get("/admin/questions", dependencies=[Depends(require_admin)])
+def admin_questions(
+    filters: Dict[str, Any] = Depends(question_filters),
+    limit: int = Query(default=20, ge=1, le=100),
+    before_id: int | None = Query(default=None, ge=1),
+) -> Dict[str, Any]:
+    return _page(get_question_log(), filters, limit, before_id)
+
+
+@app.get("/admin/questions.csv", dependencies=[Depends(require_admin)])
+def admin_questions_csv(filters: Dict[str, Any] = Depends(question_filters)) -> StreamingResponse:
+    columns = ["id", "created_at", "status", "review", "query", "admin_note", "program", "language", "duration_ms", "sources"]
+    return _csv(get_question_log(), filters, columns)
+
+
+@app.patch("/admin/questions/{record_id}", dependencies=[Depends(require_admin)])
+def admin_track_question(record_id: int, payload: TrackingRequest) -> Dict[str, Any]:
+    return _track(get_question_log(), record_id, payload)
 
 
 @app.get("/admin/stats", dependencies=[Depends(require_admin)])

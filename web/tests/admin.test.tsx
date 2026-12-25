@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "@/i18n";
@@ -20,6 +20,8 @@ const item = (id: number, rating: "up" | "down") => ({
   sources: ["https://content.duzce.edu.tr/file/1", "javascript:alert(1)"],
   language: "tr",
   model: "gemini-test",
+  review: "yeni",
+  admin_note: "",
 });
 
 const question = (id: number, status: string, extra = {}) => ({
@@ -31,19 +33,22 @@ const question = (id: number, status: string, extra = {}) => ({
   language: "tr",
   duration_ms: 2340,
   sources: ["https://content.duzce.edu.tr/file/1", "javascript:alert(1)"],
+  review: "yeni",
+  admin_note: "",
   ...extra,
 });
 
 /** Küçük bir sunucu: şifre "dogru-sifre-12", jeton "jeton-1"; expire() jetonu geçersiz kılar. */
 function mockAdmin(loginStatus?: number, stats: () => Response = () => Response.json(STATS)) {
-  const seen: { path: string; auth: string | null }[] = [];
+  const seen: { path: string; auth: string | null; method: string; body: unknown }[] = [];
+  let refuse = false; // değişiklik kaydedilemesin
   let valid = true;
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string, init: RequestInit = {}) => {
       const path = url.replace("/api", "");
       const auth = new Headers(init.headers).get("Authorization");
-      seen.push({ path, auth });
+      seen.push({ path, auth, method: init.method ?? "GET", body: init.body ? JSON.parse(init.body as string) : null });
       if (path === "/admin/login") {
         if (loginStatus) return new Response("{}", { status: loginStatus });
         const { password } = JSON.parse(init.body as string) as { password: string };
@@ -51,6 +56,15 @@ function mockAdmin(loginStatus?: number, stats: () => Response = () => Response.
       }
       if (auth !== "Bearer jeton-1" || !valid) return new Response("{}", { status: 401 });
       if (path === "/admin/stats") return stats();
+      if (init.method === "PATCH") {
+        if (refuse) return new Response("{}", { status: 500 });
+        const change = JSON.parse(init.body as string) as { admin_note?: string };
+        // Sunucu notu maskeler; ekranda onun döndürdüğü görünmeli.
+        if (change.admin_note) change.admin_note = change.admin_note.replace(/\d{7,}/, "[numara]");
+        const id = Number(path.split("/").at(-1));
+        return Response.json(path.includes("/questions/") ? question(id, "kaynak_yok", change) : { ...item(id, "down"), ...change });
+      }
+      if (path.includes(".csv")) return new Response("\ufeff\"id\"\r\n");
       if (path.startsWith("/admin/questions")) {
         if (path.includes("language=en")) return Response.json({ items: [], next_before_id: null });
         if (path.includes("before_id=7")) return Response.json({ items: [question(6, "kaynak_yok")], next_before_id: null });
@@ -62,7 +76,7 @@ function mockAdmin(loginStatus?: number, stats: () => Response = () => Response.
       return Response.json({ status: "ok" });
     }),
   );
-  return { seen, expire: () => (valid = false) };
+  return { seen, expire: () => (valid = false), refuse: (value: boolean) => (refuse = value) };
 }
 
 async function open() {
@@ -187,7 +201,7 @@ describe("yönetim paneli", () => {
     expect(screen.queryByText("Sohbet")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Cevapsızları göster (1)" }));
     expect(await screen.findByText("kayıtlı soru 8")).toBeInTheDocument();
-    expect(seen.at(-1)!.path).toBe("/admin/questions?limit=20&status=kaynak_yok&status=bolum_gerekli");
+    expect(seen.at(-1)!.path).toBe("/admin/questions?status=kaynak_yok&status=bolum_gerekli&limit=20");
   });
 
   it("soru yokken oran yerine çizgi gösterir", async () => {
@@ -214,13 +228,70 @@ describe("yönetim paneli", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Daha eskileri göster" }));
     expect(await screen.findByText("kayıtlı soru 6")).toBeInTheDocument();
-    expect(seen.at(-1)!.path).toContain("status=kaynak_yok&status=bolum_gerekli&before_id=7");
+    expect(seen.at(-1)!.path).toContain("status=kaynak_yok&status=bolum_gerekli&limit=20&before_id=7");
 
     await userEvent.selectOptions(screen.getByLabelText("Durum"), "Yanıtlandı");
     await userEvent.selectOptions(screen.getByLabelText("Bölüm"), "Bölüm seçmeden");
     await userEvent.selectOptions(screen.getByLabelText("Dil"), "English");
     expect(await screen.findByText("Bu süzgeçte soru yok.")).toBeInTheDocument();
-    expect(seen.at(-1)!.path).toBe("/admin/questions?limit=20&status=yanit&program=&language=en");
+    expect(seen.at(-1)!.path).toBe("/admin/questions?language=en&status=yanit&program=&limit=20");
+  });
+
+  it("iş durumu seçilince, not Kaydet ile kaydedilir; ekranda sunucunun döndürdüğü görünür", async () => {
+    const { seen, refuse } = mockAdmin();
+    await open();
+    await signIn();
+    await openTab("Sorular");
+    const row = within((await screen.findByText("kayıtlı soru 8")).closest("li")!);
+    await userEvent.selectOptions(row.getByLabelText("İş durumu"), "İncelendi");
+    await waitFor(() => expect(row.getByLabelText("İş durumu")).toHaveValue("incelendi"));
+    expect(seen.at(-1)).toMatchObject({ path: "/admin/questions/8", method: "PATCH", body: { review: "incelendi" } });
+    expect(screen.getByText("kayıtlı soru 7")).toBeInTheDocument(); // liste baştan istenmez
+
+    await userEvent.click(row.getByRole("button", { name: "Not ekle" }));
+    await userEvent.type(row.getByLabelText("Yönetici notu"), "no 2110205012");
+    refuse(true);
+    await userEvent.click(row.getByRole("button", { name: "Kaydet" }));
+    expect(await row.findByRole("alert")).toHaveTextContent("Kaydedilemedi");
+    expect(row.getByLabelText("Yönetici notu")).toHaveValue("no 2110205012"); // yazılan kaybolmaz
+    refuse(false);
+    await userEvent.click(row.getByRole("button", { name: "Kaydet" }));
+    expect(await row.findByText("no [numara]")).toBeInTheDocument();
+    expect(row.queryByRole("alert")).not.toBeInTheDocument();
+    expect(row.getByRole("button", { name: "Notu düzenle" })).toBeInTheDocument();
+  });
+
+  it("arama yazmayı bırakınca gider; CSV ekrandaki süzgeçle ve jetonla indirilir", async () => {
+    const { seen } = mockAdmin();
+    const saved: string[] = [];
+    URL.createObjectURL = vi.fn(() => "blob:dosya");
+    URL.revokeObjectURL = vi.fn();
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      saved.push(this.download);
+    });
+    await open();
+    await signIn();
+    await openTab("Geri bildirimler");
+    await screen.findByText("soru 3");
+    await userEvent.type(screen.getByLabelText("Metinde ara"), "staj günü");
+    await waitFor(() => expect(seen.at(-1)!.path).toBe("/admin/feedback?q=staj+g%C3%BCn%C3%BC&limit=20"));
+    expect(seen.filter((call) => call.path.includes("q="))).toHaveLength(1);
+    await userEvent.selectOptions(screen.getAllByLabelText("İş durumu")[0]!, "Yeni");
+    await userEvent.click(screen.getByRole("button", { name: "CSV indir" }));
+    await waitFor(() => expect(saved).toHaveLength(1));
+    expect(saved[0]).toMatch(/^geri-bildirimler-\d{4}-\d\d-\d\d\.csv$/);
+    expect(seen.at(-1)).toMatchObject({ path: "/admin/feedback.csv?review=yeni&q=staj+g%C3%BCn%C3%BC", auth: "Bearer jeton-1" });
+  });
+
+  it("kaydederken oturum bitmişse giriş ekranına döner", async () => {
+    const server = mockAdmin();
+    await open();
+    await signIn();
+    await openTab("Sorular");
+    const row = within((await screen.findByText("kayıtlı soru 8")).closest("li")!);
+    server.expire();
+    await userEvent.selectOptions(row.getByLabelText("İş durumu"), "Düzeltildi");
+    expect(await screen.findByText(/Oturumun süresi doldu/)).toBeInTheDocument();
   });
 
   it("oturum bitince giriş ekranına döner, çıkış jetonu siler", async () => {
@@ -244,6 +315,6 @@ describe("yönetim paneli", () => {
     await userEvent.click(screen.getByRole("button", { name: "Çıkış yap" }));
     expect(screen.getByLabelText("Yönetici şifresi")).toBeInTheDocument();
     await waitFor(() => expect(sessionStorage).toHaveLength(0));
-    expect(seen.at(-1)).toEqual({ path: "/admin/logout", auth: "Bearer jeton-1" });
+    expect(seen.at(-1)).toMatchObject({ path: "/admin/logout", auth: "Bearer jeton-1" });
   });
 });

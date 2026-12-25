@@ -9,6 +9,8 @@ describe("soru süzgeci", () => {
       language: null,
       since: null,
       until: null,
+      review: null,
+      q: "",
     });
     expect(toQuery({ ...UNANSWERED_VIEW, status: "all" }).statuses).toEqual([]);
     expect(toQuery({ ...UNANSWERED_VIEW, status: "kota" }).statuses).toEqual(["kota"]);
