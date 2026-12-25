@@ -12,7 +12,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from core import settings
 from core.doc_urls import current_document_url, source_key
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
-from core.llm import LLMError, get_provider, strip_code_fence
+from core.llm import LLMError, get_provider, strip_code_fence, wait_notice
 
 # Fonksiyonlar ve sabitler konu konu ayri modullerde. Eski kod ve betikler
 # `from core.chatbot import ...` ile kullanmaya devam edebilsin diye hepsi buradan da disari veriliyor.
@@ -782,7 +782,7 @@ KANITLAR:
             self.last_status = "kota" if exc.quota else "kesinti"
             # LLM kapaliysa API 500 vermez: kanit secildigi icin ilgili kaynaklar yine gosterilir.
             print(f"UYARI: {exc}")
-            return self._with_greeting(self._text("llm_unavailable"))
+            return self._with_greeting(self._text("llm_busy" if exc.quota else "llm_unavailable"))
         answer = extract_final_answer(raw)
         self.last_cited_indexes = extract_cited_indexes(raw, answer)
 
@@ -822,11 +822,17 @@ KANITLAR:
         on_event("status", self._text("status_write"))
         reader = AnswerStreamReader()
         parts = []
-        for chunk in get_provider().stream_json(self.model_name, prompt, ANSWER_SCHEMA, options=options):
-            parts.append(chunk)
-            visible = reader.feed(chunk)
-            if visible:
-                on_event("token", visible)
+
+        def busy(seconds: float) -> None:
+            # Gemini'nin dakikalik siniri icin sira bekleniyorsa ogrenci neden beklendigini gorur.
+            on_event("status", self._text("status_wait").format(seconds=max(1, round(seconds))))
+
+        with wait_notice(busy):
+            for chunk in get_provider().stream_json(self.model_name, prompt, ANSWER_SCHEMA, options=options):
+                parts.append(chunk)
+                visible = reader.feed(chunk)
+                if visible:
+                    on_event("token", visible)
         return strip_code_fence("".join(parts))
 
     def chat(self, query: str, on_event: Optional[EventCallback] = None, language: Optional[str] = None) -> Dict:

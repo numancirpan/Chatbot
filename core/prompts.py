@@ -12,6 +12,12 @@ LLM_UNAVAILABLE_TEXT = (
     "Sorunuzla en ilgili resmi kaynaklar aşağıda listelenmiştir."
 )
 
+# Gemini'nin dakikalik siniri dolu ve bekleme ust siniri asiliyorsa (core/llm.py RateGate).
+LLM_BUSY_TEXT = (
+    "Şu anda çok sayıda soru geldiği için cevap yazılamadı. Lütfen bir dakika sonra tekrar sorun. "
+    "Sorunuzla en ilgili resmi kaynaklar aşağıda listelenmiştir."
+)
+
 
 NO_ANSWER_TEXT = (
     "Bu konuda resmi belgelerde bilgiye ulaşılamadım. "
@@ -42,9 +48,11 @@ ANSWER_TEXTS = {
             "Yanlış yönlendirmemek için kesin bir cevap veremiyorum."
         ),
         "llm_unavailable": LLM_UNAVAILABLE_TEXT,
+        "llm_busy": LLM_BUSY_TEXT,
         "sources_label": "Dayanak",
         "status_search": "Resmi kaynaklarda aranıyor",
         "status_write": "Cevap yazılıyor",
+        "status_wait": "Yoğunluk var, cevap yaklaşık {seconds} saniye içinde yazılmaya başlayacak",
     },
     "en": {
         "greeting": "Dear student,",
@@ -61,9 +69,14 @@ ANSWER_TEXTS = {
             "The language model that writes answers cannot be reached right now. "
             "The official sources most relevant to your question are listed below."
         ),
+        "llm_busy": (
+            "Too many questions are coming in right now, so the answer could not be written. "
+            "Please ask again in a minute. The official sources most relevant to your question are listed below."
+        ),
         "sources_label": "Sources",
         "status_search": "Searching the official sources",
         "status_write": "Writing the answer",
+        "status_wait": "The service is busy, the answer will start in about {seconds} seconds",
     },
 }
 

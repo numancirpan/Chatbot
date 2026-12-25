@@ -15,14 +15,79 @@ cagiran kod (or. API) LLM kapaliyken 500 vermek yerine kontrollu bir cevap doneb
 
 from __future__ import annotations
 
+import contextlib
+import contextvars
 import json
+import re
+import threading
 import time
 from functools import lru_cache
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any, Callable, Dict, Iterator, List, Optional
 
 import requests
 
 from core import settings
+
+
+# Bekleme bildirimi: chatbot akista "yogunluk var, ~N sn" durumunu gostermek icin bunu kurar.
+# Saglayici imzalarini degistirmemek icin baglam degiskeni kullanilir (her istek kendi degerini gorur).
+_wait_notice: contextvars.ContextVar[Optional[Callable[[float], None]]] = contextvars.ContextVar(
+    "llm_wait_notice", default=None
+)
+
+
+@contextlib.contextmanager
+def wait_notice(callback: Callable[[float], None]):
+    """Bu blok icindeki LLM istekleri beklemeye girerse `callback(saniye)` cagrilir."""
+    token = _wait_notice.set(callback)
+    try:
+        yield
+    finally:
+        _wait_notice.reset(token)
+
+
+def _notify_wait(seconds: float) -> None:
+    callback = _wait_notice.get()
+    if callback and seconds >= 1:
+        try:
+            callback(seconds)
+        except Exception:  # bildirim cevabi bozmamali
+            pass
+
+
+class RateGate:
+    """Dakikadaki istek sayisini sinirlar (tek surec icinde, thread'ler arasi).
+
+    Gemini'nin ucretsiz katmani dakikalik siniri asinca 429 dondurur. Istekleri once burada
+    siraya sokmak 429'u hic almamayi saglar. Her istek bir yer ayirir; yer yoksa en erken
+    bosalacak ana kadar beklenir. Bekleme `max_wait`'i asacaksa None doner (cagiran vazgecer).
+    """
+
+    def __init__(self, per_minute: int, window: float = 60.0, clock: Callable[[], float] = time.monotonic):
+        self.per_minute = max(0, int(per_minute or 0))
+        self.window = window
+        self.clock = clock
+        self._stamps: List[float] = []
+        self._lock = threading.Lock()
+
+    def reserve(self, max_wait: float) -> Optional[float]:
+        if self.per_minute <= 0:
+            return 0.0
+        with self._lock:
+            now = self.clock()
+            self._stamps = [t for t in self._stamps if t > now - self.window]
+            if len(self._stamps) < self.per_minute:
+                self._stamps.append(now)
+                return 0.0
+            slot = self._stamps[-self.per_minute] + self.window
+            wait = max(0.0, slot - now)
+            if wait > max_wait:
+                return None
+            self._stamps.append(now + wait)
+            return wait
+
+
+_RETRY_DELAY = re.compile(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"')
 
 
 class LLMError(RuntimeError):
@@ -173,10 +238,6 @@ class OpenAICompatibleProvider(LLMProvider):
 
     name = "openai"
 
-    def __init__(self, base_url: str, api_key: str):
-        self.base_url = base_url.rstrip("/")
-        self.api_key = api_key
-
     def _headers(self) -> Dict[str, str]:
         headers = {"Content-Type": "application/json"}
         if self.api_key:
@@ -184,20 +245,47 @@ class OpenAICompatibleProvider(LLMProvider):
         return headers
 
     # Gecici sayilan durumlar: kota/hiz siniri (429) ve sunucu tarafi hatalar. Gemini'nin
-    # ucretsiz katmani dakikalik siniri asinca 429 dondurur; kisa bir bekleme cogu zaman yeter.
+    # ucretsiz katmani dakikalik siniri asinca 429 dondurur.
     RETRY_STATUSES = {429, 500, 502, 503, 504}
     MAX_WAIT_SECONDS = 30
 
-    def _wait_seconds(self, attempt: int, response: Any = None) -> float:
-        """Servis Retry-After basligi verdiyse ona uyar; yoksa 2, 4, 8... saniye bekler."""
-        retry_after = None
+    def __init__(self, base_url: str, api_key: str):
+        self.base_url = base_url.rstrip("/")
+        self.api_key = api_key
+        self.gate = RateGate(settings.LLM_REQUESTS_PER_MINUTE)
+
+    def _wait_seconds(self, attempt: int, response: Any = None, status: Optional[int] = None) -> float:
+        """Siradaki denemeden once ne kadar beklenecegi.
+
+        Retry-After basligi ya da Gemini'nin govdedeki "retryDelay" degeri varsa ona uyulur.
+        Yoksa 429'da 10, 20... saniye (dakikalik sinir icin 2-4 sn yetmiyordu, K2 24 Ara),
+        sunucu hatasinda 2, 4... saniye. Tek bekleme en fazla 30 sn.
+        """
+        hint = None
         if response is not None:
-            retry_after = (getattr(response, "headers", None) or {}).get("Retry-After")
+            hint = (getattr(response, "headers", None) or {}).get("Retry-After")
+            if hint is None and status == 429:
+                match = _RETRY_DELAY.search(str(getattr(response, "text", "") or ""))
+                hint = match.group(1) if match else None
+        base = settings.LLM_QUOTA_WAIT_SECONDS if status == 429 else settings.LLM_RETRY_BASE_SECONDS
         try:
-            wait = float(retry_after) if retry_after is not None else settings.LLM_RETRY_BASE_SECONDS * (2**attempt)
+            wait = float(hint) if hint is not None else base * (2**attempt)
         except ValueError:
-            wait = settings.LLM_RETRY_BASE_SECONDS * (2**attempt)
+            wait = base * (2**attempt)
         return max(0.0, min(wait, self.MAX_WAIT_SECONDS))
+
+    def _take_slot(self, waited: float) -> float:
+        """Dakikalik sinir icin sira bekler; toplam bekleme ust siniri asilacaksa kota hatasi."""
+        wait = self.gate.reserve(settings.LLM_MAX_WAIT_SECONDS - waited)
+        if wait is None:
+            raise LLMError(
+                "LLM servisi istegi yapilmadi: dakikalik istek siniri dolu ve bekleme ust siniri asiliyor (HTTP 429 onlemi)",
+                quota=True,
+            )
+        if wait > 0:
+            _notify_wait(wait)
+            time.sleep(wait)
+        return waited + wait
 
     @staticmethod
     def _payload(model, prompt, schema, options) -> Dict[str, Any]:
@@ -221,8 +309,12 @@ class OpenAICompatibleProvider(LLMProvider):
         attempts = max(0, settings.LLM_MAX_RETRIES) + 1
         last_error = "bilinmeyen hata"
         quota = False
+        status = None
+        waited = 0.0
         for attempt in range(attempts):
             response = None
+            status = None
+            waited = self._take_slot(waited)
             try:
                 response = requests.post(
                     url,
@@ -248,7 +340,14 @@ class OpenAICompatibleProvider(LLMProvider):
                         raise LLMError(f"LLM servisi cevabinda metin yok ({self.base_url})")
                     return strip_code_fence(content)
             if attempt < attempts - 1:
-                time.sleep(self._wait_seconds(attempt, response))
+                wait = self._wait_seconds(attempt, response, status)
+                if waited + wait > settings.LLM_MAX_WAIT_SECONDS:
+                    # Ogrenciyi bosuna bekletmemek icin: bekleme ust siniri asilacaksa hemen vazgecilir.
+                    attempts = attempt + 1
+                    break
+                _notify_wait(wait)
+                time.sleep(wait)
+                waited += wait
         raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}", quota=quota)
 
     def stream_json(self, model, prompt, schema, *, options=None, timeout=None) -> Iterator[str]:
@@ -264,9 +363,12 @@ class OpenAICompatibleProvider(LLMProvider):
         attempts = max(0, settings.LLM_MAX_RETRIES) + 1
         last_error = "bilinmeyen hata"
         quota = False
+        waited = 0.0
         for attempt in range(attempts):
             response = None
             started = False
+            status = None
+            waited = self._take_slot(waited)
             try:
                 with requests.post(
                     f"{self.base_url}/chat/completions",
@@ -297,7 +399,14 @@ class OpenAICompatibleProvider(LLMProvider):
             except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
                 raise LLMError(f"LLM servisi akis istegi basarisiz ({self.base_url}): {exc}") from exc
             if attempt < attempts - 1:
-                time.sleep(self._wait_seconds(attempt, response))
+                wait = self._wait_seconds(attempt, response, status)
+                if waited + wait > settings.LLM_MAX_WAIT_SECONDS:
+                    raise LLMError(
+                        f"LLM servisi istegi basarisiz ({self.base_url}), {attempt + 1} deneme: {last_error}", quota=quota
+                    )
+                _notify_wait(wait)
+                time.sleep(wait)
+                waited += wait
         else:
             raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}", quota=quota)
         yield self.generate_json(model, prompt, schema, options=options, timeout=timeout)
