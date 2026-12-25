@@ -1,16 +1,20 @@
 import { ApiError, request } from "@/lib/api";
 
 // Yönetim uçları: POST /admin/login, /admin/logout; GET /admin/stats, /admin/feedback, /admin/questions
-// (.csv ile dosya olarak) ve bir kaydın iş takibi için PATCH /admin/feedback/{id}, /admin/questions/{id}.
+// (.csv ile dosya olarak), /admin/groups, /admin/candidates; iş takibi için PATCH /admin/feedback/{id},
+// /admin/questions/{id}, /admin/groups; test adayı için POST ve DELETE /admin/candidates.
 // Jeton yalnızca bu sekmede (sessionStorage) durur; sekme kapanınca yeniden giriş gerekir.
 const TOKEN_KEY = "yonetim-jetonu";
 
 export type Review = "yeni" | "incelendi" | "duzeltildi";
 
-/** Yöneticinin kayda verdiği iş durumu ve not; soru ve geri bildirimde aynıdır. */
+export type Reason = "" | "belge_yok" | "arama_bulamadi" | "model_kacindi" | "cevap_yanlis" | "kapsam_disi";
+
+/** Yöneticinin kayda verdiği iş durumu, not ve neden; soru ve geri bildirimde aynıdır. */
 export interface Tracking {
   review: Review;
   admin_note: string;
+  reason: Reason;
 }
 
 export interface FeedbackItem extends Tracking {
@@ -95,8 +99,8 @@ async function send(path: string, init: RequestInit = {}): Promise<Response> {
 
 const call = async <T>(path: string, init?: RequestInit) => (await (await send(path, init)).json()) as T;
 
-const track = <T>(path: string, change: Partial<Tracking>) =>
-  call<T>(path, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(change) });
+const write = <T>(method: "PATCH" | "POST", path: string, body: unknown) =>
+  call<T>(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 /** null ve boş metin o süzgecin olmadığı anlamına gelir; bölümde boş metin geçerli olduğu için ayrı eklenir. */
 function params(filters: Record<string, string | null>): URLSearchParams {
@@ -136,7 +140,7 @@ const feedbackParams = ({ rating, review, q }: FeedbackQuery) => params({ rating
 export const getFeedback = (query: FeedbackQuery, beforeId: number | null = null) =>
   call<Page<FeedbackItem>>(`/admin/feedback?${paged(feedbackParams(query), beforeId)}`);
 export const getFeedbackCsv = async (query: FeedbackQuery) => (await send(`/admin/feedback.csv?${feedbackParams(query)}`)).blob();
-export const trackFeedback = (id: number, change: Partial<Tracking>) => track<FeedbackItem>(`/admin/feedback/${id}`, change);
+export const trackFeedback = (id: number, change: Partial<Tracking>) => write<FeedbackItem>("PATCH", `/admin/feedback/${id}`, change);
 
 /** since dahil, until hariçtir. program: null hepsi, "" bölüm seçilmeden sorulanlar. */
 export interface QuestionQuery {
@@ -159,4 +163,46 @@ function questionParams({ statuses, program, ...rest }: QuestionQuery): URLSearc
 export const getQuestions = (query: QuestionQuery, beforeId: number | null = null) =>
   call<Page<QuestionItem>>(`/admin/questions?${paged(questionParams(query), beforeId)}`);
 export const getQuestionsCsv = async (query: QuestionQuery) => (await send(`/admin/questions.csv?${questionParams(query)}`)).blob();
-export const trackQuestion = (id: number, change: Partial<Tracking>) => track<QuestionItem>(`/admin/questions/${id}`, change);
+export const trackQuestion = (id: number, change: Partial<Tracking>) => write<QuestionItem>("PATCH", `/admin/questions/${id}`, change);
+
+/** Benzer cevapsız sorular ve beğenilmeyen yanıtlar. records en yeni birkaç kayıttır, kimlikler hepsidir. */
+export interface Group {
+  query: string;
+  count: number;
+  last_at: string;
+  reason: Reason;
+  question_ids: number[];
+  feedback_ids: number[];
+  records: (({ kind: "question" } & QuestionItem) | ({ kind: "feedback" } & FeedbackItem))[];
+}
+
+export interface GroupPage {
+  items: Group[];
+  /** Listelenmeyenler dahil grup sayısı. */
+  total: number;
+}
+
+export const getGroups = () => call<GroupPage>("/admin/groups");
+export const trackGroup = ({ question_ids, feedback_ids }: Group, change: { reason?: Reason; review?: Review }) =>
+  write<{ changed: number }>("PATCH", "/admin/groups", { question_ids, feedback_ids, ...change });
+
+export interface NewCandidate {
+  query: string;
+  expected_answer: string;
+  /** Belgelerde cevap yoksa boş. */
+  source_url: string;
+  program: string;
+  language: "tr" | "en";
+  reason: Reason;
+}
+
+export interface Candidate extends NewCandidate {
+  id: number;
+  created_at: string;
+}
+
+export const getCandidates = () => call<{ items: Candidate[] }>("/admin/candidates");
+export const getCandidatesJson = async () => (await send("/admin/candidates.json")).blob();
+export const addCandidate = (candidate: NewCandidate & { no_personal_data: boolean }) =>
+  write<Candidate>("POST", "/admin/candidates", candidate);
+export const deleteCandidate = (id: number) => call(`/admin/candidates/${id}`, { method: "DELETE" });

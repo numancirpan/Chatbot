@@ -90,3 +90,4 @@ def own_record_db(tmp_path, monkeypatch):
     if "api" in sys.modules:
         monkeypatch.setattr(sys.modules["api"], "_feedback_store", None)
         monkeypatch.setattr(sys.modules["api"], "_question_log", None)
+        monkeypatch.setattr(sys.modules["api"], "_candidate_store", None)

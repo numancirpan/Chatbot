@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getStats, type Stats } from "@/admin/api";
 import { FeedbackList } from "@/admin/FeedbackList";
+import { Improvement } from "@/admin/Improvement";
 import { Failed, Loading } from "@/admin/LoadState";
 import { Overview } from "@/admin/Overview";
 import { QuestionList } from "@/admin/QuestionList";
@@ -32,6 +33,7 @@ export function Panel({ onExpired }: { onExpired: () => void }) {
         <TabsTrigger value="summary">{t("admin.summary")}</TabsTrigger>
         <TabsTrigger value="questions">{t("admin.questions")}</TabsTrigger>
         <TabsTrigger value="feedback">{t("admin.feedback")}</TabsTrigger>
+        <TabsTrigger value="improvement">{t("admin.improvement")}</TabsTrigger>
         <TabsTrigger value="system">{t("admin.system")}</TabsTrigger>
       </TabsList>
       <TabsContent value="summary">
@@ -42,6 +44,9 @@ export function Panel({ onExpired }: { onExpired: () => void }) {
       </TabsContent>
       <TabsContent value="feedback">
         <FeedbackList onExpired={onExpired} />
+      </TabsContent>
+      <TabsContent value="improvement">
+        <Improvement onExpired={onExpired} />
       </TabsContent>
       <TabsContent value="system">{stats ? <SystemInfo stats={stats} /> : waiting}</TabsContent>
     </Tabs>
