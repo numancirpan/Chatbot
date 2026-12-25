@@ -517,6 +517,10 @@ class RAGChatbot:
         if not query_terms:
             return
         ranked = sorted(scores, key=scores.get, reverse=True)
+        # Ilk siralardaki metinler: one alinacak madde bunlardan birinin kopyasiysa (ayni yonetmeligin baska
+        # adresteki kopyasi) unique_chunks o kopyayi atar ve kopyanin belgesi ilk k'dan duser; boyle madde secilmez.
+        near_top = set(ranked[: k * 2])
+        ranked_texts = {content_key(self.chunks[i]) for i in near_top}
         top_sources: Dict[str, int] = {}
         for index in ranked[: k * 2]:
             top_sources.setdefault(self.chunks[index].get("source_url", ""), index)  # sira korunur
@@ -530,6 +534,8 @@ class RAGChatbot:
                 continue
             best, best_match = None, (0.0, 0)
             for index in source_chunks:
+                if index not in near_top and content_key(self.chunks[index]) in ranked_texts:
+                    continue
                 match = madde_heading_match(self.chunks[index], terms)
                 if match > best_match:
                     best, best_match = index, match

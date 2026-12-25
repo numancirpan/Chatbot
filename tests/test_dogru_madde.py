@@ -53,3 +53,17 @@ def test_eslesme_yoksa_ya_da_belge_ilk_k_da_degilse_sira_degismez():
     before = dict(scores)
     bot._promote_matching_madde(scores, "Disiplin cezası türleri nelerdir?", k=2)
     assert scores == before
+
+
+def test_one_alinacak_madde_baska_belgedeki_bir_metnin_kopyasiysa_secilmez():
+    # Ayni madde metni iki belgede (or. yonetmelik ve onu aynen aktaran yonerge). Kopyayi one alirsak
+    # unique_chunks yonergedeki parcayi atar ve yonerge ilk k'dan duser; bu yuzden kopya secilmez.
+    copy_text = "(1) Disiplin cezaları ve disiplin cezalarını gerektiren disiplin suçları a) Kınama b) Uzaklaştırma"
+    chunks = [dict(c) for c in CHUNKS]
+    chunks.append({"source_url": "https://content.duzce.edu.tr/file/yonerge", "source_title": "Disiplin Yönergesi",
+                   "baglam": "Madde 3 – Tanımlar", "content": copy_text})
+    bot = _bot(chunks)
+    scores = {0: 0.05, 4: 0.045, 1: 0.04, 3: 0.03, 2: 0.001}  # k=2: kopya (4) ilk 2'de, (1) havuzun dibinde
+    before = dict(scores)
+    bot._promote_matching_madde(scores, "Disiplin cezası türleri nelerdir?", k=2)
+    assert scores == before
