@@ -546,7 +546,12 @@ class RAGChatbot:
                 continue  # belge ilk k'da yok ya da belgeden zaten o kadar eslesen bir madde geliyor
             # Belgenin ilk k'daki en zayif parcasiyla yer degistirir: ilk k'daki belgeler ayni kalir,
             # yalniz o belgeden hangi maddenin geldigi degisir (baska bir belge disari itilmez).
-            weakest = min(shown, key=scores.get)
+            # Kopya adresleri tasiyan parca (alt_urls: noise_audit ayni metni baska belgelerden buraya
+            # birlestirmis) o belgeleri de temsil eder; onu cikarmak o belgeleri de ilk k'dan dusurur.
+            replaceable = [i for i in shown if not self.chunks[i].get("alt_urls")]
+            if not replaceable:
+                continue
+            weakest = min(replaceable, key=scores.get)
             old_best = scores.get(best, 0.0)
             scores[best] = scores[weakest]
             scores[weakest] = min(old_best, scores[weakest] * MADDE_PROMOTE_FACTOR)

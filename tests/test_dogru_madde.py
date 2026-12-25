@@ -67,3 +67,14 @@ def test_one_alinacak_madde_baska_belgedeki_bir_metnin_kopyasiysa_secilmez():
     before = dict(scores)
     bot._promote_matching_madde(scores, "Disiplin cezası türleri nelerdir?", k=2)
     assert scores == before
+
+
+def test_kopya_adresleri_tasiyan_parca_yerinden_edilmez():
+    # (8) parcasi baska bir belgenin (yonerge) kopya adresini de tasiyor: onu cikarmak yonergeyi de dusurur.
+    chunks = [dict(c) for c in CHUNKS]
+    chunks[0]["alt_urls"] = ["https://content.duzce.edu.tr/file/yonerge"]
+    bot = _bot(chunks)
+    scores = {0: 0.05, 1: 0.04, 3: 0.03, 2: 0.001}
+    before = dict(scores)
+    bot._promote_matching_madde(scores, "Disiplin cezası türleri nelerdir?", k=3)
+    assert scores == before
