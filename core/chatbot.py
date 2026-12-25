@@ -77,6 +77,7 @@ from core.intents import (  # noqa: F401
     infer_topic,
     is_elliptical_query,
     is_follow_up_query,
+    asks_university_wide_staj_rule,
     is_program_specific_query,
     is_scope_clarification_query,
 )
@@ -643,7 +644,8 @@ class RAGChatbot:
         return f"{answer}\n\n{label}: " + "; ".join(refs)
 
     def _should_require_program_scope(self, query: str) -> bool:
-        return is_program_specific_query(query)
+        # Sigorta ve mezuniyet sarti gibi tum bolumlerde ayni kurallar icin bolum sorulmaz.
+        return is_program_specific_query(query) and not asks_university_wide_staj_rule(query)
 
 
     def _scope_guard_answer(self, query: str, context: List[Dict]) -> Optional[str]:

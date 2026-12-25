@@ -479,6 +479,18 @@ def is_program_specific_query(query: str) -> bool:
     return any(marker in normalized for marker in program_specific_markers)
 
 
+# Staj sorulari cogu zaman bolume gore degisir (sure, donem, defter). Bunlar degismez: staj
+# sigortasini (SGK) universite yapar ve stajin mezuniyet sarti olmasi Lisans Yonetmeligi'nde.
+# Boyle sorularda bolum sorulmaz; cevap genel belgelerden yazilir (K2 24 Ara: staj_004, mezuniyet_005).
+UNIVERSITY_WIDE_STAJ_MARKERS = ["sigorta", "sgk", "mezun", "diploma"]
+
+
+def asks_university_wide_staj_rule(query: str) -> bool:
+    """Staj sorusu ama cevabi tum bolumlerde ayni mi (sigorta, mezuniyet sarti)?"""
+    normalized = normalize_text(query)
+    return not infer_query_scope(query) and any(marker in normalized for marker in UNIVERSITY_WIDE_STAJ_MARKERS)
+
+
 def infer_chunk_scope(chunk: Dict) -> str:
     normalized_content = normalize_text(chunk.get("content", ""))
     normalized_url = chunk.get("source_url", "").lower()
