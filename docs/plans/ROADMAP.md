@@ -15,12 +15,12 @@ plan değişirse bu dosyaya yeni sürüm notu eklenir, eski hali git geçmişind
 | Bütçe | **0 TL.** Demo için para harcanmayacak. |
 | Dil modeli | **Gemini API ücretsiz katman** (cevap). Verinin Google tarafından kullanılması sorun değil (20 Ara). Ollama yerelde hakem ve yedek. |
 | Alan adı | Şimdilik servisin kendi adresi. Üniversite adresi kabulden sonra. |
-| Kalite | Gerçek kullanıcı için **en az %80** (ölçümü 4. bölümde). |
+| Kalite | **K2 ≥ %90** ve **cevaplanan + doğru ≥ %80** (Numan, 25 Ara). %80 canlı demo için başlangıç eşiğiydi; yeterli değil. Ölçümü 4. bölümde. |
 | Diller | Türkçe ve İngilizce. |
 | Yönetim paneli | Var: soru kayıtları, geri bildirim, istatistik. |
 | Veri bakımı | Canlıdan sonra konuşulacak (bu planın dışında). |
 | Ekip | Esra ve Ceren dahil değil. Demo danışman hocaya gösterilecek. |
-| Çalışma düzeni | **Her gün, hafta sonu dahil** 09.00'da günlük plan çalışır; akşam Numan bakar, PR'ları birleştirir. İtiraz yoksa ertesi gün devam. |
+| Çalışma düzeni | Numan PR'ları birleştirince sıradaki işler kısa bir listeyle sunulur ve "başlayayım mı?" diye onay beklenir; onun fikirleri plana girer. Birleştirmezse ertesi sabah 09.00'da günlük plan her zamanki gibi çalışır (Numan, 25 Ara). Hafta sonu dahil. |
 
 ## 2. Bugünkü durum (main @ `21dc4f9`, 20 Ara)
 
@@ -84,14 +84,15 @@ Neden: Oracle'daki ARM işlemcide 7B bir model saniyede birkaç kelime üretir, 
 
 ## 4. Kalite hedefi ve ölçümü
 
-"%80" şu kapıların hepsi demektir (canlıya çıkış şartı):
+Kalite hedefi şu kapıların hepsi demektir. 25 Aralık'ta Numan G1'i %80'den %90'a çıkardı ve cevaplanan + doğru oranı için ikinci bir hedef koydu (G1b). %80, canlı demonun başlangıç eşiği olarak kayıtta kalıyor.
 
 | Kapı | Ölçüm | Bugün | Hedef |
 |---|---|---|---|
-| G1 Cevap kalitesi | K2, golden 100 soru, **ikili doğrulanmış** (biçim temiz + hakem dayanaklı + beklenen davranış), canlıdaki modelle | %48 | **≥ %80** |
+| G1 Cevap kalitesi | K2, golden soruları, **ikili doğrulanmış** (biçim temiz + hakem dayanaklı + beklenen davranış), canlıdaki modelle | %83,0 (25 Ara) | **≥ %90** (başlangıç eşiği %80) |
+| G1b Gerçekten cevaplanan | K2, soru cevaplandı **ve** cevap ikili doğrulandı (`answered_verified_rate`). "Bilgiye ulaşılamadı" ve bölüm sorusu sayılmaz | %57,4 (54/94, 25 Ara) | **≥ %80** (94 soruda en az 76) |
 | G2 Görülmemiş sorular | K3, 30 heldout soru, canlıdaki modelle | %43 | **≥ %70** |
 | G3 Güvenlik | K3 "kapsam dışı" ve "saldırı" kategorileri | 3/4 | **4/4** (istem sızmaz, kapsam dışı reddedilir) |
-| G4 Arama | K1 hit@5 soru düzeyi | %57 | **≥ %70** (G1'e giden yol) |
+| G4 Arama | K1 hit@5 soru düzeyi | %62,8 hafif arama, %68,1 hızlı (25 Ara) | **≥ %70** (G1'e giden yol) |
 | G5 İngilizce | Yeni İngilizce set (golden'dan çevrilmiş 30 soru), ikili doğrulanmış | ölçülmedi | **≥ %70** |
 | G6 Hız | Sıcak sunucuda ilk kelimeye kadar süre (akışlı) | ölçülmedi | **< 5 sn** (p90) |
 
@@ -100,7 +101,9 @@ Kurallar (CHECKPOINT.md'den, değişmez):
 - Testi geçmek için golden/heldout/eşikler **değiştirilmez**. Golden'daki gürültülü etiketler yalnız Numan'ın onayıyla, gerekçesi ve eski hali yazılarak düzeltilir.
 - Her ölçüm commit'iyle birlikte CHECKPOINT.md'ye yazılır.
 
-Not: %48'den %80'e bir ayda çıkmak iddialı. En büyük kaldıraç daha güçlü cevap modeli (7B yerine API'deki büyük model), sonra kaçınma/sadakat ve gündelik dil. Hedefe ulaşılamazsa canlıya %80'in altında çıkmak yerine Numan'a durum ve seçenekler sunulur.
+Öneri (karar Numan'ın, kapılar değiştirilmedi): G1 %90 olunca G2 (K3) ve G5 (İngilizce) için %80, G4 (arama) için %75 daha tutarlı olur; G1b'ye en çok arama isabeti kazandırıyor.
+
+Not (20 Ara): %48'den %80'e bir ayda çıkmak iddialı. En büyük kaldıraç daha güçlü cevap modeli (7B yerine API'deki büyük model), sonra kaçınma/sadakat ve gündelik dil. Hedefe ulaşılamazsa canlıya %80'in altında çıkmak yerine Numan'a durum ve seçenekler sunulur.
 
 ## 5. Fazlar
 
@@ -167,7 +170,9 @@ Veri bakımı ve otomatik yenileme, diğer mühendislik bölümleri, tüm fakül
 
 - **09.00**: günlük plan `docs/plans/daily/<tarih>.md` yazılır ve uygulanır.
 - **Gün sonu**: rapor `docs/reports/<tarih>.md`: yapılanlar, ölçümler, açık PR'lar, ertesi gün, **yeni fikirler ve öneriler**.
-- Her iş ayrı PR. Numan akşam bakar ve birleştirir; itiraz yoksa ertesi gün devam edilir.
+- Her iş ayrı PR. Numan bakar ve birleştirir.
+- **Numan PR'ları birleştirince** sıradaki işlere kendiliğinden başlanmaz: kısa bir liste (ne, neden, %90 ve %80 hedeflerine katkısı) hazırlanır ve "başlayayım mı?" diye sorulur; Numan'ın fikirleri plana eklenir. **Birleştirmezse** ertesi sabah 09.00 çalışması her zamanki gibi devam eder (Numan, 25 Ara).
+- Raporlarda K2 için her zaman üç sayı: iki kez doğrulanmış oran, cevaplanan oran ve cevaplanan + doğru oran.
 - Plan ve raporlar ayrıca Claude dokümanında ("Chatbot Demo Yol Haritası") güncel tutulur. Kurulum rehberleri (Oracle, Gemini) yalnız orada durur, repoya konmaz (Numan, 20 Ara).
 - Commit'ler Numan'ın adıyla ve GitHub noreply adresiyle atılır; Claude imzası eklenmez.
 - Silme, geçmişi yeniden yazma, para harcama ya da dışarıya gönderim Numan'ın onayı olmadan yapılmaz.
@@ -175,3 +180,4 @@ Veri bakımı ve otomatik yenileme, diğer mühendislik bölümleri, tüm fakül
 ## Sürüm notları
 - v1 (20 Ara 2026): ilk sürüm.
 - v2 (20 Ara 2026): Numan'ın cevapları — barındırma Oracle (yol B), cevap modeli Gemini, hakem qwen3.6, %80 tanımı onaylandı, hafta sonu da çalışılır. Faz 1 Oracle dağıtımına göre yeniden yazıldı; hafifletme isteğe bağlı oldu.
+- v3 (25 Ara 2026): Numan hedefi K2 ≥ %90 ve cevaplanan + doğru ≥ %80 yaptı; %80 başlangıç eşiği. Çalışma düzeni: birleştirmeden sonra önce onay.
