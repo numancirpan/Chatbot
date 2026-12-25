@@ -108,7 +108,8 @@ export function createChatStore() {
     );
   }
 
-  async function run(sessionId: string, query: string, language: Language, program: string) {
+  /** forget: sormadan önce sunucunun bu sohbet için tuttuğu hafıza silinir. */
+  async function run(sessionId: string, query: string, language: Language, program: string, forget = false) {
     const id = createId();
     const controller = new AbortController();
     running.set(sessionId, controller);
@@ -128,6 +129,9 @@ export function createChatStore() {
     let text = "";
     let reading = false;
     try {
+      // Silinemezse soru yine de sorulur; hafıza yalnızca yanıtın niteliğini etkiler.
+      if (forget) await resetMemory(serverSession(sessionId, program), controller.signal).catch(() => undefined);
+      controller.signal.throwIfAborted();
       const result = await streamChat(
         { query, sessionId: serverSession(sessionId, program), programScope: program, language, signal: controller.signal },
         {
@@ -171,14 +175,19 @@ export function createChatStore() {
       await run(id, text, language, program);
     },
 
-    /** Son cevabı atıp aynı soruyu yeniden gönderir. API'de ayrı bir uç yok; sunucu bunu yeni soru sayar. */
+    /**
+     * Son cevabı atıp aynı soruyu yeniden gönderir. API'de ayrı bir uç yok; sunucu bunu yeni soru sayar ve
+     * beğenilmeyen cevabı modele geçmiş olarak gösterir. Sohbetin ilk sorusunda hafıza bu yüzden silinir.
+     * Sonraki sorularda silinmez: "peki yaz okulunda?" gibi sorular önceki mesajlara dayanır.
+     */
     async regenerate(language: Language, program: string) {
       const { id, messages } = active;
       const index = messages.findLastIndex((item) => item.role === "user");
       const question = messages[index];
       if (!question || running.has(id)) return;
+      const first = !messages.slice(0, index).some((item) => item.role === "assistant" && item.program === program);
       update(id, (session) => ({ ...session, messages: session.messages.slice(0, index + 1) }), false);
-      await run(id, question.text, language, program);
+      await run(id, question.text, language, program, first);
     },
 
     stop() {
