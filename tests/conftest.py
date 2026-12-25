@@ -79,3 +79,15 @@ def no_models(monkeypatch):
 
     monkeypatch.setattr(chatbot, "ENABLE_RERANKER", False)
     monkeypatch.setattr(chatbot.RAGChatbot, "_read_vector_store_count", lambda self: 0)
+
+
+@pytest.fixture(autouse=True)
+def own_record_db(tmp_path, monkeypatch):
+    """Her test kendi bos kayit dosyasiyla calisir; /chat cagiran testler gercek var/ dosyasina yazmaz."""
+    from core import settings
+
+    monkeypatch.setattr(settings, "FEEDBACK_DB_PATH", str(tmp_path / "kayitlar.db"))
+    if "api" in sys.modules:
+        monkeypatch.setattr(sys.modules["api"], "_feedback_store", None)
+        monkeypatch.setattr(sys.modules["api"], "_question_log", None)
+        monkeypatch.setattr(sys.modules["api"], "_candidate_store", None)

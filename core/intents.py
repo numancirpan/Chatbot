@@ -788,12 +788,15 @@ def is_follow_up_query(query: str) -> bool:
 
 # Ogrencilerin kullandigi ama belgelerde gecmeyen terimler: aramaya belgedeki karsiligi eklenir.
 # Akademik takvimde "add-drop" yok, "Ders Ekleme / Silme" var.
+# "ÇAP" kisaltmasi akademik takvimde gecmiyor; orada "Çift Anadal ve Yandal Başvuruları" yaziyor (K2 25 Ara).
 SEARCH_TERM_EXPANSIONS = {
     "add drop": "ders ekleme silme",
+    "cap": "çift anadal",
 }
 
 
 def expand_search_terms(query: str) -> str:
-    normalized = normalize_text(query).replace("-", " ")
-    extra = [value for key, value in SEARCH_TERM_EXPANSIONS.items() if key in normalized]
+    """Sorudaki terimin belgedeki karsiligini aramaya ekler. Terim kelime olarak eslesir ("cap" "kacap"ta degil)."""
+    padded = f" {normalize_text(query).replace('-', ' ')} "
+    extra = [value for key, value in SEARCH_TERM_EXPANSIONS.items() if f" {key} " in padded]
     return " ".join([query, *extra]) if extra else query

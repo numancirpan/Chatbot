@@ -41,7 +41,7 @@ def test_store_has_no_ip_or_session_columns(tmp_path):
     path = tmp_path / "feedback.db"
     FeedbackStore(path)
     columns = {row[1] for row in sqlite3.connect(path).execute("PRAGMA table_info(feedback)")}
-    assert columns == {"id", "created_at", "rating", "query", "answer", "note", "sources", "language", "model"}
+    assert columns == {"id", "created_at", "rating", "query", "answer", "note", "sources", "language", "model", "review", "admin_note", "reason"}
 
 
 @pytest.fixture
