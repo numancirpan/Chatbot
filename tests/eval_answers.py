@@ -272,7 +272,12 @@ def collect_answers(
     if partial.exists():
         rows = [json.loads(line) for line in partial.read_text(encoding="utf-8").splitlines() if line.strip()]
         rows = [r for r in rows if r.get("bot_model") == bot.model_name]
-        print(f"{len(rows)} kayitli cevap bulundu, devam ediliyor.")
+        # Kota hatasi alan satirlar cevap degildir: kota yenilenince ayni kayitla surdurulen kosuda
+        # bastan sorulsunlar (yoksa gunluk kota satirlari ne ana dongude ne yeniden denemede sorulurdu).
+        dropped = sum(_is_quota_failure(r) for r in rows)
+        rows = [r for r in rows if not _is_quota_failure(r)]
+        _write_partial(partial, rows)
+        print(f"{len(rows)} kayitli cevap bulundu, devam ediliyor." + (f" Kota hatasi alan {dropped} soru yeniden sorulacak." if dropped else ""))
     done_ids = {r["id"] for r in rows}
     streak = 0
     for n, case in enumerate(cases, 1):

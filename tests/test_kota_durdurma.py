@@ -96,3 +96,19 @@ def test_daily_quota_is_not_retried(monkeypatch):
         llm.OpenAICompatibleProvider("https://api.test/v1", "k").generate_json("m", "istem", {})
     assert len(calls) == 1
     assert info.value.quota and info.value.quota_kind == "gunluk"
+
+
+def test_resume_reasks_quota_failures(tmp_path, monkeypatch):
+    """Kota dolunca durup ertesi gun ayni kayitla surdurulen kosu, kota hatasi alan sorulari yeniden sorar."""
+    partial = tmp_path / "p.jsonl"
+    failures = {f"q{i}": "gunluk" for i in range(2, 10)}
+    ask, asked = _fake_ask(failures)
+    monkeypatch.setattr(eval_answers, "ask_case", ask)
+    with pytest.raises(QuotaExhausted):
+        collect_answers(_Bot(), _cases(10), partial, retries=2, retry_wait=0, stop_after_quota=5)
+
+    ask, asked = _fake_ask({})  # kota yenilendi
+    monkeypatch.setattr(eval_answers, "ask_case", ask)
+    rows = collect_answers(_Bot(), _cases(10), partial, retries=2, retry_wait=0, stop_after_quota=5)
+    assert asked == [f"q{i}" for i in range(2, 10)]  # q0, q1 kayitli; kota alanlar yeniden soruldu
+    assert len(rows) == 10 and not any(r["flags"] for r in rows)
