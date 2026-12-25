@@ -96,11 +96,38 @@ def test_yarida_kopan_akis_bastan_baslamaz(server):
 
 
 def test_akis_icinde_gelen_kota_hatasi(server):
-    provider, script, _ = server
-    script.append((200, [b'data: [{"error": {"code": 429, "message": "quota"}}]\n\n']))
+    provider, script, seen = server
+    quota = (200, [b'data: [{"error": {"code": 429, "message": "quota"}}]\n\n'])
+    script.extend([quota, quota])
     with pytest.raises(LLMError) as caught:
         list(provider.stream_json("m", "istem", {}))
     assert caught.value.quota is True
+    assert len(seen) == 2  # ilk parcadan once geldigi icin bir kez yeniden denendi
+
+
+def test_akis_icinde_gelen_gecici_hata_yeniden_denenir(server):
+    # Canlida 10 denemenin 2'si "Su anda yanit yazilamiyor" oldu, tekrar sorunca calisti (25 Ara).
+    # Gemini 200 verip akisin icinde 503 UNAVAILABLE gonderebiliyor; eskiden bu hemen hataydi.
+    provider, script, seen = server
+    busy = b'data: [{"error": {"code": 503, "message": "overloaded", "status": "UNAVAILABLE"}}]\n\n'
+    script.extend([(200, [busy]), (200, GOOD)])
+    assert "".join(provider.stream_json("m", "istem", {})) == ANSWER
+    assert len(seen) == 2
+
+
+def test_ilk_parcadan_once_kopan_akis_yeniden_denenir(server):
+    provider, script, seen = server
+    script.extend([(200, [b'data: {"choices": [{"delta": {"cont']), (200, GOOD)])
+    assert "".join(provider.stream_json("m", "istem", {})) == ANSWER
+    assert len(seen) == 2
+
+
+def test_akis_icinde_kalici_hata_yeniden_denenmez(server):
+    provider, script, seen = server
+    script.append((200, [b'data: [{"error": {"code": 400, "message": "bad", "status": "INVALID_ARGUMENT"}}]\n\n']))
+    with pytest.raises(LLMError):
+        list(provider.stream_json("m", "istem", {}))
+    assert len(seen) == 1
 
 
 def test_akis_desteklenmiyorsa_tek_parca(server):
