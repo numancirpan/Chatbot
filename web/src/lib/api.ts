@@ -1,5 +1,6 @@
 import type { Language } from "@/config/site";
 import { answerKind, type AnswerKind } from "@/lib/answer";
+import { isTrial } from "@/lib/trial";
 
 // Mevcut FastAPI uçlarının istemcisi: POST /chat/stream, /feedback, /reset-memory ve GET /health.
 // Canlıda arayüz ve API aynı adreste (/api). Başka adres gerekirse derlerken VITE_API_BASE_URL verilir.
@@ -116,6 +117,7 @@ export async function streamChat(params: ChatParams, handlers: StreamHandlers = 
     session_id: params.sessionId,
     program_scope: params.programScope || null,
     language: params.language,
+    ...(isTrial() && { deneme: true }),
   };
   const response = await post("/chat/stream", body, params.signal);
   if (!response.body) throw new ApiError("server");

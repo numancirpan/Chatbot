@@ -1,6 +1,7 @@
 """Yonetim paneli uclari: giris, deneme siniri, geri bildirim listesi ve istatistik (modelsiz)."""
 
 import sqlite3
+from datetime import datetime, timedelta, timezone
 
 import pytest
 from fastapi.testclient import TestClient
@@ -115,7 +116,9 @@ def test_istatistik(make_client):
     store.add(rating="down", query="a", answer="b", language="en")
     store.add(rating="down", query="eski", answer="b")
     with sqlite3.connect(store.path) as conn:
-        conn.execute("UPDATE feedback SET created_at = '2020-01-01T00:00:00+00:00' WHERE query = 'eski'")
+        # 40 gun once: 30 gunluk grafigin disinda, 90 gunluk saklama suresinin icinde.
+        old = (datetime.now(timezone.utc) - timedelta(days=40)).isoformat(timespec="seconds")
+        conn.execute("UPDATE feedback SET created_at = ? WHERE query = 'eski'", (old,))
     stats = http.get("/admin/stats", headers=bearer(http)).json()
 
     assert stats["feedback"]["total"] == 3 and stats["feedback"]["down"] == 2

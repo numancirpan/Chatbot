@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import json
 import queue
+import time
 from collections import OrderedDict
+from contextlib import asynccontextmanager
+from datetime import datetime
 from threading import Lock, Thread
-from typing import Any, Dict, Iterator, List, Literal
+from typing import Any, AsyncIterator, Callable, Dict, Iterator, List, Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,10 +17,24 @@ from pydantic import BaseModel, Field
 from core import settings
 from core.admin import TOKEN_SECONDS, AdminAuth, TooManyAttempts
 from core.chatbot import RAGChatbot
+from core.doc_urls import current_document_url
 from core.feedback import FeedbackStore
+from core.question_log import ERROR, QuestionLog
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    """Depolar acilista acilir: 90 gunu gecen kayitlar soru gelmesini beklemeden silinir."""
+    try:
+        get_feedback_store()
+        get_question_log()
+    except Exception as exc:  # kayit calismasa da sohbet calissin
+        print(f"UYARI: kayit deposu acilamadi: {exc}")
+    yield
 
 
 app = FastAPI(
+    lifespan=lifespan,
     title="Duzce University RAG Chatbot API",
     version="1.1.0",
     description="RAG motorunu HTTP uzerinden sunar; React arayuzu (frontend/) bu API'yi kullanir.",
@@ -43,7 +60,12 @@ _chat_lock = Lock()  # modeller es zamanli cagrilara karsi korunur: ayni anda te
 _engine: RAGChatbot | None = None
 _sessions: "OrderedDict[str, RAGChatbot]" = OrderedDict()
 _feedback_store: FeedbackStore | None = None
+_question_log: QuestionLog | None = None
 _admin_auth: AdminAuth | None = None
+
+
+AnswerStatus = Literal["yanit", "kaynak_yok", "bolum_gerekli", "kota", "kesinti", "sohbet"]
+QuestionStatus = Literal[AnswerStatus, "hata"]
 
 
 class ChatRequest(BaseModel):
@@ -54,6 +76,7 @@ class ChatRequest(BaseModel):
         default=None,
         description="Cevap dili (arayuz dili). Verilmezse soru Ingilizceyse Ingilizce, degilse Turkce cevaplanir.",
     )
+    deneme: bool = Field(default=False, description="Deneme sorusu: cevaplanir ama soru kaydina yazilmaz")
 
 
 class ResetMemoryRequest(BaseModel):
@@ -72,7 +95,7 @@ class ChatResponse(BaseModel):
     query: str
     cevap: str
     kaynaklar: List[SourceItem]
-    durum: Literal["yanit", "kaynak_yok", "bolum_gerekli", "kota", "kesinti", "sohbet"] = Field(
+    durum: AnswerStatus = Field(
         default="yanit", description="Cevabin turu; anlamlari core/chatbot.py last_status aciklamasinda"
     )
 
@@ -115,6 +138,14 @@ def get_feedback_store() -> FeedbackStore:
         return _feedback_store
 
 
+def get_question_log() -> QuestionLog:
+    global _question_log
+    with _engine_lock:
+        if _question_log is None:
+            _question_log = QuestionLog(settings.FEEDBACK_DB_PATH)
+        return _question_log
+
+
 def get_session(session_id: str | None = None, program_scope: str | None = None) -> RAGChatbot:
     key = _normalize_session_id(session_id)
     engine = get_engine()
@@ -147,13 +178,65 @@ def health() -> Dict[str, Any]:
     }
 
 
+def _document_urls(bot: RAGChatbot, result: Dict[str, Any]) -> List[str]:
+    """Cevabin kaynaklari; cevap bulunamadiysa modelin inceledigi belgeler.
+
+    API "kaynak_yok" cevabinda kaynak listelemez, ama panelde "belge mi yok, model mi kacindi" ayrimi
+    icin neye bakildigi gerekir. Selamlamada last_answer_context onceki sorudan kalir, okunmaz.
+    """
+    if result.get("durum") == "sohbet":
+        return []
+    cited = [source.get("url", "") for source in result.get("kaynaklar", [])]
+    return cited or [current_document_url(item.get("source_url") or "") for item in bot.last_answer_context]
+
+
+def _ask(bot: RAGChatbot, payload: ChatRequest, on_event: Callable[[str, Any], None] | None = None) -> Dict[str, Any]:
+    """Soruyu sorar ve kaydeder; /chat ve /chat/stream ayni yoldan gecer.
+
+    Sure, ogrencinin bekledigi suredir: siradaki sorunun bitmesini beklemek de icindedir.
+    """
+    started = time.monotonic()
+    status, sources = ERROR, []
+    try:
+        with _chat_lock:
+            result = bot.chat(payload.query, on_event=on_event, language=payload.language)
+            if not payload.deneme:
+                status, sources = _outcome(bot, result)
+        return result
+    finally:
+        if not payload.deneme:
+            _log_question(bot, payload, status, sources, time.monotonic() - started)
+
+
+def _outcome(bot: RAGChatbot, result: Dict[str, Any]) -> tuple[str, List[str]]:
+    status = str(result.get("durum") or "yanit")
+    try:
+        return status, _document_urls(bot, result)
+    except Exception as exc:
+        print(f"UYARI: sorunun belgeleri okunamadi: {exc}")
+        return status, []
+
+
+def _log_question(bot: RAGChatbot, payload: ChatRequest, status: str, sources: List[str], seconds: float) -> None:
+    """Kayit hatasi sohbeti bozmaz. Uyariya soru yazilmaz; sunucu gunlugu maskelenmez."""
+    try:
+        get_question_log().add(
+            query=payload.query,
+            status=status,
+            program=bot.program_scope or "",
+            language=payload.language or bot.answer_language,
+            duration_ms=round(seconds * 1000),
+            sources=sources,
+        )
+    except Exception as exc:
+        print(f"UYARI: soru kaydedilemedi: {exc}")
+
+
 @app.post("/chat", response_model=ChatResponse)
 def chat(payload: ChatRequest) -> ChatResponse:
     try:
         bot = get_session(payload.session_id, payload.program_scope)
-        with _chat_lock:
-            result = bot.chat(payload.query, language=payload.language)
-        return ChatResponse(**result)
+        return ChatResponse(**_ask(bot, payload))
     except HTTPException:
         raise
     except Exception as exc:
@@ -247,13 +330,32 @@ def admin_feedback(
     return {"items": items, "next_before_id": items[-1]["id"] if len(rows) > limit else None}
 
 
+@app.get("/admin/questions", dependencies=[Depends(require_admin)])
+def admin_questions(
+    status: List[QuestionStatus] = Query(default=[], description="Birden cok verilebilir; bossa hepsi"),
+    program: str | None = Query(default=None, max_length=100, description="Bos metin: bolum secilmeden sorulanlar"),
+    language: Literal["tr", "en"] | None = None,
+    since: datetime | None = Query(default=None, description="Bu andan itibaren (dahil)"),
+    until: datetime | None = Query(default=None, description="Bu ana kadar (haric)"),
+    limit: int = Query(default=20, ge=1, le=100),
+    before_id: int | None = Query(default=None, ge=1),
+) -> Dict[str, Any]:
+    """Soru kayitlari, yeniden eskiye. Sayfalama /admin/feedback ile ayni."""
+    rows = get_question_log().recent(
+        limit + 1, statuses=status, program=program, language=language, since=since, until=until, before_id=before_id
+    )
+    items = rows[:limit]
+    return {"items": items, "next_before_id": items[-1]["id"] if len(rows) > limit else None}
+
+
 @app.get("/admin/stats", dependencies=[Depends(require_admin)])
 def admin_stats() -> Dict[str, Any]:
-    """Geri bildirim sayilari ve sistemdeki verinin durumu. Sorular kaydedilmedigi icin soru sayisi yoktur."""
+    """Geri bildirim sayilari (en fazla 90 gun), son 30 gunun soru sayilari ve sistemdeki verinin durumu."""
     store = get_feedback_store()
     engine = get_engine()
     return {
         "feedback": {**store.summary(), "by_language": store.by_language(), "daily": store.daily(30)},
+        "questions": get_question_log().summary(30),
         "data": {
             "documents": len({chunk.get("source_url", "") for chunk in engine.chunks}),
             "chunks": len(engine.chunks),
@@ -281,12 +383,7 @@ def chat_stream(payload: ChatRequest) -> StreamingResponse:
 
     def work() -> None:
         try:
-            with _chat_lock:
-                result = bot.chat(
-                    payload.query,
-                    on_event=lambda kind, data: events.put((kind, data)),
-                    language=payload.language,
-                )
+            result = _ask(bot, payload, on_event=lambda kind, data: events.put((kind, data)))
             events.put(("done", ChatResponse(**result).model_dump()))
         except Exception as exc:  # akis basladiktan sonra HTTP kodu degistirilemez; hata olay olarak gider
             events.put(("error", {"detail": str(exc)}))

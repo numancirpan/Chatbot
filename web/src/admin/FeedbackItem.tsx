@@ -1,5 +1,6 @@
 import { ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
 import type { FeedbackItem as Item } from "@/admin/api";
+import { SourceLinks } from "@/admin/SourceLinks";
 import { useI18n } from "@/i18n";
 import { displayText } from "@/lib/answer";
 import { cn } from "@/lib/utils";
@@ -8,7 +9,7 @@ export function FeedbackItem({ item }: { item: Item }) {
   const { t, language } = useI18n();
   const Icon = item.rating === "up" ? ThumbsUpIcon : ThumbsDownIcon;
   return (
-    <li className="space-y-2 py-4">
+    <>
       <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
         <span className={cn("inline-flex items-center gap-1.5 font-semibold", item.rating === "up" ? "text-link" : "text-destructive")}>
           <Icon className="size-4" aria-hidden />
@@ -32,18 +33,10 @@ export function FeedbackItem({ item }: { item: Item }) {
           {t("admin.showAnswer")}
         </summary>
         <p className="break-words whitespace-pre-wrap">{displayText(item.answer)}</p>
-        <ul className="mt-2 text-sm">
-          {item.sources
-            .filter((url) => /^https?:\/\//.test(url))
-            .map((url) => (
-              <li key={url}>
-                <a href={url} target="_blank" rel="noreferrer" className="break-all text-link underline">
-                  {url}
-                </a>
-              </li>
-            ))}
-        </ul>
+        <div className="mt-2">
+          <SourceLinks urls={item.sources} />
+        </div>
       </details>
-    </li>
+    </>
   );
 }

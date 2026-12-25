@@ -34,6 +34,27 @@ describe("karşılama", () => {
     expect(calls.find((call) => call.path === "/chat/stream")!.body.query).toBe(question);
   });
 
+  it("soruların kaydedildiğini söyler; ?deneme=1 ile açılınca kaydettirmez ve bunu yazar", async () => {
+    const calls = mockApi();
+    const { unmount } = open();
+    expect(screen.getByText(/90 gün sonra silinir; kişisel bilgi yazmayın/)).toBeInTheDocument();
+    await ask("Kaç AKTS?");
+    expect(calls.findLast((call) => call.path === "/chat/stream")!.body).not.toHaveProperty("deneme");
+    unmount();
+
+    window.history.replaceState(null, "", "/?deneme=1");
+    try {
+      localStorage.removeItem("asistan.sohbetler");
+      open();
+      expect(screen.getByText(/Deneme modu: sorular kaydedilmez/)).toBeInTheDocument();
+      expect(screen.queryByText(/90 gün sonra silinir/)).not.toBeInTheDocument();
+      await ask("Kaç AKTS?");
+      expect(calls.findLast((call) => call.path === "/chat/stream")!.body.deneme).toBe(true);
+    } finally {
+      window.history.replaceState(null, "", "/");
+    }
+  });
+
   it("dil düğmesi metinleri ve sunucuya giden dili değiştirir", async () => {
     const calls = mockApi();
     open();
