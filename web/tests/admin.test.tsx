@@ -6,6 +6,7 @@ import { I18nProvider } from "@/i18n";
 const TODAY = new Date().toISOString().slice(0, 10);
 const STATS = {
   feedback: { total: 3, up: 1, down: 2, daily: [{ day: TODAY, up: 1, down: 1 }] },
+  questions: { days: 30, by_status: { yanit: 3, kaynak_yok: 1, kota: 4, sohbet: 9 }, answered: 3, unanswered: 1, answer_rate: 0.75 },
   data: { documents: 330, chunks: 3132, last_crawled: "2026-12-24" },
   model: "gemini-test",
 };
@@ -19,6 +20,18 @@ const item = (id: number, rating: "up" | "down") => ({
   sources: ["https://content.duzce.edu.tr/file/1", "javascript:alert(1)"],
   language: "tr",
   model: "gemini-test",
+});
+
+const question = (id: number, status: string, extra = {}) => ({
+  id,
+  created_at: "2026-12-24T18:00:00+00:00",
+  query: `kayıtlı soru ${id}`,
+  status,
+  program: "isletme",
+  language: "tr",
+  duration_ms: 2340,
+  sources: ["https://content.duzce.edu.tr/file/1", "javascript:alert(1)"],
+  ...extra,
 });
 
 /** Küçük bir sunucu: şifre "dogru-sifre-12", jeton "jeton-1"; expire() jetonu geçersiz kılar. */
@@ -38,6 +51,11 @@ function mockAdmin(loginStatus?: number, stats: () => Response = () => Response.
       }
       if (auth !== "Bearer jeton-1" || !valid) return new Response("{}", { status: 401 });
       if (path === "/admin/stats") return stats();
+      if (path.startsWith("/admin/questions")) {
+        if (path.includes("language=en")) return Response.json({ items: [], next_before_id: null });
+        if (path.includes("before_id=7")) return Response.json({ items: [question(6, "kaynak_yok")], next_before_id: null });
+        return Response.json({ items: [question(8, "kaynak_yok"), question(7, "bolum_gerekli", { program: "", sources: [] })], next_before_id: 7 });
+      }
       if (path.includes("rating=up")) return Response.json({ items: [], next_before_id: null });
       if (path.includes("before_id=2")) return Response.json({ items: [item(1, "up")], next_before_id: null });
       if (path.startsWith("/admin/feedback")) return Response.json({ items: [item(3, "up"), item(2, "down")], next_before_id: 2 });
@@ -156,6 +174,53 @@ describe("yönetim paneli", () => {
     await signIn();
     expect(await screen.findByText("Son 30 günde geri bildirim yok.")).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
+  it("özet cevaplanma oranını, kota ve kesintiyi ayrı gösterir; düğme cevapsızları açar", async () => {
+    const { seen } = mockAdmin();
+    await open();
+    await signIn();
+    expect(await screen.findByText("%75")).toBeInTheDocument();
+    expect(screen.getByText("4 sorunun 3 tanesi")).toBeInTheDocument();
+    expect(screen.getByText("Kota").nextSibling).toHaveTextContent("4");
+    expect(screen.getByText("Kesinti").nextSibling).toHaveTextContent("0");
+    expect(screen.queryByText("Sohbet")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Cevapsızları göster (1)" }));
+    expect(await screen.findByText("kayıtlı soru 8")).toBeInTheDocument();
+    expect(seen.at(-1)!.path).toBe("/admin/questions?limit=20&status=kaynak_yok&status=bolum_gerekli");
+  });
+
+  it("soru yokken oran yerine çizgi gösterir", async () => {
+    const questions = { days: 30, by_status: {}, answered: 0, unanswered: 0, answer_rate: null };
+    mockAdmin(undefined, () => Response.json({ ...STATS, questions }));
+    await open();
+    await signIn();
+    expect(await screen.findByText("–")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Cevapsızları/ })).not.toBeInTheDocument();
+  });
+
+  it("sorular sekmesi kaydı gösterir, süzer ve eskileri aynı süzgeçle ister", async () => {
+    const { seen } = mockAdmin();
+    await open();
+    await signIn();
+    await openTab("Sorular");
+    const first = (await screen.findByText("kayıtlı soru 8")).closest("li")!;
+    expect(first).toHaveTextContent("Kaynak yok");
+    expect(first).toHaveTextContent("İşletme");
+    expect(first).toHaveTextContent("2,3 sn");
+    expect(first).toHaveTextContent("Modelin incelediği belgeler (2)");
+    expect(document.querySelector('a[href^="javascript"]')).toBeNull();
+    expect(screen.getByText("kayıtlı soru 7").closest("li")).toHaveTextContent("Modele belge gitmedi.");
+
+    await userEvent.click(screen.getByRole("button", { name: "Daha eskileri göster" }));
+    expect(await screen.findByText("kayıtlı soru 6")).toBeInTheDocument();
+    expect(seen.at(-1)!.path).toContain("status=kaynak_yok&status=bolum_gerekli&before_id=7");
+
+    await userEvent.selectOptions(screen.getByLabelText("Durum"), "Yanıtlandı");
+    await userEvent.selectOptions(screen.getByLabelText("Bölüm"), "Bölüm seçmeden");
+    await userEvent.selectOptions(screen.getByLabelText("Dil"), "English");
+    expect(await screen.findByText("Bu süzgeçte soru yok.")).toBeInTheDocument();
+    expect(seen.at(-1)!.path).toBe("/admin/questions?limit=20&status=yanit&program=&language=en");
   });
 
   it("oturum bitince giriş ekranına döner, çıkış jetonu siler", async () => {

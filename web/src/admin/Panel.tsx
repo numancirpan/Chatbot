@@ -3,6 +3,7 @@ import { getStats, type Stats } from "@/admin/api";
 import { FeedbackList } from "@/admin/FeedbackList";
 import { Failed, Loading } from "@/admin/LoadState";
 import { Overview } from "@/admin/Overview";
+import { QuestionList } from "@/admin/QuestionList";
 import { SystemInfo } from "@/admin/SystemInfo";
 import { useLoadErrors } from "@/admin/use-load-errors";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -13,6 +14,7 @@ export function Panel({ onExpired }: { onExpired: () => void }) {
   const { t } = useI18n();
   const { failed, attempt, fail, retry } = useLoadErrors(onExpired);
   const [stats, setStats] = useState<Stats | null>(null);
+  const [tab, setTab] = useState("summary");
 
   useEffect(() => {
     let current = true;
@@ -25,13 +27,19 @@ export function Panel({ onExpired }: { onExpired: () => void }) {
 
   const waiting = failed ? <Failed onRetry={retry} /> : <Loading />;
   return (
-    <Tabs defaultValue="summary">
+    <Tabs value={tab} onValueChange={setTab}>
       <TabsList aria-label={t("admin.sections")}>
         <TabsTrigger value="summary">{t("admin.summary")}</TabsTrigger>
+        <TabsTrigger value="questions">{t("admin.questions")}</TabsTrigger>
         <TabsTrigger value="feedback">{t("admin.feedback")}</TabsTrigger>
         <TabsTrigger value="system">{t("admin.system")}</TabsTrigger>
       </TabsList>
-      <TabsContent value="summary">{stats ? <Overview stats={stats} /> : waiting}</TabsContent>
+      <TabsContent value="summary">
+        {stats ? <Overview stats={stats} onShowUnanswered={() => setTab("questions")} /> : waiting}
+      </TabsContent>
+      <TabsContent value="questions">
+        <QuestionList onExpired={onExpired} />
+      </TabsContent>
       <TabsContent value="feedback">
         <FeedbackList onExpired={onExpired} />
       </TabsContent>
