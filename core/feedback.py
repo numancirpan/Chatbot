@@ -24,6 +24,7 @@ MASKED_VERSION = 1
 
 class FeedbackStore(SqliteStore):
     TABLE = "feedback"
+    SEARCH_COLUMNS = ("query", "answer", "note", "admin_note")
     SCHEMA = """
     CREATE TABLE IF NOT EXISTS feedback (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -107,24 +108,15 @@ class FeedbackStore(SqliteStore):
         with self._connect() as conn:
             return dict(conn.execute("SELECT language, COUNT(*) FROM feedback GROUP BY language").fetchall())
 
-    def recent(self, limit: int = 50, rating: str | None = None, before_id: int | None = None) -> list[dict[str, Any]]:
+    def recent(
+        self,
+        limit: int = 50,
+        rating: str | None = None,
+        before_id: int | None = None,
+        *,
+        review: str | None = None,
+        text: str = "",
+    ) -> list[dict[str, Any]]:
         """En yeniden eskiye. before_id: bu numaradan onceki kayitlar (sonraki sayfa)."""
-        sql = "SELECT * FROM feedback WHERE 1 = 1"
-        params: list[Any] = []
-        if rating:
-            sql += " AND rating = ?"
-            params.append(rating)
-        if before_id is not None:
-            sql += " AND id < ?"
-            params.append(before_id)
-        sql += " ORDER BY id DESC LIMIT ?"
-        params.append(limit)
-        self.purge()
-        with self._connect() as conn:
-            rows = conn.execute(sql, params).fetchall()
-        result = []
-        for row in rows:
-            item = dict(row)
-            item["sources"] = json.loads(item["sources"] or "[]")
-            result.append(item)
-        return result
+        where = [("rating = ?", rating), ("id < ?", before_id)]
+        return self._select([(sql, value) for sql, value in where if value], review=review, text=text, limit=limit)

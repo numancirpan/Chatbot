@@ -1,10 +1,19 @@
 import { ApiError, request } from "@/lib/api";
 
-// Yönetim uçları: POST /admin/login, /admin/logout ve GET /admin/feedback, /admin/questions, /admin/stats.
+// Yönetim uçları: POST /admin/login, /admin/logout; GET /admin/stats, /admin/feedback, /admin/questions
+// (.csv ile dosya olarak) ve bir kaydın iş takibi için PATCH /admin/feedback/{id}, /admin/questions/{id}.
 // Jeton yalnızca bu sekmede (sessionStorage) durur; sekme kapanınca yeniden giriş gerekir.
 const TOKEN_KEY = "yonetim-jetonu";
 
-export interface FeedbackItem {
+export type Review = "yeni" | "incelendi" | "duzeltildi";
+
+/** Yöneticinin kayda verdiği iş durumu ve not; soru ve geri bildirimde aynıdır. */
+export interface Tracking {
+  review: Review;
+  admin_note: string;
+}
+
+export interface FeedbackItem extends Tracking {
   id: number;
   created_at: string;
   rating: "up" | "down";
@@ -18,7 +27,7 @@ export interface FeedbackItem {
 
 export type QuestionStatus = "yanit" | "kaynak_yok" | "bolum_gerekli" | "kota" | "kesinti" | "hata" | "sohbet";
 
-export interface QuestionItem {
+export interface QuestionItem extends Tracking {
   id: number;
   created_at: string;
   query: string;
@@ -75,14 +84,29 @@ function setToken(value: string | null): void {
 
 export const hasToken = () => token !== null;
 
-async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+async function send(path: string, init: RequestInit = {}): Promise<Response> {
   try {
-    const response = await request(path, { ...init, headers: { ...init.headers, Authorization: `Bearer ${token ?? ""}` } });
-    return (await response.json()) as T;
+    return await request(path, { ...init, headers: { ...init.headers, Authorization: `Bearer ${token ?? ""}` } });
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) setToken(null);
     throw error;
   }
+}
+
+const call = async <T>(path: string, init?: RequestInit) => (await (await send(path, init)).json()) as T;
+
+const track = <T>(path: string, change: Partial<Tracking>) =>
+  call<T>(path, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(change) });
+
+/** null ve boş metin o süzgecin olmadığı anlamına gelir; bölümde boş metin geçerli olduğu için ayrı eklenir. */
+function params(filters: Record<string, string | null>): URLSearchParams {
+  return new URLSearchParams(Object.entries(filters).filter((entry): entry is [string, string] => Boolean(entry[1])));
+}
+
+function paged(query: URLSearchParams, beforeId: number | null): URLSearchParams {
+  query.set("limit", "20");
+  if (beforeId) query.set("before_id", String(beforeId));
+  return query;
 }
 
 export async function login(password: string): Promise<void> {
@@ -101,26 +125,38 @@ export async function logout(): Promise<void> {
 
 export const getStats = () => call<Stats>("/admin/stats");
 
-export function getFeedback(rating: Rating, beforeId: number | null = null): Promise<Page<FeedbackItem>> {
-  const query = new URLSearchParams({ limit: "20" });
-  if (rating) query.set("rating", rating);
-  if (beforeId) query.set("before_id", String(beforeId));
-  return call<Page<FeedbackItem>>(`/admin/feedback?${query.toString()}`);
+export interface FeedbackQuery {
+  rating: Rating;
+  review: Review | null;
+  q: string;
 }
 
-/** null ya da boş liste: o süzgeç yok. since dahil, until hariçtir. */
+const feedbackParams = ({ rating, review, q }: FeedbackQuery) => params({ rating, review, q });
+
+export const getFeedback = (query: FeedbackQuery, beforeId: number | null = null) =>
+  call<Page<FeedbackItem>>(`/admin/feedback?${paged(feedbackParams(query), beforeId)}`);
+export const getFeedbackCsv = async (query: FeedbackQuery) => (await send(`/admin/feedback.csv?${feedbackParams(query)}`)).blob();
+export const trackFeedback = (id: number, change: Partial<Tracking>) => track<FeedbackItem>(`/admin/feedback/${id}`, change);
+
+/** since dahil, until hariçtir. program: null hepsi, "" bölüm seçilmeden sorulanlar. */
 export interface QuestionQuery {
   statuses: QuestionStatus[];
   program: string | null;
   language: string | null;
   since: string | null;
   until: string | null;
+  review: Review | null;
+  q: string;
 }
 
-export function getQuestions({ statuses, ...filters }: QuestionQuery, beforeId: number | null = null): Promise<Page<QuestionItem>> {
-  const query = new URLSearchParams({ limit: "20" });
+function questionParams({ statuses, program, ...rest }: QuestionQuery): URLSearchParams {
+  const query = params(rest);
   for (const status of statuses) query.append("status", status);
-  for (const [name, value] of Object.entries(filters)) if (value !== null) query.set(name, value);
-  if (beforeId) query.set("before_id", String(beforeId));
-  return call<Page<QuestionItem>>(`/admin/questions?${query.toString()}`);
+  if (program !== null) query.set("program", program);
+  return query;
 }
+
+export const getQuestions = (query: QuestionQuery, beforeId: number | null = null) =>
+  call<Page<QuestionItem>>(`/admin/questions?${paged(questionParams(query), beforeId)}`);
+export const getQuestionsCsv = async (query: QuestionQuery) => (await send(`/admin/questions.csv?${questionParams(query)}`)).blob();
+export const trackQuestion = (id: number, change: Partial<Tracking>) => track<QuestionItem>(`/admin/questions/${id}`, change);

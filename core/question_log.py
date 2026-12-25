@@ -24,6 +24,7 @@ MAX_QUERY_CHARS = 2000  # arayuzun siniri; API'yi dogrudan kullanan daha uzununu
 
 class QuestionLog(SqliteStore):
     TABLE = "questions"
+    SEARCH_COLUMNS = ("query", "admin_note")
     SCHEMA = """
     CREATE TABLE IF NOT EXISTS questions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -103,26 +104,22 @@ class QuestionLog(SqliteStore):
         since: datetime | None = None,
         until: datetime | None = None,
         before_id: int | None = None,
+        review: str | None = None,
+        text: str = "",
     ) -> list[dict[str, Any]]:
         """En yeniden eskiye. since dahil, until haric; program='' bolum secilmeden sorulanlardir."""
-        where, params = ["1 = 1"], []
+        where = [
+            ("program = ?", program),
+            ("language = ?", language),
+            ("id < ?", before_id),
+            ("created_at >= ?", since and _utc_text(since)),
+            ("created_at < ?", until and _utc_text(until)),
+        ]
         if statuses:
-            where.append(f"status IN ({', '.join('?' * len(statuses))})")
-            params.extend(statuses)
-        for column, value in (("program = ?", program), ("language = ?", language), ("id < ?", before_id)):
-            if value is not None:
-                where.append(column)
-                params.append(value)
-        for column, moment in (("created_at >= ?", since), ("created_at < ?", until)):
-            if moment is not None:
-                where.append(column)
-                params.append(_utc_text(moment))
-        self.purge()
-        with self._connect() as conn:
-            rows = conn.execute(
-                f"SELECT * FROM questions WHERE {' AND '.join(where)} ORDER BY id DESC LIMIT ?", (*params, limit)
-            ).fetchall()
-        return [{**dict(row), "sources": json.loads(row["sources"])} for row in rows]
+            # Tek parametre: liste JSON olarak gider, soru isareti sayisi degismez.
+            where.append(("status IN (SELECT value FROM json_each(?))", json.dumps(list(statuses))))
+        given = [(sql, value) for sql, value in where if value is not None]
+        return self._select(given, review=review, text=text, limit=limit)
 
 
 def _utc_text(moment: datetime) -> str:
