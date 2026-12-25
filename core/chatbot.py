@@ -716,7 +716,11 @@ class RAGChatbot:
         for index, item in enumerate(evidence_context, start=1):
             title = item.get("source_title") or infer_source_title(item)
             url = current_document_url(item.get("source_url", ""))
-            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{item.get('content', '')}")
+            content = item.get("content", "")
+            # Bolunmus maddenin devam parcasinda hangi madde ve fikra oldugu (smart_chunker "baglam").
+            context = item.get("baglam", "")
+            where = f"Bölüm: {context}\n" if context and context.lower() not in content[:200].lower() else ""
+            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{content}")
         return "\n\n---\n\n".join(parts)
 
     # Son cevabin turu (API'de "durum"). Arayuz cevap metnine bakarak tahmin etmesin diye kod soyler:

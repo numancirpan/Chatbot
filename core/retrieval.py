@@ -49,6 +49,9 @@ def index_text(chunk: Dict) -> str:
     title = " ".join(str(chunk.get("source_title", "")).split())
     # Her belge Duzce Universitesi'ne ait; bu on ek ayirt edici degil, yalniz metni uzatir.
     title = re.sub(r"^(?:T\.\s*C\.\s*)?D[uü]zce [UÜ]niversitesi(?:'n[ie]n)?\s+", "", title, flags=re.IGNORECASE)
+    # smart_chunker'in "baglam"i (madde no, madde/fikra basligi) aramaya eklenmez: ekli halde K1 soru
+    # duzeyinde 3-4 puan dustu (PR #59, 24 Ara), baska belgelerin maddeleri one cikti. Baglam yalniz
+    # cevap isteminde "Bolum:" satiri olarak kullanilir (core/chatbot.py _format_evidence_text).
     if not title or title.lower() in content[:200].lower():
         return content
     return f"{title}\n{content}"
