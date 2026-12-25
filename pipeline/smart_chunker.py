@@ -744,21 +744,44 @@ def should_skip_chunk(text: str, meta: Dict) -> bool:
     return False
 
 
+# Parca sinirinda bir sonraki parcaya tasinan kisa satirlar: "C.", "1.", "a)" gibi siralama
+# isaretleri ve noktalama ile bitmeyen kisa satirlar (baslik ya da PDF'te bolunmus cumle basi).
+_ENUMERATOR = re.compile(r"^(?:[A-Za-zÇĞİÖŞÜçğıöşü]|\d{1,2}|[IVX]{1,4})[.)]$")
+CARRY_MAX_CHARS = 150
+
+
+def _leads_next(sentence: str) -> bool:
+    if _ENUMERATOR.match(sentence):
+        return True
+    return len(sentence) <= 90 and not sentence.endswith((".", ":", ";", ",", "?", "!", ")"))
+
+
 def split_sentences(text: str, max_length: int) -> List[str]:
+    """Metni en fazla max_length karakterlik parcalara cumle sinirindan boler.
+
+    Bir parcanin sonunda kalan baslik ve siralama isareti sonraki parcaya tasinir. Ornek (FR22
+    staj sozlesmesi): "C. Duzce Universitesi Muhendislik Fakultesinin Sorumluluklari 1." bir
+    parcanin sonunda kaliyordu; sonraki parcadaki "4. ... ogrencilerin sigorta islemlerini yapar"
+    maddesi oznesiz kaliyor, model "kurum yapar" diye cevapliyordu.
+    """
     if len(text) <= max_length:
         return [text]
-    parts, buffer = [], ""
+    parts, buffer = [], []
     for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
         sentence = sentence.strip()
         if not sentence:
             continue
-        if buffer and len(buffer) + len(sentence) + 1 > max_length:
-            parts.append(buffer.strip())
-            buffer = sentence
+        size = sum(len(item) + 1 for item in buffer)
+        if buffer and size + len(sentence) > max_length:
+            carry = []
+            while len(buffer) > 1 and _leads_next(buffer[-1]) and sum(len(i) + 1 for i in carry) + len(buffer[-1]) <= CARRY_MAX_CHARS:
+                carry.insert(0, buffer.pop())
+            parts.append(" ".join(buffer))
+            buffer = carry + [sentence]
         else:
-            buffer = f"{buffer} {sentence}".strip() if buffer else sentence
+            buffer.append(sentence)
     if buffer:
-        parts.append(buffer.strip())
+        parts.append(" ".join(buffer))
     safe_parts = []
     for part in parts:
         if len(part) > max_length:
