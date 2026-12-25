@@ -5,8 +5,8 @@ import { Conversation } from "@/components/Conversation";
 import { History } from "@/components/History";
 import { OfflineBanner } from "@/components/OfflineBanner";
 import { Welcome } from "@/components/Welcome";
-import { site } from "@/config/site";
 import { useI18n } from "@/i18n";
+import { ProgramProvider } from "@/lib/program";
 
 function Shell() {
   const { t } = useI18n();
@@ -31,10 +31,12 @@ function Shell() {
 }
 
 export function App() {
-  const [store] = useState(() => createChatStore(site.program.value));
+  const [store] = useState(createChatStore);
   return (
-    <ChatProvider store={store}>
-      <Shell />
-    </ChatProvider>
+    <ProgramProvider>
+      <ChatProvider store={store}>
+        <Shell />
+      </ChatProvider>
+    </ProgramProvider>
   );
 }

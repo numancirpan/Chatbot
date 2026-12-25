@@ -2,14 +2,15 @@ import { describe, expect, it, vi } from "vitest";
 import { createChatStore, type AssistantMessage } from "@/chat/store";
 import { ANSWER, answerEvents, event, hanging, mockApi, streamOf } from "./helpers";
 
-const create = () => createChatStore("bilgisayar_muhendisligi");
+const BM = "bilgisayar_muhendisligi";
+const create = () => createChatStore();
 const last = (store: ReturnType<typeof create>) => store.getState().active.messages.at(-1) as AssistantMessage;
 
 describe("sohbet deposu", () => {
   it("soru ve cevabı ekler, başlığı sorudan alır, tarayıcıda saklar", async () => {
     mockApi();
     const store = create();
-    await store.send("  Yaz okulunda en fazla kaç AKTS alabilirim?  ", "tr");
+    await store.send("  Yaz okulunda en fazla kaç AKTS alabilirim?  ", "tr", BM);
     expect(last(store)).toMatchObject({ status: "done", text: ANSWER, sources: [{ number: 1 }] });
     expect(store.getState().sessions[0]!.title).toBe("Yaz okulunda en fazla kaç AKTS alabilirim?");
     expect(create().getState().sessions[0]!.messages).toHaveLength(2);
@@ -18,7 +19,7 @@ describe("sohbet deposu", () => {
   it("tek harflik soruyu göndermez (sunucu en az 2 karakter istiyor)", async () => {
     const calls = mockApi();
     const store = create();
-    await store.send(" a ", "tr");
+    await store.send(" a ", "tr", BM);
     expect(calls).toHaveLength(0);
     expect(store.getState().active.messages).toHaveLength(0);
   });
@@ -26,21 +27,21 @@ describe("sohbet deposu", () => {
   it("durdurunca o ana kadar gelen metin kalır ve yeni soru sorulabilir", async () => {
     mockApi(hanging([event("token", "En fazla 24")]));
     const store = create();
-    const pending = store.send("Kaç AKTS?", "tr");
+    const pending = store.send("Kaç AKTS?", "tr", BM);
     await vi.waitFor(() => expect(last(store).text).toBe("En fazla 24"));
     store.stop();
     await pending;
     expect(last(store)).toMatchObject({ status: "stopped", text: "En fazla 24" });
     mockApi();
-    await store.send("Peki staj?", "tr");
+    await store.send("Peki staj?", "tr", BM);
     expect(last(store).status).toBe("done");
   });
 
   it("cevap yazılırken ikinci soruyu göndermez", async () => {
     const calls = mockApi(hanging([]));
     const store = create();
-    const pending = store.send("Birinci", "tr");
-    await store.send("İkinci", "tr");
+    const pending = store.send("Birinci", "tr", BM);
+    await store.send("İkinci", "tr", BM);
     expect(calls.filter((call) => call.path === "/chat/stream")).toHaveLength(1);
     store.stop();
     await pending;
@@ -49,9 +50,9 @@ describe("sohbet deposu", () => {
   it("yeniden üretince eski cevap gider, aynı soru yeniden sorulur", async () => {
     const calls = mockApi();
     const store = create();
-    await store.send("Kaç AKTS?", "tr");
+    await store.send("Kaç AKTS?", "tr", BM);
     const first = last(store).id;
-    await store.regenerate("tr");
+    await store.regenerate("tr", BM);
     expect(store.getState().active.messages).toHaveLength(2);
     expect(last(store).id).not.toBe(first);
     expect(calls.map((call) => call.body.query)).toEqual(["Kaç AKTS?", "Kaç AKTS?"]);
@@ -66,7 +67,7 @@ describe("sohbet deposu", () => {
     });
     const store = create();
     const first = store.getState().active.id;
-    const pending = store.send("Kaç AKTS?", "tr");
+    const pending = store.send("Kaç AKTS?", "tr", BM);
     store.newChat();
     release();
     await pending;
@@ -78,7 +79,7 @@ describe("sohbet deposu", () => {
   it("yarım kalan cevap, sayfa yenilenince durdurulmuş görünür", async () => {
     mockApi(hanging([]));
     const store = create();
-    void store.send("Kaç AKTS?", "tr");
+    void store.send("Kaç AKTS?", "tr", BM);
     const reloaded = create().getState().sessions[0]!.messages.at(-1) as AssistantMessage;
     expect(reloaded.status).toBe("stopped");
     store.stop();
@@ -87,19 +88,19 @@ describe("sohbet deposu", () => {
   it("silince listeden ve tarayıcıdan gider, sunucu hafızası da sıfırlanır", async () => {
     const calls = mockApi();
     const store = create();
-    await store.send("Kaç AKTS?", "tr");
+    await store.send("Kaç AKTS?", "tr", BM);
     const { id } = store.getState().active;
     store.remove(id);
     expect(store.getState().sessions).toHaveLength(0);
     expect(store.getState().active.id).not.toBe(id);
     expect(create().getState().sessions).toHaveLength(0);
-    expect(calls.at(-1)).toMatchObject({ path: "/reset-memory", body: { session_id: id } });
+    expect(calls.at(-1)).toMatchObject({ path: "/reset-memory", body: { session_id: `${id}.${BM}` } });
   });
 
   it("geri bildirim soruyu, cevabın aslını ve kaynak adreslerini gönderir", async () => {
     const calls = mockApi();
     const store = create();
-    await store.send("Kaç AKTS?", "tr");
+    await store.send("Kaç AKTS?", "tr", BM);
     await store.rate(last(store).id, "down", "Tarih eksik");
     expect(calls.at(-1)).toMatchObject({
       path: "/feedback",
@@ -118,5 +119,21 @@ describe("sohbet deposu", () => {
   it("bozuk kayıt uygulamayı düşürmez", () => {
     localStorage.setItem("asistan.sohbetler", "{bozuk");
     expect(create().getState().sessions).toEqual([]);
+  });
+
+  it("bölüm değişince soru yeni bölümle ve ayrı sunucu oturumuyla gider, silinince ikisi de temizlenir", async () => {
+    const calls = mockApi();
+    const store = create();
+    await store.send("Staj kaç gün?", "tr", BM);
+    await store.send("Staj kaç gün?", "tr", "");
+    const { id } = store.getState().active;
+    const chats = calls.filter((call) => call.path === "/chat/stream").map((call) => call.body);
+    expect(chats).toMatchObject([
+      { program_scope: BM, session_id: `${id}.${BM}` },
+      { program_scope: null, session_id: `${id}.genel` },
+    ]);
+    store.remove(id);
+    const cleared = calls.filter((call) => call.path === "/reset-memory").map((call) => call.body.session_id);
+    expect(cleared).toEqual([`${id}.${BM}`, `${id}.genel`]);
   });
 });

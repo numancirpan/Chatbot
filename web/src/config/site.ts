@@ -49,8 +49,13 @@ export interface SiteConfig {
   assistantName: Localized;
   /** Logo dosyasının adresi (ör. "/logo.svg", dosya web/public içinde). null: yer tutucu gösterilir. */
   logoUrl: string | null;
-  /** value, sunucuya program_scope olarak gider; boş bırakılırsa bot genel kapsamda cevap verir. */
-  program: { value: string; label: Localized };
+  /**
+   * Üst çubuktaki bölüm listesi. value, sunucuya program_scope olarak gider (core/intents.py'deki adlar);
+   * boş değer bölüm seçmeden sormaktır, bot gerekirse bölümü sorar.
+   */
+  programs: { value: string; label: Localized }[];
+  /** Öğrenci başka bölüm seçmediyse açılışta seçili gelen bölümün value değeri. */
+  defaultProgram: string;
   defaultLanguage: Language;
   welcome: { title: Localized; body: Localized };
   sampleQuestions: SampleQuestion[];
@@ -61,10 +66,15 @@ export const site: SiteConfig = {
   university: { tr: "Düzce Üniversitesi", en: "Düzce University" },
   assistantName: { tr: "Bilgi Asistanı", en: "Information Assistant" },
   logoUrl: null,
-  program: {
-    value: "bilgisayar_muhendisligi",
-    label: { tr: "Bilgisayar Mühendisliği", en: "Computer Engineering" },
-  },
+  programs: [
+    { value: "bilgisayar_muhendisligi", label: { tr: "Bilgisayar Mühendisliği", en: "Computer Engineering" } },
+    { value: "insaat_muhendisligi", label: { tr: "İnşaat Mühendisliği", en: "Civil Engineering" } },
+    { value: "isletme", label: { tr: "İşletme", en: "Business Administration" } },
+    { value: "mimarlik", label: { tr: "Mimarlık", en: "Architecture" } },
+    { value: "orman_muhendisligi", label: { tr: "Orman Mühendisliği", en: "Forest Engineering" } },
+    { value: "", label: { tr: "Bölüm seçmeden", en: "No department" } },
+  ],
+  defaultProgram: "bilgisayar_muhendisligi",
   defaultLanguage: "tr",
   welcome: {
     title: { tr: "Ne öğrenmek istiyorsunuz?", en: "What would you like to know?" },

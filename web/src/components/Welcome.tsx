@@ -5,12 +5,14 @@ import { Composer, ComposerNote } from "@/components/Composer";
 import { Header } from "@/components/Header";
 import { site } from "@/config/site";
 import { useI18n } from "@/i18n";
+import { useProgram } from "@/lib/program";
 import { useMediaQuery } from "@/lib/use-media-query";
 
 /** Boş sohbet: tanıtım, yazı alanı ve örnek sorular. Mobilde yazı alanı altta sabit durur. */
 export function Welcome() {
   const { t, pick, language } = useI18n();
   const { store } = useChat();
+  const { program } = useProgram();
   const wide = useMediaQuery("(min-width: 768px)");
 
   return (
@@ -38,7 +40,7 @@ export function Welcome() {
               <li key={question.tr}>
                 <button
                   type="button"
-                  onClick={() => void store.send(pick(question), language)}
+                  onClick={() => void store.send(pick(question), language, program)}
                   className="flex min-h-13 w-full items-center gap-2.5 py-2 text-left leading-snug hover:text-link md:h-full md:min-h-23 md:flex-col md:items-start md:gap-1.5 md:rounded-xl md:border md:bg-card md:px-4 md:py-3.5 md:hover:border-link"
                 >
                   <span className="text-sm font-semibold text-link max-md:hidden">{pick(topic)}</span>

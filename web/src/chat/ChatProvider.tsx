@@ -2,6 +2,7 @@ import { AssistantRuntimeProvider, useExternalStoreRuntime, type AppendMessage, 
 import { createContext, use, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import type { ChatMessage, ChatState, ChatStore } from "@/chat/store";
 import { useI18n } from "@/i18n";
+import { useProgram } from "@/lib/program";
 import { displayText, linkCitations } from "@/lib/answer";
 
 const ChatContext = createContext<(ChatState & { store: ChatStore }) | null>(null);
@@ -36,13 +37,14 @@ const textOf = (message: AppendMessage) => message.content.map((part) => (part.t
 function Runtime({ children }: { children: ReactNode }) {
   const { store, active } = useChat();
   const { language } = useI18n();
+  const { program } = useProgram();
   const last = active.messages.at(-1);
   const runtime = useExternalStoreRuntime<ChatMessage>({
     messages: active.messages,
     convertMessage: toThreadMessage,
     isRunning: last?.role === "assistant" && last.status === "running",
-    onNew: (message) => store.send(textOf(message), language),
-    onReload: () => store.regenerate(language),
+    onNew: (message) => store.send(textOf(message), language, program),
+    onReload: () => store.regenerate(language, program),
     onCancel: async () => store.stop(),
   });
   return <AssistantRuntimeProvider runtime={runtime}>{children}</AssistantRuntimeProvider>;

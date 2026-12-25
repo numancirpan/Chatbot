@@ -2,16 +2,16 @@ import { MenuIcon, MoonIcon, SunIcon } from "lucide-react";
 import { useState } from "react";
 import { History } from "@/components/History";
 import { Logo } from "@/components/Logo";
+import { ProgramSelect } from "@/components/ProgramSelect";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { site } from "@/config/site";
 import { useI18n } from "@/i18n";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 /** onHero: karşılama ekranında üst çubuk renkli alanın parçasıdır. */
 export function Header({ onHero }: { onHero: boolean }) {
-  const { t, pick, language, setLanguage } = useI18n();
+  const { t, language, setLanguage } = useI18n();
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const iconButton = onHero ? "text-hero-foreground hover:bg-white/15 hover:text-hero-foreground" : "text-foreground";
@@ -36,16 +36,8 @@ export function Header({ onHero }: { onHero: boolean }) {
       </Sheet>
 
       <Logo className="md:hidden" />
-      <div className="ml-1 min-w-0 flex-1 leading-tight">
-        <p className="truncate font-heading text-base font-bold md:hidden">{pick(site.university)}</p>
-        <p
-          className={cn(
-            "truncate text-[0.8125rem] md:text-base md:font-semibold",
-            onHero ? "text-hero-muted md:text-hero-foreground" : "text-muted-foreground md:text-foreground",
-          )}
-        >
-          {pick(site.program.label)}
-        </p>
+      <div className="min-w-0 flex-1">
+        <ProgramSelect onHero={onHero} />
       </div>
 
       <button
