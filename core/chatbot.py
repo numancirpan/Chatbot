@@ -77,6 +77,7 @@ from core.intents import (  # noqa: F401
     infer_topic,
     is_elliptical_query,
     is_follow_up_query,
+    expand_search_terms,
     is_program_specific_query,
     is_scope_clarification_query,
 )
@@ -386,7 +387,7 @@ class RAGChatbot:
         rrf_c = 60  # RRF makalesindeki standart sabit
         scores: Dict[int, float] = {}
         scope = self._selected_scope(query)
-        queries = [query]
+        queries = [expand_search_terms(query)]
         if scope and is_program_specific_query(query) and infer_query_scope(query) != scope:
             queries.append(f"{query} {self._scope_label(scope)}")
 
