@@ -271,16 +271,44 @@ def looks_like_academic_calendar(text: str) -> bool:
     return "akademik takvim" in normalize_text(text[:6000]) and date_lines >= 15
 
 
-def calendar_rows(text: str) -> str:
-    """Takvim tablosunda tarih ve aciklama ayri satirlarda gelir; tarihler aciklamaya baglanir.
+_CALENDAR_HEADERS = {"baslangic", "bitis", "aciklama"}
+_WORD_DATE = re.compile(
+    r"\b\d{1,2}\s+(?:ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\b"
+)
 
-    PDF'ten cikan metinde "21.07.2026 / 30.07.2026 / Kurumlararasi Yatay Gecis Basvurulari" ayri
-    satirlardir ve clean_text yalniz-tarih satirlarini gurultu sayip atiyordu: takvimde olaylar
-    kaliyor, tarihleri kayboluyordu ("Add-drop haftasi ne zaman?" cevapsiz). Burada ardisik tarih
-    satirlari bir sonraki aciklama satirinin basina yazilir: "21.07.2026 – 30.07.2026: Kurumlararasi ...".
-    Tek tarih baslangic mi bitis mi bilinmedigi icin etiket eklenmez.
+
+def _is_caps(line: str) -> bool:
+    letters = [ch for ch in line if ch.isalpha()]
+    return len(letters) >= 3 and all(ch.isupper() for ch in letters)
+
+
+def _calendar_date_key(value: str) -> tuple:
+    day, month, year = (int(part) for part in value.split("."))
+    return year, month, day
+
+
+def calendar_rows(text: str) -> str:
+    """Takvim tablosunda tarih ve aciklama ayri satirlarda gelir; guvenle eslesen tarihler aciklamaya baglanir.
+
+    PDF'ten cikan metinde "9.07.2026 / 21.07.2026 / Kurumlararasi Yatay Gecis Basvurulari" ayri
+    satirlardir ve clean_text yalniz-tarih satirlarini gurultu sayip atiyordu: olaylar kaliyor,
+    tarihleri kayboluyordu. Yanlis tarih hic tarihten kotudur, bu yuzden yalniz su durumlarda baglanir:
+
+    - Iki tarih, ilki ikincisinden once ya da ayni gun: aralik ("9.07.2026 – 21.07.2026: ...").
+    - Tek tarih, bolumun basligi "Baslangic / Bitis / Aciklama" ise o gunun tarihi
+      ("22.09.2025: DERSLERIN BASLAMASI", lisansustu takvimi).
+    - Tek tarih, baslik yalniz "Bitis / Aciklama" ise bitis tarihidir; baslangic sutunu PDF'te
+      ayri bir blok olarak gelir ("son gun 18.09.2026: Guz Yariyili Ders Kayitlari"). Dogrulama:
+      "Yaz Okulu 5 hafta" satirinin tarihi 13.08.2027, takvimin kendi yazdigi "YAZ OKULU
+      (12 Temmuz-13 Agustos 2027)" bitisiyle ayni.
+
+    Baglanmayanlar: baslik kelimeleri ("Baslangic"), kendi tarihini yaziyla yazan satirlar ("GUZ
+    YARIYILI (21 Eylul 2026 - 02 Ocak 2027)"), tamami buyuk harf sutun etiketleri ("BAHAR", "GUZ
+    DONEMI YATAY GECIS"; yalniz tam basliktaki tek tarihe baglanir), ters sirali iki tarih ve ikiden
+    fazla ardisik tarih (baslangic sutununun toplu dokumu; hangi satira ait oldugu bilinmez).
     """
-    rows, dates = [], []
+    rows, dates, recent = [], [], []
+    layout = ""  # "tam": Baslangic/Bitis/Aciklama, "bitis": yalniz Bitis/Aciklama
     for raw_line in text.replace("\r\n", "\n").splitlines():
         line = " ".join(raw_line.split())
         if not line:
@@ -288,18 +316,38 @@ def calendar_rows(text: str) -> str:
         if _DATE_LINE.match(line):
             dates.append(line)
             continue
-        if 1 <= len(dates) <= 2:
-            rows.append(f"{' – '.join(dates)}: {line}")
+        normalized = normalize_text(line)
+        if normalized == "baslangic":
+            layout = ""  # ya tam baslik basliyor ya da baslangic sutununun ayri dokumu
+        elif normalized == "aciklama" and recent[-1:] == ["bitis"]:
+            layout = "tam" if recent[-2:-1] == ["baslangic"] else "bitis"
+        recent = (recent + [normalized])[-3:]
+        attachable = normalized not in _CALENDAR_HEADERS and not _WORD_DATE.search(normalized)
+        caps = _is_caps(line)
+        if attachable and not caps and len(dates) == 2 and _calendar_date_key(dates[0]) <= _calendar_date_key(dates[1]):
+            rows.append(f"{dates[0]} – {dates[1]}: {line}")
+        elif attachable and len(dates) == 1 and layout == "tam":
+            rows.append(f"{dates[0]}: {line}")
+        elif attachable and not caps and len(dates) == 1 and layout == "bitis":
+            rows.append(f"son gün {dates[0]}: {line}")
         else:
-            # Ikiden fazla ardisik tarih tablonun "Baslangic" sutununun toplu dokumudur; hangi
-            # satira ait oldugu bilinmez, aciklamaya baglanmaz.
             if dates:
                 rows.append(" ".join(dates))
             rows.append(line)
         dates = []
     if dates:
-        rows.append(" – ".join(dates))
+        rows.append(" ".join(dates))
     return "\n".join(rows)
+
+
+def skip_calendar_chunk(text: str, meta: Dict) -> bool:
+    """Akademik takvimin parcalari icin atma kurali: yalniz cok kisa parcalar atilir.
+
+    Genel gurultu kurali (noise_score) cok tarih ve gun adi geceni "takvim izgarasi" sayip atiyor.
+    Akademik takvimde bu metnin kendisidir: "GUZ YARIYILI (21 Eylul 2026 - 02 Ocak 2027)" satirini
+    tasiyan telafi tablosu boyle kaybolmustu (PR #63 sonrasi).
+    """
+    return len(text.strip()) < MIN_CHUNK
 
 
 def clean_text(text: str) -> str:
@@ -773,7 +821,8 @@ def regulation_chunks(text: str, meta: Dict) -> List[Dict]:
     return chunks or paragraph_chunks(text, meta)
 
 
-def paragraph_chunks(text: str, meta: Dict) -> List[Dict]:
+def paragraph_chunks(text: str, meta: Dict, skip=None) -> List[Dict]:
+    skip = skip or should_skip_chunk
     chunks = []
     buffer = ""
     for paragraph in re.split(r"\n{2,}", text):
@@ -782,19 +831,19 @@ def paragraph_chunks(text: str, meta: Dict) -> List[Dict]:
             continue
         if len(paragraph) > MAX_CHUNK:
             for sub in split_sentences(paragraph, MAX_CHUNK) or hard_split(paragraph, MAX_CHUNK):
-                if not should_skip_chunk(sub, meta):
+                if not skip(sub, meta):
                     chunks.append({"content": sub, **meta, "chunk_tipi": "paragraf"})
             continue
         if buffer and len(buffer) + len(paragraph) > MAX_CHUNK:
-            if len(buffer) >= MIN_CHUNK and not should_skip_chunk(buffer, meta):
+            if len(buffer) >= MIN_CHUNK and not skip(buffer, meta):
                 chunks.append({"content": buffer, **meta, "chunk_tipi": "paragraf"})
             buffer = paragraph
         else:
             buffer = f"{buffer}\n\n{paragraph}".strip() if buffer else paragraph
-    if len(buffer) >= MIN_CHUNK and not should_skip_chunk(buffer, meta):
+    if len(buffer) >= MIN_CHUNK and not skip(buffer, meta):
         if len(buffer) > MAX_CHUNK:
             for sub in split_sentences(buffer, MAX_CHUNK) or hard_split(buffer, MAX_CHUNK):
-                if not should_skip_chunk(sub, meta):
+                if not skip(sub, meta):
                     chunks.append({"content": sub, **meta, "chunk_tipi": "paragraf"})
         else:
             chunks.append({"content": buffer, **meta, "chunk_tipi": "paragraf"})
@@ -945,7 +994,7 @@ def process_entry(entry: Dict) -> List[Dict]:
     }
 
     if calendar:
-        return paragraph_chunks(body, meta)  # "Ek Madde 1" gibi ifadeler madde sayilmaz
+        return paragraph_chunks(body, meta, skip=skip_calendar_chunk)  # "Ek Madde 1" madde sayilmaz; takvim gurultu sayilmaz
     if re.search(r"(?:MADDE|Madde)\s+\d+", cleaned):
         return regulation_chunks(cleaned, meta)
     if category == "duyuru" and len(cleaned) < MAX_CHUNK * 2:
@@ -960,6 +1009,20 @@ def calendar_start_year(title: str) -> Optional[int]:
     """'2024-2025 Egitim-Ogretim Yili Akademik Takvimi' -> 2024; takvim degilse None."""
     match = CALENDAR_TITLE.search(normalize_text(title or ""))
     return int(match.group(1)) if match else None
+
+
+def calendar_year_of(title: str, raw: str) -> Optional[int]:
+    """Takvimin baslangic yili: basliktan, baslikta yoksa (baslik bir tablo satirindan alinmissa)
+    metindeki en erken tarihin yilindan. Takvim degilse None.
+
+    Ornek: 2023-2024 takviminin basligi "Kurumlararasi ve Kurumici Yatay Gecis Basvurulari" olarak
+    okunmustu ve eski takvim filtresini atlatip 2023 tarihlerini veriye sokuyordu.
+    """
+    year = calendar_start_year(title)
+    if year is not None or not looks_like_academic_calendar(raw or ""):
+        return year
+    years = [int(line.strip().rsplit(".", 1)[1]) for line in raw.splitlines() if _DATE_LINE.match(line)]
+    return min(years) if years else None
 
 
 def load_calendar_min_year(path: str = RULES_FILE) -> int:
@@ -1024,7 +1087,7 @@ if __name__ == "__main__":
         if produced and is_out_of_scope(produced[0]["source_title"], exclusions):
             out_of_scope[produced[0]["source_title"]] += len(produced)
             continue
-        year = calendar_start_year(produced[0]["source_title"]) if produced else None
+        year = calendar_year_of(produced[0]["source_title"], record.get("icerik", "")) if produced else None
         if year is not None and year < calendar_min_year:
             old_calendars[produced[0]["source_title"]] += len(produced)
             continue
