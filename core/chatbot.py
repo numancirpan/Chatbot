@@ -796,6 +796,10 @@ class RAGChatbot:
             if english
             else "- \"cevap\": Yalnızca alıntılardaki bilgiyle 1-5 cümlelik, resmi ve nazik Türkçe cevap. Alıntılardaki tarih, süre, sayı, ücret ve koşulların HEPSİNİ yaz; birini atlama. Her cümlenin sonuna dayandığı alıntının [Kaynak n] etiketini ekle. Alıntıda olmayan sayı, tarih, süre veya koşul ekleme."
         )
+        # Kismi cevapta eksik kisim icin soylenecek cumle, cevabin dilinde (Ingilizce cevaba Turkce cumle girmesin).
+        missing_part = (
+            "the documents do not contain information on this part" if english else "bu konuda belgelerde bilgi bulunmuyor"
+        )
         prompt = f"""{role_line} YALNIZCA aşağıdaki KANITLAR'daki bilgiyi kullan; kendi bilgini kullanma.
 
 JSON olarak yaz:
@@ -804,7 +808,7 @@ JSON olarak yaz:
 
 Kurallar:
 - "alinti" boşsa "cevap" olarak yalnızca şunu yaz: "{self._text("no_answer")}"
-- Kanıtlar soruyu yalnız kısmen cevaplıyorsa, bulduğun kısmı yaz ve eksik kalan kısım için "bu konuda belgelerde bilgi bulunmuyor" de; bu durumda bütün cevabı "bilgiye ulaşılamadı" diye geçiştirme.
+- Kanıtlar soruyu yalnız kısmen cevaplıyorsa, bulduğun kısmı yaz ve eksik kalan kısım için cevabın dilinde "{missing_part}" de; bu durumda bütün cevabı "bilgiye ulaşılamadı" diye geçiştirme.
 - Soru bir tarih ya da süre soruyorsa ve kanıtta (ör. akademik takvimde) tarih varsa, tarihi cevapta aynen yaz; "takvimde belirtilmiştir" deyip bırakma. Kanıtta birden fazla yılın tarihi varsa en yeni eğitim-öğretim yılınınkini yaz ve yılını belirt.
 - Soru, kanıtta geçmeyen bir terim ya da kısaltma kullanıyorsa: kanıtta aynı kavram açıkça geçiyorsa kanıttaki terimle cevap ver ve o terimi kullandığını söyle; iki terimin aynı şey olduğunu kanıt söylemiyorsa aynı olduğunu iddia etme.
 - Soru yanlış bir bilgi içeriyorsa kanıta dayanarak açıkça düzelt.

@@ -24,7 +24,7 @@ def test_istem_kismi_cevabi_tarihi_ve_tum_kosullari_ister(ask):
     _, prompt = ask()
     assert "doğrudan ya da kısmen cevaplayan" in prompt
     assert "HEPSİNİ yaz" in prompt and "[Kaynak n] etiketini ekle" in prompt
-    assert "bulduğun kısmı yaz" in prompt
+    assert "bulduğun kısmı yaz" in prompt and "bu konuda belgelerde bilgi bulunmuyor" in prompt
     assert "tarihi cevapta aynen yaz" in prompt
     assert "aynı olduğunu iddia etme" in prompt
     # Uydurma korumasi duruyor.
@@ -35,6 +35,9 @@ def test_istem_kismi_cevabi_tarihi_ve_tum_kosullari_ister(ask):
 def test_ingilizce_istemde_de_ayni_kurallar(ask):
     _, prompt = ask(language="en")
     assert "İNGİLİZCE" in prompt and "HEPSİNİ yaz" in prompt and "[Kaynak n] etiketini ekle" in prompt
+    # Eksik kisim cumlesi Ingilizce cevapta Ingilizce: Turkce sabit cumle Ingilizce cevaba girmesin.
+    assert "the documents do not contain information on this part" in prompt
+    assert "bu konuda belgelerde bilgi bulunmuyor" not in prompt
 
 
 def test_alinti_yoksa_cevap_ne_derse_desin_bilgi_yok(ask):
