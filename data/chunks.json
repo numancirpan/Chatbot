@@ -4250,11 +4250,7 @@
     "madde_no": "1",
     "chunk_tipi": "yonetmelik_maddesi",
     "chunk_id": "fdd95027411f2bc13a505cd822645639",
-    "source_hash": "5f8e30fba4e2315de60cc2d9a4b63ab2",
-    "alt_urls": [
-      "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
-      "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc"
-    ]
+    "source_hash": "5f8e30fba4e2315de60cc2d9a4b63ab2"
   },
   {
     "content": "Madde 1)\nYatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Not Ortalaması Kurum içi, Kurumlararası ile Merkezi Puan Ek",
@@ -4266,11 +4262,7 @@
     "madde_no": "1",
     "chunk_tipi": "yonetmelik_maddesi",
     "chunk_id": "8f871bee1e5149f12553d1b41fb7a2b7",
-    "source_hash": "5f8e30fba4e2315de60cc2d9a4b63ab2",
-    "alt_urls": [
-      "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
-      "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc"
-    ]
+    "source_hash": "5f8e30fba4e2315de60cc2d9a4b63ab2"
   },
   {
     "content": "Madde 1)\nYatay Geçiş Başvurusu Sonucu Kayıt Olan Öğrencilerin İntibak Kararlarının Öğrenci İşleri Daire Başkanlığına bildirilmesi için son gün (Not\nOrtalaması Kurum\nİçi ve Kurum Dışı ile Merkezi Puan Ek",
@@ -5211,195 +5203,157 @@
     ]
   },
   {
-    "content": "Bitiş\nAçıklama\nKurumlararası ve Kurumiçi Yatay Geçiş Başvuruları (Önlisans-Lisans)\nMerkezi Puan İle Ek Madde-1 Yatay Geçiş Başvuruları (Önlisans-Lisans)\nYatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için\nson gün (Kurum İçi ve Kurum Dışı)\nYatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Kurum içi ve Kurumlararası)\nYatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Kurum içi ve Kurumlararası)\nYatay Geçiş Hakkı Kazanan Öğrencilerin Kesin Kayıtları (Merkezi Puan Ek",
+    "content": "Bitiş Açıklama 17.07.2023 – 28.07.2023: Kurumlararası ve Kurumiçi Yatay Geçiş Başvuruları (Önlisans-Lisans) 01.08.2023 – 11.08.2023: Merkezi Puan İle Ek Madde-1 Yatay Geçiş Başvuruları (Önlisans-Lisans) Yatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Kurum İçi ve Kurum Dışı) 14.08.2023 – 18.08.2023: Yatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Kurum içi ve Kurumlararası) 21.08.2023 – 25.08.2023: Yatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Kurum içi ve Kurumlararası) 21.08.2023 – 23.08.2023: Yatay Geçiş Hakkı Kazanan Öğrencilerin Kesin Kayıtları (Merkezi Puan Ek Madde 1) 24.08.2023 – 25.08.2023: Yatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Kurum içi, Kurumlararası, Merkezi Puan Ek Madde 1) Yatay Geçiş Başvurusu Sonucu Kayıt Olan Öğrencilerin İntibak Kararlarının Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Kurum İçi ve Kurum Dışı) 25.08.2023: Çift Anadal ve Yandal Başvuruları Özel Öğrenci Başvuruları için son gün Yeni Öğrenci Kayıtları ( e-Kayıt-Yök’ün Belirleyeceği Tarihlerde)",
     "source_url": "https://content.duzce.edu.tr/file/c515a04b-f396-41e4-92fe-a9029fd963b4",
     "kategori": "cap_yandal",
     "source_title": "Kurumlararası ve Kurumiçi Yatay Geçiş Başvuruları (Önlisans-Lisans)",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:22",
-    "madde_no": "",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "a2ea0fb8cd46c280e44088b989fbbdfe",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "68fc0aefaae5cc402e53e881b7909586",
     "source_hash": "b57d186e981e148351e9cb817c523d20"
   },
   {
-    "content": "Madde 1) Yatay Geçiş Başvurusu Sonucu Kayıt Olan Öğrencilerin İntibak Kararlarının Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Kurum İçi ve Kurum Dışı) Çift Anadal ve Yandal Başvuruları Özel Öğrenci Başvuruları için son gün Yeni Öğrenci Kayıtları ( e-Kayıt-Yök’ün Belirleyeceği Tarihlerde) Türkçe Dil Bilgisi Seviye Tespit Sınavı (Yabancı Uyruklu Öğrenciler İçin) Ders Kayıtları Danışman Onayları DERSLERİN BAŞLAMASI Ders Ekleme / Silme (LİSANS) 8.Mad 1.Fıkrası Mazeretli Ders Kaydı (ÖN LİSANS-LİSANS) 7.Mad. 2.Fıkrası DERSLERİN SONA ERMESİ Dönem Sonu Sınavları Dönem Sonu Notlarının İnternet Üzerinden Girilmesi Tek/Çift Ders Sınavları (Güz) Başvuruları Tek/Çift Ders Sınavları (Güz) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün Azami Süre Sonu Güz Önlisans/Lisans Ek Sınavları I Azami Süre Sonu Güz Önlisans/Lisans Ek Sınavlarının Sisteme Girilmesi (I) Azami Süre Sonu Güz Önlisans/Lisans Ek Sınavları II Azami Süre Sonu Güz Önlisans/Lisans Ek Sınavlarının Sisteme Girilmesi (II) Bitiş Açıklama Kurumiçi Yatay Geçiş Başvuruları (Önlisans-Lisans) Kurumlararası Yatay Geçiş Başvuruları (Önlisans) Merkezi Puan İle Ek-Madde-1 Yatay Geçiş Başvuruları (Önlisans-Lisans)",
+    "content": "Türkçe Dil Bilgisi Seviye Tespit Sınavı (Yabancı Uyruklu Öğrenciler İçin) 14.09.2023: Ders Kayıtları 15.09.2023: Danışman Onayları DERSLERİN BAŞLAMASI 29.09.2023: Ders Ekleme / Silme (LİSANS) 8.Mad 1.Fıkrası 06.10.2023: Mazeretli Ders Kaydı (ÖN LİSANS-LİSANS) 7.Mad. 2.Fıkrası DERSLERİN SONA ERMESİ 05.01.2024: Dönem Sonu Sınavları 12.01.2024: Dönem Sonu Notlarının İnternet Üzerinden Girilmesi 26.01.2024: Tek/Çift Ders Sınavları (Güz) Başvuruları 31.01.2024: Tek/Çift Ders Sınavları (Güz) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün 23.02.2024: Azami Süre Sonu Güz Önlisans/Lisans Ek Sınavları I 24.02.2024: Azami Süre Sonu Güz Önlisans/Lisans Ek Sınavlarının Sisteme Girilmesi (I) 08.03.2024: Azami Süre Sonu Güz Önlisans/Lisans Ek Sınavları II 09.03.2024: Azami Süre Sonu Güz Önlisans/Lisans Ek Sınavlarının Sisteme Girilmesi (II) Bitiş Açıklama 15.01.2024 – 19.01.2024: Kurumiçi Yatay Geçiş Başvuruları (Önlisans-Lisans) 15.01.2024 – 19.01.2024: Kurumlararası Yatay Geçiş Başvuruları (Önlisans) 15.01.2024 – 19.01.2024: Merkezi Puan İle Ek-Madde-1 Yatay Geçiş Başvuruları (Önlisans-Lisans)",
     "source_url": "https://content.duzce.edu.tr/file/c515a04b-f396-41e4-92fe-a9029fd963b4",
     "kategori": "cap_yandal",
     "source_title": "Kurumlararası ve Kurumiçi Yatay Geçiş Başvuruları (Önlisans-Lisans)",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:22",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "5502b2f512b0ea012d13f5260899732f",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "e9e3c113471ad64510b687dae71ce249",
     "source_hash": "b57d186e981e148351e9cb817c523d20"
   },
   {
-    "content": "Yatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Kurum İçi ve Kurum Dışı) Yatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Kurum içi, Kurumlararası, Merkezi Puan) Yatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Kurum içi, Kurumlararası, Merkezi Puan) Yatay Geçiş Başvurusu Sonucu Kayıt Olan Öğrencilerin İntibak Kararlarının Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Kurum İçi ve Kurum Dışı) Çift Anadal ve Yan Dal Başvuruları Özel Öğrenci Başvuruları için son gün Ders Kayıtları Danışman Onayları DERSLERİN BAŞLAMASI Ders Ekleme / Silme (LİSANS) 8.Mad 1.Fıkrası Mazeretli Ders Kaydı Başvurusu İçin Son Gün (Önlisans-Lisans) 7.Mad. 2.Fıkrası DERSLERİN SONA ERMESİ ( Son hafta 06-10 Mayıs 2024 tarihleri telafi haftası olarak planlanmıştır. ) Dönem Sonu Sınavları Dönem Sonu Notlarının İnternet Üzerinden Girilmesi En Erken Staj Başlangıç Tarihi MEZUNİYET TÖRENİ (Tören Takvimi Ayrıca İlan Eilecektir.) Tek/Çift Ders Sınavları (Bahar) Başvuruları Tek/Çift Ders Sınavları (Bahar) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün",
+    "content": "Yatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Kurum İçi ve Kurum Dışı) 24.01.2024 – 26.01.2024: Yatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Kurum içi, Kurumlararası, Merkezi Puan) 29.01.2024 – 30.01.2024: Yatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Kurum içi, Kurumlararası, Merkezi Puan) Yatay Geçiş Başvurusu Sonucu Kayıt Olan Öğrencilerin İntibak Kararlarının Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Kurum İçi ve Kurum Dışı) 19.01.2024: Çift Anadal ve Yan Dal Başvuruları Özel Öğrenci Başvuruları için son gün 26.01.2024: Ders Kayıtları 28.01.2024: Danışman Onayları DERSLERİN BAŞLAMASI 02.02.2024: Ders Ekleme / Silme (LİSANS) 8.Mad 1.Fıkrası 09.02.2024: Mazeretli Ders Kaydı Başvurusu İçin Son Gün (Önlisans-Lisans) 7.Mad. 2.Fıkrası DERSLERİN SONA ERMESİ ( Son hafta 06-10 Mayıs 2024 tarihleri telafi haftası olarak planlanmıştır. ) 18.05.2024: Dönem Sonu Sınavları 19.05.2024: Dönem Sonu Notlarının İnternet Üzerinden Girilmesi En Erken Staj Başlangıç Tarihi MEZUNİYET TÖRENİ (Tören Takvimi Ayrıca İlan Eilecektir.)",
     "source_url": "https://content.duzce.edu.tr/file/c515a04b-f396-41e4-92fe-a9029fd963b4",
     "kategori": "cap_yandal",
     "source_title": "Kurumlararası ve Kurumiçi Yatay Geçiş Başvuruları (Önlisans-Lisans)",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:22",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "4a0f2aa10102002ffdde9a10e4e4199d",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "b8eff0a0994ea6f1819727b29e9ed5ac",
     "source_hash": "b57d186e981e148351e9cb817c523d20"
   },
   {
-    "content": "Azami Süre Sonu Bahar Önlisans/Lisans Ek Sınavları I Azami Süre Sonu Bahar Önlisans/Lisans Ek Sınavlarının Sisteme Girilmesi (I) Azami Süre Sonu Bahar Önlisans/Lisans Ek Sınavları II Azami Süre Sonu Bahar Önlisans/Lisans Ek Sınavlarının Sisteme Girilmesi (II) Bitiş Açıklama Yaz Okulu Kayıtları YAZ OKULU Başlangıç 01-05.07.2024 BAHAR YARIYILI Başlangıç YATAY GEÇİŞ T.C. 2023-2024 EĞİTİM-ÖĞRETİM YILI AKADEMİK TAKVİMİ AKÇAKOCA TURİZM İŞLETMECİLİĞİ VE OTELCİLİK YÜKSEKOKULU TÜM PROGRAMLARI İLE GÖLYAKA MESLEK YÜKSEKOKULU AŞÇILIK VE TURİZM ve OTEL İŞLETMECİLİĞİ PROGRAMLARI GÜZ YARIYILI Başlangıç YATAY GEÇİŞ Yaz Okulu 5 hafta (yaz okulu bitiminden sonraki hafta sınav haftasıdır.) Yaz Okulu 7 hafta (yaz okulu bitiminden sonraki hafta sınav haftasıdır.) Tek/Çift Ders Sınavları (Yaz Okulu ve Staj sonu) Başvuruları Tek/Çift Ders Sınavları (Yaz Okulu ve Staj sonu) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün Telafinin Yapılacağı Tarih 6 Mayıs 2024 Pazartesi 7 Mayıs 2024 Salı 8 Mayıs 2024 Çarşamba 9 Mayıs 2024 Perşembe 10 Mayıs 2024 Cuma 28 Nisan 2024 Pazar 05 Mayıs 2024 Pazar 23 Nisan 2024 Salı Ulusal Egemenlik ve Çocuk Bayramı 01 Mayıs 2024 Çarşamba",
+    "content": "07.06.2024: Tek/Çift Ders Sınavları (Bahar) Başvuruları 12.06.2024: Tek/Çift Ders Sınavları (Bahar) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün 09.08.2024: Azami Süre Sonu Bahar Önlisans/Lisans Ek Sınavları I 10.08.2024: Azami Süre Sonu Bahar Önlisans/Lisans Ek Sınavlarının Sisteme Girilmesi (I) 29.08.2024: Azami Süre Sonu Bahar Önlisans/Lisans Ek Sınavları II 06.09.2024: Azami Süre Sonu Bahar Önlisans/Lisans Ek Sınavlarının Sisteme Girilmesi (II) Bitiş Açıklama 29.06.2024: Yaz Okulu Kayıtları 25.06.2024 26.08.2024 02.09.2024 YAZ OKULU Başlangıç 06.08.2024 29.01.2024 10.05.2024 11.05.2024 12.05.2024 20.05.2024 01-05.07.2024 03.06.2024 11.06.2024 14.06.2024 05.08.2024 05.02.2024 05.03.2024 15.01.2024 08.01.2024 22.01.2024 23.01.2024 09.02.2024 29.01.2024 BAHAR YARIYILI Başlangıç YATAY GEÇİŞ 23.01.2024 22.12.2023 24.12.2023 03.01.2024 20.02.2024 23.01.2024 30.01.2024 01.02.2024 19.02.2024 04.03.2024 11.09.2023 T.C. 2023-2024 EĞİTİM-ÖĞRETİM YILI AKADEMİK TAKVİMİ AKÇAKOCA TURİZM İŞLETMECİLİĞİ VE OTELCİLİK YÜKSEKOKULU TÜM PROGRAMLARI İLE GÖLYAKA MESLEK YÜKSEKOKULU AŞÇILIK VE TURİZM ve OTEL İŞLETMECİLİĞİ PROGRAMLARI GÜZ YARIYILI Başlangıç YATAY GEÇİŞ",
     "source_url": "https://content.duzce.edu.tr/file/c515a04b-f396-41e4-92fe-a9029fd963b4",
     "kategori": "cap_yandal",
     "source_title": "Kurumlararası ve Kurumiçi Yatay Geçiş Başvuruları (Önlisans-Lisans)",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:22",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "d6186a1ab8ecc0974f2eaf887303efa8",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "f3dddae3e6fe09bbefe23ad9611ff258",
     "source_hash": "b57d186e981e148351e9cb817c523d20"
   },
   {
-    "content": "1 Mayıs Emek ve Dayanışma Günü BAHAR YARIYILI Dersin Bulunduğu Tatil Günü 8 Nisan 2024 Pazartesi Ramazan Bayramı İdari İzin verilmesi halinde 11 Nisan 2024 Perşembe Ramazan Bayramı 2.gün 12 Nisan 2024 Cuma Ramazan Bayramı 3.gün 09 Nisan 2024 Salı Ramazan Bayramı Arefesi 10 Nisan 2024 Çarşamba Ramazan Bayramı 1.gün Derslerin başlaması ve bitimi süresince 70 günlük Eğitim ve Öğretim dönemi içindeki resmi tatil günlerinde ders yapılmayacak olup, bu tarihlere rast gelen günlerdeki derslerin telafisinin aşağıda belirlenen günlerde yapılması gerekmektedir. TELAFİ PROGRAMI TEK / ÇİFT SINAVLARI (Yaz Okulu ve Staj sonu)",
+    "content": "Derslerin başlaması ve bitimi süresince 70 günlük Eğitim ve Öğretim dönemi içindeki resmi tatil günlerinde ders yapılmayacak olup, bu tarihlere rast gelen günlerdeki derslerin telafisinin aşağıda belirlenen günlerde yapılması gerekmektedir. TELAFİ PROGRAMI TEK / ÇİFT SINAVLARI (Yaz Okulu ve Staj sonu) 01.07.2024 – 23.09.2024 – 25.09.2024 – 25.06.2024 – 16.09.2024",
     "source_url": "https://content.duzce.edu.tr/file/c515a04b-f396-41e4-92fe-a9029fd963b4",
     "kategori": "cap_yandal",
     "source_title": "Kurumlararası ve Kurumiçi Yatay Geçiş Başvuruları (Önlisans-Lisans)",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:22",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "6846716052bd6919062c4889bc48356b",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "7c2e932b3ea582181ba9a3b2fffd1e42",
     "source_hash": "b57d186e981e148351e9cb817c523d20"
   },
   {
-    "content": "Bitiş\nAçıklama\nKurumlararası ve Kurumiçi Yatay Geçiş Başvuruları (Not Ortalaması, Ön lisans-Lisans)\nKurumlararası ve Kurumiçi Yatay Geçiş Başvurularının Değerlendirilmesi (Not Ortalaması, Ön lisans-Lisans)\nYatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son\ngün (Not Ortalaması, Ön lisans-Lisans)\nYatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Not Ortalaması, Ön lisans-Lisans)\nYatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Not Ortalaması, Ön lisans-Lisans)\nMerkezi Puan İle Ek Madde-1 Yatay Geçiş Başvuruları (Ön lisans-Lisans)\nMerkezi Puan İle Ek Madde-1 Yatay Geçiş Başvurularının Değerlendirilmesi (Ön lisans-Lisans)\nYatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son\ngün (Merkezi Puan Ek",
+    "content": "Bitiş Açıklama 14.07.2025 – 25.07.2025: Kurumlararası ve Kurumiçi Yatay Geçiş Başvuruları (Not Ortalaması, Ön lisans-Lisans) 28.07.2025 – 31.07.2025: Kurumlararası ve Kurumiçi Yatay Geçiş Başvurularının Değerlendirilmesi (Not Ortalaması, Ön lisans-Lisans) Yatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Not Ortalaması, Ön lisans-Lisans) 4.08.2025 – 8.08.2025: Yatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Not Ortalaması, Ön lisans-Lisans) 12.08.2025 – 15.08.2025: Yatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Not Ortalaması, Ön lisans-Lisans) 1.08.2025 – 15.08.2025: Merkezi Puan İle Ek Madde-1 Yatay Geçiş Başvuruları (Ön lisans-Lisans) 18.08.2025 – 21.08.2025: Merkezi Puan İle Ek Madde-1 Yatay Geçiş Başvurularının Değerlendirilmesi (Ön lisans-Lisans) Yatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Merkezi Puan Ek Madde 1)",
     "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
     "kategori": "akademik_takvim",
     "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:24",
-    "madde_no": "",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "9b7119f0525b81409d635fbe7ab5f879",
-    "source_hash": "132ca36bea79c2af406bb345f1b4abbb",
-    "alt_urls": [
-      "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc"
-    ]
-  },
-  {
-    "content": "Madde 1)\nKurumiçi Yatay Geçiş Başvuruları (Not Ortalaması, Ön lisans-Lisans)\nKurumlararası Yatay Geçiş Başvuruları (Not Ortalaması, Ön lisans)\nMerkezi Puan İle Ek-Madde-1 Yatay Geçiş Başvuruları (Ön lisans-Lisans)\nNot Ortalaması Kurumlararası, Kurumiçi ve Merkezi Puan Ek",
-    "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
-    "kategori": "akademik_takvim",
-    "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
-    "icerik_tipi": "pdf",
-    "cekim_tarihi": "2026-12-24 20:31:24",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "4bac13c177298bd69977753a528e8bfa",
-    "source_hash": "132ca36bea79c2af406bb345f1b4abbb",
-    "alt_urls": [
-      "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc"
-    ]
-  },
-  {
-    "content": "Madde 1 Yatay Geçiş Başvurularının Değerlendirilmesi\nYatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son\ngün (Not Ortalaması Kurum İçi ve Kurum Dışı ile Merkezi Puan Ek",
-    "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
-    "kategori": "akademik_takvim",
-    "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
-    "icerik_tipi": "pdf",
-    "cekim_tarihi": "2026-12-24 20:31:24",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "cb76a32ccaeeefa725685f815cbce723",
-    "source_hash": "132ca36bea79c2af406bb345f1b4abbb",
-    "alt_urls": [
-      "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc"
-    ]
-  },
-  {
-    "content": "Madde 1)\nYatay Geçiş Başvurusu Sonucu Kayıt Olan Öğrencilerin İntibak Kararlarının Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Not Ortalaması Kurum\nİçi ve Kurum Dışı ile Merkezi Puan Ek",
-    "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
-    "kategori": "akademik_takvim",
-    "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
-    "icerik_tipi": "pdf",
-    "cekim_tarihi": "2026-12-24 20:31:24",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "fa3f5c4ebbaeac6efd01a9de943d6833",
-    "source_hash": "132ca36bea79c2af406bb345f1b4abbb",
-    "alt_urls": [
-      "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc"
-    ]
-  },
-  {
-    "content": "Madde 1) Bitiş Açıklama Çift Anadal ve Yandal Başvuruları Çift Anadal ve Yandal Başvuruları Sonuçların İlanı Çift Anadal ve Yandal Kaydı Çift Anadal ve Yandal Başvuruları Çift Anadal ve Yandal Başvuruları Sonuçların İlanı Çift Anadal ve Yandal Kaydı Bitiş Açıklama Özel Öğrenci Başvuruları Özel Öğrenci (Giden) Senato Kararı alınmak üzere Birim Yönetim Kurulu Kararının Öğrenci İşleri Daire Başkanlığına gönderilmesi için son gün Özel Öğrenci Başvuruları Özel Öğrenci (Giden) Senato Kararı alınmak üzere Birim Yönetim Kurulu Kararının Öğrenci İşleri Daire Başkanlığına gönderilmesi için son gün Bitiş Açıklama Tek/Çift Ders Sınavları (Güz) Başvuruları Tek/Çift Ders Sınavları (Güz) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün Tek/Çift Ders Sınavları (Bahar) Başvuruları Tek/Çift Ders Sınavları (Bahar) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün Tek/Çift Ders Sınavları (Yaz Okulu ve Staj sonu) Başvuruları Tek/Çift Ders Sınavları (Yaz Okulu ve Staj sonu) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Güz) Başvuruları Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Güz)",
-    "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
-    "kategori": "akademik_takvim",
-    "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
-    "icerik_tipi": "pdf",
-    "cekim_tarihi": "2026-12-24 20:31:24",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "3633836129e689313b24e62a21f15a93",
-    "source_hash": "132ca36bea79c2af406bb345f1b4abbb",
-    "alt_urls": [
-      "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc"
-    ]
-  },
-  {
-    "content": "Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Güz) Başvuruları Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Güz) Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Bahar) Başvuruları Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Bahar) Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Bahar) Başvuruları Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Bahar) T.C. 2025-2026 EĞİTİM-ÖĞRETİM YILI AKADEMİK TAKVİMİ ( Lisansüstü Eğitim Enstitüsü, Tıp Fakültesi, İlahiyat Fakültesi/Yabancı Diller Yüksekokulu Hazırlık Hariç ) YATAY GEÇİŞ BAŞVURU, DEĞERLENDİRME VE KAYIT Başlangıç TEK/ÇİFT SINAVLARI, AZAMİ VE EK SÜRE SONU SINAVLARI BAŞVURU VE SINAV TAKVİMİ Başlangıç Başlangıç BAHAR YAZ GÜZ BAHAR GÜZ DÖNEMİ YATAY GEÇİŞ BAHAR DÖNEMİ YATAY GEÇİŞ GÜZ BAHAR GÜZ ÇİFT ANADAL VE YANDAL PROGRAMLARINA BAŞVURU, DEĞERLENDİRME VE KAYIT ÖZEL ÖĞRENCİ BAŞVURU VE DEĞERLENDİRME GÜZ ÇİFT ANADAL YANDAL Başlangıç BAHAR ÇİFT ANADAL YANDAL Bitiş Açıklama Güz Yarıyılı Ders Kayıtları Danışman Onayları GÜZ YARIYILI DERSLERİN BAŞLAMASI Ders Ekleme / Silme Mazeretli Ders Kaydı GÜZ YARIYILI DERSLERİN SONA ERMESİ Dönem Sonu Sınavları",
-    "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
-    "kategori": "akademik_takvim",
-    "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
-    "icerik_tipi": "pdf",
-    "cekim_tarihi": "2026-12-24 20:31:24",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "90edcadf476bf281f2dae01ac0620937",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "6587d5350012eacd908cf675efdceba4",
     "source_hash": "132ca36bea79c2af406bb345f1b4abbb"
   },
   {
-    "content": "Dönem Sonu Notlarının İnternet Üzerinden Girilmesi Bütünleme Sınavları Bütünleme Sınavları Notlarının İnternet Üzerinden Girilmesi Bitiş Açıklama Bahar Yarıyılı Ders Kayıtları Danışman Onayları BAHAR YARIYILI DERSLERİN BAŞLAMASI Ders Ekleme / Silme Mazeretli Ders Kaydı BAHAR YARIYILI DERSLERİN SONA ERMESİ Dönem Sonu Sınavları Dönem Sonu Notlarının İnternet Üzerinden Girilmesi Bütünleme Sınavları Bütünleme Sınavları Notlarının İnternet Üzerinden Girilmesi MEZUNİYET TÖRENİ (Tören Takvimi Ayrıca İlan Eilecektir.) Bitiş Açıklama Yaz Okulu Kayıtları Yaz Okulu 5 hafta (yaz okulu bitiminden sonraki hafta sınav haftasıdır.) Yaz Okulu 7 hafta (yaz okulu bitiminden sonraki hafta sınav haftasıdır.) * Derslerin başlaması ve bitimi süresince sınavlar hariç 14 haftalık (70 iş günü) Eğitim ve Öğretim dönemi içindeki resmi tatil günlerinde ders yapılmayacak olup, bu tarihlere denk gelen günlerdeki ilgili derslerin telafisinin ilgili akademik birimin yönetim kurullarınca belirlenerek yapılacaktır. YAZ OKULU Başlangıç BAHAR YARIYILI (16 Şubat 2026 - 22 Mayıs 2026) Başlangıç GÜZ YARIYILI (22 Eylül 2025 - 02 Ocak 2026) Başlangıç",
+    "content": "25.08.2025 – 29.08.2025: Yatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Merkezi Puan Ek Madde 1) 2.09.2025 – 5.09.2025: Yatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Merkezi Puan Ek Madde 1) Kurumiçi Yatay Geçiş Başvuruları (Not Ortalaması, Ön lisans-Lisans) Kurumlararası Yatay Geçiş Başvuruları (Not Ortalaması, Ön lisans) Merkezi Puan İle Ek-Madde-1 Yatay Geçiş Başvuruları (Ön lisans-Lisans) 4.02.2026 – 5.02.2026: Not Ortalaması Kurumlararası, Kurumiçi ve Merkezi Puan Ek Madde 1 Yatay Geçiş Başvurularının Değerlendirilmesi Yatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Not Ortalaması Kurum İçi ve Kurum Dışı ile Merkezi Puan Ek Madde 1) 9.02.2026 – 10.02.2026: Yatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Not Ortalaması Kurum içi, Kurumlararası ile Merkezi Puan Ek Madde 1) 12.02.2026 – 13.02.2026: Yatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Not Ortalaması Kurum içi, Kurumlararası ile Merkezi Puan Ek Madde 1)",
     "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
     "kategori": "akademik_takvim",
     "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:24",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "9e86d15385cd72be975710c55e879b66",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "d6dcbb46aab1c618d6f5937e082019aa",
     "source_hash": "132ca36bea79c2af406bb345f1b4abbb"
   },
   {
-    "content": "Düzce Üniversitesi Konuralp Yerleşkesi 81620 DÜZCE - TÜRKİYE TEL: +90 (380) 542 14 37 | +90 (380) 542 12 08 | +90 (380) 542 11 30 | +90 (380) 541 30 12 | lisansustu@duzce.edu.tr LISANSUSTU.DUZCE.EDU.TR 2025-2026 EĞİTİM-ÖĞRETİM YILI LİSANSÜSTÜ AKADEMİK TAKVİMİ GÜZ YARIYILI Başlangıç Bitiş Açıklama 11.08.2025 18.08.2025 Yatay Geçiş Başvuruları 11.08.2025 18.08.2025 Yabancı Uyruklu Öğrenci Başvuruları 11.08.2025 18.08.2025 Lisansüstü Programlara Başvurular 11.08.2025 18.08.2025 Eser Dosyası Gönderimi- 1.Aşama (Güzel Sanatlar Adayları İçin) 1. Aşama Sonuçlarının İlanı (Güzel Sanatlar Adayları İçin) Lisansüstü Öğretimi Bilim Sınavı 25.08.2025 27.08.2025 Lisansüstü Öğretimi Bilim Sınavı (Güzel Sanatlar Adayları İçin) Kayıt Hakkı Kazananların Açıklanması Kayıt Hakkı Kazananların Açıklanması (Güzel Sanatlar Adayları İçin) 25.08.2025 01.09.2025 Lisansüstü Programlara Kabul Edilen Asıl Aday Kesin Kayıtları 27.08.2025 01.09.2025 Lisansüstü Programlara Kabul Edilen Asıl Aday Kesin Kayıtları (Güzel Sanatlar Adayları İçin) 15.09.2025 21.09.2025 Ders Kayıtları-Danışman Onayları DERSLERİN BAŞLAMASI 22.09.2025 26.09.2025 Ders Ekleme / Silme / Mazeretli Ders Kaydı DERSLERİN SONA ERMESİ",
+    "content": "Yatay Geçiş Başvurusu Sonucu Kayıt Olan Öğrencilerin İntibak Kararlarının Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Not Ortalaması Kurum İçi ve Kurum Dışı ile Merkezi Puan Ek Madde 1) Bitiş Açıklama 25.08.2025 – 5.09.2025: Çift Anadal ve Yandal Başvuruları Çift Anadal ve Yandal Başvuruları Sonuçların İlanı 11.09.2025 – 16.09.2025: Çift Anadal ve Yandal Kaydı 2.02.2026 – 9.02.2026: Çift Anadal ve Yandal Başvuruları Çift Anadal ve Yandal Başvuruları Sonuçların İlanı 13.02.2026 – 17.02.2026: Çift Anadal ve Yandal Kaydı Bitiş Açıklama 28.07.2025 – 26.08.2025: Özel Öğrenci Başvuruları Özel Öğrenci (Giden) Senato Kararı alınmak üzere Birim Yönetim Kurulu Kararının Öğrenci İşleri Daire Başkanlığına gönderilmesi için son gün 19.01.2026 – 30.01.2026: Özel Öğrenci Başvuruları Özel Öğrenci (Giden) Senato Kararı alınmak üzere Birim Yönetim Kurulu Kararının Öğrenci İşleri Daire Başkanlığına gönderilmesi için son gün Bitiş Açıklama 2.02.2026 – 4.02.2026: Tek/Çift Ders Sınavları (Güz) Başvuruları 9.02.2026 – 10.02.2026: Tek/Çift Ders Sınavları (Güz) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün 30.06.2026 – 2.07.2026: Tek/Çift Ders Sınavları (Bahar) Başvuruları",
+    "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
+    "kategori": "akademik_takvim",
+    "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "icerik_tipi": "pdf",
+    "cekim_tarihi": "2026-12-24 20:31:24",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "4825e73f033d7d59dd497ee8ddc748bd",
+    "source_hash": "132ca36bea79c2af406bb345f1b4abbb"
+  },
+  {
+    "content": "7.07.2026 – 8.07.2026: Tek/Çift Ders Sınavları (Bahar) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün 7.09.2026 – 9.09.2026: Tek/Çift Ders Sınavları (Yaz Okulu ve Staj sonu) Başvuruları 14.09.2026 – 15.09.2026: Tek/Çift Ders Sınavları (Yaz Okulu ve Staj sonu) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün 9.02.2026 – 12.02.2026: Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Güz) Başvuruları 16.02.2026 – 18.02.2026: Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Güz) 18.02.2026 – 20.02.2026: Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Güz) Başvuruları 24.02.2026 – 26.02.2026: Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Güz) 7.09.2026 – 9.09.2026: Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Bahar) Başvuruları 14.09.2026 – 18.09.2026: Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Bahar) 21.09.2026 – 23.09.2026: Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Bahar) Başvuruları 28.09.2026 – 1.10.2026: Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Bahar) T.C. 2025-2026 EĞİTİM-ÖĞRETİM YILI AKADEMİK TAKVİMİ",
+    "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
+    "kategori": "akademik_takvim",
+    "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "icerik_tipi": "pdf",
+    "cekim_tarihi": "2026-12-24 20:31:24",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "ed1629f34359bfb20478da19114f8097",
+    "source_hash": "132ca36bea79c2af406bb345f1b4abbb"
+  },
+  {
+    "content": "( Lisansüstü Eğitim Enstitüsü, Tıp Fakültesi, İlahiyat Fakültesi/Yabancı Diller Yüksekokulu Hazırlık Hariç ) YATAY GEÇİŞ BAŞVURU, DEĞERLENDİRME VE KAYIT Başlangıç 22.08.2025 16.02.2026 6.02.2026 1.08.2025 19.01.2026 3.02.2026 TEK/ÇİFT SINAVLARI, AZAMİ VE EK SÜRE SONU SINAVLARI BAŞVURU VE SINAV TAKVİMİ Başlangıç Başlangıç 11.02.2026 – 10.07.2026: BAHAR YAZ GÜZ BAHAR 18.09.2026: GÜZ DÖNEMİ YATAY GEÇİŞ BAHAR DÖNEMİ YATAY GEÇİŞ GÜZ BAHAR GÜZ ÇİFT ANADAL VE YANDAL PROGRAMLARINA BAŞVURU, DEĞERLENDİRME VE KAYIT ÖZEL ÖĞRENCİ BAŞVURU VE DEĞERLENDİRME GÜZ ÇİFT ANADAL YANDAL 10.09.2025 – 9.09.2025: Başlangıç 11.02.2026: BAHAR ÇİFT ANADAL YANDAL 12.02.2026: Bitiş Açıklama 19.09.2025: Güz Yarıyılı Ders Kayıtları 21.09.2025: Danışman Onayları GÜZ YARIYILI DERSLERİN BAŞLAMASI 24.09.2025: Ders Ekleme / Silme 26.09.2025: Mazeretli Ders Kaydı GÜZ YARIYILI DERSLERİN SONA ERMESİ 16.01.2026: Dönem Sonu Sınavları 20.01.2026: Dönem Sonu Notlarının İnternet Üzerinden Girilmesi 30.01.2026: Bütünleme Sınavları 2.02.2026: Bütünleme Sınavları Notlarının İnternet Üzerinden Girilmesi Bitiş Açıklama 13.02.2026: Bahar Yarıyılı Ders Kayıtları 15.02.2026: Danışman Onayları BAHAR YARIYILI DERSLERİN BAŞLAMASI",
+    "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
+    "kategori": "akademik_takvim",
+    "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "icerik_tipi": "pdf",
+    "cekim_tarihi": "2026-12-24 20:31:24",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "ed3e88df4c191b01984154a4a14add5a",
+    "source_hash": "132ca36bea79c2af406bb345f1b4abbb"
+  },
+  {
+    "content": "18.02.2026: Ders Ekleme / Silme 20.02.2026: Mazeretli Ders Kaydı BAHAR YARIYILI DERSLERİN SONA ERMESİ 12.06.2026: Dönem Sonu Sınavları 15.06.2026: Dönem Sonu Notlarının İnternet Üzerinden Girilmesi 26.06.2026: Bütünleme Sınavları 29.06.2026: Bütünleme Sınavları Notlarının İnternet Üzerinden Girilmesi MEZUNİYET TÖRENİ (Tören Takvimi Ayrıca İlan Eilecektir.) Bitiş Açıklama 10.07.2026: Yaz Okulu Kayıtları 14.08.2026: Yaz Okulu 5 hafta (yaz okulu bitiminden sonraki hafta sınav haftasıdır.) 28.08.2026: Yaz Okulu 7 hafta (yaz okulu bitiminden sonraki hafta sınav haftasıdır.) * Derslerin başlaması ve bitimi süresince sınavlar hariç 14 haftalık (70 iş günü) Eğitim ve Öğretim dönemi içindeki resmi tatil günlerinde ders yapılmayacak olup, bu tarihlere denk gelen günlerdeki ilgili derslerin telafisinin ilgili akademik birimin yönetim kurullarınca belirlenerek yapılacaktır. 13.07.2026 13.07.2026 22.06.2026 YAZ OKULU Başlangıç 6.07.2026 22.06.2026 16.02.2026 4.02.2026 4.02.2026 16.02.2026 BAHAR YARIYILI (16 Şubat 2026 - 22 Mayıs 2026) Başlangıç 16.02.2026 26.01.2026 2.01.2026 5.01.2026 6.01.2026 27.01.2026 22.05.2026 1.06.2026 1.06.2026 22.09.2025 10.09.2025",
+    "source_url": "https://content.duzce.edu.tr/file/a44682bb-4437-4908-aaf0-c6020e1fc991",
+    "kategori": "akademik_takvim",
+    "source_title": "2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "icerik_tipi": "pdf",
+    "cekim_tarihi": "2026-12-24 20:31:24",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "1293abb6652d0f447136897be4cf33a9",
+    "source_hash": "132ca36bea79c2af406bb345f1b4abbb"
+  },
+  {
+    "content": "Düzce Üniversitesi Konuralp Yerleşkesi 81620 DÜZCE - TÜRKİYE TEL: +90 (380) 542 14 37 | +90 (380) 542 12 08 | +90 (380) 542 11 30 | +90 (380) 541 30 12 | lisansustu@duzce.edu.tr LISANSUSTU.DUZCE.EDU.TR 2025-2026 EĞİTİM-ÖĞRETİM YILI LİSANSÜSTÜ AKADEMİK TAKVİMİ GÜZ YARIYILI Başlangıç Bitiş Açıklama 11.08.2025 18.08.2025 Yatay Geçiş Başvuruları 11.08.2025 18.08.2025 Yabancı Uyruklu Öğrenci Başvuruları 11.08.2025 18.08.2025 Lisansüstü Programlara Başvurular 11.08.2025 18.08.2025 Eser Dosyası Gönderimi- 1.Aşama (Güzel Sanatlar Adayları İçin) 21.08.2025: 1. Aşama Sonuçlarının İlanı (Güzel Sanatlar Adayları İçin) 21.08.2025: Lisansüstü Öğretimi Bilim Sınavı 25.08.2025 27.08.2025 Lisansüstü Öğretimi Bilim Sınavı (Güzel Sanatlar Adayları İçin) 25.08.2025: Kayıt Hakkı Kazananların Açıklanması 27.08.2025: Kayıt Hakkı Kazananların Açıklanması (Güzel Sanatlar Adayları İçin) 25.08.2025 01.09.2025 Lisansüstü Programlara Kabul Edilen Asıl Aday Kesin Kayıtları 27.08.2025 01.09.2025 Lisansüstü Programlara Kabul Edilen Asıl Aday Kesin Kayıtları (Güzel Sanatlar Adayları İçin) 15.09.2025 21.09.2025 Ders Kayıtları-Danışman Onayları 22.09.2025: DERSLERİN BAŞLAMASI",
     "source_url": "https://content.duzce.edu.tr/file/8c0c9acc-09db-4c71-bfac-8aeec6768d6d",
     "kategori": "akademik_takvim",
     "source_title": "2025-2026 Eğitim-Öğretim Yılı Lisansüstü Akademik Takvimi",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:29",
     "chunk_tipi": "paragraf",
-    "chunk_id": "67b064ae6e6e4755fec36462a3ec0f9e",
+    "chunk_id": "f47475feb7032d1a354fb805f040bfa5",
     "source_hash": "767a6cbd8a3ffa1b25b210a3204a40bb"
   },
   {
-    "content": "05.01.2026 16.01.2026 Dönem Sonu Sınavları Danışman Atamalarının Enstitüye Gönderimi Son Tarih Yüksek Lisans Tez Konularının Enstitüye Gönderimi Son Tarih Azami Eğitim Süreleri Sona Erecek Lisansüstü Öğrenciler İçin Son Tez Savunma Tarihi BAHAR YARIYILI Başlangıç Bitiş Açıklama 19.01.2026 26.01.2026 Yatay Geçiş Başvuruları 19.01.2026 26.01.2026 Yabancı Uyruklu Öğrenci Başvuruları 19.01.2026 26.01.2026 Lisansüstü Programlara Başvurular 19.01.2026 26.01.2026 Eser Dosyası Gönderimi- 1.Aşama (Güzel Sanatlar Adayları İçin) 1. Aşama Sonuçlarının İlanı (Güzel Sanatlar Adayları İçin) Lisansüstü Öğretimi Bilim Sınavı 02.02.2026 04.02.2026 Lisansüstü Öğretimi Bilim Sınavı (Güzel Sanatlar Adayları İçin) Kayıt Hakkı Kazananların Açıklanması 02.02.2026 09.02.2026 Lisansüstü Programlara Kabul Edilen Asıl Aday Kesin Kayıtları 09.02.2026 15.02.2026 Ders Kayıtları-Danışman Onayları DERSLERİN BAŞLAMASI 16.02.2026 20.02.2026 Ders Ekleme / Silme / Mazeretli Ders Kaydı DERSLERİN SONA ERMESİ 01.06.2026 12.06.2026 Dönem Sonu Sınavları Danışman Atamalarının Enstitüye Gönderimi Son Tarih Yüksek Lisans Tez Konularının Enstitüye Gönderimi Son Tarih",
+    "content": "22.09.2025 26.09.2025 Ders Ekleme / Silme / Mazeretli Ders Kaydı 02.01.2026: DERSLERİN SONA ERMESİ 05.01.2026 16.01.2026 Dönem Sonu Sınavları 02.01.2026: Danışman Atamalarının Enstitüye Gönderimi Son Tarih 02.01.2026: Yüksek Lisans Tez Konularının Enstitüye Gönderimi Son Tarih 16.01.2026: Azami Eğitim Süreleri Sona Erecek Lisansüstü Öğrenciler İçin Son Tez Savunma Tarihi BAHAR YARIYILI Başlangıç Bitiş Açıklama 19.01.2026 26.01.2026 Yatay Geçiş Başvuruları 19.01.2026 26.01.2026 Yabancı Uyruklu Öğrenci Başvuruları 19.01.2026 26.01.2026 Lisansüstü Programlara Başvurular 19.01.2026 26.01.2026 Eser Dosyası Gönderimi- 1.Aşama (Güzel Sanatlar Adayları İçin) 29.01.2026: 1. Aşama Sonuçlarının İlanı (Güzel Sanatlar Adayları İçin) 29.01.2026: Lisansüstü Öğretimi Bilim Sınavı 02.02.2026 04.02.2026 Lisansüstü Öğretimi Bilim Sınavı (Güzel Sanatlar Adayları İçin) 02.02.2026: Kayıt Hakkı Kazananların Açıklanması 02.02.2026 09.02.2026 Lisansüstü Programlara Kabul Edilen Asıl Aday Kesin Kayıtları 09.02.2026 15.02.2026 Ders Kayıtları-Danışman Onayları 16.02.2026: DERSLERİN BAŞLAMASI 16.02.2026 20.02.2026 Ders Ekleme / Silme / Mazeretli Ders Kaydı 22.05.2026: DERSLERİN SONA ERMESİ",
     "source_url": "https://content.duzce.edu.tr/file/8c0c9acc-09db-4c71-bfac-8aeec6768d6d",
     "kategori": "akademik_takvim",
     "source_title": "2025-2026 Eğitim-Öğretim Yılı Lisansüstü Akademik Takvimi",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:29",
     "chunk_tipi": "paragraf",
-    "chunk_id": "db0c66d72924e4d2c2d14c6366dcd646",
+    "chunk_id": "ac7146301d7af614192163b0698e4917",
     "source_hash": "767a6cbd8a3ffa1b25b210a3204a40bb"
   },
   {
-    "content": "Azami Eğitim Süreleri Sona Erecek Lisansüstü Öğrenciler İçin Son Tez Savunma Tarihi * Derslerin başlaması ve bitimi süresince sınavlar hariç 14 haftalık (70 iş günü) Eğitim ve Öğretim dönemi içindeki resmi tatil günlerinde ders yapılmayacak olup, bu tarihlere denk gelen günlerdeki ilgili derslerin telafisi Enstitü Yönetim Kurulu tarafından belirlenerek yapılacaktır.",
+    "content": "01.06.2026 12.06.2026 Dönem Sonu Sınavları 22.05.2026: Danışman Atamalarının Enstitüye Gönderimi Son Tarih 22.05.2026: Yüksek Lisans Tez Konularının Enstitüye Gönderimi Son Tarih 12.06.2026: Azami Eğitim Süreleri Sona Erecek Lisansüstü Öğrenciler İçin Son Tez Savunma Tarihi * Derslerin başlaması ve bitimi süresince sınavlar hariç 14 haftalık (70 iş günü) Eğitim ve Öğretim dönemi içindeki resmi tatil günlerinde ders yapılmayacak olup, bu tarihlere denk gelen günlerdeki ilgili derslerin telafisi Enstitü Yönetim Kurulu tarafından belirlenerek yapılacaktır.",
     "source_url": "https://content.duzce.edu.tr/file/8c0c9acc-09db-4c71-bfac-8aeec6768d6d",
     "kategori": "akademik_takvim",
     "source_title": "2025-2026 Eğitim-Öğretim Yılı Lisansüstü Akademik Takvimi",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:29",
     "chunk_tipi": "paragraf",
-    "chunk_id": "32b5560f90ad1ec459e2238c4f989922",
+    "chunk_id": "c655f94c19d768def2fafa22a36c8c49",
     "source_hash": "767a6cbd8a3ffa1b25b210a3204a40bb"
   },
   {
@@ -5480,51 +5434,80 @@
     "source_hash": "bc2300d7660d04966d67c1d0f47d2c5f"
   },
   {
-    "content": "Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Güz) Başvuruları Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Güz) Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Bahar) Başvuruları Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Bahar) Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Bahar) Başvuruları Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Bahar) T.C. 2026-2027 EĞİTİM-ÖĞRETİM YILI AKADEMİK TAKVİMİ ( Lisansüstü Eğitim Enstitüsü, Tıp Fakültesi, İlahiyat Fakültesi/Yabancı Diller Yüksekokulu Hazırlık Hariç ) YATAY GEÇİŞ BAŞVURU, DEĞERLENDİRME VE KAYIT Başlangıç TEK/ÇİFT SINAVLARI, AZAMİ VE EK SÜRE SONU SINAVLARI BAŞVURU VE SINAV TAKVİMİ Başlangıç Başlangıç BAHAR YAZ GÜZ BAHAR GÜZ DÖNEMİ YATAY GEÇİŞ BAHAR DÖNEMİ YATAY GEÇİŞ GÜZ BAHAR GÜZ ÇİFT ANADAL VE YANDAL PROGRAMLARINA BAŞVURU, DEĞERLENDİRME VE KAYIT ÖZEL ÖĞRENCİ BAŞVURU VE DEĞERLENDİRME Başlangıç GÜZ ÇİFT ANADAL YANDAL BAHAR ÇİFT ANADAL YANDAL Bitiş Açıklama Güz Yarıyılı Ders Kayıtları Danışman Onayları GÜZ YARIYILI DERSLERİN BAŞLAMASI Ders Ekleme / Silme Mazeretli Ders Kaydı",
+    "content": "Bitiş Açıklama 9.07.2026 – 21.07.2026: Kurumlararası ve Kurumiçi Yatay Geçiş Başvuruları (Not Ortalaması, Ön lisans-Lisans) 22.07.2026 – 30.07.2026: Kurumlararası ve Kurumiçi Yatay Geçiş Başvurularının Değerlendirilmesi (Not Ortalaması, Ön lisans-Lisans) Yatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Not Ortalaması, Ön lisans-Lisans) 3.08.2026 – 7.08.2026: Yatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Not Ortalaması, Ön lisans-Lisans) 10.08.2026 – 14.08.2026: Yatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Not Ortalaması, Ön lisans-Lisans) 1.08.2026 – 15.08.2026: Merkezi Puan İle Ek Madde-1 Yatay Geçiş Başvuruları (Ön lisans-Lisans) 17.08.2026 – 20.08.2026: Merkezi Puan İle Ek Madde-1 Yatay Geçiş Başvurularının Değerlendirilmesi (Ön lisans-Lisans) Yatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Merkezi Puan Ek Madde 1)",
     "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
     "kategori": "akademik_takvim",
     "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:33",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "81e6024b062212b441d1eb20d8e3eb8b",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "37f96045036c4bc6d2ccdbf8f59a0087",
     "source_hash": "1c32f78132912dcf56a8c4a7e2e5e8ee"
   },
   {
-    "content": "Ara Sınavlar (Vize Haftası, Haftasonu dahil edilebilir, Üniversite Geneli Seçmeli Dersler Sınavı 13.11.2026 öğleden sonra) GÜZ YARIYILI DERSLERİN SONA ERMESİ Dönem Sonu Sınavları (Üniversite Geneli Seçmeli Dersler Sınavı 08.01.2027 öğleden sonra ) Dönem Sonu Notlarının İnternet Üzerinden Girilmesi Bütünleme Sınavları (Üniversite Geneli Seçmeli Dersler Sınavı 22.01.2027 öğleden sonra) Bütünleme Sınavları Notlarının İnternet Üzerinden Girilmesi Bitiş Açıklama Bahar Yarıyılı Ders Kayıtları Danışman Onayları BAHAR YARIYILI DERSLERİN BAŞLAMASI Ders Ekleme / Silme Mazeretli Ders Kaydı Ara Sınavlar (Vize Haftası, Haftasonu dahil edilebilir, Üniversite Geneli Seçmeli Dersler Sınavı 09.04.2027 öğleden sonra) BAHAR YARIYILI DERSLERİN SONA ERMESİ Dönem Sonu Sınavları (Üniversite Geneli Seçmeli Dersler Sınavı 11.06.2027 öğleden sonra ) Dönem Sonu Notlarının İnternet Üzerinden Girilmesi Bütünleme Sınavları (Üniversite Geneli Seçmeli Dersler Sınavı 30.06.2027 öğleden sonra) Bütünleme Sınavları Notlarının İnternet Üzerinden Girilmesi MEZUNİYET TÖRENİ (Tören Takvimi Ayrıca İlan Edilecektir.) Bitiş Açıklama Yaz Okulu Kayıtları Yaz Okulu 5 hafta (yaz okulu bitiminden sonraki hafta sınav haftasıdır.)",
+    "content": "24.08.2026 – 28.08.2026: Yatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Merkezi Puan Ek Madde 1) 1.09.2026 – 4.09.2026: Yatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Merkezi Puan Ek Madde 1) Kurumiçi Yatay Geçiş Başvuruları (Not Ortalaması, Ön lisans-Lisans) Kurumlararası Yatay Geçiş Başvuruları (Not Ortalaması, Ön lisans) Merkezi Puan İle Ek-Madde-1 Yatay Geçiş Başvuruları (Ön lisans-Lisans) 28.01.2027 – 29.01.2027: Not Ortalaması Kurumlararası, Kurumiçi ve Merkezi Puan Ek Madde 1 Yatay Geçiş Başvurularının Değerlendirilmesi Yatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Not Ortalaması Kurum İçi ve Kurum Dışı ile Merkezi Puan Ek Madde 1) 2.02.2027 – 3.02.2027: Yatay Geçiş Hakkı Kazanan Asıl Öğrencilerin Kesin Kayıtları (Not Ortalaması Kurum içi, Kurumlararası ile Merkezi Puan Ek Madde 1) 4.02.2027 – 5.02.2027: Yatay Geçiş Hakkı Kazanan Yedek Öğrencilerin Kesin Kayıtları (Not Ortalaması Kurum içi, Kurumlararası ile Merkezi Puan Ek Madde 1)",
     "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
     "kategori": "akademik_takvim",
     "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:33",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "a64798dde53c40f459901dbcc204eda2",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "c8e52084bed383950076f75c4926e437",
     "source_hash": "1c32f78132912dcf56a8c4a7e2e5e8ee"
   },
   {
-    "content": "2027-2028 Eğitim-Öğretim Yılı Öngörülen Başlangıç Tarihi (Bilgi Amaçlı Eklenmiştir. ) Telafinin Yapılacağı Tarih 31 Ekim 2026 Cumartesi 01 Kasım 2026 Pazar 02 Ocak 2027 Cumartesi Telafinin Yapılacağı Tarih 24 Mayıs 2027 Pazartesi 25 Mayıs 2027 Salı 26 Mayıs 2027 Çarşamba 27 Mayıs 2027 Perşembe 28 Mayıs 2027 Cuma 24 Nisan 2027 Cumartesi 31 Mayıs 2027 Pazartesi 01 Haziran 2027 Salı 02 Haziran 2027 Çarşamba 03 Haziran 2027 Perşembe 04 Haziran 2027 Cuma Telafinin Yapılacağı Tarih 17 Temmuz 2027 Cumartesi 15 Temmuz 2027 Perşembe Demokrasi ve Milli Birlik Günü 01 Ocak 2027 Cuma Yılbaşı Tatili YAZ OKULU (12 Temmuz-13 Ağustos 2027) Dersin Bulunduğu Tatil Günü GÜZ YARIYILI (21 Eylül 2026 - 02 Ocak 2027) Dersin Bulunduğu Tatil Günü 28 Ekim 2026 Çarşamba Cumhuriyet Bayramı (Yarım Gün) 20 Mayıs 2027 Perşembe Kurban Bayramı Nedeniyle Tatil Olması Halinde 21 Mayıs 2027 Cuma Kurban Bayramı Nedeniyle Tatil Olması Halinde YAZ OKULU Başlangıç BAHAR YARIYILI (08 Şubat 2027 - 04 Haziran 2027) Başlangıç GÜZ YARIYILI (21 Eylül 2026 - 02 Ocak 2027) Başlangıç 19 Mayıs 2027 Çarşamba Kurban Bayramı 4.gün ve Atatürk'ü Anma, Gençlik ve Spor Bayramı 12 Mart 2027 Cuma",
+    "content": "Yatay Geçiş Başvurusu Sonucu Kayıt Olan Öğrencilerin İntibak Kararlarının Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün (Not Ortalaması Kurum İçi ve Kurum Dışı ile Merkezi Puan Ek Madde 1) Bitiş Açıklama 17.08.2026 – 28.08.2026: Çift Anadal ve Yandal Başvuruları Çift Anadal ve Yandal Başvuruları Sonuçların İlanı 7.09.2026 – 11.09.2026: Çift Anadal ve Yandal Kaydı 18.01.2027 – 29.01.2027: Çift Anadal ve Yandal Başvuruları Çift Anadal ve Yandal Başvuruları Sonuçların İlanı 3.02.2027 – 5.02.2027: Çift Anadal ve Yandal Kaydı Bitiş Açıklama 3.08.2026 – 24.08.2026: Özel Öğrenci Başvuruları Özel Öğrenci (Giden) Senato Kararı alınmak üzere Birim Yönetim Kurulu Kararının Öğrenci İşleri Daire Başkanlığına gönderilmesi için son gün 4.01.2027 – 15.01.2027: Özel Öğrenci Başvuruları Özel Öğrenci (Giden) Senato Kararı alınmak üzere Birim Yönetim Kurulu Kararının Öğrenci İşleri Daire Başkanlığına gönderilmesi için son gün Bitiş Açıklama 2.02.2027 – 3.02.2027: Tek/Çift Ders Sınavları (Güz) Başvuruları 4.02.2027 – 5.02.2027: Tek/Çift Ders Sınavları (Güz) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün 6.07.2027 – 9.07.2027: Tek/Çift Ders Sınavları (Bahar) Başvuruları",
     "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
     "kategori": "akademik_takvim",
     "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:33",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "9fbbd0f3dfbf7b2c12e82d2cff55eb80",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "de4a0d0cf63a7247fac763238b375ba6",
     "source_hash": "1c32f78132912dcf56a8c4a7e2e5e8ee"
   },
   {
-    "content": "Ramazan Bayramı Nedeniyle Tatil Olması Halinde 10 Mart 2027 Çarşamba Ramazan Bayramı 2.gün 11 Mart 2027 Perşembe Ramazan Bayramı 3.gün 23 Nisan 2027 Cuma Ulusal Egemenlik ve Çocuk Bayramı 17 Mayıs 2027 Pazartesi Kurban Bayramı 2.gün 18 Mayıs 2027 Salı Kurban Bayramı 3.gün 29 Ekim 2026 Perşembe Cumhuriyet Bayramı BAHAR YARIYILI (15 Şubat 2027 - 04 Haziran 2027) Dersin Bulunduğu Tatil Günü 8 Mart 2027 Pazartesi Ramazan Bayramı Arifesi 09 Mart 2027 Salı Ramazan Bayramı 1.gün 2026-2027 EĞİTİM ÖĞRETİM YILI TELAFİ PROGRAMI Derslerin başlaması ve bitimi süresince sınavlar hariç 14 haftalık (70 iş günü) Eğitim ve Öğretim dönemi içindeki resmi tatil günlerinde ders yapılmayacak olup, bu tarihlere rast gelen günlerdeki derslerin telafisinin aşağıda belirlenen günlerde yüz yüze veya Uzaktan Eğitim Merkezi (UZEM) üzerinden planlanarak yapılması gerekmektedir.",
+    "content": "12.07.2027 – 13.07.2027: Tek/Çift Ders Sınavları (Bahar) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün 31.08.2027 – 1.09.2027: Tek/Çift Ders Sınavları (Yaz Okulu ve Staj sonu) Başvuruları 2.09.2027 – 3.09.2027: Tek/Çift Ders Sınavları (Yaz Okulu ve Staj sonu) Tek/Çift Ders Sınavları Notlarının Bildirilmesi İçin Son Gün 8.02.2027 – 10.02.2027: Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Güz) Başvuruları 15.02.2027 – 17.02.2027: Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Güz) 17.02.2027 – 19.02.2027: Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Güz) Başvuruları 22.02.2027 – 24.02.2027: Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Güz) 31.08.2027 – 2.09.2027: Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Bahar) Başvuruları 6.09.2027 – 9.09.2027: Azami Süre Sonu Sınavları I ve Ek Süre Sonu Sınavları I (Bahar) 13.09.2027 – 15.09.2027: Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Bahar) Başvuruları 20.09.2027 – 22.09.2027: Azami Süre Sonu Sınavları II ve Ek Süre Sonu Sınavları II (Bahar) T.C. 2026-2027 EĞİTİM-ÖĞRETİM YILI AKADEMİK TAKVİMİ",
     "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
     "kategori": "akademik_takvim",
     "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
     "icerik_tipi": "pdf",
     "cekim_tarihi": "2026-12-24 20:31:33",
-    "madde_no": "1",
-    "chunk_tipi": "yonetmelik_maddesi",
-    "chunk_id": "4231ed29fc6586847279abfbca53ce96",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "5d85b37b51e0642c86f1591c97155597",
+    "source_hash": "1c32f78132912dcf56a8c4a7e2e5e8ee"
+  },
+  {
+    "content": "( Lisansüstü Eğitim Enstitüsü, Tıp Fakültesi, İlahiyat Fakültesi/Yabancı Diller Yüksekokulu Hazırlık Hariç ) YATAY GEÇİŞ BAŞVURU, DEĞERLENDİRME VE KAYIT Başlangıç 21.08.2026 10.02.2027 1.02.2027 31.07.2026 14.01.2027 27.01.2027 TEK/ÇİFT SINAVLARI, AZAMİ VE EK SÜRE SONU SINAVLARI BAŞVURU VE SINAV TAKVİMİ Başlangıç Başlangıç 7.02.2027 – 14.07.2027: BAHAR YAZ GÜZ BAHAR 5.09.2027: GÜZ DÖNEMİ YATAY GEÇİŞ BAHAR DÖNEMİ YATAY GEÇİŞ GÜZ BAHAR GÜZ ÇİFT ANADAL VE YANDAL PROGRAMLARINA BAŞVURU, DEĞERLENDİRME VE KAYIT ÖZEL ÖĞRENCİ BAŞVURU VE DEĞERLENDİRME 28.08.2026: Başlangıç 20.01.2027 4.09.2026 2.02.2027 GÜZ ÇİFT ANADAL YANDAL BAHAR ÇİFT ANADAL YANDAL Bitiş Açıklama 18.09.2026: Güz Yarıyılı Ders Kayıtları 20.09.2026: Danışman Onayları GÜZ YARIYILI DERSLERİN BAŞLAMASI 23.09.2026: Ders Ekleme / Silme 25.09.2026: Mazeretli Ders Kaydı 15.11.2026: Ara Sınavlar (Vize Haftası, Haftasonu dahil edilebilir, Üniversite Geneli Seçmeli Dersler Sınavı 13.11.2026 öğleden sonra) GÜZ YARIYILI DERSLERİN SONA ERMESİ 10.01.2027: Dönem Sonu Sınavları (Üniversite Geneli Seçmeli Dersler Sınavı 08.01.2027 öğleden sonra ) 12.01.2027: Dönem Sonu Notlarının İnternet Üzerinden Girilmesi",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "kategori": "akademik_takvim",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "icerik_tipi": "pdf",
+    "cekim_tarihi": "2026-12-24 20:31:33",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "7235db66e5f3e77d90cb6d76ae839ba2",
+    "source_hash": "1c32f78132912dcf56a8c4a7e2e5e8ee"
+  },
+  {
+    "content": "22.01.2027: Bütünleme Sınavları (Üniversite Geneli Seçmeli Dersler Sınavı 22.01.2027 öğleden sonra) 25.01.2027: Bütünleme Sınavları Notlarının İnternet Üzerinden Girilmesi Bitiş Açıklama 5.02.2027: Bahar Yarıyılı Ders Kayıtları 7.02.2027: Danışman Onayları BAHAR YARIYILI DERSLERİN BAŞLAMASI 10.02.2027: Ders Ekleme / Silme 12.02.2027: Mazeretli Ders Kaydı 11.04.2027: Ara Sınavlar (Vize Haftası, Haftasonu dahil edilebilir, Üniversite Geneli Seçmeli Dersler Sınavı 09.04.2027 öğleden sonra) BAHAR YARIYILI DERSLERİN SONA ERMESİ 18.06.2027: Dönem Sonu Sınavları (Üniversite Geneli Seçmeli Dersler Sınavı 11.06.2027 öğleden sonra ) 23.06.2027: Dönem Sonu Notlarının İnternet Üzerinden Girilmesi 2.07.2027: Bütünleme Sınavları (Üniversite Geneli Seçmeli Dersler Sınavı 30.06.2027 öğleden sonra) 5.07.2027: Bütünleme Sınavları Notlarının İnternet Üzerinden Girilmesi MEZUNİYET TÖRENİ (Tören Takvimi Ayrıca İlan Edilecektir.) Bitiş Açıklama 9.07.2027: Yaz Okulu Kayıtları 13.08.2027: Yaz Okulu 5 hafta (yaz okulu bitiminden sonraki hafta sınav haftasıdır.) 2027-2028 Eğitim-Öğretim Yılı Öngörülen Başlangıç Tarihi (Bilgi Amaçlı Eklenmiştir. ) Telafinin Yapılacağı Tarih 31 Ekim 2026 Cumartesi",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "kategori": "akademik_takvim",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "icerik_tipi": "pdf",
+    "cekim_tarihi": "2026-12-24 20:31:33",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "959f112a8ce596d48dee13610d529565",
+    "source_hash": "1c32f78132912dcf56a8c4a7e2e5e8ee"
+  },
+  {
+    "content": "19 Mayıs 2027 Çarşamba Kurban Bayramı 4.gün ve Atatürk'ü Anma, Gençlik ve Spor Bayramı 12 Mart 2027 Cuma Ramazan Bayramı Nedeniyle Tatil Olması Halinde 10 Mart 2027 Çarşamba Ramazan Bayramı 2.gün 11 Mart 2027 Perşembe Ramazan Bayramı 3.gün 23 Nisan 2027 Cuma Ulusal Egemenlik ve Çocuk Bayramı 17 Mayıs 2027 Pazartesi Kurban Bayramı 2.gün 18 Mayıs 2027 Salı Kurban Bayramı 3.gün 29 Ekim 2026 Perşembe Cumhuriyet Bayramı BAHAR YARIYILI (15 Şubat 2027 - 04 Haziran 2027) Dersin Bulunduğu Tatil Günü 8 Mart 2027 Pazartesi Ramazan Bayramı Arifesi 09 Mart 2027 Salı Ramazan Bayramı 1.gün 2026-2027 EĞİTİM ÖĞRETİM YILI TELAFİ PROGRAMI Derslerin başlaması ve bitimi süresince sınavlar hariç 14 haftalık (70 iş günü) Eğitim ve Öğretim dönemi içindeki resmi tatil günlerinde ders yapılmayacak olup, bu tarihlere rast gelen günlerdeki derslerin telafisinin aşağıda belirlenen günlerde yüz yüze veya Uzaktan Eğitim Merkezi (UZEM) üzerinden planlanarak yapılması gerekmektedir.",
+    "source_url": "https://content.duzce.edu.tr/file/c6c1d7b5-d9aa-4a2a-bb93-3b625ba1ddcc",
+    "kategori": "akademik_takvim",
+    "source_title": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
+    "icerik_tipi": "pdf",
+    "cekim_tarihi": "2026-12-24 20:31:33",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "1da5868fef8af69ce1ad648a510700f5",
     "source_hash": "1c32f78132912dcf56a8c4a7e2e5e8ee"
   },
   {
