@@ -79,6 +79,7 @@ from core.intents import (  # noqa: F401
     is_follow_up_query,
     asks_university_wide_staj_rule,
     is_program_specific_query,
+    names_unnamed_unit,
     is_scope_clarification_query,
 )
 from core.sources import (  # noqa: F401
@@ -154,6 +155,10 @@ def choose_vector_backend() -> str:
     if backend in {"light", "chroma"}:
         return backend
     return "light" if light_files_exist() else "chroma"
+
+
+# Bolum secilmemisken tek bir fakultenin belgesinin RRF puani bu katsayiyla carpilir.
+OTHER_UNIT_PENALTY = float(os.getenv("CHATBOT_OTHER_UNIT_PENALTY", "0.75"))
 
 
 class RAGChatbot:
@@ -411,6 +416,12 @@ class RAGChatbot:
                 print(f"Vektor arama hatasi, BM25 ile devam: {exc}")
                 vector_docs = []
             add_ranking([doc.metadata.get("chunk_id") for doc in vector_docs])
+        if not scope and not infer_query_scope(query):
+            # Bolum secilmemis ve soruda birim yok: tek bir fakultenin belgesi geri plana alinir
+            # (elenmez; baska kaynak yoksa yine gelir). Bkz. names_unnamed_unit.
+            for index in scores:
+                if names_unnamed_unit(self.chunks[index], query):
+                    scores[index] *= OTHER_UNIT_PENALTY
         pool_size = max(k, RERANK_POOL) if self.enable_reranker else k
         candidates = [self.chunks[index] for index in sorted(scores, key=scores.get, reverse=True)[:pool_size]]
         if not self.enable_reranker or len(candidates) <= 1:
