@@ -3,7 +3,7 @@ import { createContext, use, useMemo, useSyncExternalStore, type ReactNode } fro
 import type { ChatMessage, ChatState, ChatStore } from "@/chat/store";
 import { useI18n } from "@/i18n";
 import { useProgram } from "@/lib/program";
-import { displayText, linkCitations } from "@/lib/answer";
+import { displayText } from "@/lib/answer";
 
 const ChatContext = createContext<(ChatState & { store: ChatStore }) | null>(null);
 
@@ -17,7 +17,7 @@ export function useChat() {
 function toThreadMessage(message: ChatMessage): ThreadMessageLike {
   const base = { id: message.id, createdAt: new Date(message.createdAt), metadata: { custom: { source: message } } };
   if (message.role === "user") return { ...base, role: "user", content: message.text };
-  const text = linkCitations(displayText(message.text));
+  const text = displayText(message.text);
   return {
     ...base,
     role: "assistant",
