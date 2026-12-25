@@ -748,3 +748,16 @@ def is_follow_up_query(query: str) -> bool:
     ):
         return True
     return False
+
+
+# Ogrencilerin kullandigi ama belgelerde gecmeyen terimler: aramaya belgedeki karsiligi eklenir.
+# Akademik takvimde "add-drop" yok, "Ders Ekleme / Silme" var.
+SEARCH_TERM_EXPANSIONS = {
+    "add drop": "ders ekleme silme",
+}
+
+
+def expand_search_terms(query: str) -> str:
+    normalized = normalize_text(query).replace("-", " ")
+    extra = [value for key, value in SEARCH_TERM_EXPANSIONS.items() if key in normalized]
+    return " ".join([query, *extra]) if extra else query

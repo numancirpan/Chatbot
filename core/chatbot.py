@@ -11,6 +11,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from core import settings
 from core.doc_urls import current_document_url, source_key
+from core.intents import expand_search_terms
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider, strip_code_fence, wait_notice
 
@@ -393,7 +394,7 @@ class RAGChatbot:
         rrf_c = 60  # RRF makalesindeki standart sabit
         scores: Dict[int, float] = {}
         scope = self._selected_scope(query)
-        queries = [query]
+        queries = [expand_search_terms(query)]
         if scope and is_program_specific_query(query) and infer_query_scope(query) != scope:
             queries.append(f"{query} {self._scope_label(scope)}")
 
