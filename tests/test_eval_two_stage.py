@@ -137,3 +137,18 @@ def test_summary_counts_source_hits_over_answered_rows():
     assert summary["source_hit_rate"] == 0.25
     assert summary["answered_with_text"] == 2 and summary["source_hit_rate_answered"] == 0.5
     assert summary["evidence_hit_rate"] == 0.75 and summary["llm_unavailable"] == 1
+
+
+def test_summary_answered_and_verified_rate():
+    # Ikinci hedef: cevaplandi VE ikili dogrulandi. Dogru "bilgiye ulasilamadi" cevabi burada sayilmaz.
+    base = {"grounded": True, "behavior_ok": True, "category": "x", "flags": [], "source_hit": None}
+    rows = [
+        dict(base, answers_question=True, double_verified=True),
+        dict(base, answers_question=False, double_verified=True),
+        dict(base, answers_question=True, double_verified=False),
+        dict(base, answers_question=True, double_verified=True),
+    ]
+    summary = ev.summarize(rows, "bot", "judge", "bilgisayar_muhendisligi")
+    assert summary["answered_verified"] == 2 and summary["answered_verified_rate"] == 0.5
+    assert summary["double_verified_rate"] == 0.75  # mevcut oran degismedi
+    assert summary["program_scope"] == "bilgisayar_muhendisligi"
