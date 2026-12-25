@@ -1,0 +1,169 @@
+// TEK AYAR DOSYASI. Başka bir üniversite bu arayüzü kullanmak isterse yalnızca burayı değiştirir:
+// ad, logo, bölüm, metinler, örnek sorular ve renkler. Bileşenlerin içinde üniversiteye özel
+// hiçbir şey yazmaz. Renkler değişince `npm test` kontrastın WCAG AA'yı karşıladığını denetler.
+
+export type Language = "tr" | "en";
+export type Localized = Record<Language, string>;
+
+/** Bir temanın renkleri. Her biri aynı adla CSS değişkeni olur (ör. userBubble -> --user-bubble). */
+export interface Palette {
+  background: string;
+  foreground: string;
+  mutedForeground: string;
+  sidebar: string;
+  card: string;
+  border: string;
+  primary: string;
+  primaryForeground: string;
+  link: string;
+  userBubble: string;
+  userBubbleForeground: string;
+  tag: string;
+  tagForeground: string;
+  notice: string;
+  noticeForeground: string;
+  noticeBorder: string;
+  destructive: string;
+  destructiveForeground: string;
+  /** Karşılama ekranının renkli alanı ve çizimi. */
+  hero: string;
+  heroForeground: string;
+  heroMuted: string;
+  heroAccent: string;
+  sceneFar: string;
+  sceneMid: string;
+  sceneGround: string;
+  sceneTree: string;
+  sceneRoof: string;
+  sceneWall: string;
+  sceneWindow: string;
+}
+
+export interface SampleQuestion {
+  topic: Localized;
+  question: Localized;
+}
+
+export interface SiteConfig {
+  university: Localized;
+  assistantName: Localized;
+  /** Logo dosyasının adresi (ör. "/logo.svg", dosya web/public içinde). null: yer tutucu gösterilir. */
+  logoUrl: string | null;
+  /** value, sunucuya program_scope olarak gider; boş bırakılırsa bot genel kapsamda cevap verir. */
+  program: { value: string; label: Localized };
+  defaultLanguage: Language;
+  welcome: { title: Localized; body: Localized };
+  sampleQuestions: SampleQuestion[];
+  colors: { light: Palette; dark: Palette };
+}
+
+export const site: SiteConfig = {
+  university: { tr: "Düzce Üniversitesi", en: "Düzce University" },
+  assistantName: { tr: "Bilgi Asistanı", en: "Information Assistant" },
+  logoUrl: null,
+  program: {
+    value: "bilgisayar_muhendisligi",
+    label: { tr: "Bilgisayar Mühendisliği", en: "Computer Engineering" },
+  },
+  defaultLanguage: "tr",
+  welcome: {
+    title: { tr: "Ne öğrenmek istiyorsunuz?", en: "What would you like to know?" },
+    body: {
+      tr: "Yanıtı resmî belgelerden bulur, hangi belgeden aldığımızı gösteririz.",
+      en: "We look for the answer in official documents and show you which one it came from.",
+    },
+  },
+  sampleQuestions: [
+    {
+      topic: { tr: "Staj", en: "Internship" },
+      question: { tr: "Zorunlu staj kaç iş günü?", en: "How many working days is the compulsory internship?" },
+    },
+    {
+      topic: { tr: "Staj", en: "Internship" },
+      question: { tr: "Staj raporunu ne zamana kadar yüklemeliyim?", en: "When do I have to upload the internship report?" },
+    },
+    {
+      topic: { tr: "Yaz okulu", en: "Summer school" },
+      question: { tr: "Yaz okulunda en fazla kaç AKTS alabilirim?", en: "How many ECTS can I take in summer school?" },
+    },
+    {
+      topic: { tr: "Yaz okulu", en: "Summer school" },
+      question: {
+        tr: "Başka üniversiteden yaz okulu dersi alabilir miyim?",
+        en: "Can I take summer school courses at another university?",
+      },
+    },
+    {
+      topic: { tr: "Çift anadal", en: "Double major" },
+      question: { tr: "Çift anadala başvurmak için ortalamam kaç olmalı?", en: "What GPA do I need to apply for a double major?" },
+    },
+    {
+      topic: { tr: "Ders kaydı", en: "Registration" },
+      question: { tr: "Ders kaydında danışman onayı gerekiyor mu?", en: "Do I need my advisor's approval for course registration?" },
+    },
+  ],
+  colors: {
+    light: {
+      background: "#ffffff",
+      foreground: "#10263d",
+      mutedForeground: "#52657a",
+      sidebar: "#f1f5f9",
+      card: "#ffffff",
+      border: "#d5dfe9",
+      primary: "#003368",
+      primaryForeground: "#ffffff",
+      link: "#1463b0",
+      userBubble: "#dfeaf6",
+      userBubbleForeground: "#10263d",
+      tag: "#e2f6f6",
+      tagForeground: "#0b5e63",
+      notice: "#fff4d9",
+      noticeForeground: "#6f4800",
+      noticeBorder: "#e8cf95",
+      destructive: "#b3261e",
+      destructiveForeground: "#ffffff",
+      hero: "#003368",
+      heroForeground: "#ffffff",
+      heroMuted: "#d7e6f4",
+      heroAccent: "#31c9ca",
+      sceneFar: "#0d4a8a",
+      sceneMid: "#1771c7",
+      sceneGround: "#31c9ca",
+      sceneTree: "#0b6b8f",
+      sceneRoof: "#cfe6f5",
+      sceneWall: "#003368",
+      sceneWindow: "#f7c96b",
+    },
+    dark: {
+      background: "#0b1a2b",
+      foreground: "#e9f0f7",
+      mutedForeground: "#a9bccf",
+      sidebar: "#0f2237",
+      card: "#12273d",
+      border: "#274059",
+      primary: "#5ad6d6",
+      primaryForeground: "#062033",
+      link: "#7fd8e0",
+      userBubble: "#1c4068",
+      userBubbleForeground: "#f2f7fc",
+      tag: "#143f49",
+      tagForeground: "#8fe6e6",
+      notice: "#2e2a1a",
+      noticeForeground: "#f3d58c",
+      noticeBorder: "#5c4e23",
+      destructive: "#f2a39c",
+      destructiveForeground: "#3b0a06",
+      hero: "#0f2b4a",
+      heroForeground: "#ffffff",
+      heroMuted: "#cfe0f0",
+      heroAccent: "#5ad6d6",
+      sceneFar: "#143a63",
+      sceneMid: "#1b5590",
+      sceneGround: "#1d7f87",
+      sceneTree: "#0c4a5c",
+      sceneRoof: "#8fb4cf",
+      sceneWall: "#0a1f38",
+      sceneWindow: "#f7c96b",
+    },
+  },
+};

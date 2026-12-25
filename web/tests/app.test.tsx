@@ -1,0 +1,170 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import { App } from "@/App";
+import { groupByAge } from "@/components/History";
+import { site } from "@/config/site";
+import { I18nProvider } from "@/i18n";
+import { ThemeProvider } from "@/lib/theme";
+import { answerEvents, BUSY, event, hanging, mockApi, NO_ANSWER, SOURCE, streamOf } from "./helpers";
+
+const open = () =>
+  render(
+    <ThemeProvider>
+      <I18nProvider>
+        <App />
+      </I18nProvider>
+    </ThemeProvider>,
+  );
+const respond = (cevap: string, kaynaklar: unknown[]) => () => new Response(streamOf(answerEvents(cevap, kaynaklar).join("")));
+const ask = async (text: string) => {
+  await userEvent.type(screen.getByLabelText("Sorunuz"), text);
+  await userEvent.keyboard("{Enter}");
+};
+
+describe("karşılama", () => {
+  it("örnek soruya basınca soru gider, cevap kaynağıyla gelir", async () => {
+    const calls = mockApi();
+    open();
+    const question = site.sampleQuestions[2]!.question.tr;
+    await userEvent.click(screen.getByRole("button", { name: new RegExp(question.replace("?", "\\?")) }));
+    const link = await screen.findByRole("link", { name: /Yaz Okulu Yönergesi/ });
+    expect(link).toHaveAttribute("href", SOURCE.url);
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(calls.find((call) => call.path === "/chat/stream")!.body.query).toBe(question);
+  });
+
+  it("dil düğmesi metinleri ve sunucuya giden dili değiştirir", async () => {
+    const calls = mockApi();
+    open();
+    await userEvent.click(screen.getByRole("button", { name: /İngilizceye geç/ }));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(site.welcome.title.en);
+    expect(document.documentElement.lang).toBe("en");
+    await userEvent.type(screen.getByLabelText("Your question"), "How many ECTS?{Enter}");
+    await screen.findByText("Sources");
+    expect(calls.find((call) => call.path === "/chat/stream")!.body.language).toBe("en");
+  });
+
+  it("tema düğmesi koyu temayı açar ve hatırlar", async () => {
+    mockApi();
+    open();
+    await userEvent.click(screen.getByRole("button", { name: "Koyu temaya geç" }));
+    expect(document.documentElement).toHaveClass("dark");
+    expect(localStorage.getItem("asistan.tema")).toBe("dark");
+  });
+});
+
+describe("cevap durumları", () => {
+  it("tabloyu tablo olarak, kaynak etiketini düğme olarak gösterir", async () => {
+    mockApi(respond("Süreler: [Kaynak 1]\n\n| Ders | Süre |\n|---|---|\n| BM399 | 25 iş günü |", [SOURCE]));
+    open();
+    await ask("Staj kaç gün?");
+    expect(await screen.findByRole("cell", { name: "BM399" })).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("button", { name: "Kaynak 1" }));
+    expect(screen.getByRole("link", { name: /Yaz Okulu Yönergesi/ })).toHaveFocus();
+  });
+
+  it("belgede yanıt yoksa bunu açıkça söyler ve ilgisiz belge listelemez", async () => {
+    mockApi(respond(NO_ANSWER, [SOURCE]));
+    open();
+    await ask("Yemekhane açık mı?");
+    expect(await screen.findByText("Kaynak bulunamadı")).toBeInTheDocument();
+    expect(screen.queryByText("Kaynaklar")).not.toBeInTheDocument();
+  });
+
+  it("selamlaşmada belgeye dayanmadığını belirtir", async () => {
+    mockApi(respond("Merhaba, buradayim.", []));
+    open();
+    await ask("merhaba");
+    expect(await screen.findByText("Bu yanıt bir belgeye dayanmıyor.")).toBeInTheDocument();
+  });
+
+  it("kota dolduysa bunu ayrıca söyler", async () => {
+    mockApi(() => new Response(streamOf(answerEvents(BUSY, [SOURCE], "kota").join(""))));
+    open();
+    await ask("Sınav ne zaman?");
+    expect(await screen.findByText("Kullanım sınırı doldu")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Yaz Okulu Yönergesi/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Yeniden dene" })).toBeInTheDocument();
+  });
+
+  it("model kapalıysa uyarı, belgeler ve yeniden dene gösterir; beğeni istemez", async () => {
+    mockApi(respond(BUSY, [SOURCE]));
+    open();
+    await ask("Sınav ne zaman?");
+    expect(await screen.findByText("Şu anda yanıt yazılamıyor")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Yaz Okulu Yönergesi/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Yeniden dene" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Beğendim" })).not.toBeInTheDocument();
+  });
+
+  it("bağlantı hatasından sonra yeniden dene aynı soruyu gönderir", async () => {
+    let attempts = 0;
+    const chat = () => {
+      if (++attempts === 1) throw new TypeError("Failed to fetch");
+      return respond("Evet. [Kaynak 1]", [SOURCE])();
+    };
+    const calls = mockApi(chat);
+    open();
+    await ask("Kaç AKTS?");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Sunucuya ulaşılamadı");
+    await userEvent.click(screen.getByRole("button", { name: "Yeniden dene" }));
+    expect(await screen.findByText("Kaynaklar")).toBeInTheDocument();
+    expect(calls.filter((call) => call.path === "/chat/stream").map((call) => call.body.query)).toEqual(["Kaç AKTS?", "Kaç AKTS?"]);
+  });
+
+  it("beklerken adımı gösterir, durdur düğmesi keser", async () => {
+    mockApi(hanging([event("status", "x"), event("evidence", ["Yönetmelik A", "Yönetmelik B"])]));
+    open();
+    await ask("Kaç AKTS?");
+    expect(await screen.findByText("2 belge inceleniyor")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Yanıtı durdur" }));
+    expect(await screen.findByText("Yanıt durduruldu.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Gönder" })).toBeInTheDocument();
+  });
+
+  it("modelin yazdığı HTML çalışmaz, metin olarak kalır", async () => {
+    mockApi(respond('Bak: <img src=x onerror="alert(1)"> [Kaynak 1]', [{ ...SOURCE, url: "javascript:alert(1)" }]));
+    const { container } = open();
+    await ask("Deneme sorusu");
+    await screen.findByText("Kaynaklar");
+    expect(container.querySelector(".answer img")).toBeNull();
+    expect(container.querySelector('a[href^="javascript"]')).toBeNull();
+  });
+});
+
+describe("geri bildirim ve geçmiş", () => {
+  it("beğenmedim not sorar, gönderince teşekkür eder ve düğmeler kapanır", async () => {
+    const calls = mockApi();
+    open();
+    await ask("Kaç AKTS?");
+    await userEvent.click(await screen.findByRole("button", { name: "Beğenmedim" }));
+    await userEvent.type(screen.getByLabelText(/Ne eksik/), "Tarih yok");
+    await userEvent.click(within(screen.getByLabelText(/Ne eksik/).closest("form")!).getByRole("button", { name: "Gönder" }));
+    expect(await screen.findByText(/geri bildiriminiz kaydedildi/)).toBeInTheDocument();
+    expect(calls.at(-1)!.body).toMatchObject({ rating: "down", note: "Tarih yok" });
+    expect(screen.getByRole("button", { name: "Beğendim" })).toBeDisabled();
+  });
+
+  it("sohbet onaydan sonra silinir", async () => {
+    mockApi();
+    open();
+    await ask("Kaç AKTS?");
+    await screen.findByText("Kaynaklar");
+    await userEvent.click(screen.getByRole("button", { name: "Sohbeti sil: Kaç AKTS?" }));
+    const dialog = await screen.findByRole("alertdialog");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Sil" }));
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(site.welcome.title.tr));
+    expect(screen.queryByText("Kaç AKTS?")).not.toBeInTheDocument();
+  });
+
+  it("sohbetleri tarihe göre gruplar", () => {
+    const now = new Date(2026, 11, 24, 12).getTime();
+    const at = (days: number) => ({ id: String(days), title: "", messages: [], updatedAt: now - days * 86_400_000 });
+    expect(groupByAge([at(0), at(3), at(30)], now).map(([label, items]) => [label, items.length])).toEqual([
+      ["history.today", 1],
+      ["history.week", 1],
+      ["history.older", 1],
+    ]);
+  });
+});

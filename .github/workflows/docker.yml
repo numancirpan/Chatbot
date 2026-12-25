@@ -10,7 +10,7 @@ on:
       - docker-compose.yml
       - docker-compose.prod.yml
       - deploy/**
-      - frontend/**
+      - web/**
       - requirements.txt
       - requirements-api.txt
       - pipeline/build_vectors.py
@@ -63,10 +63,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Ayarlar (sahte LLM, HTTP)
+        env:
+          ADMIN_TEST_PASSWORD: yalniz-ci-icin-deneme
         # HTTPS_PORT: runner'da 443 bazen baska bir surec tarafindan tutuluyor ("address already in use").
         # Test HTTP (80) uzerinden yapilir; 443 yalniz sunucuda gerekir.
         run: |
-          printf 'SITE_ADDRESS=:80\nLLM_PROVIDER=stub\nHTTPS_PORT=8443\n' > .env
+          printf 'SITE_ADDRESS=:80\nLLM_PROVIDER=stub\nHTTPS_PORT=8443\nCHATBOT_ADMIN_PASSWORD=%s\n' "$ADMIN_TEST_PASSWORD" > .env
       - name: Imajlari olustur ve ayaga kaldir
         run: docker compose -f docker-compose.prod.yml up -d --build
       - name: Caddy uzerinden API, akis ve arayuz
@@ -89,6 +91,19 @@ jobs:
           curl -fsS http://localhost/ | grep -q '<div id="root">'
           # Derlenen arayuz API'yi /api yolundan cagirmali (localhost:8000 kalmamali)
           docker compose -f docker-compose.prod.yml exec -T web sh -c "grep -rl 'localhost:8000' /usr/share/nginx/html" && exit 1 || true
+      - name: Yonetim paneli Caddy arkasinda
+        env:
+          ADMIN_TEST_PASSWORD: yalniz-ci-icin-deneme
+        run: |
+          # Sayfa parcasi: #/yonetim acilinca indirilen dosya disaridan alinabiliyor ve saklanabiliyor mu
+          page=$(docker compose -f docker-compose.prod.yml exec -T web sh -c 'ls /usr/share/nginx/html/assets/AdminPage-*.js' | xargs basename | tr -d '\r')
+          curl -fsSI "http://localhost/assets/$page" | grep -i 'cache-control: .*immutable'
+          curl -fsSI http://localhost/ | grep -i 'cache-control: no-cache'
+          # Uclar: sifresiz kapali, sifreyle giris aciliyor
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/api/admin/stats)" = 401
+          token=$(curl -fsS -X POST http://localhost/api/admin/login -H 'Content-Type: application/json' \
+            -d "{\"password\": \"$ADMIN_TEST_PASSWORD\"}" | python3 -c "import json,sys; print(json.load(sys.stdin)['token'])")
+          curl -fsS http://localhost/api/admin/stats -H "Authorization: Bearer $token"
       - name: Bellek kullanimi (Oracle 1 GB sunucu icin olcum)
         run: |
           # Birkac farkli sorudan sonra kalici bellek. Hedef: api <= 450 MB.
@@ -120,7 +135,7 @@ jobs:
       - name: API imaji (arm64)
         run: docker build -t chatbot-api:arm64 .
       - name: Arayuz imaji (arm64)
-        run: docker build --build-arg VITE_API_BASE_URL=/api -t chatbot-web:arm64 frontend
+        run: docker build --build-arg VITE_API_BASE_URL=/api -t chatbot-web:arm64 web
       - name: Mimari kontrolu
         run: |
           docker image inspect chatbot-api:arm64 --format '{{.Architecture}}' | tee arch.txt
