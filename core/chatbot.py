@@ -11,6 +11,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from core import settings
 from core.doc_urls import current_document_url, source_key
+from core.intents import expand_search_terms
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider, strip_code_fence
 
@@ -77,7 +78,6 @@ from core.intents import (  # noqa: F401
     infer_topic,
     is_elliptical_query,
     is_follow_up_query,
-    expand_search_terms,
     is_program_specific_query,
     is_scope_clarification_query,
 )
