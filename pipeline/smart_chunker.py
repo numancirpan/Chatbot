@@ -208,7 +208,35 @@ def slug_title(phrase: str) -> str:
     return text[:1].upper() + text[1:]
 
 
-def trim_to_relevant_start(text: str, url: str) -> str:
+# Kirpilan bas kisimda 100 kelimede bundan az cumle varsa menu sayilir (baglanti listeleri, gezinme).
+NAV_SENTENCE_DENSITY = 2.0
+_SENTENCE_END = re.compile(r"[^.?!]*[a-zçğıöşü]{3,}[.?!](?=\s|$)")
+_LINK_SENTENCE = re.compile(r"t[ıi]klay[ıi]n[ıi]z[.!]?$", re.IGNORECASE)
+
+
+def looks_like_navigation(text: str) -> bool:
+    """Metin menu ya da baglanti listesi gibi mi: cumle yogunlugu cok dusuk.
+
+    "... icin tiklayiniz." satirlari cumle sayilmaz; bunlar baglanti listesidir.
+    """
+    words = len(text.split())
+    if not words:
+        return True
+    sentences = [s for s in _SENTENCE_END.findall(text) if not _LINK_SENTENCE.search(s.strip())]
+    return 100 * len(sentences) / words < NAV_SENTENCE_DENSITY
+
+
+def trim_to_relevant_start(text: str, url: str, content_type: str = "html") -> str:
+    """Web sayfasinin basindaki menuyu atar; yalniz atilacak kisim gercekten menu ise.
+
+    Eskiden bu kesim her belgeye uygulaniyordu: metinde "staj raporu" gibi bir ifade 600.
+    karakterden sonra gecince oncesi siliniyordu. Staj yonergelerinin ilk maddeleri, bolum staj
+    sayfasindaki "25 is gunu" cumlesi ve Staj SSS'nin ilk ~30 sorusu boyle kayboluyordu.
+    Simdi PDF/DOCX gibi belgelere hic uygulanmaz; web sayfasinda da atilacak kisim cumle
+    iceriyorsa (menu degilse) metin oldugu gibi kalir.
+    """
+    if content_type != "html":
+        return text
     normalized_text = normalize_text(text)
     best_index = None
 
@@ -273,8 +301,10 @@ def trim_to_relevant_start(text: str, url: str) -> str:
         return text
 
     approx_ratio = best_index / max(len(normalized_text), 1)
-    raw_start = int(len(text) * approx_ratio)
-    return text[max(0, raw_start - 120):].strip()
+    raw_start = max(0, int(len(text) * approx_ratio) - 120)
+    if not looks_like_navigation(text[:raw_start]):
+        return text
+    return text[raw_start:].strip()
 
 
 _DATE_LINE = re.compile(r"^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*$")
@@ -1109,13 +1139,13 @@ def process_entry(entry: Dict) -> List[Dict]:
     if looks_binary(raw):
         return []  # ikili dosyanin baytlari (eski .doc/.xls, zip) ya da bozuk PDF metni
 
-    cleaned = trim_to_relevant_start(clean_text(raw), url)
+    cleaned = trim_to_relevant_start(clean_text(raw), url, content_type)
     if not cleaned or len(cleaned) < MIN_CHUNK:
         return []
     # Baslik ve kategori ozgun metinden bulunur; takvimde yalniz parcalarin metni satir satir
     # yeniden kurulur (calendar_rows). Yoksa baslik bir takvim satiri olup eski takvim filtresini atlatiyordu.
     calendar = looks_like_academic_calendar(raw)
-    body = trim_to_relevant_start(clean_text(calendar_rows(raw)), url) if calendar else cleaned
+    body = trim_to_relevant_start(clean_text(calendar_rows(raw)), url, content_type) if calendar else cleaned
 
     # Crawler sayfa basligini (h1/title) ya da belgeye giden baglantinin metnini kaydettiyse o
     # kullanilir; yoksa baslik icerikten cikarilir.
