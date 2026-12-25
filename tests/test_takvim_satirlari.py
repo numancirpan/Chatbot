@@ -120,3 +120,23 @@ def test_basligi_tablo_satiri_olan_eski_takvimin_yili_metinden_bulunur():
     assert calendar_year_of("Kurumlararası ve Kurumiçi Yatay Geçiş Başvuruları", raw) == 2023
     assert calendar_year_of("2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi", raw) == 2026
     assert calendar_year_of("Staj Yönergesi", "MADDE 1 - Amaç") is None
+
+
+def test_parca_sonundaki_baslik_sonraki_parcaya_tasinir():
+    from pipeline.smart_chunker import split_sentences
+
+    body = "Birinci kural uzun bir cümledir. " * 20
+    tail = "Fakülte, 5510 sayılı Kanun hükümleri uyarınca staj yapan öğrencilerin sigorta işlemlerini yapar ve primleri öder."
+    text = body + "C. Mühendislik Fakültesinin Sorumlulukları\n1.\n" + tail
+    parts = split_sentences(text, len(body) + 50)
+    last = parts[-1]
+    assert last.startswith("C. Mühendislik Fakültesinin Sorumlulukları 1.")
+    assert "sigorta işlemlerini yapar" in last
+    assert not parts[0].rstrip().endswith("Sorumlulukları 1.")
+
+
+def test_veride_staj_sozlesmesindeki_sigorta_maddesi_oznesiyle_ayni_parcada():
+    chunks = json.loads(Path("data/chunks.json").read_text(encoding="utf-8"))
+    texts = [c["content"] for c in chunks if c["source_title"].startswith("FR22")]
+    hit = [t for t in texts if "öğrencilerin sigorta işlemlerini yapar" in t]
+    assert hit and all("Mühendislik Fakültesinin Sorumlulukları" in t for t in hit)
