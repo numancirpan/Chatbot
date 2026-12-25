@@ -26,10 +26,15 @@ on:
         type: choice
         options: [yok, bilgisayar_muhendisligi]
         default: yok
+      arama:
+        description: "Arama yolu (canli = sunucudaki hafif ONNX arama; eski = 26 Ara oncesi olcumlerdeki chroma yolu)"
+        type: choice
+        options: [canli, eski]
+        default: canli
       reranker:
-        description: "Reranker acik mi (canli ortamla ayni: acik)"
+        description: "Reranker acik mi (canli sunucuda kapali; 25 Ara ve oncesi olcumler acikti)"
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: k2-answers
@@ -84,16 +89,31 @@ jobs:
           SentenceTransformer(EMBEDDING_MODEL_NAME)
           CrossEncoder(RERANKER_MODEL_NAME)
           PY
+      # Eski yol (karsilastirma icin): sentence-transformers + ChromaDB.
       - name: ChromaDB onbellegi
-        if: steps.key.outputs.skip != 'true'
+        if: steps.key.outputs.skip != 'true' && inputs.arama == 'eski'
         id: chroma-cache
         uses: actions/cache@v4
         with:
           path: db/chroma_db
           key: chroma-${{ hashFiles('data/chunks.json', 'pipeline/create_vector_db.py', 'core/retrieval.py', 'core/sources.py') }}
       - name: ChromaDB olustur
-        if: steps.key.outputs.skip != 'true' && steps.chroma-cache.outputs.cache-hit != 'true'
+        if: steps.key.outputs.skip != 'true' && inputs.arama == 'eski' && steps.chroma-cache.outputs.cache-hit != 'true'
         run: python pipeline/create_vector_db.py --rebuild
+
+      # Canli yol: sunucudaki Dockerfile ile ayni adim (ONNX int8 sorgu gommesi + numpy belge vektorleri).
+      - name: Hafif arama onbellegi
+        if: steps.key.outputs.skip != 'true' && inputs.arama == 'canli'
+        id: light-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            models/e5-onnx
+            db/vectors
+          key: light-${{ hashFiles('data/chunks.json', 'pipeline/build_vectors.py', 'core/light_search.py', 'core/sources.py') }}
+      - name: Hafif arama dosyalari
+        if: steps.key.outputs.skip != 'true' && inputs.arama == 'canli' && steps.light-cache.outputs.cache-hit != 'true'
+        run: python pipeline/build_vectors.py
 
       - name: Cevaplari uret (Gemini)
         if: steps.key.outputs.skip != 'true'
@@ -103,6 +123,7 @@ jobs:
           LLM_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CHATBOT_MODEL: ${{ inputs.model }}
           CHATBOT_ENABLE_RERANKER: ${{ inputs.reranker && '1' || '0' }}
+          CHATBOT_VECTOR_BACKEND: ${{ inputs.arama == 'canli' && 'light' || 'chroma' }}
           CHATBOT_LLM_TIMEOUT: "120"
         run: |
           CASES_ARG=""
@@ -123,6 +144,8 @@ jobs:
           flags = collections.Counter(f for r in rows for f in r["flags"])
           secs = [r["answer_seconds"] for r in rows]
           print(f"### Katman {'3' if data['report_name'] != 'answer' else '2'} cevaplari ({data['bot_model']})\n")
+          setup = data.get("search_setup", {})
+          print(f"- Arama yolu: {setup.get('vector_backend', '?')}, reranker {'acik' if setup.get('reranker') else 'kapali'}, bolum: {data.get('program_scope') or 'secilmemis'}")
           print(f"- Soru: {len(rows)}")
           print(f"- Ortalama cevap suresi: {sum(secs)/max(len(secs),1):.1f} sn (en uzun {max(secs, default=0):.1f})")
           print(f"- LLM'e ulasilamayan: {flags.get('llm_unavailable', 0)}")

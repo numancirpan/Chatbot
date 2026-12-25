@@ -280,12 +280,15 @@ def judge_rows(rows: list, judge_model: str) -> list:
     return rows
 
 
-def summarize(rows: list, bot_model: str, judge_model: str, program_scope: str = "") -> dict:
+def summarize(rows: list, bot_model: str, judge_model: str, program_scope: str = "", search_setup: dict | None = None) -> dict:
     total = len(rows)
     summary = {
         "n": total,
         "bot_model": bot_model,
         "program_scope": program_scope,
+        # Cevaplar hangi arama yoluyla uretildi: canlidaki yol "light" + reranker kapali.
+        # Eski dosyalarda bu alan yoktur (bos sozluk): o olcumler chroma yolu + reranker acikti.
+        "search_setup": search_setup or {},
         "judge_model": judge_model,
         "query_rewrite": settings.QUERY_REWRITE,
         "grounded_rate": sum(r["grounded"] for r in rows) / total,
@@ -348,6 +351,7 @@ def main(argv: list | None = None) -> int:
         data = json.loads(Path(args.judge_file).read_text(encoding="utf-8"))
         rows, report_name = data["rows"], data["report_name"]
         program_scope = data.get("program_scope", "")
+        search_setup = data.get("search_setup", {})
         rows = rows[: args.limit or None]
         bot_model = rows[0]["bot_model"] if rows else ""
         print(f"{len(rows)} cevap dosyadan okundu ({args.judge_file}), cevap modeli: {bot_model}")
@@ -361,6 +365,8 @@ def main(argv: list | None = None) -> int:
         if program_scope:
             bot = bot.new_session(program_scope)  # canli arayuzdeki gibi bolum secili
         bot_model = bot.model_name
+        search_setup = {"vector_backend": bot.vector_backend, "reranker": bool(settings.ENABLE_RERANKER)}
+        print(f"Arama yolu: {search_setup['vector_backend']}, reranker {'acik' if search_setup['reranker'] else 'kapali'}")
         if not args.answers_only and bot_model == args.judge_model:
             print("UYARI: hakem ile cevap modeli ayni; bu ikili dogrulama sayilmaz.")
         # Iki asama: once tum cevaplar, sonra tum hakem kararlari. Modeller GPU'ya sigmadigi icin
@@ -370,7 +376,7 @@ def main(argv: list | None = None) -> int:
         if args.answers_only:
             answers = out_dir / f"{report_name}_answers.json"
             answers.write_text(
-                json.dumps({"report_name": report_name, "bot_model": bot_model, "program_scope": program_scope, "rows": rows}, ensure_ascii=False, indent=2),
+                json.dumps({"report_name": report_name, "bot_model": bot_model, "program_scope": program_scope, "search_setup": search_setup, "rows": rows}, ensure_ascii=False, indent=2),
                 encoding="utf-8",
             )
             partial.unlink(missing_ok=True)
@@ -383,7 +389,7 @@ def main(argv: list | None = None) -> int:
 
     out = out_dir / f"{report_name}_eval_latest.json"
     rows = judge_rows(rows, args.judge_model)
-    summary = summarize(rows, bot_model, args.judge_model, program_scope)
+    summary = summarize(rows, bot_model, args.judge_model, program_scope, search_setup)
     out.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     if not args.judge_file:
