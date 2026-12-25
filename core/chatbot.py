@@ -761,11 +761,14 @@ class RAGChatbot:
     #   kesinti       dil modeline ulasilamadi; ilgili kaynaklar yine listelenir
     #   sohbet        selamlama, tesekkur gibi aramasiz cevap
     last_status = "yanit"
+    # "kota" durumunda hangi sinir: "gunluk", "dakikalik", "yerel" ya da "" (core/llm.py quota_kind)
+    last_quota_kind = ""
 
     def generate_response(self, query: str, context: List[Dict], on_event: Optional[EventCallback] = None) -> str:
         self.last_answer_context = []
         self.last_cited_indexes = []
         self.last_status = "yanit"
+        self.last_quota_kind = ""
         if not context:
             return self._with_greeting(self._text("no_answer"))
 
@@ -839,6 +842,7 @@ KANITLAR:
                 raw = get_provider().generate_json(self.model_name, prompt, ANSWER_SCHEMA, options=options)
         except LLMError as exc:
             self.last_status = "kota" if exc.quota else "kesinti"
+            self.last_quota_kind = exc.quota_kind if exc.quota else ""
             # LLM kapaliysa API 500 vermez: kanit secildigi icin ilgili kaynaklar yine gosterilir.
             print(f"UYARI: {exc}")
             return self._with_greeting(self._text("llm_busy" if exc.quota else "llm_unavailable"))

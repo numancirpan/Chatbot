@@ -88,6 +88,31 @@ class RateGate:
 
 
 _RETRY_DELAY = re.compile(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"')
+_QUOTA_ID = re.compile(r'"quotaId"\s*:\s*"([^"]+)"')
+
+
+def _quota_error_text(kind: str) -> str:
+    if kind == "gunluk":
+        return "gunluk kota doldu (HTTP 429)"
+    if kind == "dakikalik":
+        return "dakikalik istek siniri doldu (HTTP 429)"
+    return "kota ya da hiz siniri doldu (HTTP 429)"
+
+
+def quota_kind(body: Any) -> str:
+    """HTTP 429 govdesinden hangi kotanin doldugu: "gunluk", "dakikalik" ya da "" (bilinmiyor).
+
+    Gemini govdede "quotaId" verir (or. GenerateRequestsPerDayPerProjectPerModel-FreeTier).
+    Gunluk kota dolunca beklemek ise yaramaz: ayni gun icinde yeniden denemek yalniz zaman harcar.
+    """
+    text = body if isinstance(body, str) else json.dumps(body, ensure_ascii=False, default=str)
+    ids = " ".join(_QUOTA_ID.findall(text or ""))
+    scope = ids or text or ""
+    if "PerDay" in scope:
+        return "gunluk"
+    if "PerMinute" in scope:
+        return "dakikalik"
+    return ""
 
 
 class LLMError(RuntimeError):
@@ -97,10 +122,11 @@ class LLMError(RuntimeError):
     transient: hata gecici (servis mesgul, baglanti koptu); ilk parcadan once yeniden denenebilir.
     """
 
-    def __init__(self, message: str = "", *, quota: bool = False, transient: bool = False):
+    def __init__(self, message: str = "", *, quota: bool = False, transient: bool = False, quota_kind: str = ""):
         super().__init__(message)
         self.quota = quota
         self.transient = transient
+        self.quota_kind = quota_kind  # "gunluk", "dakikalik", "yerel" (bu surecin kendi siniri) ya da ""
 
 
 class LLMProvider:
@@ -292,6 +318,7 @@ class OpenAICompatibleProvider(LLMProvider):
             raise LLMError(
                 "LLM servisi istegi yapilmadi: dakikalik istek siniri dolu ve bekleme ust siniri asiliyor (HTTP 429 onlemi)",
                 quota=True,
+                quota_kind="yerel",
             )
         if wait > 0:
             _notify_wait(wait)
@@ -320,6 +347,7 @@ class OpenAICompatibleProvider(LLMProvider):
         attempts = max(0, settings.LLM_MAX_RETRIES) + 1
         last_error = "bilinmeyen hata"
         quota = False
+        kind = ""
         status = None
         waited = 0.0
         for attempt in range(attempts):
@@ -339,8 +367,12 @@ class OpenAICompatibleProvider(LLMProvider):
             else:
                 status = getattr(response, "status_code", 200)
                 quota = status == 429
+                kind = quota_kind(getattr(response, "text", "")) if quota else ""
                 if status in self.RETRY_STATUSES:
-                    last_error = "kota ya da hiz siniri doldu (HTTP 429)" if status == 429 else f"sunucu hatasi (HTTP {status})"
+                    last_error = _quota_error_text(kind) if status == 429 else f"sunucu hatasi (HTTP {status})"
+                    if kind == "gunluk":
+                        attempts = attempt + 1  # gunluk kota: ayni gun yeniden denemek bosuna
+                        break
                 else:
                     try:
                         response.raise_for_status()
@@ -368,7 +400,11 @@ class OpenAICompatibleProvider(LLMProvider):
                 _notify_wait(wait)
                 time.sleep(wait)
                 waited += wait
-        raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}", quota=quota)
+        raise LLMError(
+            f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}",
+            quota=quota,
+            quota_kind=kind if quota else "",
+        )
 
     def stream_json(self, model, prompt, schema, *, options=None, timeout=None) -> Iterator[str]:
         """Cevabi yazildikca verir (Server-Sent Events: "data: {...}" satirlari, sonda "data: [DONE]").
@@ -383,6 +419,7 @@ class OpenAICompatibleProvider(LLMProvider):
         attempts = max(0, settings.LLM_MAX_RETRIES) + 1
         last_error = "bilinmeyen hata"
         quota = False
+        kind = ""
         waited = 0.0
         for attempt in range(attempts):
             response = None
@@ -399,8 +436,13 @@ class OpenAICompatibleProvider(LLMProvider):
                 ) as response:
                     status = response.status_code
                     quota = status == 429
+                    kind = quota_kind(response.text) if quota else ""
                     if status in self.RETRY_STATUSES:
-                        last_error = "kota ya da hiz siniri doldu (HTTP 429)" if quota else f"sunucu hatasi (HTTP {status})"
+                        last_error = _quota_error_text(kind) if quota else f"sunucu hatasi (HTTP {status})"
+                        if kind == "gunluk":
+                            raise LLMError(
+                                f"LLM servisi istegi basarisiz ({self.base_url}): {last_error}", quota=True, quota_kind=kind
+                            )
                     elif status == 400:
                         break
                     else:
@@ -419,10 +461,11 @@ class OpenAICompatibleProvider(LLMProvider):
             except LLMError as exc:
                 # Akisin icinde gelen hata (Gemini once 200 verip sonra {"error": ...} gonderebiliyor).
                 # Gecici ise ve ekrana henuz bir sey yazilmadiysa yeniden denenir.
-                if started or not exc.transient:
+                if started or not exc.transient or exc.quota_kind == "gunluk":
                     raise
                 last_error = str(exc)
                 quota = exc.quota
+                kind = exc.quota_kind
             except ValueError as exc:
                 # Ilk parcadan once bozuk akis satiri: baglanti yarim veri getirmis; yeniden denenir.
                 if started:
@@ -435,13 +478,19 @@ class OpenAICompatibleProvider(LLMProvider):
                 wait = self._wait_seconds(attempt, response, status)
                 if waited + wait > settings.LLM_MAX_WAIT_SECONDS:
                     raise LLMError(
-                        f"LLM servisi istegi basarisiz ({self.base_url}), {attempt + 1} deneme: {last_error}", quota=quota
+                        f"LLM servisi istegi basarisiz ({self.base_url}), {attempt + 1} deneme: {last_error}",
+                        quota=quota,
+                        quota_kind=kind if quota else "",
                     )
                 _notify_wait(wait)
                 time.sleep(wait)
                 waited += wait
         else:
-            raise LLMError(f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}", quota=quota)
+            raise LLMError(
+                f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}",
+                quota=quota,
+                quota_kind=kind if quota else "",
+            )
         yield self.generate_json(model, prompt, schema, options=options, timeout=timeout)
 
     def _stream_pieces(self, response) -> Iterator[str]:
@@ -466,6 +515,7 @@ class OpenAICompatibleProvider(LLMProvider):
                     f"LLM servisi akis hatasi: {error}",
                     quota=code == 429,
                     transient=code in self.RETRY_STATUSES or state in self.TRANSIENT_ERROR_STATUSES,
+                    quota_kind=quota_kind(error) if code == 429 else "",
                 )
             for choice in event.get("choices") or []:
                 piece = (choice.get("delta") or {}).get("content")

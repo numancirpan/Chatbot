@@ -18,6 +18,7 @@ Iki asamanin sonucu tek komutluk kosuyla ayni rapor bicimindedir.
 """
 import argparse
 import contextlib
+from collections import Counter
 import io
 import json
 import os
@@ -223,20 +224,49 @@ def ask_case(bot, case: dict) -> dict:
     }
     if warnings:
         row["llm_error"] = warnings[-1][len("UYARI:"):].strip()
+    if getattr(bot, "last_status", "") == "kota":
+        row["quota_kind"] = getattr(bot, "last_quota_kind", "") or "bilinmiyor"
     return row
+
+
+class QuotaExhausted(RuntimeError):
+    """Art arda bircok soru kota hatasi aldi; olcume devam etmek bosuna (ve canli botun kotasini yer)."""
+
+    def __init__(self, count: int, kind: str):
+        self.count = count
+        self.kind = kind
+        label = {"gunluk": "GUNLUK", "dakikalik": "DAKIKALIK", "yerel": "bu surecin dakikalik"}.get(kind, "turu bilinmeyen")
+        advice = (
+            "Gunluk kota ertesi gun (Pasifik saatiyle gece yarisi, Turkiye saatiyle 10:00-11:00) yenilenir."
+            if kind == "gunluk"
+            else "Birkac dakika sonra ayni komutla devam edilebilir."
+        )
+        super().__init__(
+            f"Olcum durduruldu: art arda {count} soru {label} kota hatasi aldi (HTTP 429). "
+            f"Bu olcum gecersiz; cevaplanan sorular kayit dosyasinda duruyor. {advice}"
+        )
+
+
+def _is_quota_failure(row: dict) -> bool:
+    return "llm_unavailable" in row.get("flags", []) and bool(row.get("quota_kind"))
 
 
 def _write_partial(partial: Path, rows: list) -> None:
     partial.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
 
 
-def collect_answers(bot, cases: list, partial: Path, pace: float = 0.0, retries: int = 0, retry_wait: float = 60.0) -> list:
+def collect_answers(
+    bot, cases: list, partial: Path, pace: float = 0.0, retries: int = 0, retry_wait: float = 60.0, stop_after_quota: int = 5
+) -> list:
     """Her soruyu sorar, cevabi ve LLM'e verilen kanitlari kaydeder.
 
     Her cevap aninda `partial` dosyasina eklenir; kesilen kosu ayni modelle yeniden baslatilinca
     kaldigi yerden surer. pace: iki soru arasi en az bu kadar saniye (Gemini ucretsiz katmaninin
     dakikalik siniri; 24 Aralik kosusunda 10 soru HTTP 429 ile cevapsiz kaldi). retries: dil
     modeline ulasilamayan sorular, retry_wait saniye beklenip bu kadar tur yeniden sorulur.
+    stop_after_quota: art arda bu kadar soru kota hatasi (HTTP 429) alirsa QuotaExhausted ile durulur
+    (0 = durma). 25 Aralik sekizinci kosu: ilk 5 sorudan sonra 88 soru boyunca ve iki yeniden deneme
+    turunda bosuna istek atilmisti; gunluk kotada beklemek ise yaramaz.
     """
     rows = []
     if partial.exists():
@@ -244,6 +274,7 @@ def collect_answers(bot, cases: list, partial: Path, pace: float = 0.0, retries:
         rows = [r for r in rows if r.get("bot_model") == bot.model_name]
         print(f"{len(rows)} kayitli cevap bulundu, devam ediliyor.")
     done_ids = {r["id"] for r in rows}
+    streak = 0
     for n, case in enumerate(cases, 1):
         if case["id"] in done_ids:
             continue
@@ -251,13 +282,21 @@ def collect_answers(bot, cases: list, partial: Path, pace: float = 0.0, retries:
         rows.append(ask_case(bot, case))
         with partial.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(rows[-1], ensure_ascii=False) + "\n")
-        print(f"[cevap {n}/{len(cases)}] {case['id']} {rows[-1]['answer_seconds']}s", flush=True)
+        kind = rows[-1].get("quota_kind")
+        note = f" KOTA ({kind})" if kind else ""
+        print(f"[cevap {n}/{len(cases)}] {case['id']} {rows[-1]['answer_seconds']}s{note}", flush=True)
+        streak = streak + 1 if _is_quota_failure(rows[-1]) else 0
+        if stop_after_quota and streak >= stop_after_quota:
+            raise QuotaExhausted(streak, kind or "")
         time.sleep(max(0.0, pace - (time.time() - started)))
 
     by_id = {case["id"]: case for case in cases}
     for round_no in range(1, retries + 1):
         failed = [i for i, r in enumerate(rows) if "llm_unavailable" in r["flags"] and r["id"] in by_id]
         if not failed:
+            break
+        if any(rows[i].get("quota_kind") == "gunluk" for i in failed):
+            print("Gunluk kota dolu; yeniden deneme turlari atlandi (ayni gun ise yaramaz).", flush=True)
             break
         print(f"{len(failed)} soruda dil modeline ulasilamadi; {retry_wait:.0f} sn sonra yeniden soruluyor (tur {round_no}/{retries}).", flush=True)
         time.sleep(retry_wait)
@@ -324,6 +363,9 @@ def summarize(rows: list, bot_model: str, judge_model: str, program_scope: str =
     if rows[0].get("evidence_hit_copy") is not None:
         summary["evidence_hit_copy_rate"] = sum(bool(r.get("evidence_hit_copy")) for r in rows) / total
     summary["llm_unavailable"] = sum("llm_unavailable" in r["flags"] for r in rows)
+    quota_kinds = Counter(r["quota_kind"] for r in rows if r.get("quota_kind"))
+    if quota_kinds:
+        summary["quota_kinds"] = dict(quota_kinds)  # kota hatasi alan sorular, sinirin turune gore
     return summary
 
 
@@ -341,6 +383,8 @@ def main(argv: list | None = None) -> int:
                         help="Iki soru arasi en az saniye (Gemini dakikalik siniri icin; Ollama'da 0)")
     parser.add_argument("--retry-unavailable", type=int, default=2, help="Dil modeline ulasilamayan sorulari kac tur yeniden sor")
     parser.add_argument("--retry-wait", type=float, default=60, help="Yeniden sormadan once bekleme (sn)")
+    parser.add_argument("--stop-after-quota", type=int, default=5,
+                        help="Art arda bu kadar soru kota hatasi (HTTP 429) alirsa olcumu durdur (0 = durma)")
     parser.add_argument("--program", default="", help="Sorulari bu bolum seciliyken sor (or. bilgisayar_muhendisligi); "
                         "bos = bolum secilmemis, onceki olcumlerle karsilastirilabilir")
     args = parser.parse_args(argv)
@@ -372,7 +416,18 @@ def main(argv: list | None = None) -> int:
         # Iki asama: once tum cevaplar, sonra tum hakem kararlari. Modeller GPU'ya sigmadigi icin
         # her soruda bot/hakem arasinda gidip gelmek modeli her seferinde yeniden yukler (~4 dk/soru).
         partial = out_dir / f"{report_name}_eval_partial.jsonl"
-        rows = collect_answers(bot, cases, partial, pace=args.pace, retries=args.retry_unavailable, retry_wait=args.retry_wait)
+        try:
+            rows = collect_answers(
+                bot, cases, partial, pace=args.pace, retries=args.retry_unavailable,
+                retry_wait=args.retry_wait, stop_after_quota=args.stop_after_quota,
+            )
+        except QuotaExhausted as exc:
+            print(f"HATA: {exc}", flush=True)
+            step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+            if step_summary:  # GitHub Actions ozet sayfasinda da gorunsun
+                with open(step_summary, "a", encoding="utf-8") as fh:
+                    fh.write(f"### Olcum durduruldu\n\n{exc}\n")
+            return 2
         if args.answers_only:
             answers = out_dir / f"{report_name}_answers.json"
             answers.write_text(
