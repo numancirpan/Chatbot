@@ -22,10 +22,10 @@ on:
         options: [golden, heldout, english]
         default: golden
       program:
-        description: "Bolum secili mi (yok = secilmemis, onceki olcumlerle ayni)"
+        description: "Bolum secili mi (canli arayuz Bilgisayar Muhendisligi secili acilir; yok = 25 Ara ve oncesi olcumlerle ayni)"
         type: choice
-        options: [yok, bilgisayar_muhendisligi]
-        default: yok
+        options: [bilgisayar_muhendisligi, yok]
+        default: bilgisayar_muhendisligi
       arama:
         description: "Arama yolu (canli = sunucudaki hafif ONNX arama; eski = 26 Ara oncesi olcumlerdeki chroma yolu)"
         type: choice
