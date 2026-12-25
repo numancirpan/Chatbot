@@ -105,6 +105,7 @@ from core.prompts import (  # noqa: F401
     build_casual_response,
     extract_cited_indexes,
     looks_english,
+    needs_turkish_search,
     normalize_language,
     extract_final_answer,
 )
@@ -481,7 +482,10 @@ class RAGChatbot:
         return rewritten_query
 
     def _rewrite_for_search(self, query: str) -> str:
-        """Gundelik ya da yazim hatali soruyu aramadan once duzgun Turkceye cevirir (CHATBOT_QUERY_REWRITE=1).
+        """Ingilizce, gundelik ya da yazim hatali soruyu aramadan once duzgun Turkceye cevirir.
+
+        Ingilizce sorularda hep (CHATBOT_TRANSLATE_ENGLISH=0 ile kapanir), Turkce sorularda yalniz
+        CHATBOT_QUERY_REWRITE=1 iken calisir.
 
         LLM'e ulasilamazsa ya da cevap tuhafsa (bos, cok uzun) orijinal soru kullanilir.
         """
@@ -854,12 +858,14 @@ KANITLAR:
             }
 
         search_query = self._build_search_query(query)
-        # Arama, istenirse LLM'in duzelttigi soruyla yapilir; cevap istemi kullanicinin sorusuyla kalir.
-        retrieval_query = search_query
-        if settings.QUERY_REWRITE:
-            retrieval_query = self._build_search_query(self._rewrite_for_search(query))
         if on_event:
             on_event("status", self._text("status_search"))
+        # Belgeler Turkce: Ingilizce soru yalniz arama icin LLM'e Turkceye cevirtilir. QUERY_REWRITE aciksa
+        # Turkce sorular da duzeltilir. Cevap istemi iki durumda da kullanicinin kendi sorusuyla kalir.
+        retrieval_query = search_query
+        translate = settings.TRANSLATE_ENGLISH and needs_turkish_search(query, self.answer_language)
+        if translate or settings.QUERY_REWRITE:
+            retrieval_query = self._build_search_query(self._rewrite_for_search(query))
         results = self.hybrid_search(retrieval_query, k=7)
         answer = self._finalize_answer(self.generate_response(search_query, results, on_event))
         if self.last_status == "yanit" and not self._answer_should_show_sources(answer):

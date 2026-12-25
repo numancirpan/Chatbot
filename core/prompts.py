@@ -90,15 +90,32 @@ def normalize_language(language: Optional[str]) -> str:
     return "en" if str(language or "").strip().lower().startswith("en") else "tr"
 
 
+_TURKISH_LETTERS = re.compile(r"[çğıöşüÇĞİÖŞÜ]")
+
+
+def _english_hints(query: str) -> int:
+    # \w: [a-z] ile bolununce Turkce "için" kelimesi "i" ve "in" diye iki Ingilizce kelime sayilir.
+    words = re.findall(r"\w+", str(query or "").lower())
+    return sum(1 for word in words if word in ENGLISH_HINT_WORDS)
+
+
 def looks_english(query: str) -> bool:
     """Arayuz dili verilmediginde: soru Ingilizce mi? Turkce harf yoksa ve en az iki Ingilizce
     ishlev kelimesi varsa evet ("Is the internship mandatory?"). "staj kac gun" gibi
     Turkce harfsiz Turkce sorular bu kelimeleri tasimaz."""
-    text = str(query or "")
-    if re.search(r"[çğıöşüÇĞİÖŞÜ]", text):
-        return False
-    words = re.findall(r"[a-z]+", text.lower())
-    return sum(1 for word in words if word in ENGLISH_HINT_WORDS) >= 2
+    return not _TURKISH_LETTERS.search(str(query or "")) and _english_hints(query) >= 2
+
+
+def needs_turkish_search(query: str, answer_language: str) -> bool:
+    """Belgeler Turkce: soru aramadan once Turkceye cevrilmeli mi?
+
+    Ingilizce islev kelimeleri varsa evet; "Düzce" gibi Turkce bir ad gecmesi bunu degistirmez.
+    Ingilizce arayuzde Turkce harfsiz kisa sorular da ("summer school ECTS limit") cevrilir.
+    Ingilizce arayuzde Turkce yazilmis soru cevrilmez.
+    """
+    if _english_hints(query) >= 2:
+        return True
+    return answer_language == "en" and not _TURKISH_LETTERS.search(str(query or ""))
 
 
 FALLBACK_PATTERNS = [
@@ -119,6 +136,7 @@ REWRITE_PROMPT = """Bir üniversite öğrenci işleri arama sistemine gelen soru
 
 Kurallar:
 - Yazım hatalarını ve günlük dili düzelt, kısaltmaları aç (ör. "but" -> "bütünleme", "gno" -> "genel not ortalaması").
+- Soru İngilizceyse Türkçeye çevir; terimlerin Türkiye'deki üniversitelerde kullanılan karşılığını yaz (ör. "ECTS" -> "AKTS", "GPA" -> "genel not ortalaması", "double major" -> "çift anadal").
 - Sorunun anlamını değiştirme, cevap yazma, yeni bilgi ekleme.
 - "o", "bu", "peki onu" gibi göndermeleri önceki sorulara bakarak açık yaz.
 - Tek bir Türkçe soru döndür.

@@ -72,6 +72,29 @@ def _write_scope_report(rate, counts):
             )
 
 
+def english_pairs():
+    """Ingilizce set, iki kez: sorunun kendisi (ceviri yokken arama ne buluyor) ve golden'daki Turkce asli.
+
+    Turkce asil, kusursuz cevirinin yerine gecer; LLM gerekmeden cevirinin kazandirabilecegi ust sinir gorulur.
+    """
+    golden = {case["id"]: case for case in load_cases()}
+    english = json.loads((ROOT / "data" / "english_questions.json").read_text(encoding="utf-8"))["cases"]
+    pairs = [(case["turns"][0], golden[case["golden_id"]]) for case in english if case["golden_id"] in golden]
+    return [{"id": g["id"], "source_url": g["source_url"], "query": q, "query_variants": [g["query"]]} for q, g in pairs]
+
+
+def _write_english_report(bot):
+    """Yalniz bilgi; esik yok."""
+    path = os.getenv("RETRIEVAL_REPORT")
+    if path:
+        lines = ["Ingilizce sorular (hit@5):", ""]
+        for label, session in (("bolum secili degil", bot), ("Bilgisayar Muhendisligi secili", bot.new_session("bilgisayar_muhendisligi"))):
+            rate, _, counts = hit_rates(session, english_pairs())
+            lines.append(f"- {label}: Ingilizce metinle {rate['query']:.1%}, Turkce asliyla {rate['variant']:.1%} (n={counts['query']})")
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write("\n".join(lines) + "\n\n")
+
+
 def _write_report(result, minimum):
     """RETRIEVAL_REPORT ortam degiskeni bir dosya gosteriyorsa sonucu oraya ekler.
 
@@ -113,6 +136,7 @@ def _measure():
         if os.getenv("RETRIEVAL_REPORT") and not bot.enable_reranker:
             scoped, _, counts = hit_rates(bot.new_session("bilgisayar_muhendisligi"), load_cases())
             _write_scope_report(scoped, counts)
+            _write_english_report(bot)
     return _cache["result"]
 
 

@@ -121,6 +121,9 @@ ONNX_PREPACKING = _flag("CHATBOT_ONNX_PREPACKING", True)
 # Aramadan once soruyu LLM ile duzgun Turkceye cevirir (gundelik dil, yazim hatasi). Her soruda +1 LLM cagrisi.
 # Varsayilan kapali: Katman 3 olcumunde etkisi gorulunce acilacak.
 QUERY_REWRITE = _flag("CHATBOT_QUERY_REWRITE", False)
+# Belgeler Turkce oldugu icin Ingilizce soru yalniz arama icin LLM'e Turkceye cevirtilir.
+# Yalniz Ingilizce soruda +1 LLM cagrisi; Turkce sorulari etkilemez. Kota darsa 0 yapilabilir.
+TRANSLATE_ENGLISH = _flag("CHATBOT_TRANSLATE_ENGLISH", True)
 
 # --- API ---
 CORS_ORIGINS = _items("CHATBOT_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
