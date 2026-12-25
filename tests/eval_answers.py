@@ -227,17 +227,22 @@ def judge_rows(rows: list, judge_model: str) -> list:
     return rows
 
 
-def summarize(rows: list, bot_model: str, judge_model: str) -> dict:
+def summarize(rows: list, bot_model: str, judge_model: str, program_scope: str = "") -> dict:
     total = len(rows)
     summary = {
         "n": total,
         "bot_model": bot_model,
+        "program_scope": program_scope,
         "judge_model": judge_model,
         "query_rewrite": settings.QUERY_REWRITE,
         "grounded_rate": sum(r["grounded"] for r in rows) / total,
         "answered_rate": sum(r["answers_question"] for r in rows) / total,
         "behavior_ok_rate": sum(r["behavior_ok"] for r in rows) / total,
         "double_verified_rate": sum(r["double_verified"] for r in rows) / total,
+        # Ikinci hedef (25 Ara, Numan): soru gercekten cevaplandi VE cevap ikili dogrulandi (hedef >= %80).
+        # "Bilgiye ulasilamadi" ve bolum sorusu cevaplari burada sayilmaz.
+        "answered_verified": sum(r["answers_question"] and r["double_verified"] for r in rows),
+        "answered_verified_rate": sum(r["answers_question"] and r["double_verified"] for r in rows) / total,
         "clean_rate": sum(not r["flags"] for r in rows) / total,
         "clarification_rate": sum("clarification" in r["flags"] for r in rows) / total,
         "judge_errors": sum("judge_error" in r for r in rows),
@@ -273,6 +278,8 @@ def main(argv: list | None = None) -> int:
                         help="Iki soru arasi en az saniye (Gemini dakikalik siniri icin; Ollama'da 0)")
     parser.add_argument("--retry-unavailable", type=int, default=2, help="Dil modeline ulasilamayan sorulari kac tur yeniden sor")
     parser.add_argument("--retry-wait", type=float, default=60, help="Yeniden sormadan once bekleme (sn)")
+    parser.add_argument("--program", default="", help="Sorulari bu bolum seciliyken sor (or. bilgisayar_muhendisligi); "
+                        "bos = bolum secilmemis, onceki olcumlerle karsilastirilabilir")
     args = parser.parse_args(argv)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -280,6 +287,7 @@ def main(argv: list | None = None) -> int:
     if args.judge_file:
         data = json.loads(Path(args.judge_file).read_text(encoding="utf-8"))
         rows, report_name = data["rows"], data["report_name"]
+        program_scope = data.get("program_scope", "")
         rows = rows[: args.limit or None]
         bot_model = rows[0]["bot_model"] if rows else ""
         print(f"{len(rows)} cevap dosyadan okundu ({args.judge_file}), cevap modeli: {bot_model}")
@@ -288,7 +296,10 @@ def main(argv: list | None = None) -> int:
     else:
         cases, report_name = load_eval_cases(args.cases)
         cases = cases[: args.limit or None]
+        program_scope = args.program
         bot = RAGChatbot()
+        if program_scope:
+            bot = bot.new_session(program_scope)  # canli arayuzdeki gibi bolum secili
         bot_model = bot.model_name
         if not args.answers_only and bot_model == args.judge_model:
             print("UYARI: hakem ile cevap modeli ayni; bu ikili dogrulama sayilmaz.")
@@ -299,7 +310,7 @@ def main(argv: list | None = None) -> int:
         if args.answers_only:
             answers = out_dir / f"{report_name}_answers.json"
             answers.write_text(
-                json.dumps({"report_name": report_name, "bot_model": bot_model, "rows": rows}, ensure_ascii=False, indent=2),
+                json.dumps({"report_name": report_name, "bot_model": bot_model, "program_scope": program_scope, "rows": rows}, ensure_ascii=False, indent=2),
                 encoding="utf-8",
             )
             partial.unlink(missing_ok=True)
@@ -312,7 +323,7 @@ def main(argv: list | None = None) -> int:
 
     out = out_dir / f"{report_name}_eval_latest.json"
     rows = judge_rows(rows, args.judge_model)
-    summary = summarize(rows, bot_model, args.judge_model)
+    summary = summarize(rows, bot_model, args.judge_model, program_scope)
     out.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     if not args.judge_file:

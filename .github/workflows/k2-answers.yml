@@ -21,6 +21,11 @@ on:
         type: choice
         options: [golden, heldout, english]
         default: golden
+      program:
+        description: "Bolum secili mi (yok = secilmemis, onceki olcumlerle ayni)"
+        type: choice
+        options: [yok, bilgisayar_muhendisligi]
+        default: yok
       reranker:
         description: "Reranker acik mi (canli ortamla ayni: acik)"
         type: boolean
@@ -103,7 +108,9 @@ jobs:
           CASES_ARG=""
           if [ "${{ inputs.cases }}" = "heldout" ]; then CASES_ARG="--cases data/heldout_questions.json"; fi
           if [ "${{ inputs.cases }}" = "english" ]; then CASES_ARG="--cases data/english_questions.json"; fi
-          python tests/eval_answers.py --answers-only --limit ${{ inputs.limit }} $CASES_ARG --out-dir k2-out
+          PROGRAM_ARG=""
+          if [ "${{ inputs.program }}" != "yok" ]; then PROGRAM_ARG="--program ${{ inputs.program }}"; fi
+          python tests/eval_answers.py --answers-only --limit ${{ inputs.limit }} $CASES_ARG $PROGRAM_ARG --out-dir k2-out
 
       - name: Ozet
         if: steps.key.outputs.skip != 'true'
