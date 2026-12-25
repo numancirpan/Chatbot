@@ -518,6 +518,22 @@ def belongs_to_other_faculty(chunk: Dict, scope: str, query: str = "") -> bool:
     return not words & set(normalize_text(query).split())
 
 
+def names_unnamed_unit(chunk: Dict, query: str) -> bool:
+    """Belgenin basligi soruda adi gecmeyen bir fakulteyi/yuksekokulu adlandiriyor mu?
+
+    Bolum secilmemisken genel bir soruda ("Saglik raporu devamsizligi siler mi?") "Orman Fakultesi
+    Staj Uygulama Yonergesi" gibi tek bir birimin belgesi ilk siraya cikip cevap o birimin kurali
+    olarak yaziliyordu (K2 25 Ara, devamsizlik_006). Hazirlik (Yabanci Diller) ortak sayilir.
+    """
+    match = _TITLE_UNIT_PATTERN.search(normalize_text(chunk.get("source_title", "")))
+    if not match:
+        return False
+    words = set(match.group(1).split()) - _TITLE_UNIT_FILLERS
+    if not words or words & _SHARED_UNITS:
+        return False
+    return not words & set(normalize_text(query).split())
+
+
 def infer_query_scope(query: str) -> str:
     normalized = normalize_text(query)
     for scope_name, hints in PROGRAM_SCOPE_HINTS.items():
