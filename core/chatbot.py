@@ -166,6 +166,12 @@ OTHER_UNIT_PENALTY = float(os.getenv("CHATBOT_OTHER_UNIT_PENALTY", "0.75"))
 # Lisans disi duzeyin (ön lisans, lisansüstü) ya da ayri programin (formasyon) belgesi; bolum secili olsa da uygulanir.
 OTHER_LEVEL_PENALTY = float(os.getenv("CHATBOT_OTHER_LEVEL_PENALTY", "0.75"))
 
+# Cevap modelinin sicakligi. 0.05 iken ayni kanitla her kosuda farkli cumleler cikiyordu ve K2'de
+# 94 sorunun ~14'u kosudan kosuya gecti/kaldi arasinda yer degistiriyordu (26 Ara, rapor/k2-2026-12-26-2 ve -3).
+# 0 bu oynamayi azaltir ama tamamen kaldirmaz (Gemini 0'da da birebir ayni cevabi garanti etmiyor).
+# Canli bot ve K2 ayni degeri kullanir: K2 canlidaki ayari olcmeye devam eder.
+ANSWER_TEMPERATURE = 0.0
+
 # Dogru madde (core/chatbot.py _promote_matching_madde): ilk kac belgeye bakilir, soru kelimelerinin en az
 # ne kadari madde basliginda gecmeli; yer degistirilen parca, aldigi yerin puaninin kacina iner.
 MADDE_PROMOTE_DOCS = int(os.getenv("CHATBOT_MADDE_PROMOTE_DOCS", "3"))
@@ -925,7 +931,7 @@ KANITLAR:
 Öğrenci Sorusu: {query}"""
 
         options = {
-            "temperature": 0.05,
+            "temperature": ANSWER_TEMPERATURE,
             "num_ctx": settings.ANSWER_NUM_CTX,  # varsayilan 4096; cok turlu sohbette istem kesilmesin
             "repeat_penalty": 1.2,
             "stop": ["Öğrenci Sorusu:", "Resmi Belgeler:"],
