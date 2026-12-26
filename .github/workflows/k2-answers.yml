@@ -35,6 +35,11 @@ on:
         description: "Reranker acik mi (canli sunucuda kapali; 25 Ara ve oncesi olcumler acikti)"
         type: boolean
         default: false
+      parca:
+        description: "Modele giden kanit parcasi (CHATBOT_ANSWER_CHUNKS). Dakikalik token siniri asilirsa 15 ya da 10."
+        type: choice
+        options: ["20", "15", "10", "5"]
+        default: "20"
 
 concurrency:
   group: k2-answers
@@ -125,6 +130,7 @@ jobs:
           CHATBOT_ENABLE_RERANKER: ${{ inputs.reranker && '1' || '0' }}
           CHATBOT_VECTOR_BACKEND: ${{ inputs.arama == 'canli' && 'light' || 'chroma' }}
           CHATBOT_LLM_TIMEOUT: "120"
+          CHATBOT_ANSWER_CHUNKS: ${{ inputs.parca }}
         run: |
           CASES_ARG=""
           if [ "${{ inputs.cases }}" = "heldout" ]; then CASES_ARG="--cases data/heldout_questions.json"; fi
@@ -137,7 +143,7 @@ jobs:
         if: steps.key.outputs.skip != 'true'
         run: |
           python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
-          import json, glob, collections
+          import json, glob, collections, os
           path = glob.glob("k2-out/*_answers.json")[0]
           data = json.load(open(path, encoding="utf-8"))
           rows = data["rows"]
@@ -146,6 +152,7 @@ jobs:
           print(f"### Katman {'3' if data['report_name'] != 'answer' else '2'} cevaplari ({data['bot_model']})\n")
           setup = data.get("search_setup", {})
           print(f"- Arama yolu: {setup.get('vector_backend', '?')}, reranker {'acik' if setup.get('reranker') else 'kapali'}, bolum: {data.get('program_scope') or 'secilmemis'}")
+          print(f"- Modele giden parca: {os.environ.get('CHATBOT_ANSWER_CHUNKS', '?')}")
           print(f"- Soru: {len(rows)}")
           print(f"- Ortalama cevap suresi: {sum(secs)/max(len(secs),1):.1f} sn (en uzun {max(secs, default=0):.1f})")
           print(f"- LLM'e ulasilamayan: {flags.get('llm_unavailable', 0)}")
