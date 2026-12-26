@@ -1,0 +1,115 @@
+"""Takvim ve harc PDF'lerini tablo okuyucuyla (pipeline/pdf_tables.py) yeniden ceker, veriyi yeniden uretir.
+
+Butun siteyi taramadan, yalniz bu belgeler icin. Universitenin belge sunucusu GitHub'dan ve bulut
+ortamindan erisilemedigi icin kendi bilgisayarinda calistirilir. Proje klasorunde, sanal ortam acikken:
+
+    python pipeline/tablolari_yenile.py            # cek, parcala, satirlari yazdir
+    python pipeline/tablolari_yenile.py --push     # ayrica veri/tablo-satirlari dalini acip GitHub'a gonder
+
+Secilen belgeler: data/knowledge_base.json'daki PDF kayitlarindan basliginda ya da metninin basinda
+"akademik takvim", "harç ücret", "katkı payı" ya da "öğrenim ücret" gecenler. Her biri yeniden indirilir; tablolari guvenle okunursa
+metni satir satir olur, okunamazsa eski metni aynen kalir. Sonra smart_chunker ve noise_audit calisir.
+Ekrana her belgeden okunan tablo satirlari yazilir: birkacini PDF ile karsilastir.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from core.text import normalize_text  # noqa: E402
+from pipeline.pdf_tables import TABLE_START, split_tables  # noqa: E402
+
+KB = ROOT / "data" / "knowledge_base.json"
+MARKERS = ("akademik takvim", "harc ucret", "katki payi", "ogrenim ucret")
+BRANCH = "veri/tablo-satirlari"
+
+
+def is_table_document(record: dict) -> bool:
+    if record.get("icerik_tipi") != "pdf":
+        return False
+    head = normalize_text(f"{record.get('baslik', '')} {str(record.get('icerik', ''))[:400]}")
+    return any(marker in head for marker in MARKERS)
+
+
+def refetch(records: list) -> list:
+    import pymupdf
+
+    from pipeline.crawler import AdvancedUniversityCrawler
+    from pipeline.pdf_tables import pdf_text_with_tables
+
+    crawler = AdvancedUniversityCrawler()
+    changed = []
+    for record in records:
+        url = record["url"]
+        try:
+            response = crawler._get(url, timeout=30)
+            response.raise_for_status()
+            if response.content[:4] != b"%PDF":
+                print(f"  PDF degil, atlandi: {url}")
+                continue
+            text = pdf_text_with_tables(pymupdf.open(stream=response.content, filetype="pdf"))
+        except Exception as error:  # ag hatasi: eski metin kalir
+            print(f"  ALINAMADI ({type(error).__name__}): {url}")
+            continue
+        if TABLE_START not in text:
+            print(f"  tablo okunamadi, eski metin kaldi: {record.get('baslik') or url}")
+            continue
+        record["icerik"] = text
+        record["cekim_tarihi"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        changed.append(record)
+    return changed
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--push", action="store_true", help=f"{BRANCH} dalini acip GitHub'a gonder")
+    args = parser.parse_args()
+
+    records = json.loads(KB.read_text(encoding="utf-8"))
+    targets = [record for record in records if is_table_document(record)]
+    print(f"{len(targets)} takvim/harc PDF'i yeniden cekiliyor...")
+    changed = refetch(targets)
+    print(f"{len(changed)} belgenin tablolari satir satir okundu.")
+    if not changed:
+        print("Degisen belge yok; veri aynen kaldi.")
+        return 1
+    KB.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    for script in (["pipeline/smart_chunker.py"], ["pipeline/noise_audit.py", "--apply"]):
+        subprocess.run([sys.executable, *script], cwd=ROOT, check=True)
+
+    for record in changed:
+        _, tables = split_tables(record["icerik"])
+        rows = [line for _, lines in tables for line in lines if not line.startswith("Sütunlar:")]
+        print(f"\n== {record.get('baslik') or record['url']}  ({len(rows)} satir)")
+        for line in rows[:8]:
+            print(f"  {line[:220]}")
+        if len(rows) > 8:
+            print(f"  ... ve {len(rows) - 8} satir daha")
+
+    chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    print(f"\nToplam parca: {len(chunks)} (tablo satiri parcasi: {sum(1 for c in chunks if c.get('chunk_tipi') == 'tablo')})")
+
+    if args.push:
+        commands = [
+            ["git", "checkout", "-b", BRANCH],
+            ["git", "add", "data/knowledge_base.json", "data/chunks.json"],
+            ["git", "commit", "-m", "Veri: takvim ve harç tabloları satır satır"],
+            ["git", "push", "-u", "origin", BRANCH],
+        ]
+        for command in commands:
+            subprocess.run(command, cwd=ROOT, check=True)
+        print(f"\n{BRANCH} dali gonderildi. GitHub'da bu daldan main'e PR ac.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

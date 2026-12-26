@@ -75,7 +75,9 @@ def audit(chunks):
     seen_exact, index, shing = {}, defaultdict(set), {}
     for c in chunks:
         cid, t, text = c["chunk_id"], toks[c["chunk_id"]], c["content"]
-        protected = bool(PROTECT_RE.search(text))
+        # Tablo satirlari (pipeline/pdf_tables.py) baslik ve sutun adlarini her satirda yineler; yalniz
+        # sayilari farkli iki parca (kontenjan, ucret) birbirinin "neredeyse kopyasi" sayilip silinmemeli.
+        protected = bool(PROTECT_RE.search(text)) or c.get("chunk_tipi") == "tablo"
         key = " ".join(t)
         if key in seen_exact:
             flags[cid].append(f"exact_duplicate of {seen_exact[key]}")
