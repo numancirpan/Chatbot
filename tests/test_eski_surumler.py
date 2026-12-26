@@ -32,6 +32,7 @@ KEPT = [
     "269c7e6f-f93c-46f3-a28e-1ed323a721d1",  # Ders Muafiyeti ve Intibak (2026 degisiklikli)
     "3fde6de1-6503-4417-b064-65c06de89f1d",  # Azami Ogrenim Suresi (2025 degisiklikli)
     "74fd6378-f29f-4e62-a238-2040b05e3c27",  # Olcme ve Degerlendirme (2025 degisiklikli)
+    "5f02abd3-26b9-499e-9719-bb7062f10337",  # Yatay Gecis (kurumlar arasi 65 ya da 2,30)
 ]
 
 
