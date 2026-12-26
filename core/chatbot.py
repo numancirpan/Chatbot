@@ -106,6 +106,7 @@ from core.prompts import (  # noqa: F401
     REWRITE_SCHEMA,
     SCOPE_CLARIFICATION_TEXT,
     build_casual_response,
+    daily_quota_reset_hour,
     extract_cited_indexes,
     looks_english,
     needs_turkish_search,
@@ -121,6 +122,7 @@ from core.retrieval import (  # noqa: F401
     RERANK_POOL,
     build_embedding_function,
     index_text,
+    search_tokens,
 )
 
 
@@ -163,6 +165,36 @@ def choose_vector_backend() -> str:
 OTHER_UNIT_PENALTY = float(os.getenv("CHATBOT_OTHER_UNIT_PENALTY", "0.75"))
 # Lisans disi duzeyin (ön lisans, lisansüstü) ya da ayri programin (formasyon) belgesi; bolum secili olsa da uygulanir.
 OTHER_LEVEL_PENALTY = float(os.getenv("CHATBOT_OTHER_LEVEL_PENALTY", "0.75"))
+
+# Dogru madde (core/chatbot.py _promote_matching_madde): ilk kac belgeye bakilir, soru kelimelerinin en az
+# ne kadari madde basliginda gecmeli; yer degistirilen parca, aldigi yerin puaninin kacina iner.
+MADDE_PROMOTE_DOCS = int(os.getenv("CHATBOT_MADDE_PROMOTE_DOCS", "3"))
+MADDE_MIN_MATCH = float(os.getenv("CHATBOT_MADDE_MIN_MATCH", "0.5"))
+MADDE_PROMOTE_FACTOR = float(os.getenv("CHATBOT_MADDE_PROMOTE_FACTOR", "0.98"))
+# Soru kaliplari: maddenin konusunu soylemez ("nelerdir", "nasil", "kac").
+_QUESTION_WORDS = {
+    "nedir", "nelerdir", "neler", "nasil", "nasildir", "kac", "hangi", "hangileri", "nerede", "nereden", "ne",
+    "zaman", "mi", "mu", "midir", "mudur", "var", "yok", "icin", "ile", "ve", "veya", "bir", "bu", "su", "olan",
+    "olur", "olursa", "olarak", "gibi", "kadar", "sonra", "once", "gerekir", "gerekiyor", "gerekli", "yapilir",
+    "yapabilir", "yapabilirim", "alabilir", "alabilirim", "miyim", "musun", "turleri", "turu", "sartlari",
+    "universite", "universitesi", "duzce", "ogrenci", "ogrenciler", "ogrencinin",
+}
+
+
+def madde_query_terms(query: str) -> set:
+    """Sorunun konu kelimeleri, aramadaki gibi ilk 4 harfiyle ("cezası" ve "cezaları" ayni: "ceza")."""
+    words = [w for w in tokenize(query) if w not in _QUESTION_WORDS and len(w) >= 3]
+    return set(search_tokens(" ".join(words)))
+
+
+def madde_heading_match(chunk: Dict, terms: set) -> tuple:
+    """(soru kelimelerinin madde basliginda gecen orani, metnin basinda gecme sayisi). Basligi olmayan parca (0, 0)."""
+    heading = chunk.get("baglam", "")
+    if not heading or not terms:
+        return (0.0, 0)
+    heading_terms = set(search_tokens(heading))
+    content_tokens = search_tokens(chunk.get("content", "")[:600])
+    return (len(terms & heading_terms) / len(terms), sum(token in terms for token in content_tokens))
 
 
 def content_key(chunk: Dict) -> str:
@@ -216,6 +248,10 @@ class RAGChatbot:
 
         self.bm25_search = BM25Search(self.chunks)
         self.chunk_index_by_id = {chunk["chunk_id"]: i for i, chunk in enumerate(self.chunks)}
+        # Belge adresi -> o belgenin parcalari (dogru madde). Oturum kopyalari ayni sozlugu paylasir.
+        self._source_chunk_indexes: Dict[str, List[int]] = {}
+        for index, chunk in enumerate(self.chunks):
+            self._source_chunk_indexes.setdefault(chunk.get("source_url", ""), []).append(index)
         self.embedding_function: Optional[Any] = None
         self.vector_store: Optional[Any] = None
         self.vector_backend = choose_vector_backend()
@@ -453,6 +489,7 @@ class RAGChatbot:
         for index in scores:
             if names_other_level(self.chunks[index], query):
                 scores[index] *= OTHER_LEVEL_PENALTY
+        self._promote_matching_madde(scores, query, k)
         pool_size = max(k, RERANK_POOL) if self.enable_reranker else k
         candidates = unique_chunks((self.chunks[index] for index in sorted(scores, key=scores.get, reverse=True)), pool_size)
         if not self.enable_reranker or len(candidates) <= 1:
@@ -461,6 +498,64 @@ class RAGChatbot:
         order = sorted(range(len(candidates)), key=lambda i: rerank_scores[i], reverse=True)
         return [candidates[i] for i in order[:k]]
 
+
+    def _chunks_of_source(self, source_url: str) -> List[int]:
+        return self._source_chunk_indexes.get(source_url, [])
+
+    def _promote_matching_madde(self, scores: Dict[int, float], query: str, k: int) -> None:
+        """Ilk siralardaki bir yonetmeligin, basligi soruyla eslesen maddesini o belgenin yerine getirir.
+
+        Arama dogru belgeyi buluyor ama cogu zaman yanlis maddesini getiriyordu: "Disiplin cezası türleri
+        nelerdir?" sorusunda 2547'nin 54. maddesinin "(8) Disiplin kurullarının çalışma usulü" parcasi
+        geliyor, cezalari sayan "(1) Disiplin cezaları ..." parcasi gelmiyordu (K2 25 Ara, 14 "belge
+        kanitta, cevap yok" sorusunun ~8'i).
+
+        Yalniz ilk siralarda zaten olan belgelerin KENDI maddelerine bakilir; baska belge one cikmaz.
+        Madde basligini butun aramaya eklemek (PR #59) baska belgelerin maddelerini one cikarip K1'i
+        dusurmustu, bu yuzden eslesme yalniz belge icinde sira degistirir.
+        """
+        query_terms = madde_query_terms(query)
+        if not query_terms:
+            return
+        ranked = sorted(scores, key=scores.get, reverse=True)
+        # Ilk siralardaki metinler: one alinacak madde bunlardan birinin kopyasiysa (ayni yonetmeligin baska
+        # adresteki kopyasi) unique_chunks o kopyayi atar ve kopyanin belgesi ilk k'dan duser; boyle madde secilmez.
+        near_top = set(ranked[: k * 2])
+        ranked_texts = {content_key(self.chunks[i]) for i in near_top}
+        top_sources: Dict[str, int] = {}
+        for index in ranked[: k * 2]:
+            top_sources.setdefault(self.chunks[index].get("source_url", ""), index)  # sira korunur
+        for source_url in list(top_sources)[:MADDE_PROMOTE_DOCS]:
+            if not source_url:
+                continue
+            # Belge basligindaki kelimeler ("Yaz Okulu Yönergesi"nde "yaz okulu") her maddede gecer, madde ayirt etmez.
+            source_chunks = self._chunks_of_source(source_url)
+            terms = query_terms - set(search_tokens(self.chunks[source_chunks[0]].get("source_title", "")))
+            if not terms:
+                continue
+            best, best_match = None, (0.0, 0)
+            for index in source_chunks:
+                if index not in near_top and content_key(self.chunks[index]) in ranked_texts:
+                    continue
+                match = madde_heading_match(self.chunks[index], terms)
+                if match > best_match:
+                    best, best_match = index, match
+            if best is None or best_match[0] < MADDE_MIN_MATCH:
+                continue
+            shown = [i for i in ranked[:k] if self.chunks[i].get("source_url", "") == source_url]
+            if not shown or best in shown or any(madde_heading_match(self.chunks[i], terms)[0] >= best_match[0] for i in shown):
+                continue  # belge ilk k'da yok ya da belgeden zaten o kadar eslesen bir madde geliyor
+            # Belgenin ilk k'daki en zayif parcasiyla yer degistirir: ilk k'daki belgeler ayni kalir,
+            # yalniz o belgeden hangi maddenin geldigi degisir (baska bir belge disari itilmez).
+            # Kopya adresleri tasiyan parca (alt_urls: noise_audit ayni metni baska belgelerden buraya
+            # birlestirmis) o belgeleri de temsil eder; onu cikarmak o belgeleri de ilk k'dan dusurur.
+            replaceable = [i for i in shown if not self.chunks[i].get("alt_urls")]
+            if not replaceable:
+                continue
+            weakest = min(replaceable, key=scores.get)
+            old_best = scores.get(best, 0.0)
+            scores[best] = scores[weakest]
+            scores[weakest] = min(old_best, scores[weakest] * MADDE_PROMOTE_FACTOR)
 
     def _memory_as_text(self, query: Optional[str] = None) -> str:
         if query and not self._should_carry_context(query):
@@ -765,11 +860,14 @@ class RAGChatbot:
     #   kesinti       dil modeline ulasilamadi; ilgili kaynaklar yine listelenir
     #   sohbet        selamlama, tesekkur gibi aramasiz cevap
     last_status = "yanit"
+    # "kota" durumunda hangi sinir: "gunluk", "dakikalik", "yerel" ya da "" (core/llm.py quota_kind)
+    last_quota_kind = ""
 
     def generate_response(self, query: str, context: List[Dict], on_event: Optional[EventCallback] = None) -> str:
         self.last_answer_context = []
         self.last_cited_indexes = []
         self.last_status = "yanit"
+        self.last_quota_kind = ""
         if not context:
             return self._with_greeting(self._text("no_answer"))
 
@@ -843,8 +941,14 @@ KANITLAR:
                 raw = get_provider().generate_json(self.model_name, prompt, ANSWER_SCHEMA, options=options)
         except LLMError as exc:
             self.last_status = "kota" if exc.quota else "kesinti"
+            self.last_quota_kind = exc.quota_kind if exc.quota else ""
             # LLM kapaliysa API 500 vermez: kanit secildigi icin ilgili kaynaklar yine gosterilir.
             print(f"UYARI: {exc}")
+            if exc.quota and exc.quota_kind == "gunluk":
+                # Ayni gun beklemek ise yaramaz: ogrenciye ne zaman yeniden deneyecegi soylenir.
+                hour = daily_quota_reset_hour()
+                time_text = f"{hour}:00" if self.answer_language == "en" else f"{hour}.00"
+                return self._with_greeting(self._text("llm_quota_daily").format(time=time_text))
             return self._with_greeting(self._text("llm_busy" if exc.quota else "llm_unavailable"))
         answer = extract_final_answer(raw)
         self.last_cited_indexes = extract_cited_indexes(raw, answer)
@@ -936,7 +1040,14 @@ KANITLAR:
             "cevap": answer,
             "kaynaklar": sources,
             "durum": self.last_status,
+            # Yalniz kota durumunda: "gunluk" ya da "dakikalik" (bu surecin kendi dakikalik sirasi da dakikalik sayilir)
+            "kota_turu": self._quota_type(),
         }
+
+    def _quota_type(self) -> Optional[str]:
+        if self.last_status != "kota":
+            return None
+        return "gunluk" if self.last_quota_kind == "gunluk" else "dakikalik"
 
 
 if __name__ == "__main__":
