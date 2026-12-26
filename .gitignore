@@ -39,3 +39,6 @@ var/
 data/onceki/
 db/vectors/
 models/
+
+# Embedding karsilastirmasinin vektor onbellegi (tests/embedding_compare.py)
+.cache/
