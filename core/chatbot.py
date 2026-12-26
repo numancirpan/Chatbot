@@ -491,13 +491,22 @@ class RAGChatbot:
             for index in scores:
                 if names_unnamed_unit(self.chunks[index], query):
                     scores[index] *= OTHER_UNIT_PENALTY
-        # Ön lisans / lisansüstü belgesi lisans sorusunda geri plana alinir (bolum secili olsa da).
+        # Ön lisans / lisansüstü belgesi (ve ayri program: pedagojik formasyon) lisans sorusunda geri plana alinir
+        # (bolum secili olsa da). Soru o duzeyi aniyorsa names_other_level False doner, belge normal yarisir.
+        other_level = set()
         for index in scores:
             if names_other_level(self.chunks[index], query):
                 scores[index] *= OTHER_LEVEL_PENALTY
+                other_level.add(index)
         self._promote_matching_madde(scores, query, k)
         pool_size = max(k, RERANK_POOL) if self.enable_reranker else k
-        candidates = unique_chunks((self.chunks[index] for index in sorted(scores, key=scores.get, reverse=True)), pool_size)
+        ranked = sorted(scores, key=scores.get, reverse=True)
+        # Ceza tek basina yetmiyordu: modele 20 parca gidince ön lisans yonetmeliginin ayni maddesi yine kanita
+        # giriyor ve lisans ogrencisine o duzeyin kurali olarak yaziliyordu (K2 #9, 26 Ara: 94 sorunun 45'inde
+        # baska duzey parcasi vardi, 11 cevap onlara dayaniyordu; biri yalniz Lisansüstü Akademik Takvimi'ne).
+        # Bu yuzden baska duzey parcalari lisans parcalari bittikten sonra gelir: yeterli lisans parcasi varsa hic gelmez.
+        ranked = [i for i in ranked if i not in other_level] + [i for i in ranked if i in other_level]
+        candidates = unique_chunks((self.chunks[index] for index in ranked), pool_size)
         if not self.enable_reranker or len(candidates) <= 1:
             return candidates[:k]
         rerank_scores = self._get_reranker().predict([[query, index_text(chunk)] for chunk in candidates], batch_size=16)
