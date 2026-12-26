@@ -37,7 +37,7 @@ def test_environment_overrides_and_bad_numbers(monkeypatch):
         reloaded = importlib.reload(settings)
         assert reloaded.OLLAMA_BASE_URL == "http://10.0.0.5:11434"
         assert reloaded.ENABLE_RERANKER is False
-        assert reloaded.ANSWER_NUM_CTX == 8192
+        assert reloaded.ANSWER_NUM_CTX == 16384  # bozuk deger yerine varsayilan (20 parcalik istem icin buyutuldu)
         assert reloaded.CORS_ORIGINS == ["http://a.test", "http://b.test"]
     finally:
         monkeypatch.undo()
