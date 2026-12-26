@@ -91,10 +91,42 @@ def missing_sources(records: list) -> list:
     return added
 
 
+# Gozle kontrol icin her tabloda ilk satirlardan baska bunlari iceren satirlar da yazilir
+# (Bilgisayar Muhendisligi'nin harc/kontenjan satiri, ders kaydi ve derslerin baslamasi).
+CHECK_WORDS = ("bilgisayar muh", "ders kayit", "derslerin basla", "derslerin bitis", "derslerin sona")
+
+
+def check_rows(rows: list, limit: int = 6) -> list:
+    """Ilk 8 satirdan sonra gelen ve CHECK_WORDS'ten birini iceren satirlar."""
+    picked = [row for row in rows[8:] if any(word in normalize_text(row) for word in CHECK_WORDS)]
+    return picked[:limit]
+
+
+def branch_name() -> str:
+    """Her calismada yeni dal: ayni ad yerelde ya da GitHub'da varsa komut yarida kalmasin."""
+    return f"{BRANCH}-{datetime.now():%Y%m%d-%H%M}"
+
+
+def preflight() -> str:
+    """Calismadan once: main'de ve degisiklik yokken baslanir; yoksa ne yapilacagi yazilir."""
+    current = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if current != "main":
+        return f"Su an '{current}' dalindasin. Once: git checkout main ; git pull"
+    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True, text=True).stdout
+    if dirty.strip():
+        return "Kayitli olmayan degisiklik var (git status). Once onlari geri al: git checkout -- data/"
+    return ""
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--push", action="store_true", help=f"{BRANCH} dalini acip GitHub'a gonder")
     args = parser.parse_args()
+    if args.push:
+        problem = preflight()
+        if problem:
+            print(problem)
+            return 2
 
     records = json.loads(KB.read_text(encoding="utf-8"))
     targets = [record for record in records if is_table_document(record)]
@@ -120,20 +152,23 @@ def main() -> int:
             print(f"  {line[:220]}")
         if len(rows) > 8:
             print(f"  ... ve {len(rows) - 8} satir daha")
+        for line in check_rows(rows):
+            print(f"  [kontrol] {line[:220]}")
 
     chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
     print(f"\nToplam parca: {len(chunks)} (tablo satiri parcasi: {sum(1 for c in chunks if c.get('chunk_tipi') == 'tablo')})")
 
     if args.push:
+        branch = branch_name()
         commands = [
-            ["git", "checkout", "-b", BRANCH],
+            ["git", "checkout", "-b", branch],
             ["git", "add", "data/knowledge_base.json", "data/chunks.json"],
             ["git", "commit", "-m", "Veri: takvim ve harç tabloları satır satır, yeni kaynaklar"],
-            ["git", "push", "-u", "origin", BRANCH],
+            ["git", "push", "-u", "origin", branch],
         ]
         for command in commands:
             subprocess.run(command, cwd=ROOT, check=True)
-        print(f"\n{BRANCH} dali gonderildi. GitHub'da bu daldan main'e PR ac.")
+        print(f"\n{branch} dali gonderildi. GitHub'da bu daldan main'e PR ac.")
     return 0
 
 

@@ -176,3 +176,35 @@ def test_eksik_kaynaklar_yalniz_veride_olmayan_adresleri_ceker(monkeypatch):
     added = tablolari_yenile.missing_sources(records)
     assert calls == ["https://ogrenciisleri.duzce.edu.tr/duyuru/2", "https://bm.mf.duzce.edu.tr/sayfa/5910/x"]
     assert [record["url"] for record in added] == ["https://ogrenciisleri.duzce.edu.tr/duyuru/2"]
+
+
+def test_kontrol_satirlari_ilk_sekizden_sonrakileri_de_gosterir():
+    from pipeline.tablolari_yenile import check_rows
+
+    rows = [f"Fakülte {n} | 1.000,00" for n in range(10)] + [
+        "MÜHENDİSLİK FAKÜLTESİ | Bilgisayar Mühendisliği (İngilizce) | Birinci öğretim: 50.400,00",
+        "Güz Yarıyılı | Ders Kayıtları | Başlangıç: 14.09.2026 | Bitiş: 18.09.2026",
+        "Güz Yarıyılı | Ara Sınavlar | Başlangıç: 09.11.2026",
+    ]
+    assert check_rows(rows) == rows[10:12]
+    assert check_rows(rows[:8] + rows[10:11]) == rows[10:11]
+
+
+def test_on_kontrol_main_disinda_ve_degisiklikte_durur(monkeypatch):
+    import subprocess
+
+    from pipeline import tablolari_yenile
+
+    answers = {}
+
+    def fake_run(command, **kwargs):
+        return subprocess.CompletedProcess(command, 0, stdout=answers[command[1]], stderr="")
+
+    monkeypatch.setattr(tablolari_yenile.subprocess, "run", fake_run)
+    answers.update({"branch": "veri/eski\n", "status": ""})
+    assert "git checkout main" in tablolari_yenile.preflight()
+    answers.update({"branch": "main\n", "status": " M data/chunks.json\n"})
+    assert "git checkout -- data/" in tablolari_yenile.preflight()
+    answers.update({"branch": "main\n", "status": ""})
+    assert tablolari_yenile.preflight() == ""
+    assert tablolari_yenile.branch_name().startswith("veri/tablo-satirlari-20")
