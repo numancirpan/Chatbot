@@ -1,5 +1,5 @@
 {
-  "exclude_exact_urls_comment": "Yenisi yayimlanmis yonergelerin eski surumleri (26 Ara 2026, Numan'in onayiyla). Sira: Yaz Okulu 2012, Muhendislik Fak. Staj 2011, Diploma belgeleri 2015, Yabanci Dil Hazirlik 2010, Uluslararasi Ogrenci Kabulu (2025 surumu), Egitim Koordinatorlugu 2015, Orman Fak. Staj 2009, Tip Fak. Egitim-Ogretim ve Sinav (2018), Ders Disi Etkinlikler Bilisim Esaslari (2018). Crawler bu adresleri cekmez, parcalayici veride kalanlari almaz.",
+  "exclude_exact_urls_comment": "Yenisi yayimlanmis yonergelerin eski surumleri (26 Ara 2026, Numan'in onayiyla). Sira: Yaz Okulu 2012, Muhendislik Fak. Staj 2011, Diploma belgeleri 2015, Yabanci Dil Hazirlik 2010, Uluslararasi Ogrenci Kabulu (2025 surumu), Egitim Koordinatorlugu 2015, Orman Fak. Staj 2009, Tip Fak. Egitim-Ogretim ve Sinav (2018), Ders Disi Etkinlikler Bilisim Esaslari (2018). Ikinci liste (26 Ara 2026, Numan'in onayiyla), verideki yeni belgenin yururlukten kaldirdigi: Isletme Fak. Uygulamali Egitimler 2021, Teknoloji Fak. Yaz Staji 2014, Akcakoca Turizm YO Staj, Muhendislik Fak. Isyeri Egitimi, Formasyon Sertifika 2012, MEYOK 2012, Engelli Ogrenci Birimi 2013, Siyasal Bilgiler Istege Bagli Staj 2020; degisiklik oncesi metin: Ogrenci Dekanligi 2022, Ders Muafiyeti 2024, Azami Ogrenim Suresi 2024, Olcme ve Degerlendirme (Haziran 2025 oncesi). Crawler bu adresleri cekmez, parcalayici veride kalanlari almaz.",
   "exclude_exact_urls": [
     "https://content.duzce.edu.tr/file/601bc21b-7b87-4ba6-8ed8-117b9d91ad45",
     "https://content.duzce.edu.tr/file/3321b5e0-6a3d-4c8a-9e15-5106f29a8a27",
@@ -9,7 +9,19 @@
     "https://panel.duzce.edu.tr//Dosya/GetFile/2139cc8a-abdb-48f6-9135-50a60dc2957c",
     "https://content.duzce.edu.tr/file/ed2f2267-af1f-4c96-a03d-acd13fe87cc3",
     "https://panel.duzce.edu.tr//Dosya/GetFile/0070ab4a-559e-41a3-b1c7-1c28b68f0514",
-    "https://content.duzce.edu.tr/file/3dce5c1d-ceba-4b37-baa9-90e604d91f62"
+    "https://content.duzce.edu.tr/file/3dce5c1d-ceba-4b37-baa9-90e604d91f62",
+    "https://content.duzce.edu.tr/file/8300f768-ca8f-41d4-82e7-2aa1b98b7130",
+    "https://content.duzce.edu.tr/file/d4defd97-467e-412c-9a1c-05f5e583ac3b",
+    "https://content.duzce.edu.tr/file/8f721ea5-cbfb-41e7-91f8-78cf3bedeae5",
+    "https://panel.duzce.edu.tr//Dosya/GetFile/d1618f0a-1e79-4d1b-9995-3c9dc779a864",
+    "https://content.duzce.edu.tr/file/a2db42ab-4367-45f1-98aa-858b9ef38495",
+    "https://panel.duzce.edu.tr//Dosya/GetFile/bbe96e2e-2a7a-4eb0-a344-16a987ea73e8",
+    "https://content.duzce.edu.tr/file/909f216d-1ce1-4b7e-9f7a-9aef744cd40b",
+    "https://content.duzce.edu.tr/file/84fbadae-2f37-478f-a5e6-7f1a155d0c7b",
+    "https://content.duzce.edu.tr/file/a18b7571-6e9a-494a-94cb-3ee60a0bc81b",
+    "https://content.duzce.edu.tr/file/f32fccee-f078-4f24-9bb1-6e76ccf9a18d",
+    "https://content.duzce.edu.tr/file/bed9e30f-8959-47d2-8218-ae5780b04f22",
+    "https://content.duzce.edu.tr/file/27d9eed6-5f50-4b82-88ec-2fc0a3d98365"
   ],
   "exclude_url_contains": [
     "tum-duyurular"
