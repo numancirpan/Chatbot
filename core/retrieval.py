@@ -71,13 +71,44 @@ def search_tokens(text: str, prefix: int = None) -> List[str]:
     return [token if token.isdigit() else token[:prefix] for token in tokens]
 
 
+# Yalniz BM25 sorgusundan cikarilan soru kelimeleri. Yonetmelikler soru sormaz: "nelerdir" butun veride
+# birkac parcada gectigi icin BM25'te konu kelimesinden agir basiyordu ("Disiplin cezasi turleri
+# nelerdir?" sorusunda "nelerdir" 6,3, "disiplin" 1,7 agirlik aliyordu). Liste genel Turkce/Ingilizce
+# soru kelimeleri ve soru ekleridir; test sorularina bakilarak secilmedi. e5 soruyu aynen alir.
+# Karsilastirma normalize_text sonrasi tam kelimeyle yapilir ("kim" cikar, "kimlik" kalir).
+QUERY_STOPWORDS = frozenset(
+    {
+        # Turkce soru kelimeleri
+        "ne", "neler", "nedir", "nelerdir", "nedirler", "nasil", "nasildir", "kac", "kacinci", "hangi",
+        "hangisi", "hangileri", "nerede", "nereden", "nereye", "neresi", "niye", "nicin", "kim", "kimdir",
+        "kimler", "acaba", "lutfen",
+        # soru ekleri (normalize_text sonrasi mi/mu iki bicime iner)
+        "mi", "mu", "midir", "mudur", "miyim", "muyum", "misin", "musun", "miyiz", "muyuz",
+        "miydi", "muydu", "mudir",
+        # Ingilizce soru kelimeleri. normalize_text Turkce harfleri sadelestirdigi icin Turkce bir kelimeyle
+        # cakisanlar listede yok: "is" = "iş", "can", "a", "i" gibi.
+        "what", "which", "when", "where", "who", "whom", "why", "how", "does", "should", "would", "could",
+        "the", "of",
+    }
+)
+
+
+def query_search_tokens(text: str) -> List[str]:
+    """BM25 sorgusunun kelimeleri: soru kelimeleri atilir; hepsi soru kelimesiyse asil soru kullanilir."""
+    words = tokenize(text)
+    kept = [word for word in words if word not in QUERY_STOPWORDS] or words
+    if BM25_PREFIX <= 0:
+        return kept
+    return [word if word.isdigit() else word[:BM25_PREFIX] for word in kept]
+
+
 class BM25Search:
     def __init__(self, chunks: List[Dict]):
         self.chunks = chunks
         self.bm25 = BM25Okapi([search_tokens(index_text(chunk)) for chunk in chunks])
 
     def search(self, query: str, k: int = 5, allowed_indexes: Optional[Set[int]] = None) -> List[Dict]:
-        query_tokens = search_tokens(query)
+        query_tokens = query_search_tokens(query)
         if not query_tokens:
             return []
         scores = self.bm25.get_scores(query_tokens)
