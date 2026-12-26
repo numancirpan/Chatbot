@@ -733,8 +733,12 @@ class RAGChatbot:
         )
 
 
-    def _select_evidence_context(self, query: str, context: List[Dict], limit: int = 5) -> List[Dict]:
-        """LLM'e reranker sirasindaki ilk chunk'lar butun halinde gider; cumleye bolmek baglami koparip uydurmaya yol aciyordu."""
+    def _select_evidence_context(self, query: str, context: List[Dict], limit: Optional[int] = None) -> List[Dict]:
+        """LLM'e reranker sirasindaki ilk chunk'lar butun halinde gider; cumleye bolmek baglami koparip uydurmaya yol aciyordu.
+
+        Kac parca gidecegi settings.ANSWER_CHUNKS'tan gelir (onceden sabit 5).
+        """
+        limit = settings.ANSWER_CHUNKS if limit is None else limit
         return [
             dict(chunk, source_title=chunk.get("source_title") or infer_source_title(chunk))
             for chunk in context[:limit]
@@ -919,7 +923,7 @@ KANITLAR:
         translate = settings.TRANSLATE_ENGLISH and needs_turkish_search(query, self.answer_language)
         if translate or settings.QUERY_REWRITE:
             retrieval_query = self._build_search_query(self._rewrite_for_search(query))
-        results = self.hybrid_search(retrieval_query, k=7)
+        results = self.hybrid_search(retrieval_query, k=max(7, settings.ANSWER_CHUNKS))
         answer = self._finalize_answer(self.generate_response(search_query, results, on_event))
         if self.last_status == "yanit" and not self._answer_should_show_sources(answer):
             self.last_status = "kaynak_yok"
