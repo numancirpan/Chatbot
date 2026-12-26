@@ -147,6 +147,23 @@ def link_title(tag) -> str:
     return ""
 
 
+
+# Izlenecek sayfa adreslerinde aranan kelimeler. Sitenin adresleri "İ" harfini atiyor ("Lisans Öğrenci
+# İşlemleri ve İletişimi" -> ".../lsans-ogrenci-slemleri-ve-letisimi", "Öğrenci İşleri" -> "ogrenc-sler"),
+# bu yuzden "ogrenci-islemleri" gibi bir kelime hic eslesmiyordu ve transkriptin nereden alindigini
+# anlatan bolum sayfasi taranmadi (veri sınıflandırması, 26 Ara). Harfi dusmus bicimler de listede.
+FOCUS_KEYWORDS = (
+    "ogrenci-form", "ogrenci-bilgi", "ogrenci-degisim",
+    "ogrenci-eposta", "staj", "yaz-okulu", "yaz_okulu",
+    "mevzuat", "yonetmelik", "yonerge", "duyuru", "takvim",
+    "cap", "cift-anadal", "cift_anadal", "yandal", "yatay",
+    "muafiyet", "intibak", "ders-kay", "sinav", "kayit",
+    "mezun", "diploma", "harc", "sss", "sikca-sorulan",
+    "sikca_sorulan", "form", "pasaport", "onemli-basvuru",
+    "ogrenci-isl", "ogrenci-slem", "ogrenc-sler", "ogrenc-isl", "transkript",
+)
+
+
 class AdvancedUniversityCrawler:
     def __init__(self):
         self.config = self._load_config()
@@ -173,15 +190,7 @@ class AdvancedUniversityCrawler:
             "panel.duzce.edu.tr",
             "w3.api.duzce.edu.tr",
         }
-        self.focus_keywords = [
-            "ogrenci-form", "ogrenci-bilgi", "ogrenci-degisim",
-            "ogrenci-eposta", "staj", "yaz-okulu", "yaz_okulu",
-            "mevzuat", "yonetmelik", "yonerge", "duyuru", "takvim",
-            "cap", "cift-anadal", "cift_anadal", "yandal", "yatay",
-            "muafiyet", "intibak", "ders-kay", "sinav", "kayit",
-            "mezun", "diploma", "harc", "sss", "sikca-sorulan",
-            "sikca_sorulan", "form", "pasaport", "onemli-basvuru",
-        ]
+        self.focus_keywords = list(FOCUS_KEYWORDS)
         self.exclude_keywords = [
             "kalite", "komisyon", "toplanti", "organizasyon",
             "stratejik-plan", "faaliyet-raporu", "hakkimizda",

@@ -182,3 +182,14 @@ def test_akademik_takvim_yili():
     assert sc.calendar_start_year("Akademik Takvim") is None
     assert sc.calendar_start_year("2025 26 Guz Final Sinav Programi") is None
     assert sc.category_from_content("https://x/file/1", "belge_pdf", "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi", "Yatay geçiş başvuruları") == "akademik_takvim"
+
+
+def test_harfi_dusmus_ogrenci_islemleri_adresi_izlenir():
+    from pipeline import crawler
+
+    c = _offline_crawler()
+    c.focus_keywords = list(crawler.FOCUS_KEYWORDS)
+    c.seed_hosts = set(c.seed_hosts) | {"bm.mf.duzce.edu.tr"}
+    source = "https://bm.mf.duzce.edu.tr/"
+    url = "https://bm.mf.duzce.edu.tr/sayfa/5910/lsans-ogrenci-slemleri-ve-letisimi"
+    assert c._link_decision(url, source) == (True, "odak_kelime")

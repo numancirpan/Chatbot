@@ -575,13 +575,38 @@ def canonical_title_from_signals(url: str, text: str) -> str:
         ("yaz okulu yonergesi", "Yaz Okulu Yönergesi"),
         ("muhendislik fakultesi ve teknoloji fakultesi staj yonergesi", "Düzce Üniversitesi Mühendislik ve Teknoloji Fakülteleri Staj Yönergesi"),
         ("stajlar hakkinda sikca sorulan sorular", "Bilgisayar Mühendisliği - Staj SSS"),
-        ("ogrenci belgesi", "Öğrenci Belgesi ve Transkript İşlemleri"),
-        ("transkript", "Öğrenci Belgesi ve Transkript İşlemleri"),
-        ("akademik takvim", "Akademik Takvim"),
     ]
     for marker, title in content_overrides:
         if marker in combined:
             return title
+    # Konu kelimesi kurallari (belge adi degil, konu adi): yalniz belgenin ILK satirinda ya da adresinde
+    # gecerse baslik olur. Eskiden belgenin ilk 400 karakterinin herhangi bir yerinde gecmesi yetiyordu:
+    # "Unutanlar ... öğrenci belgesi alabilirler" cumlesi yuzunden iki sinav programi duyurusu, "transkriptinde
+    # toplam 157 kredi" cumlesi yuzunden mezuniyet kurallari belgesi "Öğrenci Belgesi ve Transkript İşlemleri"
+    # basligini aliyordu (veri sınıflandırması, 26 Ara).
+    topic_overrides = [
+        ("ogrenci belgesi", "Öğrenci Belgesi ve Transkript İşlemleri"),
+        ("transkript", "Öğrenci Belgesi ve Transkript İşlemleri"),
+        ("akademik takvim", "Akademik Takvim"),
+    ]
+    first_line = first_text_line(text)
+    heading = f"{normalized_url} {normalize_text(first_line if len(first_line) <= MAX_TITLE_LENGTH else '')}"
+    for marker, title in topic_overrides:
+        if marker in heading:
+            return title
+    return ""
+
+
+def _alnum(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", normalize_text(text))
+
+
+def first_text_line(text: str) -> str:
+    """Belgenin bos olmayan ilk satiri (antet satirlari atlanir)."""
+    for line in str(text).splitlines()[:25]:
+        line = " ".join(line.split()).strip()
+        if line and not is_letterhead_line(line):
+            return line
     return ""
 
 
@@ -664,6 +689,10 @@ def extract_title(text: str, url: str, kategori: str, icerik_tipi: str) -> str:
 
     url_titles = slug_candidates(url)
     if "/duyuru/" in url and url_titles:
+        # Duyurunun ilk satiri adresteki adla ayniysa o kullanilir: Turkce harfleri ve tireleri korur
+        # ("2026 27 Guz Final Sinav Programi" yerine "2026-27 Güz Final Sınav Programı").
+        if candidates and _alnum(candidates[0]) == _alnum(url_titles[0]) and candidates[0] != candidates[0].upper():
+            return candidates[0]
         return url_titles[0].title()
     if not candidates:
         if url_titles:
@@ -688,7 +717,10 @@ def extract_title(text: str, url: str, kategori: str, icerik_tipi: str) -> str:
         return "Bilgisayar Muhendisligi - Staj"
     if "yaz staji" in normalized_joined:
         return "Muhendislik Fakultesi - Yaz Staji"
-    if "gecici mezuniyet belgesi" in normalized_joined or "diploma" in normalized_joined:
+    # Yalniz ilk satir: ilk dort satirin birinde "diploma" gecmesi yetiyordu; form listesi ("... FR29 Diploma
+    # Talep Formu") ve staj bilgilendirme sayfasi bu basligi aliyordu (veri sınıflandırması, 26 Ara).
+    normalized_first = normalize_text(candidates[0])
+    if "gecici mezuniyet belgesi" in normalized_first or "diploma" in normalized_first:
         return "Diploma ve Mezuniyet Belgeleri Yonergesi"
     if "cift anadal" in normalized_joined or "yandal" in normalized_joined:
         return "CAP ve Yandal"
@@ -1166,6 +1198,17 @@ def process_entry(entry: Dict) -> List[Dict]:
             is_letterhead_line(source_title) or normalize_text(source_title) in fallback_titles
         ):
             source_title = crawled_title  # "Mezuniyet Islemleri" gibi iki kelimelik baglanti metni
+        elif (
+            usable_crawled
+            and content_type == "html"
+            and len(first_text_line(cleaned)) > MAX_TITLE_LENGTH
+            and _alnum(source_title) in {_alnum(line) for line in cleaned.splitlines()}
+        ):
+            # Sayfanin kendi basligi yok (metin uzun bir paragrafla basliyor): icerikten cikan baslik
+            # sayfanin ortasindaki rastgele bir satir oluyordu ("Formlar" sayfasi "Form 30 - Kardeş İndirimi
+            # Formu ..." adini aliyordu). Sayfanin kendi adi (h1/title) daha dogru.
+            source_title = crawled_title
+    source_title = source_title.rstrip(" ;:,")  # "... Hakkında Bilgilendirme;" gibi satir sonu isaretleri
     category = category_from_content(url, raw_category, source_title, cleaned)
 
     meta = {

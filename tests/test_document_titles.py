@@ -80,3 +80,59 @@ def test_staj_kurali_istemde(no_models, fake_llm):
     bot.chat("Bilgisayar mühendisliği zorunlu staj kaç iş günü?")
     prompt = fake_llm[-1]["prompt"]
     assert "genel kural gibi yazma" in prompt and "BM399 ve BM499" in prompt
+
+
+# Veri sınıflandırması (26 Ara): bes belgenin basligi konu kelimesi kurallarindan yanlis geliyordu.
+def test_ilk_satirdaki_baslik_konu_kelimesine_yenilmez():
+    text = (
+        "2026-27 Güz Final Sınav Programı\n\nSınavlara akıllı cihaz ile girilmesi yasaktır. "
+        "(Unutanlar olursa Dekanlık öğrenci işlerinden öğrenci belgesi alabilirler.)"
+    )
+    url = "https://bm.mf.duzce.edu.tr/duyuru/7c69/2026-27-guz-final-sinav-programi"
+    assert extract_title(text, url, "duyuru", "html") == "2026-27 Güz Final Sınav Programı"
+
+
+def test_metindeki_transkript_mezuniyet_belgesine_baslik_olmaz():
+    text = (
+        "MEZUNİYET İŞLEMLERİ İLE İLGİLİ DİKKAT EDİLMESİ GEREKENLER\n1) Bir öğrencinin mezun olabilmesi için "
+        "toplam aldığı derslerin AKTS toplamı 240 olması gerekmektedir. Bu öğrencilerin transkriptinde toplam 157 kredi..."
+    )
+    title = extract_title(text, "https://content.duzce.edu.tr/file/1eace953-42fa-41e5-a36d-afb10d47ea46", "genel", "pdf")
+    assert "Transkript" not in title and title.startswith("MEZUNİYET İŞLEMLERİ")
+
+
+def test_ilk_satirdaki_konu_kelimesi_hala_baslik_olur():
+    text = "Öğrenci Belgesi Nasıl Alınır\nÖğrenci belgesi e-Devlet üzerinden alınabilir."
+    assert extract_title(text, "https://ornek.duzce.edu.tr/sayfa/abcd/belge", "genel", "html") == (
+        "Öğrenci Belgesi ve Transkript İşlemleri"
+    )
+
+
+def test_ilk_satirlardan_birinde_diploma_gecmesi_baslik_yapmaz():
+    text = (
+        "İşletmede Mesleki Eğitim, Staj ve Uygulamalı Ders Hakkında Bilgilendirme;\n\n"
+        "Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği...\nDiploma eki belgesinde gösterilir."
+    )
+    title = extract_title(text, "https://ogrenciisleri.duzce.edu.tr/sayfa/e9d2/bilgilendirme", "genel", "html")
+    assert "Diploma" not in title
+
+
+def test_duyuru_basligi_turkce_harfleri_korur():
+    text = "2026-2027 Güz Dönemi Vize Mazeret Sınavı Duyurusu\nBaşvurular bölüm sekreterliğine yapılır."
+    url = "https://bm.mf.duzce.edu.tr/duyuru/be4b/2026-2027-guz-donemi-vize-mazeret-sinavi-duyurusu"
+    assert extract_title(text, url, "duyuru", "html") == "2026-2027 Güz Dönemi Vize Mazeret Sınavı Duyurusu"
+
+
+def test_basliksiz_sayfa_kendi_adini_alir():
+    from pipeline.smart_chunker import process_entry
+
+    long_line = "FR01 - Belge Talep Formu FR02 - Mezuniyet Başvurusu Formu " * 5
+    entry = {
+        "url": "https://mf.duzce.edu.tr/sayfa/b686/formlar",
+        "baslik": "Formlar",
+        "icerik": long_line + "\nForm 30 - Kardeş İndirimi Formu\nFR29 - Diploma Talep Formu",
+        "kategori": "fakulte_bolum",
+        "icerik_tipi": "html",
+    }
+    chunks = process_entry(entry)
+    assert chunks and {chunk["source_title"] for chunk in chunks} == {"Formlar"}
