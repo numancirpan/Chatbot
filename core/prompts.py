@@ -19,6 +19,38 @@ LLM_BUSY_TEXT = (
 )
 
 
+# Gemini'nin GUNLUK kotasi dolduysa (HTTP 429, quotaId ...PerDay...). Ayni gun beklemek ise yaramaz.
+# {time}: kotanin yenilendigi Turkiye saati (daily_quota_reset_hour; TR "11.00", EN "11:00").
+LLM_QUOTA_DAILY_TEXT = (
+    "Bugünlük cevap yazma sınırımız doldu, bu yüzden şu anda cevap veremiyoruz. "
+    "Lütfen Türkiye saatiyle {time} sonrasında tekrar deneyin. "
+    "Sorunuzla en ilgili resmi kaynaklar aşağıda listelenmiştir."
+)
+
+
+def _us_dst(day: "datetime.date") -> bool:
+    """ABD yaz saati: Mart'in ikinci pazarindan Kasim'in ilk pazarina kadar (saat dilimi veritabani gerekmez)."""
+    import datetime
+
+    march = datetime.date(day.year, 3, 8)
+    start = march + datetime.timedelta(days=(6 - march.weekday()) % 7)
+    november = datetime.date(day.year, 11, 1)
+    end = november + datetime.timedelta(days=(6 - november.weekday()) % 7)
+    return start <= day < end
+
+
+def daily_quota_reset_hour(now: "datetime.datetime | None" = None) -> int:
+    """Gemini'nin gunluk kotasi Pasifik saatiyle gece yarisi yenilenir; Turkiye (UTC+3) karsiligi.
+
+    Kis: 11.00, ABD yaz saatinde (Mart-Kasim): 10.00. Saat sabit yazilsa Mart'ta yanlis kalirdi.
+    """
+    import datetime
+
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    pacific = now.astimezone(datetime.timezone(datetime.timedelta(hours=-8)))
+    return 10 if _us_dst(pacific.date()) else 11
+
+
 NO_ANSWER_TEXT = (
     "Bu konuda resmi belgelerde bilgiye ulaşılamadım. "
     "Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
@@ -49,6 +81,7 @@ ANSWER_TEXTS = {
         ),
         "llm_unavailable": LLM_UNAVAILABLE_TEXT,
         "llm_busy": LLM_BUSY_TEXT,
+        "llm_quota_daily": LLM_QUOTA_DAILY_TEXT,
         "sources_label": "Dayanak",
         "status_search": "Resmi kaynaklarda aranıyor",
         "status_write": "Cevap yazılıyor",
@@ -72,6 +105,10 @@ ANSWER_TEXTS = {
         "llm_busy": (
             "Too many questions are coming in right now, so the answer could not be written. "
             "Please ask again in a minute. The official sources most relevant to your question are listed below."
+        ),
+        "llm_quota_daily": (
+            "Our daily limit for writing answers has been reached, so we cannot answer right now. "
+            "Please try again after {time} Türkiye time. The official sources most relevant to your question are listed below."
         ),
         "sources_label": "Sources",
         "status_search": "Searching the official sources",

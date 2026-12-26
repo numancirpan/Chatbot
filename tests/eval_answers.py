@@ -30,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from core.prompts import LLM_BUSY_TEXT  # noqa: E402
+from core.prompts import LLM_BUSY_TEXT, LLM_QUOTA_DAILY_TEXT  # noqa: E402
 from core.chatbot import LLM_UNAVAILABLE_TEXT, NO_ANSWER_TEXT, SCOPE_CLARIFICATION_TEXT, RAGChatbot, content_key, normalize_text  # noqa: E402
 from core import settings  # noqa: E402
 from core.doc_urls import document_guid, resolve_source_url, source_key  # noqa: E402
@@ -88,7 +88,8 @@ def deterministic_flags(answer: str, allow_english: bool = False) -> list:
     if normalize_text(SCOPE_CLARIFICATION_TEXT)[:40] in normalized:
         flags.append("clarification")
     # LLM'e ulasilamadan donen cevap model hatasi degil, olcum hatasidir; ayri gorunsun.
-    if normalize_text(LLM_UNAVAILABLE_TEXT)[:40] in normalized or normalize_text(LLM_BUSY_TEXT)[:40] in normalized:
+    unavailable = (LLM_UNAVAILABLE_TEXT, LLM_BUSY_TEXT, LLM_QUOTA_DAILY_TEXT)
+    if any(normalize_text(text)[:40] in normalized for text in unavailable):
         flags.append("llm_unavailable")
     if len(normalized) < 30:
         flags.append("too_short")

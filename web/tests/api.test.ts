@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { answerKind, copyText, displayText, linkCitations } from "@/lib/answer";
+import { answerKind, copyText, dailyQuotaResetHour, displayText, linkCitations } from "@/lib/answer";
 import { ApiError, streamChat } from "@/lib/api";
 import { ANSWER, answerEvents, BUSY, event, mockApi, NO_ANSWER, streamOf } from "./helpers";
 
@@ -50,6 +50,18 @@ describe("cevap metni", () => {
   ])("sunucu %s derse tür %s olur, metne bakılmaz", async (durum, kind) => {
     mockApi(() => new Response(streamOf(answerEvents(BUSY, [], durum).join(""))));
     expect((await streamChat(params)).kind).toBe(kind);
+  });
+
+  it("günlük kota ayrı tür olur", async () => {
+    mockApi(() => new Response(streamOf(answerEvents(BUSY, [], "kota", "gunluk").join(""))));
+    expect((await streamChat(params)).kind).toBe("quotaDaily");
+    mockApi(() => new Response(streamOf(answerEvents(BUSY, [], "kota", "dakikalik").join(""))));
+    expect((await streamChat(params)).kind).toBe("quota");
+  });
+
+  it("günlük kotanın Türkiye saati ABD yaz saatine göre değişir", () => {
+    expect(dailyQuotaResetHour(new Date("2026-12-26T09:00:00Z"))).toBe(11);
+    expect(dailyQuotaResetHour(new Date("2027-07-01T09:00:00Z"))).toBe(10);
   });
 
   it("sunucu türü söylemezse sabit metinlerden tanır", () => {

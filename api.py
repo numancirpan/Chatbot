@@ -106,6 +106,9 @@ class ChatResponse(BaseModel):
     durum: AnswerStatus = Field(
         default="yanit", description="Cevabin turu; anlamlari core/chatbot.py last_status aciklamasinda"
     )
+    kota_turu: Literal["gunluk", "dakikalik"] | None = Field(
+        default=None, description="Yalniz durum 'kota' iken: gunluk kota mi doldu, dakikalik sinir mi"
+    )
 
 
 class FeedbackRequest(BaseModel):

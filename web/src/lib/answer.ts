@@ -7,11 +7,12 @@ import type { Source } from "@/lib/api";
  * answer:   belgeye dayanan cevap
  * noSource: belgelerde yanıt yok
  * clarify:  bot bölüm soruyor
- * quota:    dil modelinin kullanım sınırı doldu
+ * quota:    dil modelinin dakikalık sınırı doldu (bir dakika sonra yeniden denenebilir)
+ * quotaDaily: dil modelinin günlük kotası doldu (Pasifik gece yarısına kadar yeniden denemek boşuna)
  * busy:     dil modeline ulaşılamadı
  * plain:    selamlaşma gibi, belgeye dayanmayan cevap
  */
-export type AnswerKind = "answer" | "noSource" | "clarify" | "quota" | "busy" | "plain";
+export type AnswerKind = "answer" | "noSource" | "clarify" | "quota" | "quotaDaily" | "busy" | "plain";
 
 const SERVER_KINDS: Record<string, AnswerKind> = {
   yanit: "answer",
@@ -36,7 +37,8 @@ const MARKERS: [AnswerKind, string[]][] = [
   ],
 ];
 
-export function answerKind(text: string, sources: Source[], status?: string): AnswerKind {
+export function answerKind(text: string, sources: Source[], status?: string, quotaType?: string | null): AnswerKind {
+  if (status === "kota" && quotaType === "gunluk") return "quotaDaily";
   const known = status ? SERVER_KINDS[status] : undefined;
   if (known) return known;
   const normalized = text.toLocaleLowerCase("tr-TR").replace(/ı/g, "i");
@@ -74,4 +76,22 @@ export function copyText(text: string, sources: Source[]): string {
   const list = sources.map((source) => `[${source.number}] ${source.title}\n${source.url}`).join("\n");
   const body = displayText(text).replace(CITATION, (_, inner: string) => `[${(inner.match(/\d+/g) ?? []).join(", ")}]`);
   return list ? `${body}\n\n${list}` : body;
+}
+
+/**
+ * Gemini'nin günlük kotası Pasifik saatiyle gece yarısı yenilenir. Türkiye (UTC+3) karşılığı kışın
+ * 11.00, ABD yaz saatinde (Mart-Kasım) 10.00. Tarayıcının saat dilimi veritabanından okunur;
+ * okunamazsa kış saati varsayılır. Sunucudaki karşılığı: core/prompts.py daily_quota_reset_hour.
+ */
+export function dailyQuotaResetHour(now: Date = new Date()): number {
+  try {
+    const part = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", timeZoneName: "shortOffset" })
+      .formatToParts(now)
+      .find((item) => item.type === "timeZoneName")?.value;
+    const match = part?.match(/GMT([+-]\d+)/);
+    if (match) return 3 - Number(match[1]); // Pasifik gece yarısı = UTC -offset saat; Türkiye = UTC+3
+  } catch {
+    // eski tarayıcı: aşağıdaki varsayılan
+  }
+  return 11;
 }

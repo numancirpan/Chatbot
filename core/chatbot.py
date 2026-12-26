@@ -106,6 +106,7 @@ from core.prompts import (  # noqa: F401
     REWRITE_SCHEMA,
     SCOPE_CLARIFICATION_TEXT,
     build_casual_response,
+    daily_quota_reset_hour,
     extract_cited_indexes,
     looks_english,
     needs_turkish_search,
@@ -845,6 +846,11 @@ KANITLAR:
             self.last_quota_kind = exc.quota_kind if exc.quota else ""
             # LLM kapaliysa API 500 vermez: kanit secildigi icin ilgili kaynaklar yine gosterilir.
             print(f"UYARI: {exc}")
+            if exc.quota and exc.quota_kind == "gunluk":
+                # Ayni gun beklemek ise yaramaz: ogrenciye ne zaman yeniden deneyecegi soylenir.
+                hour = daily_quota_reset_hour()
+                time_text = f"{hour}:00" if self.answer_language == "en" else f"{hour}.00"
+                return self._with_greeting(self._text("llm_quota_daily").format(time=time_text))
             return self._with_greeting(self._text("llm_busy" if exc.quota else "llm_unavailable"))
         answer = extract_final_answer(raw)
         self.last_cited_indexes = extract_cited_indexes(raw, answer)
@@ -936,7 +942,14 @@ KANITLAR:
             "cevap": answer,
             "kaynaklar": sources,
             "durum": self.last_status,
+            # Yalniz kota durumunda: "gunluk" ya da "dakikalik" (bu surecin kendi dakikalik sirasi da dakikalik sayilir)
+            "kota_turu": self._quota_type(),
         }
+
+    def _quota_type(self) -> Optional[str]:
+        if self.last_status != "kota":
+            return None
+        return "gunluk" if self.last_quota_kind == "gunluk" else "dakikalik"
 
 
 if __name__ == "__main__":
