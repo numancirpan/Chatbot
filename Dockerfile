@@ -34,7 +34,7 @@ COPY requirements-api.txt .
 RUN pip install -r requirements-api.txt
 
 COPY core/ core/
-COPY data/chunks.json data/knowledge_base.json data/
+COPY data/chunks.json data/knowledge_base.json data/belge_etiketleri.json data/
 COPY api.py .
 COPY --from=hazirlik /app/models/e5-onnx/ models/e5-onnx/
 COPY --from=hazirlik /app/db/vectors/ db/vectors/
