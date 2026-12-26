@@ -374,9 +374,21 @@ def summarize(rows: list, bot_model: str, judge_model: str, program_scope: str =
     return summary
 
 
+def whole_number(text: str) -> int:
+    """Tam sayi; "5" de "5.0" da kabul edilir. GitHub'in telefon uygulamasi workflow'daki sayi
+    alanini "0.0" diye gonderiyor (26 Ara: K2 #8 bu yuzden hic soru sormadan durdu)."""
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"tam sayi degil: {text!r}") from None
+    if not value.is_integer() or value < 0:
+        raise argparse.ArgumentTypeError(f"0 ya da pozitif tam sayi olmali: {text!r}")
+    return int(value)
+
+
 def main(argv: list | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--limit", type=whole_number, default=0)
     # gemma3:12b denendi: yanlis sayi/tarihleri kaciriyor (5 anlasmazliktan 3'unde qwen3.6 hakli, CHECKPOINT.md).
     parser.add_argument("--judge-model", default=settings.JUDGE_MODEL)
     parser.add_argument("--cases", help="Katman 3 dosyasi (turns/behavior bicimi); verilmezse golden set")
