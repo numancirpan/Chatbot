@@ -1033,6 +1033,110 @@ def paragraph_chunks(text: str, meta: Dict, skip=None) -> List[Dict]:
     return chunks
 
 
+# Buyuk harfle yazilmis bolum basligi ("KURUMİÇİ YATAY GEÇİŞ BAŞVURULARI"): 1-3 satir, kucuk harf yok,
+# altinda kucuk harfli metin. Daha uzun buyuk harfli satir dizileri tablo basligidir, bolum sayilmaz.
+SECTION_HEADING_MAX_LINES = 3
+SECTION_HEADING_MAX_LENGTH = 90
+# Bolum metni bundan uzunsa ya da kelimelerinin dortte birinden fazlasi sayiysa baslik bolum basligi
+# sayilmaz (tablo hucresi ya da kurum adi olabilir): baslik o kadar parcanin hepsine eklenmesin.
+SECTION_MAX_LENGTH = MAX_CHUNK * 3
+SECTION_MAX_NUMERIC = 0.25
+SECTION_MIN_AVERAGE = MAX_CHUNK // 2
+SECTION_MAX_COUNT = 8
+
+
+def _is_caps_heading_line(line: str) -> bool:
+    line = line.strip()
+    letters = [ch for ch in line if ch.isalpha()]
+    return (
+        3 <= len(line) <= SECTION_HEADING_MAX_LENGTH
+        and len(letters) >= 3
+        and not any(ch.islower() for ch in letters)
+        and not re.search(r"[.:;,]$", line)
+        and not re.match(r"^(?:\d|[-•*]|\()", line)
+        and not re.search(r"@|https?://|www\.|…|\.{3}", line, re.IGNORECASE)
+        # En az iki gercek kelime: "NOT", "EKLER", ders kodu ("MTH101"), form kodu ("EF – KL - 001") baslik degil.
+        and len(re.findall(r"(?<![\w.])[^\W\d_]{3,}(?![\w.])", line)) >= 2
+    )
+
+
+def heading_sections(text: str) -> List[Tuple[str, str]]:
+    """Madde yapisi olmayan metni buyuk harfli bolum basliklarina gore boler: [(baslik, metin), ...].
+
+    Ayni duyuruda birkac tur anlatiliyor (kurumlar arasi, kurum ici, Ek Madde 1 yatay gecis); duz bolmede
+    bir turun "Gerekli Belgeler" listesi digerinin parcasina karisiyordu. En az iki baslik yoksa bos doner.
+    Basliktan onceki metin basliksiz ilk bolumdur; MIN_CHUNK'tan kisa bolum sonrakine katilir."""
+    lines = text.split("\n")
+    starts = []  # (satir no, baslik satiri sayisi)
+    i = 0
+    while i < len(lines):
+        run = 0
+        while i + run < len(lines) and _is_caps_heading_line(lines[i + run]):
+            run += 1
+        if run:
+            following = next((line for line in lines[i + run:] if line.strip()), "")
+            if run <= SECTION_HEADING_MAX_LINES and any(ch.islower() for ch in following):
+                starts.append((i, run))
+            i += run
+        else:
+            i += 1
+    # Ayni baslik birden cok kez geciyorsa tablo ya da sayfa basligidir ("KURUM İÇİ YATAY GEÇİŞ" sutunu).
+    def heading_at(line_no: int, run: int) -> str:
+        return " ".join(line.strip() for line in lines[line_no : line_no + run])
+
+    counts = Counter(heading_at(line_no, run) for line_no, run in starts)
+    starts = [(line_no, run) for line_no, run in starts if counts[heading_at(line_no, run)] == 1]
+    if len(starts) < 2:
+        return []
+    sections = []
+    head = "\n".join(lines[: starts[0][0]]).strip()
+    if head:
+        sections.append(("", head))
+    for index, (line_no, run) in enumerate(starts):
+        end = starts[index + 1][0] if index + 1 < len(starts) else len(lines)
+        heading = heading_at(line_no, run)
+        body = "\n".join(lines[line_no:end]).strip()
+        tokens = body.split()
+        numeric = sum(bool(re.search(r"\d", token)) for token in tokens) / max(1, len(tokens))
+        # Uzun ya da sayi agirlikli bolum (ucret tablosunda fakulte adi) bolum sayilmaz.
+        is_section = len(body) <= SECTION_MAX_LENGTH and numeric <= SECTION_MAX_NUMERIC
+        sections.append((heading if is_section else "", body))
+    merged: List[Tuple[str, str]] = []
+    carry = ""
+    for heading, body in sections:
+        body = f"{carry}\n{body}".strip() if carry else body
+        carry = ""
+        if len(body) < MIN_CHUNK:
+            carry = body
+            continue
+        merged.append((heading, body))
+    if carry:
+        if merged:
+            merged[-1] = (merged[-1][0], f"{merged[-1][1]}\n{carry}")
+        else:
+            merged.append(("", carry))
+    headed = [body for heading, body in merged if heading]
+    # Kisa bolumlu metin (form, ders kurulu listesi) eskisi gibi kalir: her kisa bolum ayri
+    # parca olunca parca sayisi ikiye katlaniyordu. Bolumler ortalama yarim parcadan uzun olmali.
+    # Onlarca baslikli kitapcik ya da rapor da eskisi gibi kalir; kural birkac turu anlatan duyurular icin.
+    if not 2 <= len(headed) <= SECTION_MAX_COUNT or sum(map(len, headed)) / len(headed) < SECTION_MIN_AVERAGE:
+        return []
+    return merged
+
+
+def section_chunks(sections: List[Tuple[str, str]], meta: Dict, chunker) -> List[Dict]:
+    """Her bolum kendi parcalarina bolunur; bolumun her parcasi basligiyla baslar ve "baglam"i basliktir."""
+    chunks = []
+    for heading, body in sections:
+        for chunk in chunker(body, meta):
+            if heading:
+                chunk["baglam"] = heading
+                if heading not in chunk["content"][: len(heading) + 40]:
+                    chunk["content"] = f"{heading}\n{chunk['content']}"
+            chunks.append(chunk)
+    return chunks
+
+
 def announcement_chunks(text: str, meta: Dict) -> List[Dict]:
     chunks = []
     for paragraph in split_sentences(text, MAX_CHUNK):
@@ -1178,11 +1282,14 @@ def process_entry(entry: Dict) -> List[Dict]:
 
     if calendar:
         return paragraph_chunks(body, meta, skip=skip_calendar_chunk)  # "Ek Madde 1" madde sayilmaz; takvim gurultu sayilmaz
-    if re.search(r"(?:MADDE|Madde)\s+\d+", cleaned):
+    # Yonetmelik: satir basinda "MADDE n". Metin icinde "(Ek Madde 1) uyarinca" gecmesi yetmez.
+    if _ARTICLE_START.search(cleaned):
         return regulation_chunks(cleaned, meta)
-    if category == "duyuru" and len(cleaned) < MAX_CHUNK * 2:
-        return announcement_chunks(cleaned, meta)
-    return paragraph_chunks(cleaned, meta)
+    chunker = announcement_chunks if category == "duyuru" and len(cleaned) < MAX_CHUNK * 2 else paragraph_chunks
+    sections = heading_sections(cleaned)
+    if sections:
+        return section_chunks(sections, meta, chunker)
+    return chunker(cleaned, meta)
 
 
 CALENDAR_TITLE = re.compile(r"\b(20\d\d)\s*-\s*20\d\d\b.*\bakademik takvim")
