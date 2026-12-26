@@ -70,6 +70,7 @@ const post = (path: string, body: unknown, signal?: AbortSignal) =>
 interface RawAnswer {
   cevap?: unknown;
   durum?: string;
+  kota_turu?: string | null;
   kaynaklar?: { baslik?: string; kategori?: string; url?: string; kaynak_no?: number | null }[];
 }
 
@@ -80,7 +81,7 @@ function toAnswer(raw: RawAnswer): Answer {
     url: item.url ?? "",
     number: item.kaynak_no ?? index + 1,
   }));
-  return { text: raw.cevap, sources, kind: answerKind(raw.cevap, sources, raw.durum) };
+  return { text: raw.cevap, sources, kind: answerKind(raw.cevap, sources, raw.durum, raw.kota_turu) };
 }
 
 /**
