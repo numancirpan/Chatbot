@@ -789,14 +789,52 @@ def is_follow_up_query(query: str) -> bool:
 # Ogrencilerin kullandigi ama belgelerde gecmeyen terimler: aramaya belgedeki karsiligi eklenir.
 # Akademik takvimde "add-drop" yok, "Ders Ekleme / Silme" var.
 # "ÇAP" kisaltmasi akademik takvimde gecmiyor; orada "Çift Anadal ve Yandal Başvuruları" yaziyor (K2 25 Ara).
+# "GANO" yonetmelikte gecmiyor; ayni ortalama orada "AGNO" (ağırlıklı genel not ortalaması) (K2 26 Ara).
 SEARCH_TERM_EXPANSIONS = {
     "add drop": "ders ekleme silme",
     "cap": "çift anadal",
+    "gano": "agno ağırlıklı genel not ortalaması",
+}
+
+# Kelime koku eslesmesi: ogrenci "bırakmak, bırakırsam, vazgeçtim" yazar, yonergeler ayni islemi
+# "kayıt silme" ve "ilişiğin kesilmesi" diye adlandirir (Yandal Program Yönergesi Madde 10; K2 26 Ara,
+# "Yandalı bırakmak istersem ne olur?" sorusunda bu madde aramaya hic gelmiyordu).
+SEARCH_STEM_EXPANSIONS = {
+    "birak": "kayıt silme ilişiğin kesilmesi",
+    "vazgec": "kayıt silme ilişiğin kesilmesi",
 }
 
 
 def expand_search_terms(query: str) -> str:
-    """Sorudaki terimin belgedeki karsiligini aramaya ekler. Terim kelime olarak eslesir ("cap" "kacap"ta degil)."""
-    padded = f" {normalize_text(query).replace('-', ' ')} "
+    """Sorudaki terimin belgedeki karsiligini aramaya ekler. Terim kelime olarak eslesir ("cap" "kacap"ta degil),
+    kok ise kelimenin basinda ("birak" "bırakırsam"da)."""
+    normalized = normalize_text(query).replace("-", " ")
+    padded = f" {normalized} "
+    words = normalized.split()
     extra = [value for key, value in SEARCH_TERM_EXPANSIONS.items() if f" {key} " in padded]
+    for stem, value in SEARCH_STEM_EXPANSIONS.items():
+        if value not in extra and any(word.startswith(stem) for word in words):
+            extra.append(value)
     return " ".join([query, *extra]) if extra else query
+
+
+# "staj dışında", "staj hariç": soru o konuyu ISTEMIYOR, ama kelime aramada en guclu terim olup o konunun
+# belgelerini getiriyordu ("staj dışında hangi mezuniyet şartları" sorusunda 20 parcanin coğu staj
+# sayfasiydi, Lisans Yönetmeliği'nin mezuniyet maddesi gelmedi; K2 26 Ara). Disarida birakilan kelime
+# aramadan cikarilir. Yer bildiren kaliplar ("yurt dışında", "mesai dışında") anlamli oldugu icin kalir.
+_EXCLUSION_WORDS = {"disinda", "disindaki", "haric", "haricinde", "harici", "haricindeki"}
+_PLACE_BEFORE_EXCLUSION = {"yurt", "yurtici", "mesai", "kampus", "universite", "okul", "il", "sehir", "ulke"}
+
+
+def drop_excluded_terms(query: str) -> str:
+    """Sorudan "X dışında / X hariç" kalibindaki X'i ve kalip kelimesini cikarir (yalniz arama icin)."""
+    words = str(query or "").split()
+    normalized = [normalize_text(word).strip(".,;:!?\"'()") for word in words]
+    drop = set()
+    for i, word in enumerate(normalized):
+        if word in _EXCLUSION_WORDS and i > 0 and normalized[i - 1] not in _PLACE_BEFORE_EXCLUSION:
+            drop.update({i - 1, i})
+    if not drop:
+        return query
+    kept = [word for i, word in enumerate(words) if i not in drop]
+    return " ".join(kept) if kept else query
