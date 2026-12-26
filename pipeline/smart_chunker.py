@@ -951,6 +951,9 @@ def regulation_chunks(text: str, meta: Dict) -> List[Dict]:
     - fikrada "a) Kinama: ..." gibi tanimli bentler varsa ve fikra birden fazla parcaya bolunduyse,
       bentlerin adlarini sirayla veren bir ozet parca eklenir (metin belgedeki ifadelerin aynisi).
     """
+    # Yonetmelik satir basinda "MADDE n" ile baslar; metin icinde "(Ek Madde 1) uyarinca" gecen duyuru degil.
+    if not _ARTICLE_START.search(text):
+        return paragraph_chunks(text, meta)
     chunks = []
     for section in _article_sections(text):
         section = section.strip()
@@ -1004,7 +1007,12 @@ def regulation_chunks(text: str, meta: Dict) -> List[Dict]:
     return chunks or paragraph_chunks(text, meta)
 
 
-def paragraph_chunks(text: str, meta: Dict, skip=None) -> List[Dict]:
+def paragraph_chunks(text: str, meta: Dict, skip=None, sections: bool = True) -> List[Dict]:
+    # Buyuk harfli bolum basliklari varsa her bolum ayri parcalanir (takvimde, skip verilince, bolme yok).
+    if sections and skip is None:
+        parts = heading_sections(text)
+        if parts:
+            return section_chunks(parts, meta, lambda body, m: paragraph_chunks(body, m, sections=False))
     skip = skip or should_skip_chunk
     chunks = []
     buffer = ""
@@ -1137,7 +1145,11 @@ def section_chunks(sections: List[Tuple[str, str]], meta: Dict, chunker) -> List
     return chunks
 
 
-def announcement_chunks(text: str, meta: Dict) -> List[Dict]:
+def announcement_chunks(text: str, meta: Dict, sections: bool = True) -> List[Dict]:
+    if sections:
+        parts = heading_sections(text)
+        if parts:
+            return section_chunks(parts, meta, lambda body, m: announcement_chunks(body, m, sections=False))
     chunks = []
     for paragraph in split_sentences(text, MAX_CHUNK):
         if not should_skip_chunk(paragraph, meta):
@@ -1282,14 +1294,11 @@ def process_entry(entry: Dict) -> List[Dict]:
 
     if calendar:
         return paragraph_chunks(body, meta, skip=skip_calendar_chunk)  # "Ek Madde 1" madde sayilmaz; takvim gurultu sayilmaz
-    # Yonetmelik: satir basinda "MADDE n". Metin icinde "(Ek Madde 1) uyarinca" gecmesi yetmez.
-    if _ARTICLE_START.search(cleaned):
+    if re.search(r"(?:MADDE|Madde)\s+\d+", cleaned):
         return regulation_chunks(cleaned, meta)
-    chunker = announcement_chunks if category == "duyuru" and len(cleaned) < MAX_CHUNK * 2 else paragraph_chunks
-    sections = heading_sections(cleaned)
-    if sections:
-        return section_chunks(sections, meta, chunker)
-    return chunker(cleaned, meta)
+    if category == "duyuru" and len(cleaned) < MAX_CHUNK * 2:
+        return announcement_chunks(cleaned, meta)
+    return paragraph_chunks(cleaned, meta)
 
 
 CALENDAR_TITLE = re.compile(r"\b(20\d\d)\s*-\s*20\d\d\b.*\bakademik takvim")
