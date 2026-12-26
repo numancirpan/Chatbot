@@ -1,5 +1,16 @@
 {
-  "exclude_exact_urls": [],
+  "exclude_exact_urls_comment": "Yenisi yayimlanmis yonergelerin eski surumleri (26 Ara 2026, Numan'in onayiyla). Sira: Yaz Okulu 2012, Muhendislik Fak. Staj 2011, Diploma belgeleri 2015, Yabanci Dil Hazirlik 2010, Uluslararasi Ogrenci Kabulu (2025 surumu), Egitim Koordinatorlugu 2015, Orman Fak. Staj 2009, Tip Fak. Egitim-Ogretim ve Sinav (2018), Ders Disi Etkinlikler Bilisim Esaslari (2018). Crawler bu adresleri cekmez, parcalayici veride kalanlari almaz.",
+  "exclude_exact_urls": [
+    "https://content.duzce.edu.tr/file/601bc21b-7b87-4ba6-8ed8-117b9d91ad45",
+    "https://content.duzce.edu.tr/file/3321b5e0-6a3d-4c8a-9e15-5106f29a8a27",
+    "https://content.duzce.edu.tr/file/77e606e0-323d-4d27-b103-2bb3bbd2228c",
+    "https://content.duzce.edu.tr/file/b239ad8a-b24a-4a76-8ec0-92ca69c1f550",
+    "https://content.duzce.edu.tr/file/06193c82-1968-4c61-9891-d55538ef9528",
+    "https://panel.duzce.edu.tr//Dosya/GetFile/2139cc8a-abdb-48f6-9135-50a60dc2957c",
+    "https://content.duzce.edu.tr/file/ed2f2267-af1f-4c96-a03d-acd13fe87cc3",
+    "https://panel.duzce.edu.tr//Dosya/GetFile/0070ab4a-559e-41a3-b1c7-1c28b68f0514",
+    "https://content.duzce.edu.tr/file/3dce5c1d-ceba-4b37-baa9-90e604d91f62"
+  ],
   "exclude_url_contains": [
     "tum-duyurular"
   ],

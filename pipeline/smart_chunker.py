@@ -1226,6 +1226,25 @@ def load_title_exclusions(path: str = RULES_FILE) -> List[str]:
         return []
 
 
+def normalize_rule_url(url: str) -> str:
+    """Kural karsilastirmasi icin adres: sondaki / ve #bolum atilir, kucuk harf (crawler ile ayni)."""
+    return (url or "").split("#", 1)[0].rstrip("/").lower()
+
+
+def load_url_exclusions(path: str = RULES_FILE) -> set:
+    """source_rules.json'daki 'exclude_exact_urls'. Crawler bu adresleri cekmez; parcalayici da
+    veride kalmis eski kayitlarini almaz (or. yenisi yayimlanmis bir yonergenin eski surumu)."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return {normalize_rule_url(item) for item in json.load(f).get("exclude_exact_urls", []) if item}
+    except (FileNotFoundError, json.JSONDecodeError):
+        return set()
+
+
+def is_excluded_url(url: str, exclusions: set) -> bool:
+    return normalize_rule_url(url) in exclusions
+
+
 def is_out_of_scope(title: str, exclusions: List[str]) -> bool:
     """Ogrenci sorulariyla ilgisi olmayan belge mi (personel, hastane, idari isleyis)?"""
     normalized = normalize_text(title)
@@ -1262,10 +1281,15 @@ if __name__ == "__main__":
     all_chunks: List[Dict] = []
     category_counter: Dict[str, int] = {}
     exclusions = load_title_exclusions()
+    url_exclusions = load_url_exclusions()
     calendar_min_year = load_calendar_min_year()
     out_of_scope: Counter = Counter()
+    excluded_urls: Counter = Counter()
     old_calendars: Counter = Counter()
     for record in records:
+        if is_excluded_url(record.get("url", ""), url_exclusions):
+            excluded_urls[record.get("baslik") or record.get("url", "")] += 1
+            continue
         produced = process_entry(record)
         if produced and is_out_of_scope(produced[0]["source_title"], exclusions):
             out_of_scope[produced[0]["source_title"]] += len(produced)
@@ -1281,6 +1305,8 @@ if __name__ == "__main__":
     if out_of_scope:
         print(f"Kapsam disi (source_rules.json exclude_title_contains): {len(out_of_scope)} belge, "
               f"{sum(out_of_scope.values())} parca alinmadi")
+    if excluded_urls:
+        print(f"Adresi haric tutulan (source_rules.json exclude_exact_urls): {sum(excluded_urls.values())} kayit alinmadi")
     if old_calendars:
         print(f"Eski akademik takvim ({calendar_min_year} oncesi): {len(old_calendars)} takvim, "
               f"{sum(old_calendars.values())} parca alinmadi")
