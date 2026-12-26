@@ -151,3 +151,28 @@ def test_yenileme_yalniz_takvim_ve_harc_pdflerini_secer():
     assert is_table_document({"icerik_tipi": "pdf", "baslik": "2026-2027 Eğitim-Öğretim Yılı Harç Ücretleri"})
     assert not is_table_document({"icerik_tipi": "pdf", "baslik": "Ders Görevlendirmelerine İlişkin Usul ve Esaslar", "icerik": "ek ders ücreti"})
     assert not is_table_document({"icerik_tipi": "html", "baslik": "Akademik Takvim"})
+
+
+def test_eksik_kaynaklar_yalniz_veride_olmayan_adresleri_ceker(monkeypatch):
+    import pipeline.crawler as crawler_module
+    from pipeline import tablolari_yenile
+
+    calls = []
+
+    class FakeCrawler:
+        config = {
+            "duyurular": ["https://ogrenciisleri.duzce.edu.tr/duyuru/1", "https://ogrenciisleri.duzce.edu.tr/duyuru/2"],
+            "fakulte_bolum": ["https://bm.mf.duzce.edu.tr/sayfa/5910/x"],
+        }
+
+        def process_url(self, url, category):
+            calls.append(url)
+            if url.endswith("/x"):
+                return None  # alinamayan adres eklenmez
+            return {"url": url, "baslik": "Yeni", "kategori": category, "icerik": "metin"}
+
+    monkeypatch.setattr(crawler_module, "AdvancedUniversityCrawler", FakeCrawler)
+    records = [{"url": "https://ogrenciisleri.duzce.edu.tr/duyuru/1/", "icerik": "eski"}]
+    added = tablolari_yenile.missing_sources(records)
+    assert calls == ["https://ogrenciisleri.duzce.edu.tr/duyuru/2", "https://bm.mf.duzce.edu.tr/sayfa/5910/x"]
+    assert [record["url"] for record in added] == ["https://ogrenciisleri.duzce.edu.tr/duyuru/2"]

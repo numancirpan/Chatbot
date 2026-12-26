@@ -1,4 +1,5 @@
-"""Takvim ve harc PDF'lerini tablo okuyucuyla (pipeline/pdf_tables.py) yeniden ceker, veriyi yeniden uretir.
+"""Takvim ve harc PDF'lerini tablo okuyucuyla (pipeline/pdf_tables.py) yeniden ceker, config.json'da olup
+veride olmayan kaynaklari ekler, veriyi yeniden uretir.
 
 Butun siteyi taramadan, yalniz bu belgeler icin. Universitenin belge sunucusu GitHub'dan ve bulut
 ortamindan erisilemedigi icin kendi bilgisayarinda calistirilir. Proje klasorunde, sanal ortam acikken:
@@ -8,7 +9,8 @@ ortamindan erisilemedigi icin kendi bilgisayarinda calistirilir. Proje klasorund
 
 Secilen belgeler: data/knowledge_base.json'daki PDF kayitlarindan basliginda ya da metninin basinda
 "akademik takvim", "harç ücret", "katkı payı" ya da "öğrenim ücret" gecenler. Her biri yeniden indirilir; tablolari guvenle okunursa
-metni satir satir olur, okunamazsa eski metni aynen kalir. Sonra smart_chunker ve noise_audit calisir.
+metni satir satir olur, okunamazsa eski metni aynen kalir. config.json'daki baslangic adreslerinden
+veride hic olmayanlar (yeni eklenen kaynaklar) da cekilip eklenir. Sonra smart_chunker ve noise_audit calisir.
 Ekrana her belgeden okunan tablo satirlari yazilir: birkacini PDF ile karsilastir.
 """
 
@@ -68,6 +70,27 @@ def refetch(records: list) -> list:
     return changed
 
 
+def missing_sources(records: list) -> list:
+    """config.json'daki baslangic adreslerinden veride olmayanlari cekip yeni kayit olarak dondurur."""
+    from core.doc_urls import current_document_url
+    from pipeline.crawler import AdvancedUniversityCrawler
+
+    known = {current_document_url(record.get("url", "")).rstrip("/").lower() for record in records}
+    crawler = AdvancedUniversityCrawler()
+    added = []
+    for category, urls in crawler.config.items():
+        for url in urls:
+            if current_document_url(url).rstrip("/").lower() in known:
+                continue
+            record = crawler.process_url(url, category)
+            if record:
+                added.append(record)
+                print(f"  eklendi: {record.get('baslik') or url}")
+            else:
+                print(f"  ALINAMADI: {url}")
+    return added
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--push", action="store_true", help=f"{BRANCH} dalini acip GitHub'a gonder")
@@ -78,7 +101,10 @@ def main() -> int:
     print(f"{len(targets)} takvim/harc PDF'i yeniden cekiliyor...")
     changed = refetch(targets)
     print(f"{len(changed)} belgenin tablolari satir satir okundu.")
-    if not changed:
+    print("config.json'da olup veride olmayan kaynaklar cekiliyor...")
+    added = missing_sources(records)
+    records.extend(added)
+    if not changed and not added:
         print("Degisen belge yok; veri aynen kaldi.")
         return 1
     KB.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -86,7 +112,7 @@ def main() -> int:
     for script in (["pipeline/smart_chunker.py"], ["pipeline/noise_audit.py", "--apply"]):
         subprocess.run([sys.executable, *script], cwd=ROOT, check=True)
 
-    for record in changed:
+    for record in changed + [record for record in added if TABLE_START in record.get("icerik", "")]:
         _, tables = split_tables(record["icerik"])
         rows = [line for _, lines in tables for line in lines if not line.startswith("Sütunlar:")]
         print(f"\n== {record.get('baslik') or record['url']}  ({len(rows)} satir)")
@@ -102,7 +128,7 @@ def main() -> int:
         commands = [
             ["git", "checkout", "-b", BRANCH],
             ["git", "add", "data/knowledge_base.json", "data/chunks.json"],
-            ["git", "commit", "-m", "Veri: takvim ve harç tabloları satır satır"],
+            ["git", "commit", "-m", "Veri: takvim ve harç tabloları satır satır, yeni kaynaklar"],
             ["git", "push", "-u", "origin", BRANCH],
         ]
         for command in commands:
