@@ -895,6 +895,22 @@ def _is_heading_line(line: str) -> bool:
     )
 
 
+_CHAPTER_LINE = re.compile(r"^[A-ZÇĞİÖŞÜ]+(?:\s[A-ZÇĞİÖŞÜ]+)?\s+B[ÖO]L[ÜU]M$")
+
+
+def _after_chapter_heading(lines: List[str]) -> bool:
+    """Madde basligindan once bolum basligi mi var? ("BEŞİNCİ BÖLÜM" / "Mezuniyet ve Diplomalar").
+
+    Lisans Yonetmeligi'nde "Mezuniyet ve dereceye giren öğrenciler" basligi bolum basliginin hemen
+    altinda duruyordu; ustundeki satir cumle gibi bitmedigi icin baslik maddeye tasinmiyor, Madde 36
+    "mezuniyet" kelimesi olmadan aranıyordu (mezuniyet şartları sorusunda ilk 20'ye girmiyordu).
+    """
+    tail = [line.strip() for line in lines[-2:]]
+    if tail and _CHAPTER_LINE.match(tail[-1]):
+        return True
+    return len(tail) == 2 and bool(_CHAPTER_LINE.match(tail[0])) and _is_heading_line(tail[1])
+
+
 def _article_sections(text: str) -> List[str]:
     """Metni maddelere boler. Maddenin basligi PDF'te "MADDE n" satirinin hemen ustunde durur;
     duz bolmede onceki maddenin sonuna yapisiyordu ("... ertelenemez. Kayit islemleri").
@@ -906,7 +922,7 @@ def _article_sections(text: str) -> List[str]:
         if (
             len(lines) >= 2
             and _is_heading_line(lines[-1])
-            and re.search(r"[.;:]$", lines[-2].strip())
+            and (re.search(r"[.;:]$", lines[-2].strip()) or _after_chapter_heading(lines[:-1]))
             and _ARTICLE_NO.match(sections[i + 1].lstrip())
         ):
             sections[i] = "\n".join(lines[:-1])

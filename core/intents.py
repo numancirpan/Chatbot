@@ -804,6 +804,14 @@ SEARCH_STEM_EXPANSIONS = {
     "vazgec": "kayıt silme ilişiğin kesilmesi",
 }
 
+# Iki kokun birlikte gectigi sorular: ogrenci "mezuniyet şartları", "mezun olmak için ne gerekir" der;
+# yonetmelik ayni kurali "Mezun olmaya hak kazanmak için ..." diye yazar (Lisans Yönetmeliği Madde 36).
+# Yalniz sart/gereklilik soran sorularda eklenir: "mezuniyet belgesi", "mezuniyet başvurusu" sorularini
+# mezuniyet sartlari maddesine cekmesin.
+SEARCH_PAIR_EXPANSIONS = [
+    (("mezun",), ("sart", "kosul", "gerek", "olabil", "olmak"), "mezun olmaya hak kazanmak"),
+]
+
 
 def expand_search_terms(query: str) -> str:
     """Sorudaki terimin belgedeki karsiligini aramaya ekler. Terim kelime olarak eslesir ("cap" "kacap"ta degil),
@@ -814,6 +822,13 @@ def expand_search_terms(query: str) -> str:
     extra = [value for key, value in SEARCH_TERM_EXPANSIONS.items() if f" {key} " in padded]
     for stem, value in SEARCH_STEM_EXPANSIONS.items():
         if value not in extra and any(word.startswith(stem) for word in words):
+            extra.append(value)
+    for first_stems, second_stems, value in SEARCH_PAIR_EXPANSIONS:
+        if value in extra:
+            continue
+        if any(word.startswith(stem) for word in words for stem in first_stems) and any(
+            word.startswith(stem) for word in words for stem in second_stems
+        ):
             extra.append(value)
     return " ".join([query, *extra]) if extra else query
 
