@@ -145,13 +145,24 @@ describe("cevap durumları", () => {
     expect(await screen.findByText("Bu yanıt bir belgeye dayanmıyor.")).toBeInTheDocument();
   });
 
-  it("kota dolduysa bunu ayrıca söyler", async () => {
-    mockApi(() => new Response(streamOf(answerEvents(BUSY, [SOURCE], "kota").join(""))));
+  it("dakikalık sınır dolduysa bir dakika sonra denemesini söyler", async () => {
+    mockApi(() => new Response(streamOf(answerEvents(BUSY, [SOURCE], "kota", "dakikalik").join(""))));
     open();
     await ask("Sınav ne zaman?");
-    expect(await screen.findByText("Kullanım sınırı doldu")).toBeInTheDocument();
+    expect(await screen.findByText("Şu anda çok yoğunuz")).toBeInTheDocument();
+    expect(screen.getByText(/bir dakika sonra yeniden deneyin/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Yaz Okulu Yönergesi/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Yeniden dene" })).toBeInTheDocument();
+  });
+
+  it("günlük kota dolduysa ne zaman denemesini söyler, yeniden dene göstermez", async () => {
+    mockApi(() => new Response(streamOf(answerEvents(BUSY, [SOURCE], "kota", "gunluk").join(""))));
+    open();
+    await ask("Sınav ne zaman?");
+    expect(await screen.findByText("Bugünlük hizmet veremiyoruz")).toBeInTheDocument();
+    expect(screen.getByText(/Türkiye saatiyle 1[01]\.00 sonrasında/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Yaz Okulu Yönergesi/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Yeniden dene" })).not.toBeInTheDocument();
   });
 
   it("model kapalıysa uyarı, belgeler ve yeniden dene gösterir; beğeni istemez", async () => {

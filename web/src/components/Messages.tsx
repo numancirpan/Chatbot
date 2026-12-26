@@ -7,7 +7,7 @@ import { Markdown } from "@/components/Markdown";
 import { Sources } from "@/components/Sources";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
-import { copyText } from "@/lib/answer";
+import { copyText, dailyQuotaResetHour } from "@/lib/answer";
 
 export function UserMessage() {
   return (
@@ -89,20 +89,31 @@ function CopyButton({ message }: { message: AssistantMessage }) {
 }
 
 /** isLast: yalnızca son cevap yeniden üretilebilir; öncekiler sonraki soruların dayanağıdır. */
+/** Günlük kotanın yenilendiği Türkiye saati: Türkçede "11.00", İngilizcede "11:00". */
+function quotaTime(language: string): string {
+  const hour = dailyQuotaResetHour();
+  return language === "en" ? `${hour}:00` : `${hour}.00`;
+}
+
 export function AnswerMessage({ message, isLast }: { message: AssistantMessage; isLast: boolean }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const feedback = useFeedback(message);
   const kind = message.kind;
   const done = message.status === "done";
-  const busy = done && (kind === "busy" || kind === "quota");
+  const busy = done && (kind === "busy" || kind === "quota" || kind === "quotaDaily");
 
   return (
     <MessagePrimitive.Root className="space-y-3">
       {message.status === "running" && !message.text ? <Waiting stage={message.stage} /> : null}
       {busy ? (
-        <Notice title={t(kind === "quota" ? "quota.title" : "busy.title")} action={isLast ? <Retry /> : null}>
-          {t(kind === "quota" ? "quota.body" : "busy.body")}
-        </Notice>
+        kind === "quotaDaily" ? (
+          // Günlük kota dolduysa "Yeniden dene" düğmesi gösterilmez: aynı gün denemek işe yaramaz.
+          <Notice title={t("quotaDaily.title")}>{t("quotaDaily.body", { time: quotaTime(language) })}</Notice>
+        ) : (
+          <Notice title={t(kind === "quota" ? "quota.title" : "busy.title")} action={isLast ? <Retry /> : null}>
+            {t(kind === "quota" ? "quota.body" : "busy.body")}
+          </Notice>
+        )
       ) : (
         <MessagePrimitive.Parts components={{ Text: Markdown }} />
       )}
