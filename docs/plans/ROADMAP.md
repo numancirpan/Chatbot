@@ -76,7 +76,7 @@ Neden: Oracle'daki ARM işlemcide 7B bir model saniyede birkaç kelime üretir, 
 
 
 - Kod hazır: `LLM_PROVIDER=openai` + `LLM_API_BASE_URL` + `LLM_API_KEY` her OpenAI uyumlu servisle çalışır.
-- **Gemini API** (ücretsiz katman, OpenAI uyumlu adres var): kota model başına değişiyor ve günlük sınır var; ücretsiz katmanda gönderilen içerik Google ürünlerini geliştirmede kullanılabiliyor (KVKK metnine yazılacak). Kesin kotalar Numan'ın AI Studio panelinden okunacak.
+- **Gemini API** (ücretsiz katman, OpenAI uyumlu adres var): kota model başına değişiyor ve günlük sınır var; ücretsiz katmanda gönderilen içerik Google ürünlerini geliştirmede kullanılabiliyor (KVKK metnine yazılacak). Kesin kotalar Numan'ın AI Studio panelinden okunacak. **Okunan değerler (26 Ara 2026, ücretsiz katman, gemini-3.5-flash-lite):** dakikada 250 bin giriş token'ı, dakikada 15 istek, günde 500 istek. Canlı bot ve K2 koşuları aynı projeyi kullandığı için bu sınırları paylaşır: bir K2 koşusu ~100 istek harcar (günde en fazla 2–3 K2). Modele 20 parça giderken soru başına ~7,7 bin token gider; sunucunun dakikada 12 istek sınırıyla en kötü durum ~111 bin token/dakika, yani 250 binin altında.
 - **Groq** (ücretsiz katman, OpenAI uyumlu): ikinci seçenek ve yedek sağlayıcı.
 - Kota dolarsa: önce yedek sağlayıcı, o da yoksa "şu an yoğunuz" mesajı + kaynak listesi (LLM'siz kaynaklı cevap zaten var, PR #11).
 - Ollama yerelde kalır: Numan'ın bilgisayarında K2/K3 hakemi ve karşılaştırma için.
