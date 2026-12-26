@@ -67,9 +67,9 @@ def test_bolum_seciliyse_soru_modele_o_bolumle_gider(engine, fake_llm, question)
     assert "Orman Fakültesi Staj" not in evidence and "Eczacılık Fakültesi Staj" not in evidence
 
 
-def test_secilen_bolumun_staj_sayfasi_ilk_bes_sonucta(engine):
-    titles = _titles(engine.new_session(BM).hybrid_search("Zorunlu staj kaç iş günü?", k=5))
-    assert any("Bilgisayar" in title and "Staj" in title for title in titles)
+# "Secilen bolumun staj sayfasi ilk bes sonucta" testi tests/test_program_scope_canli.py'ye tasindi:
+# burada yalniz BM25 calisiyor ve test yalnizca "kac" kelimesinin BM staj kitapciginda tesadufen
+# gecmesiyle geciyordu (26 Ara, #86). Canlidaki yol BM25 + e5 vektoru; orada denetleniyor.
 
 
 def test_soruda_baska_bolum_varsa_secim_uygulanmaz(engine, fake_llm):
