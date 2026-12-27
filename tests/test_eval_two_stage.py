@@ -172,3 +172,33 @@ def test_summary_answered_and_verified_rate():
     assert summary["answered_verified"] == 2 and summary["answered_verified_rate"] == 0.5
     assert summary["double_verified_rate"] == 0.75  # mevcut oran degismedi
     assert summary["program_scope"] == "bilgisayar_muhendisligi"
+
+
+def test_summary_skips_questions_without_expected_source():
+    """Pilotta tuzak sorunun beklenen kaynagi yok (source_hit None); 27 Ara'da ozet burada cokmustu."""
+    base = {"grounded": True, "answers_question": True, "behavior_ok": True, "double_verified": True, "category": "x", "flags": []}
+    hit = {"source_hit": True, "evidence_hit": True, "source_hit_copy": True, "evidence_hit_copy": True}
+    miss = dict.fromkeys(hit, False)
+    unknown = dict.fromkeys(hit)
+    for rows in ([hit, miss, unknown], [unknown, hit, miss]):  # ilk satirin kaynaksiz olmasi olcumu gizlemez
+        summary = ev.summarize([dict(base, **row) for row in rows], "bot", "judge")
+        assert summary["n"] == 3 and summary["double_verified_rate"] == 1
+        assert summary["source_hit_rate"] == summary["evidence_hit_rate"] == 0.5
+        assert summary["source_hit_copy_rate_answered"] == summary["evidence_hit_copy_rate"] == 0.5
+        assert summary["answered_with_text"] == 2
+    assert "source_hit_rate" not in ev.summarize([dict(base, **unknown)], "bot", "judge")
+
+
+def test_judge_results_are_saved_even_if_summary_fails(tmp_path, monkeypatch):
+    answers = tmp_path / "pilot_answers.json"
+    answers.write_text(json.dumps({"report_name": "pilot", "rows": [{"id": "mk01", "bot_model": "bot"}]}), encoding="utf-8")
+    monkeypatch.setattr(ev, "judge_rows", lambda rows, model: [dict(row, double_verified=True) for row in rows])
+
+    def broken(*args, **kwargs):
+        raise TypeError("ozet")
+
+    monkeypatch.setattr(ev, "summarize", broken)
+    with pytest.raises(TypeError):
+        ev.main(["--judge-file", str(answers), "--out-dir", str(tmp_path)])
+    saved = json.loads((tmp_path / "pilot_eval_latest.json").read_text(encoding="utf-8"))
+    assert saved["rows"][0]["double_verified"] is True

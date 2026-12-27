@@ -352,22 +352,30 @@ def summarize(rows: list, bot_model: str, judge_model: str, program_scope: str =
             for cat in dict.fromkeys(r["category"] for r in rows)
         },
     }
-    if rows[0]["source_hit"] is not None:
-        summary["source_hit_rate"] = sum(r["source_hit"] for r in rows) / total
-        # Kaynak isabeti yalniz cevap verilen satirlarda anlamli: "bulunamadi" cevabi kaynak gostermez.
-        answered = [r for r in rows if not UNANSWERED_FLAGS & set(r["flags"])]
-        summary["answered_with_text"] = len(answered)
-        if answered:
-            summary["source_hit_rate_answered"] = sum(bool(r["source_hit"]) for r in answered) / len(answered)
-    if rows[0].get("evidence_hit") is not None:
-        summary["evidence_hit_rate"] = sum(bool(r.get("evidence_hit")) for r in rows) / total
-    # Kopyalari da isabet sayan ek olcumler (eski cevap dosyalarinda bu alanlar yoktur).
-    if rows[0].get("source_hit_copy") is not None:
-        answered = [r for r in rows if not UNANSWERED_FLAGS & set(r["flags"])]
-        if answered:
-            summary["source_hit_copy_rate_answered"] = sum(bool(r.get("source_hit_copy")) for r in answered) / len(answered)
-    if rows[0].get("evidence_hit_copy") is not None:
-        summary["evidence_hit_copy_rate"] = sum(bool(r.get("evidence_hit_copy")) for r in rows) / total
+    # Beklenen kaynagi olmayan soruda ("Staj raporumu BM399 icin...", tuzak soru) bu alanlar None'dir;
+    # isabet yalniz kaynagi belli sorular uzerinden hesaplanir. Eski cevap dosyalarinda alan hic olmayabilir.
+    def with_value(field: str) -> list:
+        return [r for r in rows if r.get(field) is not None]
+
+    def rate(field: str, among: list) -> float:
+        return sum(bool(r[field]) for r in among) / len(among)
+
+    def answered(among: list) -> list:
+        # "Bulunamadi" cevabi kaynak gostermez; kaynak isabeti yalniz cevap verilen satirlarda anlamli.
+        return [r for r in among if not UNANSWERED_FLAGS & set(r["flags"])]
+
+    if sourced := with_value("source_hit"):
+        summary["source_hit_rate"] = rate("source_hit", sourced)
+        summary["answered_with_text"] = len(answered(sourced))
+        if answered(sourced):
+            summary["source_hit_rate_answered"] = rate("source_hit", answered(sourced))
+    if sourced := with_value("evidence_hit"):
+        summary["evidence_hit_rate"] = rate("evidence_hit", sourced)
+    # Kopyalari da isabet sayan ek olcumler.
+    if sourced := answered(with_value("source_hit_copy")):
+        summary["source_hit_copy_rate_answered"] = rate("source_hit_copy", sourced)
+    if sourced := with_value("evidence_hit_copy"):
+        summary["evidence_hit_copy_rate"] = rate("evidence_hit_copy", sourced)
     summary["llm_unavailable"] = sum("llm_unavailable" in r["flags"] for r in rows)
     quota_kinds = Counter(r["quota_kind"] for r in rows if r.get("quota_kind"))
     if quota_kinds:
@@ -469,6 +477,8 @@ def main(argv: list | None = None) -> int:
 
     out = out_dir / f"{report_name}_eval_latest.json"
     rows = judge_rows(rows, args.judge_model)
+    # Ozet cikarilamazsa hakemin kararlari kaybolmasin (27 Ara: pilotun raporu bu yuzden yazilmadi).
+    out.write_text(json.dumps({"summary": {"error": "ozet cikarilamadi"}, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     summary = summarize(rows, bot_model, args.judge_model, program_scope, search_setup)
     out.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
