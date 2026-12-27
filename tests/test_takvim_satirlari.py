@@ -1,6 +1,7 @@
 """Akademik takvimde tarihlerin aciklamaya baglanmasi ve takvim parcalarinin korunmasi (modelsiz)."""
 
 import json
+import re
 from pathlib import Path
 
 from pipeline.smart_chunker import calendar_rows, looks_like_academic_calendar, process_entry
@@ -92,9 +93,13 @@ def _current_calendar_text() -> str:
 
 def test_veride_guncel_takvimin_tarihleri_var():
     text = _current_calendar_text()
-    assert "son gün 23.09.2026: Ders Ekleme / Silme" in text
+    # Takvim tablosu satir satir okunuyor (pipeline/pdf_tables.py): tarih olayla ayni satirda
+    assert "Başlangıç: 21.09.2026 | Bitiş: 23.09.2026 | Açıklama: Ders Ekleme / Silme" in text
     assert "GÜZ YARIYILI (21 Eylül 2026 - 02 Ocak 2027)" in text
     assert "BAHAR YARIYILI (08 Şubat 2027 - 04 Haziran 2027)" in text
+    # Baharin ara sinavlari bahar basligiyla, guz basligiyla degil (pdf_tables.regroup_table)
+    assert "BAHAR YARIYILI (08 Şubat 2027 - 04 Haziran 2027) | Başlangıç: 3.04.2027 | Bitiş: 11.04.2027" in text
+    assert "GÜZ YARIYILI (21 Eylül 2026 - 02 Ocak 2027) | Başlangıç: 3.04.2027" not in text
 
 
 def test_veride_takvim_metni_kaybolmaz():
@@ -106,11 +111,21 @@ def test_veride_takvim_metni_kaybolmaz():
         if e.get("icerik_tipi") == "pdf" and e.get("baslik", "").startswith("2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi")
     )
     text = _current_calendar_text()
+    from pipeline.pdf_tables import split_tables
+
+    plain, tables = split_tables(raw)
+    # Tablo disindaki her aciklama satiri ve tablonun (bolumlerine ayrilmis) her satiri veride olmali
+    expected = [" ".join(l.split()) for l in plain.splitlines()] + [
+        " ".join(line.split()) for _, lines in tables for line in lines if not line.startswith("Sütunlar:")
+    ]
     missing = [
-        line for line in (" ".join(l.split()) for l in raw.splitlines())
+        line for line in expected
         if len(line) > 15 and not line[0].isdigit() and line not in LETTERHEAD and line not in text
     ]
     assert not missing, missing[:5]
+    # Ham tablodaki her tarih de veride (bolumleme bir satiri dusurmesin)
+    dates = set(re.findall(r"\b\d{1,2}\.\d{2}\.\d{4}\b", raw))
+    assert dates and not [d for d in dates if d not in text]
 
 
 def test_basligi_tablo_satiri_olan_eski_takvimin_yili_metinden_bulunur():
