@@ -29,6 +29,8 @@ LABELS_FILE = os.path.join(ROOT_DIR, "data", "belge_etiketleri.json")
 
 UNIVERSITY = "universite"
 UNDERGRADUATE = "lisans"
+INTERNATIONAL = "uluslararasi"
+AUDIENCES = (INTERNATIONAL,)
 
 # /sayfa/4a82/staj, /duyuru/4266/fakultemz-...: sayfayi kimlik tanitir, arkasindaki ad degisebilir.
 _PAGE_PATH = re.compile(r"^/(sayfa|duyuru)/([0-9a-z]+)(?:/|$)")
@@ -41,6 +43,7 @@ class DocumentLabel:
     units: FrozenSet[str]  # belge kimin icin gecerli: "universite", fakulte ya da bolum
     topic: str
     reason: str
+    audience: str = ""  # "uluslararasi": yalniz yabanci uyruklu / uluslararasi ogrenciler icin; bos: herkes
 
 
 def document_key(url: str) -> str:
@@ -75,6 +78,7 @@ class Labels:
                 units=frozenset(item["birim"]),
                 topic=item["konu"],
                 reason=item["dayanak"],
+                audience=item.get("hedef", ""),
             )
             for url in [item["adres"], *item.get("kopyalar", [])]:
                 self.documents[label_key(url)] = label
@@ -147,6 +151,8 @@ def label_errors(data: Dict) -> List[str]:
             if not values:
                 errors.append(f"{where}: {field} bos")
             errors += [f"{where}: taninmayan {field} '{value}'" for value in values if value not in allowed]
+        if "hedef" in item and item["hedef"] not in AUDIENCES:
+            errors.append(f"{where}: taninmayan hedef '{item['hedef']}'")
         if item.get("konu") not in topics:
             errors.append(f"{where}: taninmayan konu '{item.get('konu')}'")
         if not item.get("dayanak"):
