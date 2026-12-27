@@ -30,6 +30,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
 from core.chatbot import enrich_chunk_metadata  # noqa: E402
+from core.vektor_kontrol import write_reference  # noqa: E402
 from core.light_search import (  # noqa: E402
     IDS_FILE,
     ONNX_DIR,
@@ -54,6 +55,18 @@ TOKENIZER_SOURCES = [
 ]
 
 
+# int8 sikistirma bicimi (onnxruntime quantize_dynamic):
+#   s8      agirlik isaretli 8 bit (27 Ara'ya kadar varsayilan)
+#   s8-7bit agirlik 7 bit (reduce_range): VNNI'siz AVX2/AVX512 islemcide u8*s8 carpimi tasmasin
+#   u8      agirlik isaretsiz 8 bit (u8*u8): tasma sorunu yok, ama ~%40 yavas
+# onnxruntime belgesi VNNI'siz islemcide per-channel ile reduce_range'i oneriyor. s8, VNNI'li ve VNNI'siz
+# makinede farkli sorgu vektoru verdi: ayni kodla K1 (Bilgisayar Muh. secili) %86,2 ve %81,9. Canli sunucu
+# (AMD EPYC 7551) VNNI'siz. s8-7bit iki turde de birebir ayni sonucu verdi (%83,0), bellek ve hiz ayni
+# (deney PR'i #107, 6 makine).
+INT8_MODES = ("s8", "s8-7bit", "u8")
+INT8_MODE = "s8-7bit"
+
+
 def download_first(sources):
     from huggingface_hub import hf_hub_download
 
@@ -68,7 +81,7 @@ def download_first(sources):
     raise RuntimeError("Model dosyasi indirilemedi:\n" + "\n".join(errors))
 
 
-def prepare_model(model_dir: str, quantize: bool, fp32_dir: str = "") -> None:
+def prepare_model(model_dir: str, quantize: bool, fp32_dir: str = "", int8_mode: str = INT8_MODE) -> None:
     os.makedirs(model_dir, exist_ok=True)
     tokenizer = download_first(TOKENIZER_SOURCES)
     shutil.copyfile(tokenizer, os.path.join(model_dir, "tokenizer.json"))
@@ -92,7 +105,10 @@ def prepare_model(model_dir: str, quantize: bool, fp32_dir: str = "") -> None:
         source_size = os.path.getsize(source)
     # Dinamik int8: agirliklar 8 bit saklanir, aktivasyonlar calisma aninda olceklenir.
     # per_channel: her cikis kanali kendi olcegini alir; tek olcege gore daha az hassasiyet kaybi.
-    quantize_dynamic(source, target, weight_type=QuantType.QInt8, per_channel=True)
+    if int8_mode == "u8":
+        quantize_dynamic(source, target, weight_type=QuantType.QUInt8, per_channel=True)
+    else:
+        quantize_dynamic(source, target, weight_type=QuantType.QInt8, per_channel=True, reduce_range=int8_mode == "s8-7bit")
     for stale in (os.path.join(model_dir, "model.onnx"), cut):
         if os.path.exists(stale):
             os.remove(stale)
@@ -201,6 +217,7 @@ def main() -> None:
     parser.add_argument("--model-dir", default=ONNX_DIR)
     parser.add_argument("--vector-dir", default=VECTOR_DIR)
     parser.add_argument("--no-quantize", action="store_true", help="int8'e sikistirma (daha cok bellek)")
+    parser.add_argument("--int8-mode", choices=INT8_MODES, default=INT8_MODE, help="int8 agirlik bicimi")
     parser.add_argument("--skip-download", action="store_true", help="models/e5-onnx hazirsa yalniz vektorleri yaz")
     parser.add_argument("--check", action="store_true", help="sentence-transformers ile karsilastir")
     parser.add_argument(
@@ -213,8 +230,11 @@ def main() -> None:
 
     fp32_dir = os.path.join(os.path.dirname(args.model_dir), "e5-onnx-fp32") if args.passage_model == "fp32" else ""
     if not args.skip_download:
-        prepare_model(args.model_dir, quantize=not args.no_quantize, fp32_dir=fp32_dir)
+        prepare_model(args.model_dir, quantize=not args.no_quantize, fp32_dir=fp32_dir, int8_mode=args.int8_mode)
     encoder = build_vectors(fp32_dir or args.model_dir, args.vector_dir)
+    if fp32_dir or args.no_quantize:
+        # Canli sunucudaki sorgu vektoru kontrolu icin fp32 karsiliklar (core/vektor_kontrol.py)
+        print("kontrol vektorleri yazildi:", write_reference(encoder, args.vector_dir))
     if args.check:
         check_against_sentence_transformers(encoder)
         if fp32_dir:
