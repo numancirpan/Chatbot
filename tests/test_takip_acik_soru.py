@@ -150,3 +150,13 @@ def test_sohbet_kurallari_onceki_durum_ve_kosul(no_models, monkeypatch):
     for text in ("kendi durumu için söylediği bilgi", "olumsuz koşulla başlama"):
         assert text not in first  # ilk soruda istem degismez (K2)
         assert text in second
+
+
+def test_ingilizce_yeni_konu_turkcesiyle_aranir(no_models, monkeypatch):
+    provider = ScriptedProvider(follow_up={"yeni_konu": True, "soru": "Transkript nereden alınır?"})
+    bot, searched = make_bot(monkeypatch, provider)
+    bot.chat("How many ECTS can I take in summer school?")
+    bot.chat("Where can I get my transcript?")
+    assert searched[-1] == "Transkript nereden alınır?"
+    # Ek ceviri istegi yok: ikinci mesajda yalniz takip ve cevap cagrisi.
+    assert [c["kind"] for c in provider.calls][-2:] == ["takip", "cevap"]

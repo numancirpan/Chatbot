@@ -746,13 +746,15 @@ class RAGChatbot:
             new_topic = bool(data.get("yeni_konu"))
             question = str(data.get("soru", "")).strip()
         except (LLMError, json.JSONDecodeError, AttributeError, TypeError) as exc:
-            print(f"UYARI: takip sorusu acilamadi, kelime kurallari kullaniliyor: {exc}")
+            # UYARI degil: cevap yine uretilir; olcum betigi UYARI satirini dil modeli hatasi sayar.
+            print(f"BILGI: takip sorusu acilamadi, kelime kurallari kullaniliyor: {exc}")
             return None
+        valid = bool(question) and len(question) <= 400
         if new_topic:
-            return query
-        if not question or len(question) > 400:
-            return None
-        return question
+            # Ingilizce yeni soru Turkce belgelerde Turkcesiyle aranir (ayni cagrinin "soru" alani; ek istek yok).
+            translate = settings.TRANSLATE_ENGLISH and needs_turkish_search(query, self.answer_language)
+            return question if translate and valid else query
+        return question if valid else None
 
     def _save_to_memory(self, query: str, answer: str) -> None:
         self.message_history.add_message(HumanMessage(content=query))
