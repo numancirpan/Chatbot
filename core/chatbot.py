@@ -72,6 +72,7 @@ from core.intents import (  # noqa: F401
     asks_yaz_okulu_attendance,
     asks_yaz_okulu_equivalence_approval,
     belongs_to_other_faculty,
+    hidden_for_scope,
     infer_chunk_scope,
     infer_query_scope,
     infer_query_topic,
@@ -457,7 +458,7 @@ class RAGChatbot:
         Arayuzde bolum secilmediyse baska kural yoktur. Secildiyse iki sey eklenir:
         - bolume gore degisen sorularda (staj) ayni arama bir de bolum adiyla yapilir ve siralamalar
           birlestirilir; yalniz bolum adli arama, konudan cok bolum adini gecen belgeleri one cikariyordu;
-        - basligi baska bir fakulteyi adlandiran belgeler elenir (belongs_to_other_faculty).
+        - etiketi baska bir birimi gosteren belgeler elenir (hidden_for_scope); etiketsiz belge elenmez.
         """
         rrf_c = 60  # RRF makalesindeki standart sabit
         scores: Dict[int, float] = {}
@@ -470,7 +471,7 @@ class RAGChatbot:
         def add_ranking(chunk_ids: List[Any]) -> None:
             indexes = [self.chunk_index_by_id[chunk_id] for chunk_id in chunk_ids if chunk_id in self.chunk_index_by_id]
             if scope:
-                indexes = [i for i in indexes if not belongs_to_other_faculty(self.chunks[i], scope, query)]
+                indexes = [i for i in indexes if not hidden_for_scope(self.chunks[i], scope, query)]
             for rank, index in enumerate(indexes[:pool]):
                 scores[index] = scores.get(index, 0.0) + 1.0 / (rrf_c + rank)
 
@@ -486,7 +487,12 @@ class RAGChatbot:
                 print(f"Vektor arama hatasi, BM25 ile devam: {exc}")
                 vector_docs = []
             add_ranking([doc.metadata.get("chunk_id") for doc in vector_docs])
-        if not scope and not infer_query_scope(query):
+        if scope:
+            # Yeni taranmis, henuz etiketlenmemis belge saklanmaz; basligi baska fakulteyi adlandiriyorsa geri kalir.
+            for index in scores:
+                if self.chunks[index].get("etiket") is None and belongs_to_other_faculty(self.chunks[index], scope, query):
+                    scores[index] *= OTHER_UNIT_PENALTY
+        elif not infer_query_scope(query):
             # Bolum secilmemis ve soruda birim yok: tek bir fakultenin belgesi geri plana alinir
             # (elenmez; baska kaynak yoksa yine gelir). Bkz. names_unnamed_unit.
             for index in scores:

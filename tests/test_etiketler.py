@@ -46,7 +46,7 @@ def test_yazim_hatalari_yakalanir(data):
         dict(broken["belgeler"][1], duzey=[]),
         dict(broken["belgeler"][2], konu="stajj", dayanak=""),
         broken["belgeler"][3],
-        dict(broken["belgeler"][3], adres=broken["belgeler"][3]["adres"] + "/"),
+        dict(broken["belgeler"][4], kopyalar=[broken["belgeler"][3]["adres"] + "/"]),
     ]
     broken["birimler"]["makine_muhendisligi"] = {"ad": "Makine", "ust": "yok_boyle_birim"}
     text = "\n".join(label_errors(broken))

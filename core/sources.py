@@ -4,6 +4,7 @@ import hashlib
 import re
 from typing import Dict
 
+from core.etiketler import document_labels
 from core.intents import infer_chunk_scope, infer_topic
 from core.text import normalize_text, repair_text_encoding
 
@@ -236,6 +237,7 @@ def extract_metadata_years(text: str) -> str:
 
 def enrich_chunk_metadata(chunk: Dict) -> Dict:
     enriched = dict(chunk)
+    enriched["etiket"] = document_labels().label_for_chunk(enriched)  # duzey, birim, konu; etiketsizse None
     enriched["program_scope"] = enriched.get("program_scope") or infer_chunk_scope(enriched)
     enriched["topic"] = enriched.get("topic") or infer_topic(enriched)
     enriched["source_title"] = enriched.get("source_title") or infer_source_title(enriched)
