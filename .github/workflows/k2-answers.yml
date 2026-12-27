@@ -1,6 +1,11 @@
 # Katman 2/3 cevaplarini bulutta Gemini ile uretir (hakem YOK).
-# Elle tetiklenir: Actions > k2-answers > Run workflow.
-# Cikti "k2-cevaplar" artifact'i: <set>_answers.json. Hakem Numan'in bilgisayarinda:
+# Iki yolla baslar:
+#   1) olcum/** dalina gonderim, son commit mesajinda [olcum] varsa: toplu kosu, canli ayarlarla.
+#      Ayni kota gununde (11.00'de yenilenir) en fazla 2 kosu; sayimi tests/olcum_kota.py yapar.
+#   2) Elle: Actions > k2-answers > Run workflow. Gunluk sinir elle baslatmayi durdurmaz.
+# pull_request ile BASLAMAZ: repo herkese acik, fork PR'i anahtara ulasamamali.
+# Cevaplar hem "k2-cevaplar" artifact'ine hem olcum-sonuclari dalina (kosu basina bir klasor) yazilir.
+# Puanlama docs/hakem-yonergesi.md ile okuyarak yapilir. Yerel hakem (qwen) istege bagli:
 #   python tests/eval_answers.py --judge-file answer_answers.json
 # "toplu" secilince uc dosya cikar; hakem hepsini tek komutla alir:
 #   python tests/eval_answers.py --judge-file answer_answers.json heldout_answers.json pilot_makine_answers.json
@@ -8,6 +13,8 @@
 name: k2-answers
 
 on:
+  push:
+    branches: ["olcum/**"]
   workflow_dispatch:
     inputs:
       model:
@@ -43,18 +50,51 @@ on:
         options: ["20", "15", "10", "5"]
         default: "20"
 
-concurrency:
-  group: k2-answers
-  cancel-in-progress: false
+permissions:
+  contents: read
 
+# Gonderimle baslayan kosuda inputs bostur; || sonrasi canli ayarlardir.
 env:
   PYTHON_VERSION: "3.12"
+  MODEL: ${{ inputs.model || 'gemini-3.5-flash-lite' }}
+  LIMIT: ${{ inputs.limit || 0 }}
+  CASES: ${{ inputs.cases || 'toplu' }}
+  PROGRAM_SECIMI: ${{ inputs.program || 'bilgisayar_muhendisligi' }}
+  ARAMA: ${{ inputs.arama || 'canli' }}
+  PARCA: ${{ inputs.parca || '20' }}
   HF_HOME: ${{ github.workspace }}/.hf-cache
 
 jobs:
+  kontrol:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[olcum]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      izin: ${{ github.event_name == 'workflow_dispatch' || steps.kota.outputs.izin == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Bugun kac kosu yapildi
+        id: kota
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GUNLUK_SINIR: "2"
+        run: python3 tests/olcum_kota.py
+
   answers:
+    needs: kontrol
+    if: needs.kontrol.outputs.izin == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    concurrency:
+      group: k2-answers
+      cancel-in-progress: false
+    outputs:
+      skip: ${{ steps.key.outputs.skip }}
     steps:
       - name: Anahtar var mi
         id: key
@@ -68,6 +108,8 @@ jobs:
 
       - uses: actions/checkout@v4
         if: steps.key.outputs.skip != 'true'
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         if: steps.key.outputs.skip != 'true'
         with:
@@ -98,19 +140,19 @@ jobs:
           PY
       # Eski yol (karsilastirma icin): sentence-transformers + ChromaDB.
       - name: ChromaDB onbellegi
-        if: steps.key.outputs.skip != 'true' && inputs.arama == 'eski'
+        if: steps.key.outputs.skip != 'true' && env.ARAMA == 'eski'
         id: chroma-cache
         uses: actions/cache@v4
         with:
           path: db/chroma_db
           key: chroma-${{ hashFiles('data/chunks.json', 'pipeline/create_vector_db.py', 'core/retrieval.py', 'core/sources.py') }}
       - name: ChromaDB olustur
-        if: steps.key.outputs.skip != 'true' && inputs.arama == 'eski' && steps.chroma-cache.outputs.cache-hit != 'true'
+        if: steps.key.outputs.skip != 'true' && env.ARAMA == 'eski' && steps.chroma-cache.outputs.cache-hit != 'true'
         run: python pipeline/create_vector_db.py --rebuild
 
       # Canli yol: sunucudaki Dockerfile ile ayni adim (ONNX int8 sorgu gommesi + numpy belge vektorleri).
       - name: Hafif arama onbellegi
-        if: steps.key.outputs.skip != 'true' && inputs.arama == 'canli'
+        if: steps.key.outputs.skip != 'true' && env.ARAMA == 'canli'
         id: light-cache
         uses: actions/cache@v4
         with:
@@ -119,7 +161,7 @@ jobs:
             db/vectors
           key: light-${{ hashFiles('data/chunks.json', 'pipeline/build_vectors.py', 'core/light_search.py', 'core/sources.py') }}
       - name: Hafif arama dosyalari
-        if: steps.key.outputs.skip != 'true' && inputs.arama == 'canli' && steps.light-cache.outputs.cache-hit != 'true'
+        if: steps.key.outputs.skip != 'true' && env.ARAMA == 'canli' && steps.light-cache.outputs.cache-hit != 'true'
         run: python pipeline/build_vectors.py
 
       - name: Cevaplari uret (Gemini)
@@ -128,23 +170,23 @@ jobs:
           LLM_PROVIDER: openai
           LLM_API_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
           LLM_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          CHATBOT_MODEL: ${{ inputs.model }}
+          CHATBOT_MODEL: ${{ env.MODEL }}
           CHATBOT_ENABLE_RERANKER: ${{ inputs.reranker && '1' || '0' }}
-          CHATBOT_VECTOR_BACKEND: ${{ inputs.arama == 'canli' && 'light' || 'chroma' }}
+          CHATBOT_VECTOR_BACKEND: ${{ env.ARAMA == 'canli' && 'light' || 'chroma' }}
           CHATBOT_LLM_TIMEOUT: "120"
-          CHATBOT_ANSWER_CHUNKS: ${{ inputs.parca }}
+          CHATBOT_ANSWER_CHUNKS: ${{ env.PARCA }}
         run: |
-          SETS="${{ inputs.cases }}"
+          SETS="$CASES"
           if [ "$SETS" = "toplu" ]; then SETS="golden heldout pilot_makine"; fi
           for SET in $SETS; do
             CASES_ARG=""
             if [ "$SET" != "golden" ]; then CASES_ARG="--cases data/${SET}_questions.json"; fi
-            PROGRAM="${{ inputs.program }}"
+            PROGRAM="$PROGRAM_SECIMI"
             if [ "$SET" = "pilot_makine" ]; then PROGRAM="makine_muhendisligi"; fi
             PROGRAM_ARG=""
             if [ "$PROGRAM" != "yok" ]; then PROGRAM_ARG="--program $PROGRAM"; fi
             echo "== $SET ($PROGRAM)"
-            python tests/eval_answers.py --answers-only --limit ${{ inputs.limit }} $CASES_ARG $PROGRAM_ARG --out-dir k2-out
+            python tests/eval_answers.py --answers-only --limit "$LIMIT" $CASES_ARG $PROGRAM_ARG --out-dir k2-out
           done
 
       - name: Ozet
@@ -161,13 +203,13 @@ jobs:
               print(f"\n### {name} cevaplari ({data['bot_model']})\n")
               setup = data.get("search_setup", {})
               print(f"- Arama yolu: {setup.get('vector_backend', '?')}, reranker {'acik' if setup.get('reranker') else 'kapali'}, bolum: {data.get('program_scope') or 'secilmemis'}")
-              print(f"- Modele giden parca: {os.environ.get('CHATBOT_ANSWER_CHUNKS', '?')}")
+              print(f"- Modele giden parca: {os.environ.get('PARCA', '?')}")
               print(f"- Soru: {len(rows)}")
               print(f"- Ortalama cevap suresi: {sum(secs)/max(len(secs),1):.1f} sn (en uzun {max(secs, default=0):.1f})")
               print(f"- LLM'e ulasilamayan: {flags.get('llm_unavailable', 0)}")
               print(f"- 'Bilgi bulunamadi': {flags.get('no_answer', 0)}")
               print(f"- Bicim uyarilari: {dict((k, v) for k, v in flags.items() if k.startswith('forbidden') or k == 'too_short')}")
-          print("\nHakem bu iste calismaz; artifact'i indirip yerelde `--judge-file` ile calistir.")
+          print("\nHakem bu iste calismaz. Cevaplar olcum-sonuclari dalina da yazilir; puanlama docs/hakem-yonergesi.md ile yapilir.")
           PY
 
       # Toplu kosuda kota ikinci sette biterse ilk setin cevaplari kaybolmasin diye hata olsa da saklanir.
@@ -179,3 +221,51 @@ jobs:
           path: k2-out/*_answers.json
           if-no-files-found: ignore
           retention-days: 30
+
+  # Yazma izni yalniz bu iste var ve bu is paket kurmaz, repodaki kodu calistirmaz.
+  kaydet:
+    needs: answers
+    if: ${{ !cancelled() && needs.answers.result != 'skipped' && needs.answers.outputs.skip != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: olcum-sonuclari
+      cancel-in-progress: false
+    env:
+      SONUC_DALI: olcum-sonuclari
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: k2-cevaplar
+          path: cevaplar
+      - name: Cevaplari olcum-sonuclari dalina yaz
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAL: ${{ github.ref_name }}
+          CEVAP_SONUCU: ${{ needs.answers.result }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "Numan Çırpan"
+          git config --global user.email "196259149+numancirpan@users.noreply.github.com"
+          gh auth setup-git
+          ADRES="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads "$ADRES" "$SONUC_DALI" >/dev/null; then
+            git clone -q --depth 1 --branch "$SONUC_DALI" "$ADRES" sonuc
+          else
+            git init -q -b "$SONUC_DALI" sonuc
+            git -C sonuc remote add origin "$ADRES"
+            printf '%s\n' "# Ölçüm cevapları" "" "k2-answers koşularının cevapları, koşu başına bir klasör. main'e birleştirilmez." > sonuc/README.md
+          fi
+          KLASOR="$(TZ=Europe/Istanbul date +%Y-%m-%d_%H%M)_kosu-$GITHUB_RUN_NUMBER"
+          mkdir -p "sonuc/$KLASOR"
+          cp cevaplar/*_answers.json "sonuc/$KLASOR/"
+          jq -n --arg dal "$DAL" --arg commit "$GITHUB_SHA" --arg kosu "$GITHUB_RUN_ID" --arg model "$MODEL" \
+            --arg setler "$CASES" --arg limit "$LIMIT" --arg sonuc "$CEVAP_SONUCU" \
+            '{dal: $dal, commit: $commit, kosu_id: $kosu, model: $model, setler: $setler, limit: $limit, cevap_isi: $sonuc}' > "sonuc/$KLASOR/bilgi.json"
+          cd sonuc
+          git add -A
+          git commit -q -m "Cevaplar: koşu $GITHUB_RUN_NUMBER ($DAL)"
+          git push -q origin "$SONUC_DALI"
+          echo "Cevaplar: $SONUC_DALI dalı, $KLASOR" | tee -a "$GITHUB_STEP_SUMMARY"
