@@ -1,0 +1,49 @@
+# GECICI DENEY (birlestirilmeyecek): int8 sorgu modelinin islemci turune gore K1'i.
+# Her is ayni kodla 4 sorgu modelini olcer; 6 paralel is farkli makine turlerine dusebilsin diye.
+name: int8-deney
+on:
+  pull_request:
+    paths: [".github/workflows/int8-deney.yml"]
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        kopya: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Bagimliliklar
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+      - name: Islemci
+        run: |
+          lscpu | grep -E "Model name|Vendor ID"
+          for f in avx2 avx512f avx512_vnni avx_vnni amx_int8; do grep -qw $f /proc/cpuinfo && echo "$f: var" || echo "$f: yok"; done
+          python -c "import onnxruntime as o; print('onnxruntime', o.__version__)"
+      - name: Olcum
+        env:
+          CHATBOT_ENABLE_RERANKER: "0"
+          CHATBOT_VECTOR_BACKEND: light
+        run: |
+          cpu=$(lscpu | sed -n 's/^Model name: *//p'); vnni=$(grep -qw avx512_vnni /proc/cpuinfo && echo vnni || echo vnni-yok)
+          echo "### $cpu ($vnni)" >> "$GITHUB_STEP_SUMMARY"
+          echo "| sorgu modeli | genel soru | genel varyant | BM soru | BM varyant |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          for v in s8 s8-7bit u8 fp32; do
+            rm -rf models db/vectors
+            if [ "$v" = fp32 ]; then python pipeline/build_vectors.py --no-quantize > /dev/null
+            else python pipeline/build_vectors.py --int8-mode $v > /dev/null; fi
+            python tests/k1_compare.py snapshot k1-$v.json > /dev/null
+            python -c "import json,sys; d=json.load(open('k1-$v.json')); g,b=d['genel'],d['bolum']; print(f\"| $v | {g['query']:.1%} | {g['variant']:.1%} | {b['query']:.1%} | {b['variant']:.1%} |\")" >> "$GITHUB_STEP_SUMMARY"
+            python -c "import json; d=json.load(open('k1-$v.json')); print('$v BM kacan:', ' '.join(d['bolum']['missed_queries']))"
+            python tests/memory_profile.py 2>/dev/null | tail -n 4 | sed "s/^/$v bellek: /"
+          done
+          cat "$GITHUB_STEP_SUMMARY"
