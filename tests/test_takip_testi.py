@@ -46,3 +46,12 @@ def test_zincir_tek_sohbette_sorulur_ve_anahtar_isteme_girmez(no_models, monkeyp
     prompts = " ".join(call["prompt"] for call in provider.calls)
     assert "BEKLENEN-ISARETI" not in prompts
     assert rows[0]["beklenen"] == "BEKLENEN-ISARETI-0"
+
+
+def test_takipte_bekleme_istek_sayisina_gore(monkeypatch):
+    import tests.eval_takip as runner
+
+    monkeypatch.setattr(runner.settings, "FOLLOW_UP_REWRITE", True, raising=False)
+    assert [runner.requests_for_turn(n) for n in (1, 2, 5)] == [1, 2, 2]
+    monkeypatch.setattr(runner.settings, "FOLLOW_UP_REWRITE", False, raising=False)
+    assert runner.requests_for_turn(2) == 1
