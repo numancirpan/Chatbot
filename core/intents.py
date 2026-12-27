@@ -821,7 +821,10 @@ SEARCH_TERM_EXPANSIONS = {
 # Kelime koku eslesmesi: ogrenci "bırakmak, bırakırsam, vazgeçtim" yazar, yonergeler ayni islemi
 # "kayıt silme" ve "ilişiğin kesilmesi" diye adlandirir (Yandal Program Yönergesi Madde 10; K2 26 Ara,
 # "Yandalı bırakmak istersem ne olur?" sorusunda bu madde aramaya hic gelmiyordu).
+# "Final" akademik takvimde gecmiyor; orada "Dönem Sonu Sınavları", yonetmeliklerde "yarıyıl sonu sınavı" yaziyor
+# ("Final tarihleri nereden öğrenilir?" sorusunda takvimin sinav satiri kanita gelmedi; K2 #10, 27 Ara).
 SEARCH_STEM_EXPANSIONS = {
+    "final": "dönem sonu sınavları",
     "birak": "kayıt silme ilişiğin kesilmesi",
     "vazgec": "kayıt silme ilişiğin kesilmesi",
 }
