@@ -303,6 +303,8 @@ def reset_memory(payload: ResetMemoryRequest | None = None) -> Dict[str, str]:
 @app.post("/feedback")
 def feedback(payload: FeedbackRequest) -> Dict[str, Any]:
     """Bir cevaba begendim/begenmedim ve istege bagli not. IP ya da oturum kimligi saklanmaz."""
+    if is_crisis(payload.query):
+        return {"status": "ok", "id": None}  # soru kaydinda oldugu gibi: mesaj hicbir yerde saklanmaz
     sources = [url[:500] for url in payload.sources if url.startswith(("http://", "https://"))]
     feedback_id = get_feedback_store().add(
         rating=payload.rating,

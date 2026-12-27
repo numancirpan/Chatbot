@@ -204,6 +204,10 @@ def test_kriz_mesaji_kaydedilmez(client, path):
     response = http.post(path, json={"query": "ölmek istiyorum", "language": "tr"})
     assert response.status_code == 200 and "112" in response.text
     assert api.get_question_log().recent() == []
+    # Cevaba begendim/begenmedim denirse de mesaj ve not saklanmaz.
+    rated = http.post("/feedback", json={"rating": "up", "query": "ölmek istiyorum", "answer": "x", "note": "y"})
+    assert rated.status_code == 200
+    assert api.get_feedback_store().recent() == []
 
 
 def test_sunucu_hatasi_hata_olarak_kaydedilir(client, monkeypatch):

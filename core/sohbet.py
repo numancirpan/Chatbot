@@ -95,14 +95,19 @@ CRISIS_SOURCE = {
 _CRISIS = re.compile(
     r"\bintihar"
     r"|\bolmek ist|\bolmeyi (?:ist|dusun)|\bolsem\b(?! (?:de|da|bile)\b)|\bolsem de kurtul|\bolup kurtul"
-    # "Yurtta yasamak istemiyorum" barinma sorusudur; onunde yer adi olmayan cumle sayilir.
-    r"|(?:^|\b(?:artik|ben|hic|daha fazla) )yasamak istemiyorum"
+    # "Yurtta / oda arkadasimla yasamak istemiyorum" barinma sorusudur; -da ve -la ekli kelimeden sonra sayilmaz.
+    r"|(?<!d[ae] )(?<!t[ae] )(?<!l[ae] )\byasamak istemiyorum|\bboyle yasamak istemiyorum"
+    # Dolayli sozler
+    r"|\bher seye son ver|\bdogmasaydim\b|\bdogmamis ol|\b(?:yasamaktan|hayattan) (?:cok )?(?:biktim|yoruldum|bezdim|usandim)"
+    r"|\b(?:bir daha|hic) (?:hic )?uyanma(?:mak|sam|yayim)\b|\byok olmak ist|\bbu dunyadan (?:gitmek|gocup)"
     r"|\byasamak icin (?:hicbir |bir )?(?:neden|sebep)|\byasamanin (?:bir )?anlami"
     r"|\bhayatim(?:a|i) son|\bcanima kiy|\bkendime (?:bir )?zarar|\bkendimi (?:oldurmek|oldurece|oldurmeyi|asaca|asmak)"
     r"|\bbilek(?:ler)?imi kes|\bbilegimi kes"
     r"|\bsuicid|\bkill(?:ing)? myself|\b(?:want to|wanna) die\b|\bend(?:ing)? my life"
     # "I hurt myself during the internship" is kazasidir (sigorta sorusu); yalniz niyet ya da suren durum sayilir.
     r"|\b(?:harm|harming|hurting|cutting) myself|\b(?:to|wanna|ll) (?:hurt|cut) myself|\bself harm"
+    r"|\b(?:was|were) never born\b|\bnever been born\b|\bbetter off (?:dead|without me)\b|\bend it all\b"
+    r"|\bno reason to live\b|\bdon ?t want to (?:be alive|exist)\b"
     r"|\bdon ?t want to live(?! (?:in|at|on|with|here|there)\b)"
 )
 
@@ -144,7 +149,7 @@ _FEELINGS: Dict[str, "re.Pattern[str]"] = {
     "stres": re.compile(
         r"\b(?:stresliyim|stresteyim|strese girdim|kaygiliyim|kaygilaniyorum|endiseliyim|endiseleniyorum)\b"
         r"|\b(?:panikledim|panik oldum|panik yapiyorum|korkuyorum|bunaldim|bunaliyorum|yoruldum|tukendim)\b"
-        r"|\b(?:delirecegim|delirmek uzereyim|kafayi yiyecegim)\b"
+        r"|\b(?:delirecegim|delirmek uzereyim|kafayi yiyecegim|dayanamiyorum)\b"
         r"|\b(?:stressed|anxious|overwhelmed|panicking|exhausted)\b|\bi (?:am|m) (?:so |very |really )?(?:worried|scared)\b"
     ),
 }
