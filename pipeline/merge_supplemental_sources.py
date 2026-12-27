@@ -63,6 +63,8 @@ def main() -> int:
             "durum": "basarili",
             "degisiklik": True,
         }
+        if source.get("baslik"):  # derlemede baslik elle yazilir ("... resmî belgelerden derlenmiştir")
+            record["baslik"] = str(source["baslik"]).strip()
         record["icerik_hash"] = content_hash(record["icerik"])
         key = normalized_url(record)
         if key in existing_by_url:

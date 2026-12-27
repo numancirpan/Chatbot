@@ -43,7 +43,7 @@ def test_kaynak_listesi_duzgun(unit):
 class FakeCrawler:
     """Agsiz tarayici: adresi "yok" ile bitenler alinamaz, "kisa" ile bitenler az metin verir."""
 
-    docx_tables = False
+    full_tables = False
 
     def __init__(self):
         self.fetch_errors = {}
@@ -65,7 +65,7 @@ def test_cekilen_kayit_listedeki_basligi_alir_ve_okunamayan_adiyla_yazilir():
     sources = [_source("sayfa/1a/staj"), _source("sayfa/2b/kisa", "Makine Mühendisliği - Form"),
                _source("sayfa/3c/yok", "Makine Mühendisliği - Ders Planı")]
     records, problems = bolum_cek.fetch(sources, crawler)
-    assert crawler.docx_tables is True  # Word tablolari yalniz bu yolda okunur
+    assert crawler.full_tables is True  # Word tablolari yalniz bu yolda okunur
     assert [record["baslik"] for record in records] == ["Makine Mühendisliği - Staj", "Makine Mühendisliği - Form"]
     assert [(source["baslik"], reason.split(":")[0]) for source, reason in problems] == [
         ("Makine Mühendisliği - Form", "az metin"), ("Makine Mühendisliği - Ders Planı", "okunamayan_dosya")]
@@ -106,6 +106,33 @@ def test_cogu_alinamazsa_veri_degismez(tmp_path, monkeypatch, capsys):
     assert bolum_cek.main([MAKINE]) == 2
     assert kb.read_text(encoding="utf-8") == "[]"
     assert "DURDU" in capsys.readouterr().out
+
+
+def test_ham_yalniz_belgelerin_aslini_kaydeder_veriye_dokunmaz(tmp_path):
+    files = {"a1": b"%PDF-1.7 ...", "b2": b"PK\x03\x04...xl/workbook.xml", "c3": b"PK\x03\x04...word/document.xml",
+             "d4": b"\xff\xd8\xff\xe0"}
+
+    class Response:
+        def __init__(self, content):
+            self.content = content
+
+        def raise_for_status(self):
+            if not self.content:
+                raise ValueError("404")
+
+    class RawCrawler:
+        is_document_url = staticmethod(lambda url: "/file/" in url)
+
+        def _get(self, url, timeout):
+            return Response(files.get(url.rsplit("/", 1)[-1], b""))
+
+    host = "https://content.duzce.edu.tr/file"
+    sources = [{"adres": f"{host}/{key}", "baslik": f"Makine Mühendisliği - {key}"} for key in [*files, "yok"]]
+    sources.append(_source("sayfa/1a/staj"))  # sayfa: metni zaten eksiksiz okunuyor
+    saved, problems = bolum_cek.save_raw(sources, RawCrawler(), tmp_path)
+    assert [item["dosya"] for item in saved] == ["a1.pdf", "b2.xlsx", "c3.docx", "d4.jpg"]
+    assert (tmp_path / "a1.pdf").read_bytes() == files["a1"]
+    assert [source["baslik"] for source, _ in problems] == ["Makine Mühendisliği - yok"]
 
 
 def test_word_tablosu_satir_satir_okunur():
@@ -218,3 +245,11 @@ def test_toplu_kosu_uc_seti_dogru_bolumle_sorar():
     assert "options: [golden, heldout, english, pilot_makine, toplu]" in workflow
     assert 'SETS="golden heldout pilot_makine"' in workflow
     assert 'if [ "$SET" = "pilot_makine" ]; then PROGRAM="makine_muhendisligi"; fi' in workflow
+
+
+def test_arayuzde_olmayan_pilot_bolum_hazirlikta():
+    """Makine arayuze eklenirken (PR 3) etiket dosyasindaki "hazirlik" isareti de kalkmali; ikisi birlikte degisir."""
+    site = (ROOT / "web" / "src" / "config" / "site.ts").read_text(encoding="utf-8")
+    units = load_labels().units
+    for unit in DEPARTMENTS:
+        assert bool(units[unit].get("hazirlik")) != (f'"{unit}"' in site), unit

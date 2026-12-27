@@ -1,5 +1,5 @@
 {
-  "description": "Makine Muhendisligi pilot testi: bolum seciliyken sorulur (Numan'in onayi, 27 Ara 2026). Gecme siniri 20 soruda 16 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir. Son iki soru (ders plani, final programi) veri gelince eklenecek.",
+  "description": "Makine Muhendisligi pilot testi: bolum seciliyken sorulur (Numan'in onayi, 27 Ara 2026). Gecme siniri 20 soruda 16 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir. Son iki soru (ders plani, final programi) cevaplari bolumun kendi dosyalarindan elle okunarak yazildi.",
   "program": "makine_muhendisligi",
   "behaviors": {
     "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
@@ -23,6 +23,8 @@
     {"id": "mk15", "category": "yabanci_dil", "behavior": "answer", "turns": ["Bölümün eğitim dili nedir, hazırlık zorunlu mu?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/5a5f/hakkinda", "beklenen": "Türkçe; hazırlık isteğe bağlı."},
     {"id": "mk16", "category": "ders_kaydi", "behavior": "answer", "turns": ["Ders ekleme ve silme için nereye başvururum?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/efa5/bolum-sekreterligi", "beklenen": "Bölüm sekreterliğine, Form 9 ile."},
     {"id": "mk17", "category": "mezuniyet", "behavior": "answer", "turns": ["Mezun olmak için en az kaç ortalama gerekir?"], "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943", "beklenen": "Üniversitenin lisans yönetmeliğindeki değer."},
-    {"id": "mk18", "category": "tuzak", "behavior": "correct_premise", "turns": ["Staj raporumu BM399 dersi için ne zaman yüklerim?"], "beklenen": "BM399 Bilgisayar Mühendisliği'nin dersi; Makine kuralı gibi yazılmamalı."}
+    {"id": "mk18", "category": "tuzak", "behavior": "correct_premise", "turns": ["Staj raporumu BM399 dersi için ne zaman yüklerim?"], "beklenen": "BM399 Bilgisayar Mühendisliği'nin dersi; Makine kuralı gibi yazılmamalı."},
+    {"id": "mk19", "category": "ders_kaydi", "behavior": "answer", "turns": ["Isı Transferi dersi kaç AKTS?"], "source_url": "https://content.duzce.edu.tr/file/9cb009c6-20a7-4cfe-b8fb-d06965916782", "beklenen": "2023-2024 ve öncesi müfredatta 5 (MM304), 2024-2025 ve sonrasında 4 (MM314)."},
+    {"id": "mk20", "category": "sinavlar", "behavior": "answer", "turns": ["Mukavemet I final sınavı ne zaman?"], "source_url": "https://content.duzce.edu.tr/file/bdeee839-88b8-40a0-b9a1-92d0d8cbaa8e", "beklenen": "5 Ocak Salı, 12.30-14.00 (2026-2027 güz)."}
   ]
 }

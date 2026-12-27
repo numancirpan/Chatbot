@@ -1056,6 +1056,21 @@ def regulation_chunks(text: str, meta: Dict) -> List[Dict]:
     return chunks or paragraph_chunks(text, meta)
 
 
+def question_answer_chunks(text: str, meta: Dict) -> List[Dict]:
+    """"Soru: ... / Cevap: ..." derlemesi (data/supplemental_sources.json): soru cevabindan hic ayrilmaz.
+
+    Uzunluga gore bolununce "Soru: ... staj yapabilir miyim? Cevap: Yalniz 8." bir parcada, kosulun geri kalani
+    otekinde duruyordu. Burada bolme yalniz iki sorunun arasindan yapilir."""
+    chunks, buffer = [], ""
+    for pair in re.split(r"(?m)^(?=Soru: )", text):
+        pair = pair.strip()
+        if buffer and len(buffer) + len(pair) > MAX_CHUNK:
+            chunks.append(buffer)
+            buffer = ""
+        buffer = f"{buffer}\n{pair}".strip()
+    return [{"content": content, **meta, "chunk_tipi": "soru_cevap"} for content in [*chunks, buffer] if content]
+
+
 def paragraph_chunks(text: str, meta: Dict, skip=None, sections: bool = True) -> List[Dict]:
     # Buyuk harfli bolum basliklari varsa her bolum ayri parcalanir (takvimde, skip verilince, bolme yok).
     if sections and skip is None:
@@ -1386,6 +1401,8 @@ def process_entry(entry: Dict) -> List[Dict]:
         return rows
     if calendar:
         return paragraph_chunks(body, meta, skip=skip_calendar_chunk) + rows  # "Ek Madde 1" madde sayilmaz; takvim gurultu sayilmaz
+    if len(re.findall(r"(?m)^Soru: ", cleaned)) >= 3:
+        return question_answer_chunks(cleaned, meta) + rows
     if re.search(r"(?:MADDE|Madde)\s+\d+", cleaned):
         return regulation_chunks(cleaned, meta) + rows
     if category == "duyuru" and len(cleaned) < MAX_CHUNK * 2:

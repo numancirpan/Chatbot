@@ -486,6 +486,7 @@ class RAGChatbot:
     def hybrid_search(self, query: str, k: int = 5, pool: int = 40) -> List[Dict]:
         """BM25 ve e5 vektor siralamalarini Reciprocal Rank Fusion ile birlestirir.
 
+        Hazirliktaki bolumun belgeleri yalniz o bolum secilince ya da soruda anilinca girer (hidden_for_scope).
         Arayuzde bolum secilmediyse baska kural yoktur. Secildiyse iki sey eklenir:
         - bolume gore degisen sorularda (staj) ayni arama bir de bolum adiyla yapilir ve siralamalar
           birlestirilir; yalniz bolum adli arama, konudan cok bolum adini gecen belgeleri one cikariyordu;
@@ -501,12 +502,11 @@ class RAGChatbot:
 
         def add_ranking(chunk_ids: List[Any]) -> None:
             indexes = [self.chunk_index_by_id[chunk_id] for chunk_id in chunk_ids if chunk_id in self.chunk_index_by_id]
-            if scope:
-                indexes = [i for i in indexes if not hidden_for_scope(self.chunks[i], scope, query)]
+            indexes = [i for i in indexes if not hidden_for_scope(self.chunks[i], scope, query)]
             for rank, index in enumerate(indexes[:pool]):
                 scores[index] = scores.get(index, 0.0) + 1.0 / (rrf_c + rank)
 
-        depth = pool * 2 if scope else pool  # eleme sonrasi da pool kadar aday kalsin
+        depth = pool * 2  # eleme sonrasi da pool kadar aday kalsin
         vector_store = self._get_vector_store()
         for text in queries:
             add_ranking([result.get("chunk_id") for result in self.bm25_search.search(text, k=depth)])

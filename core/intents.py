@@ -543,11 +543,14 @@ def hidden_for_scope(chunk: Dict, scope: str, query: str = "") -> bool:
     Yalniz ETIKETE bakar (data/belge_etiketleri.json): ogrenci kendi bolumunun, fakultesinin ve
     universitenin belgelerini gorur. Etiketi olmayan belge hicbir zaman saklanmaz; basligi baska fakulteyi
     adlandiriyorsa yalniz geri plana alinir (bkz. belongs_to_other_faculty). Soru o birimi aniyorsa belge kalir.
+    Bolum secilmemisse yalniz hazirliktaki bolumun belgeleri saklanir: verisi eklenmis ama testi gecmemistir.
     """
     label = chunk.get("etiket")
-    if label is None or not scope:
+    if label is None:
         return False
     labels = document_labels()
+    if not scope:
+        return labels.in_preparation(label) and not labels.named_in(label, query)
     return not labels.applies_to_unit(label, scope) and not labels.named_in(label, query)
 
 

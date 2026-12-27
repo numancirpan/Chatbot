@@ -142,3 +142,18 @@ def test_etiket_dosyasi_sunucu_imajina_kopyalanir():
     """Dockerfile data/ altindan dosyalari tek tek kopyaliyor; unutulursa canli bot etiketsiz calisir."""
     final_stage = (ROOT / "Dockerfile").read_text(encoding="utf-8").rsplit("\nFROM ", 1)[1]
     assert "data/belge_etiketleri.json" in final_stage
+
+
+def test_derlemenin_etiketi_asil_belgeninkinden_ayridir(data):
+    """Bolum icin derlenen soru-cevap asil belgenin adresini "#..." ile tasir; yalniz o bolum gorur."""
+    from core.etiketler import Labels
+
+    url = "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943"
+    extended = copy.deepcopy(data)
+    base = next(item for item in extended["belgeler"] if item["adres"] == url)
+    extended["belgeler"].append(dict(base, adres=f"{url}#makine-mezuniyet", kopyalar=[], birim=["makine_muhendisligi"]))
+    assert label_errors(extended) == []
+    labels = Labels(extended)
+    assert labels.label_for(f"{url}#makine-mezuniyet").units == {"makine_muhendisligi"}
+    assert labels.label_for(url).units == {"universite"} == labels.label_for(f"{url}#devam-zorunlulugu").units
+    assert not labels.applies_to_unit(labels.label_for(f"{url}#makine-mezuniyet"), BM)
