@@ -80,6 +80,19 @@ def test_soruda_baska_bolum_varsa_secim_uygulanmaz(engine, fake_llm):
     assert not fake_llm or "Öğrencinin bölümü" not in fake_llm[-1]["prompt"]
 
 
+@pytest.mark.parametrize(
+    "selected, question, other",
+    [
+        (BM, "Orman mühendisliği stajı kaç gün?", "Orman Mühendisliği"),
+        ("makine_muhendisligi", "BM499 stajını ne zaman seçerim?", "Bilgisayar Mühendisliği"),
+    ],
+)
+def test_baska_bolumun_kurali_ogrencinin_kurali_gibi_sunulmaz(engine, selected, question, other):
+    rule = engine.new_session(selected)._scope_rule(question)
+    assert f"{other} kuralı olarak yaz" in rule and "arayüzde" in rule
+    assert engine.new_session("")._scope_rule(question) == ""  # bolum secilmediyse istem degismez
+
+
 def test_isletme_is_yeri_anlaminda_bolum_sayilmaz(engine):
     session = engine.new_session(BM)
     assert session._selected_scope("Staj yaptığım işletme değişirse ne olur?") == BM
