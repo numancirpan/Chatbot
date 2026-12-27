@@ -6,6 +6,7 @@ erisilemedigi icin kendi bilgisayarinda calistirilir. Proje klasorunde, sanal or
 
     python pipeline/bolum_cek.py makine_muhendisligi            # cek, etiketle, parcala
     python pipeline/bolum_cek.py makine_muhendisligi --push     # ayrica yeni bir dal acip GitHub'a gonder
+    python pipeline/bolum_cek.py makine_muhendisligi --ham      # yalniz dosyalarin aslini ayri bir dala gonder
 
 - Baslik ve konu listeden gelir: sitede "STAJ" yazan sayfa "Makine Mühendisliği - Staj" olur; model ve
   ogrenci kaynagin hangi bolume ait oldugunu basliktan gorur.
@@ -14,6 +15,9 @@ erisilemedigi icin kendi bilgisayarinda calistirilir. Proje klasorunde, sanal or
 - Alinamayan ya da metni okunamayan dosyalar adi ve adresiyle ekrana ve
   data/reports/bolum_<bolum>.md dosyasina yazilir; elle indirilip bakilabilir.
 - Kaynaklarin yarisindan azi alinirsa hicbir dosya degismeden durur (ag ya da site sorunu).
+- --ham: tablo, Excel ve sema gibi zor dosyalarin okuyucusu gercek dosyayla denenebilsin diye PDF, Word ve
+  Excel dosyalarinin asli data/ham/<bolum>/ altinda ayri bir dala konur. O dal main'e birlesmez; bilgi
+  tabanina ve parcalara dokunulmaz.
 """
 
 from __future__ import annotations
@@ -37,9 +41,11 @@ CHUNKS = ROOT / "data" / "chunks.json"
 LABELS = ROOT / "data" / "belge_etiketleri.json"
 SOURCES = ROOT / "data" / "bolum_kaynaklari.json"
 REPORTS = ROOT / "data" / "reports"
+RAW = ROOT / "data" / "ham"
 # Bundan kisa metin suphelidir: taranmis resim, bos form ya da yalniz menu.
 MIN_TEXT = 200
 MIN_FETCHED_RATIO = 0.5
+MAX_RAW_BYTES = 15_000_000
 CATEGORY = "fakulte_bolum"
 
 Problem = Tuple[Dict, str]
@@ -121,11 +127,68 @@ def push(unit: str, report: Path) -> None:
     print(f"\n{branch} dali gonderildi.")
 
 
+def raw_type(content: bytes) -> str:
+    """Dosyanin turu ilk baytlarindan: adreslerde uzanti yok."""
+    if content[:4] == b"%PDF":
+        return "pdf"
+    if content[:4] == b"\xd0\xcf\x11\xe0":
+        return "ole"  # eski .doc/.xls
+    if content[:2] == b"PK":
+        return "xlsx" if b"xl/workbook" in content else "docx"
+    if content[:3] == b"\xff\xd8\xff":
+        return "jpg"
+    if content[:4] == b"\x89PNG":
+        return "png"
+    return "bin"
+
+
+def save_raw(sources: List[Dict], crawler, folder: Path) -> Tuple[List[Dict], List[Problem]]:
+    """Listedeki belgelerin (sayfalar haric) aslini kaydeder; liste.json hangi dosyanin hangi kaynak oldugunu yazar."""
+    folder.mkdir(parents=True, exist_ok=True)
+    saved, problems = [], []
+    for source in sources:
+        url = source["adres"]
+        if not crawler.is_document_url(url):
+            continue
+        try:
+            response = crawler._get(url, timeout=30)
+            response.raise_for_status()
+        except Exception as error:
+            problems.append((source, f"{type(error).__name__}: {error}"))
+            continue
+        content = response.content
+        if len(content) > MAX_RAW_BYTES:
+            problems.append((source, f"cok buyuk: {len(content) // 1_000_000} MB"))
+            continue
+        name = f"{url.rstrip('/').rsplit('/', 1)[-1]}.{raw_type(content)}"
+        (folder / name).write_bytes(content)
+        saved.append({"adres": url, "baslik": source["baslik"], "dosya": name, "bayt": len(content)})
+        print(f"  {name}  {source['baslik']}")
+    (folder / "liste.json").write_text(json.dumps(saved, ensure_ascii=False, indent=2) + "\n",
+                                       encoding="utf-8", newline="\n")
+    return saved, problems
+
+
+def push_raw(unit: str, folder: Path) -> None:
+    """Asil dosyalar icin ayri dal; ardindan main'e donulur ki sonraki komutlar main'den baslasin."""
+    branch = f"ham/{unit.replace('_', '-')}-{datetime.now():%Y%m%d-%H%M}"
+    for command in (
+        ["git", "checkout", "-b", branch],
+        ["git", "add", str(folder)],
+        ["git", "commit", "-q", "-m", f"Asil dosyalar: {unit} (main'e birlesmez)"],
+        ["git", "push", "-u", "origin", branch],
+        ["git", "checkout", "main"],
+    ):
+        subprocess.run(command, cwd=ROOT, check=True)
+    print(f"\n{branch} dali gonderildi.")
+
+
 def main(argv: List[str] | None = None) -> int:
     departments = load_departments()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("bolum", choices=sorted(departments))
     parser.add_argument("--push", action="store_true", help="yeni bir veri dali acip GitHub'a gonder")
+    parser.add_argument("--ham", action="store_true", help="yalniz dosyalarin aslini ayri bir dala gonder")
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):  # Windows konsolu Turkce karakterde hata vermesin
         if hasattr(stream, "reconfigure"):
@@ -137,6 +200,18 @@ def main(argv: List[str] | None = None) -> int:
             return 2
 
     sources = departments[args.bolum]["kaynaklar"]
+    if args.ham:
+        print(f"{args.bolum}: dosyalarin asli indiriliyor...")
+        folder = RAW / args.bolum
+        saved, problems = save_raw(sources, make_crawler(), folder)
+        for source, reason in problems:
+            print(f"  ALINAMADI: {source['baslik']}\n    {source['adres']}\n    neden: {reason[:200]}")
+        if not saved:
+            print("\nDURDU: hic dosya alinamadi. Internet baglantisini kontrol edip yeniden dene.")
+            return 2
+        print(f"\n{len(saved)} dosya, {sum(item['bayt'] for item in saved) / 1_000_000:.1f} MB")
+        push_raw(args.bolum, folder)
+        return 0
     print(f"{args.bolum}: {len(sources)} kaynak cekiliyor...")
     records, problems = fetch(sources, make_crawler())
     print(f"\nAlinan: {len(records)}/{len(sources)}")
