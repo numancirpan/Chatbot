@@ -108,6 +108,33 @@ def test_cogu_alinamazsa_veri_degismez(tmp_path, monkeypatch, capsys):
     assert "DURDU" in capsys.readouterr().out
 
 
+def test_ham_yalniz_belgelerin_aslini_kaydeder_veriye_dokunmaz(tmp_path):
+    files = {"a1": b"%PDF-1.7 ...", "b2": b"PK\x03\x04...xl/workbook.xml", "c3": b"PK\x03\x04...word/document.xml",
+             "d4": b"\xff\xd8\xff\xe0"}
+
+    class Response:
+        def __init__(self, content):
+            self.content = content
+
+        def raise_for_status(self):
+            if not self.content:
+                raise ValueError("404")
+
+    class RawCrawler:
+        is_document_url = staticmethod(lambda url: "/file/" in url)
+
+        def _get(self, url, timeout):
+            return Response(files.get(url.rsplit("/", 1)[-1], b""))
+
+    host = "https://content.duzce.edu.tr/file"
+    sources = [{"adres": f"{host}/{key}", "baslik": f"Makine Mühendisliği - {key}"} for key in [*files, "yok"]]
+    sources.append(_source("sayfa/1a/staj"))  # sayfa: metni zaten eksiksiz okunuyor
+    saved, problems = bolum_cek.save_raw(sources, RawCrawler(), tmp_path)
+    assert [item["dosya"] for item in saved] == ["a1.pdf", "b2.xlsx", "c3.docx", "d4.jpg"]
+    assert (tmp_path / "a1.pdf").read_bytes() == files["a1"]
+    assert [source["baslik"] for source, _ in problems] == ["Makine Mühendisliği - yok"]
+
+
 def test_word_tablosu_satir_satir_okunur():
     docx = pytest.importorskip("docx")
     from pipeline.crawler import docx_text
