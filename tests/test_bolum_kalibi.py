@@ -1,0 +1,220 @@
+"""Bolum kalibi: secilmis kaynak listesi (data/bolum_kaynaklari.json), onu ceken pipeline/bolum_cek.py ve
+yeni bolumun aramaya etkisi. Ag ve model yok."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from core.etiketler import document_key, label_errors, load_labels, read_labels_file
+from core.intents import PROGRAM_SCOPE_HINTS, PROGRAM_SCOPE_LABELS, SCOPE_FACULTIES, infer_query_scope
+from pipeline import bolum_cek
+
+ROOT = Path(__file__).resolve().parents[1]
+MAKINE, BM = "makine_muhendisligi", "bilgisayar_muhendisligi"
+DEPARTMENTS = bolum_cek.load_departments()
+SITE = "https://mm.mf.duzce.edu.tr"
+
+
+@pytest.mark.parametrize("unit", sorted(DEPARTMENTS))
+def test_listedeki_bolumu_kod_taniyor(unit):
+    """Kalip kopyalanirken unutulan adim burada gorunur: bolum her yerde tanimli olmali."""
+    data = read_labels_file()
+    name = data["birimler"][unit]["ad"]
+    assert PROGRAM_SCOPE_LABELS[unit] == name
+    assert DEPARTMENTS[unit]["site"] in PROGRAM_SCOPE_HINTS[unit]
+    assert infer_query_scope(f"{name} bölümünde staj kaç gün?") == unit
+    assert unit in SCOPE_FACULTIES
+
+
+@pytest.mark.parametrize("unit", sorted(DEPARTMENTS))
+def test_kaynak_listesi_duzgun(unit):
+    data = read_labels_file()
+    sources = DEPARTMENTS[unit]["kaynaklar"]
+    keys = [document_key(source["adres"]) for source in sources]
+    assert len(keys) == len(set(keys))
+    for source in sources:
+        assert source["konu"] in data["konular"], source
+        assert source["baslik"].startswith(data["birimler"][unit]["ad"] + " - "), source
+        # Parcalayici ancak bu sinirlardaki basligi oldugu gibi kullanir (smart_chunker.process_entry).
+        assert 3 <= len(source["baslik"].split()) and len(source["baslik"]) <= 140, source
+
+
+class FakeCrawler:
+    """Agsiz tarayici: adresi "yok" ile bitenler alinamaz, "kisa" ile bitenler az metin verir."""
+
+    docx_tables = False
+
+    def __init__(self):
+        self.fetch_errors = {}
+
+    def process_url(self, url, category):
+        if url.endswith("yok"):
+            self.fetch_errors[url] = "okunamayan_dosya: eski Office bicimi (.doc/.xls)"
+            return None
+        text = "Kısa bir metin parçası." if url.endswith("kisa") else "Öğrenciler staj defterini bölüme teslim eder. " * 12
+        return {"url": url, "kategori": category, "icerik": text, "baslik": "STAJ", "icerik_tipi": "html"}
+
+
+def _source(path, title="Makine Mühendisliği - Staj", topic="staj"):
+    return {"adres": f"{SITE}/{path}", "baslik": title, "konu": topic}
+
+
+def test_cekilen_kayit_listedeki_basligi_alir_ve_okunamayan_adiyla_yazilir():
+    crawler = FakeCrawler()
+    sources = [_source("sayfa/1a/staj"), _source("sayfa/2b/kisa", "Makine Mühendisliği - Form"),
+               _source("sayfa/3c/yok", "Makine Mühendisliği - Ders Planı")]
+    records, problems = bolum_cek.fetch(sources, crawler)
+    assert crawler.docx_tables is True  # Word tablolari yalniz bu yolda okunur
+    assert [record["baslik"] for record in records] == ["Makine Mühendisliği - Staj", "Makine Mühendisliği - Form"]
+    assert [(source["baslik"], reason.split(":")[0]) for source, reason in problems] == [
+        ("Makine Mühendisliği - Form", "az metin"), ("Makine Mühendisliği - Ders Planı", "okunamayan_dosya")]
+    report = bolum_cek.report_markdown(MAKINE, sources, records, problems)
+    assert f"{SITE}/sayfa/3c/yok" in report and "Makine Mühendisliği - Ders Planı" in report
+
+
+def test_ayni_belge_ikinci_kez_cekilince_kopya_olusmaz():
+    old = [{"url": "https://bm.mf.duzce.edu.tr/sayfa/4a82/staj", "icerik": "bm"},
+           {"url": f"{SITE}/sayfa/559B/eski-ad", "icerik": "eski"}]
+    new = [{"url": f"{SITE}/sayfa/559b/staj", "icerik": "yeni"}]
+    merged = bolum_cek.merge_records(old, new)
+    assert [record["icerik"] for record in merged] == ["bm", "yeni"]
+
+
+def test_etiketler_veriyle_birlikte_eklenir_ve_dosya_bicimi_korunur(tmp_path):
+    path = tmp_path / "etiketler.json"
+    original = (ROOT / "data" / "belge_etiketleri.json").read_text(encoding="utf-8")
+    path.write_text(original, encoding="utf-8")
+    sources = [_source("sayfa/fff1/staj"), _source("duyuru/fff2/x", "Makine Mühendisliği - Yaz Okulu", "yaz_okulu")]
+    assert bolum_cek.add_labels(sources, MAKINE, path) == 2
+    assert bolum_cek.add_labels(sources, MAKINE, path) == 0  # ikinci kosuda yeniden eklenmez
+    data = read_labels_file(str(path))
+    assert label_errors(data) == []
+    label = load_labels(str(path)).label_for(f"{SITE}/sayfa/fff1/staj")
+    assert label.units == {MAKINE} and label.levels == {"lisans"} and label.topic == "staj"
+    # Yalniz satir eklendi: eski satirlarin hepsi yerinde, PR farki okunur kalir.
+    assert set(original.splitlines()) - set(path.read_text(encoding="utf-8").splitlines()) <= {original.splitlines()[-3]}
+
+
+def test_cogu_alinamazsa_veri_degismez(tmp_path, monkeypatch, capsys):
+    kb = tmp_path / "kb.json"
+    kb.write_text("[]", encoding="utf-8")
+    monkeypatch.setattr(bolum_cek, "KB", kb)
+    monkeypatch.setattr(bolum_cek, "load_departments", lambda: {MAKINE: {"site": "x", "kaynaklar": [
+        _source("sayfa/1/yok"), _source("sayfa/2/yok"), _source("sayfa/3/staj")]}})
+    monkeypatch.setattr(bolum_cek, "make_crawler", FakeCrawler)
+    assert bolum_cek.main([MAKINE]) == 2
+    assert kb.read_text(encoding="utf-8") == "[]"
+    assert "DURDU" in capsys.readouterr().out
+
+
+def test_word_tablosu_satir_satir_okunur():
+    docx = pytest.importorskip("docx")
+    from pipeline.crawler import docx_text
+
+    document = docx.Document()
+    document.add_paragraph("Ders planı")
+    table = document.add_table(rows=2, cols=2)
+    for row, values in zip(table.rows, (("Kod", "Ders"), ("MM101", "Statik"))):
+        for cell, value in zip(row.cells, values):
+            cell.text = value
+    document.add_paragraph("Son satır")
+    assert docx_text(document, tables=True).split("\n") == ["Ders planı", "Kod | Ders", "MM101 | Statik", "Son satır"]
+    assert docx_text(document).split("\n") == ["Ders planı", "Son satır"]  # butun site taramasi eskisi gibi
+
+
+# --- Aramaya etkisi: gercek veriye uc ornek Makine belgesi eklenir (yalniz BM25). ---
+
+@pytest.fixture(scope="module")
+def engine(tmp_path_factory):
+    import core.chatbot as chatbot
+    import core.etiketler as etiketler
+    import core.sources as sources
+
+    path = tmp_path_factory.mktemp("etiket") / "etiketler.json"
+    path.write_text((ROOT / "data" / "belge_etiketleri.json").read_text(encoding="utf-8"), encoding="utf-8")
+    examples = [
+        (_source("sayfa/fff1/staj", "Makine Mühendisliği - Staj Örneği"),
+         "Staj başvurusunun bütün işlemleri staj başlangıcından 25 iş günü öncesine kadar tamamlanır. Staj defteri bölüm sekreterliğine teslim edilir."),
+        (_source("sayfa/fff2/yaz", "Makine Mühendisliği - Yaz Okulu Örneği", "yaz_okulu"),
+         "Yaz okulunda başka üniversiteden ders almak isteyen öğrenci Form 7 doldurur."),
+        (_source("sayfa/fff3/cap", "Makine Mühendisliği - Çift Anadal Örneği", "cap_yandal"),
+         "Makine Mühendisliği çift anadal programına Endüstri, Biyomedikal ve Mekatronik öğrencileri başvurabilir."),
+    ]
+    bolum_cek.add_labels([source for source, _ in examples], MAKINE, path)
+    labels = load_labels(str(path))
+    patch = pytest.MonkeyPatch()
+    patch.setattr(chatbot, "ENABLE_RERANKER", False)
+    patch.setattr(chatbot.RAGChatbot, "_read_vector_store_count", lambda self: 0)
+    for module in (sources, etiketler):
+        patch.setattr(module, "document_labels", lambda: labels)
+    import core.intents as intents
+
+    patch.setattr(intents, "document_labels", lambda: labels)
+    chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    chunks += [
+        {"content": f"{source['baslik']} {text}", "source_url": source["adres"], "source_title": source["baslik"],
+         "kategori": source["konu"], "chunk_id": f"ornek-{n}"}
+        for n, (source, text) in enumerate(examples)
+    ]
+    data = tmp_path_factory.mktemp("veri") / "chunks.json"
+    data.write_text(json.dumps(chunks, ensure_ascii=False), encoding="utf-8")
+    patch.setattr(chatbot, "CHUNKS_FILE", str(data))
+    yield chatbot.RAGChatbot()
+    patch.undo()
+
+
+def _search(engine, scope, question, k=20):
+    return engine.new_session(scope).hybrid_search(question, k=k)
+
+
+@pytest.mark.parametrize("question", [
+    "Staj başvurusunu ne zamana kadar tamamlamalıyım?",
+    "Yaz okulunda başka üniversiteden ders almak için hangi form gerekiyor?",
+    "Çift anadal programına kimler başvurabilir?",
+])
+def test_her_bolum_kendi_belgesini_gorur_obur_bolumunkini_gormez(engine, question):
+    makine = [chunk["source_url"] for chunk in _search(engine, MAKINE, question)]
+    bilgisayar = [chunk["source_url"] for chunk in _search(engine, BM, question)]
+    assert any("mm.mf." in url for url in makine) and not any("//bm.mf." in url for url in makine)
+    assert not any("mm.mf." in url for url in bilgisayar)
+
+
+def test_makine_secilince_muafiyet_esaslari_ve_formu_gelir(engine):
+    """Bolumun kendi muafiyet belgesi zayif; universitenin esaslari ile fakultenin FR06 formu onu tamamlar."""
+    keys = {document_key(chunk["source_url"]) for chunk in _search(engine, MAKINE, "Ders muafiyeti için nasıl başvururum, hangi form gerekli?")}
+    assert keys & {"belge:269c7e6f-f93c-46f3-a28e-1ed323a721d1", "belge:b67441bf-8724-4f5a-b340-a963f8354d6a"}
+    assert "belge:40716b35-26c7-4c56-9913-2d64d0a70c63" in keys
+
+
+def test_belgeler_celisirse_bolumunku_yazilir_oteki_belirtilir(engine, fake_llm):
+    engine.new_session(MAKINE).chat("Staj başvurusunu ne zamana kadar tamamlamalıyım?")
+    prompt = fake_llm[-1]["prompt"]
+    assert "Öğrencinin bölümü: Makine Mühendisliği" in prompt
+    assert "farklı süre, tarih ya da sayı veriyorsa Makine Mühendisliği belgesindekini kural olarak yaz" in prompt
+
+
+# --- Pilot testi ve toplu olcum ---
+
+def test_pilot_sorulari_ayri_ve_kaynaklari_tanimli():
+    pilot = json.loads((ROOT / "data" / "pilot_makine_questions.json").read_text(encoding="utf-8"))
+    questions = [case["turns"][-1] for case in pilot["cases"]]
+    golden = json.loads((ROOT / "data" / "golden_questions.json").read_text(encoding="utf-8"))
+    heldout = json.loads((ROOT / "data" / "heldout_questions.json").read_text(encoding="utf-8"))["cases"]
+    others = {q for case in golden for q in [case["query"], *case.get("query_variants", [])]}
+    others |= {turn for case in heldout for turn in case["turns"]}
+    assert not others & set(questions) and len(set(questions)) == len(questions)
+    assert pilot["program"] == MAKINE and all(case["beklenen"] for case in pilot["cases"])
+    assert {case["behavior"] for case in pilot["cases"]} <= set(pilot["behaviors"])
+    listed = {document_key(source["adres"]) for source in DEPARTMENTS[MAKINE]["kaynaklar"]}
+    labels = load_labels()
+    for case in pilot["cases"]:
+        if "source_url" in case:
+            assert document_key(case["source_url"]) in listed or labels.label_for(case["source_url"]), case["id"]
+
+
+def test_toplu_kosu_uc_seti_dogru_bolumle_sorar():
+    workflow = (ROOT / ".github" / "workflows" / "k2-answers.yml").read_text(encoding="utf-8")
+    assert "options: [golden, heldout, english, pilot_makine, toplu]" in workflow
+    assert 'SETS="golden heldout pilot_makine"' in workflow
+    assert 'if [ "$SET" = "pilot_makine" ]; then PROGRAM="makine_muhendisligi"; fi' in workflow

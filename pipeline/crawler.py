@@ -134,6 +134,29 @@ def html_text(html: str) -> str:
     )
 
 
+def docx_text(document, tables: bool = False) -> str:
+    """Word belgesinin metni. tables=True ise tablo satirlari da yerlerinde, "hucre | hucre" biciminde gelir.
+
+    Varsayilan eskisi gibi yalniz paragraflar: butun sitenin yeniden taranmasi veriyi habersiz degistirmesin.
+    """
+    if not tables:
+        return "\n".join(p.text for p in document.paragraphs)
+    lines = []
+    for block in document.iter_inner_content():
+        if not hasattr(block, "rows"):
+            lines.append(block.text)
+            continue
+        for row in block.rows:
+            cells = []
+            for cell in row.cells:
+                text = " ".join(cell.text.split())
+                if text and (not cells or cells[-1] != text):  # birlesik hucre her sutunda yinelenir
+                    cells.append(text)
+            if cells:
+                lines.append(" | ".join(cells))
+    return "\n".join(lines)
+
+
 def link_title(tag) -> str:
     """Belgeye giden baglantinin metni; "tiklayiniz" gibi genelse baglantinin cumlesi."""
     text = ' '.join(tag.get_text(' ', strip=True).split())
@@ -179,6 +202,8 @@ class AdvancedUniversityCrawler:
         self.kept_records: List[Dict] = []
         # Belgeye (PDF/DOCX) giden baglantinin metni: belgenin basligi olarak kaydedilir.
         self.link_titles: Dict[str, str] = {}
+        # Word tablolari da okunsun mu? Yalniz pipeline/bolum_cek.py acar (bkz. docx_text).
+        self.docx_tables = False
         self.session = requests.Session()
         self.session.headers.update({'User-Agent': 'Mozilla/5.0'})
         self.previous_data = self._load_previous_data()
@@ -372,7 +397,7 @@ class AdvancedUniversityCrawler:
             r = self._get(url, timeout=30)
             r.raise_for_status()
             doc = Document(io.BytesIO(r.content))
-            return "\n".join(p.text for p in doc.paragraphs)[:MAX_TEXT_CHARS]
+            return docx_text(doc, self.docx_tables)[:MAX_TEXT_CHARS]
         except Exception as e:
             self._record_error(url, "DOCX", e)
             return ""
@@ -397,7 +422,7 @@ class AdvancedUniversityCrawler:
             if content[:2] == b"PK" and DOCX_SUPPORT:
                 import io
                 doc = Document(io.BytesIO(content))
-                return "\n".join(p.text for p in doc.paragraphs)[:MAX_TEXT_CHARS], "docx"
+                return docx_text(doc, self.docx_tables)[:MAX_TEXT_CHARS], "docx"
         except Exception as e:
             self._record_error(url, "Belge", e)
             return "", "pdf"
