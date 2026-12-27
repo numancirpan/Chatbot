@@ -23,6 +23,7 @@ from core.text import (  # noqa: F401
     CLOSING_PATTERN,
     GREETING_PATTERN,
     SENTENCE_SPLIT_PATTERN,
+    capitalize_first,
     normalize_text,
     repair_text_encoding,
     tokenize,
@@ -925,16 +926,23 @@ class RAGChatbot:
 
         Bu satir yokken bot takip sorusunda onceki cevabin cumlelerini yeniden yaziyordu: "yani önce alsam
         sorun olmaz" sorusuna evet ya da hayir yerine bir onceki cevap geldi (27 Ara, Numan'in denemesi).
+        Kural gelince cevap "evet" ile basladi ama ayrintilar yine tekrarlandi: istemdeki "hepsini yaz" kurali
+        agir basiyordu. Bu yuzden onay mesajinda uzunluk siniri var ve hangi kuralin once geldigi yaziyor.
         """
         if memory_text == "Yok":
             return ""
         return (
-            "- Bu bir sohbetin devamı. İlk cümlede öğrencinin SON sorusuna doğrudan cevap ver. Son mesaj soru işareti "
-            "olmadan onay bekliyorsa (ör. \"yani şimdi yapsam sorun olmaz\") onu evet/hayır sorusu say. Asistanın "
+            "- Bu bir sohbetin devamı. İlk cümlede öğrencinin SON sorusuna doğrudan cevap ver. Asistanın "
             "önceki cevabındaki cümleleri tekrarlama; yalnız son sorunun istediğini, kendi cümlelerinle ve \"siz\" "
             "diliyle yaz. Son sorunun cevabı önceki cevaptaki bir bilgiyse onu son soruya bağlayarak tek cümleyle "
             "söyle. Öğrenci anlamadığını söylüyorsa aynı bilgiyi daha basit kelimelerle anlat. Bu kural kanıtta "
             "olmayan bir onay ya da bilgi yazmana izin vermez.\n"
+            "- Son mesaj, anladığını onaylatmak için yazılmışsa (ör. \"yani şimdi yapsam sorun olmaz\", \"o zaman "
+            "gerek yok değil mi\"; soru işareti olmayabilir) onu evet/hayır sorusu say ve \"cevap\" alanına en çok iki "
+            "kısa cümle yaz: önce evet ya da hayır ile sonuç, sonra yalnız varsa sonucu değiştirecek koşul, istisna, "
+            "son tarih ya da uyarı. Önceki cevapta geçen ders adı, yarıyıl, not ve gerekçe gibi ayrıntıları son mesaj "
+            "sormuyorsa yeniden yazma. Bu durumda bu kural, alıntıdaki ayrıntıların HEPSİNİ yazma kuralından önce "
+            "gelir; ama sonucu değiştiren bir koşulu ya da uyarıyı asla atlama.\n"
         )
 
     def generate_response(
@@ -1059,11 +1067,10 @@ KANITLAR:
         if len(cleaned) < 20:
             cleaned = self._text("no_answer")
 
-        if english:
-            # Model Turkce selamlamayla baslasa da Ingilizce cevapta Ingilizce selamlama olur.
-            body = GREETING_PATTERN.sub("", cleaned).strip()
-            return self._with_greeting(body[:1].upper() + body[1:])
-        return cleaned if cleaned.startswith("Sayın") else f"Sayın öğrencimiz,\n{cleaned}"
+        # Selamlamayi model yazsa da yazmasa da ayni bicimde kod koyar (Ingilizce cevapta Ingilizcesini). Arayuz
+        # selamlamayi gostermedigi icin cevabin kendi ilk harfi buyutulur.
+        body = GREETING_PATTERN.sub("", cleaned).strip()
+        return self._with_greeting(capitalize_first(body, self.answer_language))
 
     def _stream_answer(self, prompt: str, options: Dict, on_event: EventCallback) -> str:
         """LLM ciktisini parca parca alir, cevap metnini geldikce on_event("token", ...) ile iletir.
@@ -1073,6 +1080,7 @@ KANITLAR:
         on_event("status", self._text("status_write"))
         reader = AnswerStreamReader()
         parts = []
+        first = True  # ilk harf ekranda da buyuk baslar; son cevap gelince degismesin
 
         def busy(seconds: float) -> None:
             # Gemini'nin dakikalik siniri icin sira bekleniyorsa ogrenci neden beklendigini gorur.
@@ -1083,6 +1091,8 @@ KANITLAR:
                 parts.append(chunk)
                 visible = reader.feed(chunk)
                 if visible:
+                    if first:
+                        visible, first = capitalize_first(visible, self.answer_language), False
                     on_event("token", visible)
         return strip_code_fence("".join(parts))
 
