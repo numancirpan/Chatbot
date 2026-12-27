@@ -55,31 +55,19 @@ CASUAL_TEXTS = {
 
 
 # Kendine zarar verme ya da intihar. Sabit cevap: belge aranmaz, dil modeline gitmez.
-# Bilgilerin kaynagi (27 Aralik 2026'da okundu):
-#   birim: https://www.duzce.edu.tr/sayfa/bf46/pskolojk-dansma-ve-rehberlk-brm ("Son güncelleme: 11 Ekim 2026")
-#   112:   https://giresuniasb.saglik.gov.tr/TR-20759/hangi-durumlarda-112-aranmalidir.html ("İntihar girişimi")
+# Birimin telefonu ve e-postasi bilerek yazilmadi (Numan, 27 Ara): eskimesin diye ogrenci birimin kendi sayfasina gider.
+# 112: https://giresuniasb.saglik.gov.tr/TR-20759/hangi-durumlarda-112-aranmalidir.html listesinde "İntihar girişimi" var.
 CRISIS_TEXTS = {
     "tr": (
-        "Bunu yazdığınız için teşekkür ederim. Çok zor bir andan geçiyor olabilirsiniz ve bununla tek başınıza "
-        "kalmak zorunda değilsiniz.\n\n"
-        "**Siz ya da bir yakınınız şu an tehlikedeyse lütfen hemen 112'yi arayın** ya da en yakın acil servise "
-        "gidin. Güvendiğiniz birine şimdi haber verin ve yanınızda kalmasını isteyin.\n\n"
-        "Üniversitemizde konuşabileceğiniz yer Psikolojik Danışma ve Rehberlik Birimi:\n"
-        "- Telefon: 0380 542 11 16, dahili 1351 ya da 1378\n"
-        "- E-posta: sksrehberlik@duzce.edu.tr\n"
-        "- Yer: Rektörlük Binası, 1. kat (hafta içi 08.30-17.00)\n\n"
-        "Ben bir yapay zekâ asistanıyım, bir insanın verebileceği desteği veremem. Lütfen bu kişilerden birine ulaşın."
+        "Bunu yazdığınız için teşekkür ederim. Bununla tek başınıza kalmak zorunda değilsiniz.\n\n"
+        "**Şu an tehlikedeyseniz lütfen hemen 112'yi arayın** ve güvendiğiniz birine haber verin.\n\n"
+        "Üniversitemizin Psikolojik Danışma ve Rehberlik Birimi'nden destek alabilirsiniz. Birimin sayfası aşağıda."
     ),
     "en": (
-        "Thank you for writing this. You may be going through a very hard moment, and you do not have to face it "
-        "alone.\n\n"
-        "**If you or someone close to you is in danger right now, please call 112 immediately** or go to the "
-        "nearest emergency department. Tell someone you trust now and ask them to stay with you.\n\n"
-        "At our university you can talk to the Psychological Counselling and Guidance Unit:\n"
-        "- Phone: 0380 542 11 16, extension 1351 or 1378\n"
-        "- E-mail: sksrehberlik@duzce.edu.tr\n"
-        "- Place: Rectorate Building, 1st floor (weekdays 08:30-17:00)\n\n"
-        "I am an AI assistant and cannot give the support a person can. Please reach out to one of them."
+        "Thank you for writing this. You do not have to face it alone.\n\n"
+        "**If you are in danger right now, please call 112 immediately** and tell someone you trust.\n\n"
+        "You can get support from our university's Psychological Counselling and Guidance Unit. "
+        "The unit's page is below."
     ),
 }
 
