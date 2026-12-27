@@ -12,7 +12,7 @@ Rapor: data/reports/<set>_eval_latest.json
 
 Iki asamali calistirma (cevaplar bulutta, hakem yerelde):
   python tests/eval_answers.py --answers-only                          # yalniz cevaplar -> <set>_answers.json
-  python tests/eval_answers.py --judge-file data/reports/answer_answers.json   # yalniz hakem
+  python tests/eval_answers.py --judge-file data/reports/answer_answers.json   # yalniz hakem (birden cok dosya verilebilir)
 Ilk adim GitHub Actions'ta Gemini ile (k2-answers isi), ikinci adim Ollama'li bilgisayarda calisir.
 Iki asamanin sonucu tek komutluk kosuyla ayni rapor bicimindedir.
 """
@@ -395,7 +395,7 @@ def main(argv: list | None = None) -> int:
     parser.add_argument("--cases", help="Katman 3 dosyasi (turns/behavior bicimi); verilmezse golden set")
     stage = parser.add_mutually_exclusive_group()
     stage.add_argument("--answers-only", action="store_true", help="Yalniz cevaplari uret, hakemi calistirma")
-    stage.add_argument("--judge-file", help="--answers-only ile uretilmis cevap dosyasini hakeme ver (bot calismaz)")
+    stage.add_argument("--judge-file", nargs="+", help="--answers-only ile uretilmis cevap dosyalarini sirayla hakeme ver (bot calismaz)")
     parser.add_argument("--out-dir", default=str(ROOT / "data" / "reports"), help="Raporlarin yazilacagi klasor")
     parser.add_argument("--pace", type=float, default=float(os.environ.get("CHATBOT_EVAL_PACE_SECONDS", "4")),
                         help="Iki soru arasi en az saniye (Gemini dakikalik siniri icin; Ollama'da 0)")
@@ -409,14 +409,21 @@ def main(argv: list | None = None) -> int:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    if args.judge_file and len(args.judge_file) > 1:
+        # Toplu olcum: K2, K3 ve pilot tek komutla. Her dosya kendi raporunu yazar (<set>_eval_latest.json).
+        missing = [path for path in args.judge_file if not Path(path).is_file()]
+        if missing:
+            parser.error(f"dosya bulunamadi: {', '.join(missing)}")
+        common = ["--out-dir", str(out_dir), "--judge-model", args.judge_model, "--limit", str(args.limit)]
+        return max(main(["--judge-file", path, *common]) for path in args.judge_file)
     if args.judge_file:
-        data = json.loads(Path(args.judge_file).read_text(encoding="utf-8"))
+        data = json.loads(Path(args.judge_file[0]).read_text(encoding="utf-8"))
         rows, report_name = data["rows"], data["report_name"]
         program_scope = data.get("program_scope", "")
         search_setup = data.get("search_setup", {})
         rows = rows[: args.limit or None]
         bot_model = rows[0]["bot_model"] if rows else ""
-        print(f"{len(rows)} cevap dosyadan okundu ({args.judge_file}), cevap modeli: {bot_model}")
+        print(f"{len(rows)} cevap dosyadan okundu ({args.judge_file[0]}), cevap modeli: {bot_model}")
         if bot_model == args.judge_model:
             print("UYARI: hakem ile cevap modeli ayni; bu ikili dogrulama sayilmaz.")
     else:

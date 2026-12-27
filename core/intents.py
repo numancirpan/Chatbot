@@ -23,6 +23,10 @@ PROGRAM_SCOPE_HINTS = {
         "bm399",
         "bm499",
     ],
+    "makine_muhendisligi": [
+        "mm.mf.duzce.edu.tr",
+        "makine muhendisligi",
+    ],
     "orman_muhendisligi": [
         "orman muhendisligi",
     ],
@@ -56,6 +60,7 @@ PROGRAM_SCOPE_HINTS = {
 
 PROGRAM_SCOPE_LABELS = {
     "bilgisayar_muhendisligi": "Bilgisayar Mühendisliği",
+    "makine_muhendisligi": "Makine Mühendisliği",
     "orman_muhendisligi": "Orman Mühendisliği",
     "orman_endustri_muhendisligi": "Orman Endüstri Mühendisliği",
     "peyzaj_mimarligi": "Peyzaj Mimarlığı",
@@ -71,6 +76,7 @@ PROGRAM_SCOPE_LABELS = {
 # aramada fakulte elemesi yapilmaz; emin olunmayan bir eslesme dogru belgeyi saklayabilir.
 SCOPE_FACULTIES = {
     "bilgisayar_muhendisligi": "muhendislik",
+    "makine_muhendisligi": "muhendislik",
     "orman_muhendisligi": "orman",
     "orman_endustri_muhendisligi": "orman",
 }

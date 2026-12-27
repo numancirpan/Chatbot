@@ -871,7 +871,9 @@ class RAGChatbot:
         return (
             f"- Öğrencinin bölümü: {label} (arayüzde seçti). Bölümünü sorma. Sohbette başka bir bölüm konuşulmuyorsa "
             f"cevabı {label} için yaz. Başka bir fakülteye ya da bölüme ait değeri {label} kuralı gibi yazma. Kanıtlarda "
-            f"{label} için bilgi yoksa bunu açıkça söyle, tüm üniversite için geçerli kural varsa onu yaz.\n"
+            f"{label} için bilgi yoksa bunu açıkça söyle, tüm üniversite için geçerli kural varsa onu yaz. {label} "
+            f"belgesi ile fakülte ya da üniversite belgesi aynı konuda farklı süre, tarih ya da sayı veriyorsa {label} "
+            f"belgesindekini kural olarak yaz, ötekini de hangi belgede geçtiğini söyleyerek belirt.\n"
         )
 
 

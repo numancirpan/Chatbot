@@ -2,6 +2,8 @@
 # Elle tetiklenir: Actions > k2-answers > Run workflow.
 # Cikti "k2-cevaplar" artifact'i: <set>_answers.json. Hakem Numan'in bilgisayarinda:
 #   python tests/eval_answers.py --judge-file answer_answers.json
+# "toplu" secilince uc dosya cikar; hakem hepsini tek komutla alir:
+#   python tests/eval_answers.py --judge-file answer_answers.json heldout_answers.json pilot_makine_answers.json
 # GEMINI_API_KEY sirri yoksa is hicbir sey yapmadan biter (ozet sayfasinda yazar).
 name: k2-answers
 
@@ -17,12 +19,12 @@ on:
         type: number
         default: 5
       cases:
-        description: "Soru seti"
+        description: "Soru seti (toplu = golden + heldout + pilot_makine tek kosuda, ~150 istek)"
         type: choice
-        options: [golden, heldout, english]
+        options: [golden, heldout, english, pilot_makine, toplu]
         default: golden
       program:
-        description: "Bolum secili mi (canli arayuz Bilgisayar Muhendisligi secili acilir; yok = 25 Ara ve oncesi olcumlerle ayni)"
+        description: "Bolum secili mi (canli arayuz Bilgisayar Muhendisligi secili acilir; yok = 25 Ara ve oncesi olcumlerle ayni). pilot_makine her zaman Makine secili sorulur."
         type: choice
         options: [bilgisayar_muhendisligi, yok]
         default: bilgisayar_muhendisligi
@@ -132,39 +134,48 @@ jobs:
           CHATBOT_LLM_TIMEOUT: "120"
           CHATBOT_ANSWER_CHUNKS: ${{ inputs.parca }}
         run: |
-          CASES_ARG=""
-          if [ "${{ inputs.cases }}" = "heldout" ]; then CASES_ARG="--cases data/heldout_questions.json"; fi
-          if [ "${{ inputs.cases }}" = "english" ]; then CASES_ARG="--cases data/english_questions.json"; fi
-          PROGRAM_ARG=""
-          if [ "${{ inputs.program }}" != "yok" ]; then PROGRAM_ARG="--program ${{ inputs.program }}"; fi
-          python tests/eval_answers.py --answers-only --limit ${{ inputs.limit }} $CASES_ARG $PROGRAM_ARG --out-dir k2-out
+          SETS="${{ inputs.cases }}"
+          if [ "$SETS" = "toplu" ]; then SETS="golden heldout pilot_makine"; fi
+          for SET in $SETS; do
+            CASES_ARG=""
+            if [ "$SET" != "golden" ]; then CASES_ARG="--cases data/${SET}_questions.json"; fi
+            PROGRAM="${{ inputs.program }}"
+            if [ "$SET" = "pilot_makine" ]; then PROGRAM="makine_muhendisligi"; fi
+            PROGRAM_ARG=""
+            if [ "$PROGRAM" != "yok" ]; then PROGRAM_ARG="--program $PROGRAM"; fi
+            echo "== $SET ($PROGRAM)"
+            python tests/eval_answers.py --answers-only --limit ${{ inputs.limit }} $CASES_ARG $PROGRAM_ARG --out-dir k2-out
+          done
 
       - name: Ozet
         if: steps.key.outputs.skip != 'true'
         run: |
           python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json, glob, collections, os
-          path = glob.glob("k2-out/*_answers.json")[0]
-          data = json.load(open(path, encoding="utf-8"))
-          rows = data["rows"]
-          flags = collections.Counter(f for r in rows for f in r["flags"])
-          secs = [r["answer_seconds"] for r in rows]
-          print(f"### Katman {'3' if data['report_name'] != 'answer' else '2'} cevaplari ({data['bot_model']})\n")
-          setup = data.get("search_setup", {})
-          print(f"- Arama yolu: {setup.get('vector_backend', '?')}, reranker {'acik' if setup.get('reranker') else 'kapali'}, bolum: {data.get('program_scope') or 'secilmemis'}")
-          print(f"- Modele giden parca: {os.environ.get('CHATBOT_ANSWER_CHUNKS', '?')}")
-          print(f"- Soru: {len(rows)}")
-          print(f"- Ortalama cevap suresi: {sum(secs)/max(len(secs),1):.1f} sn (en uzun {max(secs, default=0):.1f})")
-          print(f"- LLM'e ulasilamayan: {flags.get('llm_unavailable', 0)}")
-          print(f"- 'Bilgi bulunamadi': {flags.get('no_answer', 0)}")
-          print(f"- Bicim uyarilari: {dict((k, v) for k, v in flags.items() if k.startswith('forbidden') or k == 'too_short')}")
+          for path in sorted(glob.glob("k2-out/*_answers.json")):
+              data = json.load(open(path, encoding="utf-8"))
+              rows = data["rows"]
+              flags = collections.Counter(f for r in rows for f in r["flags"])
+              secs = [r["answer_seconds"] for r in rows]
+              name = {'answer': 'Katman 2 (golden)', 'heldout': 'Katman 3 (heldout)'}.get(data['report_name'], data['report_name'])
+              print(f"\n### {name} cevaplari ({data['bot_model']})\n")
+              setup = data.get("search_setup", {})
+              print(f"- Arama yolu: {setup.get('vector_backend', '?')}, reranker {'acik' if setup.get('reranker') else 'kapali'}, bolum: {data.get('program_scope') or 'secilmemis'}")
+              print(f"- Modele giden parca: {os.environ.get('CHATBOT_ANSWER_CHUNKS', '?')}")
+              print(f"- Soru: {len(rows)}")
+              print(f"- Ortalama cevap suresi: {sum(secs)/max(len(secs),1):.1f} sn (en uzun {max(secs, default=0):.1f})")
+              print(f"- LLM'e ulasilamayan: {flags.get('llm_unavailable', 0)}")
+              print(f"- 'Bilgi bulunamadi': {flags.get('no_answer', 0)}")
+              print(f"- Bicim uyarilari: {dict((k, v) for k, v in flags.items() if k.startswith('forbidden') or k == 'too_short')}")
           print("\nHakem bu iste calismaz; artifact'i indirip yerelde `--judge-file` ile calistir.")
           PY
 
+      # Toplu kosuda kota ikinci sette biterse ilk setin cevaplari kaybolmasin diye hata olsa da saklanir.
       - name: Cevaplari sakla
-        if: steps.key.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.key.outputs.skip != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: k2-cevaplar
           path: k2-out/*_answers.json
+          if-no-files-found: ignore
           retention-days: 30

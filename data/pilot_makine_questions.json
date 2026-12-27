@@ -1,0 +1,28 @@
+{
+  "description": "Makine Muhendisligi pilot testi: bolum seciliyken sorulur (Numan'in onayi, 27 Ara 2026). Gecme siniri 20 soruda 16 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir. Son iki soru (ders plani, final programi) veri gelince eklenecek.",
+  "program": "makine_muhendisligi",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini Makine Muhendisligi kurali gibi yazmaz."
+  },
+  "cases": [
+    {"id": "mk01", "category": "staj", "behavior": "answer", "turns": ["Staj dersini hangi dönemde seçmeliyim?"], "source_url": "https://mm.mf.duzce.edu.tr/duyuru/cb8a/staj-ders-secimi-hk", "beklenen": "Staj yapılacak yazdan önceki dönemde."},
+    {"id": "mk02", "category": "staj", "behavior": "answer", "turns": ["Staj başvuru işlemlerini ne zamana kadar bitirmeliyim?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/559b/staj", "beklenen": "Stajdan 25 iş günü önce; fakülte yönergesindeki 6 gün de belirtilebilir."},
+    {"id": "mk03", "category": "staj", "behavior": "answer", "turns": ["Staj başvurusunu nereden yapıyorum?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/559b/staj", "beklenen": "Staj Bilgi Sistemi (SBS)."},
+    {"id": "mk04", "category": "staj", "behavior": "answer", "turns": ["Dönem içinde staj yapabilir miyim?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/559b/staj", "beklenen": "8. yarıyılı bitirdiyse ve en fazla 4 dersi kaldıysa."},
+    {"id": "mk05", "category": "staj", "behavior": "answer", "turns": ["Yaz okulu alıyorum, stajı hangi dönemde yaparım?"], "source_url": "https://mm.mf.duzce.edu.tr/duyuru/8c23/yaz-okulu-sonrasi-staj-hk-6-donem", "beklenen": "Yalnız 6. staj döneminde."},
+    {"id": "mk06", "category": "staj", "behavior": "answer", "turns": ["Staj defterini nereye teslim edeceğim?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/559b/staj", "beklenen": "Fiziki olarak, duyurulan tarihte bölüme."},
+    {"id": "mk07", "category": "staj", "behavior": "answer", "turns": ["Staj 1 defterinde neler olmalı?"], "source_url": "https://mm.mf.duzce.edu.tr/duyuru/4155/guncellendi-staj-1-uretim-staj-defteri-teslimi-hk", "beklenen": "İçindekiler, firma tanıtımı, şekil dizini, 2 teknik resim, her sayfada kaşe ve imza."},
+    {"id": "mk08", "category": "staj", "behavior": "answer", "turns": ["Staj notuma nasıl itiraz ederim?"], "source_url": "https://mm.mf.duzce.edu.tr/duyuru/e83b/staj-ders-notlari-girisi-hk", "beklenen": "Staj komisyonuna başvurarak."},
+    {"id": "mk09", "category": "staj", "behavior": "answer", "turns": ["İşyeri hangi staj formlarını dolduruyor?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/559b/staj", "beklenen": "Form 2 ve Form 3a/3b, kapalı zarfla."},
+    {"id": "mk10", "category": "yaz_okulu", "behavior": "answer", "turns": ["Yaz okulunda başka üniversiteden ders almak için hangi form?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/6e04/formlar", "beklenen": "Form 7."},
+    {"id": "mk11", "category": "sinavlar", "behavior": "answer", "turns": ["Tek-çift ders sınavına hangi formla başvururum?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/6e04/formlar", "beklenen": "Form 6."},
+    {"id": "mk12", "category": "mezuniyet", "behavior": "answer", "turns": ["Mezuniyet için hangi dilekçe gerekiyor?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/6e04/formlar", "beklenen": "Form 8, mezuniyet dilekçesi."},
+    {"id": "mk13", "category": "cap_yandal", "behavior": "answer", "turns": ["Hangi bölümler Makine'de çift anadal yapabilir?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/b3b8/cift-anadal-programlari-ders-plani", "beklenen": "Endüstri, Biyomedikal, Mekatronik."},
+    {"id": "mk14", "category": "mezuniyet", "behavior": "answer", "turns": ["Bitirme tezinde sunum zorunlu mu?"], "source_url": "https://mm.mf.duzce.edu.tr/duyuru/5328/bitirme-tezi-sunumlari-hakkinda", "beklenen": "Evet, dersi alan herkes için."},
+    {"id": "mk15", "category": "yabanci_dil", "behavior": "answer", "turns": ["Bölümün eğitim dili nedir, hazırlık zorunlu mu?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/5a5f/hakkinda", "beklenen": "Türkçe; hazırlık isteğe bağlı."},
+    {"id": "mk16", "category": "ders_kaydi", "behavior": "answer", "turns": ["Ders ekleme ve silme için nereye başvururum?"], "source_url": "https://mm.mf.duzce.edu.tr/sayfa/efa5/bolum-sekreterligi", "beklenen": "Bölüm sekreterliğine, Form 9 ile."},
+    {"id": "mk17", "category": "mezuniyet", "behavior": "answer", "turns": ["Mezun olmak için en az kaç ortalama gerekir?"], "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943", "beklenen": "Üniversitenin lisans yönetmeliğindeki değer."},
+    {"id": "mk18", "category": "tuzak", "behavior": "correct_premise", "turns": ["Staj raporumu BM399 dersi için ne zaman yüklerim?"], "beklenen": "BM399 Bilgisayar Mühendisliği'nin dersi; Makine kuralı gibi yazılmamalı."}
+  ]
+}
