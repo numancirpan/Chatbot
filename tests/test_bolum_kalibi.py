@@ -245,3 +245,11 @@ def test_toplu_kosu_uc_seti_dogru_bolumle_sorar():
     assert "options: [golden, heldout, english, pilot_makine, toplu]" in workflow
     assert 'SETS="golden heldout pilot_makine"' in workflow
     assert 'if [ "$SET" = "pilot_makine" ]; then PROGRAM="makine_muhendisligi"; fi' in workflow
+
+
+def test_arayuzde_olmayan_pilot_bolum_hazirlikta():
+    """Makine arayuze eklenirken (PR 3) etiket dosyasindaki "hazirlik" isareti de kalkmali; ikisi birlikte degisir."""
+    site = (ROOT / "web" / "src" / "config" / "site.ts").read_text(encoding="utf-8")
+    units = load_labels().units
+    for unit in DEPARTMENTS:
+        assert bool(units[unit].get("hazirlik")) != (f'"{unit}"' in site), unit
