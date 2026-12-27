@@ -25,6 +25,7 @@ import sys  # noqa: E402
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 from core.text import looks_binary  # noqa: E402
+from pipeline.pdf_tables import TABLE_START, split_tables  # noqa: E402
 
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 INPUT_FILE = os.path.join(DATA_DIR, "knowledge_base.json")
@@ -1124,8 +1125,35 @@ def strip_site_boilerplate(records: List[Dict], min_pages: int = BOILERPLATE_MIN
     return cleaned, removed
 
 
+def table_chunks(tables, meta: Dict) -> List[Dict]:
+    """PDF tablolarinin satirlari (pipeline/pdf_tables.py): her satir sutun adlariyla tek satir.
+
+    Satirlar parca sinirinda bolunmez; bir parca birkac satir tasir. "Sütunlar:" satiri (uzun baslik ve
+    dipnotlariyla) ayri bir parca olur: metin kaybolmaz, satirlar kisa kalir.
+    """
+    chunks = []
+    for title, lines in tables:
+        context = title or meta.get("source_title", "")
+        buffer: List[str] = []
+        for line in lines:
+            if line.startswith("Sütunlar:"):
+                chunks.append({"content": line, **meta, "chunk_tipi": "tablo", "baglam": context})
+                continue
+            if buffer and sum(len(item) + 1 for item in buffer) + len(line) > MAX_CHUNK:
+                chunks.append({"content": "\n".join(buffer), **meta, "chunk_tipi": "tablo", "baglam": context})
+                buffer = []
+            buffer.append(line)
+        if buffer:
+            chunks.append({"content": "\n".join(buffer), **meta, "chunk_tipi": "tablo", "baglam": context})
+    return chunks
+
+
 def process_entry(entry: Dict) -> List[Dict]:
-    raw = entry.get("icerik", "").strip()
+    raw_full = entry.get("icerik", "").strip()
+    # Tablolari satir satir okunmus PDF (crawler, pipeline/pdf_tables.py): tablo bloklari ayri parcalanir,
+    # gerisi eskisi gibi. Eski kayitlarda blok yoktur, davranis degismez.
+    raw, tables = split_tables(raw_full) if TABLE_START in raw_full else (raw_full, [])
+    raw = raw.strip()
     url = entry.get("url", "")
     content_type = entry.get("icerik_tipi", "html")
     fetched_at = entry.get("cekim_tarihi", "")
@@ -1134,13 +1162,15 @@ def process_entry(entry: Dict) -> List[Dict]:
     if any(fragment in url.lower() for fragment in SKIP_URL_FRAGMENTS):
         return []
 
-    if not raw or len(raw) < MIN_CHUNK:
+    if tables and (not raw or len(raw) < MIN_CHUNK):
+        raw = " ".join(title for title, _ in tables if title) or raw  # yalniz tablodan olusan belge
+    if not tables and (not raw or len(raw) < MIN_CHUNK):
         return []
     if looks_binary(raw):
         return []  # ikili dosyanin baytlari (eski .doc/.xls, zip) ya da bozuk PDF metni
 
     cleaned = trim_to_relevant_start(clean_text(raw), url, content_type)
-    if not cleaned or len(cleaned) < MIN_CHUNK:
+    if not tables and (not cleaned or len(cleaned) < MIN_CHUNK):
         return []
     # Baslik ve kategori ozgun metinden bulunur; takvimde yalniz parcalarin metni satir satir
     # yeniden kurulur (calendar_rows). Yoksa baslik bir takvim satiri olup eski takvim filtresini atlatiyordu.
@@ -1176,13 +1206,16 @@ def process_entry(entry: Dict) -> List[Dict]:
         "cekim_tarihi": fetched_at,
     }
 
+    rows = table_chunks(tables, meta)
+    if len(cleaned) < MIN_CHUNK:
+        return rows
     if calendar:
-        return paragraph_chunks(body, meta, skip=skip_calendar_chunk)  # "Ek Madde 1" madde sayilmaz; takvim gurultu sayilmaz
+        return paragraph_chunks(body, meta, skip=skip_calendar_chunk) + rows  # "Ek Madde 1" madde sayilmaz; takvim gurultu sayilmaz
     if re.search(r"(?:MADDE|Madde)\s+\d+", cleaned):
-        return regulation_chunks(cleaned, meta)
+        return regulation_chunks(cleaned, meta) + rows
     if category == "duyuru" and len(cleaned) < MAX_CHUNK * 2:
-        return announcement_chunks(cleaned, meta)
-    return paragraph_chunks(cleaned, meta)
+        return announcement_chunks(cleaned, meta) + rows
+    return paragraph_chunks(cleaned, meta) + rows
 
 
 CALENDAR_TITLE = re.compile(r"\b(20\d\d)\s*-\s*20\d\d\b.*\bakademik takvim")

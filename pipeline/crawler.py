@@ -19,6 +19,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 from core.doc_urls import CONTENT_HOST, OLD_CDN_HOST, current_document_url, is_document_path, source_key  # noqa: E402
 from core.text import looks_binary  # noqa: E402
+from pipeline.pdf_tables import pdf_text_with_tables  # noqa: E402
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -349,7 +350,7 @@ class AdvancedUniversityCrawler:
             r = self._get(url, timeout=30)
             r.raise_for_status()
             doc = fitz.open(stream=r.content, filetype="pdf")
-            return "".join(p.get_text() for p in doc)[:MAX_TEXT_CHARS]
+            return pdf_text_with_tables(doc)[:MAX_TEXT_CHARS]
         except Exception as e:
             self._record_error(url, "PDF", e)
             return ""
@@ -383,7 +384,7 @@ class AdvancedUniversityCrawler:
         try:
             if content[:4] == b"%PDF" and PDF_SUPPORT:
                 doc = fitz.open(stream=content, filetype="pdf")
-                return "".join(p.get_text() for p in doc)[:MAX_TEXT_CHARS], "pdf"
+                return pdf_text_with_tables(doc)[:MAX_TEXT_CHARS], "pdf"
             if content[:2] == b"PK" and DOCX_SUPPORT:
                 import io
                 doc = Document(io.BytesIO(content))
