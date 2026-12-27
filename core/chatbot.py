@@ -106,13 +106,18 @@ from core.prompts import (  # noqa: F401
     REWRITE_PROMPT,
     REWRITE_SCHEMA,
     SCOPE_CLARIFICATION_TEXT,
-    build_casual_response,
     daily_quota_reset_hour,
     extract_cited_indexes,
     looks_english,
     needs_turkish_search,
     normalize_language,
     extract_final_answer,
+)
+from core.sohbet import (
+    CRISIS_SOURCE,
+    build_casual_response,
+    crisis_response,
+    feeling_sentence,
 )
 from core.retrieval import (  # noqa: F401
     BM25Search,
@@ -296,6 +301,7 @@ class RAGChatbot:
         }
         self.last_answer_context: List[Dict] = []
         self.last_cited_indexes: List[int] = []
+        self.said_sentences: set = set()  # bu sohbette soylenen anlayis cumleleri; ayni cumle iki kez gelmez
 
         self._ollama_kontrol()
         print(f"{len(self.chunks)} chunk yuklendi")
@@ -347,6 +353,7 @@ class RAGChatbot:
         session.conversation_state = {"program_scope": program_scope or "", "topic": ""}
         session.last_answer_context = []
         session.last_cited_indexes = []
+        session.said_sentences = set()
         return session
 
     def _get_embedding_function(self):
@@ -443,7 +450,7 @@ class RAGChatbot:
 
     def _is_continuation(self, query: str) -> bool:
         """Soru onceki sorunun devami mi? Kalip ("peki", "bu staj") ya da konusuz kisa soru."""
-        if is_follow_up_query(query):
+        if is_follow_up_query(query, in_chat=bool(self.message_history.messages)):
             return True
         return bool(self.message_history.messages) and is_elliptical_query(query)
 
@@ -631,7 +638,7 @@ class RAGChatbot:
                 continue
             if fallback is None and not is_scope_clarification_query(content):
                 fallback = content
-            if is_scope_clarification_query(content) or is_follow_up_query(content) or is_elliptical_query(content):
+            if is_scope_clarification_query(content) or is_follow_up_query(content, in_chat=True) or is_elliptical_query(content):
                 continue
             return content
         return fallback
@@ -697,6 +704,7 @@ class RAGChatbot:
 
     def clear_memory(self) -> None:
         self.message_history.clear()
+        self.said_sentences = set()
         self.conversation_state = {
             "program_scope": self.program_scope or "",
             "topic": "",
@@ -912,7 +920,31 @@ class RAGChatbot:
     # "kota" durumunda hangi sinir: "gunluk", "dakikalik", "yerel" ya da "" (core/llm.py quota_kind)
     last_quota_kind = ""
 
-    def generate_response(self, query: str, context: List[Dict], on_event: Optional[EventCallback] = None) -> str:
+    def _follow_up_rule(self, memory_text: str) -> str:
+        """Sohbet surerken istemin kurallarina eklenen satir; ilk soruda bos (istem ve K2 degismez).
+
+        Bu satir yokken bot takip sorusunda onceki cevabin cumlelerini yeniden yaziyordu: "yani önce alsam
+        sorun olmaz" sorusuna evet ya da hayir yerine bir onceki cevap geldi (27 Ara, Numan'in denemesi).
+        """
+        if memory_text == "Yok":
+            return ""
+        return (
+            "- Bu bir sohbetin devamı. İlk cümlede öğrencinin SON sorusuna doğrudan cevap ver. Son mesaj soru işareti "
+            "olmadan onay bekliyorsa (ör. \"yani şimdi yapsam sorun olmaz\") onu evet/hayır sorusu say. Asistanın "
+            "önceki cevabındaki cümleleri tekrarlama; yalnız son sorunun istediğini, kendi cümlelerinle ve \"siz\" "
+            "diliyle yaz. Son sorunun cevabı önceki cevaptaki bir bilgiyse onu son soruya bağlayarak tek cümleyle "
+            "söyle. Öğrenci anlamadığını söylüyorsa aynı bilgiyi daha basit kelimelerle anlat. Bu kural kanıtta "
+            "olmayan bir onay ya da bilgi yazmana izin vermez.\n"
+        )
+
+    def generate_response(
+        self,
+        query: str,
+        context: List[Dict],
+        on_event: Optional[EventCallback] = None,
+        asked: Optional[str] = None,
+    ) -> str:
+        """query: aramada kullanilan soru (takip sorusunda onceki soru eklenmis). asked: modele gosterilecek soru."""
         self.last_answer_context = []
         self.last_cited_indexes = []
         self.last_status = "yanit"
@@ -971,14 +1003,14 @@ Kurallar:
 - Bir fakülteye ya da bölüme özgü belgedeki değeri (ör. "Orman Fakültesi Staj Yönergesi"ndeki gün sayısı) genel kural gibi yazma. Öğrenci bölümünü belirtmediyse ve kanıtlarda tüm üniversite için geçerli bir değer yoksa, bu bilginin bölüme göre değiştiğini söyle ve öğrencinin bölümünü sor; bölüm adıyla geçen değerleri yalnızca o bölümün adıyla an.
 - Kanıtlarda birden fazla staj ya da ders geçiyorsa (ör. BM399 ve BM499, Staj 1 ve Staj 2) her birinin süresini ayrı yaz; kanıtta toplam ya da birleştirme bilgisi varsa onu da ekle.
 - Kapanış ifadesi ("Saygılarımla" vb.) kullanma.
-{self._scope_rule(query)}
+{self._scope_rule(query)}{self._follow_up_rule(memory_text)}
 Sohbet Geçmişi:
 {memory_text}
 
 KANITLAR:
 {context_text}
 
-Öğrenci Sorusu: {query}"""
+Öğrenci Sorusu: {asked or query}"""
 
         options = {
             "temperature": ANSWER_TEMPERATURE,
@@ -1060,6 +1092,10 @@ KANITLAR:
         language: arayuz dili ("tr" ya da "en"). Verilmezse soru Ingilizceyse cevap Ingilizce olur.
         """
         self.answer_language = normalize_language(language) if language else ("en" if looks_english(query) else "tr")
+        crisis_answer = crisis_response(query, self.answer_language)
+        if crisis_answer:
+            # Hafizaya yazilmaz: sonraki sorunun istemiyle dil modeline gitmesin.
+            return {"query": query, "cevap": crisis_answer, "kaynaklar": [dict(CRISIS_SOURCE)], "durum": "sohbet"}
         casual_answer = build_casual_response(query, self.answer_language)
         if casual_answer:
             self._save_to_memory(query, casual_answer)
@@ -1080,21 +1116,60 @@ KANITLAR:
         if translate or settings.QUERY_REWRITE:
             retrieval_query = self._build_search_query(self._rewrite_for_search(query))
         results = self.hybrid_search(retrieval_query, k=max(7, settings.ANSWER_CHUNKS))
-        answer = self._finalize_answer(self.generate_response(search_query, results, on_event))
+        # Takip sorusunda modele ogrencinin kendi cumlesi gider; onceki soru zaten sohbet gecmisinde. Birlestirilmis
+        # metin ("yani önce alsam sorun olmaz Staj staj dersi alıp ...") modele onceki soruyu yeniden sorduruyordu.
+        # Yalniz bolum adi yazilan cevapta ("Bilgisayar Mühendisliği") soru, birlestirilmis metindedir.
+        in_chat = bool(self.message_history.messages)
+        own_words = in_chat and self._is_continuation(query) and not is_scope_clarification_query(query)
+        sentence = self._new_feeling_sentence(query)
+        answer = self._finalize_answer(
+            self.generate_response(
+                search_query, results, self._with_first_token(on_event, sentence), asked=query if own_words else None
+            )
+        )
         if self.last_status == "yanit" and not self._answer_should_show_sources(answer):
             self.last_status = "kaynak_yok"
         source_context = self.last_answer_context or results
         sources = self._format_sources(source_context, answer, search_query)
         answer = self._attach_source_summary(answer, sources)
-        self._save_to_memory(query, answer)
+        self._save_to_memory(query, answer)  # anlayis cumlesi olmadan: model onu taklit edip her cevaba eklemesin
         return {
             "query": query,
-            "cevap": answer,
+            "cevap": self._with_feeling(answer, sentence),
             "kaynaklar": sources,
             "durum": self.last_status,
             # Yalniz kota durumunda: "gunluk" ya da "dakikalik" (bu surecin kendi dakikalik sirasi da dakikalik sayilir)
             "kota_turu": self._quota_type(),
         }
+
+    def _new_feeling_sentence(self, query: str) -> str:
+        """Ogrenci sikintisini yazdiysa cevabin basina gelecek cumle; bu sohbette soylendiyse bos."""
+        sentence = feeling_sentence(query, self.answer_language) or ""
+        return "" if sentence in self.said_sentences else sentence
+
+    def _with_first_token(self, on_event: Optional[EventCallback], sentence: str) -> Optional[EventCallback]:
+        """Akista anlayis cumlesi, modelin ilk harfinden hemen once gider; ekranda yazi sonradan kaymaz."""
+        if not on_event or not sentence:
+            return on_event
+        started = False
+
+        def forward(kind: str, data: Any) -> None:
+            nonlocal started
+            if kind == "token" and not started:
+                started = True
+                on_event("token", f"{sentence}\n\n")
+            on_event(kind, data)
+
+        return forward
+
+    def _with_feeling(self, answer: str, sentence: str) -> str:
+        """Cumleyi selamlamayla cevap arasina koyar. Kota ve kesintide arayuz kendi bildirimini gosterir."""
+        if not sentence or self.last_status in {"kota", "kesinti"}:
+            return answer
+        self.said_sentences.add(sentence)
+        match = GREETING_PATTERN.match(answer)
+        greeting = f"{match.group().strip()}\n" if match else ""
+        return f"{greeting}{sentence}\n\n{answer[match.end():] if match else answer}"
 
     def _quota_type(self) -> Optional[str]:
         if self.last_status != "kota":

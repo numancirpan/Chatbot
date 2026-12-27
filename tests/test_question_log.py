@@ -197,6 +197,15 @@ def test_deneme_sorusu_cevaplanir_ama_kaydedilmez(client, path):
     assert api.get_question_log().recent() == []
 
 
+@pytest.mark.parametrize("path", ["/chat", "/chat/stream"])
+def test_kriz_mesaji_kaydedilmez(client, path):
+    """Hassas saglik bilgisi: ogrenci yonlendirilir, yazdigi hicbir yerde saklanmaz."""
+    http, api = client
+    response = http.post(path, json={"query": "ölmek istiyorum", "language": "tr"})
+    assert response.status_code == 200 and "112" in response.text
+    assert api.get_question_log().recent() == []
+
+
 def test_sunucu_hatasi_hata_olarak_kaydedilir(client, monkeypatch):
     http, api = client
 

@@ -118,7 +118,7 @@ export function AnswerMessage({ message, isLast }: { message: AssistantMessage; 
         <MessagePrimitive.Parts components={{ Text: Markdown }} />
       )}
       {done && kind === "noSource" ? <Notice title={t("sources.noneTitle")}>{t("sources.noneBody")}</Notice> : null}
-      {done && kind === "plain" ? <p className="text-sm text-muted-foreground">{t("sources.none")}</p> : null}
+      {done && kind === "plain" && !message.sources.length ? <p className="text-sm text-muted-foreground">{t("sources.none")}</p> : null}
       {/* Yanıt bulunamadıysa sunucunun yine de listelediği belgeler soruyla ilgili değildir. */}
       {kind === "noSource" ? null : <Sources messageId={message.id} sources={message.sources} />}
 

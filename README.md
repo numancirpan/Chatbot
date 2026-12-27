@@ -135,6 +135,7 @@ python tests/eval_answers.py --cases data/heldout_questions.json
 │   ├── intents.py         Soru konusu, program kapsamı, takip sorusu tespiti
 │   ├── sources.py         Kaynak başlığı ve chunk metadata'sı
 │   ├── prompts.py         Sistem cevapları, JSON şemaları, istemler, atıf ayıklama
+│   ├── sohbet.py          Selam, duygu ve kriz mesajları: hazır metinler, modele istek gitmez
 │   ├── text.py            Türkçe metin normalleştirme
 │   ├── llm.py             LLM sağlayıcıları (ollama / openai / stub)
 │   └── settings.py        Ayarlar (.env)

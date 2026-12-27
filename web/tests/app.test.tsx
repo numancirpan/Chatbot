@@ -121,6 +121,15 @@ describe("bölüm seçimi", () => {
 });
 
 describe("cevap durumları", () => {
+  it("kaynağı olan sabit cevapta (yönlendirme) belgeye dayanmıyor notu çıkmaz", async () => {
+    const page = { ...SOURCE, baslik: "Psikolojik Danışma ve Rehberlik Birimi" };
+    mockApi(() => new Response(streamOf(answerEvents("Lütfen 112'yi arayın.", [page], "sohbet").join(""))));
+    open();
+    await ask("zor bir mesaj");
+    expect(await screen.findByRole("link", { name: /Rehberlik Birimi/ })).toBeInTheDocument();
+    expect(screen.queryByText("Bu yanıt bir belgeye dayanmıyor.")).not.toBeInTheDocument();
+  });
+
   it("tabloyu tablo olarak, kaynak etiketini düğme olarak gösterir", async () => {
     mockApi(respond("Süreler: [Kaynak 1]\n\n| Ders | Süre |\n|---|---|\n| BM399 | 25 iş günü |", [SOURCE]));
     open();

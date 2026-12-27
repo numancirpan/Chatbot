@@ -22,6 +22,7 @@ from core.doc_urls import current_document_url
 from core.feedback import FeedbackStore
 from core.question_groups import group_similar, summarize
 from core.question_log import ERROR, UNANSWERED, QuestionLog
+from core.sohbet import is_crisis
 from core.sqlite_store import SqliteStore
 from core.candidates import CandidateStore, DuplicateCandidate, PersonalDataError
 
@@ -243,14 +244,16 @@ def _ask(bot: RAGChatbot, payload: ChatRequest, on_event: Callable[[str, Any], N
     """
     started = time.monotonic()
     status, sources = ERROR, []
+    # Kendine zarar vermekten soz eden mesaj hassas saglik bilgisidir; soru kaydina hic yazilmaz.
+    log = not payload.deneme and not is_crisis(payload.query)
     try:
         with _chat_lock:
             result = bot.chat(payload.query, on_event=on_event, language=payload.language)
-            if not payload.deneme:
+            if log:
                 status, sources = _outcome(bot, result)
         return result
     finally:
-        if not payload.deneme:
+        if log:
             _log_question(bot, payload, status, sources, time.monotonic() - started)
 
 
