@@ -166,6 +166,8 @@ def choose_vector_backend() -> str:
 OTHER_UNIT_PENALTY = float(os.getenv("CHATBOT_OTHER_UNIT_PENALTY", "0.75"))
 # Lisans disi duzeyin (ön lisans, lisansüstü) ya da ayri programin (formasyon) belgesi; bolum secili olsa da uygulanir.
 OTHER_LEVEL_PENALTY = float(os.getenv("CHATBOT_OTHER_LEVEL_PENALTY", "0.75"))
+# Ayni tablonun (ayni belge, ayni tablo basligi) en fazla kac parcasi one gelir; fazlasi siranin sonuna gider.
+TABLE_CHUNKS_PER_TABLE = int(os.getenv("CHATBOT_TABLE_CHUNKS_PER_TABLE", "3"))
 
 # Cevap modelinin sicakligi. 0.05 iken ayni kanitla her kosuda farkli cumleler cikiyordu ve K2'de
 # 94 sorunun ~14'u kosudan kosuya gecti/kaldi arasinda yer degistiriyordu (26 Ara, rapor/k2-2026-12-26-2 ve -3).
@@ -211,6 +213,28 @@ def content_key(chunk: Dict) -> str:
     kanitlara birlikte girince 5 yerden 2'si ayni metne gidiyor, baska bir belge disarida kaliyordu.
     """
     return re.sub(r"\W+", "", normalize_text(chunk.get("content", "")))[:200]
+
+
+def spread_table_chunks(ranked: List[int], chunks: List[Dict], per_table: int = None) -> List[int]:
+    """Ayni tablonun ilk `per_table` parcasini yerinde birakir, fazlasini siranin sonuna tasir (atmaz).
+
+    Tablo satirlari parca olunca (PR #97, #102) her satir tablo basligini tasiyor ve basliktaki kelimeler
+    soruyla eslesince ayni tablonun onlarca parcasi birlikte geliyordu: "Harç ne zaman yatırılır?" sorusunda
+    20 parcanin 10'u Harç Ücretleri belgesinin uluslararasi ogrenci satirlariydi, odeme tarihini veren duyuru
+    kanittan dustu (K2 #10, 27 Ara). Soruyla en iyi eslesen satirlar zaten ilk siralarda oldugu icin onlar kalir.
+    Tablo disindaki parcalara dokunulmaz: bir yonergenin bircok maddesi ayni soruya gerekebilir.
+    """
+    per_table = TABLE_CHUNKS_PER_TABLE if per_table is None else per_table
+    kept, moved, seen = [], [], {}
+    for index in ranked:
+        chunk = chunks[index]
+        if chunk.get("chunk_tipi") != "tablo":
+            kept.append(index)
+            continue
+        key = (chunk.get("source_url", ""), chunk.get("baglam", ""))
+        seen[key] = seen.get(key, 0) + 1
+        (kept if seen[key] <= per_table else moved).append(index)
+    return kept + moved
 
 
 def unique_chunks(chunks: Iterable[Dict], limit: int) -> List[Dict]:
@@ -513,6 +537,7 @@ class RAGChatbot:
         # baska duzey parcasi vardi, 11 cevap onlara dayaniyordu; biri yalniz Lisansüstü Akademik Takvimi'ne).
         # Bu yuzden baska duzey parcalari lisans parcalari bittikten sonra gelir: yeterli lisans parcasi varsa hic gelmez.
         ranked = [i for i in ranked if i not in other_level] + [i for i in ranked if i in other_level]
+        ranked = spread_table_chunks(ranked, self.chunks)
         candidates = unique_chunks((self.chunks[index] for index in ranked), pool_size)
         if not self.enable_reranker or len(candidates) <= 1:
             return candidates[:k]
