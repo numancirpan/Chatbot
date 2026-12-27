@@ -93,6 +93,13 @@ def test_baska_bolumun_kurali_ogrencinin_kurali_gibi_sunulmaz(engine, selected, 
     assert engine.new_session("")._scope_rule(question) == ""  # bolum secilmediyse istem degismez
 
 
+def test_iki_mufredatli_derste_guncel_mufredat_yazilir(engine, fake_llm):
+    engine.new_session("makine_muhendisligi").chat("Fizik I dersi kaç AKTS?")
+    prompt = fake_llm[-1]["prompt"]
+    assert "güncel müfredatın değerini, hangi müfredat olduğunu belirterek yaz" in prompt
+    assert "dersin eski kodunu anıyorsa eskisinin değerini" in prompt
+
+
 def test_isletme_is_yeri_anlaminda_bolum_sayilmaz(engine):
     session = engine.new_session(BM)
     assert session._selected_scope("Staj yaptığım işletme değişirse ne olur?") == BM
