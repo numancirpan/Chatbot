@@ -1,6 +1,10 @@
-# Hakem yönergesi (okuyarak puanlama)
+# Hakem yönergesi
 
-Toplu ölçümde botun cevapları bu yönergeyle okunup puanlanır. Her koşuda aynı metin kullanılır; değişirse eski puanlarla kıyaslanmaz ve son koşu yeniden puanlanır.
+Botun cevaplarının neye göre doğru, eksik ya da yanlış sayıldığını anlatır. Günlük ölçümde bu kuralları yerel hakem (qwen, Ollama) uygular: `tests/hakem_siki.py` aynı tanımları modele istem olarak verir.
+
+27 Aralık 2026 koşusu bir kez okunarak puanlandı. O kararlar `data/hakem_kiyas.json` dosyasındadır ve yerel hakemin istemini denetlemek için kullanılır. Okuyarak puanlama çok kullanım hakkı harcadığı için günlük akışın parçası değildir; aşağıdaki "Kim okur", "İkinci okuma" ve "Elle okuma" bölümleri yalnız böyle bir okuma yeniden istenirse geçerlidir.
+
+Kurallar ya da istem değişirse puanlar öncekilerle kıyaslanmaz. İstem yalnız K2 ve pilot kararlarına göre denetlenir, Katman 3'e göre ayarlanmaz.
 
 ## Kim okur
 
@@ -41,7 +45,7 @@ Her cevap bir kez okunur. `eksik` ya da `yanlis` çıkanları, ilk kararı görm
 
 Görülmemiş sorularda (Katman 3) rapora yalnız sayılar girer. Hangi sorunun neden kaldığı yazılmaz, çünkü o bilgiyle kural yazılırsa set görülmemiş olmaktan çıkar.
 
-## Çalıştırma
+## Elle okuma
 
 ```
 python tests/hakem_okuma.py hazirla answer_answers.json --paket okuma/paket --anahtar okuma/anahtar.json
