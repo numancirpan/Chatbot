@@ -161,7 +161,7 @@ Veri bakımı ve otomatik yenileme, üniversite sunucusu ve alan adı.
 1. **Bilgisayar Mühendisliği'nde hedefler tutar:** K2 ≥ %90, cevaplanan + doğru ≥ %80 (bölüm 4).
 2. **Kapsam etiketi (demodan hemen sonra):** her parçaya üniversite / fakülte / bölüm etiketi verilir; veritabanı tek kalır. Etiket metindeki kelimelerden değil, belgenin geldiği siteden (or. `bm.mf.duzce.edu.tr`, `mf.duzce.edu.tr`) ve başlığından gelir.
 3. **Tek pilot bölüm: Makine Mühendisliği.** Kaynakları `data/bolum_kaynaklari.json`'da elle seçilmiş liste; `pipeline/bolum_cek.py` yalnız bu listeyi çeker ve etiketler. Bölümün belgesi ile fakülteninki çelişirse bölümünki yazılır, öteki de belirtilir.
-4. **Pilot testi:** 20 soru (`data/pilot_makine_questions.json`), K2 ve K3 ile aynı toplu koşuda. En az 16 doğru ve K2 ≥ %90 ise Makine arayüzde açılır, sonra diğer mühendislik bölümleri aynı kalıpla eklenir.
+4. **Pilot testi:** 25 soru (`data/pilot_makine_questions.json`), K2 ve K3 ile aynı toplu koşuda. En az 20 doğru ve K2 ≥ %90 ise Makine arayüzde açılır, sonra diğer mühendislik bölümleri aynı kalıpla eklenir.
 5. **Diğer fakülteler:** mühendisliklerden sonra (or. Orman Mühendisliği, Orman Fakültesi'nde).
 
 ## 6. Riskler
@@ -190,4 +190,4 @@ Veri bakımı ve otomatik yenileme, üniversite sunucusu ve alan adı.
 - v2 (20 Ara 2026): Numan'ın cevapları — barındırma Oracle (yol B), cevap modeli Gemini, hakem qwen3.6, %80 tanımı onaylandı, hafta sonu da çalışılır. Faz 1 Oracle dağıtımına göre yeniden yazıldı; hafifletme isteğe bağlı oldu.
 - v3 (25 Ara 2026): Numan hedefi K2 ≥ %90 ve cevaplanan + doğru ≥ %80 yaptı; %80 başlangıç eşiği. Çalışma düzeni: birleştirmeden sonra önce onay.
 - v4 (26 Ara 2026): "Canlıdan sonra" bölümüne Numan'ın kapsam genişletme sırası eklendi (Bilgisayar Müh. → kapsam etiketi → pilot bölüm → bütün mühendislikler → diğer fakülteler).
-- v5 (27 Ara 2026): Pilot bölüm (Makine Mühendisliği) demodan önceye alındı; geçme sınırı 20 soruda 16 doğru.
+- v5 (27 Ara 2026): Pilot bölüm (Makine Mühendisliği) demodan önceye alındı; geçme sınırı 20 soruda 16 doğru. Aynı akşam 5 kontrol sorusu eklendi, sınır 25 soruda 20 (oran aynı).
