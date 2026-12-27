@@ -72,6 +72,19 @@ def test_bolum_secilmemisse_etiket_belge_saklamaz():
     assert hidden_for_scope(_chunk("orman_fakultesi"), "", "staj kaç gün") is False
 
 
+def test_hazirliktaki_bolum_yalniz_secilince_ya_da_anilinca_gelir(monkeypatch):
+    """Verisi eklenen ama testini gecmeyen bolumun kurali, bolum secmeyen ogrenciye cevap olmasin."""
+    import core.intents as intents
+
+    data = etiketler.read_labels_file()
+    data["birimler"]["orman_fakultesi"]["hazirlik"] = True
+    monkeypatch.setattr(intents, "document_labels", lambda: etiketler.Labels(data))
+    chunk = _chunk("orman_fakultesi")
+    assert hidden_for_scope(chunk, "", "staj kaç gün") is True
+    assert hidden_for_scope(chunk, "", "Orman Fakültesi stajı kaç gün") is False
+    assert hidden_for_scope(chunk, "orman_muhendisligi", "staj kaç gün") is False
+
+
 def test_etiketsiz_belge_saklanmaz_yalniz_geri_kalir(engine):
     """Yeni taranan belge etiketlenene kadar kaybolmaz: basligi baska fakulteyi adlandirsa bile aranir."""
     index = next(i for i, c in enumerate(engine.chunks) if "Orman Fakültesi Staj Uygulama" in c["source_title"])

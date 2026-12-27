@@ -117,6 +117,11 @@ class Labels:
             return True
         return bool(label.units & set(chain))
 
+    def in_preparation(self, label: DocumentLabel) -> bool:
+        """Belge yalniz hazirliktaki bolumlerin mi? Verisi eklenmis, kendi testini henuz gecmemis bolum
+        ("hazirlik": true); test gecip arayuze eklenince isaret kaldirilir."""
+        return all(self.units[unit].get("hazirlik") for unit in label.units)
+
     def named_in(self, label: DocumentLabel, query: str) -> bool:
         """Soru belgenin birimlerinden birini aniyor mu ("Orman Fakültesi stajı kaç gün")?"""
         padded = f" {normalize_text(query)}"
