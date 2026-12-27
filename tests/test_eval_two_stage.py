@@ -66,6 +66,22 @@ def test_two_stage_matches_single_run(fakes, tmp_path):
     assert two["summary"]["search_setup"] == answers["search_setup"]
 
 
+def test_judge_takes_several_files_in_one_command(fakes, tmp_path):
+    """Toplu olcum: her dosya kendi raporunu yazar; eksik dosya hakem baslamadan soylenir."""
+    ev.main(["--limit", "2", "--answers-only", "--out-dir", str(tmp_path)])
+    ev.main(["--limit", "1", "--answers-only", "--cases", "data/heldout_questions.json", "--out-dir", str(tmp_path)])
+    files = [str(tmp_path / name) for name in ("answer_answers.json", "heldout_answers.json")]
+
+    assert ev.main(["--judge-file", *files, "--out-dir", str(tmp_path)]) == 0
+    counts = {
+        name: json.loads((tmp_path / f"{name}_eval_latest.json").read_text(encoding="utf-8"))["summary"]["n"]
+        for name in ("answer", "heldout")
+    }
+    assert counts == {"answer": 2, "heldout": 1}
+    with pytest.raises(SystemExit):
+        ev.main(["--judge-file", files[0], str(tmp_path / "yok.json"), "--out-dir", str(tmp_path)])
+
+
 def test_judge_file_does_not_start_the_bot(fakes, tmp_path, monkeypatch):
     bot_llm, judge = fakes
     ev.main(["--limit", "2", "--answers-only", "--out-dir", str(tmp_path)])

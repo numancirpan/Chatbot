@@ -156,12 +156,12 @@ Her iş ayrı PR, açıklamasında Önce/Sonra, dosya dosya ne değişti ve nas�
 ### Canlıdan sonra (bu planın dışında)
 Veri bakımı ve otomatik yenileme, üniversite sunucusu ve alan adı.
 
-**Kapsamı genişletme sırası (Numan, 26 Ara):** önce Bilgisayar Mühendisliği tam olarak oturacak, sonra bütün mühendislikler, sonra birkaç başka fakülte. Bu adımların kodu demodan önce başlamaz.
+**Kapsamı genişletme sırası (Numan, 26 Ara):** önce Bilgisayar Mühendisliği tam olarak oturacak, sonra bütün mühendislikler, sonra birkaç başka fakülte. Bilgisayar Mühendisliği'nin iki hedefi 27 Aralık'ta tuttuğu için (K2 #10: %93,6 / %93,6) pilot bölümün kodu demodan önceye alındı (Numan, 27 Ara).
 
 1. **Bilgisayar Mühendisliği'nde hedefler tutar:** K2 ≥ %90, cevaplanan + doğru ≥ %80 (bölüm 4).
 2. **Kapsam etiketi (demodan hemen sonra):** her parçaya üniversite / fakülte / bölüm etiketi verilir; veritabanı tek kalır. Etiket metindeki kelimelerden değil, belgenin geldiği siteden (or. `bm.mf.duzce.edu.tr`, `mf.duzce.edu.tr`) ve başlığından gelir.
-3. **Tek pilot bölüm:** öneri Makine Mühendisliği. Sitesinde belge azsa belgesi daha zengin bir mühendislik bölümü seçilir.
-4. **Pilot testi:** pilot bölüm için 15–20 soruluk test seti. Geçince diğer mühendislik bölümleri aynı kalıpla eklenir.
+3. **Tek pilot bölüm: Makine Mühendisliği.** Kaynakları `data/bolum_kaynaklari.json`'da elle seçilmiş liste; `pipeline/bolum_cek.py` yalnız bu listeyi çeker ve etiketler. Bölümün belgesi ile fakülteninki çelişirse bölümünki yazılır, öteki de belirtilir.
+4. **Pilot testi:** 20 soru (`data/pilot_makine_questions.json`), K2 ve K3 ile aynı toplu koşuda. En az 16 doğru ve K2 ≥ %90 ise Makine arayüzde açılır, sonra diğer mühendislik bölümleri aynı kalıpla eklenir.
 5. **Diğer fakülteler:** mühendisliklerden sonra (or. Orman Mühendisliği, Orman Fakültesi'nde).
 
 ## 6. Riskler
@@ -190,3 +190,4 @@ Veri bakımı ve otomatik yenileme, üniversite sunucusu ve alan adı.
 - v2 (20 Ara 2026): Numan'ın cevapları — barındırma Oracle (yol B), cevap modeli Gemini, hakem qwen3.6, %80 tanımı onaylandı, hafta sonu da çalışılır. Faz 1 Oracle dağıtımına göre yeniden yazıldı; hafifletme isteğe bağlı oldu.
 - v3 (25 Ara 2026): Numan hedefi K2 ≥ %90 ve cevaplanan + doğru ≥ %80 yaptı; %80 başlangıç eşiği. Çalışma düzeni: birleştirmeden sonra önce onay.
 - v4 (26 Ara 2026): "Canlıdan sonra" bölümüne Numan'ın kapsam genişletme sırası eklendi (Bilgisayar Müh. → kapsam etiketi → pilot bölüm → bütün mühendislikler → diğer fakülteler).
+- v5 (27 Ara 2026): Pilot bölüm (Makine Mühendisliği) demodan önceye alındı; geçme sınırı 20 soruda 16 doğru.
