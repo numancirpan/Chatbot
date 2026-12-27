@@ -785,7 +785,13 @@ def is_elliptical_query(query: str) -> bool:
     return infer_query_topic(query) == "genel" and not infer_query_scope(query)
 
 
-def is_follow_up_query(query: str) -> bool:
+def is_follow_up_query(query: str, in_chat: bool = False) -> bool:
+    """Soru bir takip kalibiyla mi basliyor ("peki", "bu staj", "ya ...")?
+
+    in_chat: sohbette onceki mesaj var. O zaman "ya" yalniz kelime olarak sayilir; yoksa "yaz okulu",
+    "yatay geçiş" ve "yandal" ile baslayan her yeni soru onceki sorunun devami saniliyor ve arama ona
+    ekleniyordu. Ilk soruda eklenecek onceki soru olmadigi icin orada davranis degismez.
+    """
     normalized = normalize_text(query)
     follow_up_markers = [
         "peki",
@@ -804,8 +810,13 @@ def is_follow_up_query(query: str) -> bool:
         "o belge",
         "ya",
     ]
-    if any(normalized.startswith(marker) for marker in follow_up_markers):
+    if any(normalized.startswith(marker) for marker in follow_up_markers if not (in_chat and marker == "ya")):
         return True
+    if in_chat and normalized.split(" ")[0] in {"ya", "yani"}:
+        return True
+    # "Yatay geçiş başvurusu nasıl yapılır?" kendi konusunu soyler; "nasıl yapılır?" onceki konuyu surdurur.
+    if in_chat and infer_query_topic(query) != "genel":
+        return False
     if len(tokenize(query)) <= 5 and any(
         marker in normalized
         for marker in ["kac kere", "hangi donemde", "ne zaman", "nasil", "belgeler", "evraklar", "neler"]
