@@ -58,6 +58,12 @@ def document_key(url: str) -> str:
     return f"{host}/{page.group(1)}/{page.group(2)}" if page else f"{host}{path}"
 
 
+def label_key(url: str) -> str:
+    """Etiket anahtari: belge kimligi, adreste "#bolum" varsa onunla birlikte (bkz. Labels.label_for)."""
+    fragment = urldefrag(str(url or "").strip())[1].lower()
+    return document_key(url) + (f"#{fragment}" if fragment else "")
+
+
 class Labels:
     def __init__(self, data: Dict):
         self.units: Dict[str, Dict] = data["birimler"]
@@ -71,10 +77,15 @@ class Labels:
                 reason=item["dayanak"],
             )
             for url in [item["adres"], *item.get("kopyalar", [])]:
-                self.documents[document_key(url)] = label
+                self.documents[label_key(url)] = label
 
     def label_for(self, url: str) -> Optional[DocumentLabel]:
-        return self.documents.get(document_key(url))
+        """Belgenin etiketi. "#bolum" icin ayri etiket yazildiysa o, yoksa belgenin kendi etiketi.
+
+        Ayri etiket: bir bolum icin resmi belgelerden derlenen soru-cevap asil belgenin adresini tasir
+        (ogrenci kaynaga basinca onu acar), ama yalniz o bolumun ogrencisine gosterilir.
+        """
+        return self.documents.get(label_key(url)) or self.documents.get(document_key(url))
 
     def label_for_chunk(self, chunk: Dict) -> Optional[DocumentLabel]:
         """Parcanin etiketi. alt_urls: ayni metin baska belgede de var ve noise_audit ikisini bu parcada
@@ -136,7 +147,7 @@ def label_errors(data: Dict) -> List[str]:
         if not item.get("dayanak"):
             errors.append(f"{where}: dayanak bos")
         for url in [item.get("adres", ""), *item.get("kopyalar", [])]:
-            key = document_key(url)
+            key = label_key(url)
             if key in seen:
                 errors.append(f"{where}: ayni belge iki kez yazilmis ({seen[key]})")
             seen[key] = where
