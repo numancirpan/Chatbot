@@ -1,0 +1,14 @@
+{
+  "summary": {
+    "report_name": "heldout",
+    "n": 30,
+    "hatasiz": 27,
+    "tam_dogru": 15,
+    "eksik": 7,
+    "yanlis": 1,
+    "bulunamadi": 4,
+    "uyusmaz": 3,
+    "hatasiz_oran": 0.9,
+    "tam_dogru_oran": 0.5
+  }
+}
