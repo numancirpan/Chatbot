@@ -68,3 +68,47 @@ def test_first_short_question_has_nothing_to_continue(bot):
     bot, searched, _ = bot
     bot.chat("ne kadar sürüyor")
     assert searched[-1] == "ne kadar sürüyor"
+
+
+FOLLOW_UP_RULE = "Bu bir sohbetin devamı"
+
+
+def test_ilk_soruda_istem_degismez(bot):
+    # K2'nin sorulari tek turludur: takip kurali onlarin istemine girmez.
+    bot, _, calls = bot
+    bot.chat("Yaz okulunda en fazla kaç AKTS alınabilir?")
+    assert FOLLOW_UP_RULE not in calls[-1]["prompt"]
+
+
+def test_takipte_modele_ogrencinin_kendi_cumlesi_gider(bot):
+    bot, searched, calls = bot
+    bot.chat("Yaz okulunda en fazla kaç AKTS alınabilir?")
+    bot.chat("yani daha az alsam sorun olmaz")
+    prompt = calls[-1]["prompt"]
+    assert "Yaz okulunda en fazla kaç AKTS alınabilir?" in searched[-1]  # arama onceki soruyla
+    assert prompt.endswith("Öğrenci Sorusu: yani daha az alsam sorun olmaz")
+    assert FOLLOW_UP_RULE in prompt
+
+
+def test_bolum_cevabinda_soru_onceki_soruyla_gider(bot):
+    bot, _, calls = bot
+    bot.chat("Zorunlu staj kaç iş günü?")
+    bot.chat("Bilgisayar Mühendisliği")
+    assert "Zorunlu staj kaç iş günü?" in calls[-1]["prompt"].rsplit("Öğrenci Sorusu:", 1)[1]
+
+
+@pytest.mark.parametrize("query", ["Yaz okulu ücreti ne kadar?", "Yatay geçiş başvurusu nasıl yapılır?"])
+def test_ya_ile_baslayan_yeni_konu_takip_sayilmaz(bot, query):
+    bot, searched, calls = bot
+    bot.chat("Transkript nereden alınır?")
+    bot.chat(query)
+    assert "Transkript" not in searched[-1]
+    assert FOLLOW_UP_RULE not in calls[-1]["prompt"]
+
+
+def test_takip_en_yakin_soruya_baglanir(bot):
+    bot, searched, _ = bot
+    bot.chat("Transkript nereden alınır?")
+    bot.chat("Yaz okulunda en fazla kaç AKTS alınabilir?")
+    bot.chat("kesin sayı istiyorum")
+    assert "Yaz okulunda en fazla kaç AKTS alınabilir?" in searched[-1] and "Transkript" not in searched[-1]
