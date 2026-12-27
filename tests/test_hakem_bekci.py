@@ -161,3 +161,11 @@ def test_status_failure_does_not_stop_scoring(monkeypatch, capsys):
 def test_public_status_hides_addresses_and_paths():
     text = hb.public_text(r"git push basarisiz: https://ad:gizli@github.com/x (D:\Chatbot\var\hakem) ad@x.com 2/94")
     assert "gizli" not in text and "Chatbot" not in text and "@" not in text and "git push basarisiz" in text
+
+
+def test_login_is_checked_without_pushing_anything(repo, capsys):
+    assert hb.check_login() is True
+    assert hb.remote_branches("*") == {"main"}
+    repo("remote", "set-url", "origin", str(hb.ROOT / "yok.git"))
+    assert hb.check_login() is False
+    assert "credential.helper manager" in capsys.readouterr().out

@@ -88,6 +88,17 @@ def fetch(branch: str) -> None:
     git("fetch", "-q", "origin", f"+refs/heads/{branch}:refs/remotes/origin/{branch}")
 
 
+def check_login() -> bool:
+    """Puanlama bittikten sonra degil, basta soyle: gonderme girisi yoksa ne yapilacagini yazar."""
+    try:
+        git("push", "-q", "--dry-run", "origin", f"HEAD:refs/heads/{STATUS_BRANCH}-giris-denemesi")
+        return True
+    except HakemError as exc:
+        say(f"UYARI: GitHub'a gonderilemiyor, puanlama yine de yapilir ve sonuc saklanir. {exc}")
+        say("Giris icin baska bir pencerede: git config --global credential.helper manager ; git push --dry-run")
+        return False
+
+
 def push_files(branch: str, base: str | None, files: dict, message: str) -> None:
     """files (yol -> metin) dosyalarini base uzerine tek commit yapip branch'e gonderir (base yoksa bos dal)."""
     index = WORK_DIR / "gecici-index"
@@ -448,6 +459,7 @@ def main(argv: list | None = None) -> int:
         return 1
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     try:
+        check_login()
         if args.deneme:
             info = {"dal": TRIAL_BRANCH, "commit": git("ls-remote", "origin", f"refs/heads/{TRIAL_BRANCH}").decode()[:40]}
             process(f"rapor/hakem-deneme-{hakem_siki.PROMPT_VERSION}", "sıkı istem denemesi, 27 Aralık cevapları", info, trial_sets(), ["siki"])
