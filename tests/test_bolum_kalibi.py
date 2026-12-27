@@ -43,7 +43,7 @@ def test_kaynak_listesi_duzgun(unit):
 class FakeCrawler:
     """Agsiz tarayici: adresi "yok" ile bitenler alinamaz, "kisa" ile bitenler az metin verir."""
 
-    docx_tables = False
+    full_tables = False
 
     def __init__(self):
         self.fetch_errors = {}
@@ -65,7 +65,7 @@ def test_cekilen_kayit_listedeki_basligi_alir_ve_okunamayan_adiyla_yazilir():
     sources = [_source("sayfa/1a/staj"), _source("sayfa/2b/kisa", "Makine Mühendisliği - Form"),
                _source("sayfa/3c/yok", "Makine Mühendisliği - Ders Planı")]
     records, problems = bolum_cek.fetch(sources, crawler)
-    assert crawler.docx_tables is True  # Word tablolari yalniz bu yolda okunur
+    assert crawler.full_tables is True  # Word tablolari yalniz bu yolda okunur
     assert [record["baslik"] for record in records] == ["Makine Mühendisliği - Staj", "Makine Mühendisliği - Form"]
     assert [(source["baslik"], reason.split(":")[0]) for source, reason in problems] == [
         ("Makine Mühendisliği - Form", "az metin"), ("Makine Mühendisliği - Ders Planı", "okunamayan_dosya")]

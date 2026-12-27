@@ -154,15 +154,35 @@ def _page_text_outside(page, boxes) -> str:
     return "\n".join(block for block in kept if block.strip())
 
 
-def pdf_text_with_tables(doc) -> str:
+_COURSE_CAPTION = re.compile(r".{3,60}Dersleri")
+
+
+def _course_blocks(page, table, course: dict, sides) -> List[str]:
+    """Ders tablosunun bloklari. Basligi tablonun disindaysa ("Fakülte Seçmeli Dersleri") ustundeki son boyle satir."""
+    from pipeline.ders_tablolari import course_table_blocks
+
+    caption = ""
+    if not any(block["label"] for block in course["blocks"]):
+        above = [block[4] for block in page.get_text("blocks", sort=True) if block[3] <= table.bbox[1] + 2]
+        captions = [line.strip() for text in above for line in text.splitlines() if _COURSE_CAPTION.fullmatch(line.strip())]
+        caption = captions[-1] if captions else ""
+    return ["\n".join([f"{TABLE_START} {title}", *lines, TABLE_END])
+            for title, lines in course_table_blocks(course, caption, sides)]
+
+
+def pdf_text_with_tables(doc, courses: bool = False, sides: Sequence[str] = ()) -> str:
     """Belgenin metni: guvenle okunan tablolar satir satir, gerisi duz metin.
 
     Tablo bulunmayan sayfada page.get_text() aynen kullanilir (eski davranis).
+    courses: ders tablolari pipeline/ders_tablolari.py ile okunur (yalniz bolum_cek; butun site taramasi eskisi gibi).
+    sides: yan yana iki listenin adlari, or. eski ve yeni mufredat (data/bolum_kaynaklari.json "yan_yana").
     """
     import pymupdf
 
+    from pipeline.ders_tablolari import read_course_table
+
     pages = []
-    previous = None
+    previous = previous_course = None
     for page in doc:
         try:
             tables = page.find_tables().tables
@@ -170,9 +190,16 @@ def pdf_text_with_tables(doc) -> str:
             tables = []
         converted = []
         for table in tables:
-            result = table_rows_text(table.extract(), previous)
+            rows = table.extract()
+            course = read_course_table(rows, previous_course) if courses else None
+            if course:
+                converted.append((table, _course_blocks(page, table, course, sides)))
+                previous_course = course
+                continue
+            result = table_rows_text(rows, previous)
             if result:
-                converted.append((table, result))
+                block = [f"{TABLE_START} {result['title']}".rstrip(), result["header"], *result["lines"], TABLE_END]
+                converted.append((table, ["\n".join(block)]))
                 previous = result
         if not converted:
             pages.append(page.get_text())
@@ -180,9 +207,8 @@ def pdf_text_with_tables(doc) -> str:
         boxes = [pymupdf.Rect(table.bbox) for table, _ in converted]
         outside = _page_text_outside(page, boxes)
         pieces = [outside] if outside else []
-        for table, result in converted:
-            block = [f"{TABLE_START} {result['title']}".rstrip(), result["header"], *result["lines"], TABLE_END]
-            pieces.append("\n".join(block))
+        for _, blocks in converted:
+            pieces.extend(blocks)
         pages.append("\n".join(pieces) + "\n")
     return "".join(pages)
 

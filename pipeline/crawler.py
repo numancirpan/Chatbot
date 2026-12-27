@@ -19,7 +19,8 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 from core.doc_urls import CONTENT_HOST, OLD_CDN_HOST, current_document_url, is_document_path, source_key  # noqa: E402
 from core.text import looks_binary  # noqa: E402
-from pipeline.pdf_tables import pdf_text_with_tables  # noqa: E402
+from pipeline.pdf_tables import TABLE_END, TABLE_START, pdf_text_with_tables  # noqa: E402
+from pipeline.xlsx_tables import is_xlsx, xlsx_text  # noqa: E402
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -46,6 +47,9 @@ REPORT_FILE  = os.path.join(DATA_DIR, "reports", "tarama_raporu.md")
 # Bir belgeden alinacak en fazla karakter. Eskiden 15.000'di ve uzun yonetmeliklerin sonraki
 # maddeleri kesiliyordu (180 belgenin 44'u). Bu sinir yalnizca bozuk/dev dosyalara karsi.
 MAX_TEXT_CHARS = 400_000
+SAME_ROW = 250_000  # 0,7 cm (EMU): semada bu kadar yakin kutular yan yana sayilir
+# Paragrafa bagli seklin sayfadaki yeri yaklasik bulunur: ust bosluk + onceki paragraflar (Word'un 11 punto varsayilani)
+TOP_MARGIN, PARAGRAPH_HEIGHT = 900_000, 285_000
 # Sitenin menu, yan panel, ust/alt bilgi kutulari (class/id adina gore); sayfa metnine katilmaz.
 CHROME_PATTERN = re.compile(r"(menu|navbar|nav-|sidebar|side-bar|breadcrumb|dropdown|footer|header|topbar)", re.I)
 # "Tiklayiniz" gibi baglanti metinleri baslik olamaz; bunlarda baglantinin cumlesi kullanilir.
@@ -135,26 +139,71 @@ def html_text(html: str) -> str:
 
 
 def docx_text(document, tables: bool = False) -> str:
-    """Word belgesinin metni. tables=True ise tablo satirlari da yerlerinde, "hucre | hucre" biciminde gelir.
+    """Word belgesinin metni. tables=True ise tablo satirlari ve sekil icindeki yazilar da yerlerinde gelir.
 
+    Ders tablolari liste liste (pipeline/ders_tablolari.py), obur tablolar "hucre | hucre" biciminde yazilir.
     Varsayilan eskisi gibi yalniz paragraflar: butun sitenin yeniden taranmasi veriyi habersiz degistirmesin.
     """
     if not tables:
         return "\n".join(p.text for p in document.paragraphs)
-    lines = []
+    from pipeline.ders_tablolari import course_table_blocks, docx_rows, read_course_table
+
+    lines, caption = [], ""
     for block in document.iter_inner_content():
         if not hasattr(block, "rows"):
             lines.append(block.text)
+            caption = " ".join(block.text.split()) or caption
             continue
-        for row in block.rows:
-            cells = []
-            for cell in row.cells:
-                text = " ".join(cell.text.split())
-                if text and (not cells or cells[-1] != text):  # birlesik hucre her sutunda yinelenir
-                    cells.append(text)
-            if cells:
-                lines.append(" | ".join(cells))
-    return "\n".join(lines)
+        rows = docx_rows(block)
+        course = read_course_table(rows)
+        if course:
+            for title, items in course_table_blocks(course, caption):
+                lines += [f"{TABLE_START} {title}", *items, TABLE_END]
+            continue
+        lines += [" | ".join(cell for cell in row if cell) for row in rows if any(row)]
+    return "\n".join(lines + shape_lines(document))
+
+
+def shape_lines(document) -> List[str]:
+    """Is akis semasi gibi sekillerin icindeki yazilar, sayfadaki yerlerine gore yukaridan asagiya.
+
+    Yan yana kutular (kararin "Evet" ve "Hayır" kollari) ayni satirda durur. Kutularin arasindaki oklar okunmaz.
+    """
+    word = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    order = {element: index for index, element in enumerate(document.element.body)}
+    boxes = []
+    for content in document.element.body.iter(f"{word}txbxContent"):
+        parents = list(content.iterancestors())
+        if any(parent.tag.endswith("}Fallback") for parent in parents):
+            continue  # ayni kutunun eski Word surumleri icin yinelenen kopyasi
+        text = " ".join(" ".join("".join(t.text or "" for t in p.iter(f"{word}t")).split()) for p in content.iter(f"{word}p"))
+        x = y = 0.0
+        for parent in parents:
+            kind = parent.tag.rsplit("}", 1)[-1]
+            if kind in {"wsp", "wgp", "grpSp"}:
+                frame = parent.find("./{*}spPr/{*}xfrm" if kind == "wsp" else "./{*}grpSpPr/{*}xfrm")
+                sizes = {} if frame is None else {child.tag.rsplit("}", 1)[-1]: child for child in frame}
+                if "chOff" in sizes and "chExt" in sizes:  # grubun ici kendi olcegindedir
+                    x = (x - int(sizes["chOff"].get("x"))) * int(sizes["ext"].get("cx")) / (int(sizes["chExt"].get("cx")) or 1)
+                    y = (y - int(sizes["chOff"].get("y"))) * int(sizes["ext"].get("cy")) / (int(sizes["chExt"].get("cy")) or 1)
+                if "off" in sizes:
+                    x, y = x + int(sizes["off"].get("x")), y + int(sizes["off"].get("y"))
+            elif kind == "anchor":
+                x += int(parent.findtext("./{*}positionH/{*}posOffset") or 0)
+                y += int(parent.findtext("./{*}positionV/{*}posOffset") or 0)
+                vertical = parent.find("./{*}positionV")
+                if vertical is not None and vertical.get("relativeFrom") in {"paragraph", "line"}:
+                    y += TOP_MARGIN + PARAGRAPH_HEIGHT * order.get(parents[-3], 0)
+        if text.strip():
+            boxes.append((y, x, text.strip()))
+    rows: List[List[Tuple[float, float, str]]] = []
+    for box in sorted(boxes):
+        if rows and box[0] - rows[-1][0][0] < SAME_ROW:
+            rows[-1].append(box)
+        else:
+            rows.append([box])
+    lines = [" | ".join(text for _, _, text in sorted(row, key=lambda box: box[1])) for row in rows]
+    return ["Şemadaki kutular, yukarıdan aşağıya:", *lines] if len(lines) > 1 else lines
 
 
 def link_title(tag) -> str:
@@ -203,7 +252,9 @@ class AdvancedUniversityCrawler:
         # Belgeye (PDF/DOCX) giden baglantinin metni: belgenin basligi olarak kaydedilir.
         self.link_titles: Dict[str, str] = {}
         # Word tablolari da okunsun mu? Yalniz pipeline/bolum_cek.py acar (bkz. docx_text).
-        self.docx_tables = False
+        self.full_tables = False
+        # Yan yana iki liste tasiyan belgede listelerin adlari (eski ve yeni mufredat); bolum_cek kaynaga gore verir.
+        self.side_names: Tuple[str, ...] = ()
         self.session = requests.Session()
         self.session.headers.update({'User-Agent': 'Mozilla/5.0'})
         self.previous_data = self._load_previous_data()
@@ -384,7 +435,7 @@ class AdvancedUniversityCrawler:
             r = self._get(url, timeout=30)
             r.raise_for_status()
             doc = fitz.open(stream=r.content, filetype="pdf")
-            return pdf_text_with_tables(doc)[:MAX_TEXT_CHARS]
+            return pdf_text_with_tables(doc, self.full_tables, self.side_names)[:MAX_TEXT_CHARS]
         except Exception as e:
             self._record_error(url, "PDF", e)
             return ""
@@ -397,7 +448,7 @@ class AdvancedUniversityCrawler:
             r = self._get(url, timeout=30)
             r.raise_for_status()
             doc = Document(io.BytesIO(r.content))
-            return docx_text(doc, self.docx_tables)[:MAX_TEXT_CHARS]
+            return docx_text(doc, self.full_tables)[:MAX_TEXT_CHARS]
         except Exception as e:
             self._record_error(url, "DOCX", e)
             return ""
@@ -415,14 +466,25 @@ class AdvancedUniversityCrawler:
             # Eski Office bicimi (.doc/.xls): okuyacak kutuphane yok; baytlar metin diye kaydedilmez
             self.fetch_errors[url] = "okunamayan_dosya: eski Office bicimi (.doc/.xls)"
             return "", "pdf"
+        if content[:4] in (b"\x89PNG", b"\xff\xd8\xff\xe0", b"\xff\xd8\xff\xe1"):
+            self.fetch_errors[url] = "okunamayan_dosya: resim (PNG/JPEG)"
+            return "", "resim"
         try:
             if content[:4] == b"%PDF" and PDF_SUPPORT:
                 doc = fitz.open(stream=content, filetype="pdf")
-                return pdf_text_with_tables(doc)[:MAX_TEXT_CHARS], "pdf"
+                return pdf_text_with_tables(doc, self.full_tables, self.side_names)[:MAX_TEXT_CHARS], "pdf"
+            if is_xlsx(content):
+                if not self.full_tables:
+                    self.fetch_errors[url] = "okunamayan_dosya: Excel (.xlsx), yalniz bolum_cek okur"
+                    return "", "xlsx"
+                text = xlsx_text(content)[:MAX_TEXT_CHARS]
+                if not text:
+                    self.fetch_errors[url] = "metin_yok: Excel dosyasinda hucre yok, icinde yalniz resim var"
+                return text, "xlsx"
             if content[:2] == b"PK" and DOCX_SUPPORT:
                 import io
                 doc = Document(io.BytesIO(content))
-                return docx_text(doc, self.docx_tables)[:MAX_TEXT_CHARS], "docx"
+                return docx_text(doc, self.full_tables)[:MAX_TEXT_CHARS], "docx"
         except Exception as e:
             self._record_error(url, "Belge", e)
             return "", "pdf"

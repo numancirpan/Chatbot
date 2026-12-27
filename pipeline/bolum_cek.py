@@ -29,7 +29,7 @@ from typing import Dict, List, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from core.etiketler import document_key, read_labels_file  # noqa: E402
+from core.etiketler import document_key, label_key, read_labels_file  # noqa: E402
 from pipeline.tablolari_yenile import preflight  # noqa: E402
 
 KB = ROOT / "data" / "knowledge_base.json"
@@ -57,10 +57,11 @@ def make_crawler():
 
 def fetch(sources: List[Dict], crawler) -> Tuple[List[Dict], List[Problem]]:
     """Listedeki adresleri ceker. Donus: (kayitlar, sorunlular); az metinli kayit iki listede de yer alir."""
-    crawler.docx_tables = True
+    crawler.full_tables = True
     records, problems = [], []
     for source in sources:
         url = source["adres"]
+        crawler.side_names = tuple(source.get("yan_yana", ()))
         record = crawler.process_url(url, CATEGORY)
         if not record:
             problems.append((source, crawler.fetch_errors.get(url) or "alinamadi"))
@@ -74,9 +75,11 @@ def fetch(sources: List[Dict], crawler) -> Tuple[List[Dict], List[Problem]]:
 
 
 def merge_records(existing: List[Dict], fetched: List[Dict]) -> List[Dict]:
-    """Yeni kayitlar sona eklenir; ayni belgenin (document_key) eski kaydi cikar, obur kayitlara dokunulmaz."""
-    keys = {document_key(record["url"]) for record in fetched}
-    return [record for record in existing if document_key(record.get("url", "")) not in keys] + fetched
+    """Yeni kayitlar sona eklenir; ayni belgenin eski kaydi cikar, obur kayitlara dokunulmaz.
+
+    Anahtar "#bolum"u da tasir (label_key): belgeye dayanan derleme, belge yeniden cekilince silinmez."""
+    keys = {label_key(record["url"]) for record in fetched}
+    return [record for record in existing if label_key(record.get("url", "")) not in keys] + fetched
 
 
 def add_labels(sources: List[Dict], unit: str, path: Path = LABELS) -> int:
