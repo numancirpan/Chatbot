@@ -6,6 +6,13 @@ import pytest
 
 from tests import hakem_bekci as hb
 
+@pytest.fixture(autouse=True)
+def no_status_page(monkeypatch):
+    """Testler gercek GitHub'a durum yazmasin; durum testleri kendi sayfasini kurar."""
+    monkeypatch.setattr(hb.StatusPage, "write", lambda *args, **kwargs: None)
+
+
+REAL_WRITE = hb.StatusPage.write
 INFO = {"cevap_isi": "success", "dal": "olcum/x", "commit": "abc", "model": "m"}
 
 
@@ -122,3 +129,35 @@ def test_layer_three_is_scores_only():
 
 def test_reference_file_is_readable():
     assert json.loads((hb.ROOT / "data" / "hakem_kiyas.json").read_text(encoding="utf-8"))["kararlar"]
+
+
+def test_status_page_is_readable_and_never_forced(repo):
+    clock = [0]
+    page = hb.StatusPage(clock=lambda: clock[0])
+    REAL_WRITE(page, "Açıldı, yeni koşu bekliyor")
+    first = repo("ls-remote", "origin", "refs/heads/hakem-durum").split()[0]
+    REAL_WRITE(page, "Puanlıyor", "answer: 1/94", every=10)  # 10 dakika gecmedi: yazilmaz
+    assert repo("ls-remote", "origin", "refs/heads/hakem-durum").split()[0] == first
+    clock[0] = 601
+    REAL_WRITE(page, "Puanlıyor", "answer: 40/94", every=10)
+    hb.fetch("hakem-durum")
+    text = repo("show", "origin/hakem-durum:README.md")
+    assert "**Puanlıyor**" in text and "answer: 40/94" in text and "Son haber:" in text and "Açıldı" in text
+    assert repo("rev-parse", "origin/hakem-durum~1") == first  # ustune eklenir, zorla gonderilmez
+    assert repo("ls-tree", "--name-only", "origin/hakem-durum") == "README.md"
+
+
+def test_status_failure_does_not_stop_scoring(monkeypatch, capsys):
+    def offline(*args):
+        raise hb.HakemError("ag yok")
+
+    monkeypatch.setattr(hb, "remote_branches", offline)
+    page = hb.StatusPage()
+    REAL_WRITE(page, "a")
+    REAL_WRITE(page, "b")
+    assert capsys.readouterr().out.count("durum sayfasi yazilamadi") == 1
+
+
+def test_public_status_hides_addresses_and_paths():
+    text = hb.public_text(r"git push basarisiz: https://ad:gizli@github.com/x (D:\Chatbot\var\hakem) ad@x.com 2/94")
+    assert "gizli" not in text and "Chatbot" not in text and "@" not in text and "git push basarisiz" in text

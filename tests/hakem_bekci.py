@@ -12,6 +12,9 @@ rapor/kosu-<numara> dali henuz olmayan kosular, eskiden yeniye puanlanir.
 Calisma klasorune dokunmaz: git'ten okur (git show) ve rapor commit'ini gecici bir index ile kurar;
 acik dal, degisiklikler ve main oldugu gibi kalir. force-push yapmaz. Ara kararlar var/hakem altinda
 saklanir; bilgisayar kapanirsa ayni kosu kaldigi yerden surer.
+
+Uzaktan izleme: durum hakem-durum dalindaki README.md'ye yazilir (is basinda, puanlarken ve beklerken
+araliklarla); telefondan GitHub'da acilir. "Son haber" eskidiyse script ya da bilgisayar durmustur.
 """
 import argparse
 import json
@@ -31,6 +34,7 @@ sys.path.insert(0, str(ROOT))
 from tests import hakem_siki  # noqa: E402
 
 RESULT_BRANCH = "olcum-sonuclari"
+STATUS_BRANCH = "hakem-durum"
 TRIAL_BRANCH = "rapor/k2-2026-12-27-2"
 WORK_DIR = ROOT / "var" / "hakem"
 RUN_FOLDER = re.compile(r"^\d{4}-\d\d-\d\d_\d{4}_kosu-(\d+)$")
@@ -42,11 +46,18 @@ IDENTITY = {
     for field, value in (("NAME", "Numan Çırpan"), ("EMAIL", "196259149+numancirpan@users.noreply.github.com"))
 }
 MAX_ATTEMPTS = 3
+STATUS_WORKING_MINUTES = 10  # puanlarken durum sayfasi en sik bu aralikla yazilir
+STATUS_WAITING_MINUTES = 60  # beklerken "hala acigim" haberi
 LOCK_PORT = 47653
 
 
 class HakemError(RuntimeError):
     """Beklenen aksakliklar (Ollama kapali, git hatasi): mesaj yazilir, bekci calismaya devam eder."""
+
+
+def public_text(text) -> str:
+    """Durum sayfasi herkese acik: adres, dosya yolu ve kullanici adi gecen parcalar yazilmaz."""
+    return re.sub(r"\S*(?:://|[\\/@])\S*", "...", str(text))
 
 
 def say(text: str) -> None:
@@ -77,22 +88,63 @@ def fetch(branch: str) -> None:
     git("fetch", "-q", "origin", f"+refs/heads/{branch}:refs/remotes/origin/{branch}")
 
 
-def push_report(branch: str, files: dict, message: str) -> None:
-    """files (yol -> metin) dosyalarini origin/main uzerine tek commit yapip yeni dala gonderir."""
-    fetch("main")
+def push_files(branch: str, base: str | None, files: dict, message: str) -> None:
+    """files (yol -> metin) dosyalarini base uzerine tek commit yapip branch'e gonderir (base yoksa bos dal)."""
     index = WORK_DIR / "gecici-index"
     index.unlink(missing_ok=True)
     env = {**IDENTITY, "GIT_INDEX_FILE": str(index)}
     try:
-        git("read-tree", "origin/main", env=env)
+        git("read-tree", base or "--empty", env=env)
         for path, text in files.items():
             blob = git("hash-object", "-w", "--stdin", data=text.encode("utf-8")).decode().strip()
             git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=env)
         tree = git("write-tree", env=env).decode().strip()
-        commit = git("commit-tree", tree, "-p", "origin/main", "-F", "-", data=message.encode("utf-8"), env=env).decode().strip()
+        parent = ["-p", base] if base else []
+        commit = git("commit-tree", tree, *parent, "-F", "-", data=message.encode("utf-8"), env=env).decode().strip()
     finally:
         index.unlink(missing_ok=True)
     git("push", "-q", "origin", f"{commit}:refs/heads/{branch}")
+
+
+def push_report(branch: str, files: dict, message: str) -> None:
+    fetch("main")
+    push_files(branch, "origin/main", files, message)
+
+
+class StatusPage:
+    """hakem-durum dalindaki README.md. Yazilamazsa puanlama durmaz; uyari bir kez soylenir."""
+
+    def __init__(self, clock=time.monotonic):
+        self.clock, self.last, self.warned, self.history = clock, None, False, []
+
+    def due(self, minutes: float) -> bool:
+        return self.last is None or self.clock() - self.last >= minutes * 60
+
+    def write(self, state: str, detail: str = "", every: float = 0) -> None:
+        """every: son yazmadan bu kadar dakika gecmediyse yazma (0 = hemen; gecmise de eklenir)."""
+        if every and not self.due(every):
+            return
+        now = datetime.now()
+        if not every:
+            self.history = [f"- {now:%d.%m %H:%M} {state}", *self.history][:15]
+        lines = ["# Hakem durumu", "", f"**{state}**", "", f"Son haber: {now:%d.%m.%Y %H:%M}", ""]
+        lines += [detail, ""] if detail else []
+        lines += ["Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.",
+                  "", "## Son olaylar", "", *self.history, ""]
+        self.last = self.clock()
+        try:
+            base = None
+            if remote_branches(STATUS_BRANCH):
+                fetch(STATUS_BRANCH)
+                base = f"origin/{STATUS_BRANCH}"
+            push_files(STATUS_BRANCH, base, {"README.md": "\n".join(lines)}, f"Hakem: {state}\n")
+        except HakemError as exc:
+            if not self.warned:
+                say(f"UYARI: durum sayfasi yazilamadi, puanlama suruyor. {exc}")
+            self.warned = True
+
+
+status = StatusPage()
 
 
 # --- hangi kosu ---
@@ -214,6 +266,7 @@ def judge_all(rows: list, judge_one, store: Path, label: str, check_judge) -> li
             fh.write("\n" + json.dumps(verdict, ensure_ascii=False))
             fh.flush()
             say(f"{label} {n}/{len(rows)} {row['id']}" + (" HATA" if "judge_error" in verdict else ""))
+            status.write("Puanlıyor", f"{label}: {n}/{len(rows)}", every=STATUS_WORKING_MINUTES)
     return [done[row["id"]] for row in rows]
 
 
@@ -303,6 +356,7 @@ def process(branch: str, title: str, info: dict, answer_sets: list, prompts: lis
         package = json.loads(ready.read_text(encoding="utf-8"))
     else:
         expected = load_expected([answers["report_name"] for answers in answer_sets], info)
+        status.write(f"Puanlama başladı: {title}")
         files, lines = score(answer_sets, expected, prompts, folder, info)
         package = {"files": files, "message": f"Rapor: {title}\n\n" + "\n".join(lines) + "\n", "lines": lines}
         folder.mkdir(parents=True, exist_ok=True)
@@ -318,6 +372,7 @@ def process(branch: str, title: str, info: dict, answer_sets: list, prompts: lis
     for store in folder.glob("*.jsonl"):
         store.replace(store.with_suffix(".gonderildi"))
     say(f"Gonderildi: {branch}")
+    status.write(f"Bitti: {title}", f"Rapor dalı: `{branch}`\n\n" + "\n".join(f"- {line}" for line in package["lines"]))
 
 
 # --- calistirma ---
@@ -342,6 +397,7 @@ def trial_sets() -> list:
 
 def watch(prompts: list, minutes: float) -> None:
     say(f"Bekliyor: {RESULT_BRANCH} dalina {minutes:g} dakikada bir bakiliyor. Durdurmak icin Ctrl+C.")
+    status.write("Açıldı, yeni koşu bekliyor")
     attempts: dict = {}
     announced = None
     while True:
@@ -359,6 +415,7 @@ def watch(prompts: list, minutes: float) -> None:
                     process(f"rapor/kosu-{number}", title, {"kosu": number, "klasor": folder, **info}, run_answers(folder), prompts)
                 except HakemError as exc:
                     say(f"UYARI kosu {number}: {exc}")
+                    status.write(f"Sorun: koşu {number}", public_text(exc))
                     ready = WORK_DIR / f"rapor_kosu-{number}" / "gonderilecek.json"
                     if ready.exists() or "Ollama" in str(exc) or "ollama pull" in str(exc):
                         attempts[number] = 0  # gecici engel (ag, Ollama): duzelene kadar denenir
@@ -366,6 +423,7 @@ def watch(prompts: list, minutes: float) -> None:
                         say(f"Kosu {number} {MAX_ATTEMPTS} kez denendi, bekci yeniden acilana kadar atlaniyor.")
         except HakemError as exc:
             say(f"UYARI: {exc}")
+        status.write("Bekliyor, yeni koşu yok", every=STATUS_WAITING_MINUTES)
         time.sleep(minutes * 60)
 
 
@@ -401,9 +459,11 @@ def main(argv: list | None = None) -> int:
             watch(prompts, args.dakika)
     except HakemError as exc:
         say(f"DURDU: {exc}")
+        status.write("Durdu", public_text(exc))
         return 1
     except KeyboardInterrupt:
         say("Durduruldu. Yarim kalan kosu bir sonraki acilista kaldigi yerden surer.")
+        status.write("Elle durduruldu")
     finally:
         lock.close()
     return 0
