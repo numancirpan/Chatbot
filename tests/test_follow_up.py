@@ -71,13 +71,14 @@ def test_first_short_question_has_nothing_to_continue(bot):
 
 
 FOLLOW_UP_RULE = "Bu bir sohbetin devamı"
+SHORT_RULE = "en çok iki kısa cümle"
 
 
 def test_ilk_soruda_istem_degismez(bot):
     # K2'nin sorulari tek turludur: takip kurali onlarin istemine girmez.
     bot, _, calls = bot
     bot.chat("Yaz okulunda en fazla kaç AKTS alınabilir?")
-    assert FOLLOW_UP_RULE not in calls[-1]["prompt"]
+    assert FOLLOW_UP_RULE not in calls[-1]["prompt"] and SHORT_RULE not in calls[-1]["prompt"]
 
 
 def test_takipte_modele_ogrencinin_kendi_cumlesi_gider(bot):
@@ -87,7 +88,7 @@ def test_takipte_modele_ogrencinin_kendi_cumlesi_gider(bot):
     prompt = calls[-1]["prompt"]
     assert "Yaz okulunda en fazla kaç AKTS alınabilir?" in searched[-1]  # arama onceki soruyla
     assert prompt.endswith("Öğrenci Sorusu: yani daha az alsam sorun olmaz")
-    assert FOLLOW_UP_RULE in prompt
+    assert FOLLOW_UP_RULE in prompt and SHORT_RULE in prompt
 
 
 def test_bolum_cevabinda_soru_onceki_soruyla_gider(bot):

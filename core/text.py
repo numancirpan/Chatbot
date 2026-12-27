@@ -39,6 +39,21 @@ def normalize_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def capitalize_first(text: str, language: str = "tr") -> str:
+    """Cevabin ilk harfini buyutur: "evet, ..." -> "Evet, ...", "istediğiniz" -> "İstediğiniz".
+
+    Yalniz ilk harf degisir; bastaki kalin yazi isareti (**) atlanir. "e-Devlet", "obs.duzce.edu.tr" gibi
+    yazimi sabit adlar, tirnakla baslayan alinti ve [Kaynak n] etiketi oldugu gibi kalir.
+    """
+    match = re.match(r"\s*[*_]*(?=[^\W\d_])(?!\w-|\S*\w[.@/:]\w)", text)
+    if not match:
+        return text
+    index = match.end()
+    letter = text[index]
+    upper = "İ" if letter == "i" and language == "tr" else letter.upper()
+    return text[:index] + upper + text[index + 1 :]
+
+
 def tokenize(text: str) -> List[str]:
     return normalize_text(text).split()
 
