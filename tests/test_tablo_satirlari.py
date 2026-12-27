@@ -208,3 +208,84 @@ def test_on_kontrol_main_disinda_ve_degisiklikte_durur(monkeypatch):
     answers.update({"branch": "main\n", "status": ""})
     assert tablolari_yenile.preflight() == ""
     assert tablolari_yenile.branch_name().startswith("veri/tablo-satirlari-20")
+
+
+def _takvim_blogu():
+    from pipeline.pdf_tables import TABLE_END, TABLE_START
+
+    g = "GÜZ YARIYILI (21 Eylül 2026 - 02 Ocak 2027)"
+    satirlar = [
+        "Sütunlar: Başlangıç | Bitiş | Açıklama",
+        f"{g} | Başlangıç: 7.09.2026 | Bitiş: 18.09.2026 | Açıklama: Güz Yarıyılı Ders Kayıtları",
+        f"{g} | Başlangıç: 21.09.2026 | Açıklama: GÜZ YARIYILI DERSLERİN BAŞLAMASI",
+        f"{g} | Başlangıç: BAHAR YARIYILI (08 Şubat 2027 - 04 Haziran 2027)",
+        f"{g} | Başlangıç: Başlangıç | Bitiş: Bitiş | Açıklama: Açıklama",
+        f"{g} | Başlangıç: 27.01.2027 | Bitiş: 5.02.2027 | Açıklama: Bahar Yarıyılı Ders Kayıtları",
+        f"{g} | Başlangıç: 3.04.2027 | Bitiş: 11.04.2027 | Açıklama: Ara Sınavlar",
+        f"{g} | Açıklama: MEZUNİYET TÖRENİ (Tören Takvimi Ayrıca İlan Edilecektir.)",
+        f"{g} | Başlangıç: YAZ OKULU",
+        f"{g} | Başlangıç: Başlangıç | Bitiş: Bitiş | Açıklama: Açıklama",
+        f"{g} | Başlangıç: 5.07.2027 | Bitiş: 9.07.2027 | Açıklama: Yaz Okulu Kayıtları",
+        f"{g} | Başlangıç: 2026-2027 EĞİTİM ÖĞRETİM YILI TELAFİ PROGRAMI",
+        f"{g} | Başlangıç: Derslerin başlaması ve bitimi süresince resmi tatil günlerindeki derslerin telafisi aşağıdaki günlerde yapılır.",
+        f"{g} | Başlangıç: {g}",
+        f"{g} | Başlangıç: Dersin Bulunduğu Tatil Günü | Açıklama: Telafinin Yapılacağı Tarih",
+        f"{g} | Başlangıç: 29 Ekim 2026 Perşembe Cumhuriyet Bayramı | Açıklama: 01 Kasım 2026 Pazar",
+    ]
+    return "\n".join([f"{TABLE_START} {g}", *satirlar, TABLE_END])
+
+
+def test_takvimin_bahar_ve_yaz_bolumleri_kendi_basligini_alir():
+    from pipeline.pdf_tables import split_tables
+
+    _, tables = split_tables(_takvim_blogu())
+    titles = [title for title, _ in tables]
+    assert titles == [
+        "GÜZ YARIYILI (21 Eylül 2026 - 02 Ocak 2027)",
+        "BAHAR YARIYILI (08 Şubat 2027 - 04 Haziran 2027)",
+        "YAZ OKULU",
+        "2026-2027 EĞİTİM ÖĞRETİM YILI TELAFİ PROGRAMI",
+        "GÜZ YARIYILI (21 Eylül 2026 - 02 Ocak 2027)",
+    ]
+    bahar = dict(tables[1:2])["BAHAR YARIYILI (08 Şubat 2027 - 04 Haziran 2027)"]
+    assert "BAHAR YARIYILI (08 Şubat 2027 - 04 Haziran 2027) | Başlangıç: 3.04.2027 | Bitiş: 11.04.2027 | Açıklama: Ara Sınavlar" in bahar
+    # Mezuniyet töreni bölüm başlığı değil, baharın satırı olarak kalır
+    assert any("MEZUNİYET TÖRENİ" in line for line in bahar)
+    everything = [line for _, lines in tables for line in lines]
+    assert not any("Başlangıç: Başlangıç" in line for line in everything)  # yinelenen sütun adları atlandı
+    assert not any("Ara Sınavlar" in line for line in tables[0][1])  # baharın ara sınavı güz bölümünde değil
+    telafi = tables[3][1]
+    assert telafi[1].startswith("2026-2027 EĞİTİM ÖĞRETİM YILI TELAFİ PROGRAMI | Derslerin başlaması")  # adsız açıklama satırı
+    guz_telafi = tables[4][1]
+    assert guz_telafi[0] == "Sütunlar: Dersin Bulunduğu Tatil Günü | Telafinin Yapılacağı Tarih"
+    assert guz_telafi[1].endswith("Dersin Bulunduğu Tatil Günü: 29 Ekim 2026 Perşembe Cumhuriyet Bayramı | Telafinin Yapılacağı Tarih: 01 Kasım 2026 Pazar")
+
+
+def test_bolum_basligi_son_sutunda_ve_birlesik_sutun_adi():
+    """2023-2024 takvimi: bölüm satırı 'Açıklama' sütununda, sütun adı 'GÜZ YARIYILI / Açıklama'."""
+    from pipeline.pdf_tables import regroup_table
+
+    lines = [
+        "Sütunlar: Başlangıç | Bitiş | GÜZ YARIYILI / Açıklama",
+        "Başlangıç: 17.07.2023 | Bitiş: 28.07.2023 | GÜZ YARIYILI Açıklama: Yatay Geçiş Başvuruları",
+        "GÜZ YARIYILI Açıklama: BAHAR YARIYILI",
+        "Başlangıç: Başlangıç | Bitiş: Bitiş | GÜZ YARIYILI Açıklama: Açıklama",
+        "Başlangıç: 22.01.2024 | Bitiş: 26.01.2024 | GÜZ YARIYILI Açıklama: Kurumiçi Yatay Geçiş Başvuruları",
+    ]
+    groups = regroup_table("", lines)
+    assert [title for title, _ in groups] == ["", "BAHAR YARIYILI"]
+    assert groups[1][1] == [
+        "Sütunlar: Başlangıç | Bitiş | Açıklama",
+        "BAHAR YARIYILI | Başlangıç: 22.01.2024 | Bitiş: 26.01.2024 | Açıklama: Kurumiçi Yatay Geçiş Başvuruları",
+    ]
+
+
+def test_bolumsuz_tablo_aynen_kalir():
+    from pipeline.pdf_tables import regroup_table
+
+    lines = [
+        "Sütunlar: Kontenjan / Kurum içi | Kontenjan / Kurumlar arası",
+        "MÜHENDİSLİK FAKÜLTESİ | Bilgisayar Mühendisliği | Kontenjan Kurum içi: 3 | Kontenjan Kurumlar arası: 4",
+        "MÜHENDİSLİK FAKÜLTESİ | Makine Mühendisliği | Kontenjan Kurum içi: 2 | Kontenjan Kurumlar arası: 2",
+    ]
+    assert regroup_table("Kontenjanlar", lines) == [("Kontenjanlar", lines)]
