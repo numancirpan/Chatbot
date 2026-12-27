@@ -25,6 +25,7 @@ import sys  # noqa: E402
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 from core.text import looks_binary  # noqa: E402
+from pipeline.pdf_tables import TABLE_START, split_tables  # noqa: E402
 
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 INPUT_FILE = os.path.join(DATA_DIR, "knowledge_base.json")
@@ -575,13 +576,38 @@ def canonical_title_from_signals(url: str, text: str) -> str:
         ("yaz okulu yonergesi", "Yaz Okulu Yönergesi"),
         ("muhendislik fakultesi ve teknoloji fakultesi staj yonergesi", "Düzce Üniversitesi Mühendislik ve Teknoloji Fakülteleri Staj Yönergesi"),
         ("stajlar hakkinda sikca sorulan sorular", "Bilgisayar Mühendisliği - Staj SSS"),
-        ("ogrenci belgesi", "Öğrenci Belgesi ve Transkript İşlemleri"),
-        ("transkript", "Öğrenci Belgesi ve Transkript İşlemleri"),
-        ("akademik takvim", "Akademik Takvim"),
     ]
     for marker, title in content_overrides:
         if marker in combined:
             return title
+    # Konu kelimesi kurallari (belge adi degil, konu adi): yalniz belgenin ILK satirinda ya da adresinde
+    # gecerse baslik olur. Eskiden belgenin ilk 400 karakterinin herhangi bir yerinde gecmesi yetiyordu:
+    # "Unutanlar ... öğrenci belgesi alabilirler" cumlesi yuzunden iki sinav programi duyurusu, "transkriptinde
+    # toplam 157 kredi" cumlesi yuzunden mezuniyet kurallari belgesi "Öğrenci Belgesi ve Transkript İşlemleri"
+    # basligini aliyordu (veri sınıflandırması, 26 Ara).
+    topic_overrides = [
+        ("ogrenci belgesi", "Öğrenci Belgesi ve Transkript İşlemleri"),
+        ("transkript", "Öğrenci Belgesi ve Transkript İşlemleri"),
+        ("akademik takvim", "Akademik Takvim"),
+    ]
+    first_line = first_text_line(text)
+    heading = f"{normalized_url} {normalize_text(first_line if len(first_line) <= MAX_TITLE_LENGTH else '')}"
+    for marker, title in topic_overrides:
+        if marker in heading:
+            return title
+    return ""
+
+
+def _alnum(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", normalize_text(text))
+
+
+def first_text_line(text: str) -> str:
+    """Belgenin bos olmayan ilk satiri (antet satirlari atlanir)."""
+    for line in str(text).splitlines()[:25]:
+        line = " ".join(line.split()).strip()
+        if line and not is_letterhead_line(line):
+            return line
     return ""
 
 
@@ -664,6 +690,10 @@ def extract_title(text: str, url: str, kategori: str, icerik_tipi: str) -> str:
 
     url_titles = slug_candidates(url)
     if "/duyuru/" in url and url_titles:
+        # Duyurunun ilk satiri adresteki adla ayniysa o kullanilir: Turkce harfleri ve tireleri korur
+        # ("2026 27 Guz Final Sinav Programi" yerine "2026-27 Güz Final Sınav Programı").
+        if candidates and _alnum(candidates[0]) == _alnum(url_titles[0]) and candidates[0] != candidates[0].upper():
+            return candidates[0]
         return url_titles[0].title()
     if not candidates:
         if url_titles:
@@ -688,7 +718,10 @@ def extract_title(text: str, url: str, kategori: str, icerik_tipi: str) -> str:
         return "Bilgisayar Muhendisligi - Staj"
     if "yaz staji" in normalized_joined:
         return "Muhendislik Fakultesi - Yaz Staji"
-    if "gecici mezuniyet belgesi" in normalized_joined or "diploma" in normalized_joined:
+    # Yalniz ilk satir: ilk dort satirin birinde "diploma" gecmesi yetiyordu; form listesi ("... FR29 Diploma
+    # Talep Formu") ve staj bilgilendirme sayfasi bu basligi aliyordu (veri sınıflandırması, 26 Ara).
+    normalized_first = normalize_text(candidates[0])
+    if "gecici mezuniyet belgesi" in normalized_first or "diploma" in normalized_first:
         return "Diploma ve Mezuniyet Belgeleri Yonergesi"
     if "cift anadal" in normalized_joined or "yandal" in normalized_joined:
         return "CAP ve Yandal"
@@ -895,6 +928,22 @@ def _is_heading_line(line: str) -> bool:
     )
 
 
+_CHAPTER_LINE = re.compile(r"^[A-ZÇĞİÖŞÜ]+(?:\s[A-ZÇĞİÖŞÜ]+)?\s+B[ÖO]L[ÜU]M$")
+
+
+def _after_chapter_heading(lines: List[str]) -> bool:
+    """Madde basligindan once bolum basligi mi var? ("BEŞİNCİ BÖLÜM" / "Mezuniyet ve Diplomalar").
+
+    Lisans Yonetmeligi'nde "Mezuniyet ve dereceye giren öğrenciler" basligi bolum basliginin hemen
+    altinda duruyordu; ustundeki satir cumle gibi bitmedigi icin baslik maddeye tasinmiyor, Madde 36
+    "mezuniyet" kelimesi olmadan aranıyordu (mezuniyet şartları sorusunda ilk 20'ye girmiyordu).
+    """
+    tail = [line.strip() for line in lines[-2:]]
+    if tail and _CHAPTER_LINE.match(tail[-1]):
+        return True
+    return len(tail) == 2 and bool(_CHAPTER_LINE.match(tail[0])) and _is_heading_line(tail[1])
+
+
 def _article_sections(text: str) -> List[str]:
     """Metni maddelere boler. Maddenin basligi PDF'te "MADDE n" satirinin hemen ustunde durur;
     duz bolmede onceki maddenin sonuna yapisiyordu ("... ertelenemez. Kayit islemleri").
@@ -906,7 +955,7 @@ def _article_sections(text: str) -> List[str]:
         if (
             len(lines) >= 2
             and _is_heading_line(lines[-1])
-            and re.search(r"[.;:]$", lines[-2].strip())
+            and (re.search(r"[.;:]$", lines[-2].strip()) or _after_chapter_heading(lines[:-1]))
             and _ARTICLE_NO.match(sections[i + 1].lstrip())
         ):
             sections[i] = "\n".join(lines[:-1])
@@ -951,6 +1000,9 @@ def regulation_chunks(text: str, meta: Dict) -> List[Dict]:
     - fikrada "a) Kinama: ..." gibi tanimli bentler varsa ve fikra birden fazla parcaya bolunduyse,
       bentlerin adlarini sirayla veren bir ozet parca eklenir (metin belgedeki ifadelerin aynisi).
     """
+    # Yonetmelik satir basinda "MADDE n" ile baslar; metin icinde "(Ek Madde 1) uyarinca" gecen duyuru degil.
+    if not _ARTICLE_START.search(text):
+        return paragraph_chunks(text, meta)
     chunks = []
     for section in _article_sections(text):
         section = section.strip()
@@ -1004,7 +1056,12 @@ def regulation_chunks(text: str, meta: Dict) -> List[Dict]:
     return chunks or paragraph_chunks(text, meta)
 
 
-def paragraph_chunks(text: str, meta: Dict, skip=None) -> List[Dict]:
+def paragraph_chunks(text: str, meta: Dict, skip=None, sections: bool = True) -> List[Dict]:
+    # Buyuk harfli bolum basliklari varsa her bolum ayri parcalanir (takvimde, skip verilince, bolme yok).
+    if sections and skip is None:
+        parts = heading_sections(text)
+        if parts:
+            return section_chunks(parts, meta, lambda body, m: paragraph_chunks(body, m, sections=False))
     skip = skip or should_skip_chunk
     chunks = []
     buffer = ""
@@ -1033,7 +1090,115 @@ def paragraph_chunks(text: str, meta: Dict, skip=None) -> List[Dict]:
     return chunks
 
 
-def announcement_chunks(text: str, meta: Dict) -> List[Dict]:
+# Buyuk harfle yazilmis bolum basligi ("KURUMİÇİ YATAY GEÇİŞ BAŞVURULARI"): 1-3 satir, kucuk harf yok,
+# altinda kucuk harfli metin. Daha uzun buyuk harfli satir dizileri tablo basligidir, bolum sayilmaz.
+SECTION_HEADING_MAX_LINES = 3
+SECTION_HEADING_MAX_LENGTH = 90
+# Bolum metni bundan uzunsa ya da kelimelerinin dortte birinden fazlasi sayiysa baslik bolum basligi
+# sayilmaz (tablo hucresi ya da kurum adi olabilir): baslik o kadar parcanin hepsine eklenmesin.
+SECTION_MAX_LENGTH = MAX_CHUNK * 3
+SECTION_MAX_NUMERIC = 0.25
+SECTION_MIN_AVERAGE = MAX_CHUNK // 2
+SECTION_MAX_COUNT = 8
+
+
+def _is_caps_heading_line(line: str) -> bool:
+    line = line.strip()
+    letters = [ch for ch in line if ch.isalpha()]
+    return (
+        3 <= len(line) <= SECTION_HEADING_MAX_LENGTH
+        and len(letters) >= 3
+        and not any(ch.islower() for ch in letters)
+        and not re.search(r"[.:;,]$", line)
+        and not re.match(r"^(?:\d|[-•*]|\()", line)
+        and not re.search(r"@|https?://|www\.|…|\.{3}", line, re.IGNORECASE)
+        # En az iki gercek kelime: "NOT", "EKLER", ders kodu ("MTH101"), form kodu ("EF – KL - 001") baslik degil.
+        and len(re.findall(r"(?<![\w.])[^\W\d_]{3,}(?![\w.])", line)) >= 2
+    )
+
+
+def heading_sections(text: str) -> List[Tuple[str, str]]:
+    """Madde yapisi olmayan metni buyuk harfli bolum basliklarina gore boler: [(baslik, metin), ...].
+
+    Ayni duyuruda birkac tur anlatiliyor (kurumlar arasi, kurum ici, Ek Madde 1 yatay gecis); duz bolmede
+    bir turun "Gerekli Belgeler" listesi digerinin parcasina karisiyordu. En az iki baslik yoksa bos doner.
+    Basliktan onceki metin basliksiz ilk bolumdur; MIN_CHUNK'tan kisa bolum sonrakine katilir."""
+    lines = text.split("\n")
+    starts = []  # (satir no, baslik satiri sayisi)
+    i = 0
+    while i < len(lines):
+        run = 0
+        while i + run < len(lines) and _is_caps_heading_line(lines[i + run]):
+            run += 1
+        if run:
+            following = next((line for line in lines[i + run:] if line.strip()), "")
+            if run <= SECTION_HEADING_MAX_LINES and any(ch.islower() for ch in following):
+                starts.append((i, run))
+            i += run
+        else:
+            i += 1
+    # Ayni baslik birden cok kez geciyorsa tablo ya da sayfa basligidir ("KURUM İÇİ YATAY GEÇİŞ" sutunu).
+    def heading_at(line_no: int, run: int) -> str:
+        return " ".join(line.strip() for line in lines[line_no : line_no + run])
+
+    counts = Counter(heading_at(line_no, run) for line_no, run in starts)
+    starts = [(line_no, run) for line_no, run in starts if counts[heading_at(line_no, run)] == 1]
+    if len(starts) < 2:
+        return []
+    sections = []
+    head = "\n".join(lines[: starts[0][0]]).strip()
+    if head:
+        sections.append(("", head))
+    for index, (line_no, run) in enumerate(starts):
+        end = starts[index + 1][0] if index + 1 < len(starts) else len(lines)
+        heading = heading_at(line_no, run)
+        body = "\n".join(lines[line_no:end]).strip()
+        tokens = body.split()
+        numeric = sum(bool(re.search(r"\d", token)) for token in tokens) / max(1, len(tokens))
+        # Uzun ya da sayi agirlikli bolum (ucret tablosunda fakulte adi) bolum sayilmaz.
+        is_section = len(body) <= SECTION_MAX_LENGTH and numeric <= SECTION_MAX_NUMERIC
+        sections.append((heading if is_section else "", body))
+    merged: List[Tuple[str, str]] = []
+    carry = ""
+    for heading, body in sections:
+        body = f"{carry}\n{body}".strip() if carry else body
+        carry = ""
+        if len(body) < MIN_CHUNK:
+            carry = body
+            continue
+        merged.append((heading, body))
+    if carry:
+        if merged:
+            merged[-1] = (merged[-1][0], f"{merged[-1][1]}\n{carry}")
+        else:
+            merged.append(("", carry))
+    headed = [body for heading, body in merged if heading]
+    # Kisa bolumlu metin (form, ders kurulu listesi) eskisi gibi kalir: her kisa bolum ayri
+    # parca olunca parca sayisi ikiye katlaniyordu. Bolumler ortalama yarim parcadan uzun olmali.
+    # Onlarca baslikli kitapcik ya da rapor da eskisi gibi kalir; kural birkac turu anlatan duyurular icin.
+    if not 2 <= len(headed) <= SECTION_MAX_COUNT or sum(map(len, headed)) / len(headed) < SECTION_MIN_AVERAGE:
+        return []
+    return merged
+
+
+def section_chunks(sections: List[Tuple[str, str]], meta: Dict, chunker) -> List[Dict]:
+    """Her bolum kendi parcalarina bolunur; bolumun her parcasi basligiyla baslar ve "baglam"i basliktir."""
+    chunks = []
+    for heading, body in sections:
+        for chunk in chunker(body, meta):
+            if heading:
+                chunk["baglam"] = heading
+                if heading not in chunk["content"][: len(heading) + 40]:
+                    chunk["content"] = f"{heading}\n{chunk['content']}"
+            chunks.append(chunk)
+    return chunks
+
+
+def announcement_chunks(text: str, meta: Dict, sections: bool = True) -> List[Dict]:
+    if sections:
+        parts = heading_sections(text)
+        if parts:
+            return section_chunks(parts, meta, lambda body, m: announcement_chunks(body, m, sections=False))
     chunks = []
     for paragraph in split_sentences(text, MAX_CHUNK):
         if not should_skip_chunk(paragraph, meta):
@@ -1124,8 +1289,35 @@ def strip_site_boilerplate(records: List[Dict], min_pages: int = BOILERPLATE_MIN
     return cleaned, removed
 
 
+def table_chunks(tables, meta: Dict) -> List[Dict]:
+    """PDF tablolarinin satirlari (pipeline/pdf_tables.py): her satir sutun adlariyla tek satir.
+
+    Satirlar parca sinirinda bolunmez; bir parca birkac satir tasir. "Sütunlar:" satiri (uzun baslik ve
+    dipnotlariyla) ayri bir parca olur: metin kaybolmaz, satirlar kisa kalir.
+    """
+    chunks = []
+    for title, lines in tables:
+        context = title or meta.get("source_title", "")
+        buffer: List[str] = []
+        for line in lines:
+            if line.startswith("Sütunlar:"):
+                chunks.append({"content": line, **meta, "chunk_tipi": "tablo", "baglam": context})
+                continue
+            if buffer and sum(len(item) + 1 for item in buffer) + len(line) > MAX_CHUNK:
+                chunks.append({"content": "\n".join(buffer), **meta, "chunk_tipi": "tablo", "baglam": context})
+                buffer = []
+            buffer.append(line)
+        if buffer:
+            chunks.append({"content": "\n".join(buffer), **meta, "chunk_tipi": "tablo", "baglam": context})
+    return chunks
+
+
 def process_entry(entry: Dict) -> List[Dict]:
-    raw = entry.get("icerik", "").strip()
+    raw_full = entry.get("icerik", "").strip()
+    # Tablolari satir satir okunmus PDF (crawler, pipeline/pdf_tables.py): tablo bloklari ayri parcalanir,
+    # gerisi eskisi gibi. Eski kayitlarda blok yoktur, davranis degismez.
+    raw, tables = split_tables(raw_full) if TABLE_START in raw_full else (raw_full, [])
+    raw = raw.strip()
     url = entry.get("url", "")
     content_type = entry.get("icerik_tipi", "html")
     fetched_at = entry.get("cekim_tarihi", "")
@@ -1134,13 +1326,15 @@ def process_entry(entry: Dict) -> List[Dict]:
     if any(fragment in url.lower() for fragment in SKIP_URL_FRAGMENTS):
         return []
 
-    if not raw or len(raw) < MIN_CHUNK:
+    if tables and (not raw or len(raw) < MIN_CHUNK):
+        raw = " ".join(title for title, _ in tables if title) or raw  # yalniz tablodan olusan belge
+    if not tables and (not raw or len(raw) < MIN_CHUNK):
         return []
     if looks_binary(raw):
         return []  # ikili dosyanin baytlari (eski .doc/.xls, zip) ya da bozuk PDF metni
 
     cleaned = trim_to_relevant_start(clean_text(raw), url, content_type)
-    if not cleaned or len(cleaned) < MIN_CHUNK:
+    if not tables and (not cleaned or len(cleaned) < MIN_CHUNK):
         return []
     # Baslik ve kategori ozgun metinden bulunur; takvimde yalniz parcalarin metni satir satir
     # yeniden kurulur (calendar_rows). Yoksa baslik bir takvim satiri olup eski takvim filtresini atlatiyordu.
@@ -1166,6 +1360,17 @@ def process_entry(entry: Dict) -> List[Dict]:
             is_letterhead_line(source_title) or normalize_text(source_title) in fallback_titles
         ):
             source_title = crawled_title  # "Mezuniyet Islemleri" gibi iki kelimelik baglanti metni
+        elif (
+            usable_crawled
+            and content_type == "html"
+            and len(first_text_line(cleaned)) > MAX_TITLE_LENGTH
+            and _alnum(source_title) in {_alnum(line) for line in cleaned.splitlines()}
+        ):
+            # Sayfanin kendi basligi yok (metin uzun bir paragrafla basliyor): icerikten cikan baslik
+            # sayfanin ortasindaki rastgele bir satir oluyordu ("Formlar" sayfasi "Form 30 - Kardeş İndirimi
+            # Formu ..." adini aliyordu). Sayfanin kendi adi (h1/title) daha dogru.
+            source_title = crawled_title
+    source_title = source_title.rstrip(" ;:,")  # "... Hakkında Bilgilendirme;" gibi satir sonu isaretleri
     category = category_from_content(url, raw_category, source_title, cleaned)
 
     meta = {
@@ -1176,13 +1381,16 @@ def process_entry(entry: Dict) -> List[Dict]:
         "cekim_tarihi": fetched_at,
     }
 
+    rows = table_chunks(tables, meta)
+    if len(cleaned) < MIN_CHUNK:
+        return rows
     if calendar:
-        return paragraph_chunks(body, meta, skip=skip_calendar_chunk)  # "Ek Madde 1" madde sayilmaz; takvim gurultu sayilmaz
+        return paragraph_chunks(body, meta, skip=skip_calendar_chunk) + rows  # "Ek Madde 1" madde sayilmaz; takvim gurultu sayilmaz
     if re.search(r"(?:MADDE|Madde)\s+\d+", cleaned):
-        return regulation_chunks(cleaned, meta)
+        return regulation_chunks(cleaned, meta) + rows
     if category == "duyuru" and len(cleaned) < MAX_CHUNK * 2:
-        return announcement_chunks(cleaned, meta)
-    return paragraph_chunks(cleaned, meta)
+        return announcement_chunks(cleaned, meta) + rows
+    return paragraph_chunks(cleaned, meta) + rows
 
 
 CALENDAR_TITLE = re.compile(r"\b(20\d\d)\s*-\s*20\d\d\b.*\bakademik takvim")

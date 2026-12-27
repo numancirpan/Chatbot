@@ -3,6 +3,7 @@
 import re
 from typing import Dict, List
 
+from core.etiketler import document_labels
 from core.text import normalize_text, tokenize
 
 
@@ -530,12 +531,28 @@ def belongs_to_other_faculty(chunk: Dict, scope: str, query: str = "") -> bool:
     return not words & set(normalize_text(query).split())
 
 
+def hidden_for_scope(chunk: Dict, scope: str, query: str = "") -> bool:
+    """Belge, secilen bolumun ogrencisini ilgilendirmeyen bir birime mi ait? Oyleyse aramaya girmez.
+
+    Yalniz ETIKETE bakar (data/belge_etiketleri.json): ogrenci kendi bolumunun, fakultesinin ve
+    universitenin belgelerini gorur. Etiketi olmayan belge hicbir zaman saklanmaz; basligi baska fakulteyi
+    adlandiriyorsa yalniz geri plana alinir (bkz. belongs_to_other_faculty). Soru o birimi aniyorsa belge kalir.
+    """
+    label = chunk.get("etiket")
+    if label is None or not scope:
+        return False
+    labels = document_labels()
+    return not labels.applies_to_unit(label, scope) and not labels.named_in(label, query)
+
+
 def names_unnamed_unit(chunk: Dict, query: str) -> bool:
     """Belgenin basligi soruda adi gecmeyen bir fakulteyi/yuksekokulu adlandiriyor mu?
 
     Bolum secilmemisken genel bir soruda ("Saglik raporu devamsizligi siler mi?") "Orman Fakultesi
     Staj Uygulama Yonergesi" gibi tek bir birimin belgesi ilk siraya cikip cevap o birimin kurali
     olarak yaziliyordu (K2 25 Ara, devamsizlik_006). Hazirlik (Yabanci Diller) ortak sayilir.
+    Etikete bilerek baglanmadi: bolum secilmemisken bir bolumun sayfasini geri almak dogru olabilir de olmayabilir
+    de; denemede K1 (BM25) %69,1'den %64,9'a dustu (26 Ara). Bolum secili arama etiketi kullanir (hidden_for_scope).
     """
     match = _TITLE_UNIT_PATTERN.search(normalize_text(chunk.get("source_title", "")))
     if not match:
@@ -570,13 +587,18 @@ def names_other_level(chunk: Dict, query: str) -> bool:
 
     Iki duzeyi birlikte kapsayan belgeler ("Önlisans/Lisans Yatay Geçiş Yönetmeliği") sayilmaz.
     Belge elenmez, yalniz puani dusurulur: baska kaynak yoksa yine gelir.
+    Etiketli belgede duzey basliktan degil etiketten gelir ("Yeterlilik Sınavı" lisansustudur, "Ön Lisans
+    Diploması Talep Formu"nu lisans ogrencisi doldurur; basliklari ikisini de soylemez).
     """
+    label = chunk.get("etiket")
     title = normalize_text(chunk.get("source_title", ""))
-    if not title:
+    if label is None and not title:
         return False
     padded_query = f" {normalize_text(query)} "
     if any(f" {word} " in padded_query or f" {word}" in padded_query for word in _LEVEL_QUERY_WORDS):
         return False
+    if label is not None:
+        return "lisans" not in label.levels or label.topic == "formasyon"
     if any(marker in title for marker in _SEPARATE_PROGRAM_TITLE):
         return True
     return any(marker in title for marker in _OTHER_LEVEL_TITLE) and not _has_plain_lisans(title)
@@ -804,6 +826,14 @@ SEARCH_STEM_EXPANSIONS = {
     "vazgec": "kayıt silme ilişiğin kesilmesi",
 }
 
+# Iki kokun birlikte gectigi sorular: ogrenci "mezuniyet şartları", "mezun olmak için ne gerekir" der;
+# yonetmelik ayni kurali "Mezun olmaya hak kazanmak için ..." diye yazar (Lisans Yönetmeliği Madde 36).
+# Yalniz sart/gereklilik soran sorularda eklenir: "mezuniyet belgesi", "mezuniyet başvurusu" sorularini
+# mezuniyet sartlari maddesine cekmesin.
+SEARCH_PAIR_EXPANSIONS = [
+    (("mezun",), ("sart", "kosul", "gerek", "olabil", "olmak"), "mezun olmaya hak kazanmak"),
+]
+
 
 def expand_search_terms(query: str) -> str:
     """Sorudaki terimin belgedeki karsiligini aramaya ekler. Terim kelime olarak eslesir ("cap" "kacap"ta degil),
@@ -814,6 +844,13 @@ def expand_search_terms(query: str) -> str:
     extra = [value for key, value in SEARCH_TERM_EXPANSIONS.items() if f" {key} " in padded]
     for stem, value in SEARCH_STEM_EXPANSIONS.items():
         if value not in extra and any(word.startswith(stem) for word in words):
+            extra.append(value)
+    for first_stems, second_stems, value in SEARCH_PAIR_EXPANSIONS:
+        if value in extra:
+            continue
+        if any(word.startswith(stem) for word in words for stem in first_stems) and any(
+            word.startswith(stem) for word in words for stem in second_stems
+        ):
             extra.append(value)
     return " ".join([query, *extra]) if extra else query
 

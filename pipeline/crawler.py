@@ -19,6 +19,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 from core.doc_urls import CONTENT_HOST, OLD_CDN_HOST, current_document_url, is_document_path, source_key  # noqa: E402
 from core.text import looks_binary  # noqa: E402
+from pipeline.pdf_tables import pdf_text_with_tables  # noqa: E402
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -147,6 +148,23 @@ def link_title(tag) -> str:
     return ""
 
 
+
+# Izlenecek sayfa adreslerinde aranan kelimeler. Sitenin adresleri "İ" harfini atiyor ("Lisans Öğrenci
+# İşlemleri ve İletişimi" -> ".../lsans-ogrenci-slemleri-ve-letisimi", "Öğrenci İşleri" -> "ogrenc-sler"),
+# bu yuzden "ogrenci-islemleri" gibi bir kelime hic eslesmiyordu ve transkriptin nereden alindigini
+# anlatan bolum sayfasi taranmadi (veri sınıflandırması, 26 Ara). Harfi dusmus bicimler de listede.
+FOCUS_KEYWORDS = (
+    "ogrenci-form", "ogrenci-bilgi", "ogrenci-degisim",
+    "ogrenci-eposta", "staj", "yaz-okulu", "yaz_okulu",
+    "mevzuat", "yonetmelik", "yonerge", "duyuru", "takvim",
+    "cap", "cift-anadal", "cift_anadal", "yandal", "yatay",
+    "muafiyet", "intibak", "ders-kay", "sinav", "kayit",
+    "mezun", "diploma", "harc", "sss", "sikca-sorulan",
+    "sikca_sorulan", "form", "pasaport", "onemli-basvuru",
+    "ogrenci-isl", "ogrenci-slem", "ogrenc-sler", "ogrenc-isl", "transkript",
+)
+
+
 class AdvancedUniversityCrawler:
     def __init__(self):
         self.config = self._load_config()
@@ -173,15 +191,7 @@ class AdvancedUniversityCrawler:
             "panel.duzce.edu.tr",
             "w3.api.duzce.edu.tr",
         }
-        self.focus_keywords = [
-            "ogrenci-form", "ogrenci-bilgi", "ogrenci-degisim",
-            "ogrenci-eposta", "staj", "yaz-okulu", "yaz_okulu",
-            "mevzuat", "yonetmelik", "yonerge", "duyuru", "takvim",
-            "cap", "cift-anadal", "cift_anadal", "yandal", "yatay",
-            "muafiyet", "intibak", "ders-kay", "sinav", "kayit",
-            "mezun", "diploma", "harc", "sss", "sikca-sorulan",
-            "sikca_sorulan", "form", "pasaport", "onemli-basvuru",
-        ]
+        self.focus_keywords = list(FOCUS_KEYWORDS)
         self.exclude_keywords = [
             "kalite", "komisyon", "toplanti", "organizasyon",
             "stratejik-plan", "faaliyet-raporu", "hakkimizda",
@@ -349,7 +359,7 @@ class AdvancedUniversityCrawler:
             r = self._get(url, timeout=30)
             r.raise_for_status()
             doc = fitz.open(stream=r.content, filetype="pdf")
-            return "".join(p.get_text() for p in doc)[:MAX_TEXT_CHARS]
+            return pdf_text_with_tables(doc)[:MAX_TEXT_CHARS]
         except Exception as e:
             self._record_error(url, "PDF", e)
             return ""
@@ -383,7 +393,7 @@ class AdvancedUniversityCrawler:
         try:
             if content[:4] == b"%PDF" and PDF_SUPPORT:
                 doc = fitz.open(stream=content, filetype="pdf")
-                return "".join(p.get_text() for p in doc)[:MAX_TEXT_CHARS], "pdf"
+                return pdf_text_with_tables(doc)[:MAX_TEXT_CHARS], "pdf"
             if content[:2] == b"PK" and DOCX_SUPPORT:
                 import io
                 doc = Document(io.BytesIO(content))
