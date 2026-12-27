@@ -127,6 +127,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           python pipeline/build_vectors.py --check | tee build-vectors.txt
+          # Islemci turu ve sorgu vektorlerinin fp32'ye yakinligi: int8 hesap VNNI'siz islemcide tasabiliyor
+          python -m core.vektor_kontrol | tee -a build-vectors.txt
           { echo '### Hafif arama dosyalari'; echo '```'; cat build-vectors.txt; du -sh models/e5-onnx db/vectors; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Katman 1 - hafif arama (sunucudaki yol)
