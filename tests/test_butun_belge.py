@@ -108,3 +108,15 @@ def test_real_data_each_document_once_and_every_chunk_kept(ask):
     assert all(text in " ".join(evidence.split()) for text in found)
     assert len(evidence) <= settings.WHOLE_TOTAL_CHARS + 5000
     assert result["kaynaklar"][0]["url"] and result["kaynaklar"][0]["kaynak_no"] == 1
+
+
+def test_every_model_request_is_counted(monkeypatch):
+    from core import llm
+    from tests import eval_answers
+
+    monkeypatch.setattr(llm.requests, "post", lambda *args, **kwargs: "cevap")
+    eval_answers.count_requests()
+    eval_answers.count_requests()  # ikinci cagri iki kez saydirmaz
+    before = eval_answers._sent["requests"]
+    assert llm.requests.post("adres") == "cevap"
+    assert eval_answers._sent["requests"] == before + 1
