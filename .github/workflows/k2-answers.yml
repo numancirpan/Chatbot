@@ -195,6 +195,8 @@ jobs:
           CHATBOT_LLM_RPM: ${{ env.BUTUN_BELGE == '1' && '9' || '12' }}
           CHATBOT_EVAL_PACE_SECONDS: ${{ env.BUTUN_BELGE == '1' && '7' || '7' }}
         run: |
+          # Kosu 24 (ayni kod, ayni ayar) gunluk kotada durdu; cevaplanan 92 soru yeniden sorulmaz.
+          mkdir -p k2-out && cp tests/surdur/*.jsonl k2-out/
           SETS="$CASES"
           if [ "$SETS" = "toplu" ]; then SETS="golden heldout pilot_makine"; fi
           if [ "$INGILIZCE_EKLE" = "1" ]; then SETS="$SETS english"; fi
