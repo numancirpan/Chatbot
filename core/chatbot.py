@@ -14,6 +14,7 @@ from core.doc_urls import current_document_url, source_key
 from core.intents import drop_excluded_terms, expand_search_terms
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider, strip_code_fence, wait_notice
+from core.whole_documents import DocumentIndex, build_documents
 
 # Fonksiyonlar ve sabitler konu konu ayri modullerde. Eski kod ve betikler
 # `from core.chatbot import ...` ile kullanmaya devam edebilsin diye hepsi buradan da disari veriliyor.
@@ -111,6 +112,7 @@ from core.prompts import (  # noqa: F401
     FOLLOW_UP_PROMPT,
     FOLLOW_UP_SCHEMA,
     SCOPE_CLARIFICATION_TEXT,
+    WHOLE_DOCUMENT_RULE,
     daily_quota_reset_hour,
     extract_cited_indexes,
     looks_english,
@@ -293,6 +295,7 @@ class RAGChatbot:
         self._source_chunk_indexes: Dict[str, List[int]] = {}
         for index, chunk in enumerate(self.chunks):
             self._source_chunk_indexes.setdefault(chunk.get("source_url", ""), []).append(index)
+        self._documents = DocumentIndex(self.chunks)  # butun belge okuma (settings.WHOLE_DOCUMENTS)
         self.embedding_function: Optional[Any] = None
         self.vector_store: Optional[Any] = None
         self.vector_backend = choose_vector_backend()
@@ -985,11 +988,27 @@ class RAGChatbot:
         Kac parca gidecegi settings.ANSWER_CHUNKS'tan gelir (onceden sabit 5).
         """
         limit = settings.ANSWER_CHUNKS if limit is None else limit
+        if settings.WHOLE_DOCUMENTS:
+            return self._select_whole_documents(query, context[:limit])
         return [
             dict(chunk, source_title=chunk.get("source_title") or infer_source_title(chunk))
             for chunk in context[:limit]
             if chunk.get("content", "").strip()
         ]
+
+    def _select_whole_documents(self, query: str, context: List[Dict]) -> List[Dict]:
+        """Ayni parcalari belge belge toplar, ilk belgeleri butun verir (core/whole_documents.py)."""
+        hits = [self.chunk_index_by_id[chunk["chunk_id"]] for chunk in context if chunk.get("content", "").strip()]
+        scope = self._selected_scope(query)
+        documents = build_documents(
+            self._documents,
+            hits,
+            max_documents=settings.WHOLE_DOCUMENT_COUNT,
+            document_chars=settings.WHOLE_DOCUMENT_CHARS,
+            total_chars=settings.WHOLE_TOTAL_CHARS,
+            hidden=lambda chunk: hidden_for_scope(chunk, scope, query),
+        )
+        return [dict(item, source_title=item.get("source_title") or infer_source_title(item)) for item in documents]
 
     def _format_evidence_text(self, evidence_context: List[Dict]) -> str:
         parts = []
@@ -1112,7 +1131,7 @@ Kurallar:
 - Bir fakülteye ya da bölüme özgü belgedeki değeri (ör. "Orman Fakültesi Staj Yönergesi"ndeki gün sayısı) genel kural gibi yazma. Öğrenci bölümünü belirtmediyse ve kanıtlarda tüm üniversite için geçerli bir değer yoksa, bu bilginin bölüme göre değiştiğini söyle ve öğrencinin bölümünü sor; bölüm adıyla geçen değerleri yalnızca o bölümün adıyla an.
 - Kanıtlarda birden fazla staj ya da ders geçiyorsa (ör. BM399 ve BM499, Staj 1 ve Staj 2) her birinin süresini ayrı yaz; kanıtta toplam ya da birleştirme bilgisi varsa onu da ekle.
 - Kapanış ifadesi ("Saygılarımla" vb.) kullanma.
-{self._scope_rule(query)}{self._follow_up_rule(memory_text)}
+{WHOLE_DOCUMENT_RULE if settings.WHOLE_DOCUMENTS else ""}{self._scope_rule(query)}{self._follow_up_rule(memory_text)}
 Sohbet Geçmişi:
 {memory_text}
 

@@ -226,6 +226,10 @@ def extract_final_answer(raw: str) -> str:
     return str(data.get("cevap", "")).strip() or NO_ANSWER_TEXT
 
 
+# Yalniz butun belge okuma acikken isteme eklenir (settings.WHOLE_DOCUMENTS).
+WHOLE_DOCUMENT_RULE = """- Kanıtlardaki her [Kaynak n] bir belgedir ve çoğunun metni bütündür; "[...]" atlanan yeri gösterir. Cevabı bulduğun maddenin öncesini ve sonrasını, aynı belgenin ilgili öbür maddelerini de oku: istisna, koşul, süre, sınır, teslim yeri ya da işlemin sonraki adımı orada yazıyorsa onu da "alinti"ya al ve cevapta söyle. Soruyla ilgisi olmayan maddeleri yazma.
+"""
+
 CITATION_PATTERN = re.compile(r"\[\s*Kaynak\s*(\d+)\s*\]", re.IGNORECASE)
 
 

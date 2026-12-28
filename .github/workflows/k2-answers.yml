@@ -2,6 +2,9 @@
 # Iki yolla baslar:
 #   1) olcum/** dalina gonderim, son commit mesajinda [olcum] varsa: toplu kosu, canli ayarlarla.
 #      Mesajda [takip] da varsa takip testi (data/takip_questions.json, 43 istek) toplu kosuya eklenir.
+#      [ingilizce] varsa Ingilizce set de eklenir (32 soru, ~64 istek).
+#      [butun-belge] varsa model parca yerine butun belge okur (core/whole_documents.py); istem uzadigi icin
+#      dakikada 9 istege inilir (ucretsiz katman: dakikada 250 bin token).
 #      Ayni kota gununde (11.00'de yenilenir) en fazla 2 kosu; sayimi tests/olcum_kota.py yapar.
 #   2) Elle: Actions > k2-answers > Run workflow. Gunluk sinir elle baslatmayi durdurmaz.
 # pull_request ile BASLAMAZ: repo herkese acik, fork PR'i anahtara ulasamamali.
@@ -54,6 +57,10 @@ on:
         type: choice
         options: ["20", "15", "10", "5"]
         default: "20"
+      butun_belge:
+        description: "Model parca yerine butun belge okusun (core/whole_documents.py)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -66,6 +73,8 @@ env:
   CASES: ${{ inputs.cases || 'toplu' }}
   # Takip testi yalniz istenince: elle baslatmada "takip" kutusu, gonderimde commit mesajinda [takip].
   TAKIP_EKLE: ${{ (inputs.takip || (github.event_name == 'push' && contains(github.event.head_commit.message, '[takip]'))) && '1' || '0' }}
+  INGILIZCE_EKLE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ingilizce]')) && '1' || '0' }}
+  BUTUN_BELGE: ${{ (inputs.butun_belge || (github.event_name == 'push' && contains(github.event.head_commit.message, '[butun-belge]'))) && '1' || '0' }}
   PROGRAM_SECIMI: ${{ inputs.program || 'bilgisayar_muhendisligi' }}
   ARAMA: ${{ inputs.arama || 'canli' }}
   PARCA: ${{ inputs.parca || '20' }}
@@ -182,9 +191,13 @@ jobs:
           CHATBOT_VECTOR_BACKEND: ${{ env.ARAMA == 'canli' && 'light' || 'chroma' }}
           CHATBOT_LLM_TIMEOUT: "120"
           CHATBOT_ANSWER_CHUNKS: ${{ env.PARCA }}
+          CHATBOT_WHOLE_DOCUMENTS: ${{ env.BUTUN_BELGE }}
+          CHATBOT_LLM_RPM: ${{ env.BUTUN_BELGE == '1' && '9' || '12' }}
+          CHATBOT_EVAL_PACE_SECONDS: ${{ env.BUTUN_BELGE == '1' && '7' || '4' }}
         run: |
           SETS="$CASES"
           if [ "$SETS" = "toplu" ]; then SETS="golden heldout pilot_makine"; fi
+          if [ "$INGILIZCE_EKLE" = "1" ]; then SETS="$SETS english"; fi
           if [ "$TAKIP_EKLE" = "1" ]; then SETS="$SETS takip"; fi
           for SET in $SETS; do
             if [ "$SET" = "takip" ]; then
@@ -201,8 +214,11 @@ jobs:
             if [ "$SET" = "pilot_makine" ]; then PROGRAM="makine_muhendisligi"; fi
             PROGRAM_ARG=""
             if [ "$PROGRAM" != "yok" ]; then PROGRAM_ARG="--program $PROGRAM"; fi
+            # Ingilizce soruda iki istek gider (arama icin ceviri + cevap): sorular arasi bekleme uzar.
+            PACE_ARG=""
+            if [ "$SET" = "english" ]; then PACE_ARG="--pace 11"; fi
             echo "== $SET ($PROGRAM)"
-            python tests/eval_answers.py --answers-only --limit "$LIMIT" $CASES_ARG $PROGRAM_ARG --out-dir k2-out
+            python tests/eval_answers.py --answers-only --limit "$LIMIT" $CASES_ARG $PROGRAM_ARG $PACE_ARG --out-dir k2-out
           done
 
       - name: Ozet
@@ -219,7 +235,10 @@ jobs:
               print(f"\n### {name} cevaplari ({data['bot_model']})\n")
               setup = data.get("search_setup", {})
               print(f"- Arama yolu: {setup.get('vector_backend', '?')}, reranker {'acik' if setup.get('reranker') else 'kapali'}, bolum: {data.get('program_scope') or 'secilmemis'}")
-              print(f"- Modele giden parca: {os.environ.get('PARCA', '?')}")
+              print(f"- Modele giden parca: {os.environ.get('PARCA', '?')}, butun belge: {'acik' if os.environ.get('BUTUN_BELGE') == '1' else 'kapali'}")
+              chars = sorted(r["evidence_chars"] for r in rows if "evidence_chars" in r)
+              if chars:
+                  print(f"- Kanit karakteri: ortanca {chars[len(chars) // 2]}, en uzun {chars[-1]}")
               print(f"- Soru: {len(rows)}")
               print(f"- Ortalama cevap suresi: {sum(secs)/max(len(secs),1):.1f} sn (en uzun {max(secs, default=0):.1f})")
               print(f"- LLM'e ulasilamayan: {flags.get('llm_unavailable', 0)}")
