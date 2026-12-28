@@ -47,6 +47,10 @@ class DocumentLabel:
     # Ayni konuyu duzenleyen daha yeni tarihli ust belgeler: (baslik, tarih). Doluysa bu belgenin metni onlardan
     # eskidir; cevapta degerler farkliysa ust belgeninki kural sayilir (cevap isteminde kanit notu olarak gider).
     newer_rules: Tuple[Tuple[str, str], ...] = ()
+    # Belge yalniz ozel bir ogrenci grubu ya da program icinse (hazirlik sinifi, TOMER, mikro yeterlilik, azami sure
+    # sonu ek sure...) o grubu adlandiran kelimeler (kucuk harf, Turkce harfsiz, kelime basi). Soru bunlardan
+    # birini anmazsa belge aramada geri plana alinir. Bos: belge herkes icin.
+    named_only: Tuple[str, ...] = ()
 
 
 def document_key(url: str) -> str:
@@ -82,6 +86,7 @@ class Labels:
                 topic=item["konu"],
                 reason=item["dayanak"],
                 audience=item.get("hedef", ""),
+                named_only=tuple(item.get("yalniz_anilinca", [])),
             )
             for url in [item["adres"], *item.get("kopyalar", [])]:
                 self.documents[label_key(url)] = label
@@ -171,6 +176,13 @@ def label_errors(data: Dict) -> List[str]:
                 errors.append(f"{where}: yeni_ust_belge tarihsiz")
             if label_key(ref.get("adres", "")) not in {label_key(other["adres"]) for other in data["belgeler"]}:
                 errors.append(f"{where}: yeni_ust_belge etiketli degil ({ref.get('adres', '')})")
+        words = item.get("yalniz_anilinca", [])
+        if words is not None and not isinstance(words, list):
+            errors.append(f"{where}: yalniz_anilinca liste olmali")
+        else:
+            bad = [w for w in words or [] if not w or w != normalize_text(w).strip()]
+            if bad:
+                errors.append(f"{where}: yalniz_anilinca kelimesi normal yazilmamis {bad} (kucuk harf, Turkce harfsiz)")
         if item.get("konu") not in topics:
             errors.append(f"{where}: taninmayan konu '{item.get('konu')}'")
         if not item.get("dayanak"):

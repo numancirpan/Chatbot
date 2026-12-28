@@ -176,6 +176,8 @@ def choose_vector_backend() -> str:
 OTHER_UNIT_PENALTY = float(os.getenv("CHATBOT_OTHER_UNIT_PENALTY", "0.75"))
 # Lisans disi duzeyin (ön lisans, lisansüstü) ya da ayri programin (formasyon) belgesi; bolum secili olsa da uygulanir.
 OTHER_LEVEL_PENALTY = float(os.getenv("CHATBOT_OTHER_LEVEL_PENALTY", "0.75"))
+# Baska duzey / ozel grup parcalari adaylari doldurunca arama havuzu en cok bu kadara buyutulur (bkz. hybrid_search).
+MAX_SEARCH_POOL = int(os.getenv("CHATBOT_MAX_SEARCH_POOL", "160"))
 # Ayni tablonun (ayni belge, ayni tablo basligi) en fazla kac parcasi one gelir; fazlasi siranin sonuna gider.
 TABLE_CHUNKS_PER_TABLE = int(os.getenv("CHATBOT_TABLE_CHUNKS_PER_TABLE", "3"))
 
@@ -542,6 +544,11 @@ class RAGChatbot:
             if names_other_level(self.chunks[index], query):
                 scores[index] *= OTHER_LEVEL_PENALTY
                 other_level.add(index)
+        # Adaylarin cogu baska duzey ya da ozel grup belgesiyse (or. "Devamsızlık sınırı nedir?" sorusunda hazirlik
+        # yonergesinin onlarca parcasi) k sonucu doldurmaya yetecek kadar lisans parcasi kalmayabilir; o zaman
+        # aday havuzu bir kez buyutulur ki doldurmak icin geri plana alinan belgelere inilmesin.
+        if len(scores) - len(other_level) < k and other_level and pool < MAX_SEARCH_POOL:
+            return self.hybrid_search(query, k=k, pool=min(pool * 2, MAX_SEARCH_POOL))
         self._promote_matching_madde(scores, query, k)
         pool_size = max(k, RERANK_POOL) if self.enable_reranker else k
         ranked = sorted(scores, key=scores.get, reverse=True)
