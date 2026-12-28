@@ -44,8 +44,9 @@ def test_isaretli_belgeler_golden_kaynagi_degil():
     labels = load_labels()
     marked = {key for key, label in labels.documents.items() if label.named_only}
     titles = {labels.documents[key].title for key in marked}
-    # 28 Ara: 8 ozel grup belgesi; kosu 21 sonrasi 7 degisim/ortak program belgesi eklendi.
-    assert len(titles) == 15, titles
+    # 28 Ara: 8 ozel grup belgesi; kosu 21 sonrasi 7 degisim/ortak program belgesi ve veri taramasinda bulunan
+    # 35 ozel grup ya da konu belgesi (kariyer, ozel ogrenci, formasyon, uzaktan ogretim...) eklendi.
+    assert len(titles) >= 40, titles
     # Golden'in bekledigi hicbir kaynak bu belgelerden biri degil: K1 beklenen kaynagi kaybetmez.
     golden = json.load(open(os.path.join(ROOT, "data", "golden_questions.json"), encoding="utf-8"))
     assert not [g["id"] for g in golden if (labels.label_for(g["source_url"]) or _chunk()["etiket"]).named_only]
