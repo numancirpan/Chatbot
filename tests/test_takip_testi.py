@@ -61,9 +61,10 @@ def test_otomatik_kosuda_takip_istege_bagli():
     yaml = __import__("pytest").importorskip("yaml")
     text = (ROOT / ".github" / "workflows" / "k2-answers.yml").read_text(encoding="utf-8")
     workflow = yaml.safe_load(text)
-    assert "takip" in workflow[True]["workflow_dispatch"]["inputs"]["cases"]["options"]
+    takip = workflow[True]["workflow_dispatch"]["inputs"]["takip"]
+    assert takip["type"] == "boolean" and takip["default"] is False
     # Gonderimle baslayan kosuda yalniz commit mesajinda [takip] varsa; varsayilan toplu degismez.
-    assert "'[takip]'" in workflow["env"]["TAKIP_EKLE"]
+    assert "'[takip]'" in workflow["env"]["TAKIP_EKLE"] and "inputs.takip" in workflow["env"]["TAKIP_EKLE"]
     assert workflow["env"]["CASES"].endswith("|| 'toplu' }}")
     assert 'SETS="golden heldout pilot_makine"' in text
     assert "python tests/eval_takip.py" in text

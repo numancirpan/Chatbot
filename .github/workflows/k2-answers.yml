@@ -27,10 +27,14 @@ on:
         type: number
         default: 5
       cases:
-        description: "Soru seti (toplu = golden + heldout + pilot_makine tek kosuda, ~150 istek; takip = 5 sohbet zinciri, 43 istek)"
+        description: "Soru seti (toplu = golden + heldout + pilot_makine tek kosuda, ~150 istek)"
         type: choice
-        options: [golden, heldout, english, pilot_makine, takip, toplu]
+        options: [golden, heldout, english, pilot_makine, toplu]
         default: golden
+      takip:
+        description: "Secilen setten sonra takip testini de kos (5 sohbet zinciri, 43 istek; data/takip_questions.json)"
+        type: boolean
+        default: false
       program:
         description: "Bolum secili mi (canli arayuz Bilgisayar Muhendisligi secili acilir; yok = 25 Ara ve oncesi olcumlerle ayni). pilot_makine her zaman Makine secili sorulur."
         type: choice
@@ -60,8 +64,8 @@ env:
   MODEL: ${{ inputs.model || 'gemini-3.5-flash-lite' }}
   LIMIT: ${{ inputs.limit || 0 }}
   CASES: ${{ inputs.cases || 'toplu' }}
-  # Gonderimle baslayan kosuda takip testi yalniz istenince: commit mesajinda [takip].
-  TAKIP_EKLE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[takip]') && '1' || '0' }}
+  # Takip testi yalniz istenince: elle baslatmada "takip" kutusu, gonderimde commit mesajinda [takip].
+  TAKIP_EKLE: ${{ (inputs.takip || (github.event_name == 'push' && contains(github.event.head_commit.message, '[takip]'))) && '1' || '0' }}
   PROGRAM_SECIMI: ${{ inputs.program || 'bilgisayar_muhendisligi' }}
   ARAMA: ${{ inputs.arama || 'canli' }}
   PARCA: ${{ inputs.parca || '20' }}
