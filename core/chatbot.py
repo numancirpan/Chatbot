@@ -978,6 +978,26 @@ class RAGChatbot:
             if chunk.get("content", "").strip()
         ]
 
+    @staticmethod
+    def _newer_rule_note(item: Dict) -> str:
+        """Etikette daha yeni tarihli ust belge yazan kaynagin basina not (data/belge_etiketleri.json "yeni_ust_belge").
+
+        Bolum sayfasi universite yonergesindeki kurali eski haliyle tekrar ediyorsa (Bilgisayar'in Cift Anadal ve
+        Yandal sayfasi 3,00 diyor, 1 Agustos 2024 yonergeleri 2,72 ve 2,50) bot ikisini ayni agirlikta veriyordu.
+        Not yalniz bu alanla isaretlenen belgede cikar: bolumun kendi gecerli kurali (Makine'de staj gibi, bolum
+        kurali fakulteden once gelir) isaretlenmez. Karar elle verilir, cunku sayfanin "son guncelleme" tarihi
+        metnin yasini gostermiyor.
+        """
+        label = item.get("etiket")
+        newer = getattr(label, "newer_rules", ()) if label is not None else ()
+        if not newer:
+            return ""
+        names = ", ".join(f"{title} ({date})" for title, date in newer)
+        return (
+            f"Not: Bu sayfanın metni aynı konudaki daha yeni tarihli şu belgelerden eskidir: {names}. Değerler farklıysa "
+            "o belgelerdeki değer geçerlidir; bu sayfanın farklı değerini sayfanın adıyla ayrıca belirt.\n"
+        )
+
     def _format_evidence_text(self, evidence_context: List[Dict]) -> str:
         parts = []
         for index, item in enumerate(evidence_context, start=1):
@@ -987,7 +1007,7 @@ class RAGChatbot:
             # Bolunmus maddenin devam parcasinda hangi madde ve fikra oldugu (smart_chunker "baglam").
             context = item.get("baglam", "")
             where = f"Bölüm: {context}\n" if context and context.lower() not in content[:200].lower() else ""
-            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{content}")
+            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{RAGChatbot._newer_rule_note(item)}{content}")
         return "\n\n---\n\n".join(parts)
 
     # Son cevabin turu (API'de "durum"). Arayuz cevap metnine bakarak tahmin etmesin diye kod soyler:
