@@ -1,0 +1,56 @@
+{
+  "kosu": 21,
+  "klasor": "2026-12-28_1941_kosu-21",
+  "dal": "olcum/2026-12-29",
+  "commit": "f13fdf84c0d28fcf995bacd601ca61c2552abe55",
+  "kosu_id": "52333161471",
+  "model": "gemini-3.5-flash-lite",
+  "setler": "toplu",
+  "limit": "0",
+  "cevap_isi": "success",
+  "hakem": "qwen3.6:35b-a3b",
+  "istemler": [
+    "eski",
+    "siki"
+  ],
+  "siki_istem": "siki-1",
+  "sure_dakika": 139,
+  "ozet": [
+    "answer, eski istem: 86/94",
+    "answer, siki istem: hatasiz 91/94, tam dogru 54, eksik 37",
+    "answer, 27 Aralik okumasiyla: bilinen 0 yanlisin 0'ini yakaladi, 1 dogrunun 0'ine yanlis dedi",
+    "heldout, eski istem: 27/30",
+    "heldout, siki istem: hatasiz 23/30, tam dogru 14, eksik 9",
+    "pilot_makine, eski istem: 25/25",
+    "pilot_makine, siki istem: hatasiz 23/25, tam dogru 18, eksik 5",
+    "pilot_makine, 27 Aralik okumasiyla: bilinen 0 yanlisin 0'ini yakaladi, 1 dogrunun 0'ine yanlis dedi"
+  ],
+  "kiyas": [
+    {
+      "set": "answer",
+      "ortak_cevap": 1,
+      "ayni_karar": 0,
+      "bilinen_yanlis": 0,
+      "bilinen_yanlisi_yakaladi": 0,
+      "bilinen_dogru": 1,
+      "dogruya_yanlis_dedi": 0,
+      "kacirdiklari": [],
+      "bosuna_yanlis_dedikleri": [],
+      "eski_hakem_yakaladi": 0,
+      "eski_hakem_dogruya_yanlis_dedi": 0
+    },
+    {
+      "set": "pilot_makine",
+      "ortak_cevap": 1,
+      "ayni_karar": 1,
+      "bilinen_yanlis": 0,
+      "bilinen_yanlisi_yakaladi": 0,
+      "bilinen_dogru": 1,
+      "dogruya_yanlis_dedi": 0,
+      "kacirdiklari": [],
+      "bosuna_yanlis_dedikleri": [],
+      "eski_hakem_yakaladi": 0,
+      "eski_hakem_dogruya_yanlis_dedi": 0
+    }
+  ]
+}
