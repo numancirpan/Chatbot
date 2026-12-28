@@ -308,7 +308,7 @@ def score(answer_sets: list, expected: dict, prompts: list, folder: Path, info: 
             return {"id": row["id"], "judge_error": str(exc)}
 
     check_judge()
-    files, lines, comparison = {}, [], []
+    files, lines, comparison, suspects = {}, [], [], {}
     reference = json.loads((ROOT / "data" / "hakem_kiyas.json").read_text(encoding="utf-8"))["kararlar"]
     started = time.monotonic()
     for answers in answer_sets:
@@ -339,19 +339,22 @@ def score(answer_sets: list, expected: dict, prompts: list, folder: Path, info: 
                 texts = {row["id"]: row["answer"] for row in rows}
                 report = {"summary": summary, "rows": [{**v, "answer": texts[v["id"]]} for v in verdicts]}
                 target = f"{name}_siki_latest.json"
-                lines.append(f"{name}, siki istem: hatasiz {summary['hatasiz']}/{len(rows)}, tam dogru {summary['tam_dogru']}, eksik {summary['eksik']}")
+                lines.append(f"{name}, siki istem: hatasiz {summary['hatasiz']}/{len(rows)}, tam dogru {summary['tam_dogru']}, eksik {summary['eksik']}, supheli {summary['supheli']}")
+                if name not in SCORES_ONLY:
+                    suspects[name] = sorted(row["id"] for row in verdicts if hakem_siki.is_suspect(row))
                 result = hakem_siki.compare(verdicts, reference, old_ok)
                 if result:
                     comparison.append({"set": name, **result})
                     lines.append(
                         f"{name}, 27 Aralik okumasiyla: bilinen {result['bilinen_yanlis']} yanlisin {result['bilinen_yanlisi_yakaladi']}'ini "
-                        f"yakaladi, {result['bilinen_dogru']} dogrunun {result['dogruya_yanlis_dedi']}'ine yanlis dedi"
+                        f"yakaladi, {result['bilinen_dogru']} dogrunun {result['dogruya_yanlis_dedi']}'ine yanlis dedi; "
+                        f"supheli listesinde yanlislarin {result['bilinen_yanlisi_isaretledi']}'i, dogrularin {result['dogruyu_isaretledi']}'i var"
                     )
             if name in SCORES_ONLY:
                 report.pop("rows")
             files[f"data/reports/{target}"] = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     details = {**info, "hakem": model, "istemler": prompts, "siki_istem": hakem_siki.PROMPT_VERSION,
-               "sure_dakika": round((time.monotonic() - started) / 60), "ozet": lines, "kiyas": comparison}
+               "sure_dakika": round((time.monotonic() - started) / 60), "ozet": lines, "kiyas": comparison, "kontrol_edilecek": suspects}
     files["data/reports/kosu_bilgisi.json"] = json.dumps(details, ensure_ascii=False, indent=2) + "\n"
     return files, lines
 
