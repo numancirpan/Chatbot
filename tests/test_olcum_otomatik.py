@@ -56,3 +56,12 @@ def test_skipped_and_current_runs_do_not_count():
         9: [{"name": "answers", "conclusion": None}],
     }
     assert olcum_kota.count_runs([{"id": i} for i in jobs], jobs.get, current_id=9) == 3
+
+
+def test_whole_documents_slow_down_for_the_token_limit():
+    env = WORKFLOW["env"]
+    assert "[butun-belge]" in env["BUTUN_BELGE"] and env["BUTUN_BELGE"].endswith("|| '0' }}")
+    assert "[ingilizce]" in env["INGILIZCE_EKLE"] and env["INGILIZCE_EKLE"].endswith("|| '0' }}")
+    step = next(s for s in WORKFLOW["jobs"]["answers"]["steps"] if s.get("name") == "Cevaplari uret (Gemini)")
+    assert step["env"]["CHATBOT_WHOLE_DOCUMENTS"] == "${{ env.BUTUN_BELGE }}"
+    assert step["env"]["CHATBOT_LLM_RPM"] == "${{ env.BUTUN_BELGE == '1' && '9' || '12' }}"
