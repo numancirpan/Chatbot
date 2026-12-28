@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 28.12.2026 21:15
+Son haber: 28.12.2026 21:25
 
-heldout (eski istem): 13/30
+heldout (siki istem): 7/30
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
