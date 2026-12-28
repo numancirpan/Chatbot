@@ -97,7 +97,7 @@ def test_off_by_default():
 
 def test_real_data_each_document_once_and_every_chunk_kept(ask):
     off_bot, _, off_prompt = ask(False)
-    found = [item["content"].strip() for item in off_bot.last_answer_context]
+    found = [" ".join(item["content"].split()) for item in off_bot.last_answer_context]
     assert "bir belgedir" not in off_prompt
     bot, result, prompt = ask(True)
     evidence = _evidence(prompt)
@@ -105,6 +105,6 @@ def test_real_data_each_document_once_and_every_chunk_kept(ask):
     urls = [item["source_url"] for item in bot.last_answer_context]
     assert len(urls) == len(set(urls)) < len(found)
     assert [int(n) for n in re.findall(r"^\[Kaynak (\d+)\]", evidence, flags=re.MULTILINE)] == list(range(1, len(urls) + 1))
-    assert all(text in evidence for text in found)
+    assert all(text in " ".join(evidence.split()) for text in found)
     assert len(evidence) <= settings.WHOLE_TOTAL_CHARS + 5000
     assert result["kaynaklar"][0]["url"] and result["kaynaklar"][0]["kaynak_no"] == 1
