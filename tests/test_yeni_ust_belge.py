@@ -5,6 +5,7 @@ from core.etiketler import Labels, label_errors, load_labels
 from tests.conftest import RecordingProvider
 
 BM_CAP = "https://bm.mf.duzce.edu.tr/sayfa/fdcb/cift-anadal-ve-yandal"
+MF_CAP = "https://mf.duzce.edu.tr/sayfa/8955/cift-anadal-programlari"
 CAP_YONERGE = "https://content.duzce.edu.tr/file/00fe64d0-8de8-4cd4-be02-35ca9eaa1196"
 
 
@@ -43,6 +44,13 @@ def test_gercek_dosyada_bilgisayar_cap_sayfasi_isaretli():
     newer = labels.label_for(BM_CAP).newer_rules
     assert [date for _, date in newer] == ["01.08.2024", "01.08.2024"]
     assert labels.label_for(CAP_YONERGE).newer_rules == ()
+    # Kosu 21: fakultenin cift anadal sayfasi (3,00) isaretsizdi, bot once 3,00'i yazdi.
+    assert [date for _, date in labels.label_for(MF_CAP).newer_rules] == ["01.08.2024"]
+
+
+def test_not_yonergeyi_once_yazdirir():
+    note = chatbot.RAGChatbot._newer_rule_note({"etiket": load_labels().label_for(MF_CAP)})
+    assert "önce onu yaz" in note and "başvuru yolu" in note and "sayfanın adıyla" in note
 
 
 def test_not_yalniz_isaretli_kaynakta_cikar(no_models, monkeypatch):

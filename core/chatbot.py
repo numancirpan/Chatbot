@@ -994,8 +994,9 @@ class RAGChatbot:
             return ""
         names = ", ".join(f"{title} ({date})" for title, date in newer)
         return (
-            f"Not: Bu sayfanın metni aynı konudaki daha yeni tarihli şu belgelerden eskidir: {names}. Değerler farklıysa "
-            "o belgelerdeki değer geçerlidir; bu sayfanın farklı değerini sayfanın adıyla ayrıca belirt.\n"
+            f"Not: Bu sayfanın metni aynı konudaki daha yeni tarihli şu belgelerden eskidir: {names}. Bir koşul, değer, "
+            "tarih ya da başvuru yolu o belgelerde de varsa cevabı o belgelere göre kur ve önce onu yaz; bu sayfanın "
+            "farklı değerini ondan sonra, sayfanın adıyla ayrıca belirt.\n"
         )
 
     def _format_evidence_text(self, evidence_context: List[Dict]) -> str:
