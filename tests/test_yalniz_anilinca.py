@@ -38,13 +38,14 @@ def test_yazim_hatasi_yakalanir():
     assert label_errors(read_labels_file()) == []
 
 
-def test_sekiz_belge_isaretli_ve_golden_kaynagi_degil():
+def test_isaretli_belgeler_golden_kaynagi_degil():
     import json
 
     labels = load_labels()
     marked = {key for key, label in labels.documents.items() if label.named_only}
     titles = {labels.documents[key].title for key in marked}
-    assert len(titles) == 8, titles
+    # 28 Ara: 8 ozel grup belgesi; kosu 21 sonrasi 7 degisim/ortak program belgesi eklendi.
+    assert len(titles) == 15, titles
     # Golden'in bekledigi hicbir kaynak bu belgelerden biri degil: K1 beklenen kaynagi kaybetmez.
     golden = json.load(open(os.path.join(ROOT, "data", "golden_questions.json"), encoding="utf-8"))
     assert not [g["id"] for g in golden if (labels.label_for(g["source_url"]) or _chunk()["etiket"]).named_only]
@@ -63,12 +64,14 @@ def _marked(chunk):
 
 
 @pytest.mark.parametrize("query", ["Bütünleme sınavı var mı?", "Transkript nereden alınır?", "Devamsızlık sınırı nedir?",
-                                   "Final tarihleri nereden öğrenilir?"])
+                                   "Final tarihleri nereden öğrenilir?", "Transkript belgesini nereden alabilirim?",
+                                   "Yaz okulunda başarısız olduğum dersin bütünlemesi var mı?"])
 def test_genel_soruda_ozel_grup_belgesi_ilk_onda_yok(session, query):
     assert not any(_marked(chunk) for chunk in session.hybrid_search(query, k=10))
 
 
 @pytest.mark.parametrize("query", ["Sosyal transkript nereden alınır?", "TÖMER sınavına giremezsem ne olur?",
-                                   "Azami süre sonunda ek sınav hakkı var mı?"])
+                                   "Azami süre sonunda ek sınav hakkı var mı?", "Erasmus dönüşü transkript nasıl işlenir?",
+                                   "Orhun değişim programında bütünleme var mı?"])
 def test_grubu_anan_soruda_belge_gelir(session, query):
     assert any(_marked(chunk) for chunk in session.hybrid_search(query, k=5))
