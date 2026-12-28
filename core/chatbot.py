@@ -12,6 +12,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from core import settings
 from core.doc_urls import current_document_url, source_key
 from core.intents import drop_excluded_terms, expand_search_terms
+from core.takvim import newest_calendar_indexes, promote_calendar_rows
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider, strip_code_fence, wait_notice
 
@@ -558,6 +559,8 @@ class RAGChatbot:
         # Bu yuzden baska duzey parcalari lisans parcalari bittikten sonra gelir: yeterli lisans parcasi varsa hic gelmez.
         ranked = [i for i in ranked if i not in other_level] + [i for i in ranked if i in other_level]
         ranked = spread_table_chunks(ranked, self.chunks)
+        # Tarih soran soruda guncel akademik takvimin ilgili satirlari ilk k'ya alinir (core/takvim.py).
+        ranked = promote_calendar_rows(ranked, self.chunks, query, self.bm25_search.bm25, k, self._calendar_indexes())
         candidates = unique_chunks((self.chunks[index] for index in ranked), pool_size)
         if not self.enable_reranker or len(candidates) <= 1:
             return candidates[:k]
@@ -565,6 +568,12 @@ class RAGChatbot:
         order = sorted(range(len(candidates)), key=lambda i: rerank_scores[i], reverse=True)
         return [candidates[i] for i in order[:k]]
 
+
+    def _calendar_indexes(self) -> List[int]:
+        """En yeni akademik takvimin parca indeksleri (bir kez hesaplanir)."""
+        if getattr(self, "_calendar_cache", None) is None:
+            self._calendar_cache = newest_calendar_indexes(self.chunks)
+        return self._calendar_cache
 
     def _chunks_of_source(self, source_url: str) -> List[int]:
         return self._source_chunk_indexes.get(source_url, [])
