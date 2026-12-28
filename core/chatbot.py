@@ -988,27 +988,11 @@ class RAGChatbot:
         Kac parca gidecegi settings.ANSWER_CHUNKS'tan gelir (onceden sabit 5).
         """
         limit = settings.ANSWER_CHUNKS if limit is None else limit
-        if settings.WHOLE_DOCUMENTS:
-            return self._select_whole_documents(query, context[:limit])
         return [
             dict(chunk, source_title=chunk.get("source_title") or infer_source_title(chunk))
             for chunk in context[:limit]
             if chunk.get("content", "").strip()
         ]
-
-    def _select_whole_documents(self, query: str, context: List[Dict]) -> List[Dict]:
-        """Ayni parcalari belge belge toplar, ilk belgeleri butun verir (core/whole_documents.py)."""
-        hits = [self.chunk_index_by_id[chunk["chunk_id"]] for chunk in context if chunk.get("content", "").strip()]
-        scope = self._selected_scope(query)
-        documents = build_documents(
-            self._documents,
-            hits,
-            max_documents=settings.WHOLE_DOCUMENT_COUNT,
-            document_chars=settings.WHOLE_DOCUMENT_CHARS,
-            total_chars=settings.WHOLE_TOTAL_CHARS,
-            hidden=lambda chunk: hidden_for_scope(chunk, scope, query),
-        )
-        return [dict(item, source_title=item.get("source_title") or infer_source_title(item)) for item in documents]
 
     def _format_evidence_text(self, evidence_context: List[Dict]) -> str:
         parts = []
@@ -1021,6 +1005,20 @@ class RAGChatbot:
             where = f"Bölüm: {context}\n" if context and context.lower() not in content[:200].lower() else ""
             parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{content}")
         return "\n\n---\n\n".join(parts)
+
+    def _select_whole_documents(self, query: str, context: List[Dict]) -> List[Dict]:
+        """Ayni parcalari belge belge toplar, ilk belgeleri butun verir (core/whole_documents.py)."""
+        hits = [self.chunk_index_by_id[chunk["chunk_id"]] for chunk in context[: settings.ANSWER_CHUNKS] if chunk.get("content", "").strip()]
+        scope = self._selected_scope(query)
+        documents = build_documents(
+            self._documents,
+            hits,
+            max_documents=settings.WHOLE_DOCUMENT_COUNT,
+            document_chars=settings.WHOLE_DOCUMENT_CHARS,
+            total_chars=settings.WHOLE_TOTAL_CHARS,
+            hidden=lambda chunk: hidden_for_scope(chunk, scope, query),
+        )
+        return [dict(item, source_title=item.get("source_title") or infer_source_title(item)) for item in documents]
 
     # Son cevabin turu (API'de "durum"). Arayuz cevap metnine bakarak tahmin etmesin diye kod soyler:
     #   yanit         belgeye dayanan cevap
@@ -1083,7 +1081,9 @@ class RAGChatbot:
             self.last_status = "kaynak_yok" if self._resolve_program_scope(query) else "bolum_gerekli"
             return scope_guard
 
-        evidence_context = self._select_evidence_context(query, context)
+        # Butun belge okuma acikken ayni parcalar belge belge toplanir (varsayilan kapali)
+        select = self._select_whole_documents if settings.WHOLE_DOCUMENTS else self._select_evidence_context
+        evidence_context = select(query, context)
         if not evidence_context:
             return self._with_greeting(self._text("no_answer"))
 

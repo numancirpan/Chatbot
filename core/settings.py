@@ -86,6 +86,10 @@ JUDGE_MODEL = _text("CHATBOT_JUDGE_MODEL", "qwen3.6:35b-a3b")
 # Cevap yazan modele giden kanit parcasi sayisi (tek ayar). Parcalar ortalama ~700, en fazla 1200
 # karakter; 20 parca + istem ~5-9 bin token eder. Ilk kelime canlida 5 saniyeyi asarsa 15'e indirilebilir.
 ANSWER_CHUNKS = max(1, _number("CHATBOT_ANSWER_CHUNKS", 20))
+# Ollama'nin varsayilan baglami 4096 token; uzun kanitta istem kesiliyordu (CHECKPOINT.md).
+# 20 kanit parcasiyla istem ~8-10 bin token (Turkce ~3 karakter/token); 8192 kesiyordu.
+ANSWER_NUM_CTX = _number("CHATBOT_ANSWER_NUM_CTX", 16384)
+JUDGE_NUM_CTX = _number("CHATBOT_JUDGE_NUM_CTX", 16384)
 # Butun belge okuma (core/whole_documents.py): acikken bulunan parcalar belgeye gore toplanir ve ilk belgeler butun
 # verilir. Varsayilan kapali; olcumde daha iyi cikarsa acilir. Istem ~2 kat buyur: dakikalik token siniri icin
 # CHATBOT_LLM_RPM 9'a indirilir.
@@ -93,10 +97,6 @@ WHOLE_DOCUMENTS = _flag("CHATBOT_WHOLE_DOCUMENTS", False)
 WHOLE_DOCUMENT_COUNT = max(1, _number("CHATBOT_WHOLE_DOCUMENT_COUNT", 6))
 WHOLE_DOCUMENT_CHARS = _number("CHATBOT_WHOLE_DOCUMENT_CHARS", 12000)
 WHOLE_TOTAL_CHARS = _number("CHATBOT_WHOLE_TOTAL_CHARS", 60000)
-# Ollama'nin varsayilan baglami 4096 token; uzun kanitta istem kesiliyordu (CHECKPOINT.md).
-# 20 kanit parcasiyla istem ~8-10 bin token (Turkce ~3 karakter/token); 8192 kesiyordu.
-ANSWER_NUM_CTX = _number("CHATBOT_ANSWER_NUM_CTX", 16384)
-JUDGE_NUM_CTX = _number("CHATBOT_JUDGE_NUM_CTX", 16384)
 LLM_TIMEOUT_SECONDS = _number("CHATBOT_LLM_TIMEOUT", 300)
 # Yalnizca LLM_PROVIDER=openai: kota (429) ya da gecici sunucu hatasinda (5xx, baglanti) kac kez
 # yeniden denenecegi ve ilk bekleme suresi (saniye; her denemede ikiye katlanir, en fazla 30 sn).
