@@ -205,7 +205,7 @@ jobs:
               PROGRAM_ARG=""
               if [ "$PROGRAM_SECIMI" != "yok" ]; then PROGRAM_ARG="--program $PROGRAM_SECIMI"; fi
               echo "== takip ($PROGRAM_SECIMI)"
-              python tests/eval_takip.py $PROGRAM_ARG --out-dir k2-out
+              python tests/eval_takip.py $PROGRAM_ARG $([ "$BUTUN_BELGE" = "1" ] && echo "--pace 7") --out-dir k2-out
               continue
             fi
             CASES_ARG=""
@@ -216,7 +216,7 @@ jobs:
             if [ "$PROGRAM" != "yok" ]; then PROGRAM_ARG="--program $PROGRAM"; fi
             # Ingilizce soruda iki istek gider (arama icin ceviri + cevap): sorular arasi bekleme uzar.
             PACE_ARG=""
-            if [ "$SET" = "english" ]; then PACE_ARG="--pace 11"; fi
+            if [ "$SET" = "english" ]; then PACE_ARG="--pace $([ "$BUTUN_BELGE" = "1" ] && echo 14 || echo 11)"; fi
             echo "== $SET ($PROGRAM)"
             python tests/eval_answers.py --answers-only --limit "$LIMIT" $CASES_ARG $PROGRAM_ARG $PACE_ARG --out-dir k2-out
           done
@@ -237,6 +237,9 @@ jobs:
               print(f"- Arama yolu: {setup.get('vector_backend', '?')}, reranker {'acik' if setup.get('reranker') else 'kapali'}, bolum: {data.get('program_scope') or 'secilmemis'}")
               print(f"- Modele giden parca: {os.environ.get('PARCA', '?')}, butun belge: {'acik' if os.environ.get('BUTUN_BELGE') == '1' else 'kapali'}")
               chars = sorted(r["evidence_chars"] for r in rows if "evidence_chars" in r)
+              sent = sum(r.get("llm_requests", 0) for r in rows)
+              if sent:
+                  print(f"- Gemini'ye giden istek (yeniden deneme ve ceviri dahil): {sent}")
               if chars:
                   print(f"- Kanit karakteri: ortanca {chars[len(chars) // 2]}, en uzun {chars[-1]}")
               print(f"- Soru: {len(rows)}")

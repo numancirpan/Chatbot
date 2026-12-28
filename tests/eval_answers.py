@@ -204,10 +204,30 @@ def judge_evidence(bot) -> str:
     return bot._format_evidence_text(items)
 
 
+_sent = {"requests": 0}
+
+
+def count_requests() -> None:
+    """Dil modeline giden her istegi sayar (yeniden deneme ve ceviri dahil); kota tahmini sayima dayansin."""
+    from core import llm
+
+    send = llm.requests.post
+    if getattr(send, "counted", False):
+        return
+
+    def counted(*args, **kwargs):
+        _sent["requests"] += 1
+        return send(*args, **kwargs)
+
+    counted.counted = True
+    llm.requests.post = counted
+
+
 def ask_case(bot, case: dict) -> dict:
     """Bir soruyu sorar ve satiri kurar. Dil modeli hatasi (core/chatbot.py "UYARI:" satiri) satira yazilir."""
     bot.clear_memory()
     started = time.time()
+    sent_before = _sent["requests"]
     printed = io.StringIO()
     with contextlib.redirect_stdout(printed):
         for turn in case["turns"]:
@@ -235,6 +255,7 @@ def ask_case(bot, case: dict) -> dict:
         "answer_seconds": round(time.time() - started, 1),
         "bot_model": bot.model_name,
     }
+    row["llm_requests"] = _sent["requests"] - sent_before
     row["evidence_chars"] = sum(len(item.get("content", "")) for item in bot.last_answer_context)  # modele giden
     if warnings:
         row["llm_error"] = warnings[-1][len("UYARI:"):].strip()
@@ -451,6 +472,7 @@ def main(argv: list | None = None) -> int:
         cases, report_name = load_eval_cases(args.cases)
         cases = cases[: args.limit or None]
         program_scope = args.program
+        count_requests()
         bot = RAGChatbot()
         if program_scope:
             bot = bot.new_session(program_scope)  # canli arayuzdeki gibi bolum secili
