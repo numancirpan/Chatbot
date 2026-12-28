@@ -1,0 +1,54 @@
+{
+  "dal": "rapor/k2-2026-12-27-2",
+  "commit": "581194c8d065c3b55b6d99a23aded66d0b0afe36",
+  "hakem": "qwen3.6:35b-a3b",
+  "istemler": [
+    "siki"
+  ],
+  "siki_istem": "siki-1",
+  "sure_dakika": 36,
+  "ozet": [
+    "answer, siki istem: hatasiz 84/94, tam dogru 54, eksik 30",
+    "answer, 27 Aralik okumasiyla: bilinen 14 yanlisin 6'ini yakaladi, 52 dogrunun 2'ine yanlis dedi",
+    "pilot_makine, siki istem: hatasiz 19/20, tam dogru 17, eksik 2",
+    "pilot_makine, 27 Aralik okumasiyla: bilinen 1 yanlisin 1'ini yakaladi, 15 dogrunun 0'ine yanlis dedi"
+  ],
+  "kiyas": [
+    {
+      "set": "answer",
+      "ortak_cevap": 94,
+      "ayni_karar": 57,
+      "bilinen_yanlis": 14,
+      "bilinen_yanlisi_yakaladi": 6,
+      "bilinen_dogru": 52,
+      "dogruya_yanlis_dedi": 2,
+      "kacirdiklari": [
+        "ders_kaydi_005",
+        "muafiyet_intibak_004",
+        "muafiyet_intibak_005",
+        "ogrenci_belgesi_transkript_001",
+        "ogrenci_belgesi_transkript_006",
+        "sinavlar_001",
+        "staj_003",
+        "staj_004"
+      ],
+      "bosuna_yanlis_dedikleri": [
+        "harc_ucret_005",
+        "ogrenci_belgesi_transkript_004"
+      ],
+      "eski_hakem_yakaladi": 2,
+      "eski_hakem_dogruya_yanlis_dedi": 1
+    },
+    {
+      "set": "pilot_makine",
+      "ortak_cevap": 20,
+      "ayni_karar": 18,
+      "bilinen_yanlis": 1,
+      "bilinen_yanlisi_yakaladi": 1,
+      "bilinen_dogru": 15,
+      "dogruya_yanlis_dedi": 0,
+      "kacirdiklari": [],
+      "bosuna_yanlis_dedikleri": []
+    }
+  ]
+}

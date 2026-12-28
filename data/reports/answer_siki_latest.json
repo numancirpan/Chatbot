@@ -1,0 +1,2739 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 94,
+    "hatasiz": 84,
+    "tam_dogru": 54,
+    "eksik": 30,
+    "yanlis": 10,
+    "bulunamadi": 0,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 17,
+    "uymayan_iddiali_dogru": 1,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "staj_001",
+      "question": "Zorunlu staj kaç gün?",
+      "cevap_ozeti": "e9a4eaf2d434737b",
+      "iddialar": [
+        {
+          "iddia": "Bilgisayar Mühendisliği öğrencilerinin 5. ve 7. yarıyıllarda BM399 ve BM499 kodlarıyla 25 iş günü staj yapma zorunluluğu bulunmaktadır.",
+          "kaynak": 10,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bilgisayar Mühendisliği öğrencilerimizin 5. ve 7. yarıyıllarda BM399 ve BM499 kodlarıyla 25 iş günü staj yapma zorunluluğu bulunmaktadır.",
+      "neden": "Cevap, Bilgisayar Mühendisliği bölümü için geçerli olan zorunlu staj süresini (25 iş günü) doğru bir şekilde belirtmektedir ve ilgili kanıta dayanmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği öğrencilerinin 5. ve 7. yarıyıllarda BM399 ve BM499 kodlarıyla 25 iş günü staj yapma zorunluluğu bulunmaktadır [Kaynak 10].\n\nDayanak: [Kaynak 10] Bilgisayar Mühendisliği - Staj"
+    },
+    {
+      "id": "staj_002",
+      "question": "Staj başvurusu nasıl yapılır?",
+      "cevap_ozeti": "bed13513545479b4",
+      "iddialar": [
+        {
+          "iddia": "Staj başvuruları Staj Bilgi Sistemi (SBS) üzerinden yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Eğer SBS'deki staj dönemlerinden farklı tarihlerde staj yapılması talep ediliyorsa ve komisyon firmayı uygun bulursa, başvuru evrakları bölüm sekreterliğine teslim edilir.",
+          "kaynak": 17,
+          "kimin_icin": "SBS dışı tarihlerde staj yapmak isteyen öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru için SBS'de belirlenen staj dönemlerinin başlangıç tarihinden en geç 10 gün öncesine kadar başvurulması gerektiği (Kaynak 7) ve özel şirketler için bireysel başvuru yapılması gerektiği (Kaynak 1) bilgisi eksiktir.",
+      "alinti": "Öğrenciler Staj Bilgi Sistemi üzerinden staj başvurusu yapacaklardır. Başvurusunu yapan öğrenciler oluşturulan formun çıktısını alarak staj yapacağı firmaya imzalatmalıdır.",
+      "neden": "Cevap genel süreci doğru vermiş ancak SBS'nin kapalı olduğu son başvuru tarihi (10 gün öncesi) gibi kritik bir zaman kısıtlamasını ve özel şirketler için bireysel başvuru zorunluluğunu içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği öğrencileri staj başvurularını Staj Bilgi Sistemi (SBS) üzerinden yapacaklardır [Kaynak 1]. Eğer SBS'deki staj dönemlerinden farklı tarihlerde staj yapılması talep ediliyorsa ve staj komisyonu firmayı uygun bulursa, başvuru SBS'den değil başvuru evraklarının bölüm sekreterliğine teslim edilmesiyle yapılmalıdır [Kaynak 17].\n\nDayanak: [Kaynak 1] Bilgisayar Mühendisliği - Staj; [Kaynak 17] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "staj_003",
+      "question": "Staj için hangi belgeler gerekli?",
+      "cevap_ozeti": "d2b67011cfe0239d",
+      "iddialar": [
+        {
+          "iddia": "Staj başvurusu için Bölüm sitesindeki Formlar sayfasından Zorunlu Staj Belgesi indirilmeli ve Staj Bilgi Sistemi (SBS) üzerinden elektronik ortamda yüklenmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj Kabul ve Sözleşme Formu (FR22), Staj Sicil Fişi (FR23), İşveren Değerlendirme Anketi (AN01) ve Öğrenci Staj Değerlendirme Anketi (AN02) gibi formlar kullanılmaktadır.",
+          "kaynak": 3,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Oluşturulan formun çıktısı alınarak staj yapılacak firmaya ıslak imza ve kaşe ile imzalatılmalıdır.",
+          "kaynak": 5,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Mühendislik Fakültesi web sayfasından indirilen Staj Kabul ve Sözleşme Formu doldurulup firma ve Staj Komisyonu hocalarına imzalatılarak Bölüm Sekreteri Gökhan Turan'a teslim edilmelidir.",
+          "kaynak": 8,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ücretli staj yapacak öğrenciler Mühendislik Fakültesi web sitesinde yer alan ilgili sayfadaki evrakları doldurarak belirtilen mail adresine göndermelidir.",
+          "kaynak": 4,
+          "kimin_icin": "Ücretli staj yapan öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Zorunlu Staj Belgesi Bölüm sitemizde bulunan Formlar sayfasından Zorunlu Staj Belgesini indirebilirsiniz.",
+      "neden": "Cevap, staj belgeleri ve formlarının nereden indirileceği, kimlere imzalatılacağı ve nasıl teslim edileceği konusunda kanıtlarla desteklenen net adımları içermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği bölümü öğrencilerinin staj başvurusu için Bölüm sitemizdeki Formlar sayfasından Zorunlu Staj Belgesi ve staj başvuru evrakını Staj Bilgi Sistemi üzerinden elektronik ortamda yüklemesi gerekmektedir [Kaynak 1] [Kaynak 13]. Staj kabulü ve süreçleri için FR22 Staj Kabul ve Sözleşme Formu, FR23 Staj Sicil Fişi, AN01 İşveren Değerlendirme Anketi ve AN02 Öğrenci Staj Değerlendirme Anketi gibi formlar kullanılmaktadır [Kaynak 3]. Oluşturulan formun çıktısı alınarak staj yapılacak firmaya ıslak imza ve kaşe ile imzalatılmalı [Kaynak 5], ayrıca Mühendislik Fakültesi web sayfasından indirilen Staj Kabul ve Sözleşme Formu doldurulup firma ve Staj Komisyonu hocalarına imzalatılarak Bölüm Sekreteri Gökhan Turan'a teslim edilmelidir [Kaynak 8]. Ücretli staj yapacak öğrenciler ise Mühendislik Fakültesi web sitesinde yer alan ilgili sayfadaki evrakları doldurarak belirtilen mail adresine göndermelidir [Kaynak 4].\n\nDayanak: [Kaynak 1] Bilgisayar Mühendisliği - Staj; [Kaynak 4] Stajlar Hakkında Sıkça Sorulan Sorular; [Kaynak 13] D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi"
+    },
+    {
+      "id": "ders_kaydi_001",
+      "question": "Kayıt yenileme nasıl yapılır?",
+      "cevap_ozeti": "aa06946e804cf244",
+      "iddialar": [
+        {
+          "iddia": "Kayıt yenileme işlemleri akademik takvimde belirtilen süreler içerisinde internet üzerinden yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 7'ye göre tüm lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kayıt yenileme için öğrenim katkı payı veya öğrenim ücretinin yarıyıl taksiti yatırılır.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 7'ye göre tüm lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kayıt yenileme için ders seçimleri yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 7'ye göre tüm lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Seçilen ders kayıtları danışman onayı ile kesinleşir.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 7'ye göre tüm lisans öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler, akademik takvimde belirtilen süre içerisinde öğrenim katkı paylarının yarıyıl taksitini yatırarak ve alacakları dersleri seçerek internet üzerinden kayıt yenileme işlemlerini yapar.",
+      "neden": "Cevap, sorulan 'kayıt yenileme nasıl yapılır' sorusuna kanıtlarda belirtilen tüm temel adımları (süre, ödeme, ders seçimi, danışman onayı) doğru ve eksiksiz bir şekilde vermektedir. Soran öğrenci sıradan bir lisans öğrencisi olduğu için kaynak 1 geçerlidir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nKayıt yenileme işlemleri, akademik takvimde belirtilen süreler içerisinde internet üzerinden, öğrenim katkı payı veya öğrenim ücretinin yarıyıl taksiti yatırılarak ve ders seçimleri yapılarak gerçekleştirilir [Kaynak 1] [Kaynak 4] [Kaynak 10]. Seçilen ders kayıtları danışman onayı ile kesinleşmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 4] Düzce Üniversitesi Uluslararası Ortak Eğitim ve Öğretim Programları Yönergesi; [Kaynak 10] D.Ü. Yabancı Dil Hazırlık Sınıfı Eğitim Öğretim Yönergesi"
+    },
+    {
+      "id": "ders_kaydi_002",
+      "question": "Ders kaydı ne zaman başlar?",
+      "cevap_ozeti": "e50e7a5de65a078f",
+      "iddialar": [
+        {
+          "iddia": "Kayıt yenileme ve ders kaydı işlemleri akademik takvimde belirtilen süre içinde yapılır.",
+          "kaynak": 2,
+          "kimin_icin": "Tüm lisans öğrencileri (Madde 7)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İşlemler öğrenim katkı paylarının yarıyıl taksitinin yatırılması ve derslerin seçilmesiyle internet üzerinden yapılır.",
+          "kaynak": 2,
+          "kimin_icin": "Tüm lisans öğrencileri (Madde 7)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ders kaydı danışmanın onayından sonra kesinleşir.",
+          "kaynak": 2,
+          "kimin_icin": "Tüm lisans öğrencileri (Madde 7)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Ders kaydının başlama tarihi veya dönemi gibi somut bir zaman bilgisi (örn: 'Eylül ayı' veya 'Akademik Takvim'de belirtilen tarihler') kanıtlarda yer almadığından, öğrenciye net bir tarih verilememektedir. Ancak cevap, sürecin 'akademik takvimde belirtilen süre' içinde yapıldığını doğru şekilde belirtmiştir.",
+      "alinti": "Öğrenciler, akademik takvimde belirtilen süre içerisinde öğrenim katkı paylarının yarıyıl taksitini yatırarak ve alacakları dersleri seçerek internet üzerinden kayıt yenileme işlemlerini yapar.",
+      "neden": "Cevap, ders kaydının ne zaman yapılacağını soran öğrenciye, somut bir tarih veremese de sürecin akademik takvime bağlı olduğunu ve nasıl gerçekleştirileceğini ilgili yönetmelik maddesinden (Madde 7) alıntılanarak doğru ve resmi bir şekilde açıklamıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖğrenciler kayıt yenileme ve ders kaydı işlemlerini akademik takvimde belirtilen süre içerisinde, öğrenim katkı paylarının yarıyıl taksitini yatırıp alacakları dersleri seçerek internet üzerinden yapar [Kaynak 2]. Öğrenciler bu işlemleri akademik takvimde belirtilen süre içinde yapmak zorundadır [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "ders_kaydi_003",
+      "question": "Bir dönemde maksimum kaç kredi alınabilir?",
+      "cevap_ozeti": "d96d7e087ebf9290",
+      "iddialar": [
+        {
+          "iddia": "Normal ders yükü her yarıyıl için 30 AKTS'dir.",
+          "kaynak": 5,
+          "kimin_icin": "Her öğrenci (normal ders yükü).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "AGNO'su 2.25 veya daha yüksek olan öğrenciler, yarıyıl ders kredisi toplamının 1/3 fazlasını aşmamak koşuluyla danışman onayıyla ders alabilir.",
+          "kaynak": 5,
+          "kimin_icin": "AGNO'su 2.25 veya daha yüksek olan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kayıt olunan derslerin tamamı alt yarıyıllardaki başarısız derslerden oluşuyorsa bu derslerin toplam kredisi yarıyıl ders yükünden fazla olabilir.",
+          "kaynak": 5,
+          "kimin_icin": "Alt yarıyıllardan almadığı veya başarısız olduğu dersleri olan öğrenciler (durum 1).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Alt yarıyıllardan alnmayan veya başarısız olunan dersler varsa, en alttakinden başlanmak şartıyla alınacak derslerin toplam kredisi yarıyıl ders yükünün 1/3 fazlasını aşamaz.",
+          "kaynak": 5,
+          "kimin_icin": "Alt yarıyıllardan almadığı veya başarısız olduğu dersleri olan öğrenciler (durum 2).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bir öğrencinin her yarıyılda alacağı normal ders yükü öğrencinin kayıtlı olduğu bölümün öğretim programında bulunduğu yarıyıl için belirlenmiş olan yüktür.(30 AKTS)",
+      "neden": "Cevap, verilen kanıtlara dayanarak standart durum ve istisnai durumlar (başarısız dersler) için maksimum kredi limitlerini doğru bir şekilde açıklamaktadır. Bilgisayar Mühendisliği lisans öğrencisi için geçerli olan genel kuralı ve AGNO şartını içermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nNormal ders yükü her yarıyıl için 30 AKTS'dir [Kaynak 5]. AGNO'su 2.25 veya daha yüksek olan öğrenciler, yarıyıl ders kredisi toplamının 1/3 fazlasını aşmamak koşuluyla danışman onayıyla ders alabilir [Kaynak 5]. Kayıt olunan derslerin tamamı alt yarıyıllardaki başarısız derslerden oluşuyorsa bu derslerin toplam kredisi yarıyıl ders yükünden fazla olabilir [Kaynak 5]. Ancak alt yarıyıllardan alnmayan veya başarısız olunan dersler varsa, en alttakinden başlanmak şartıyla alınacak derslerin toplam kredisi yarıyıl ders yükünün 1/3 fazlasını aşamaz [Kaynak 5].\n\nDayanak: [Kaynak 5] Ders kayıtları esnasında sıkça sorulan sorular ve cevapları"
+    },
+    {
+      "id": "add_drop_001",
+      "question": "Add-drop haftası ne zaman?",
+      "cevap_ozeti": "1a3184fb837242d0",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı güz yarıyılı ders ekleme/silme işlemleri 21.09.2026 ile 23.09.2026 tarihleri arasında yapılmaktadır.",
+          "kaynak": 17,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Güz Yarıyılı ders kayıtları bağlamında).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bahar yarıyılı ders ekleme/silme işlemleri 8.02.2027 ile 10.02.2027 tarihleri arasında gerçekleştirilmektedir.",
+          "kaynak": 18,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Bahar Yarıyılı ders kayıtları bağlamında).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "GÜZ YARIYILI ... Bitiş: 23.09.2026 | Açıklama: Ders Ekleme / Silme",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan yanıt vermektedir ve akademik takvimdeki resmi tarihleri doğru aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\n2026-2027 eğitim-öğretim yılı güz yarıyılı ders ekleme / silme işlemleri 21.09.2026 ile 23.09.2026 tarihleri arasında yapılmaktadır [Kaynak 17]. Bahar yarıyılı ders ekleme / silme işlemleri ise 8.02.2027 ile 10.02.2027 tarihleri arasında gerçekleştirilmektedir [Kaynak 18].\n\nDayanak: [Kaynak 18] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "add_drop_002",
+      "question": "Add-drop döneminde ders ekleyebilir miyim?",
+      "cevap_ozeti": "b9ac1f960fa0019b",
+      "iddialar": [
+        {
+          "iddia": "Öğrenciler ilk iki yarıyıl dışında ders ekleme/silme işlemi yapabilir.",
+          "kaynak": 2,
+          "kimin_icin": "D.Ü. Lisans öğrencileri (İlk iki yarıyıl dışındaki dönemler için).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ders ekleme/silme işlemi yarıyılın başlangıcından itibaren ilk üç gün içerisinde yapılabilir.",
+          "kaynak": 2,
+          "kimin_icin": "D.Ü. Lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu işlem için danışmanın onayı alınmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Ders ekleme/silme yapan D.Ü. Lisans öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Yeni eklenen dersler için bu üç günlük sürenin devamsızlıktan sayılacağı bilgisi.",
+      "alinti": "Öğrenciler, ilk iki yarıyıl dışında, yarıyılın başlangıcından itibaren ilk üç gün içerisinde danışmanın onayını alarak kayıt sırasında aldığı derslerden bazılarını bırakabilir ve başka derslere kayıt yaptırabilir.",
+      "neden": "Cevap, eklenen derslerin devamsızlık sayılacağı önemli detayı içermemektedir; bu durum öğrencinin devam durumu açısından kritik bir bilgi olabilir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, öğrenciler ilk iki yarıyıl dışında, yarıyılın başlangıcından itibaren ilk üç gün içerisinde danışmanın onayını alarak ders ekleme ve silme işlemi yapabilirler [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "add_drop_003",
+      "question": "Seçtiğim dersi bırakabilir miyim?",
+      "cevap_ozeti": "6e21358db84cd1c5",
+      "iddialar": [
+        {
+          "iddia": "Öğrenciler ilk iki yarıyıl dışında, yarıyılın başlangıcından itibaren ilk üç gün içerisinde danışmanın onayını alarak kayıt sırasında aldığı derslerden bazılarını bırakabilir.",
+          "kaynak": 5,
+          "kimin_icin": "Lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 8)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "derslerden bazılarını bırakabilir ve başka derslere kayıt yaptırabilir.",
+      "neden": "Cevap, kanıtlarda belirtilen ders bırakma koşullarını (süre ve danışman onayı) doğru bir şekilde aktarmaktadır ve lisans öğrencisi için geçerlidir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, öğrenciler ilk iki yarıyıl dışında, yarıyılın başlangıcından itibaren ilk üç gün içerisinde danışmanın onayını alarak kayıt sırasında aldığı derslerden bazılarını bırakabilir ve başka derslere kayıt yaptırabilir [Kaynak 5].\n\nDayanak: [Kaynak 5] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "devamsizlik_001",
+      "question": "Devamsızlık sınırı nedir?",
+      "cevap_ozeti": "c5f09fe82c5e0800",
+      "iddialar": [
+        {
+          "iddia": "İlk defa alınan derslerin teorik bölümüne en az yüzde 70 oranında devam edilmesi gerekir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (ilk kez aldıkları dersler için).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İlk defa alınan derslerin uygulama bölümüne en az yüzde 80 oranında devam edilmesi gerekir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (ilk kez aldıkları dersler için).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Raporlu olunan süreler devamsızlıktan sayılır.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler ilk defa aldıkları derslerin teorik bölümüne %70 oranında, uygulama bölümüne %80 oranında devam etmek zorundadır. Öğrencilerin raporlu oldukları süre devamsızlık süresinden sayılır.",
+      "neden": "Cevap, Bilgisayar Mühendisliği lisans öğrencisi için geçerli olan resmi yönetmelik maddesini (Madde 15) doğru şekilde aktarmaktadır. Teorik ve uygulama dersleri için devamsızlık limitleri belirtilmiş ve raporlu sürelerin sayılacağı bilgisi verilmiştir. Başka bir önemli kısıt veya istisna bu bağlamda eksik değildir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği programı için ilk defa alınan derslerin teorik bölümüne en az yüzde 70, uygulama bölümüne ise en az yüzde 80 oranında devam edilmesi gerekir [Kaynak 2] [Kaynak 4]. Raporlu olunan süreler devamsızlıktan sayılmaktadır [Kaynak 2] [Kaynak 4].\n\nDayanak: [Kaynak 2] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Devam Zorunlulugu; [Kaynak 4] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "devamsizlik_002",
+      "question": "Devamsızlıktan kalınca ne olur?",
+      "cevap_ozeti": "48f27c9fa2e409b4",
+      "iddialar": [
+        {
+          "iddia": "Devam şartını yerine getirmeyen öğrenciler ilgili dersin sınav ve başarı değerlendirme süreçlerinde devamsızlık nedeniyle başarısız sayılabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans eğitim-öğretim yönetmeliğine tabi tüm lisans öğrencileri (ilk defa alınan dersler için teorik %70, uygulamalı %80 devam zorunluluğu).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Devamsız öğrenciler dönem sonu sınavlarına giremezler ve DVZ harf notu alarak başarısız sayılırlar.",
+          "kaynak": 8,
+          "kimin_icin": "D.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi kapsamında lisans öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Devamsız öğrenciler, Dönem Sonu sınavlarına giremezler ve DVZ harf notu alarak başarısız sayılırlar.",
+      "neden": "Cevap, sorulan durumun doğrudan sonucunu (DVZ notu ve sınava girilememesi) ilgili yönetmelik maddelerine atıfta bulunarak net bir şekilde açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDevam şartını yerine getirmeyen öğrenciler ilgili dersin sınav ve başarı değerlendirme süreçlerinde devamsızlık nedeniyle başarısız sayılabilir [Kaynak 2]. Devamsız öğrenciler dönem sonu sınavlarına giremezler ve DVZ harf notu alarak başarısız sayılırlar [Kaynak 8].\n\nDayanak: [Kaynak 2] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Devam Zorunlulugu; [Kaynak 8] D.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi"
+    },
+    {
+      "id": "devamsizlik_003",
+      "question": "Uygulamalı derslerde devamsızlık nasıl hesaplanır?",
+      "cevap_ozeti": "2053ca58a41ed723",
+      "iddialar": [
+        {
+          "iddia": "İlk defa alınan derslerin uygulama bölümüne en az %80 oranında devam edilmesi gerekmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 15-1)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrencilerin raporlu oldukları süreler devamsızlık süresinden sayılmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 15-1)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Devamsızlık sınırını aşan öğrencilerin 'DVZ' (Devamsız) notu alarak dersten başarısız sayılacağı ve bu notun ortalamaya katılmayacağı bilgisi eksiktir.",
+      "alinti": "Öğrenciler ilk defa aldıkları derslerin teorik bölümüne %70 oranında, uygulama bölümüne %80 oranında devam etmek zorundadır.",
+      "neden": "Cevap doğru bir orana ve kaynağa dayanmaktadır ancak devamsızlığın akademik sonuçlarını (DVZ notu) belirtmediği için eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİlk defa alınan derslerin uygulama bölümüne en az %80 oranında devam edilmesi gerekmektedir [Kaynak 1]. Öğrencilerin raporlu oldukları süreler devamsızlık süresinden sayılmaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 3] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Devam Zorunlulugu"
+    },
+    {
+      "id": "sinavlar_001",
+      "question": "Mazeret sınavına kimler girebilir?",
+      "cevap_ozeti": "4ca20186af318a83",
+      "iddialar": [
+        {
+          "iddia": "İlgili yönetim kurulu tarafından mazereti kabul edilen öğrencilere ara sınavı için mazeret sınavı yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği'ne tabi lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sağlık, doğal afet ve ilgili yönetim kurulunca kabul edilen diğer mazeretleri nedeniyle sınavlara giremeyen öğrenciler başvurabilir.",
+          "kaynak": 5,
+          "kimin_icin": "Genel öğrenci grubu (Öğrenci İşleri SSS kapsamında).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Anadal ve çift anadal programlarının sınavlarının çakışması durumunda, anadal sınavına katıldığı için çift anadal sınavına giremeyen öğrencilere yönetim kurulu kararıyla mazeret sınav hakkı verilir.",
+          "kaynak": 10,
+          "kimin_icin": "Çift Anadal Programı öğrencileri.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Mazeret belgelerinin (sağlık raporu vb.) mazeretin bitiminden itibaren en geç 3 iş günü içinde fakülte/yüksekokul sekreterliğine teslim edilmesi zorunluluğu.",
+      "alinti": "Sağlık, doğal afet ve ilgili yönetim kurulunca kabul edilen diğer mazeretleri nedeniyle bir dersin ara sınavına veya yarıyıl sonu sınavına giremeyen öğrenciler; mazeretlerinin kabul edilebilmesi için aldıkları sağlık raporlarını veya diğer mazeret belgelerini elden üç gün içerisinde... teslim etmek zorundadırlar.",
+      "neden": "Cevap kimlerin girebileceğini açıklıyor ancak başvuru sürecinin kritik bir parçası olan belge sunma süresi ve yeri belirtilmemiş, bu da öğrenciyi yanlış yönlendirebilir veya işlem yapamamasına neden olabilir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nMazeret sınavına, ilgili yönetim kurulu tarafından mazereti kabul edilen öğrencilere ara sınavı için mazeret sınavı yapılır [Kaynak 1]. Sağlık, doğal afet ve ilgili yönetim kurulunca kabul edilen diğer mazeretleri nedeniyle bir dersin ara sınavına veya yarıyıl sonu sınavına giremeyen öğrenciler başvurabilir [Kaynak 5, Kaynak 7]. Ayrıca anadal ve çift anadal programlarının sınavlarının çakışması durumunda anadal sınavına katıldığı için çift anadal sınavına giremeyen öğrencilere de yönetim kurulu kararıyla mazeret sınav hakkı verilir [Kaynak 10].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 5] OGRENCI ISLERI SIKCA SORULAN SORULAR; [Kaynak 6] D.Ü. Yabancı Dil Hazırlık Sınıfı Eğitim Öğretim Yönergesi; [Kaynak 10] Düzce Üniversitesi Çift Anadal Programı Yönergesi"
+    },
+    {
+      "id": "sinavlar_002",
+      "question": "Bütünleme sınavı var mı?",
+      "cevap_ozeti": "c1fa783191f378a6",
+      "iddialar": [
+        {
+          "iddia": "Bütünleme sınavı vardır ve yarıyıl sonu sınavının yerine geçer.",
+          "kaynak": 2,
+          "kimin_icin": "Dersin mazereti kabul edilen veya yarıyıl sonu sınavına giremeyen öğrenciler (Lisans genel kuralı).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bütünleme sınavına katılım için öğrencilerin ilgili dönemde kayıtlanıp FF ve FD notu ile başarısız olması gerekir.",
+          "kaynak": 3,
+          "kimin_icin": "Mazereti bulunmayan veya mazereti kabul edilmeyen ancak dersten başarısız olan lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bütünleme sınavına devam zorunluluğunu yerine getirmiş ve yıl içi çalışmalarının not ortalaması en az 40 olan öğrenciler katılır.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Yabancı Dil Hazırlık Sınıfı öğrencileri.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Orhun Değişim Programı kapsamında öğrenciler başarısız oldukları derslerin bütünleme sınavına katılamaz, yalnızca yaz okullarına katılabilir.",
+          "kaynak": 12,
+          "kimin_icin": "Düzce Üniversitesi Orhun Değişim Programı'na katılan öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yıl sonu genel sınavına ve Düzce Üniversitesi Senatosu tarafından karar alınması durumunda yapılacak olan yıl sonu bütünleme sınavına devam zorunluluğunu yerine getirmiş ve yıl içi çalışmalarının not ortalaması en az 40 olan öğrenciler katılırlar.",
+      "neden": "Cevap, soran Bilgisayar Mühendisliği lisans öğrencisi için geçerli olmayan Hazırlık Sınıfı ve Orhun Değişim Programı kurallarını genel kural gibi sunarak yanıltıcı bilgi vermiştir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, bütünleme sınavı vardır ve yarıyıl sonu sınavının yerine geçerek başarı notu hesabında değerlendirilir [Kaynak 2], [Kaynak 5]. Bütünleme sınavına katılım için öğrencilerin ilgili dönemde kayıtlanıp FF ve FD notu ile başarısız olması [Kaynak 2], [Kaynak 3], devam zorunluluğunu yerine getirmesi ve yıl içi çalışmalarının not ortalamasının en az 40 olması gerekmektedir [Kaynak 1]. Ayrıca Orhun Değişim Programı kapsamında öğrencilerin başarısız oldukları derslerin bütünleme sınavına katılamayacağı, yalnızca yaz okullarına katılabileceği belirtilmiştir [Kaynak 12].\n\nDayanak: [Kaynak 1] D.Ü. Yabancı Dil Hazırlık Sınıfı Eğitim Öğretim Yönergesi; [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 5] D.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi; [Kaynak 12] Düzce Üniversitesi Orhun Değişim Programı Yönergesi"
+    },
+    {
+      "id": "sinavlar_003",
+      "question": "Final tarihleri nereden öğrenilir?",
+      "cevap_ozeti": "9081fa30373ba732",
+      "iddialar": [
+        {
+          "iddia": "Final tarihleri sınav programına bağlantıdan ulaşarak öğrenilebilir.",
+          "kaynak": 15,
+          "kimin_icin": "2026-27 Güz dönemi lisans öğrencileri (Mühendislik Fakültesi Bilgisayar Mühendisliği dahil).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Sınav haftasına kadar yapılabilecek olası güncellemeler için bölüm web sayfasının düzenli olarak takip edilmesi rica olunur.",
+          "kaynak": 15,
+          "kimin_icin": "2026-27 Güz dönemi sınav programına dahil olan öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sınav programına aşağıdaki bağlantıdan ulaşabilirsiniz",
+      "neden": "Cevap, soruyu cevaplayan spesifik bir tarih veya yer vermeden sadece genel bir yönlendirme yapmaktadır. Ayrıca verilen kaynak (Kaynak 15), '2026-27 Güz' dönemi final sınav programını içermektedir; ancak öğrenci hangi dönemin final tarihlerini sorduğu belirtilmemiştir ve bot bu belirsizliği gidermemiştir. Kanıtlarda genel bir 'final tarihleri nereden öğrenilir' sorusuna doğrudan, tüm dönemleri kapsayan tek bir resmi kaynak (örn: akademik takvim veya öğrenci bilgi sistemi) gösterilmemiştir; bunun yerine spesifik yıllara ait programlar ve yönetmelikler vardır. Ancak en kritik hata, cevabın 'bağlantıdan ulaşarak' demesi ancak metin içinde tıklanabilir bir URL vermemesidir (sadece kaynak referansı var). Daha önemlisi, Kanıt 15'teki başlık '2026-27 Güz Final Sınav Programı'dır. Öğrenci şu anki veya genel durumu sorduğu için bu spesifik gelecekteki/önceki döneme ait programı tek kaynak olarak sunmak yanıltıcıdır. Beklenen davranış: Resmi kanita dayanarak soruyu cevaplar. Kanıtlarda 'Final tarihleri akademik takvimde ilan edilir' gibi genel bir ifade yoktur, sadece belirli yılların takvimleri ve yönetmelikler vardır. Bu nedenle cevap, öğrencinin hangi dönemi kastettiğini sormadan veya genel bir kaynak (Akademik Takvim) göstermeden spesifik bir yılın programına yönlendirerek eksik/kafası karışık bırakmaktadır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nFinal tarihlerini sınav programına bağlantıdan ulaşarak öğrenebilirsiniz [Kaynak 15]. Sınav haftasına kadar yapılabilecek olası güncellemeler için bölüm web sayfasını düzenli olarak takip etmeniz rica olunur [Kaynak 15].\n\nDayanak: [Kaynak 15] 2026-27 Güz Final Sınav Programı"
+    },
+    {
+      "id": "not_sistemi_ortalama_001",
+      "question": "GANO nasıl hesaplanır?",
+      "cevap_ozeti": "531e8a1f324bb9e1",
+      "iddialar": [
+        {
+          "iddia": "GANO, öğrencinin aldığı derslerin kredi/AKTS ağırlıkları ve başarı notları dikkate alınarak hesaplanır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "GANO hesabı; derslerin harf notu karşılığı katsayıları ile derslerin kredi değerlerinin çarpılmasıyla elde edilen toplam sayının krediler toplamına bölünmesiyle yapılır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 30)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "AGNO; derslerin harf notu karşılığı katsayıları ile derslerin kredi değerleri çarpılarak elde edilen toplam sayının krediler toplamına bölünmesiyle hesaplanır.",
+      "neden": "Cevap, GANO'nun hesaplama formülünü ve temel mantığını Kanıt 1 ve Kanıt 2'deki resmi yönetmelik hükümlerine tam olarak uygun şekilde vermektedir. Soru genel bir hesaplama yöntemi sorduğu için ek istisna veya özel durum bilgisi (örn: yaz okulu, yatay geçiş vb.) bu bağlamda zorunlu değildir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nGenel ağırlıklı not ortalaması (GANO); öğrencinin aldığı derslerin kredi ve AKTS ağırlıkları ile başarı notları dikkate alınarak, harf notu karşılığı katsayıları ile derslerin kredi değerlerinin çarpılmasıyla elde edilen toplam sayının krediler toplamına bölünmesiyle hesaplanır [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Sinav ve Not Sistemi; [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "not_sistemi_ortalama_002",
+      "question": "DC ile geçilir mi?",
+      "cevap_ozeti": "9300b273e491c89d",
+      "iddialar": [
+        {
+          "iddia": "DC notu ile ders geçilebilir ancak bu şartlı başarılı bir nottur.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (ders başarı notları için)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bir öğrencinin DC notu aldığı bir dersten başarılı sayılabilmesi için AGNO'sunun en az 2.50 olması gerekir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (DC/DD alanlar için)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bir öğrencinin DC veya DD notu aldığı bir dersten başarılı olması için, AGNO'sunun en az 2.50 olması gerekir.",
+      "neden": "Cevap, sorulan 'DC ile geçilir mi' sorusuna Kanıt 4'teki yönetmelik maddesini referans alarak net ve doğru bir şekilde cevap vermiştir; DC'nin şartlı başarı olduğunu ve gerekli AGNO koşulunu belirtmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, DC notu ile ders geçilebilir ancak bu şartlı başarılı bir nottur [Kaynak 4]. Bir öğrencinin DC notu aldığı bir dersten başarılı sayılabilmesi için AGNO'sunun en az 2.50 olması gerekir [Kaynak 4].\n\nDayanak: [Kaynak 4] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "not_sistemi_ortalama_003",
+      "question": "FF alınca ne olur?",
+      "cevap_ozeti": "8ff9787199f02fb6",
+      "iddialar": [
+        {
+          "iddia": "Bir dersin alt sınırın altında puan alan öğrenciler FF harf notu alarak o dersten başarısız olurlar.",
+          "kaynak": 3,
+          "kimin_icin": "Dönem Sonu Sınavı Puanı Alt Sınırını (DSAS) geçen ancak Başarı Notu Alt Sınırını (BNAS) geçemeyen öğrenciler. Madde 14'e göre BDS uygulanan tüm dersler için alt sınır not 40'tır.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "FF notunun tek başına ne anlama geldiği (devamsızlık vs.) veya FF'nin ardından gelen süreç (tek/çift sınav hakkı, bütünleme vb.) hakkında bilgi verilmemiştir. Sadece 'başarısız olunur' denilmiştir.",
+      "alinti": "Bu sınırın altında puan alan öğrenciler FF harf notu alarak o dersten başarısız olurlar.",
+      "neden": "Cevap, FF notunun neden verildiğini (alt sınırın altında kalma) açıklıyor ancak sorunun muhtemel niyeti olan 'sonrası' (tek/çift sınav hakkı vb.) hakkında bilgi vermediği için eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBir dersin alt sınırın altında puan alan öğrenciler FF harf notu alarak o dersten başarısız olurlar [Kaynak 3].\n\nDayanak: [Kaynak 3] D.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi"
+    },
+    {
+      "id": "mezuniyet_001",
+      "question": "Mezuniyet şartları nelerdir?",
+      "cevap_ozeti": "b5311ea2f7f2053b",
+      "iddialar": [
+        {
+          "iddia": "Programdaki derslere devam edip tümünden başarılı olmak gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mezun olmaya hak kazanmak isteyen tüm lisans öğrencileri (Madde 36).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "AGNO'nun en az 2.50 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mezun olmaya hak kazanmak isteyen tüm lisans öğrencileri (Madde 36).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Toplam alınan derslerin AKTS toplamının 240 olması gerekir.",
+          "kaynak": 6,
+          "kimin_icin": "Genel lisans öğrencileri (2010-2012 girişlileri hariç tutulmuştur).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2010, 2011 ve 2012 girişli öğrenciler için toplam 157 kredilik ders şartı aranır.",
+          "kaynak": 6,
+          "kimin_icin": "2010, 2011 ve 2012 girişli lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Mezuniyet dilekçesinin doldurulup danışmana imzalatılarak bölüm sekreterliğine teslim edilmesi gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Mezuniyet sürecini başlatmak isteyen öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Bilgisayar Mühendisliği lisans programının standart AKTS yükü genellikle 240'tan fazladır (genellikle 240+ seçmeli/staj kredileri). Kaynak 6'da belirtilen '240 AKTS' ifadesi, meslek yüksekokulu veya farklı bir referansa dayanıyor olabilir; ancak lisans mezuniyetinde sadece toplam kredi değil, programda yer alan tüm derslerin (zorunlu ve seçmeli) başarıyla tamamlanması esastır. Cevap, '240 AKTS'yi tek başına yeterli koşul gibi sunarak kafa karışıklığı yaratabilir; ancak kaynak metinlerde lisans için net bir toplam kredi limiti (240 hariç diğerleri için) açıkça belirtilmemiştir. En kritik eksik: Staj dersinin tamamlanmış olması şartıdır (Kaynak 1 'diğer bütün çalışmalarını tamamlamış olmaları' derken stajı kapsar, Kaynak 6 ve 2'de stajdan bahsedilmez ama lisans mezuniyetinde staj genellikle zorunludur). Ayrıca 7. ve 8. yarıyıllardaki seçmeli derslerin toplamının 10 tane olması gerektiği (Kaynak 6) belirtilmemiştir.",
+      "alinti": "Mezun olmaya hak kazanmak için öğrencilerin; öğretim programlarındaki derslere devam edip tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+      "neden": "Cevap temel mezuniyet şartlarını (devam, başarı, GPA) doğru vermiştir ancak lisans öğrencisi için kritik olan 'seçmeli ders sayısı/kredisi' detayını ve stajın açıkça belirtilmesini atlamıştır. Ayrıca 240 AKTS ifadesi lisans için yanıltıcı olabilir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği bölümünde mezun olmaya hak kazanmak için öğrencilerin programdaki derslere devam edip tümünden başarılı olması, AGNO'larının en az 2.50 olması ve diğer tüm çalışmaları tamamlaması gerekir [Kaynak 1]. Ayrıca öğrencilerin toplam aldığı derslerin AKTS toplamının 240 olması gerekmektedir [Kaynak 2], [Kaynak 6]. 2010, 2011 ve 2012 girişli öğrenciler ise AKTS'ye tabi olmayıp mezuniyet için transkriptlerinde toplam 157 kredilik ders bulunması gerekir [Kaynak 6]. Mezuniyet için onaylı transkript ekindeki mezuniyet dilekçesinin doldurulup danışmana imzalatılarak bölüm sekreterliğine teslim edilmesi zorunludur [Kaynak 2].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 2] Mezuniyet İşlemleri; [Kaynak 6] MEZUNİYET İŞLEMLERİ İLE İLGİLİ DİKKAT EDİLMESİ GEREKENLER"
+    },
+    {
+      "id": "mezuniyet_002",
+      "question": "Mezun olmak için ortalama kaç olmalı?",
+      "cevap_ozeti": "ef3a6fc779f40e30",
+      "iddialar": [
+        {
+          "iddia": "Mezun olmak için AGNO'nun en az 2.50 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 36 - Mezuniyet ve dereceye giren öğrenciler)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mezuniyet ve dereceye giren öğrenciler MADDE 36- (1) Mezun olmaya hak kazanmak için öğrencilerin; öğretim programlarındaki derslere devam edip tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+      "neden": "Cevap, sorulan ortalama not şartını Kanıt 1'deki yönetmelik maddesine dayanarak doğru ve net bir şekilde belirtmektedir. Başka önemli bir eksiklik veya çelişki bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMezun olmaya hak kazanmak için öğrencilerin AGNO'larının en az 2.50 olması gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "mezuniyet_003",
+      "question": "Mezuniyet başvurusu nasıl yapılır?",
+      "cevap_ozeti": "ea337afdf0d7b932",
+      "iddialar": [
+        {
+          "iddia": "Mezuniyet başvurusu, ekinde onaylı transkript ile birlikte mezuniyet dilekçesinin doldurulup danışmana imzalatılması ve bölüm sekreterliğine teslim edilmesi suretiyle yapılır.",
+          "kaynak": 10,
+          "kimin_icin": "Mezuniyet şartlarını yerine getiren lisans öğrencileri (Düzce Üniversitesi Mühendislik Fakültesi bağlamında).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Mühendislik fakültesi öğrencileri için hazırlanan başvuru formunda müfredattaki tüm derslerin ve stajların başarıyla tamamlandığı belirtilerek işlemlerin başlatılması talep edilir.",
+          "kaynak": 3,
+          "kimin_icin": "Mühendislik Fakültesi öğrencileri (FR02 - Mezuniyet Başvurusu Formu).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "ekininde onaylı transkript ile birlikte Mezuniyet dilekçesini doldurup danışmanınıza imzalatarak bölüm sekreterliğine teslim ediniz.",
+      "neden": "Cevap, verilen kanıtlara (Kaynak 10 ve Kaynak 3) dayanarak lisans öğrencisi olan soran kişi için mezuniyet başvuru sürecini doğru ve eksiksiz bir şekilde açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nMezuniyet başvurusu, ekinde onaylı transkript ile birlikte mezuniyet dilekçesinin doldurulup danışmana imzalatılması ve bölüm sekreterliğine teslim edilmesi suretiyle yapılır [Kaynak 10]. Ayrıca mühendislik fakültesi öğrencileri için hazırlanan başvuru formunda müfredattaki tüm derslerin ve stajların başarıyla tamamlandığı belirtilerek işlemlerin başlatılması talep edilir [Kaynak 3].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi Kimlik Kartı(DÜ-KART) ve Akıllı Geçiş Sistemi Yönergesi; [Kaynak 3] FR02 - Mezuniyet Başvurusu Formu; [Kaynak 10] Mezuniyet İşlemleri"
+    },
+    {
+      "id": "cap_yandal_001",
+      "question": "ÇAP başvurusu nasıl yapılır?",
+      "cevap_ozeti": "631b4ae89e042be0",
+      "iddialar": [
+        {
+          "iddia": "ÇAP başvuruları, anadal lisans programında en erken üçüncü yarıyılın başında, en geç beşinci yarıyılın başında ilgili fakülte dekanlığına yapılır.",
+          "kaynak": 7,
+          "kimin_icin": "Lisans diploma programına kayıtlı öğrenciler (Çift Anadal Diploma Programı için).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvurular başvuru formu ve transkript belgesiyle gerçekleştirilir.",
+          "kaynak": 16,
+          "kimin_icin": "Yandal programına başvuracak öğrenciler (Metin Yandal başlığı altında geçiyor).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Başvuru için gereken diğer kritik koşullar: Genel not ortalamasının en az 3.00 olması, anadal programındaki tüm kredili derslerin başarıyla tamamlanmış olması ve öğrenci başarı sıralamasında en üst %20 içinde bulunması.",
+      "alinti": "Başvuruda bulunan öğrencinin; *Başvurduğu döneme kadar anadal programında aldığı tüm kredili dersleri başarıyla tamamlamış olması, *Başvuru sırasında genel not ortalamasının en az 3.00 olması ve anadal programının öğrenci başarı sıralamasında en üst %20 içinde bulunması",
+      "neden": "Cevap, başvuru zamanını doğru vermiş ancak ÇAP başvuruları için zorunlu olan yüksek GPA (3.00) ve başarı sıralaması (%20) gibi hayati kriterleri atlamıştır. Ayrıca kaynak 16'nın Yandal başvurularını tanımladığı halde bunu ÇAP başvurusu için genel geçermiş gibi sunması yanıltıcıdır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÇift anadal (ÇAP) başvuruları, anadal lisans diploma programında en erken üçüncü yarıyılın başında, en geç ise dört yıllık programlarda beşinci yarıyılın başında ilgili fakülte dekanlığına yapılır [Kaynak 7]. Ayrıca başvurular başvuru formu ve transkript belgesiyle gerçekleştirilir [Kaynak 16].\n\nDayanak: [Kaynak 16] Çift Anadal ve Yandal; [Kaynak 7] CAP ve Yandal"
+    },
+    {
+      "id": "cap_yandal_002",
+      "question": "ÇAP için ortalama kaç olmalı?",
+      "cevap_ozeti": "8c654d50e06ad39d",
+      "iddialar": [
+        {
+          "iddia": "Çift anadal programına başvuru sırasında genel not ortalamasının en az 3.00 olması gerekir.",
+          "kaynak": 11,
+          "kimin_icin": "Bilgisayar Mühendisliği dahil lisans öğrencileri için Çift Anadal başvuru koşulları.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Anadal programında başarı sıralamasının en üst %20 içinde bulunması gerekir.",
+          "kaynak": 11,
+          "kimin_icin": "Bilgisayar Mühendisliği dahil lisans öğrencileri için Çift Anadal başvuru koşulları.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Anadal programı genel not ortalaması 3.00-3.25 arasında olan öğrencilerin alabileceği ders yükü, anadal programının azami yükünün 3 ders fazlasıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Çift anadal programı öğrencileri (ders yükü kuralı).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Not ortalaması 3.25'ten fazla olan çift anadal öğrencilerinin alabileceği ders yükü, anadal programının azami yükünün 4 ders fazlasıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Çift anadal programı öğrencileri (ders yükü kuralı).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru yapabilmek için 'başvurulan yarıyıla kadar anadal programında alınan tüm kredili derslerin başarıyla tamamlanmış olması' şartı (Kaynak 12) ve başvuru zamanlaması (en erken 3. yarıyıl başı, en geç 5. yarıyıl başı - Kaynak 19) eksiktir.",
+      "alinti": "Başvurduğu döneme kadar anadal programında aldığı tüm kredili dersleri başarıyla tamamlamış olması",
+      "neden": "Cevap ortalama şartını doğru vermiş ancak başvuru için gerekli olan 'ders tamamlama' ve 'zamanlama' gibi kritik kısıtlamaları içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği bölümü için çift anadal programına başvuru sırasında genel not ortalamasının en az 3.00 olması ve anadal programının öğrenci başarı sıralamasında en üst %20 içinde bulunması gerekir [Kaynak 11], [Kaynak 12]. Ayrıca anadal programı genel not ortalaması 3.00-3.25 arasında olan çift anadal öğrencilerinin bir dönemde alabilecekleri toplam kredili ders sayısı anadal programının azami ders yükünün 3 ders fazlası, not ortalaması 3.25'ten fazla olanlar için ise 4 ders fazlasıdır [Kaynak 1].\n\nDayanak: [Kaynak 1] CAP ve Yandal; [Kaynak 11] Çift Anadal ve Yandal"
+    },
+    {
+      "id": "cap_yandal_003",
+      "question": "Yandal şartları nelerdir?",
+      "cevap_ozeti": "551a63b462bda248",
+      "iddialar": [
+        {
+          "iddia": "Yandal programına başvuru süresi, kayıtlı olunan anadal lisans programının en erken 3. ve en geç 5. yarıyılının başıdır.",
+          "kaynak": 7,
+          "kimin_icin": "Lisans programına kayıtlı öğrenciler (Yandal Programına Başvuru ve Kabul Koşulları maddesi a)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru sırasında anadal programındaki tüm kredili derslerin başarıyla tamamlanmış olması gerekir.",
+          "kaynak": 7,
+          "kimin_icin": "Yandal programına başvuran öğrenciler (Yandal Programına Başvuru ve Kabul Koşulları maddesi c)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru sırasındaki toplam ağırlıklı genel not ortalamasının en az 3,00 olması gerekir.",
+          "kaynak": 7,
+          "kimin_icin": "Yandal programına başvuran öğrenciler (Yandal Programına Başvuru ve Kabul Koşulları maddesi c)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Yandal programı için ayrı karne ve transkript düzenlendiği, ortak derslerin yandal kredisine sayılamadığı ve mezuniyet sonrası en az 2,50 ortalama ile yandal sertifikası alınacağına dair bilgiler eksiktir.",
+      "alinti": "Öğrencinin yandal programına başvurabilmesi için başvurduğu yarıyıla kadar kayıtlı olduğu anadal programındaki tüm kredili dersleri başarıyla tamamlamış olması ve başvuru sırasındaki toplam ağırlıklı genel not ortalamasının en az 3,00 olması gerekir.",
+      "neden": "Cevap, sorulan yandal şartlarını (başvuru zamanı, ders tamamlama, not ortalaması) Kanıt 7'deki yönergeye uygun olarak doğru vermiştir. Ancak 'yandal şartları' geniş bir kavram olduğu için mezuniyet koşulları ve akademik haklar gibi önemli detaylar eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYandal programına başvurabilmek için kayıtlı olunan anadal lisans programının en erken 3. ve en geç 5. yarıyılının başında başvurulması gerekmektedir [Kaynak 7]. Ayrıca başvuran öğrencinin başvurduğu yarıyıla kadar anadal programındaki tüm kredili dersleri başarıyla tamamlamış olması ve başvuru sırasındaki toplam ağırlıklı genel not ortalamasının en az 3,00 olması şarttır [Kaynak 7].\n\nDayanak: [Kaynak 7] CAP ve Yandal"
+    },
+    {
+      "id": "yatay_gecis_001",
+      "question": "Yatay geçiş başvurusu nasıl yapılır?",
+      "cevap_ozeti": "da2bb30020436457",
+      "iddialar": [
+        {
+          "iddia": "Not ortalamasına göre kurumlar arası ile kurum içi yatay geçiş başvuruları 09-21 Temmuz 2026 tarihleri arasında online olarak yapılacaktır.",
+          "kaynak": 5,
+          "kimin_icin": "Düzce Üniversitesi 2026-2027 Eğitim-Öğretim Yılı Güz Dönemi yatay geçiş başvuruları yapan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Merkezi yerleştirme puanına göre yatay geçiş (Ek Madde 1/YKS Puanı) başvuruları 01-15 Ağustos 2026 tarihleri arasında online olarak yapılacaktır.",
+          "kaynak": 5,
+          "kimin_icin": "Düzce Üniversitesi 2026-2027 Eğitim-Öğretim Yılı Güz Dönemi Ek Madde 1 yatay geçiş başvuruları yapan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuruların 'online' olarak yapılacağı belirtilmiş ancak başvuru için gerekli olan 'bağlantı/link', 'kontenjan sayıları' veya 'akademik birim iletişim bilgileri' gibi detaylara doğrudan erişim sağlanmamıştır. Ayrıca, yatay geçişin sadece ilan edilen süre içinde yapılabileceği (Madde 7/13) ve genel not ortalaması en az 60 olması gerektiği (Madde 11) gibi temel şartlar cevapta yer almamaktadır.",
+      "alinti": "2026-2027 Eğitim öğretim yılı Güz Dönemi not ortalamasına göre kurumlar arası ile kurum içi yatay geçiş başvuruları 09-21 Temmuz 2026 tarihleri arasında online olarak yapılacaktır.",
+      "neden": "Cevap, sorulan yatay geçiş başvuru sürecinin zamanlamasını doğru bir şekilde vermektedir. Ancak, bir öğrencinin başvuruyu yapabilmesi için gereken temel şartlar (not ortalaması, disiplin durumu vb.) ve başvurunun yapıldığı platforma doğrudan erişim gibi kritik bilgiler eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nNot ortalamasına göre kurumlar arası ile kurum içi yatay geçiş başvuruları 09-21 Temmuz 2026 tarihleri arasında online olarak yapılacaktır [Kaynak 5]. Merkezi yerleştirme puanına göre yatay geçiş (Ek Madde 1/YKS Puanı) başvuruları ise 01-15 Ağustos 2026 tarihleri arasında online olarak yapılacaktır [Kaynak 5].\n\nDayanak: [Kaynak 5] 2026-2027 Eğitim-Öğretim Yılı Güz Dönemi Yatay Geçiş Başvuruları"
+    },
+    {
+      "id": "yatay_gecis_002",
+      "question": "Kurum içi yatay geçiş şartları nelerdir?",
+      "cevap_ozeti": "2b5eb4737bed21fc",
+      "iddialar": [
+        {
+          "iddia": "Kurum içi yatay geçişler önlisans programlarında ilk ve son yarıyılda, lisans programlarında ise ilk iki ile son iki yarıyılda yapılamaz.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Önlisans ve Lisans)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrenciler aynı birimin yalnızca bir diploma programına başvurabilir; ancak örgün öğretim öğrencileri varsa ikinci öğretim programına da başvurabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Geçişler yalnızca aynı düzeydeki eşdeğer diploma programları arasında gerçekleştirilir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru için kayıtlı olunan programda bitirilen dönemlerin genel not ortalamasının 100 üzerinden en az 60 veya 4 üzerinden en az 2.00 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Gerekli not ortalaması sağlandığı takdirde başarısız ders bulunması geçişe engel değildir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Not ortalaması şartını sağlayamayan adaylar merkezi yerleştirme puanları geçiş yapmak istedikleri programın taban puanına eşit veya yüksekse başvuru yapabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Yatay geçiş başvurularının hangi tarihler arasında yapılacağına dair akademik takvim bilgisi (örn: Ocak veya Temmuz ayları) ve değerlendirme sürecinin nasıl işlediği hakkında bilgi verilmemiştir.",
+      "alinti": "Kurum içi yatay geçiş koşulları MADDE 6 - (1) Önlisans diploma programlarının ilk yarıyılı ile son yarıyılına, lisans diploma programlarının ilk iki yarıyılı ile son iki yarıyılına yatay geçiş yapılamaz.",
+      "neden": "Cevap, kurum içi yatay geçişin temel şartlarını (yasaklı dönemler, not ortalaması, puan eşitliği vb.) Kanıt 1'deki Madde 6'ya dayanarak doğru ve eksiksiz bir şekilde aktarmaktadır. Başvuru tarihleri gibi prosedürel detaylar sorunun 'şartları nelerdir' genel ifadesi için zorunlu değildir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nKurum içi yatay geçişler önlisans programlarında ilk ve son yarıyılda, lisans programlarında ise ilk iki ile son iki yarıyılda yapılamaz [Kaynak 1]. Öğrenciler aynı birimin yalnızca bir diploma programına başvurabilir; ancak örgün öğretim öğrencileri varsa ikinci öğretim programına da başvurabilir ve bu geçişler yalnızca aynı düzeydeki eşdeğer diploma programları arasında gerçekleştirilir [Kaynak 1]. Başvuru için kayıtlı olunan programda bitirilen dönemlerin genel not ortalamasının 100 üzerinden en az 60 veya 4 üzerinden en az 2.00 olması gerekir ve gerekli not ortalaması sağlandığı takdirde başarısız ders bulunması geçişe engel değildir [Kaynak 1]. Not ortalaması şartını sağlayamayan adaylar ise merkezi yerleştirme puanları geçiş yapmak istedikleri programın taban puanına eşit veya yüksekse başvuru yapabilir [Kaynak 1]. Ayrıca ikinci öğretim diploma programına geçiş yapan öğrenciler ikinci öğretim ücreti öderler [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Kurum İçi ve Kurumlar Arası Yatay Geçiş Esaslarına İlişkin Yönerge"
+    },
+    {
+      "id": "yatay_gecis_003",
+      "question": "Yatay geçiş için gerekli belgeler nelerdir?",
+      "cevap_ozeti": "b62ce57c9ae9d05a",
+      "iddialar": [
+        {
+          "iddia": "Nüfus cüzdanı veya pasaport fotokopisi istenmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Kurumlar arası ve yurt dışı yatay geçiş başvuruları yapan tüm adaylar.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "ÖSYM YKS sınav sonuç belgesi ve yerleştirme sonucu belgesi istenmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Kurumlar arası ve yurt dışı yatay geçiş başvuruları yapan tüm adaylar.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Disiplin cezası almadığına dair belge istenmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Kurumlar arası ve yurt dışı yatay geçiş başvuruları yapan tüm adaylar.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İkinci öğretimden birinci öğretime geçecekler için sınıfın ilk yüzde onuna girildiğine dair belge istenmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "İkinci öğretimden birinci öğretime geçmek için başvuran adaylar.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yabancı öğrenciler için Türkçe Dil Yeterlilik Belgesi istenmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Yabancı Öğrenciler.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Kayıtlı olunan üniversiteden alınacak yatay geçişine engel bir durum olmadığını gösteren belge kesin kayıtta istenmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Merkezi yerleştirme puanı ile yatay geçiş başvurusu yapanlar (ve genel olarak kurumlar arası geçişler).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Cevap, belgelerin 'kesin kayıt' aşamasında istenebileceğini belirtse de, yatay geçiş başvurusu sürecinin genel adımlarını (başvuru takvimi, kontenjan durumu, değerlendirme kriterleri) veya Bilgisayar Mühendisliği bölümüne özel bir durum olup olmadığını açıklamamaktadır. Ancak soru sadece 'belgeler' üzerine olduğu için bu eksiklik kritik değildir.",
+      "alinti": "Nüfus cüzdanı fotokopisi/Pasaport Fotokopisi ... ÖSYM YKS Sınav Sonuç Belgesi ... Disiplin cezası almadığına dair belge",
+      "neden": "Cevap, kurumlar arası yatay geçiş için gereken belgeleri kaynaklarda listelenenler doğrultusunda vermiştir. Ancak 'Yabancı Öğrenciler' maddesi, soran öğrenci (Bilgisayar Mühendisliği lisans öğrencisi) için geçerli olmayıp genel bir listede yer aldığından bu iddia bağlamda yanlıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nYatay geçiş başvurularında nüfus cüzdanı veya pasaport fotokopisi, ÖSYM YKS sınav ve yerleştirme sonuç belgeleri, disiplin cezası almadığına dair belge istenmektedir [Kaynak 2]. Ayrıca ikinci öğretimden birinci öğretime geçecekler için ilk yüzde ona girildiğini gösteren belge, yabancı öğrenciler için Türkçe dil yeterlilik belgesi, zorunlu hazırlığı bulunan programlar için hazırlık sınıfı başarı veya muafiyet belgesi gerekmektedir [Kaynak 2]. Kayıtlı olunan üniversiteden alınacak yatay geçişine engel bir durum olmadığını gösteren belge ise kesin kayıtta istenmektedir [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] KURUMLAR ARASI VE YURT DIŞI"
+    },
+    {
+      "id": "harc_ucret_001",
+      "question": "Harç ne zaman yatırılır?",
+      "cevap_ozeti": "db6d273a6c7ff653",
+      "iddialar": [
+        {
+          "iddia": "Ödemeler ders kaydı esnasında yapılır.",
+          "kaynak": 10,
+          "kimin_icin": "Birinci öğretim öğrencileri (ders kaydı yaptıracak olanlar).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ödemeler Türkiye Halk Bankasının bütün şubelerinden yapılır.",
+          "kaynak": 10,
+          "kimin_icin": "Birinci öğretim öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ödeme sırasında öğrenci numarası beyan edilir.",
+          "kaynak": 10,
+          "kimin_icin": "Birinci öğretim öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ders kaydı yaptıracak öğrenciler katkı payı/öğrenim ücreti ödemelerini Türkiye Halk Bankasının bütün şubelerinden Öğrenci Numaralarını beyan ederek yapabileceklerdir.",
+      "neden": "Cevap, soruyu soran Bilgisayar Mühendisliği lisans öğrencisi (sıradan birinci öğretim) için gerekli olan ödeme yeri ve yöntemi konusunda Kanıt 10'daki bilgiyle tam olarak örtüşmektedir ve önemli bir eksiklik taşımamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDers kaydı yaptıracak birinci öğretim öğrencilerimiz katkı payı ve öğrenim ücreti ödemelerini ders kaydı esnasında Türkiye Halk Bankasının bütün şubelerinden öğrenci numaralarını beyan ederek yapabilmektedir [Kaynak 10].\n\nDayanak: [Kaynak 10] 2026-2027 Eğitim-Öğretim Yılı Harç Ücretleri"
+    },
+    {
+      "id": "harc_ucret_002",
+      "question": "Öğrenim ücreti ne kadar?",
+      "cevap_ozeti": "17b28f6f724168f5",
+      "iddialar": [
+        {
+          "iddia": "Bilgisayar Mühendisliği için 2026-2027 eğitim-öğretim yılı Mühendislik Fakültesi I. öğretim öğrenim ücreti yarıyıl başına 1.438,00 TL'dir.",
+          "kaynak": 4,
+          "kimin_icin": "Mühendislik Fakültesi I. Öğretim öğrencileri (2026-2027 yılı).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bilgisayar Mühendisliği için 2026-2027 eğitim-öğretim yılı Mühendislik Fakültesi II. öğretim öğrenim ücreti yarıyıl başına 5.674,00 TL'dir.",
+          "kaynak": 4,
+          "kimin_icin": "Mühendislik Fakültesi II. Öğretim öğrencileri (2026-2027 yılı).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "EĞİTİM BİRİMLERİ: MÜHENDİSLİK FAKÜLTESİ | I.ÖĞRETİM ÖĞRENİM ÜCRETİ YARIYIL: 1438,00 | II.ÖĞRETİM ÖĞRENİM ÜCRETİ YARIYIL: 5674,00",
+      "neden": "Cevap, Bilgisayar Mühendisliği bölümünün bağlı olduğu Mühendislik Fakültesi için belirlenen resmi harç ücretlerini kaynak göstererek doğru ve eksiksiz bir şekilde sunmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği için 2026-2027 eğitim-öğretim yılı Mühendislik Fakültesi I. öğretim öğrenim ücreti yarıyıl başına 1.438,00 TL, II. öğretim öğrenim ücreti yarıyıl başına ise 5.674,00 TL olarak belirlenmiştir [Kaynak 4].\n\nDayanak: [Kaynak 4] 2026-2027 Eğitim-Öğretim Yılı Harç Ücretleri"
+    },
+    {
+      "id": "harc_ucret_003",
+      "question": "Harç yatırmadan ders kaydı yapılır mı?",
+      "cevap_ozeti": "73d855602e6ba664",
+      "iddialar": [
+        {
+          "iddia": "Harç ücreti ödenmeden ders kaydı yapılmamaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Ders kayıt işlemleri sırasında harç yatırımı yapması gereken tüm öğrenciler (genel kural).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrencilerin akademik takvimde belirtilen süre içinde kayıt yenilemesi zorunludur.",
+          "kaynak": 6,
+          "kimin_icin": "D.Ü. Lisans öğrencileri (Kayıt yenileme ve ders kaydı işlemleri kapsamında).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Harç ücreti ödenmeden ders kaydı yapılmamaktadır.",
+      "neden": "Cevap, sorulan soruya doğrudan ve kanıtlarla desteklenen net bir yanıt vermektedir. Lisans öğrencisi için harç ödemesinin kayıt şartı olduğu açıkça belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHarç ücreti ödenmeden ders kaydı yapılmamaktadır [Kaynak 1]. Ayrıca öğrencilerin, akademik takvimde belirtilen süre içinde kayıt yenilemesi zorunludur [Kaynak 6].\n\nDayanak: [Kaynak 1] Ders kayıtları esnasında sıkça sorulan sorular ve cevapları; [Kaynak 6] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "burs_001",
+      "question": "Burs başvurusu nasıl yapılır?",
+      "cevap_ozeti": "5756be82d97eca1a",
+      "iddialar": [
+        {
+          "iddia": "Türkiye Bursları Başarı Burs Programı başvuruları 6-27 Kasım 2026 tarihleri arasında alınmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Ülkemizde kendi imkânlarıyla yükseköğrenim gören uluslararası öğrenciler.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Başvurular Türkiye Bursları Bilgi Sistemi üzerinden çevrim içi olarak alınmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Ülkemizde kendi imkânlarıyla yükseköğrenim gören uluslararası öğrenciler.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Başvuru koşulları ve detayları ilgili internet bağlantısı üzerinden belirtilmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Ülkemizde kendi imkânlarıyla yükseköğrenim gören uluslararası öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Kanıt kaynakları bu bursun 'uluslararası öğrenciler' için olduğunu açıkça belirtmektedir. Soran öğrenci 'sıradan bir öğrenci' (Türk vatandaşı) olarak tanımlandığı için bu bursu alamaz. Cevapta bu kısıtlama belirtilmemiş, öğrenciyi yanlış yönlendirmektedir.",
+      "alinti": "Türkiye'de kendi imkânlarıyla yükseköğrenim gören uluslararası öğrencilerin akademik başarılarını ödüllendirmeyi ve eğitim yolculuklarını desteklemeyi amaçlayan",
+      "neden": "Cevap, soran öğrencinin (sıradan lisans öğrencisi) başvuramayacağı bir burs programını (uluslararası öğrenciler için olan Türkiye Bursları Başarı Bursu) önermektedir. Kanıtlar bu bursun yalnızca yurt dışında eğitim görmüş uluslararası öğrencilere yönelik olduğunu açıkça belirtir; bu nedenle cevap yanlıştır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nTürkiye Bursları Başarı Burs Programı başvuruları 6-27 Kasım 2026 tarihleri arasında Türkiye Bursları Bilgi Sistemi (https://tbbs.turkiyeburslari.gov.tr/) üzerinden çevrim içi olarak alınmaktadır [Kaynak 1]. Başvuru koşulları, detayları ve başvuru işlemleri ilgili internet bağlantısı üzerinden gerçekleştirilmektedir [Kaynak 2].\n\nDayanak: [Kaynak 1] Burs programının başvuru koşulları, detayları ve başvuru işlemleri için; [Kaynak 2] Türkiye Bursları Başarı Burs Programı"
+    },
+    {
+      "id": "burs_002",
+      "question": "Burs almak için hangi şartlar gerekiyor?",
+      "cevap_ozeti": "7abf6e1d457f516e",
+      "iddialar": [
+        {
+          "iddia": "Başvuru için yabancı ülke vatandaşı olmak, TC vatandaşlığı veya Mavi Kart'a sahip olmamak ve başvuru sırasında Türkiye'de bulunmak gerekir.",
+          "kaynak": 12,
+          "kimin_icin": "Türkiye Bursları Başarı Burs Programı'na başvuracak uluslararası öğrenciler (Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı programı).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "İlköğretim ve ortaöğrenimini Türkiye dışında tamamlamış olmak şarttır.",
+          "kaynak": 12,
+          "kimin_icin": "Türkiye Bursları Başarı Burs Programı'na başvuracak uluslararası öğrenciler.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Lisans için asgari GNO 3,25/4,00, yüksek lisans için 3,50/4,00, doktora için 3,50/4,00 olmalıdır.",
+          "kaynak": 12,
+          "kimin_icin": "Türkiye Bursları Başarı Burs Programı'na başvuracak öğrenciler.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Lisans öğrencilerinin en az 60 AKTS değerindeki dersleri başarıyla tamamlamış olması gerekir.",
+          "kaynak": 12,
+          "kimin_icin": "Türkiye Bursları Başarı Burs Programı'na başvuracak lisans öğrencileri.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Başka bir kurumdan burs almıyor olmak gerekir.",
+          "kaynak": 3,
+          "kimin_icin": "Türkiye Bursları kapsamında başvuran öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yabancı bir ülkenin vatandaşı olmak; Türkiye Cumhuriyeti vatandaşlığına veya Mavi Kart'a sahip olmamak",
+      "neden": "Cevap, soruyu soran yerli lisans öğrencisi için geçerli olmayan 'uluslararası öğrenci' burs programının şartlarını vermiştir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nTürkiye Bursları Başarı Burs Programı'na başvurmak için yabancı bir ülke vatandaşı olmak, Türkiye Cumhuriyeti vatandaşlığına veya Mavi Kart'a sahip olmamak ve başvuru sırasında Türkiye'de bulunmak gerekmektedir [Kaynak 12]. Değişim programı kapsamında öğrenim gören öğrenci olmamak, ilköğretim ve ortaöğrenimini Türkiye dışında tamamlamış olmak ve Türkiye'deki bir yükseköğretim kurumunda lisans, yüksek lisans veya doktora programına kayıtlı olmak şarttır [Kaynak 12]. Bilimsel hazırlık dönemi hariç, ilgili öğrenim düzeyinde en az bir akademik yılı (iki yarıyıl) tamamlamış olmak, yüksek lisans ve doktora öğrencilerinin ise bilimsel hazırlık hariç en az iki yarıyıl öğrenim görmüş veya bu süre içinde ders yükünü başarıyla tamamlamış olması gerekmektedir [Kaynak 3, Kaynak 12]. Adayların lisans için 3,25/4,00, yüksek lisans için 3,50/4,00, doktora için 3,50/4,00, tıp, diş hekimliği ve eczacılık lisans programları için ise 3,00/4,00 asgari genel not ortalamasına sahip olması ve lisans öğrencilerinin en az 60 AKTS değerindeki dersleri başarıyla tamamlamış olması zorunludur [Kaynak 12]. Ayrıca Türkiye Bursları kapsamındaki diğer burs programlarından geçmişte yararlanmamış ve halen yararlanmıyor olmak ile herhangi bir kurum veya kuruluş tarafından verilen bir burstan hâlihazırda yararlanmıyor olmak şartları aranmaktadır [Kaynak 3].\n\nDayanak: [Kaynak 3] Burs programının başvuru koşulları, detayları ve başvuru işlemleri için"
+    },
+    {
+      "id": "burs_003",
+      "question": "Burs hangi durumlarda kesilir?",
+      "cevap_ozeti": "e8e0b034711587c4",
+      "iddialar": [
+        {
+          "iddia": "Öğrenciliğin sona ermesi durumunda yemek bursu sona erer.",
+          "kaynak": 1,
+          "kimin_icin": "Yemek bursu alan tüm öğrenciler (Düzce Üniversitesi Yemek Bursu Yönergesi Madde 10)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yemek bursu aldığı süre içinde uyarı cezası hariç disiplin cezası alan öğrencilerin bursu kesilir.",
+          "kaynak": 1,
+          "kimin_icin": "Yemek bursu alan tüm öğrenciler (Düzce Üniversitesi Yemek Bursu Yönergesi Madde 10)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciliğinin sona ermesi durumunda yemek bursu da sona erer. Yemek bursu aldığı süre içinde disiplin cezası alan (uyarı cezası hariç) öğrencilerin bursu kesilir.",
+      "neden": "Cevap, sorulan 'bursun hangi durumlarda kesildiği' sorusuna Kanıt 1'deki ilgili maddeleri doğru ve eksiksiz şekilde aktararak yanıt vermiştir. Soran öğrenci lisans öğrencisi olduğu için yemek bursu yönergesi kapsamındadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nÖğrenciliğin sona ermesi durumunda yemek bursu sona ermektedir [Kaynak 1]. Ayrıca, yemek bursu aldığı süre içinde uyarı cezası hariç disiplin cezası alan öğrencilerin bursu kesilmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi Yemek Bursu Yönergesi"
+    },
+    {
+      "id": "ogrenci_belgesi_transkript_001",
+      "question": "Öğrenci belgesi nasıl alınır?",
+      "cevap_ozeti": "e91f1cf58f1323ff",
+      "iddialar": [
+        {
+          "iddia": "Öğrenci belgesi öncelikle e-Devlet Kapısı üzerinden temin edilebilir.",
+          "kaynak": 2,
+          "kimin_icin": "Tüm öğrenciler (Belge ihtiyaçlarını karşılamak isteyenler). Kaynak başlığı 'Fakültemiz Öğrenci İşleri İletişim Bilgileri' ve genel duyuru niteliğindedir.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "e-Devlet üzerinden alınamayan veya ıslak imzalı istenen belgeler Fakülte Öğrenci İşleri Bürosundan alınabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Tüm öğrenciler. Kaynak 'Öğrenci Belgesi... vb. belgeleri öncelikle e-Devlet... temin ediniz' diyerek genel bir prosedür tanımlar.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Uzakta olan öğrenciler, onaylı belge taleplerini form doldurarak imzalı şekilde ogrenciisleri.ef@duzce.edu.tr adresine iletebilir.",
+          "kaynak": 2,
+          "kimin_icin": "İl dışındaki veya uzakta olan öğrenciler. Kaynak 'Il disinda iseniz... e-posta yoluyla iletiniz' ve 'Uzakta olmaniz halinde... ogrenciisleri.ef@duzce.edu.tr e-posta adresine iletebilirsiniz' ifadelerini içerir.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Belge ihtiyaclarinizi oncelikle e-Devlet Kapisi uzerinden karsilayiniz. Onayli belge taleplerinizi Ogrenci Isleri Burosundan temin ediniz.",
+      "neden": "Cevap, öğrenci belgesi alma sürecini (e-Devlet önceliği ve Fakülte Öğrenci İşleri alternatifini) Kanıt 2'deki talimatlarla birebir uyumlu şekilde vermiştir. Başka bir kanıttan çelişen veya eksik bilgi içeren bir durum yoktur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖğrenci belgenizi öncelikle e-Devlet Kapısı üzerinden temin edebilirsiniz [Kaynak 2]. e-Devlet üzerinden temin edemediğiniz veya ıslak imzalı almak istediğiniz durumlarda taleplerinizi Fakülte Öğrenci İşleri Bürosundan alabilirsiniz [Kaynak 2]. Uzakta olmanız durumunda ise onayli belge taleplerinizi form doldurarak imzalı şekilde ogrenciisleri.ef@duzce.edu.tr adresine iletebilirsiniz [Kaynak 2].\n\nDayanak: [Kaynak 2] Öğrenci İşleri İletişim ve Belge İşlemleri"
+    },
+    {
+      "id": "ogrenci_belgesi_transkript_002",
+      "question": "Transkript nereden alınır?",
+      "cevap_ozeti": "5cfec2651bca8809",
+      "iddialar": [
+        {
+          "iddia": "Öğrenci sosyal transkript belgesini STS üzerinden görebilir ve basılı kopyasını edinebilir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi'nde kayıtlı tüm öğrenciler (Sosyal Transkript Yönergesi Madde 10)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bilgisayar Mühendisliği için akademik transkript belgesinin nereden alınacağına dair kanıtlarda bilgi bulunmuyor.",
+          "kaynak": 0,
+          "kimin_icin": "N/A",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Akademik transkriptin Öğrenci İşleri Daire Başkanlığı'ndan veya ilgili fakülte/lise müdürlüğünden alındığı bilgisi kanıtlarda yer almaktadır (örneğin Kaynak 4 ve 5'te 'Öğrenci İşleri Daire Başkanlığı tarafından hazırlanarak sunulur' ifadesi geçmektedir). Cevap, akademik transkript için bilgi olmadığını söyleyerek bu açık bilgiyi görmezden gelmiştir.",
+      "alinti": "Gelen öğrencilerin notlarının Öğrenci İşleri Daire Başkanlığı’na teslim edilmesini takiben, öğrencilerin transkriptleri Öğrenci İşleri Daire Başkanlığı tarafından hazırlanarak öğrenci ve Erasmus+ Ofisi’ne sunulur.",
+      "neden": "Cevap, akademik transkript için 'bilgi bulunmuyor' diyerek yanlıştır; kanıtlar (Kaynak 4, 5) akademik transkriptin Öğrenci İşleri tarafından hazırlandığını açıkça belirtmektedir. Ayrıca soru genel bir akademik transkript sorduğu halde sadece sosyal transkript sürecine odaklanıp eksik bilgi vermiştir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖğrenci sosyal transkript belgesini STS üzerinden görebilir ve basılı kopyasını edinebilir [Kaynak 2]. Bilgisayar Mühendisliği için akademik transkript belgesinin nereden alınacağına dair kanıtlarda bilgi bulunmuyor.\n\nDayanak: [Kaynak 2] Düzce Üniversitesi Sosyal Transkript Yönergesi"
+    },
+    {
+      "id": "disiplin_islemleri_001",
+      "question": "Disiplin cezası türleri nelerdir?",
+      "cevap_ozeti": "36b7bb087f2768f2",
+      "iddialar": [
+        {
+          "iddia": "Disiplin cezası türleri kınama, yükseköğretim kurumundan bir haftadan bir aya kadar uzaklaştırma, yükseköğretim kurumundan bir yarıyıl için uzaklaştırma, yükseköğretim kurumundan iki yarıyıl için uzaklaştırma ve yükseköğretim kurumundan çıkarma cezalarıdır.",
+          "kaynak": 13,
+          "kimin_icin": "2547 Sayılı Yükseköğretim Kanunu kapsamında öğrencilerin disiplin işleri (Madde 54/1-a).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "a) Kınama b) Yükseköğretim kurumundan bir haftadan bir aya kadar uzaklaştırma c) Yükseköğretim kurumundan bir yarıyıl için uzaklaştırma ç) Yükseköğretim kurumundan iki yarıyıl için uzaklaştırma d) Yükseköğretim kurumundan çıkarma",
+      "neden": "Cevap, sorulan disiplin cezası türlerini Kanıt 13'teki madde 54/1-a bendinde açıkça sayılan beş türle birebir eşleşerek doğru ve eksiksiz bir şekilde listelemiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÜniversitemizde uygulanan disiplin cezası türleri kınama, yükseköğretim kurumundan bir haftadan bir aya kadar uzaklaştırma, yükseköğretim kurumundan bir yarıyıl için uzaklaştırma, yükseköğretim kurumundan iki yarıyıl için uzaklaştırma ve yükseköğretim kurumundan çıkarma cezalarıdır [Kaynak 13].\n\nDayanak: [Kaynak 13] 2547 Sayılı Yükseköğretim Kanunun 54.maddesi (Yürürlükte Bulunan Öğrencilerin Disiplin İşleri Hükümleri)"
+    },
+    {
+      "id": "disiplin_islemleri_002",
+      "question": "Disiplin süreci nasıl işler?",
+      "cevap_ozeti": "96cf53aae819c7f6",
+      "iddialar": [
+        {
+          "iddia": "Disiplin soruşturmasına olayın öğrenilmesiyle derhal başlanır.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (2547 sayılı Kanun kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Soruşturma en geç otuz gün içinde sonuçlandırılır.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (2547 sayılı Kanun kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Soruşturmacı gerekçeli ek süre talep edebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (2547 sayılı Kanun kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Disiplin amiri her defasında otuz günü geçmemek üzere altmış güne kadar ek süre verebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (2547 sayılı Kanun kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Toplu işlenen suçlarda ek süre doksan güne kadar verilebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (2547 sayılı Kanun kapsamında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Soruşturma raporunun hazırlanması, savunma alınması, karar verme yetkisi olan makamlar (dekan/rektör/disiplin kurulu), ceza süreleri ve itiraz/yargı yolu gibi süreç detayları eksiktir.",
+      "alinti": "Disiplin soruşturmasına, disipline konu olay öğrenilince derhal başlanılır ve soruşturma en geç otuz gün içinde sonuçlandırılır.",
+      "neden": "Cevap sadece soruşturma süresini vermiş olup, sürecin tamamını (savunma, karar, itiraz vb.) kapsamadığı için eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDisiplin soruşturmasına disipline konu olay öğrenilince derhal başlanılır ve soruşturma en geç otuz gün içinde sonuçlandırılır [Kaynak 1]. Soruşturmanın bu süre içinde tamamlanamaması halinde soruşturmacı gerekçeli ek süre talebinde bulunabilir [Kaynak 1]. Disiplin amiri gerekçeyi ve zamanaşımı sürelerini dikkate alarak her defasında otuz günü geçmemek üzere altmış güne kadar, toplu işlenen suçlarda ise doksan güne kadar ek süre verebilir [Kaynak 1].\n\nDayanak: [Kaynak 1] Disiplin Suç ve Cezaları"
+    },
+    {
+      "id": "disiplin_islemleri_003",
+      "question": "Disiplin kararına itiraz edilebilir mi?",
+      "cevap_ozeti": "a714c05f3b098ea0",
+      "iddialar": [
+        {
+          "iddia": "Disiplin cezalarına karşı itiraz süresi 15 gündür.",
+          "kaynak": 1,
+          "kimin_icin": "Disiplin amirleri ve kurulları tarafından ceza verilen öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtiraz yetkili mercii Üniversite Yönetim Kurulu'dur.",
+          "kaynak": 2,
+          "kimin_icin": "Disiplin amirleri ve kurulları tarafından ceza verilen öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Disiplin cezalarına karşı on beş gün içinde üniversite yönetim kuruluna itiraz edilebilir.",
+      "neden": "Cevap, kanıtlarda açıkça belirtilen itiraz süresini ve yetkili mercii doğru vermektedir ve öğrencinin sorusunu tam olarak yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, disiplin amirleri ve kurullarınca verilen disiplin cezalarına karşı 15 gün içinde üniversite yönetim kuruluna itiraz edilebilir [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] 2547 Sayılı Yükseköğretim Kanunun 54.maddesi (Yürürlükte Bulunan Öğrencilerin Disiplin İşleri Hükümleri); [Kaynak 2] Disiplin Suç ve Cezaları"
+    },
+    {
+      "id": "akademik_takvim_duyurular_001",
+      "question": "Akademik takvim nerede yayınlanır?",
+      "cevap_ozeti": "b8b579f4a6a5eb3a",
+      "iddialar": [
+        {
+          "iddia": "Akademik takvim, Öğrenci İşleri biriminin internet sitesinde yayınlanmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Genel Akademik Takvim)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Akademik Takvim ... https://ogrenciisleri.duzce.edu.tr/sayfa/2bd9/akademik-takvim",
+      "neden": "Cevap, kanıtlarda belirtilen resmi web sitesi adresini ve yayıncı birimi doğru şekilde vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nAkademik takvim, Öğrenci İşleri biriminin internet sitesinde yayınlanmaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] Akademik Takvim"
+    },
+    {
+      "id": "akademik_takvim_duyurular_003",
+      "question": "Dersler ne zaman başlıyor?",
+      "cevap_ozeti": "c9d68186fb6535db",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı güz yarıyılı dersleri 21.09.2026 tarihinde başlamaktadır.",
+          "kaynak": 3,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Güz Yarıyılı kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bahar yarıyılı dersleri 8.02.2027 tarihinde başlamaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Bahar Yarıyılı kapsamında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "GÜZ YARIYILI (21 Eylül 2026 - 02 Ocak 2027) | Başlangıç: 21.09.2026 | Açıklama: GÜZ YARIYILI DERSLERİN BAŞLAMASI",
+      "neden": "Cevap, hem güz hem de bahar yarıyılı için akademik takvimdeki resmi başlangıç tarihlerini doğru ve açık bir şekilde vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\n2026-2027 eğitim-öğretim yılı güz yarıyılı dersleri 21.09.2026 tarihinde başlamaktadır [Kaynak 3]. Bahar yarıyılı dersleri ise 8.02.2027 tarihinde başlamaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "yaz_okulu_001",
+      "question": "Yaz okuluna nasıl başvurulur?",
+      "cevap_ozeti": "d0a5b9e98e3bcb21",
+      "iddialar": [
+        {
+          "iddia": "Yaz okulu kayıt işlemleri, gerekli ücretin ödenmesi koşuluyla ilgili fakülte, yüksekokul ve meslek yüksekokulları tarafından yapılmaktadır.",
+          "kaynak": 5,
+          "kimin_icin": "Yaz okulunda ders alacak tüm öğrenciler (Madde 7 - Kayıt işlemleri)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvurular ÖBS (Öğrenci Bilgi Sistemi) üzerinden gerçekleştirilmekte olup, ilgili akademik takvimde belirtilen tarihlerde aktif olmaktadır.",
+          "kaynak": 11,
+          "kimin_icin": "Düzce Üniversitesi Öğrencisi (Bilgisayar Mühendisliği - Yaz Okulu sayfası)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yaz okuluna akademik takvimde ilan edilen süreler içinde kayıt yaptırmak şarttır.",
+      "neden": "Cevap, başvurunun ÖBS üzerinden yapıldığını ve ücretin ödenmesi gerektiğini belirtmektedir; bu bilgiler kanıtlarda (Kaynak 5 ve 11) doğrulanmıştır ve soruyu doğrudan yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz okulu kayıt işlemleri, gerekli ücretin ödenmesi koşuluyla ilgili fakülte, yüksekokul ve meslek yüksekokulları tarafından yapılmaktadır [Kaynak 5]. Başvurular ÖBS (Öğrenci Bilgi Sistemi) üzerinden gerçekleştirilmekte olup, ilgili akademik takvimde belirtilen tarihlerde aktif olmaktadır [Kaynak 11].\n\nDayanak: [Kaynak 5] D.Ü. Yaz Okulu Yönergesi; [Kaynak 11] Bilgisayar Mühendisliği - Yaz Okulu"
+    },
+    {
+      "id": "yaz_okulu_002",
+      "question": "Yaz okulunda en fazla kaç ders alınabilir?",
+      "cevap_ozeti": "f5cd4ea1323482aa",
+      "iddialar": [
+        {
+          "iddia": "Yaz okulunda toplam 24 AKTS kredisini aşmamak üzere ders alınabilir.",
+          "kaynak": 16,
+          "kimin_icin": "Üniversitemizin bünyesinde yürütülen ön lisans ve lisans programlarına kayıtlı olan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Not ortalaması 2,25 ve üzerinde olan öğrenciler en çok 24 AKTS'lik ders alabilir.",
+          "kaynak": 3,
+          "kimin_icin": "Not ortalaması 2,25 ve üzerinde olan öğrenciler (Bilgisayar Mühendisliği Bölümü özelinde belirtilmiş).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Kanıt 3'te belirtildiği üzere, not ortalaması 2,25'in altında olan veya 4. yarıyılını tamamlamış öğrencilerin sadece bulundukları dönem ve öncesi dersleri alabileceği belirtilmiştir. Soran öğrenci lisans öğrencisi olduğu için bu kısıtlama (sadece mevcut/önceki dönem dersleri) önemli bir istisna olup, genel '24 AKTS' kuralıyla karıştırılmaması gerekir.",
+      "alinti": "Not ortalaması 2,25 ve üzerinde olan öğrenciler öncelikle bulunduğu dönem ve daha önceki dönem dersleri olmak üzere en çok 24 AKTS’lik ders yaz öğretiminde alabilirler. 2,25 not ortalamasının altındaki öğrenciler veya 4. Yarıyılını tamamlamış öğrenciler sadece bulundukları dönem ve öncesi dersleri yaz okulunda alabilirler.",
+      "neden": "Cevap genel kuralı (24 AKTS) doğru vermiş ancak lisans öğrencileri için kritik olan '4. sınıf öğrencilerinin sadece mevcut/önceki dönem derslerini alabileceği' kısıtlamasını belirtmemiştir, bu da öğrencinin hangi dersleri seçebileceği konusunda yanıltıcı olabilir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz okulunda öğrencilerin toplam 24 AKTS kredisini aşmamak üzere ders alabilmesi mümkündür [Kaynak 16]. Not ortalaması 2,25 ve üzerinde olan öğrenciler ise öncelikle bulunduğu dönem ve daha önceki dönem dersleri olmak üzere en çok 24 AKTS'lik ders alabilmektedir [Kaynak 3].\n\nDayanak: [Kaynak 3] Bilgisayar Mühendisliği - Yaz Okulu; [Kaynak 16] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "yaz_okulu_003",
+      "question": "Yaz okulu ücreti nasıl hesaplanır?",
+      "cevap_ozeti": "220ed2119af8442e",
+      "iddialar": [
+        {
+          "iddia": "Yaz okulunda her ders için alınacak ücret, dersin teorik ve uygulama saatleri toplamının belirlenen saat başı ücretle çarpılması suretiyle hesaplanır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi yaz okulu programına kayıt yaptıran tüm öğrenciler (Madde 14-1)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yaz okulunda her birimde derslerin saat başı ücreti, Yükseköğretim Kurulu tarafından yayımlanan esas ve usuller dahilinde Üniversite Yönetim Kurulu'nca belirlenir ve ilan edilir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi yaz okulu programına kayıt yaptıran tüm öğrenciler (Madde 14-2)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yaz okulunda her ders için öğrencilerden alınacak ücret; dersin teorik + uygulama saatleri toplamının belirlenen saat başı ücretle çarpımından bulunur.",
+      "neden": "Cevap, sorulan yaz okulu ücreti hesaplama yöntemini Kanıt 2'deki yönerge maddesine dayanarak doğru ve eksiksiz bir şekilde açıklamaktadır. Başka bir öğrenci grubuna veya özel duruma özgü bir kısıtlama içermediği için iddialar geçerlidir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz okulunda her ders için alınacak ücret, dersin teorik ve uygulama saatleri toplamının belirlenen saat başı ücretle çarpılması suretiyle hesaplanır [Kaynak 2]. Yaz okulunda her birimde derslerin saat başı ücreti, Yükseköğretim Kurulu tarafından yayımlanan esas ve usuller dahilinde Üniversite Yönetim Kurulu'nca belirlenir ve ilan edilir [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "muafiyet_intibak_001",
+      "question": "Muafiyet başvurusu nasıl yapılır?",
+      "cevap_ozeti": "ff1a859c6cd53f78",
+      "iddialar": [
+        {
+          "iddia": "Başvurular, öğrencinin kayıtlı olduğu programın bağlı olduğu bölüm başkanlığına yazılı olarak yapılabilir.",
+          "kaynak": 12,
+          "kimin_icin": "Ders muafiyeti başvurusu yapan tüm öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvurular şahsen, usulüne uygun resmi vekiller tarafından, posta yoluyla veya kurumsal e-posta ile yapılabilir.",
+          "kaynak": 7,
+          "kimin_icin": "Ders muafiyeti başvurusu yapan tüm öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru dilekçesine transkript, onaylı ders içerikleri ve onaylı not dönüşüm tablosu eklenmelidir.",
+          "kaynak": 12,
+          "kimin_icin": "Ders muafiyeti başvurusu yapan tüm öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "E-posta yoluyla yapılan başvurularda belgelerin elektronik imzalı olması gerekir.",
+          "kaynak": 7,
+          "kimin_icin": "Ders muafiyeti başvurusu yapan tüm öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Islak imzalı belgelerle e-posta yoluyla başvuru yapılamaz.",
+          "kaynak": 7,
+          "kimin_icin": "Ders muafiyeti başvurusu yapan tüm öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru süresi. Soran öğrenci 'sıradan bir öğrenci' olarak tanımlandığı için, ilk defa kayıt yaptıran öğrenciler için derslerin başlama tarihinden en geç iki hafta içinde başvurulması gerektiği (Kaynak 2 ve Kaynak 5) belirtilmelidir.",
+      "alinti": "Üniversiteye ilk defa kayıt yaptıran öğrenciler... derslerin başlama tarihinden en geç iki hafta içinde... başvurmak zorundadır.",
+      "neden": "Cevap başvuru yöntemlerini doğru vermiş ancak soran öğrencinin 'sıradan öğrenci' statüsüne göre kritik olan başvuru süresi eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nMuafiyet başvuruları, öğrencinin kayıtlı olduğu programın bağlı olduğu bölüm başkanlığına yazılı olarak şahsen, usulüne uygun resmi vekiller tarafindan, posta yoluyla veya öğrenciye Üniversite tarafından verilen e-posta adresinden birimin kurumsal e-posta hesabına gönderilerek yapılabilir [Kaynak 7] [Kaynak 12]. Başvuru dilekçesine daha önce kayıtlı veya mezun olunan kurumdan alınan transkript, onaylı ders içerikleri ve onaylı not dönüşüm tablosu eklenmelidir [Kaynak 12]. E-posta yoluyla yapılan başvurularda belgelerin elektronik imzalı olması gerekirken, ıslak imzalı belgelerle bu yolla başvuru yapılamamaktadır [Kaynak 7].\n\nDayanak: [Kaynak 12] D.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları"
+    },
+    {
+      "id": "muafiyet_intibak_002",
+      "question": "İntibak işlemleri neye göre yapılır?",
+      "cevap_ozeti": "ec1a85e8dc6c3ef2",
+      "iddialar": [
+        {
+          "iddia": "İntibak ettirileceği yarıyılın tespitinde, ders muafiyeti sonucunda denk kabul edilen dersler ile öğrencinin program müfredatına göre alması gereken yarıyıl ders kredisi göz önünde tutulur.",
+          "kaynak": 2,
+          "kimin_icin": "Ders muafiyeti ve intibak işlemlerine tabi olan tüm öğrenciler (ön lisans ve lisans).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İlgili komisyonlar, senatonun belirlediği esaslara göre öğrencinin hangi yarıyıla veya sınıfa intibak ettirileceğini tespit eder.",
+          "kaynak": 4,
+          "kimin_icin": "Yatay geçiş hakkı kazanan adaylar.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İntibak işlemi, öğrencinin ders muafiyeti sonrasında devam edeceği yıl ve yarıyılın belirlenmesi işlemini ifade eder.",
+          "kaynak": 17,
+          "kimin_icin": "Ders muafiyeti ve intibak esaslarına tabi olan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrencinin ders muafiyeti sonucunda denk kabul edilen dersler ile öğrencinin program müfredatına göre alması gereken yarıyıl ders kredisi göz önünde tutulur.",
+      "neden": "Cevap, intibak işleminin hangi kriterlere (denk dersler ve kredi miktarı) ve kim tarafından (komisyon/senato esasları) yapıldığına dair kanıtlarla desteklenmiş ve soruyu doğrudan yanıtlamıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nÖğrencinin intibak ettirileceği yarıyılın tespitinde, ders muafiyeti sonucunda denk kabul edilen dersler ile öğrencinin program müfredatına göre alması gereken yarıyıl ders kredisi göz önünde tutulur [Kaynak 2]. İlgili komisyonlar öğrencinin daha önceki dönemlerde aldığı dersler ile programın derslerini dikkate alarak, senatonun belirlediği esaslara göre öğrencinin hangi yarıyıla veya sınıfa intibak ettirileceğini tespit eder ve muaf tutulması gereken dersler ile ilave derslerden oluşan intibak programını belirler [Kaynak 4]. İntibak işlemi, öğrencinin ders muafiyeti sonrasında devam edeceği yıl ve yarıyılın belirlenmesi işlemini ifade eder [Kaynak 17].\n\nDayanak: [Kaynak 2] D.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları; [Kaynak 4] Yükseköğretim Önlisans/Lisans Yatay Geçiş Yönetmeliği"
+    },
+    {
+      "id": "muafiyet_intibak_003",
+      "question": "Muafiyet / intibak için hangi belgeler gerekir?",
+      "cevap_ozeti": "daf8a4ae0d13e6de",
+      "iddialar": [
+        {
+          "iddia": "Başvuru dilekçesi sunulmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Ders muafiyeti ve intibak işlemi yapan tüm öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Geçerli mazeret durumunda yazılı belgelendirme ve birim yönetim kurulu kabulü gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mazereti olan öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Dilekçe ekinde önceki kurumdan alınan not döküm belgesi (transkript), ders içeriklerini gösterir onaylı belge ve onaylı not dönüşüm tablosu eklenmelidir.",
+          "kaynak": 15,
+          "kimin_icin": "Üniversiteye ilk defa kayıt yaptıran öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Önceki kurumun not dönüşüm tablosu yoksa bu durum dilekçede belirtilmelidir.",
+          "kaynak": 3,
+          "kimin_icin": "Not dönüşüm tablosu bulunamayan öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Belgeler Türkçe dışında bir dildeyse noter onaylı yeminli tercüman tarafından Türkçeye tercüme ettirilmiş hali sunulmalıdır.",
+          "kaynak": 3,
+          "kimin_icin": "Türkçe dışı belge sunan öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Muafiyeti istenen dersler daha önce başka bir kurumda muafiyete tabi tutulmuşsa transkript, onaylı ders içerikleri ve onaylı not dönüşüm tablosu eklenmelidir.",
+          "kaynak": 3,
+          "kimin_icin": "Daha önce muafiyet almış olan öğrenciler (Madde 5 - Başvuru)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvurunun kime yapılacağı (Bölüm Başkanlığına yazılı olarak) ve başvuru süresi (Kayıt başlangıcından itibaren en geç iki hafta içinde) belirtilmemiştir. Ayrıca yatay/dikey geçiş öğrencileri için bu belgelerden farklı prosedürler geçerli olabilir.",
+      "alinti": "Öğrencinin başvuru dilekçesi ekinde sunacağı belgelerin/belgelerden herhangi birinin Türkçe dışında bir dilde düzenlenmesi ve/veya bu belge üzerinde yer alan ibarelerin Türkçe karşılığının bulunmadığı durumlarda, öğrencinin bu belgelerin/belgenin noter onaylı yeminli tercüman tarafından Türkçeye tercüme ettirilmiş halini de sunması gerekir.",
+      "neden": "Cevap gerekli belgeleri doğru listelemiştir ancak başvuru süresi ve yetkili birim gibi kritik prosedür detaylarını içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMuafiyet başvurusu için öğrencinin başvuru dilekçesi sunması gerekmektedir [Kaynak 1]. Ayrıca geçerli bir mazeret durumunda bunun yazılı olarak belgelendirilmesi ve birim yönetim kurulu tarafından kabul edilmesi şarttır [Kaynak 1]. Dilekçe ekinde, daha önce kayıtlı veya mezun olunan yükseköğretim kurumundan alınan not döküm belgesi (transkript), ders içeriklerini gösterir onaylı belge ve onaylı not dönüşüm tablosunun eklenmesi zorunludur [Kaynak 15]. Önceki kurumun not dönüşüm tablosu yoksa bu durum dilekçede belirtilmelidir [Kaynak 3]. Sunulacak belgelerden herhangi birinin Türkçe dışında bir dilde olması durumunda noter onaylı yeminli tercüman tarafından Türkçeye tercüme ettirilmiş hali de sunulmalıdır [Kaynak 3]. Muafiyeti istenen dersler daha önce başka bir kurumda muafiyete tabi tutulmuşsa başvuruya transkript, onaylı ders içerikleri ve onaylı not dönüşüm tablosu eklenmelidir [Kaynak 3].\n\nDayanak: [Kaynak 1] D.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları"
+    },
+    {
+      "id": "staj_004",
+      "question": "Staj sigortasını kim yapıyor?",
+      "cevap_ozeti": "4ec4c26ed65df5a3",
+      "iddialar": [
+        {
+          "iddia": "Öğrencilerin sigorta işlemleri, 5510 sayılı Kanun hükümleri uyarınca yükseköğretim kurumları tarafından yapılmaktadır.",
+          "kaynak": 3,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi öğrencileri (Staj yapanlar)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İşletme tarafından sağlık sigortası yapılmayan öğrencilerin iş kazası ve meslek hastalığı sigortası Düzce Üniversitesi Mühendislik Fakültesi Dekanlığı'nca yaptırılır.",
+          "kaynak": 17,
+          "kimin_icin": "İşletmede Mesleki Eğitim gören öğrenciler",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Bu kapsamda ödenecek primler de yükseköğretim kurumları tarafından karşılanır.",
+          "kaynak": 8,
+          "kimin_icin": "Staj yapan öğrenciler (5510 sayılı Kanun kapsamında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu hükümleri uyarınca, öğrencilerin sigorta işlemlerini yapar.",
+      "neden": "Cevap, Bilgisayar Mühendisliği lisans öğrencisinin staj sigortasının üniversite tarafından yapıldığını doğru şekilde belirtmektedir. Kaynak 17'deki bilgi 'İşletmede Mesleki Eğitim' (yazılımda belirtilen farklı bir program) için geçerlidir ve doğrudan staj bağlamında kullanıldığında kafa karıştırıcı olsa da, genel kural olan üniversitenin sigortayı yaptığını belirten diğer kaynaklar (Kaynak 3 ve 8) ile çelişmemektedir. Soru 'staj sigortası' üzerine olduğu için ana cevap doğrudur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖğrencilerin sigorta işlemleri, 5510 sayılı Kanun hükümleri uyarınca yükseköğretim kurumları tarafından yapılmaktadır [Kaynak 3]. İşletme tarafından sağlık sigortası yapılmayan öğrencilerin iş kazası ve meslek hastalığı sigortası Düzce Üniversitesi Mühendislik Fakültesi Dekanlığı'nca yaptırılır [Kaynak 17]. Bu kapsamda ödenecek primler de yükseköğretim kurumları tarafından karşılanır [Kaynak 8].\n\nDayanak: [Kaynak 3] FR22 - Staj Kabul ve Sözleşme Formu; [Kaynak 8] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği; [Kaynak 17] FR25 - İşletmede Mesleki Eğitim Kabul ve Sözleşme Formu"
+    },
+    {
+      "id": "staj_005",
+      "question": "Staj raporunu ne zaman teslim etmeliyim?",
+      "cevap_ozeti": "0178491232ea67c5",
+      "iddialar": [
+        {
+          "iddia": "Yaz stajı yaptıysanız raporunuzu yeni güz döneminin başlangıcından itibaren yaklaşık 30 gün sonrasına kadar sisteme yükleyebilirsiniz.",
+          "kaynak": 1,
+          "kimin_icin": "Yazın staj yapan öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yazın yapılan stajlar güz dönemi başlangıcında staj komisyonunun belirlediği tarihte değerlendirilir.",
+          "kaynak": 2,
+          "kimin_icin": "Yaz döneminde staj yapan öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "staj komisyonu, güz dönemi başladıktan yaklaşık 30 gün sonra toplanıp staj raporlarını değerlendirmektedir.",
+      "neden": "Cevap, kanıtlardaki bilgilere dayanarak soruyu doğru ve eksiksiz bir şekilde yanıtlamaktadır. Hem teslim süresi hem de değerlendirme zamanı net bir şekilde belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz stajı yaptıysanız raporunuzu yeni güz döneminin başlangıcından itibaren yaklaşık 30 gün sonrasına kadar sisteme yükleyebilirsiniz [Kaynak 1]. Yazın yapılan stajlar güz dönemi başlangıcında staj komisyonunun belirlediği tarihte değerlendirilecektir [Kaynak 2].\n\nDayanak: [Kaynak 1] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "staj_006",
+      "question": "Zorunlu staj hangi dönemlerde yapılır?",
+      "cevap_ozeti": "d82af83cc54acc2f",
+      "iddialar": [
+        {
+          "iddia": "Bilgisayar Mühendisliği öğrencilerinin 5. ve 7. yarıyıllarda BM399 ve BM499 kodlarıyla staj yapma zorunluluğu bulunmaktadır.",
+          "kaynak": 7,
+          "kimin_icin": "Bilgisayar Mühendisliği lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Stajlara dördüncü yarıyılını tamamlayan öğrenciler başlayabilir.",
+          "kaynak": 13,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj dönemi Bahar yarıyılının bitimi ile Güz yarıyılının başlangıcı arasında kalan süredir.",
+          "kaynak": 13,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi ve Teknoloji Fakültesi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "8. yarıyıl sonunda mezuniyet için en fazla 4 dersi kalan öğrenciler, Güz ya da Bahar dönemlerinde dersleri ile eş zamanlı olmamak üzere staj yapabilirler.",
+          "kaynak": 13,
+          "kimin_icin": "8. yarıyıl sonunda mezun durumda olan veya en fazla 4 dersi kalan öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Ara dönem stajı yapma şartları (son sınıfta olmak ve en fazla 2 dersinin kalmış olması) belirtilmemiştir.",
+      "alinti": "Bilgisayar Mühendisliği öğrencilerimizin 5. ve 7. yarıyıllarda BM399 ve BM499 kodlarıyla 25 iş günü staj yapma zorunluluğu bulunmaktadır.",
+      "neden": "Cevap genel staj dönemlerini doğru vermiş ancak ara dönem stajı yapabilme koşullarını (son sınıf ve kalan ders sayısı) içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği öğrencilerimizin 5. ve 7. yarıyıllarda BM399 ve BM499 kodlarıyla staj yapma zorunluluğu bulunmaktadır [Kaynak 7]. Stajlara dördüncü yarıyılını tamamlayan öğrenciler başlayabilir [Kaynak 13]. Stajlar bölümlerin eğitim müfredatında yer alan dönemlerde yapılır ve staj dönemi Bahar yarıyılının bitimi ile Güz yarıyılının başlangıcı arasında kalan süredir [Kaynak 13]. Ayrıca 8. yarıyıl sonunda mezuniyet için en fazla 4 dersi kalan öğrenciler, Güz ya da Bahar dönemlerinde dersleri ile eş zamanlı olmamak üzere staj yapabilirler [Kaynak 13].\n\nDayanak: [Kaynak 7] Bilgisayar Mühendisliği - Staj; [Kaynak 13] D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi"
+    },
+    {
+      "id": "ders_kaydi_004",
+      "question": "Ders kaydında danışman onayı gerekiyor mu?",
+      "cevap_ozeti": "6fc621880168788e",
+      "iddialar": [
+        {
+          "iddia": "Ders kaydı danışman onayından sonra kesinleşir.",
+          "kaynak": 10,
+          "kimin_icin": "Tüm lisans öğrencileri (Madde 7 - Kayıt yenileme ve ders kaydı işlemleri)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ders kaydı danışmanın onayından sonra kesinleşir.",
+      "neden": "Cevap, Kanıt 10'daki Madde 7'ye (2) fıkrasında açıkça belirtilen kuralı doğru ve eksiksiz bir şekilde aktarmaktadır. Soru genel bir süreç sorusu olduğu için özel istisnalar (muafiyet vb.) bu temel kuralın geçerliliğini ortadan kaldırmaz.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ders kaydı danışman onayından sonra kesinleşir. [Kaynak 10]\n\nDayanak: [Kaynak 10] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "ders_kaydi_005",
+      "question": "Mazeretli ders kaydı ne zaman yapılır?",
+      "cevap_ozeti": "655b4310092a6135",
+      "iddialar": [
+        {
+          "iddia": "Mazeretli ders kaydının zamanına dair resmi belgelerde genel bir tarih veya süre belirtilmemiştir.",
+          "kaynak": 5,
+          "kimin_icin": "Geçerli bir mazereti olan ve akademik takvimde belirtilen kayıt yenileme süresi içinde işlem yapamayan lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yurt dışından gelen öğrencilerin döndükleri tarihte ders kayıtlarının sona ermiş olması durumunda kendilerine bir haftalık mazeretli kayıt süresi hakkı tanınmaktadır.",
+          "kaynak": 20,
+          "kimin_icin": "Değişim programları çerçevesinde yurt dışından gelen öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Mazeretli ders kaydının ne zaman yapılabileceğine dair net bir tarih veya süre belirtilmemiştir; sadece 'ilgili yönetim kurulu tarafından değerlendirilip karara bağlanır' denilmektedir. Öğrencinin hangi mazeretlerin geçerli olduğunu (doğal afet, ölüm, sağlık vb.) ve başvurunun nereye yapılacağını bilmemesi önemlidir.",
+      "alinti": "Bu süre içerisinde ders kaydını tamamlayamayan ve belgelemek koşuluyla geçerli bir mazereti ... olan öğrencilerin başvurusu, ilgili yönetim kurulu tarafından değerlendirilir ve karara bağlanır.",
+      "neden": "Cevap, soruyu doğrudan cevaplayan net bir tarih veya prosedür sunmamaktadır. Ayrıca verilen ikinci iddia (yurt dışı öğrencileri) soran lisans öğrencisi için geçerli değildir ve yanıltıcı olabilir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nMazeretli ders kaydının zamanına dair resmi belgelerde genel bir tarih veya süre belirtilmemiş olup, geç kayıt nedeniyle ilgili yönetim kurulu kararından önce geçen sürenin devamsızlıktan sayılacağı ifade edilmektedir [Kaynak 5]. Ayrıca yurt dışından gelen öğrencilerin döndükleri tarihte ders kayıtlarının sona ermiş olması durumunda kendilerine bir haftalık mazeretli kayıt süresi hakkı tanınmaktadır [Kaynak 20].\n\nDayanak: [Kaynak 5] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "ders_kaydi_006",
+      "question": "Alttan dersim varken üstten ders alabilir miyim?",
+      "cevap_ozeti": "22cccb7743622d4e",
+      "iddialar": [
+        {
+          "iddia": "İlk iki yarıyıldan sonra öncelikle başarısız olunan veya hiç alınmayan derslerin alınması zorunludur.",
+          "kaynak": 3,
+          "kimin_icin": "Tüm lisans öğrencileri (Madde 14/3)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "AGNO'su 2.25 veya daha yüksek olan öğrenciler, danışman onayı ile içinde bulunduğu ve üst yarıyıllara ait derslere kayıt yaptırabilir.",
+          "kaynak": 3,
+          "kimin_icin": "AGNO'su 2.25 veya üzeri olan lisans öğrencileri (Madde 14/2)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Üstten ders alabilmek için en alttaki yarıyıl derslerinden başlamak şartı vardır.",
+          "kaynak": 3,
+          "kimin_icin": "Alttan derse devam zorunluluğu olan lisans öğrencileri (Madde 14/3)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Üstten alınan derslerin toplam kredisi, bulunduğu yarıyıl ders yükünün 1/3 fazlasını aşamaz.",
+          "kaynak": 3,
+          "kimin_icin": "Alttan derse devam zorunluluğu olan lisans öğrencileri (Madde 14/3)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Son sınıf öğrencilerinin en fazla 45 AKTS'ye kadar ders alabileceği istisnası belirtilmemiştir.",
+      "alinti": "AGNO'su 2.25 veya daha yüksek olan öğrenciler... içinde bulundukları yarıyıl ve üst yarıyıllara ait derslere danışman onayı ile kayıt yaptırabilir.",
+      "neden": "Cevap, sorulan 'üstten ders alma' durumunu ilgili yönetmelik maddesine dayanarak doğru ve net bir şekilde açıklamaktadır. Son sınıf durumu belirtilmediği için genel kural yeterlidir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nEvet, ilk iki yarıyıldan sonra öncelikle daha önceki dönemlerde başarısız olduğunuz veya hiç almadığınız dersleri almak zorundasınız [Kaynak 3]. AGNO'nuz 2.25 veya daha yüksekse ve alt yarıyıllardan almadığınız veya başarısız olduğunuz dersler varsa, en alttaki yarıyıl derslerinden başlamak şartıyla, danışman onayı ile içinde bulunduğunuz yarıyıl ve üst yarıyıllara ait derslere kayıt yaptırabilirsiniz [Kaynak 3]. Bu durumda alacağınız derslerin toplam kredisi, bulunduğu yarıyıl ders yükünün 1/3 fazlasını aşamaz [Kaynak 3].\n\nDayanak: [Kaynak 3] Ders kayıtları esnasında sıkça sorulan sorular ve cevapları"
+    },
+    {
+      "id": "add_drop_004",
+      "question": "Add-drop işlemleri hangi gün sona erer?",
+      "cevap_ozeti": "42cecc18332d4628",
+      "iddialar": [
+        {
+          "iddia": "Öğrenciler, ilk iki yarıyıl dışında, yarıyılın başlangıcından itibaren ilk üç gün içerisinde danışmanın onayını alarak ders ekleme/silme işlemlerini gerçekleştirebilir.",
+          "kaynak": 3,
+          "kimin_icin": "Lisans öğrencileri (Ders Ekleme/Silme Madde 8 kapsamında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler, ilk iki yarıyıl dışında, yarıyılın başlangıcından itibaren ilk üç gün içerisinde danışmanın onayını alarak kayıt sırasında aldığı derslerden bazılarını bırakabilir ve başka derslere kayıt yaptırabilir.",
+      "neden": "Cevap, lisans öğrencileri için geçerli olan yönetmelik maddesini doğru aktarmaktadır ve soruya doğrudan yanıt vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖğrenciler, ilk iki yarıyıl dışında, yarıyılın başlangıcından itibaren ilk üç gün içerisinde danışmanın onayını alarak add-drop (ders ekleme/silme) işlemlerini gerçekleştirebilir [Kaynak 3].\n\nDayanak: [Kaynak 3] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "add_drop_005",
+      "question": "Add-drop sırasında danışman onayı gerekiyor mu?",
+      "cevap_ozeti": "ba6544b2fe5f4682",
+      "iddialar": [
+        {
+          "iddia": "İlk iki yarıyıl dışındaki öğrenciler ders ekleme/bırakma işlemlerinde danışman onayı almalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Ders ekleme/silme yapan lisans öğrencileri (ilk iki yarıyıl hariç).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler, ilk iki yarıyıl dışında, yarıyılın başlangıcından itibaren ilk üç gün içerisinde danışmanın onayını alarak kayıt sırasında aldığı derslerden bazılarını bırakabilir ve başka derslere kayıt yaptırabilir.",
+      "neden": "Cevap, sorulan 'danışman onayı gerekiyor mu' sorusuna Kanıt 1'deki yönetmelik maddesiyle doğrudan ve doğru bir şekilde yanıt vermektedir. Başka önemli bir eksik veya çelişki bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ilk iki yarıyıl dışındaki öğrenciler ders ekleme ve bırakma işlemlerinde danışmanın onayını almak zorundadır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "add_drop_006",
+      "question": "Add-drop döneminde kredi sınırını aşabilir miyim?",
+      "cevap_ozeti": "a219387080f97fe7",
+      "iddialar": [
+        {
+          "iddia": "İlk iki yarıyıl dışında yarıyılın başlangıcından itibaren ilk üç gün içinde danışman onayıyla ekle-bırak döneminde ders bırakıp başka derslere kayıt yaptırılabilir.",
+          "kaynak": 3,
+          "kimin_icin": "İlk iki yarıyıl dışındaki öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "AGNO'su 2.25 veya daha yüksek olan öğrenciler, danışman onayıyla ilgili yarıyıla ait ders kredisi toplamının üçte birinin fazlasını aşmamak kaydıyla kayıt yaptırabilir.",
+          "kaynak": 1,
+          "kimin_icin": "AGNO'su 2.25 veya daha yüksek olan lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kayıtlı derslerin tümü alt yarıyıllardan başarısız olunmuş veya alınmamış derslerse, toplam kredi yarıyıl yükünün üçte birinin fazlasını ve hiçbir şekilde 40 AKTS'yi geçemez.",
+          "kaynak": 1,
+          "kimin_icin": "İlk iki yarıyıldan sonraki dönemlerdeki öğrenciler (başarısız/almadık ders durumu).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Son sınıf öğrencileri, mevcut yarıyıl ile birlikte en fazla 45 AKTS’ye kadar ders alabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Son sınıf öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrencinin kaydolduğu derslerin tümünün alt yarıyıllara ait başarısız olduğu veya almadığı dersler olması halinde, bu derslerin toplam kredisi yarıyıl ders yükünden fazla olabilir; ancak bu derslerin toplam kredisi, öğrencinin bulunduğu yarıyıl ders yükünün üçte birinin fazlasını ve hiçbir şekilde 40 AKTS’yi geçemez.",
+      "neden": "Cevap, eklenen kanıtlara dayanarak kredi sınırının aşılabileceği koşulları (AGNO şartı, başarısız ders durumu, son sınıf durumu) doğru ve eksiksiz bir şekilde açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ilk iki yarıyıl dışında yarıyılın başlangıcından itibaren ilk üç gün içinde danışman onayıyla ekle-bırak döneminde ders bırakıp başka derslere kayıt yaptırabilirsiniz [Kaynak 3]. AGNO'nuz 2.25 veya daha yüksekse danışman onayıyla ilgili yarıyıla ait ders kredisi toplamının üçte birinin fazlasını aşmamak kaydıyla kayıt yaptırabilirsiniz [Kaynak 1]. Kaydolduğunuz derslerin tümü alt yarıyıllardan başarısız olduğunuz veya almadığınız derslerse, bu derslerin toplam kredisi yarıyıl ders yükünden fazla olabilir; ancak bu derslerin toplam kredisi yarıyıl ders yükünün üçte birinin fazlasını ve hiçbir şekilde 40 AKTS'yi geçemez [Kaynak 1]. Ayrıca son sınıf öğrencileri, alt yarıyıllardan hiç almadıkları ya da başarısız oldukları derslerden başlamak üzere mevcut yarıyıl ile birlikte en fazla 45 AKTS’ye kadar ders alabilirler [Kaynak 1].\n\nDayanak: [Kaynak 3] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "devamsizlik_004",
+      "question": "Teorik ve uygulamalı derslerde devamsızlık sınırı aynı mı?",
+      "cevap_ozeti": "96a6a88bd9265d97",
+      "iddialar": [
+        {
+          "iddia": "Teorik derslerde devamsızlık sınırı, teorik derslerin en az %70'ine devam etmeyi gerektirir.",
+          "kaynak": 1,
+          "kimin_icin": "İlk defa alınan dersleri alan öğrenciler (Düzce Üniversitesi Lisans Öğrencileri).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Uygulamalı derslerde devamsızlık sınırı, uygulamalı derslerin en az %80'ine devam etmeyi gerektirir.",
+          "kaynak": 1,
+          "kimin_icin": "İlk defa alınan dersleri alan öğrenciler (Düzce Üniversitesi Lisans Öğrencileri).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Teorik ve uygulamalı derslerde devamsızlık sınırı aynı değildir.",
+          "kaynak": 1,
+          "kimin_icin": "İlk defa alınan dersleri alan öğrenciler (Düzce Üniversitesi Lisans Öğrencileri).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler ilk defa aldıkları derslerin teorik bölümüne %70 oranında, uygulama bölümüne %80 oranında devam etmek zorundadır.",
+      "neden": "Cevap, sorulan teorik ve uygulamalı ders devamsızlık sınırlarının farklı olduğunu ve bu oranların (%70 ve %80) resmi yönetmelikte açıkça belirtildiğini doğru şekilde aktarmaktadır. Sıradan bir lisans öğrencisi için 'ilk defa alınan dersler' kuralı doğrudan geçerlidir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, teorik ve uygulamalı derslerde devamsızlık sınırı aynı değildir. İlk defa alınan derslerde öğrenciler teorik derslerin en az yüzde 70'ine, uygulamalı derslerin ise en az yüzde 80'ine devam etmek zorundadır [Kaynak 1]. Aynı oranlar yönetmelikte teorik bölüm için %70 ve uygulama bölümü için %80 olarak belirtilmiştir [Kaynak 2].\n\nDayanak: [Kaynak 1] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Devam Zorunlulugu; [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 7] Ders kayıtları esnasında sıkça sorulan sorular ve cevapları"
+    },
+    {
+      "id": "devamsizlik_005",
+      "question": "Devamsızlıktan kalan öğrenci finale girebilir mi?",
+      "cevap_ozeti": "c443767cfd1b11a1",
+      "iddialar": [
+        {
+          "iddia": "Devamsız öğrenciler dönem sonu (final) sınavlarına giremez.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Önlisans-Lisans programlarındaki tüm öğrenciler (Madde 8).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Devamsız öğrenciler DVZ harf notu alır.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Önlisans-Lisans programlarındaki tüm öğrenciler (Madde 8).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Devamsız öğrenciler bütünleme sınavlarına giremez.",
+          "kaynak": 10,
+          "kimin_icin": "D.Ü. Lisans programlarındaki devam şartını yerine getirmeyen öğrenciler (Madde 27/13).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Devamsız öğrenciler tek/çift ders sınavlarına giremez.",
+          "kaynak": 10,
+          "kimin_icin": "D.Ü. Lisans programlarındaki devam şartını yerine getirmeyen öğrenciler (Madde 27/13).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Devamsız öğrenciler, Dönem Sonu sınavlarına giremezler ve DVZ harf notu alarak başarısız sayılırlar.",
+      "neden": "Cevap, sorulan durum için gerekli olan resmi yönetmelik maddelerine dayanarak net bir şekilde 'Hayır' cevabını vermiş ve dayanaklarını belirtmiştir. Başka bir öğrenci grubu (örneğin azami süre sonu) için farklı kurallar olsa da, genel 'devamsız kalan öğrenci' sorusu için temel kural budur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, devam şartını sağlamayan ve DVZ harf notu alan devamsız öğrenciler dönem sonu sınavlarına, bütünleme sınavlarına ve tek/çift ders sınavlarına giremezler [Kaynak 1], [Kaynak 3], [Kaynak 10].\n\nDayanak: [Kaynak 1] D.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi; [Kaynak 3] Sınavlarda uygulanacak kurallar; [Kaynak 10] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "devamsizlik_006",
+      "question": "Sağlık raporu devamsızlığı siler mi?",
+      "cevap_ozeti": "c959e0066f9741ab",
+      "iddialar": [
+        {
+          "iddia": "Sağlık raporu devamsızlığı silmez.",
+          "kaynak": 0,
+          "kimin_icin": "Genel kural",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Raporlu olunan süreler devamsızlık süresinden sayılır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi Lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Raporlu olunan süreler devamsızlık süresinden sayılır.",
+          "kaynak": 3,
+          "kimin_icin": "Düzce Üniversitesi Lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrencilerin raporlu oldukları süre devamsızlık süresinden sayılır.",
+      "neden": "Cevap, kanıtlardaki açık maddeye dayanarak soruyu doğru ve net bir şekilde yanıtlamaktadır; sağlık raporunun devamsızlığı silmediğini, aksine bu sürenin devamsızlık olarak sayıldığını belirtmektedir. Başka bir ek bilgi veya istisna bu temel kuralın uygulanmasını engellemez.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, sağlık raporu devamsızlığı silmez; raporlu olunan süreler devamsızlık süresinden sayılmaktadır [Kaynak 2] [Kaynak 3].\n\nDayanak: [Kaynak 2] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Devam Zorunlulugu; [Kaynak 3] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "sinavlar_004",
+      "question": "Mazeret sınavı için nasıl başvuru yapılır?",
+      "cevap_ozeti": "135923bf58adb1e0",
+      "iddialar": [
+        {
+          "iddia": "Sağlık raporu veya diğer mazeret belgeleri ile birlikte elden üç iş günü, posta ile bir hafta içerisinde birim veya fakülte evrak kayıt birimine teslim edilerek başvuru yapılmaktadır.",
+          "kaynak": 5,
+          "kimin_icin": "Sınavlarda uygulanacak kurallar (Genel Lisans Öğrencileri)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Doğal afet veya sportif karşılaşmalar gibi durumlarda başvuru mazeretin bitiminden itibaren ilk üç iş günü içerisinde fakülte ve yüksekokul sekreterliğine teslim edilerek gerçekleştirilmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği (Lisans Öğrencileri)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "TÖMER öğrencileri, ani hastalık ve beklenmedik durumlarda olayın vuku bulduğu tarihten itibaren en geç 3 iş günü içinde DÜ TÖMER Müdürlüğüne yazılı olarak başvuruda bulunabilmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi Türk Dili Öğretimi Uygulama ve Araştırma Merkezi (TÖMER Öğrencileri)",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Mazeret sınavı başvurusunun ilgili yönetim kurulunca karara bağlandığı ve mazereti kabul edilen öğrencilere sadece bütünleme sınavı yapıldığı (yarıyıl sonu için mazeret sınavı yapılmadığı) belirtilmemiştir.",
+      "alinti": "Mazereti bulunmayan veya mazereti ilgili yönetim kurulu tarafından kabul edilmeyen öğrenciler bütünleme sınavına giremez.",
+      "neden": "Cevap, TÖMER yönetmeliğini lisans öğrencisi için genel kural gibi sunarak yanıltıcıdır ve lisans yönetmeliğindeki 'bütünleme sınavı' şartını eksik bırakmıştır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMazeret sınavı başvurusu için, sağlık raporu veya diğer mazeret belgeleri ile birlikte elden üç iş günü, posta ile bir hafta içerisinde birim veya fakülte evrak kayıt birimine teslim edilerek başvuru yapılmaktadır [Kaynak 1] [Kaynak 5]. Doğal afet veya sportif karşılaşmalar gibi durumlarda ise başvuru mazeretin bitiminden itibaren ilk üç iş günü içerisinde fakülte ve yüksekokul sekreterliğine teslim edilerek gerçekleştirilmektedir [Kaynak 1]. Ayrıca TÖMER öğrencileri, ani hastalık ve beklenmedik durumlarda olayın vuku bulduğu tarihten itibaren en geç 3 iş günü içinde DÜ TÖMER Müdürlüğüne yazılı olarak başvuruda bulunabilmektedir [Kaynak 2].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 2] Düzce Üniversitesi Türk Dili Öğretimi Uygulama ve Araştırma Merkezi Eğitim-Öğretim ve Sınav Yönergesi; [Kaynak 5] Sınavlarda uygulanacak kurallar; [Kaynak 11] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "sinavlar_005",
+      "question": "Bütünleme notu final notunun yerine geçer mi?",
+      "cevap_ozeti": "dcb2def43f04f0ce",
+      "iddialar": [
+        {
+          "iddia": "Bütünleme sınavı yarıyıl sonu (final) sınavının yerine geçer.",
+          "kaynak": 2,
+          "kimin_icin": "D.Ü. Önlisans-Lisans öğrencileri için genel kural olarak yazılmıştır.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bütünleme sınavı notu, başarı notu hesabında dikkate alınarak yarıyıl sınavı notu olarak değerlendirilir.",
+          "kaynak": 3,
+          "kimin_icin": "D.Ü. Lisans öğrencileri için yazılmıştır.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bütünleme sınavı yarıyıl sonu sınavı yerine geçer ve bütünleme sınavı notu yarıyıl sınavı notu olarak değerlendirilir.",
+      "neden": "Cevap, sorulan durum için doğrudan kanıt sunmaktadır ve lisans öğrencisi için geçerli kuralı doğru aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, bütünleme sınavı yarıyıl sonu (final) sınavının yerine geçer [Kaynak 2]. Bütünleme sınavı notu, başarı notu hesabında dikkate alınarak yarıyıl sınavı notu olarak değerlendirilir [Kaynak 3].\n\nDayanak: [Kaynak 2] D.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi; [Kaynak 3] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 4] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Sinav ve Not Sistemi"
+    },
+    {
+      "id": "sinavlar_006",
+      "question": "Yaz okulunda bütünleme sınavı olur mu?",
+      "cevap_ozeti": "ba2b936ef334704c",
+      "iddialar": [
+        {
+          "iddia": "Yaz okulunda bütünleme sınavı olacağına dair resmi belgelerde bilgi bulunmuyor.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans ve ön lisans öğrencileri (Yaz Okulu Yönergesi Madde 6).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Üniversitenin ön lisans ve lisans eğitim-öğretim programlarında yer alan dersler, verilmeleri gereken dönemde açılmayarak yaz okuluna ertelenemez.",
+      "neden": "Kanıt, bütünleme sınavının bahar yarıyılı sonunda yapıldığını ve bu tarihten sonra yaz okulunun başladığını belirtir; yaz okulunda ayrıca bir 'bütünleme' sınavı olmadığını ima eder. Soru 'yaz okulunda' olup olmadığıdır. Cevap 'bilgi yok' diyerek yanlış yönlendirme yapar veya eksiktir çünkü yaz okulunun kendi sınav sistemi (ara sınav ve yaz okulu sonu sınavı) vardır ve bu, bütünleme sınavından farklıdır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz okulunda bütünleme sınavı olacağına dair resmi belgelerde bilgi bulunmuyor [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "not_sistemi_ortalama_004",
+      "question": "AGNO ve GANO aynı şey mi?",
+      "cevap_ozeti": "b89cbf717ab3948e",
+      "iddialar": [
+        {
+          "iddia": "AGNO ve GANO, ağırlıklı genel not ortalamasının öğrencinin aldığı derslerin kredi ve AKTS ağırlıkları ile başarı notları dikkate alınarak hesaplandığını gösterir.",
+          "kaynak": 3,
+          "kimin_icin": "Tüm lisans öğrencileri (Genel tanım)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Genel ağırlıklı not ortalaması (GANO), öğrencinin aldığı derslerin kredi/AKTS ağırlıkları ve başarı notları dikkate alınarak hesaplanır.",
+      "neden": "Cevap, GANO'nun tanımını doğru bir şekilde vererek AGNO ile aynı kavram olduğunu ima etmektedir; ancak 'aynı şey mi?' sorusuna net bir 'evet' yanıtı veya kısaltmaların eşdeğer olduğu açık beyanı eksiktir, bu da belirsizliğe yol açar.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nAGNO ve GANO tanımları, ağırlıklı genel not ortalamasının öğrencinin aldığı derslerin kredi ve AKTS ağırlıkları ile başarı notları dikkate alınarak benzer şekilde hesaplandığını göstermektedir [Kaynak 1] [Kaynak 3].\n\nDayanak: [Kaynak 3] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Sinav ve Not Sistemi; [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "not_sistemi_ortalama_005",
+      "question": "DD ve DC notlarıyla koşullu geçiş nasıl oluyor?",
+      "cevap_ozeti": "44ba1395ded0ec01",
+      "iddialar": [
+        {
+          "iddia": "Bir dersten başarılı olmak için başarı notunun en az DD veya daha yukarı olması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Tüm lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 29)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "DC ve DD notları şartlı başarılı notlardır.",
+          "kaynak": 2,
+          "kimin_icin": "Tüm lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 29)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "DC veya DD notu alınan bir dersten başarılı sayılmak için AGNO'nun en az 2.50 olması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Tüm lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 29)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bir öğrencinin DC veya DD notu aldığı bir dersten başarılı olması için, AGNO'sunun en az 2.50 olması gerekir.",
+      "neden": "Cevap, koşullu geçiş (DD ve DC) mekanizmasını resmi yönetmelikteki şartlarla doğru ve eksiksiz şekilde açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBir dersten başarılı olmak için başarı notunun en az DD veya daha yukarı olması gerekir [Kaynak 2]. DC ve DD notları şartlı başarılı notları olarak değerlendirilir [Kaynak 2]. Öğrencinin DC veya DD notu aldığı bir dersten başarılı sayılabilmesi için AGNO'sunun en az 2.50 olması şarttır [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "not_sistemi_ortalama_006",
+      "question": "Not yükseltmek için başarılı olduğum dersi tekrar alabilir miyim?",
+      "cevap_ozeti": "dd2b1cb9a2aeb034",
+      "iddialar": [
+        {
+          "iddia": "Öğrenciler daha önce alıp başarılı oldukları dersleri AGNO'larını yükseltmek amacıyla tekrar alabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Ders kayıtları esnasında sıkça sorulan sorular ve cevapları - Madde 14)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Tekrar edilen derslerde en son alınan not geçerlidir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Ders kayıtları esnasında sıkça sorulan sorular ve cevapları - Madde 14)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler daha önce alıp başarılı oldukları dersleri, AGNO'larını yükseltmek amacı ile tekrar alabilirler. Tekrar edilen derslerde en son alınan not geçerlidir.",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan ve kanıtlarla desteklenmiş şekilde yanıt vermektedir; tekrar alma hakkı ve notun nasıl işlediği belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, öğrenciler daha önce alıp başarılı oldukları dersleri, AGNO'larını yükseltmek amacı ile tekrar alabilirler [Kaynak 1]. Tekrar edilen derslerde en son alınan not geçerlidir [Kaynak 1].\n\nDayanak: [Kaynak 1] Ders kayıtları esnasında sıkça sorulan sorular ve cevapları; [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "mezuniyet_004",
+      "question": "Bir dersim eksikken mezun olabilir miyim?",
+      "cevap_ozeti": "e1602dac56eab62d",
+      "iddialar": [
+        {
+          "iddia": "Bir ders eksikken mezun olunamaz.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 36)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Mezuniyet için öğretim programındaki tüm derslere devam edip başarılı olunması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "AGNO'nun en az 2.50 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mezuniyet ve dereceye giren öğrenciler MADDE 36- (1) Mezun olmaya hak kazanmak için öğrencilerin; öğretim programlarındaki derslere devam edip tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+      "neden": "Cevap, sorulan durumun (ders eksikliği) mezuniyeti engellediğini Kanıt 1'deki yönetmelik maddesine dayanarak doğru ve net bir şekilde belirtmiştir. Başka önemli bir istisna veya ek adım belirtilmemiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, bir dersiniz eksikken mezun olamazsınız; mezun olmaya hak kazanmak için öğretim programlarındaki derslere devam edip tümünden başarılı olmanız, AGNO'nuzun en az 2.50 olması ve diğer bütün çalışmalarınızı tamamlamış olmanız gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "mezuniyet_005",
+      "question": "Mezuniyet için stajın tamamlanmış olması gerekir mi?",
+      "cevap_ozeti": "348dff9c7cfa3d81",
+      "iddialar": [
+        {
+          "iddia": "Mezuniyet için tüm stajların başarıyla tamamlanması zorunludur.",
+          "kaynak": 9,
+          "kimin_icin": "D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi öğrencileri (Madde 11).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Zorunlu staj yükümlülüğünü yerine getirmeyen öğrencilerin üniversite ile ilişiği kesilir.",
+          "kaynak": 15,
+          "kimin_icin": "Azami öğrenim süresi sonundaki öğrenciler (Madde 8).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mezuniyet için tüm stajların başarılması zorunludur.",
+      "neden": "Cevap, sorulan mezuniyet şartı olarak stajın tamamlanıp tamamlanmadığına net bir şekilde evet diyerek ve ilgili yönetmelik maddelerine atıfta bulunarak doğru cevap vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, mezuniyet için tüm stajların başarıyla tamamlanması zorunludur [Kaynak 9]. Zorunlu staj yükümlülüğünü yerine getirmeyen öğrencilerin Üniversite ile ilişiği birim yönetim kurulu kararıyla kesilmektedir [Kaynak 15].\n\nDayanak: [Kaynak 9] D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi; [Kaynak 15] D.Ü. Azami Öğrenim Süresi Sonunda Yapılacak İşlemlere İlişkin Yönerge"
+    },
+    {
+      "id": "mezuniyet_006",
+      "question": "Diplomamı mezun olduktan ne kadar sonra alabilirim?",
+      "cevap_ozeti": "4b6a705b4b3489ca",
+      "iddialar": [
+        {
+          "iddia": "Diplomalar, öğrenci mezun olduktan sonra en geç 15 (onbeş) gün içinde düzenlenir.",
+          "kaynak": 7,
+          "kimin_icin": "Tüm lisans ve önlisans mezunları için genel kural.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Diplomalar görevde bulunan Dekan/Müdür ve Rektör tarafından imzalanır.",
+          "kaynak": 7,
+          "kimin_icin": "Tüm lisans ve önlisans mezunları için genel kural.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Kanıtta diploma hazırlanma süresi belirtilse de, öğrencinin diplomayı fiziken alabilmesi için 'ilişik kesme' işlemi yapması gerektiği ve bu işlemin danışman onayı ile Öğrenci İşleri Daire Başkanlığı'na başvuru gerektirdiği (Kaynak 1 ve Kaynak 3) belirtilmiştir. Ayrıca, diplomanın hazır olup olmadığını kontrol etmek için 'Diploma Takip Sistemi'ne bakılması gerektiği de önemli bir adımdır.",
+      "alinti": "Diplomalar, öğrenci mezun olduktan sonra en geç 15 (onbeş) gün içinde düzenlenir ve görevde bulunan Dekan/Müdür ve Rektör tarafından imzalanır.",
+      "neden": "Cevap, diplomanın ne kadar sürede 'düzenlendiğini' doğru vermektedir ancak öğrencinin diplomayı 'alabilmesi' için gereken idari süreçleri (ilişik kesme vb.) atlamaktadır. Soru 'ne kadar sonra alabilirim' olduğu için sadece hazırlanma süresi yanıltıcı olabilir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDiplomalar, öğrenci mezun olduktan sonra en geç 15 (onbeş) gün içinde düzenlenir ve görevde bulunan Dekan/Müdür ve Rektör tarafından imzalanır [Kaynak 7].\n\nDayanak: [Kaynak 7] D.Ü. Diploma, Diploma Defteri, Geçici Mezuniyet Belgesi ve Diğer Belgelerin Düzenlenmesine İlişkin Yönerge"
+    },
+    {
+      "id": "cap_yandal_004",
+      "question": "ÇAP başvuruları hangi tarihlerde yapılır?",
+      "cevap_ozeti": "0b1ca278bc4755c8",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı ÇAP başvuruları 17 Ağustos 2026 – 28 Ağustos 2026 tarihleri arasında yapılır.",
+          "kaynak": 16,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (2026-2027 akademik takvimi kapsamında).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı ÇAP başvuruları 18 Ocak 2027 – 29 Ocak 2027 tarihleri arasında yapılır.",
+          "kaynak": 16,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (2026-2027 akademik takvimi kapsamında).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "17.08.2026 – 28.08.2026: Çift Anadal ve Yandal Başvuruları ... 18.01.2027 – 29.01.2027: Çift Anadal ve Yandal Başvuruları",
+      "neden": "Cevap, soran Bilgisayar Mühendisliği lisans öğrencisi için geçerli olan 2026-2027 akademik yılı başvuru tarihlerini Kanıt 16'daki akademik takvimden doğru şekilde almıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\n2026-2027 eğitim-öğretim yılı akademik takvimine göre Çift Anadal Programı (ÇAP) başvuruları 17 Ağustos 2026 – 28 August 2026 tarihleri arasında ve 18 Ocak 2027 – 29 Ocak 2027 tarihleri arasında yapılmaktadır [Kaynak 16].\n\nDayanak: [Kaynak 16] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "cap_yandal_005",
+      "question": "Aynı anda hem ÇAP hem yandal yapılabilir mi?",
+      "cevap_ozeti": "f97f36cdbd0b3cde",
+      "iddialar": [
+        {
+          "iddia": "Öğrenciler aynı anda hem çift anadal (ÇAP) hem de yandal programına kayıt yaptırabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi'ndeki tüm lisans öğrencileri (Yandal Program Yönergesi Madde 5).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrencinin başka bir çift anadal veya yandal programında kaydı olmaması gerekir.",
+          "kaynak": 13,
+          "kimin_icin": "Çift anadal programına başvuran öğrenciler (CAP ve Yandal Başvuru Koşulları).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler aynı anda hem yandal hem de çift anadal programına kayıt yaptırabilir.",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan ve kanıtlarla desteklenerek 'Evet' şeklinde yanıt vermiştir. İlgili yönerge maddeleri (Kaynak 2) açıkça bu durumu onaylamaktadır. Kaynak 13'teki başvuru koşulu, mevcut kaydı olmayanlar için geçerli bir kısıtlamadır ve cevapta belirtilerek öğrencinin yanlış anlaşılmaması sağlanmıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, öğrenciler aynı anda çift anadal ile yandal programına kayıt yaptırabilir [Kaynak 2]. Ancak öğrencinin başka bir çift anadal veya yandal programında kaydı olmaması şartı da aranmaktadır [Kaynak 13].\n\nDayanak: [Kaynak 2] D.Ü. Yandal Program Yönergesi; [Kaynak 3] Düzce Üniversitesi Çift Anadal Programı Yönergesi; [Kaynak 13] CAP ve Yandal; [Kaynak 16] Yükseköğretim Önlisans/Lisans Yatay Geçiş Yönetmeliği; [Kaynak 17] İş Akış Şeması"
+    },
+    {
+      "id": "cap_yandal_006",
+      "question": "Yandalı bırakmak istersem ne olur?",
+      "cevap_ozeti": "bbd59114fc3dc561",
+      "iddialar": [
+        {
+          "iddia": "Yandal programından kendi isteğiyle ayrılmak mümkündür.",
+          "kaynak": 8,
+          "kimin_icin": "Yandal öğrencileri (genel lisans/önlisans yönetmeliği kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yandal programından kayıt sildiren öğrenci, aynı yandal programına tekrar kayıt yaptıramaz.",
+          "kaynak": 8,
+          "kimin_icin": "Kaydı sildiren yandal öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yandal programından kayıt sildiren öğrenci, aynı yandal programına tekrar kayıt yaptıramaz.",
+      "neden": "Cevap, verilen kanıtlara (Kaynak 8) dayanarak soruyu doğru ve eksiksiz bir şekilde yanıtlamaktadır; yandal bırakmanın serbest olduğu ve tekrarının yasak olduğu belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYandal öğrencisi, öğrenim sürecinin herhangi bir yarıyılında programı kendi isteğiyle bırakabilir [Kaynak 8]. Yandal programından kayıt sildiren öğrenci, aynı yandal programına tekrar kayıt yaptıramaz [Kaynak 8].\n\nDayanak: [Kaynak 8] Yükseköğretim Önlisans/Lisans Yatay Geçiş Yönetmeliği"
+    },
+    {
+      "id": "yatay_gecis_004",
+      "question": "Yatay geçiş başvuruları ne zaman açıklanır?",
+      "cevap_ozeti": "f7fa611d1c140a9f",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 Güz dönemi not ortalamasına göre yatay geçiş değerlendirme sonuçlarının ilanı 22 Temmuz 2026 – 30 Temmuz 2026 tarihleri arasındadır.",
+          "kaynak": 4,
+          "kimin_icin": "Not ortalaması ile kurumlararası ve kurumiçi yatay geçiş yapmak isteyen öğrenciler (2026-2027 Eğitim-Öğretim Yılı Güz Dönemi).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 Güz dönemi merkezi puan ile Ek Madde-1 yatay geçiş değerlendirme sonuçlarının ilanı 17 Ağustos 2026 – 20 Ağustos 2026 tarihleri arasındadır.",
+          "kaynak": 4,
+          "kimin_icin": "Merkezi puan ile yatay geçiş yapmak isteyen öğrenciler (2026-2027 Eğitim-Öğretim Yılı Güz Dönemi).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 Bahar dönemi yatay geçiş başvuru sonuçlarının ilanı 28 Ocak 2027 – 29 Ocak 2027 tarihleri arasındadır.",
+          "kaynak": 8,
+          "kimin_icin": "Not ortalaması ve merkezi puan ile yatay geçiş yapmak isteyen öğrenciler (2026-2027 Eğitim-Öğretim Yılı Bahar Dönemi).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Cevap sadece 'değerlendirme sonuçlarının ilanı' tarihlerini vermektedir. Öğrencinin sorduğu 'başvurular ne zaman açıklanır/süreç ne zaman başlar?' sorusu için en kritik bilgi olan 'başvuru tarihleri' (Güz için 09-21 Temmuz 2026 ve 01-15 Ağustos 2026; Bahar için belirtilmemiş ancak takvimde değerlendirme öncesi bir başvuru penceresi olduğu ima edilir) eksiktir. Ayrıca sonuçların 'kesin ve yedek kayıt hakkı kazananların listesinin ilan edilerek Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün' tarihleri de belirtilmemiştir.",
+      "alinti": "22.07.2026 – 30.07.2026: Kurumlararası ve Kurumiçi Yatay Geçiş Başvurularının Değerlendirilmesi (Not Ortalaması, Ön lisans-Lisans) Yatay Geçiş Başvurusu Sonucu Kesin ve Yedek Kayıt Hakkı Kazanan Öğrencilerin Listesinin ilan edilerek, Öğrenci İşleri Daire Başkanlığı'na bildirilmesi için son gün",
+      "neden": "Cevap, yatay geçiş sürecindeki 'değerlendirme sonuçlarının ilanı' tarihlerini doğru vermektedir ancak öğrencinin sorduğu genel süreç veya başvuru zamanlaması açısından kritik olan 'başvuru tarihleri' ve 'sonuçların kesin olarak bildirildiği son gün' bilgilerini içermemektedir. Bu nedenle cevap eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\n2026-2027 Eğitim-Öğretim Yılı Güz Dönemi için kurumlar arası ve kurum içi yatay geçiş (not ortalaması) değerlendirme sonuçları ile kesin ve yedek kayıt hak kazananların listesinin ilan edilmesi 22 Temmuz 2026 – 30 Temmuz 2026 tarihleri arasındadır [Kaynak 4]. Aynı dönem için merkezi puan ile Ek Madde-1 yatay geçiş değerlendirme sonuçları ve liste ilanı 17 Ağustos 2026 – 20 Ağustos 2026 tarihleri arasında yapılmaktadır [Kaynak 4]. 2026-2027 Eğitim-Öğretim Yılı Bahar Dönemi için ise not ortalaması kurumlar arası, kurum içi ve merkezi puan Ek Madde 1 yatay geçiş başvuru sonuçları 28 Ocak 2027 – 29 Ocak 2027 tarihleri arasında ilan edilmektedir [Kaynak 8].\n\nDayanak: [Kaynak 1] 2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi; [Kaynak 4] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "yatay_gecis_005",
+      "question": "Hazırlık okuyan öğrenci yatay geçiş yapabilir mi?",
+      "cevap_ozeti": "e2edcec322ecb9a0",
+      "iddialar": [
+        {
+          "iddia": "Önlisans ve lisans diploma programlarının hazırlık sınıfına yatay geçiş yapılamaz.",
+          "kaynak": 1,
+          "kimin_icin": "Önlisans ve lisans diploma programlarının hazırlık sınıfına geçiş yapmak isteyen tüm öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kayıt olduğu yıldaki merkezi yerleştirme puanı, geçilmek istenen diploma programının taban puanına eşit veya yüksekse, hazırlık sınıfı dahil yatay geçiş başvurusu yapılabilir.",
+          "kaynak": 3,
+          "kimin_icin": "Merkezi yerleştirme ile öğrenci alan diploma programlarına yatay geçiş yapmak isteyen adaylar.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrencinin kayıt olduğu yıldaki merkezi yerleştirme puanı, geçmek istediği diploma programının taban puanına eşit veya yüksek olması durumunda, öğrenci, hazırlık sınıfı da dahil olmak üzere yatay geçiş için başvuru yapabilir.",
+      "neden": "Cevap, genel yasağı ve bu yasağın merkezi yerleştirme puanı üzerinden açılan istisnai durumu doğru şekilde kanıtlarla destekleyerek belirtmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖnlisans ve lisans diploma programlarının hazırlık sınıfına yatay geçiş yapılamaz [Kaynak 1]. Ancak, öğrencinin kayıt olduğu yıldaki merkezi yerleştirme puanı geçmek istediği diploma programının taban puanına eşit veya yüksek olması durumunda, hazırlık sınıfı da dahil olmak üzere yatay geçiş için başvuru yapılabilir [Kaynak 3].\n\nDayanak: [Kaynak 1] Yükseköğretim Önlisans/Lisans Yatay Geçiş Yönetmeliği"
+    },
+    {
+      "id": "yatay_gecis_006",
+      "question": "Yatay geçiş başvurusu online mı yapılıyor?",
+      "cevap_ozeti": "5c79923d11aa59b2",
+      "iddialar": [
+        {
+          "iddia": "Not ortalamasına göre kurumlar arası ve kurum içi yatay geçiş başvuruları online olarak yapılır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi 2026-2027 Eğitim-Öğretim Yılı Güz Dönemi yatay geçiş başvurusu yapan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Not ortalamasına göre başvurular 09-21 Temmuz 2026 tarihleri arasında yapılır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi 2026-2027 Eğitim-Öğretim Yılı Güz Dönemi yatay geçiş başvurusu yapan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Merkezi yerleştirme puanına göre yatay geçiş başvuruları online olarak yapılır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi 2026-2027 Eğitim-Öğretim Yılı Güz Dönemi yatay geçiş başvurusu yapan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Merkezi yerleştirme puanına göre başvurular 01-15 Ağustos 2026 tarihleri arasında yapılır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi 2026-2027 Eğitim-Öğretim Yılı Güz Dönemi yatay geçiş başvurusu yapan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "kurumlar arası ile kurum içi yatay geçiş başvuruları ... online olarak yapılacaktır. Merkezi yerleştirme puanına göre yatay geçiş ... başvuruları ... online olarak yapılacaktır.",
+      "neden": "Cevap, sorulan 'online mı' sorusunu net bir şekilde evet şeklinde yanıtlamış ve ilgili duyuruda belirtilen tarihleri vererek kanıtlamıştır. Başka bir önemli eksik veya çelişki yoktur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nEvet, not ortalamasına göre kurumlar arası ve kurum içi yatay geçiş başvuruları 09-21 Temmuz 2026 tarihleri arasında online olarak yapılacaktır [Kaynak 2]. Ayrıca merkezi yerleştirme puanına göre yatay geçiş (Ek Madde 1/YKS Puanı) başvuruları da 01-15 Ağustos 2026 tarihleri arasında online olarak yapılacaktır [Kaynak 2].\n\nDayanak: [Kaynak 2] 2026-2027 Eğitim-Öğretim Yılı Güz Dönemi Yatay Geçiş Başvuruları"
+    },
+    {
+      "id": "harc_ucret_005",
+      "question": "Fazla yatırılan harç iade edilir mi?",
+      "cevap_ozeti": "9ffa38616cf9821e",
+      "iddialar": [
+        {
+          "iddia": "Fazla yatırılan harç ücretleri iade edilir.",
+          "kaynak": 4,
+          "kimin_icin": "Yaz okulunda fazla ödeme yapan öğrenciler (Formda 'İade Nedeni: Fazla Yatan' seçeneği geçmektedir).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "İade talebi ilgili dönemin ilk 1 (bir) ay süresi içinde yapılmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Örgün öğretim öğrenci katkı payı / öğrenim gideri ücreti iadesi yapan öğrenciler.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Önceki dönemlere ait iade işlemi yapılamaz.",
+          "kaynak": 1,
+          "kimin_icin": "Örgün öğretim öğrenci katkı payı / öğrenim gideri ücreti iadesi yapan öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İade talebinin ilgili dönemin ilk 1 (bir) ay süresi içinde yapılması zaruridir.",
+      "neden": "Cevap, yaz okulu ve örgün öğretim için farklı iade prosedürlerini karıştırarak öğrenciye yanlış bilgi vermektedir. Lisans öğrencisi sorusu genel bir harç iadesi sorduğu için, sadece yaz okuluna özgü 'Fazla Yatan' seçeneği olan form (Kaynak 4) veya örgün öğretim için geçerli olan ve farklı şartları içeren Kaynak 1'in kuralı tek başına uygulanarak 'doğru' kabul edilemez; bağlam belirtilmelidir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, fazla yatırılan harç ücretleri iade edilmektedir [Kaynak 4], [Kaynak 5]. İade talebinin ilgili dönemin ilk 1 (bir) ay süresi içinde yapılması zaruridir ve önceki dönemlere ait iade işlemi yapılamaz [Kaynak 1].\n\nDayanak: [Kaynak 1] FR09 - Harç İadesi Talep Formu; [Kaynak 4] Yaz Okulu Ücreti İadesi Başvuru Formu; [Kaynak 5] Harç İadesi Başvuru Dilekçesi"
+    },
+    {
+      "id": "harc_ucret_006",
+      "question": "Harç ödenmezse öğrenci ders seçebilir mi?",
+      "cevap_ozeti": "0b9aa083baa46a11",
+      "iddialar": [
+        {
+          "iddia": "Harç ücreti ödenmeden ders kaydı yapılmamaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Ders kayıt esnasındaki soruları cevaplayan genel öğrenci kitlesi (Düzce Üniversitesi lisans öğrencileri).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Harç ücreti ödenmeden ders kaydı yapılmamaktadır.",
+      "neden": "Cevap, Kanıt 1'deki açık ifadeye dayanarak soruyu doğrudan ve net bir şekilde yanıtlamaktadır. Başka bir istisna veya ek koşul belirtilmemiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHarç ücreti ödenmeden ders kaydı yapılmamaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] Ders kayıtları esnasında sıkça sorulan sorular ve cevapları"
+    },
+    {
+      "id": "burs_004",
+      "question": "Burs başvurusunda hangi belgeler istenir?",
+      "cevap_ozeti": "e29babcc6c16a1ce",
+      "iddialar": [
+        {
+          "iddia": "Burs başvurusunda 1 Kasım 2026 tarihinden sonra alınmış, ıslak imzalı/mühürlü veya e-Devlet üzerinden alınmış e-imzalı öğrenci belgesi zorunludur.",
+          "kaynak": 1,
+          "kimin_icin": "Türkiye Bursları Başarı Burs Programı'na başvuran adaylar (uluslararası öğrenciler).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Burs başvurusunda 1 Kasım 2026 tarihinden sonra alınmış, ıslak imzalı/mühürlü veya e-Devlet üzerinden alınmış e-imzalı transkript zorunludur.",
+          "kaynak": 1,
+          "kimin_icin": "Türkiye Bursları Başarı Burs Programı'na başvuran adaylar (uluslararası öğrenciler).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Başvuru için geçerli bir kimlik ya da pasaport fotokopisi zorunludur.",
+          "kaynak": 1,
+          "kimin_icin": "Türkiye Bursları Başarı Burs Programı'na başvuran adaylar (uluslararası öğrenciler).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Başvuru İçin Gerekli Belgeler ... Öğrenci Belgesi (Zorunlu) ... Transkript (Zorunlu) ... Geçerli bir kimlik ya da Pasaport Fotokopisi (Zorunlu)",
+      "neden": "Cevap, kanıtlarda belirtilen belgeleri doğru aktarmaktadır ancak bu belgeler 'Türkiye Bursları' adlı özel bir uluslararası burs programına aittir. Soran öğrenci sıradan bir lisans öğrencisidir ve genel bir 'burs başvurusu' sormuştur; cevap, bağlam belirtmeden bu spesifik programın şartlarını genel burs talebi gibi sunarak yanıltıcıdır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBurs başvurusunda 1 Kasım 2026 tarihinden sonra üniversitelerin öğrenci işlerinden alınmış ıslak imzalı ve mühürlü ya da e-Devlet üzerinden alınmış e-imzalı öğrenci belgesi ve transkript zorunlu belgeler olarak istenmektedir [Kaynak 1]. Ayrıca başvuru için geçerli bir kimlik ya da pasaport fotokopisi de zorunlu belgeler arasında yer almaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] Burs programının başvuru koşulları, detayları ve başvuru işlemleri için"
+    },
+    {
+      "id": "burs_006",
+      "question": "Başarısız olursam bursum kesilir mi?",
+      "cevap_ozeti": "941597a2e6b2e733",
+      "iddialar": [
+        {
+          "iddia": "Yemek bursu süresince disiplin cezası alan öğrencilerin bursu kesilir.",
+          "kaynak": 3,
+          "kimin_icin": "Düzce Üniversitesi Yemek Bursu Yönergesi'ne göre yemek bursu alan öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yemek bursu aldığı süre içinde disiplin cezası alan (uyarı cezası hariç) öğrencilerin bursu kesilir.",
+      "neden": "Cevap, soruyu soran Bilgisayar Mühendisliği lisans öğrencisinin genel durumunu (akademik başarısızlık veya burs türü belirtilmemiş) dikkate almadan, sadece 'Yemek Bursu' yönetmeliğine atıfta bulunarak cevap vermiştir. Soruda belirli bir burs türü belirtilmediği için, Türkiye Bursları veya Üniversite bursları gibi diğer bursların akademik başarısızlık durumunda kesilip kesilmeyeceği (ki bu genellikle farklıdır) göz ardı edilmiş ve yanlış bir bağlam sunulmuştur.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYemek bursu aldığınız süre içinde uyarı cezası haricinde bir disiplin cezası almanız durumunda bursunuz kesilir [Kaynak 3].\n\nDayanak: [Kaynak 3] Düzce Üniversitesi Yemek Bursu Yönergesi"
+    },
+    {
+      "id": "ogrenci_belgesi_transkript_004",
+      "question": "Öğrenci belgesini e-Devlet üzerinden alabilir miyim?",
+      "cevap_ozeti": "87b8b241ac0f6aa1",
+      "iddialar": [
+        {
+          "iddia": "Öğrenci belgesi öncelikle e-Devlet Kapısı üzerinden temin edilebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Belge ihtiyaçlarını karşılamak isteyenler)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Üniversitenin resmi işlemlerinde e-Devlet platformu üzerinden alınan e-imzalı öğrenci belgesi geçerli belgeler arasında kabul edilmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Burs programı başvurusu yapan yüksek lisans ve doktora öğrencileri",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Öğrenci kayıtları e-Devlet üzerinden yapılabilmektedir.",
+          "kaynak": 8,
+          "kimin_icin": "Lisans programlarına kayıt yaptıran öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Cumhurbaskanligi'nin ... yazisi geregi, e-Devlet Kapisi uzerinden temin edilen belgeleri tum kamu kurum ve kuruluslari kabul etmek zorundadir.",
+      "neden": "Cevap, ikinci iddia için kaynak olarak burs programı koşullarını (Kaynak 2) vermiştir. Bu kaynak sadece burs başvuruları için geçerli özel bir durumdur; genel öğrenci belgesi kullanımını kanıtlamaz. Ancak cevap bunu belirtmediği ve genel bir kuralmış gibi sunduğu için bu iddia yanlıştır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nEvet, öğrenci belgenizi öncelikle e-Devlet Kapısı üzerinden temin edebilirsiniz [Kaynak 1]. Üniversitenin resmi işlemlerinde e-Devlet platformu üzerinden alınan e-imzalı öğrenci belgesi zorunlu veya geçerli belgeler arasında kabul edilmektedir [Kaynak 2, 3, 7, 9]. Ayrıca öğrenci kayıtları da e-Devlet üzerinden yapılabilmektedir [Kaynak 8].\n\nDayanak: [Kaynak 1] Öğrenci İşleri İletişim ve Belge İşlemleri; [Kaynak 2] Burs programının başvuru koşulları, detayları ve başvuru işlemleri için; [Kaynak 3] KURUMLAR ARASI VE YURT DIŞI; [Kaynak 8] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "ogrenci_belgesi_transkript_006",
+      "question": "Onaylı transkripti nereden alırım?",
+      "cevap_ozeti": "639b4ffc64801355",
+      "iddialar": [
+        {
+          "iddia": "Öğrenci, sosyal transkript belgesini kurum onaylı olarak alabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Sosyal transkript başvurusu yapan tüm öğrenciler (Madde 10, Madde 4)",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Erasmus+ kapsamında gelen öğrencilerin transkriptleri Öğrenci İşleri Daire Başkanlığı tarafından hazırlanır.",
+          "kaynak": 10,
+          "kimin_icin": "Gelen Erasmus+ öğrencileri (Yabancı/Değişim öğrencileri)",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Onaylı transkriptin nasıl alınacağına dair net bir yol haritası (örn: Öğrenci İşleri'ne dilekçe, online sistem vb.) eksiktir. Cevap sadece 'sosyal transkript' ve 'Erasmus öğrencileri' için geçerli kuralları vererek soruyu yanıtlamamıştır.",
+      "alinti": "Öğrenci sosyal transkript belgesini STS üzerinden görebilir ve basılı kopyasını edinebilir.",
+      "neden": "Cevap, lisans öğrencisinin akademik transkriptini sormasına rağmen sadece 'sosyal transkript' (toplumsal katkı) ve 'Erasmus gelen öğrencileri' için geçerli bilgileri vermiştir. Soran öğrenci için geçerli olan akademik transkript alma prosedürü kanıtlarda net olarak belirtilmemiş veya cevapta yer almamıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖğrenci, öğrenim süresi boyunca gerçekleştirdiği faaliyetlerin yer aldığı sosyal transkript belgesini kurum onaylı olarak alabilmektedir [Kaynak 1]. Ayrıca Erasmus+ kapsamında gelen öğrencilerin transkriptleri, notların Öğrenci İşleri Daire Başkanlığına teslim edilmesini takiben Öğrenci İşleri Daire Başkanlığı tarafından hazırlanarak öğrenciye ve Erasmus+ Ofisine sunulmaktadır [Kaynak 10].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi Sosyal Transkript Yönergesi; [Kaynak 10] Düzce Üniversitesi Erasmus+ Programı Yönergesi"
+    },
+    {
+      "id": "disiplin_islemleri_004",
+      "question": "Kınama cezası hangi fiiller için verilir?",
+      "cevap_ozeti": "565c34fac12bd43b",
+      "iddialar": [
+        {
+          "iddia": "Kınama cezası, yükseköğretim kurumu yetkililerince istenilen bilgileri yanıltmak amacıyla eksik veya yanlış bildirenler için verilir.",
+          "kaynak": 1,
+          "kimin_icin": "Öğrenciler (Disiplin Suç ve Cezaları kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ders, seminer, sınav, uygulama, laboratuvar, atölye çalışması, bilimsel toplantı ve konferans gibi çalışmaların düzenini bozanlara kınama cezası uygulanır.",
+          "kaynak": 1,
+          "kimin_icin": "Öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yükseköğretim kurumu içinde izinsiz olarak bildiri dağıtan, afiş veya pankart asanlar kınama cezası almaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kurumca veya kurumun izniyle asılmış güncel duyuruları, program ve benzerlerini koparan, yırtan, değiştiren, karalayan veya kirletenler kınama cezası almaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınavlarda kopyaya teşebbüs edenler kınama cezası gerektiren eylemi işlemiş sayılır.",
+          "kaynak": 1,
+          "kimin_icin": "Öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Üniversite kampüsünde üniversite senatosu tarafından belirlenen alanlar dışında sigara ve diğer tütün ürünleri ile elektronik sigara kullananlar hakkında kınama cezası verilir.",
+          "kaynak": 1,
+          "kimin_icin": "Öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Kınama cezasını gerektiren eylemler şunlardır 1) Yükseköğretim kurumu yetkililerince istenilen bilgileri yanıltmak amacıyla eksik veya yanlış bildirmek, 2) Ders, seminer, sınav... düzenini bozmak...",
+      "neden": "Cevap, kınama cezasını gerektiren tüm fiilleri Kanıt 1'deki liste ile birebir uyumlu şekilde ve eksiksiz olarak sunmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nKınama cezası, yükseköğretim kurumu yetkililerince istenilen bilgileri yanıltmak amacıyla eksik veya yanlış bildirenler için verilmektedir [Kaynak 1]. Ayrıca ders, seminer, sınav, uygulama, laboratuvar, atölye çalışması, bilimsel toplantı ve konferans gibi çalışmaların düzenini bozanlara da bu ceza uygulanmaktadır [Kaynak 1]. Yükseköğretim kurumu içinde izinsiz olarak bildiri dağıtan, afiş veya pankart asanlar ile kurumca veya kurumun izniyle asılmış güncel duyuruları, program ve benzerlerini koparan, yırtan, değiştiren, karalayan veya kirletenler kınama cezası almaktadır [Kaynak 1]. Sınavlarda kopyaya teşebbüs edenler de kınama cezası gerektiren eylemleri işlemiş sayılmaktadır [Kaynak 1]. Son olarak, üniversite kampüsünde üniversite senatosu tarafından belirlenen alanlar dışında sigara ve diğer tütün ürünleri ile elektronik sigara kullananlar hakkında kınama cezası verilmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Disiplin Suç ve Cezaları"
+    },
+    {
+      "id": "disiplin_islemleri_005",
+      "question": "Savunma alınmadan disiplin cezası verilebilir mi?",
+      "cevap_ozeti": "974b94cb8e802497",
+      "iddialar": [
+        {
+          "iddia": "Hakkında disiplin soruşturması başlatılan öğrenciye iddialar hakkında savunma imkânı tanınmadan disiplin cezası verilemez.",
+          "kaynak": 1,
+          "kimin_icin": "Disiplin soruşturması açılan öğrenciler (şüpheliler).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Hakkında disiplin soruşturması başlatılan öğrenciye (şüpheli), iddialar hakkında savunma imkânı tanınmadan disiplin cezası verilemez.",
+      "neden": "Cevap, kanıtlardaki açık hükmü doğru şekilde yansıtarak soruyu net bir şekilde yanıtlamıştır ve önemli bir eksiklik içermez.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, hakkında disiplin soruşturması başlatılan öğrenciye iddialar hakkında savunma imkânı tanınmadan disiplin cezası verilemez [Kaynak 1].\n\nDayanak: [Kaynak 1] Disiplin Suç ve Cezaları"
+    },
+    {
+      "id": "disiplin_islemleri_006",
+      "question": "Disiplin kararına kaç gün içinde itiraz edilir?",
+      "cevap_ozeti": "d29a83948d68996d",
+      "iddialar": [
+        {
+          "iddia": "Disiplin cezalarına karşı itiraz süresi 15 gündür.",
+          "kaynak": 2,
+          "kimin_icin": "Disiplin amirleri ve kurulları tarafından verilen disiplin cezaları alan öğrenciler (2547 Sayılı Kanun Madde 54).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtiraz, Üniversite Yönetim Kuruluna yapılır.",
+          "kaynak": 3,
+          "kimin_icin": "Disiplin cezası alan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Disiplin amirleri ve kurullarınca verilen disiplin cezalarına karşı on beş gün içinde üniversite yönetim kuruluna itiraz edilebilir.",
+      "neden": "Cevap, kanıtlarda açıkça belirtilen 15 günlük itiraz süresini ve yetkili mercii (Üniversite Yönetim Kurulu) doğru şekilde vermektedir. Soru genel bir disiplin cezası itirazını sorduğu için ek bir istisna veya eksik bilgi bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDisiplin amirleri ve kurullarınca verilen disiplin cezalarına karşı 15 gün içinde Üniversite Yönetim Kuruluna itiraz edilebilir [Kaynak 2] [Kaynak 3].\n\nDayanak: [Kaynak 3] Disiplin Suç ve Cezaları; [Kaynak 2] 2547 Sayılı Yükseköğretim Kanunun 54.maddesi (Yürürlükte Bulunan Öğrencilerin Disiplin İşleri Hükümleri)"
+    },
+    {
+      "id": "akademik_takvim_duyurular_004",
+      "question": "Kayıt yenileme tarihleri akademik takvimde yazar mı?",
+      "cevap_ozeti": "c13e490d1f8ff27a",
+      "iddialar": [
+        {
+          "iddia": "Kayıt yenileme işlemleri akademik takvimde belirtilen süreler içerisinde yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği kapsamında tüm lisans öğrencileri (Madde 7).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler, akademik takvimde belirtilen süre içerisinde öğrenim katkı paylarının yarıyıl taksitini yatırarak ve alacakları dersleri seçerek internet üzerinden kayıt yenileme işlemlerini yapar.",
+      "neden": "Cevap, sorulan soruyu doğrudan ve kanıtlarla desteklenen bir şekilde yanıtlamaktadır. Kayıt yenilemenin akademik takvimdeki sürelere bağlı olduğu Madde 7'de açıkça belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, kayıt yenileme işlemleri akademik takvimde belirtilen süreler içerisinde yapılır [Kaynak 1] [Kaynak 4].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 4] Düzce Üniversitesi Uluslararası Ortak Eğitim ve Öğretim Programları Yönergesi"
+    },
+    {
+      "id": "akademik_takvim_duyurular_006",
+      "question": "Final ve bütünleme tarihleri akademik takvimde yer alır mı?",
+      "cevap_ozeti": "3c5c3168c71891c9",
+      "iddialar": [
+        {
+          "iddia": "Yarıyıl sonu sınavları Senato tarafından kabul edilen akademik takvimde belirtilen süreler içinde yapılır.",
+          "kaynak": 13,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 27 - Sınavlar)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bütünleme sınavı yarıyıl sonu sınavının yerine geçer.",
+          "kaynak": 6,
+          "kimin_icin": "Düzce Üniversitesi önlisans ve lisans öğrencileri (Madde 15 - Başarı Notlarının Hesaplanması)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Sınavların akademik takvimde yer alıp alınmadığına dair net bir 'evet' ifadesi veya somut tarih aralıkları (örneğin Güz/Bahar dönemi için) belirtilmemiştir. Sadece 'takvimde belirtilen süreler içinde' denilerek sorunun doğrudan cevabı (varlığı) dolaylı bırakılmıştır.",
+      "alinti": "Yarıyıl sonu sınavları Senato tarafından kabul edilen akademik takvimde belirtilen süreler içinde yapılır.",
+      "neden": "Cevap, yönetmeliklere atıfta bulunarak sınavların takvime dayandığını belirtse de, öğrencinin 'yer alır mı' sorusuna net bir onay veya somut tarih vermeden geçmiştir; bu da cevabı eksik ve belirsiz kılar.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, yarıyıl sonu sınavları Senato tarafından kabul edilen akademik takvimde belirtilen süreler içinde yapılmaktadır [Kaynak 13]. Bütünleme sınavı ise yarıyıl sonu sınavının yerine geçmektedir [Kaynak 6].\n\nDayanak: [Kaynak 13] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 6] D.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi"
+    },
+    {
+      "id": "yaz_okulu_004",
+      "question": "Yaz okulunda devam zorunluluğu var mı?",
+      "cevap_ozeti": "79e5b470f8de23c1",
+      "iddialar": [
+        {
+          "iddia": "Daha önce alınıp devam koşulu yerine getirilen bir dersin tekrarı durumunda yaz okulunda devam zorunluluğu aranmamaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Yaz okulunda daha önce başarıyla tamamlanmış bir dersi tekrar alan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Üniversite dışında yaz okulunda ders alan öğrencilerin kendi üniversitelerinden eşdeğer ders için devam koşulunu sağladıklarına dair yazı getirmeleri halinde devam zorunluluğu aranmamaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Üniversite dışında yaz okulunda ders alan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Daha önce alınıp devam koşulu yerine getirilen bir dersin tekrarı durumunda yaz okulunda devam zorunluluğu aranmaz.",
+      "neden": "Cevap, verilen kanıtlara dayanarak soruyu doğru ve eksiksiz bir şekilde yanıtlamaktadır; genel kural olarak devamın zorunlu olduğu ancak belirtilen istisnai durumlarda (tekrar veya dış üniversite) aranmadığı açıkça ifade edilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDaha önce alınıp devam koşulu yerine getirilen bir dersin tekrarı durumunda yaz okulunda devam zorunluluğu aranmamaktadır [Kaynak 1]. Ayrıca, üniversite dışında yaz okulunda ders alan öğrencilerin kendi üniversitelerinden eşdeğer ders için devam koşulunu sağladıklarına dair yazı getirmeleri halinde de devam zorunluluğu aranmamaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "yaz_okulu_005",
+      "question": "Yaz okulunda en fazla kaç AKTS alınabilir?",
+      "cevap_ozeti": "75e28ee60e8ffdb0",
+      "iddialar": [
+        {
+          "iddia": "Yaz okulunda toplam 24 AKTS kredisini aşmamak üzere ders alınabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Üniversitemizin bünyesinde yürütülen ön lisans ve lisans programlarına/bölümlerine kayıtlı olan öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Not ortalaması 2,25 ve üzerinde olan öğrenciler öncelikle bulunduğu dönem ve daha önceki dönem dersleri olmak üzere en çok 24 AKTS'lik ders alabilir.",
+          "kaynak": 3,
+          "kimin_icin": "Bilgisayar Mühendisliği Bölümü öğrencileri (Not ortalaması 2,25 ve üzerinde olanlar)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yaz okulunda ders ekleme, ders bırakma ve dersten çekilme işlemleri uygulanmamaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Yaz okuluna kayıt yaptıran tüm öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Not ortalaması 2,25'in altında olan veya 4. yarıyılını tamamlamış öğrencilerin sadece bulundukları dönem ve öncesi dersleri alabileceği kuralı (Kaynak 3).",
+      "alinti": "Üniversitemizin bünyesinde yürütülen ön lisans ve lisans programlarına/bölümlerine kayıtlı olan öğrenciler, üniversitemiz birimlerinde ya da diğer üniversitelerde açılacak olan yaz okulunda toplam 24 (yirmidört) AKTS kredisini aşmamak üzere ders alabilirler.",
+      "neden": "Cevap genel kuralı doğru vermiş ancak Bilgisayar Mühendisliği öğrencisi için kritik olan GPA şartına bağlı istisnai durumları (düşük not ortalaması veya son sınıf durumu) içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖğrenciler, yaz okulunda toplam 24 AKTS kredisini aşmamak üzere ders alabilirler [Kaynak 1]. Not ortalaması 2,25 ve üzerinde olan öğrenciler ise öncelikle bulunduğu dönem ve daha önceki dönem dersleri olmak üzere en çok 24 AKTS'lik ders alabilmektedir [Kaynak 3]. Yaz okulunda ders ekleme, ders bırakma ve dersten çekilme işlemleri uygulanmamaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Yaz Okulu Yönergesi; [Kaynak 3] Bilgisayar Mühendisliği - Yaz Okulu"
+    },
+    {
+      "id": "yaz_okulu_006",
+      "question": "Yaz okulunda başka üniversiteden ders alabilir miyim?",
+      "cevap_ozeti": "4919a96770d035fa",
+      "iddialar": [
+        {
+          "iddia": "Diğer üniversitelerden yaz okulunda ders almak mümkündür.",
+          "kaynak": 12,
+          "kimin_icin": "Yaz okulu kayıtlı tüm öğrenciler (Madde 13 başlığı altında 'Öğrenciler' ifadesi geçmektedir).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İlgili bölüm veya anabilim dalı başkanlığının onayı alınmalıdır.",
+          "kaynak": 12,
+          "kimin_icin": "Diğer üniversitelerden ders almak isteyen öğrenciler (Madde 13-1).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Eşdeğer ders şartı sağlanmalıdır.",
+          "kaynak": 12,
+          "kimin_icin": "Diğer üniversitelerden ders almak isteyen öğrenciler (Madde 13-1).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru süreci için 'FORM 18'in doldurulup Bölüm Sekreterliğine teslim edilmesi gerektiği ve ders içeriğinin en az %80 oranında eşdeğer olması şartı gibi detaylar eksiktir.",
+      "alinti": "Öğrenciler ilgili bölüm/anabilim dalı başkanlığının onayı alınması şartıyla, diğer üniversitelerde eşdeğer ders alabilirler.",
+      "neden": "Cevap soruyu doğru yanıtlamaktadır ancak başvuru için gerekli olan spesifik form (Form 18) ve eşdeğerlik oranı (%80) gibi kritik prosedürel detayları içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ilgili bölüm veya anabilim dalı başkanlığının onayı alınması ve eşdeğer ders şartının sağlanması koşuluyla diğer üniversitelerden yaz okulunda ders alabilirsiniz [Kaynak 5] [Kaynak 12].\n\nDayanak: [Kaynak 5] Bilgisayar Mühendisliği - Yaz Okulu; [Kaynak 12] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "muafiyet_intibak_004",
+      "question": "Muafiyet başvurusu hangi tarihlerde yapılır?",
+      "cevap_ozeti": "64c4e89596c02d1f",
+      "iddialar": [
+        {
+          "iddia": "Üniversiteye ilk defa kayıt yaptıran öğrenciler, derslerin başlama tarihinden en geç iki hafta içinde başvurmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Üniversiteye ilk defa kayıt yaptıran öğrenciler (Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ek kontenjanla gelen öğrenciler, kayıt oldukları gün itibarıyla bir hafta içinde başvurmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Ek kontenjanla gelen öğrenciler (Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Dikey geçişle gelen öğrenciler, kayıt yaptırdıkları tarihten itibaren en geç bir hafta içinde başvurmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Dikey geçişle gelen öğrenciler (Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kayıt donduran öğrenciler, kayıt dondurma süresinin bitişini takip eden yarıyıldaki derslerin başlama tarihinden en geç iki hafta içinde başvurmalıdır.",
+          "kaynak": 7,
+          "kimin_icin": "Kayıt donduran öğrenciler (Madde 5)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Yatay geçişle gelen öğrencilerin ders muafiyeti için ayrıca başvuru yapmadığı, bunun yerine kayıt sonrası doğrudan komisyon tarafından yapıldığı bilgisi eksiktir. Ayrıca soru 'hangi tarihlerde' diye sorduğu için, akademik takvimde belirlenen spesifik tarihlerin (örneğin her yılın başında ilan edilen) takip edilmesi gerektiği veya bu sürelerin akademik takvime bağlı olduğu vurgulanmamıştır.",
+      "alinti": "Üniversiteye ilk defa kayıt yaptıran öğrenciler, kayıt yaptırdıkları ilgili yarıyılda Üniversite akademik takviminde belirlenen derslerin başlama tarihinden en geç iki hafta içinde; ek kontenjanla gelen öğrenciler ise kayıt oldukları gün itibari ile bir hafta içinde ders muafiyeti için başvurmak zorundadır.",
+      "neden": "Cevap, soruyu soran sıradan lisans öğrencisi (ilk kayıt) ve diğer yaygın gruplar için geçerli olan süreleri kanıtlarla doğru vermiş ancak yatay geçiş durumu gibi önemli bir istisnayı atlamıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÜniversiteye ilk defa kayıt yaptıran öğrenciler derslerin başlama tarihinden en geç iki hafta içinde, ek kontenjanla gelen öğrenciler ise kayıt oldukları gün itibarıyla bir hafta içinde başvurmalıdır [Kaynak 2]. Dikey geçişle gelen öğrenciler kayıt yaptırdıkları tarihten itibaren en geç bir hafta içinde başvurmak zorundadır [Kaynak 2]. Programından feragat ederek öğrenime dönen öğrenciler ile kayıt donduran öğrenciler ise kayıt dondurma süresinin bitişini takip eden yarıyıldaki derslerin başlama tarihinden en geç iki hafta içinde başvurularını yapmak zorundadır [Kaynak 7].\n\nDayanak: [Kaynak 2] D.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları"
+    },
+    {
+      "id": "muafiyet_intibak_005",
+      "question": "İntibak sonucu nereden öğrenilir?",
+      "cevap_ozeti": "7135b1e4cf1ff04d",
+      "iddialar": [
+        {
+          "iddia": "İntibak sonuçları ilgili yükseköğretim kurumunun internet sayfasında ilan edilir.",
+          "kaynak": 1,
+          "kimin_icin": "Yatay geçiş için başvuran adaylar (Madde 8, Madde 8(1))",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İntibak sonuçları ilgili birimin web sayfasında ilan edilir.",
+          "kaynak": 5,
+          "kimin_icin": "Kurum içi yatay geçiş değerlendirme sonuçları (Madde 9, Madde 9(1))",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "İntibak programı ve hangi sınıfa/yarıyıla intibak edildiği bilgisi sadece web sayfasında duyurulmaz; asıl adaylara kendileri hakkındaki karar 'yazılı olarak tebliğ edilir' [Kaynak 1]. Ayrıca, intibakın kesinleşmesi için kayıt işleminin tamamlanıp YÖKSİS'e işlenmesi gerekir [Kaynak 1].",
+      "alinti": "Yatay geçiş hakkı kazananlara kendileri hakkındaki karar yazılı olarak tebliğ edilir.",
+      "neden": "Cevap sadece duyuru yerini belirtmiş, ancak öğrencinin intibak durumunu (hangi sınıfa geçtiği) öğrenmesinin asıl yolu olan 'yazılı tebliğ' ve 'YÖKSİS kaydı' gibi kritik bilgileri eksik bırakmıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİntibak ve değerlendirme sonuçları, ilgili yükseköğretim kurumunun veya ilgili birimin internet ve web sayfasında ilan edilerek duyurulur [Kaynak 1] [Kaynak 5].\n\nDayanak: [Kaynak 1] Yükseköğretim Önlisans/Lisans Yatay Geçiş Yönetmeliği; [Kaynak 5] D.Ü. Kurum İçi ve Kurumlar Arası Yatay Geçiş Esaslarına İlişkin Yönerge"
+    },
+    {
+      "id": "muafiyet_intibak_006",
+      "question": "Daha önce aldığım dersin kredisi düşükse yine de sayılır mı?",
+      "cevap_ozeti": "dce39d56845b2756",
+      "iddialar": [
+        {
+          "iddia": "Ders muafiyeti, not dökümündeki AKTS veya ulusal kredi üzerinden yapılır.",
+          "kaynak": 6,
+          "kimin_icin": "Ders muafiyeti başvurusu yapan tüm öğrenciler (önceki yükseköğretim kurumundan gelenler).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "AKTS ile içerik arasında %75 oranında uyum sağlanması yeterlidir.",
+          "kaynak": 6,
+          "kimin_icin": "Ders muafiyeti başvurusu yapan tüm öğrenciler (önceki yükseköğretim kurumundan gelenler).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Sorun 'daha önce alınan dersin kredisi düşükse sayılır mı' şeklindedir. Kanıtlar, muafiyet için %75 uyum gerektiğini belirtse de, kredi farkının (düşük kredi) muafiyete engel olup olmadığını veya bu durumda ne yapılması gerektiğini açıkça açıklamamaktadır. Ayrıca öğrenci 'lisans öğrencisi' olarak tanımlanmış ve bağlamda önceki eğitim kurumu belirtilmemiştir; ancak cevap doğrudan 'ders muafiyeti' (genellikle başka kurumdan gelenler için) prosedürüne atıfta bulunarak, sorunun niyetini (muhtemelen tekrar kayıt veya intibak/kredi saydırma) tam olarak karşılamamaktadır.",
+      "alinti": "AKTS/ulusal kredinin ve içeriğin %75 oranında uyumun sağlanması yeterlidir.",
+      "neden": "Cevap, ders muafiyeti için kredi ve içerik uyumu şartını belirtse de, sorulan 'düşük kredi' durumunun bu kural kapsamında nasıl değerlendirileceğine veya bunun yerine başka bir prosedürün (örneğin intibak) gerekip gerekmediğine dair net bir yanıt vermemektedir. Ayrıca bağlamda öğrencinin önceki eğitim durumu belirtilmediği için muafiyet kuralının doğrudan uygulanabilirliği belirsizdir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDers muafiyeti, not dökümü belgesindeki AKTS veya ulusal kredi üzerinden yapılır ve AKTS ile içeriğin %75 oranında uyum sağlaması yeterlidir [Kaynak 6].\n\nDayanak: [Kaynak 6] D.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları"
+    },
+    {
+      "id": "staj_007",
+      "question": "Bilgisayar mühendisliği öğrencisi döneminde staj yapamazsa daha sonra nasıl saydırır?",
+      "cevap_ozeti": "ed954b24db65adcb",
+      "iddialar": [
+        {
+          "iddia": "Öğrenci staj dersine daha önceden kayıtlanmışsa, yeni dönemde harç ücreti yatırarak staj dersine kayıtlanmadan en son kayıtlandığı dönemdeki staj notuna girilmesi sağlanır.",
+          "kaynak": 10,
+          "kimin_icin": "Staj dersine daha önceden kayıt olmuş ve normal öğretim süresi bitimini takip eden eğitim-öğretim döneminin başına kadar stajını bitiremeyen öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrenci staj dersine ilk kez kayıtlanacaksa, yeni dönemde harç ücreti yatırarak staj dersine kayıtlanması ve notunun dönem sonu sınavları ile birlikte girilmesi gerekir.",
+          "kaynak": 10,
+          "kimin_icin": "Staj dersine ilk kez kayıtlanacak olan ve normal öğretim süresi bitimini takip eden eğitim-öğretim döneminin başına kadar stajını bitiremeyen öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenci staj dersine daha önceden kayıtlanmamış ise; normal öğretim süresi bitimini takip eden eğitim-öğretim döneminin başına kadar (yaz okulu dahil) stajını bitiremeyen öğrencilerin yeni dönemde harç ücreti yatırarak staj dersine kayıtlanmadan en son kayıtlandığı dönemdeki staj notuna girilmesi",
+      "neden": "Cevap, kanıtlardaki ilgili maddeyi doğru şekilde yorumlayarak, öğrencinin daha önce staj dersi alıp almadığı durumuna göre iki farklı senaryoyu (not güncellemesi veya yeni kayıt ve sınav) açıkça belirtmektedir. Soran öğrenci 'döneminde yapamazsa' diyerek genel bir zaman dilimi sorduğu için, mezuniyet sürecindeki bu özel durumun yönetimi doğru şekilde açıklanmıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği öğrencisinin normal öğretim süresi bitimini takip eden eğitim-öğretim döneminin başına kadar stajını bitirememesi durumunda izlenecek yol staj dersine daha önceden kayıtlanıp kayıtlanmadığına göre değişmektedir. Öğrenci staj dersine daha önceden kayıtlanmış ise, yeni dönemde harç ücreti yatırarak staj dersine kayıtlanmadan en son kayıtlandığı dönemdeki staj notuna girilmesi sağlanmaktadır [Kaynak 10]. Öğrenci staj dersine ilk kez kayıtlanacak ise, yeni dönemde harç ücreti yatırarak staj dersine kayıtlanması ve notunun dönem sonu sınavları ile birlikte girilmesi gerekmektedir [Kaynak 10].\n\nDayanak: [Kaynak 10] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "mezuniyet_007",
+      "question": "Bilgisayar mühendisliğinde mezun olabilmek için staj dışında hangi temel şartlar sağlanmalı?",
+      "cevap_ozeti": "702bb33389f2ea88",
+      "iddialar": [
+        {
+          "iddia": "Öğretim programlarındaki derslere devam edilip tümünden başarılı olunması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mezuniyet ve dereceye giren öğrenciler (Genel kural)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "AGNO'nun en az 2.50 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mezuniyet ve dereceye giren öğrenciler (Genel kural)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Toplam alınan derslerin AKTS toplamının 240 olması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "2013 ve sonrası girişli öğrenciler (AKTS'ye tabi olanlar)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Her dönem için toplam alınan derslerin en az 30 AKTS olması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Genel öğrenciler (AKTS sistemi uygulananlar)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "3. ve 4. yarıyıllarda birer tane üniversite seçmelisi (US kodlu), 5. ve 6. yarıyıllarda birer tane fakülte seçmelisi (MS kodlu) ders alınmalıdır.",
+          "kaynak": 3,
+          "kimin_icin": "Genel öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "7. ve 8. yarıyıllardaki seçmeli derslerin toplamı 5+5'ten 10 tane farklı seçmeli ders olmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Genel öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Cevap, soruda 'staj dışında' denmesine rağmen stajın bir mezuniyet şartı olduğunu (veya en azından stajın tamamlanmış olması gerektiğini) açıkça belirtmemektedir. Kanıt 1'de 'diğer bütün çalışmalarını tamamlamış olmaları' ifadesi geçse de, Bilgisayar Mühendisliği için stajın zorunlu bir ders/şart olduğu (Kanıt 4 ve 8'den anlaşılan) belirtilmemiştir. Ayrıca cevap, AKTS şartının sadece belirli giriş yıllarına (2013 öncesi istisnası) değil genel geçer olduğunu ima eder ancak Kanıt 2'de 2010-2012 girişlileri için farklı (157 kredi) bir kural olduğu belirtilmiştir. Bu nüansın açıklanmaması veya stajın 'diğer çalışmalar' kapsamında mı yoksa ayrı bir şart mı olduğu belirsizdir.",
+      "alinti": "Mezuniyet ve dereceye giren öğrenciler MADDE 36- (1) Mezun olmaya hak kazanmak için öğrencilerin; öğretim programlarındaki derslere devam edip tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+      "neden": "Cevap, genel mezuniyet şartlarını (devam, not ortalaması, AKTS) doğru aktarmaktadır ancak sorunun 'staj dışında' vurgusuna rağmen stajın da bir zorunluluk olup olmadığını veya hangi öğrenci grubu için hangi kredi sisteminin geçerli olduğunu (2013 öncesi vs sonrası ayrımı) netleştirmemiştir. Ancak temel şartlar kanıtlarla uyumludur.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği'nde mezun olabilmek için öğretim programlarındaki derslere devam edilip tümünden başarılı olunması, AGNO'nun en az 2.50 olması ve diğer bütün çalışmaların tamamlanması gerekir [Kaynak 1]. Toplam alınan derslerin AKTS toplamının 240 olması ve her dönem için toplam alınan derslerin en az 30 AKTS olması gerekmektedir [Kaynak 2]. Ayrıca 3. ve 4. yarıyıllarda birer tane üniversite seçmelisi (US kodlu), 5. ve 6. yarıyıllarda birer tane fakülte seçmelisi (MS kodlu) ders alınmalıdır [Kaynak 3]. 7. ve 8. yarıyıllardaki seçmeli derslerin toplamı 5+5'ten 10 tane farklı seçmeli ders olmalıdır [Kaynak 2].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 2] MEZUNİYET İŞLEMLERİ İLE İLGİLİ DİKKAT EDİLMESİ GEREKENLER"
+    },
+    {
+      "id": "yaz_okulu_007",
+      "question": "Bilgisayar mühendisliği yaz okulunda devam zorunluluğu var mı?",
+      "cevap_ozeti": "57bb6afbd84b2106",
+      "iddialar": [
+        {
+          "iddia": "Daha önce alınıp devam koşulu yerine getirilen bir dersin tekrarı durumunda yaz okulunda devam zorunluluğu aranmaz.",
+          "kaynak": 3,
+          "kimin_icin": "Yaz okulunda ders alan tüm öğrenciler (genel kural).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Üniversite dışında yaz okulunda ders alan öğrenciler, kendi üniversitelerinden eşdeğer ders için devam koşulunu sağladıklarına dair yazı getirmeleri halinde devam zorunluluğu aranmaz.",
+          "kaynak": 3,
+          "kimin_icin": "Düzce Üniversitesi dışında yaz okulunda ders alan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Derse devam zorunluluğu ile ilgili bu hüküm 2024-2025 eğitim öğretim yılı yaz okulundan itibaren uygulanmaktadır.",
+          "kaynak": 5,
+          "kimin_icin": "Yaz okulu uygulamaları (Geçici Madde-1).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Daha önce alınıp devam koşulu yerine getirilen bir dersin tekrarı durumunda yaz okulunda devam zorunluluğu aranmaz.",
+      "neden": "Cevap, sorulan 'devam zorunluluğu var mı' sorusuna Kanık 3'teki madde 9(2) hükmüne dayanarak net bir şekilde ve doğru bir şekilde cevap vermektedir. Başka bir önemli eksik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği yaz okulunda, daha önce alınıp devam koşulu yerine getirilen bir dersin tekrarı durumunda devam zorunluluğu aranmamaktadır [Kaynak 3]. Üniversite dışında yaz okulunda ders alan öğrenciler ise kendi üniversitelerinden eşdeğer ders için devam koşulunu sağladıklarına dair yazı getirmeleri halinde devam zorunluluğundan muaf olmaktadır [Kaynak 3]. Derse devam zorunluluğu ile ilgili bu hüküm 2024-2025 eğitim öğretim yılı yaz okulundan itibaren uygulanmaktadır [Kaynak 5].\n\nDayanak: [Kaynak 1] Bilgisayar Mühendisliği - Yaz Okulu; [Kaynak 3] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "yaz_okulu_008",
+      "question": "Bilgisayar mühendisliği bölümünde yaz okulunda başka üniversiteden ders alabilir miyim?",
+      "cevap_ozeti": "575b42d3daff9bd5",
+      "iddialar": [
+        {
+          "iddia": "Diğer üniversitelerden eşdeğer ders almak için ilgili bölüm başkanlığının onayı alınmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Lisans öğrencileri (Yaz Okulu kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kendi bölümünde ders açılsa bile, bölüm başkanlığının uygun görmesi durumunda diğer üniversitelerin program/bölümünde açılan derslere kayıt yaptırılabilir.",
+          "kaynak": 5,
+          "kimin_icin": "Yaz okulunda ders alacak öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru için FORM 18'in doldurulması, onaylı ders içeriklerinin eklenmesi ve AKTS/ders içeriği uyumunun en az %80 olması şartı.",
+      "alinti": "Diğer üniversitelerden ders alma MADDE 13 - (1) Öğrenciler ilgili bölüm/anabilim dalı başkanlığının onayı alınması şartıyla, diğer üniversitelerde eşdeğer ders alabilirler.",
+      "neden": "Cevap soruyu doğru yanıtlamış ancak başvuru sürecindeki kritik prosedürleri (form ve uyum oranı) içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ilgili bölüm veya anabilim dalı başkanlığının onayı alınması şartıyla diğer üniversitelerden eşdeğer ders alabilirsiniz [Kaynak 1], [Kaynak 13]. Hatta kendi bölümünüzde ders açılsa bile bölüm başkanlığının uygun görmesi durumunda diğer üniversitelerin program veya bölümlerinde açılan derslere kayıt yaptırabilirsiniz [Kaynak 5].\n\nDayanak: [Kaynak 1] Bilgisayar Mühendisliği - Yaz Okulu; [Kaynak 5] D.Ü. Yaz Okulu Yönergesi"
+    }
+  ]
+}
