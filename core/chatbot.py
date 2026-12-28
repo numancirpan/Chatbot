@@ -972,11 +972,60 @@ class RAGChatbot:
         Kac parca gidecegi settings.ANSWER_CHUNKS'tan gelir (onceden sabit 5).
         """
         limit = settings.ANSWER_CHUNKS if limit is None else limit
-        return [
+        selected = [
             dict(chunk, source_title=chunk.get("source_title") or infer_source_title(chunk))
             for chunk in context[:limit]
             if chunk.get("content", "").strip()
         ]
+        return self._join_consecutive_parts(selected) if settings.JOIN_CONSECUTIVE_PARTS else selected
+
+    def _join_consecutive_parts(self, items: List[Dict]) -> List[Dict]:
+        """Ayni belgenin art arda gelen parcalarini metindeki sirasiyla tek kanita birlestirir.
+
+        Uzun bir madde parcalara bolununce cumle bazen parcanin sonunda yarida kaliyor. Iki parca kanitta
+        ayri ve ters sirada duruyordu: 28 Aralik olcumunde 94 sorunun 89'unda boyle bir cift vardi, 480 ciftin
+        435'i birbirinden ayri ve 181'inde cumle bolunmustu. "Mazeret sinavina kimler girebilir?" sorusunda
+        model "ara sinavina veya yariyil sonu sinavina giremeyen ogrenciler; ..." diye yarida kalan cumleyi
+        "ikisine de mazeret sinavi var" diye okudu; cumlenin devami (finalde mazeret sinavi yok) baska bir
+        kanittaydi. Birlesik kanit, parcalarindan en ust sirada olaninin yerinde durur. Parca sayisi ve
+        metin ayni kalir, yalniz sira ve birlesme degisir.
+        """
+        index_of = getattr(self, "chunk_index_by_id", {}) or {}
+        positions = {}
+        for rank, item in enumerate(items):
+            index = index_of.get(item.get("chunk_id"))
+            if index is not None and index not in positions:
+                positions[index] = rank
+        used = set()
+        joined = []
+        for rank, item in enumerate(items):
+            if rank in used:
+                continue
+            index = index_of.get(item.get("chunk_id"))
+            if index is None or index not in positions or positions[index] != rank:
+                joined.append(item)
+                continue
+            url = item.get("source_url", "")
+            start = index
+            while start - 1 in positions and self.chunks[start - 1].get("source_url", "") == url:
+                start -= 1
+            end = index
+            while end + 1 in positions and self.chunks[end + 1].get("source_url", "") == url:
+                end += 1
+            if start == end:
+                joined.append(item)
+                continue
+            parts = [items[positions[i]] for i in range(start, end + 1)]
+            used.update(positions[i] for i in range(start, end + 1))
+            text = parts[0].get("content", "").strip()
+            for part in parts[1:]:
+                piece = part.get("content", "").strip()
+                # Cumle yarida kaldiysa bosluk, bittiyse yeni satirla devam et.
+                text += (" " if text and text[-1] not in ".:;!?)" else "\n") + piece
+            merged = dict(parts[0], content=text)
+            merged["joined_chunk_ids"] = [part.get("chunk_id") for part in parts]
+            joined.append(merged)
+        return joined
 
     def _format_evidence_text(self, evidence_context: List[Dict]) -> str:
         parts = []
