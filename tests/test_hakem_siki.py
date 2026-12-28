@@ -47,6 +47,16 @@ def test_compare_ignores_changed_answers():
     assert hs.compare([dict(row, cevap_ozeti="baska")], reference) is None
 
 
+def test_an_unfitting_claim_makes_the_answer_suspect_whatever_the_verdict():
+    rows = [hs.judge(lambda *_: r, ROW, "") for r in (_reply(), _reply("eksik", uyuyor=False), _reply("yanlis"))]
+    assert [hs.is_suspect(row) for row in rows] == [False, True, True]
+    summary = hs.summarize(rows)
+    assert summary["supheli"] == 2 and not any(isinstance(value, list) for value in summary.values())  # 3. katman: yalniz sayi
+    reference = [{"id": "x1", "cevap_ozeti": hs.answer_hash(ROW["answer"]), "sonuc": "yanlis"}]
+    result = hs.compare([rows[1]], reference)
+    assert (result["bilinen_yanlisi_yakaladi"], result["bilinen_yanlisi_isaretledi"]) == (0, 1)
+
+
 def test_reference_has_no_layer_three():
     data = json.loads((Path(__file__).resolve().parents[1] / "data" / "hakem_kiyas.json").read_text(encoding="utf-8"))
     assert {item["set"] for item in data["kararlar"]} == {"answer", "pilot_makine"} and len(data["kararlar"]) == 114

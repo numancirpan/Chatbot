@@ -102,6 +102,14 @@ def judge(ask, row: dict, program: str, expected: str = "") -> dict:
     return {**result, **verdict, "alinti_kanitta": bool(quote) and quote in normalize(row["evidence"])}
 
 
+def is_suspect(row: dict) -> bool:
+    """Elle bakilacak cevap: hakem "yanlis" dedi ya da iddialardan birinin soran ogrenciye uymadigini yazdi.
+
+    Yerel model uymayan iddiayi cogu kez gorup yine de "dogru"/"eksik" diyor; karari kod toplar.
+    """
+    return row.get("sonuc") == "yanlis" or any(not claim["uyuyor"] for claim in row.get("iddialar", []))
+
+
 def summarize(rows: list) -> dict:
     total = len(rows)
     counts = Counter(row.get("sonuc", "hata") for row in rows)
@@ -111,6 +119,7 @@ def summarize(rows: list) -> dict:
         "hatasiz": total - counts["yanlis"] - counts["hata"],
         "tam_dogru": counts["dogru"],
         **{name: counts[name] for name in ("eksik", "yanlis", "bulunamadi")},
+        "supheli": sum(is_suspect(row) for row in rows),  # yalniz sayi: 3. katmanda da yazilir
         "judge_errors": counts["hata"],
         "alinti_kanitta_yok": sum(row.get("alinti_kanitta") is False and row.get("sonuc") != "bulunamadi" for row in rows),
         "uymayan_iddiali_dogru": sum(
@@ -140,6 +149,8 @@ def compare(rows: list, reference: list, old_ok: dict | None = None) -> dict | N
         "bilinen_yanlisi_yakaladi": sum(row["sonuc"] == "yanlis" for row in wrong),
         "bilinen_dogru": len(right),
         "dogruya_yanlis_dedi": sum(row["sonuc"] == "yanlis" for row in right),
+        "bilinen_yanlisi_isaretledi": sum(is_suspect(row) for row in wrong),
+        "dogruyu_isaretledi": sum(is_suspect(row) for row in right),
         "kacirdiklari": sorted(row["id"] for row in wrong if row["sonuc"] != "yanlis"),
         "bosuna_yanlis_dedikleri": sorted(row["id"] for row in right if row["sonuc"] == "yanlis"),
     }
