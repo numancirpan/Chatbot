@@ -48,6 +48,9 @@ class DocumentLabel:
     # sonu ek sure...) o grubu adlandiran kelimeler (kucuk harf, Turkce harfsiz, kelime basi). Soru bunlardan
     # birini anmazsa belge aramada geri plana alinir. Bos: belge herkes icin.
     named_only: Tuple[str, ...] = ()
+    # Ayni konuyu duzenleyen daha yeni tarihli ust belgeler: (baslik, tarih). Doluysa bu belgenin metni onlardan
+    # eskidir; cevapta degerler farkliysa ust belgeninki kural sayilir (cevap isteminde kanit notu olarak gider).
+    newer_rules: Tuple[Tuple[str, str], ...] = ()
 
 
 def document_key(url: str) -> str:
@@ -87,6 +90,16 @@ class Labels:
             )
             for url in [item["adres"], *item.get("kopyalar", [])]:
                 self.documents[label_key(url)] = label
+        # Ust belge basligi kendi etiketinden okunur (iki yerde yazilip ayrismasin); once butun etiketler okunmali.
+        for item in data["belgeler"]:
+            newer = tuple(
+                (self.documents[label_key(ref["adres"])].title, ref["tarih"])
+                for ref in item.get("yeni_ust_belge", [])
+                if label_key(ref["adres"]) in self.documents
+            )
+            if newer:
+                for url in [item["adres"], *item.get("kopyalar", [])]:
+                    self.documents[label_key(url)] = replace(self.documents[label_key(url)], newer_rules=newer)
 
     def label_for(self, url: str) -> Optional[DocumentLabel]:
         """Belgenin etiketi. "#bolum" icin ayri etiket yazildiysa o, yoksa belgenin kendi etiketi.
@@ -165,6 +178,11 @@ def label_errors(data: Dict) -> List[str]:
             bad = [w for w in words or [] if not w or w != normalize_text(w).strip()]
             if bad:
                 errors.append(f"{where}: yalniz_anilinca kelimesi normal yazilmamis {bad} (kucuk harf, Turkce harfsiz)")
+        for ref in item.get("yeni_ust_belge", []):
+            if not ref.get("tarih"):
+                errors.append(f"{where}: yeni_ust_belge tarihsiz")
+            if label_key(ref.get("adres", "")) not in {label_key(other["adres"]) for other in data["belgeler"]}:
+                errors.append(f"{where}: yeni_ust_belge etiketli degil ({ref.get('adres', '')})")
         if item.get("konu") not in topics:
             errors.append(f"{where}: taninmayan konu '{item.get('konu')}'")
         if not item.get("dayanak"):
