@@ -3,7 +3,7 @@
 import re
 from typing import Dict, List
 
-from core.etiketler import document_labels
+from core.etiketler import INTERNATIONAL, document_labels
 from core.text import normalize_text, tokenize
 
 
@@ -590,16 +590,36 @@ def _has_plain_lisans(normalized_title: str) -> bool:
     return any(word == "lisans" and (i == 0 or words[i - 1] != "on") for i, word in enumerate(words))
 
 
+# Yalniz yabanci uyruklu / uluslararasi ogrencilere ait belge (etiketinde hedef "uluslararasi"): soru
+# bunlari anmiyorsa geri plana alinir. "Burs başvurusu nasıl yapılır?" sorusu yalniz yabanci uyruklulara
+# acik Türkiye Bursları ile cevaplaniyordu (K2 #11, 27 Ara: 3 burs cevabi). "yabanci dil" bu kelimelerden
+# biri degil: yalniz "yabanci" yetmez.
+_INTERNATIONAL_QUERY_WORDS = (
+    "uluslararasi", "yabanci uyruk", "yabanci ogrenci", "yos", "turkiye burslari", "ikamet izni",
+    "international", "foreign student", "foreign national",
+)
+
+
+def names_international(query: str) -> bool:
+    """Soru yabanci uyruklu / uluslararasi ogrenciyi aniyor mu?"""
+    padded = f" {normalize_text(query)}"
+    return any(f" {word}" in padded for word in _INTERNATIONAL_QUERY_WORDS)
+
+
 def names_other_level(chunk: Dict, query: str) -> bool:
     """Belgenin basligi lisans disinda bir duzeyi (ön lisans, lisansüstü) ya da ayri bir programi
     (pedagojik formasyon) adlandiriyor ve soru o duzeyi anmiyor mu?
 
     Iki duzeyi birlikte kapsayan belgeler ("Önlisans/Lisans Yatay Geçiş Yönetmeliği") sayilmaz.
     Belge elenmez, yalniz puani dusurulur: baska kaynak yoksa yine gelir.
+    Yalniz yabanci uyruklu ogrencilere ait belge de (etiket hedefi "uluslararasi") soru bunu anmiyorsa
+    ayni sekilde geri plana alinir (bkz. names_international).
     Etiketli belgede duzey basliktan degil etiketten gelir ("Yeterlilik Sınavı" lisansustudur, "Ön Lisans
     Diploması Talep Formu"nu lisans ogrencisi doldurur; basliklari ikisini de soylemez).
     """
     label = chunk.get("etiket")
+    if label is not None and getattr(label, "audience", "") == INTERNATIONAL and not names_international(query):
+        return True
     title = normalize_text(chunk.get("source_title", ""))
     if label is None and not title:
         return False

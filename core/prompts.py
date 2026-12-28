@@ -182,6 +182,28 @@ Kurallar:
 Soru: {query}"""
 
 
+FOLLOW_UP_SCHEMA = {
+    "type": "object",
+    "properties": {"yeni_konu": {"type": "boolean"}, "soru": {"type": "string"}},
+    "required": ["yeni_konu", "soru"],
+}
+
+
+FOLLOW_UP_PROMPT = """Bir üniversite öğrenci işleri sohbetinde öğrencinin SON MESAJINI, önceki konuşmaya bakarak tek başına anlaşılır bir soruya çevir. Bu soru belgelerde arama yapmak için kullanılacak.
+
+Kurallar:
+- Son mesaj önceki konunun devamıysa "yeni_konu": false yaz. "soru" alanında konu (ör. yaz okulu, staj, ÇAP, bütünleme), ders ya da program ve öğrencinin daha önce söylediği kendi durumu (ör. "dersi daha önce aldım", "şartı sağlamıyorum") açıkça geçsin.
+- Öğrenci önceki sorusunu düzeltiyorsa (ör. "yok, vizeydi o") düzeltilmiş soruyu yaz.
+- Son mesaj önceki konuyla ilgisiz yeni bir soruysa "yeni_konu": true yaz ve mesajı "soru" alanına aynen koy; mesaj İngilizceyse Türkçeye çevirerek koy (terimlerin Türkiye'deki üniversite karşılığıyla, ör. "GPA" -> "genel not ortalaması").
+- Cevap yazma; asistanın cevaplarındaki bilgileri soruya ekleme. Yalnız öğrencinin ne sorduğunu tamamla.
+- Tek bir Türkçe soru, en fazla 40 kelime.
+
+Önceki konuşma:
+{history}
+
+Son mesaj: {query}"""
+
+
 ANSWER_SCHEMA = {
     "type": "object",
     "properties": {

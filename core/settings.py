@@ -125,6 +125,11 @@ ONNX_PREPACKING = _flag("CHATBOT_ONNX_PREPACKING", True)
 # Aramadan once soruyu LLM ile duzgun Turkceye cevirir (gundelik dil, yazim hatasi). Her soruda +1 LLM cagrisi.
 # Varsayilan kapali: Katman 3 olcumunde etkisi gorulunce acilacak.
 QUERY_REWRITE = _flag("CHATBOT_QUERY_REWRITE", False)
+# Sohbetin ikinci ve sonraki mesajlari aramadan once tek kisa LLM cagrisiyla kendi basina anlasilir soruya
+# cevrilir ("peki bitince yapsam" -> "Yaz okulu bitince staj yapabilir miyim?"). Ilk soruya dokunmaz (K2 ayni).
+# Hata, kota ya da zaman asiminda eski yol (kelime kurallari) kullanilir. Takip basina +1 LLM cagrisi.
+FOLLOW_UP_REWRITE = _flag("CHATBOT_FOLLOW_UP_REWRITE", True)
+FOLLOW_UP_REWRITE_TIMEOUT = float(_text("CHATBOT_FOLLOW_UP_REWRITE_TIMEOUT", "10"))
 # Belgeler Turkce oldugu icin Ingilizce soru yalniz arama icin LLM'e Turkceye cevirtilir.
 # Yalniz Ingilizce soruda +1 LLM cagrisi; Turkce sorulari etkilemez. Kota darsa 0 yapilabilir.
 TRANSLATE_ENGLISH = _flag("CHATBOT_TRANSLATE_ENGLISH", True)

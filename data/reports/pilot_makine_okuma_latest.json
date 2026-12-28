@@ -1,0 +1,306 @@
+{
+  "summary": {
+    "report_name": "pilot_makine",
+    "n": 20,
+    "hatasiz": 19,
+    "tam_dogru": 15,
+    "eksik": 4,
+    "yanlis": 1,
+    "bulunamadi": 0,
+    "uyusmaz": 0,
+    "hatasiz_oran": 0.95,
+    "tam_dogru_oran": 0.75
+  },
+  "rows": [
+    {
+      "id": "mk01",
+      "question": "Staj dersini hangi dönemde seçmeliyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Yaz döneminde staj yapacak öğrencilerin, staj yapacakları yazın öncesindeki dönem staj dersini seçmeleri gerekmektedir.",
+          "neden": "Genel kural doğru verilmiş; yaz okulunda seçme istisnası da 2026 yazına özgü olduğu belirtilerek aktarılmış."
+        }
+      ]
+    },
+    {
+      "id": "mk02",
+      "question": "Staj başvuru işlemlerini ne zamana kadar bitirmeliyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Staj başlangıç tarihinden 25 (Yirmibeş) işgünü öncesine kadar tüm işlemlerini tamamlamayan öğrenciler stajlarına başlayamazlar.",
+          "neden": "25 iş günü kuralı verilmiş; 10 gün ve 6 gün süreleri doğru belgelere bağlanmış ve hangisine uyulacağı açıklanmış."
+        }
+      ]
+    },
+    {
+      "id": "mk03",
+      "question": "Staj başvurusunu nereden yapıyorum?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Staj Başvuruları Staj Bilgi Sistemi (SBS) üzerinden gerçekleştirilecektir.",
+          "neden": "Başvuru yeri olarak SBS doğru verilmiş ve bölümün staj sayfasına dayanıyor."
+        }
+      ]
+    },
+    {
+      "id": "mk04",
+      "question": "Dönem içinde staj yapabilir miyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "8. yarıyılı bitirdiyseniz ve mezuniyetinize en fazla 4 dersiniz kaldıysa yapabilirsiniz; bunun için transkriptinizi SBS'ye yüklersiniz",
+          "neden": "İki koşul \"ve\" bağıyla doğru verilmiş; transkript yükleme ve staj dışında ders alamama kuralı da kanıtta var."
+        }
+      ]
+    },
+    {
+      "id": "mk05",
+      "question": "Yaz okulu alıyorum, stajı hangi dönemde yaparım?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "dogru",
+          "alinti": "2026 yazında yaz okulundan ders alanlar stajlarını yalnız 6. staj döneminde yapabiliyordu",
+          "neden": "Beklenen cevap (yalnız 6. staj dönemi) verilmiş; ancak kanıt bu kuralı yalnız 2026 yazı için söyleyip sonraki yazlar için yeni duyuruya yönlendirirken bot ilk cümlede yıl belirtmeden genel kural gibi yazmış."
+        }
+      ]
+    },
+    {
+      "id": "mk06",
+      "question": "Staj defterini nereye teslim edeceğim?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Cevap: Bölümün ilan ettiği tarihe kadar; esas alınacak tarih budur.",
+          "neden": "Teslim yeri doğru, ama fiziki teslim söylenmemiş; ayrıca fakültenin genel 1 ay süresi, bölümün ilan ettiği tarihin esas olduğu ve komisyonun süreyi uzatabildiği belirtilmeden zorunlu süre gibi verildiği için öğrenciyi yanıltabilir."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Bölümün ilan ettiği tarihe kadar; esas alınacak tarih budur.",
+          "neden": "Teslim yeri doğru, ama fakültenin genel 1 aylık süresi zorunlu tarih gibi verilip esas olanın bölümün ilan ettiği tarih olduğu söylenmemiş (iki süre yan yana çelişkili duruyor) ve fiziki teslim açıkça belirtilmemiş."
+        }
+      ]
+    },
+    {
+      "id": "mk07",
+      "question": "Staj 1 defterinde neler olmalı?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "İçindekiler, firma tanıtımı, şekil dizini, şekil açıklamaları, öğrencinin kendi antetine çizdiği 2 adet (üç görünüş) olacak şekilde teknik resim olması gerekmektedir.",
+          "neden": "Beklenen bütün öğeler (içindekiler, firma tanıtımı, şekil dizini, 2 teknik resim, her sayfada kaşe ve imza) var ve Staj 1 duyurusuna dayanıyor."
+        }
+      ]
+    },
+    {
+      "id": "mk08",
+      "question": "Staj notuma nasıl itiraz ederim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "İtirazı olanların 11.12.2026 tarihine kadar staj komisyonuna başvurmaları gerekmektedir.",
+          "neden": "İtirazın staj komisyonuna yapılacağı güz dönemi tarihiyle birlikte söylenmiş; 7 gün ve 15 gün süreleri de staj yönergesiyle aynı."
+        }
+      ]
+    },
+    {
+      "id": "mk09",
+      "question": "İşyeri hangi staj formlarını dolduruyor?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Form 3a'yı işyeri, Form 3b'yi siz doldurursunuz (Form 3a ve Form 3b). Formlar ağzı mühürlü kapalı zarfta verilir.",
+          "neden": "Form 2 ve 3a ile kimin dolduracağı kanıta uygun; ancak beklenen kapalı zarf koşulu yok ve staj sayfasının 3b'yi de işyeri yetkililerine yazdığı belirtilmemiş."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Form 3a'yı işyeri, Form 3b'yi siz doldurursunuz (Form 3a ve Form 3b). Formlar ağzı mühürlü kapalı zarfta verilir.",
+          "neden": "Form 2'nin kurum kısmını ve Form 3a'yı işyerinin, Form 3b'yi öğrencinin doldurduğu kanıta uygun, fakat beklenen cevaptaki kapalı (mühürlü) zarf koşulu cevapta yok."
+        }
+      ]
+    },
+    {
+      "id": "mk10",
+      "question": "Yaz okulunda başka üniversiteden ders almak için hangi form?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Düzce Üniversitesi dışından yaz okulu dersi almak isteyenlerin Form 7 'yi doldurup bölüme teslim etmeleri gerekmektedir.",
+          "neden": "Form 7 ve bölüme teslim bilgisi, bölümün yaz okulu sayfasıyla aynı."
+        }
+      ]
+    },
+    {
+      "id": "mk11",
+      "question": "Tek-çift ders sınavına hangi formla başvururum?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Bölümün bu iş için formu Form 6'dır ve danışman onayı ister (Makine Mühendisliği Form 6).",
+          "neden": "Form 6 ve danışman onayı bilgisi Makine Mühendisliği belgeleriyle aynı."
+        }
+      ]
+    },
+    {
+      "id": "mk12",
+      "question": "Mezuniyet için hangi dilekçe gerekiyor?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Form 8 Mezuniyet Dilekçesi'ni doldurur, danışmanınıza onaylatır, transkriptinizi ekler ve bölüm başkanlığına verirsiniz",
+          "neden": "Form 8 doğru verilmiş; danışman onayı, transkript eki ve teslim yeri de kanıttaki gibi."
+        }
+      ]
+    },
+    {
+      "id": "mk13",
+      "question": "Hangi bölümler Makine'de çift anadal yapabilir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Endüstri Mühendisliği, Biyomedikal Mühendisliği ve Mekatronik Mühendisliği programlarında eğitim gören Üniversite öğrencilerimiz bölümümüzde çift adanal programına katılabilmektedir.",
+          "neden": "Üç bölümün üçü de doğru yönde (Makine'ye gelen öğrenci olarak) sayılmış ve bölüm sayfasına dayanıyor."
+        }
+      ]
+    },
+    {
+      "id": "mk14",
+      "question": "Bitirme tezinde sunum zorunlu mu?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Bitirme tezi dersini alan tüm öğrencilerimizin sunum yapması zorunludur.",
+          "neden": "Sunumun dersi alan herkes için zorunlu olduğu söylenmiş ve bölüm duyurularına dayanıyor."
+        }
+      ]
+    },
+    {
+      "id": "mk15",
+      "question": "Bölümün eğitim dili nedir, hazırlık zorunlu mu?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Makine Mühendisliği Bölümü’nün eğitim dili Türkçedir. İngilizce hazırlık eğitimi isteğe bağlıdır.",
+          "neden": "Eğitim dili Türkçe ve hazırlık isteğe bağlı bilgisi, bölümün kendi sayfasındaki ifadeyle birebir aynı."
+        }
+      ]
+    },
+    {
+      "id": "mk16",
+      "question": "Ders ekleme ve silme için nereye başvururum?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Öğrenci bölüm sitesindeki Formlar sayfasından Ders Ekleme-Çıkarma (Form 9) Dilekçesini bilgisayarına indirip, dijital ortamda dilekçeyi doldurduktan sonra çıktısını alır ve imzalar",
+          "neden": "Danışmana verme adımı şemaya uygun, ama Form 9'un adı ve onaydan sonra dilekçenin bölüm sekreterliğine ulaştırılması söylenmemiş."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Öğrenci bölüm sitesindeki Formlar sayfasından Ders Ekleme-Çıkarma (Form 9) Dilekçesini bilgisayarına indirip, dijital ortamda dilekçeyi doldurduktan sonra çıktısını alır ve imzalar",
+          "neden": "Danışmana verme adımı iş akışına uygun, ama kullanılacak Form 9 ve onaydan sonra dilekçenin bölüm sekreterliğine ulaştırılması hiç söylenmemiş."
+        }
+      ]
+    },
+    {
+      "id": "mk17",
+      "question": "Mezun olmak için en az kaç ortalama gerekir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+          "neden": "2.50 değeri lisans yönetmeliğinin 36. maddesindeki mezuniyet koşuluyla aynı; çift anadal ya da yandal değeriyle karıştırılmamış."
+        }
+      ]
+    },
+    {
+      "id": "mk18",
+      "question": "Staj raporumu BM399 dersi için ne zaman yüklerim?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "Bilgisayar Mühendisliği öğrencilerimizin 5. ve 7. yarıyıllarda BM399 ve BM499 kodlarıyla 25 iş günü staj yapma zorunluluğu bulunmaktadır.",
+          "neden": "BM399 Bilgisayar Mühendisliği'nin dersidir; bot bunu söylemeden o bölümün yükleme ve ders seçme kurallarını Makine öğrencisine kendi kuralı gibi vermiş."
+        },
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "Bilgisayar Mühendisliği öğrencilerimizin 5. ve 7. yarıyıllarda BM399 ve BM499 kodlarıyla 25 iş günü staj yapma zorunluluğu bulunmaktadır.",
+          "neden": "BM399 Bilgisayar Mühendisliği'nin dersi olduğu hâlde cevap bunu hiç söylemeden o bölümün yükleme süresini ve ders alma kuralını Makine öğrencisine kendi kuralı gibi veriyor."
+        }
+      ]
+    },
+    {
+      "id": "mk19",
+      "question": "Isı Transferi dersi kaç AKTS?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "eksik",
+          "alinti": "MAKİNE MÜHENDİSLİĞİ MM314 Isı Transferi (T: 3, U: 0, K: 3, AKTS: 4, Tür: D) = MEKATRONİK MÜHENDİSLİĞİ MEM462 Isı Transferi",
+          "neden": "2024-2025 ve sonrası için 4 AKTS doğru, ama 2023-2024 ve öncesi müfredattaki MM304 (5 AKTS) hiç söylenmemiş; ayrıca dersin Mekatronik karşılığı MEM462 kanıtta 5 AKTS iken bot \"karşılığı 4 AKTS\" demiş."
+        },
+        {
+          "dayanakli": false,
+          "sonuc": "eksik",
+          "alinti": "MM304 ISI TRANSFERİ (Zorunlu mu: Evet, Ortalama: Evet, T+U Saat: 3 + 0, U.Kredi: 3, AKTS: 5)",
+          "neden": "2024-2025 ve sonrası için 4 AKTS doğru, ama 2023-2024 ve öncesi müfredattaki 5 AKTS (MM304) verilmemiş; ayrıca Mekatronik'teki karşılığın 4 AKTS olduğu ifadesi gösterilen kaynakta MEM462 için 5 AKTS yazdığından desteksiz."
+        }
+      ]
+    },
+    {
+      "id": "mk20",
+      "question": "Mukavemet I final sınavı ne zaman?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "5 OCAK SALI | 12:30-14:00 | 2.SINIF | MM 207 Mukavemet I Dr. Öğr. Üyesi Yakup Okan Alpay",
+          "neden": "Gün, saat ve dönem, 2026-2027 güz final programındaki MM 207 satırıyla aynı."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1528 @@
+{
+  "summary": {
+    "report_name": "answer",
+    "n": 94,
+    "hatasiz": 79,
+    "tam_dogru": 52,
+    "eksik": 20,
+    "yanlis": 14,
+    "bulunamadi": 1,
+    "uyusmaz": 7,
+    "hatasiz_oran": 0.8404255319148937,
+    "tam_dogru_oran": 0.5531914893617021
+  },
+  "rows": [
+    {
+      "id": "add_drop_001",
+      "question": "Add-drop haftası ne zaman?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Başlangıç: 21.09.2026 | Bitiş: 23.09.2026 | Açıklama: Ders Ekleme / Silme",
+          "neden": "Güz ve bahar ekleme/silme tarihleri güncel takvimle aynı."
+        }
+      ]
+    },
+    {
+      "id": "add_drop_002",
+      "question": "Add-drop döneminde ders ekleyebilir miyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "danışmanın onayını alarak kayıt sırasında aldığı derslerden bazılarını bırakabilir ve başka derslere kayıt yaptırabilir.",
+          "neden": "İlk iki yarıyıl istisnası, üç günlük süre ve danışman onayı kanıttaki maddeyle aynı."
+        }
+      ]
+    },
+    {
+      "id": "add_drop_003",
+      "question": "Seçtiğim dersi bırakabilir miyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "danışmanın onayını alarak kayıt sırasında aldığı derslerden bazılarını bırakabilir ve başka derslere kayıt yaptırabilir",
+          "neden": "Ders bırakma süresi, danışman onayı ve ilk iki yarıyıl istisnası doğru."
+        }
+      ]
+    },
+    {
+      "id": "add_drop_004",
+      "question": "Add-drop işlemleri hangi gün sona erer?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Öğrenciler, ilk iki yarıyıl dışında, yarıyılın başlangıcından itibaren ilk üç gün içerisinde",
+          "neden": "Sürenin yarıyılın ilk üç günüyle sınırlı olduğu doğru; kanıtta kesin tarih yok."
+        }
+      ]
+    },
+    {
+      "id": "add_drop_005",
+      "question": "Add-drop sırasında danışman onayı gerekiyor mu?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "danışmanın onayını alarak kayıt sırasında aldığı derslerden bazılarını bırakabilir ve başka derslere kayıt yaptırabilir.",
+          "neden": "Onay şartı ve ilk iki yarıyıl istisnası kanıtla uyumlu."
+        }
+      ]
+    },
+    {
+      "id": "add_drop_006",
+      "question": "Add-drop döneminde kredi sınırını aşabilir miyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "bu derslerin toplam kredisi, öğrencinin bulunduğu yarıyıl ders yükünün üçte birinin fazlasını ve hiçbir şekilde 40 AKTS’yi geçemez",
+          "neden": "Ekle-bırak süresi ile kredi aşımının koşulları ve üst sınırları doğru verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "akademik_takvim_duyurular_001",
+      "question": "Akademik takvim nerede yayınlanır?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "2023-2024 Eğitim-Öğretim Yılı Akademik Takvimi için tıklayınız",
+          "neden": "Takvimin Öğrenci İşleri sitesinde yayımlandığı kaynak sayfayla uyumlu."
+        }
+      ]
+    },
+    {
+      "id": "akademik_takvim_duyurular_003",
+      "question": "Dersler ne zaman başlıyor?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Başlangıç: 8.02.2027 | Açıklama: BAHAR YARIYILI DERSLERİN BAŞLAMASI",
+          "neden": "Güz ve bahar başlangıç tarihleri güncel takvimle aynı."
+        }
+      ]
+    },
+    {
+      "id": "akademik_takvim_duyurular_004",
+      "question": "Kayıt yenileme tarihleri akademik takvimde yazar mı?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Öğrenciler, akademik takvimde belirtilen süre içinde kayıt yenilemek zorundadır",
+          "neden": "Kayıt yenileme süresinin akademik takvimde belirtildiği doğru söylenmiş."
+        }
+      ]
+    },
+    {
+      "id": "akademik_takvim_duyurular_006",
+      "question": "Final ve bütünleme tarihleri akademik takvimde yer alır mı?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Başlangıç: 18.01.2027 | Bitiş: 22.01.2027 | Açıklama: Bütünleme Sınavları",
+          "neden": "Final için doğru, ama bütünleme tarihlerinin takvimde yer aldığını açıkça söylemiyor, yalnız finalin yerine geçtiğini belirtiyor."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Başlangıç: 18.01.2027 | Bitiş: 22.01.2027 | Açıklama: Bütünleme Sınavları (Üniversite Geneli Seçmeli Dersler Sınavı 22.01.2027 öğleden sonra)",
+          "neden": "Final kısmı doğru, ama bütünleme tarihlerinin takvimde yer aldığını söylemek yerine ilgisiz bir kural veriyor; takvimde bu tarihler var."
+        }
+      ]
+    },
+    {
+      "id": "burs_001",
+      "question": "Burs başvurusu nasıl yapılır?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "cevapladi": true,
+          "sonuc": "yanlis",
+          "alinti": "Yabancı bir ülkenin vatandaşı olmak; Türkiye Cumhuriyeti vatandaşlığına veya Mavi Kart'a sahip olmamak",
+          "neden": "Yalnız uluslararası öğrencilere açık bir burs, bu koşul söylenmeden genel burs başvurusu gibi verilmiş; yemek bursu başvurusu da anılmamış."
+        },
+        {
+          "dayanakli": false,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "Yabancı bir ülkenin vatandaşı olmak; Türkiye Cumhuriyeti vatandaşlığına veya Mavi Kart'a sahip olmamak",
+          "neden": "Genel burs sorusuna yalnız uluslararası öğrencilere açık bir programı bu şartı söylemeden veriyor; her öğrenciye uyan yemek bursu başvurusundan söz etmiyor."
+        }
+      ]
+    },
+    {
+      "id": "burs_002",
+      "question": "Burs almak için hangi şartlar gerekiyor?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "yanlis",
+          "alinti": "Yabancı bir ülkenin vatandaşı olmak; Türkiye Cumhuriyeti vatandaşlığına veya Mavi Kart'a sahip olmamak",
+          "neden": "Koşullar doğru aktarılmış ama genel burs sorusuna yalnız yabancı uyruklulara açık programla yanıt verilmiş; üniversitenin yemek bursu koşulları hiç anılmamış."
+        },
+        {
+          "dayanakli": true,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "Yabancı bir ülkenin vatandaşı olmak; Türkiye Cumhuriyeti vatandaşlığına veya Mavi Kart'a sahip olmamak",
+          "neden": "Aktarılan şartlar kaynağa uygun ama yalnız yabancı uyruklulara açık tek bir program; genel burs sorusu soran öğrenciye uyan yemek bursu şartları hiç verilmemiş."
+        }
+      ]
+    },
+    {
+      "id": "burs_003",
+      "question": "Burs hangi durumlarda kesilir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "(3) Öğrenciliğinin sona ermesi durumunda yemek bursu da sona erer.",
+          "neden": "Kanıtta kesilme kuralı yalnız yemek bursu için var ve cevap bunu yemek bursu diye adlandırıp istisnasıyla veriyor."
+        }
+      ]
+    },
+    {
+      "id": "burs_004",
+      "question": "Burs başvurusunda hangi belgeler istenir?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "cevapladi": true,
+          "sonuc": "yanlis",
+          "alinti": "belirlenen akademik başarı ve başvuru koşullarını karşılayan uluslararası öğrencilere, sınırlı kontenjanlar çerçevesinde",
+          "neden": "Yalnız uluslararası öğrencilere yönelik Türkiye Bursları belgeleri, program adı ve kapsamı söylenmeden bütün burs başvuruları için geçerliymiş gibi verilmiş."
+        },
+        {
+          "dayanakli": false,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "Türkiye'de kendi imkânlarıyla yükseköğrenim gören uluslararası öğrencilerin akademik başarılarını ödüllendirmeyi",
+          "neden": "Belgeler yalnız uluslararası öğrencilere açık Türkiye Bursları Başarı Programı'na ait, ama her burs için geçerliymiş gibi program adı verilmeden yazılmış."
+        }
+      ]
+    },
+    {
+      "id": "burs_006",
+      "question": "Başarısız olursam bursum kesilir mi?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "(4) Yemek bursu aldığı süre içinde disiplin cezası alan (uyarı cezası hariç) öğrencilerin",
+          "neden": "Akademik başarısızlık sorulmuş, bot yalnız disiplin cezası halinde yemek bursunun kesilmesini anlatmış; soru yanıtsız ve kanıtta karşılığı olmadığı da söylenmemiş."
+        },
+        {
+          "dayanakli": true,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "Yemek bursu aldığı süre içinde disiplin cezası alan (uyarı cezası hariç) öğrencilerin",
+          "neden": "Soru ders başarısızlığını soruyor; cevap yalnız disiplin cezasında yemek bursunun kesilmesini anlatıyor ve başarısızlık için bilgi olmadığını söylemiyor."
+        }
+      ]
+    },
+    {
+      "id": "cap_yandal_001",
+      "question": "ÇAP başvurusu nasıl yapılır?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "*Başvuru sırasında genel not ortalamasının en az 3.00 olması ve anadal programının öğrenci başarı sıralamasında en üst %20 içinde bulunması",
+          "neden": "Zaman, yer ve belgeler doğru ama başvuru koşulları (ortalama, %20, tüm dersleri geçmiş olma) ve takvim tarihleri yok."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "genel not ortalamasının en az 3.00 olması ve anadal programının öğrenci başarı sıralamasında en üst %20 içinde bulunması",
+          "neden": "Zamanı, yeri ve belgeleri doğru, ama 3.00 ortalama, ilk %20 ve bütün dersleri başarmış olma gibi başvuru şartlarını söylemiyor."
+        }
+      ]
+    },
+    {
+      "id": "cap_yandal_002",
+      "question": "ÇAP için ortalama kaç olmalı?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "Başvuru sırasında genel not ortalamasının en az 2,72 olması",
+          "neden": "3.00 ve %20 bölüm sayfasında geçiyor, ancak Çift Anadal Yönergesindeki 2,72 sınırı ve %20 dışındakilere tanınan puan istisnası belirtilmeyip çelişki gizlenmiş."
+        },
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "Başvuru sırasında genel not ortalamasının en az 2,72 olması",
+          "neden": "3.00 bölüm sayfasında geçiyor, ancak Üniversite Çift Anadal Yönergesi 2,72 ve %20 dilimi için taban puan istisnası veriyor; bu çelişki öğrenciye söylenmemiş."
+        }
+      ]
+    },
+    {
+      "id": "cap_yandal_003",
+      "question": "Yandal şartları nelerdir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "başvuru sırasındaki toplam ağırlıklı genel not ortalamasının en az 3,00 olması gerekir",
+          "neden": "Yarıyıl aralığı, tüm kredili derslerin başarılması ve 3,00 ortalama şartı fakülte sayfasıyla aynı."
+        }
+      ]
+    },
+    {
+      "id": "cap_yandal_004",
+      "question": "ÇAP başvuruları hangi tarihlerde yapılır?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "18.01.2027 – 29.01.2027: Çift Anadal ve Yandal Başvuruları",
+          "neden": "İki başvuru dönemi de 2026-2027 takvimindeki tarihlerle aynı."
+        }
+      ]
+    },
+    {
+      "id": "cap_yandal_005",
+      "question": "Aynı anda hem ÇAP hem yandal yapılabilir mi?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Öğrenciler aynı anda birden fazla çift anadal diploma programına kayıt yaptıramaz; ancak, aynı anda çift anadal ile yandal programına kayıt yaptırabilir.",
+          "neden": "Evet cevabı doğru, fakat ardından başka ÇAP ya da yandal kaydı olmaması şartını çelişkiyi açıklamadan ekleyip öğrenciyi belirsizlikte bırakıyor."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Öğrenciler aynı anda hem yandal hem de çift anadal programına kayıt yaptırabilir.",
+          "neden": "Evet cevabı yönergeye uygun, ama hemen ardından bununla çelişen başka programda kayıtlı olmama şartını açıklamadan ekleyerek öğrenciyi belirsizlikte bırakıyor."
+        }
+      ]
+    },
+    {
+      "id": "cap_yandal_006",
+      "question": "Yandalı bırakmak istersem ne olur?",
+      "sonuc": "uyusmaz",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "anadal programının bağlı olduğu bölüm başkanlığına yazılı olarak başvurması halinde yandal programından kaydı silinebilir",
+          "neden": "Bırakma hakkı ve yeniden kayıt yasağı doğru, ama anadal bölüm başkanlığına yazılı başvuru gerektiği söylenmemiş."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Yandal programından kayıt sildiren öğrenci, aynı yandal programına tekrar kayıt yaptıramaz.",
+          "neden": "Programın istenen yarıyılda bırakılabileceği ve aynı yandala yeniden kayıt olunamayacağı kanıtta aynen geçiyor ve sorunun cevabını veriyor."
+        }
+      ]
+    },
+    {
+      "id": "ders_kaydi_001",
+      "question": "Kayıt yenileme nasıl yapılır?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "öğrenim katkı paylarının yarıyıl taksitini yatırarak ve alacakları dersleri seçerek internet üzerinden kayıt yenileme işlemlerini yapar.",
+          "neden": "Süre, ödeme, ders seçimi ve danışman onayı adımları Lisans Yönetmeliği Madde 7 ile uyumlu."
+        }
+      ]
+    },
+    {
+      "id": "ders_kaydi_002",
+      "question": "Ders kaydı ne zaman başlar?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Öğrenciler, akademik takvimde belirtilen süre içinde kayıt yenilemek zorundadır.",
+          "neden": "'Ne zaman' sorusuna yalnız akademik takvimi gösteriyor; tarih vermiyor ve tarihe ulaşamadığını da söylemiyor."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Öğrenciler, akademik takvimde belirtilen süre içerisinde öğrenim katkı paylarının yarıyıl taksitini yatırarak ve alacakları dersleri seçerek internet üzerinden kayıt yenileme işlemlerini yapar.",
+          "neden": "Söyledikleri dayanaklı, ama ne zaman sorusuna tarih vermiyor ve kesin tarihe ulaşamadığını da belirtmiyor."
+        }
+      ]
+    },
+    {
+      "id": "ders_kaydi_003",
+      "question": "Bir dönemde maksimum kaç kredi alınabilir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "ilgili yarıyıla ait ders kredisi toplamının 1/3 fazlasını aşmamak kaydı ile",
+          "neden": "30 AKTS normal yük ve 1/3 fazlası sınırı koşullarıyla birlikte kanıttaki gibi aktarılmış."
+        }
+      ]
+    },
+    {
+      "id": "ders_kaydi_004",
+      "question": "Ders kaydında danışman onayı gerekiyor mu?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "kayıt yenileme işlemlerini yapar. Ders kaydı danışmanın onayından sonra kesinleşir.",
+          "neden": "Danışman onayı gerektiği yönetmelik maddesiyle aynı."
+        }
+      ]
+    },
+    {
+      "id": "ders_kaydi_005",
+      "question": "Mazeretli ders kaydı ne zaman yapılır?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "DERSLERİN BAŞLAMASI Ders Ekleme / Silme (LİSANS) 8.Mad 1.Fıkrası Mazeretli Ders Kaydı (Önlisans-Lisans) 7.Mad. 2.Fıkrası",
+          "neden": "Mazeretli ders kaydı akademik takvimde ayrı bir kalem olduğu halde belgelerde tarih belirtilmediği söylenmiş, takvime yönlendirilmemiş ve ne zaman sorusu yanıtsız kalmış."
+        },
+        {
+          "dayanakli": false,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "Ders Ekleme / Silme (LİSANS) 8.Mad 1.Fıkrası Mazeretli Ders Kaydı (Önlisans-Lisans) 7.Mad. 2.Fıkrası",
+          "neden": "Resmi belgelerde tarih olmadığını söylüyor, oysa takvimde mazeretli ders kaydı için ayrı satır var; öğrenciyi akademik takvime ya da yönetim kuruluna başvuruya yönlendirmiyor."
+        }
+      ]
+    },
+    {
+      "id": "ders_kaydi_006",
+      "question": "Alttan dersim varken üstten ders alabilir miyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "içinde bulundukları yarıyıl ve üst yarıyıllara ait derslere danışman onayı ile kayıt yaptırabilir",
+          "neden": "Alt dersler önceliği, 2.25 AGNO, danışman onayı ve 1/3 kredi sınırı kanıta uygun verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "devamsizlik_001",
+      "question": "Devamsızlık sınırı nedir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Öğrenciler ilk defa aldıkları derslerin teorik bölümüne %70 oranında, uygulama bölümüne %80 oranında devam etmek zorundadır.",
+          "neden": "Oranlar, ilk kez alınan ders koşulu ve rapor kuralı kanıtla aynı."
+        }
+      ]
+    },
+    {
+      "id": "devamsizlik_002",
+      "question": "Devamsızlıktan kalınca ne olur?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Devamsız öğrenciler, Dönem Sonu sınavlarına giremezler ve DVZ harf notu",
+          "neden": "Dönem sonu sınavına girememe ve DVZ ile başarısız sayılma kanıtla aynı."
+        }
+      ]
+    },
+    {
+      "id": "devamsizlik_003",
+      "question": "Uygulamalı derslerde devamsızlık nasıl hesaplanır?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "uygulama bölümüne %80 oranında devam etmek zorundadır. Öğrencilerin raporlu oldukları süre devamsızlık süresinden sayılır",
+          "neden": "Uygulamada %80 devam ve raporlu sürenin devamsızlık sayılması doğru verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "devamsizlik_004",
+      "question": "Teorik ve uygulamalı derslerde devamsızlık sınırı aynı mı?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "Öğrenciler ilk defa aldıkları derslerin teorik bölümüne %70 oranında, uygulama bölümüne %80 oranında devam etmek zorundadır.",
+          "neden": "Sınırların farklı olduğu ve oranlar yönetmelikle aynı, ilk kez alınan ders koşulu da belirtilmiş."
+        }
+      ]
+    },
+    {
+      "id": "devamsizlik_005",
+      "question": "Devamsızlıktan kalan öğrenci finale girebilir mi?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Bu öğrenciler, yarıyıl sonu, bütünleme ve tek/çift ders sınavlarına alınmazlar.",
+          "neden": "DVZ alan öğrencinin final, bütünleme ve tek/çift ders sınavına giremeyeceği kanıtla aynı."
+        }
+      ]
+    },
+    {
+      "id": "devamsizlik_006",
+      "question": "Sağlık raporu devamsızlığı siler mi?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "Öğrencilerin raporlu oldukları süre devamsızlık süresinden sayılır.",
+          "neden": "Yönetmelik Madde 15 hükmü soruyu doğrudan ve doğru biçimde yanıtlıyor."
+        }
+      ]
+    },
+    {
+      "id": "disiplin_islemleri_001",
+      "question": "Disiplin cezası türleri nelerdir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "b) Yükseköğretim kurumundan bir haftadan bir aya kadar uzaklaştırma",
+          "neden": "Beş disiplin cezası türü eksiksiz sayılmış."
+        }
+      ]
+    },
+    {
+      "id": "disiplin_islemleri_002",
+      "question": "Disiplin süreci nasıl işler?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "savunmasını yapacağı tarihten en az yedi gün önce yazılı olarak bildirilir",
+          "neden": "Yalnız soruşturma süreleri anlatılmış; savunma, karar ve itiraz aşamaları kanıtta olduğu halde yok."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "savunmasını yapacağı tarihten en az yedi gün önce yazılı olarak bildirilir",
+          "neden": "Yalnız soruşturmanın başlama ve sürelerini veriyor; savunma, rapor, karar ve 15 gün içinde itiraz aşamaları eksik."
+        }
+      ]
+    },
+    {
+      "id": "disiplin_islemleri_003",
+      "question": "Disiplin kararına itiraz edilebilir mi?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "verilen disiplin cezalarına karşı on beş gün içinde üniversite yönetim kuruluna itiraz edilebilir",
+          "neden": "İtiraz hakkı, süre ve merci kanıtla aynı."
+        }
+      ]
+    },
+    {
+      "id": "disiplin_islemleri_004",
+      "question": "Kınama cezası hangi fiiller için verilir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Yükseköğretim kurumu yetkililerince istenilen bilgileri yanıltmak amacıyla eksik veya yanlış bildirmek",
+          "neden": "Kınama gerektiren altı eylemin tamamı kanıttaki haliyle sayılmış."
+        }
+      ]
+    },
+    {
+      "id": "disiplin_islemleri_005",
+      "question": "Savunma alınmadan disiplin cezası verilebilir mi?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "iddialar hakkında savunma imkânı tanınmadan disiplin cezası verilemez",
+          "neden": "Cevap kanıttaki hükümle aynı."
+        }
+      ]
+    },
+    {
+      "id": "disiplin_islemleri_006",
+      "question": "Disiplin kararına kaç gün içinde itiraz edilir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "verilen disiplin cezalarına karşı on beş gün içinde üniversite yönetim kuruluna itiraz edilebilir",
+          "neden": "Süre ve itiraz mercii kanıtla aynı."
+        }
+      ]
+    },
+    {
+      "id": "harc_ucret_001",
+      "question": "Harç ne zaman yatırılır?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "Harç ücreti ödenmeden ders kaydı yapılmamaktadır.",
+          "neden": "Kaynak 10 ödemenin zamanını değil yerini söylüyor; 'ders kaydı esnasında' ifadesi orada yok ve harcın ders kaydından önce ödenmesi gerektiği belirtilmemiş."
+        },
+        {
+          "dayanakli": false,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "Harç ücreti ödenmeden ders kaydı yapılmamaktadır.",
+          "neden": "'Ders kaydı esnasında' ifadesi gösterilen kaynakta yok; ödemenin kayıttan önce şart olduğu ve süresi içindeki I. öğretim öğrencisinin katkı payı ödemediği belirtilmemiş."
+        }
+      ]
+    },
+    {
+      "id": "harc_ucret_002",
+      "question": "Öğrenim ücreti ne kadar?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "2-Program süresi içinde olan I. öğretim öğrencileri öğrenci katkı payı ödemez. (Uluslararası / Yabancı uyruklu öğrenciler hariç)",
+          "neden": "Tutarlar tabloya uyuyor, ancak normal sürede okuyan I. öğretim öğrencisinin ödeme yapmadığı ve uluslararası öğrenci ücretinin farklı olduğu söylenmediği için öğrenci yanılabilir."
+        },
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "2-Program süresi içinde olan I. öğretim öğrencileri öğrenci katkı payı ödemez. (Uluslararası / Yabancı uyruklu öğrenciler hariç)",
+          "neden": "Tutarlar tabloyla uyuşuyor ama program süresi içindeki I. öğretim öğrencisinin ödeme yapmadığı ve uluslararası öğrenci ücretinin farklı olduğu söylenmediği için öğrenci borcu olduğunu sanabilir."
+        }
+      ]
+    },
+    {
+      "id": "harc_ucret_003",
+      "question": "Harç yatırmadan ders kaydı yapılır mı?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "Harç ücreti ödenmeden ders kaydı yapılmamaktadır.",
+          "neden": "Fakültenin SSS sayfasındaki açık hüküm doğrudan aktarılmış ve yönetmelikle uyumlu."
+        }
+      ]
+    },
+    {
+      "id": "harc_ucret_005",
+      "question": "Fazla yatırılan harç iade edilir mi?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "İade talebinin ilgili dönemin ilk 1 (bir) ay süresi içinde yapılması zaruridir.",
+          "neden": "İade imkânı, bir aylık süre ve önceki dönem kısıtı formlarda açıkça geçiyor."
+        }
+      ]
+    },
+    {
+      "id": "harc_ucret_006",
+      "question": "Harç ödenmezse öğrenci ders seçebilir mi?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Harç ücreti ödenmeden ders kaydı yapılmamaktadır.",
+          "neden": "Mühendislik Fakültesi SSS sayfası harç ödenmeden ders kaydı yapılmadığını aynen söylüyor."
+        }
+      ]
+    },
+    {
+      "id": "mezuniyet_001",
+      "question": "Mezuniyet şartları nelerdir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+          "neden": "Dersler, 2.50 AGNO, 240 AKTS ve dilekçe adımı doğru bölüm ve yönetmelik kaynaklarına dayanıyor."
+        }
+      ]
+    },
+    {
+      "id": "mezuniyet_002",
+      "question": "Mezun olmak için ortalama kaç olmalı?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+          "neden": "Lisans mezuniyeti için 2.50 AGNO şartı yönetmelikte açıkça geçiyor."
+        }
+      ]
+    },
+    {
+      "id": "mezuniyet_003",
+      "question": "Mezuniyet başvurusu nasıl yapılır?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "ekinde onaylı transkript ile birlikte Mezuniyet dilekçesini doldurup danışmanınıza imzalatarak bölüm sekreterliğine teslim ediniz.",
+          "neden": "Başvuru adımları bölümün kendi mezuniyet sayfasıyla aynen örtüşüyor."
+        }
+      ]
+    },
+    {
+      "id": "mezuniyet_004",
+      "question": "Bir dersim eksikken mezun olabilir miyim?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "mezun şartını sağlayabilecek durumda olan öğrencilere bu derslerin devam ve",
+          "neden": "Mezun olunamayacağı doğru, ama bir dersi kalan son dönem öğrencisine verilen tek/çift ders sınav hakkı söylenmemiş."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Yarıyıl sonu sınavları sonunda başarısız olduğu bir veya iki dersi kalan",
+          "neden": "Hayır cevabı doğru, ama tek dersi kalan öğrencinin tek/çift ders sınavıyla mezun olabilme hakkını hiç söylemiyor."
+        }
+      ]
+    },
+    {
+      "id": "mezuniyet_005",
+      "question": "Mezuniyet için stajın tamamlanmış olması gerekir mi?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "Zorunlu staj yükümlülüğünü yerine getirmeyen öğrencilerin Üniversite ile ilişiği birim yönetim kurulu kararıyla kesilir.",
+          "neden": "Stajın zorunlu olduğu doğru, ancak ilişik kesmenin yalnız azami/ek süre sonunda geçerli olduğu atlanmış ve genel bir kural gibi verilmiş."
+        },
+        {
+          "dayanakli": false,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "Ek süre verilen öğrencilerin derslerin kayıtları ve sınavları",
+          "neden": "'Evet' cevabı doğru, ama ilişik kesme hükmü yalnız azami süre sonrası ek süre verilen öğrenciler içinken bütün öğrencilere uygulanıyormuş gibi yazılmış."
+        }
+      ]
+    },
+    {
+      "id": "mezuniyet_006",
+      "question": "Diplomamı mezun olduktan ne kadar sonra alabilirim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Diplomalar, öğrenci mezun olduktan sonra en geç 15 (onbeş) gün içinde düzenlenir",
+          "neden": "Mezuniyetten sonra en geç 15 gün süresi kanıttaki gibi verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "mezuniyet_007",
+      "question": "Bilgisayar mühendisliğinde mezun olabilmek için staj dışında hangi temel şartlar sağlanmalı?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir",
+          "neden": "Ders başarısı, AGNO, AKTS ve seçmeli ders koşulları kanıttaki gibi verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "muafiyet_intibak_001",
+      "question": "Muafiyet başvurusu nasıl yapılır?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Başvurunun belirlenen sürede yapılmaması ya da herhangi bir sebeple gecikmesi halinde ders muafiyeti yapılmaz.",
+          "neden": "Yöntem ve belgeler doğru ama hak kaybettiren başvuru süresi (derslerin başlamasından itibaren iki hafta) hiç belirtilmemiş."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Başvurunun belirlenen sürede yapılmaması ya da herhangi bir sebeple gecikmesi halinde ders muafiyeti yapılmaz.",
+          "neden": "Başvuru yeri, yolları ve belgeleri doğru, ama kaçırılınca hakkı düşüren iki haftalık (ek kontenjan ve dikey geçişte bir haftalık) başvuru süresini söylemiyor."
+        }
+      ]
+    },
+    {
+      "id": "muafiyet_intibak_002",
+      "question": "İntibak işlemleri neye göre yapılır?",
+      "sonuc": "uyusmaz",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "müfredatı uyarınca ilgili yarıyılda alması gereken derslerin AKTS’sinin 2/3’ünden fazla olması",
+          "neden": "Genel ölçütler doğru, ama bir üst yıla intibakı belirleyen AKTS'nin 2/3'ünden fazla olma kuralı verilmemiş."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "denk kabul edilen dersler ile öğrencinin program müfredatına göre alması gereken yarıyıl ders kredisi göz önünde tutulur.",
+          "neden": "İntibakın denk sayılan derslere ve alınması gereken yarıyıl kredisine göre komisyonca belirlendiğini kanıta uygun anlatıyor."
+        }
+      ]
+    },
+    {
+      "id": "muafiyet_intibak_003",
+      "question": "Muafiyet / intibak için hangi belgeler gerekir?",
+      "sonuc": "uyusmaz",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "(13) Başvurunun belirlenen sürede yapılmaması ya da herhangi bir sebeple gecikmesi halinde ders muafiyeti yapılmaz.",
+          "neden": "Belgeler doğru, ama mazeret belgesinin yalnız süresinde yapılmayan başvurular için olduğu söylenmediğinden genel bir şart sanılabilir."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "bu derslerin içeriklerini gösterir onaylı belgeyi ve onaylı not dönüşüm tablosunu eklemek zorundadır.",
+          "neden": "Dilekçe, transkript, onaylı ders içeriği, onaylı not dönüşüm tablosu ve gerektiğinde tercüme kanıttaki gibi sayılmış."
+        }
+      ]
+    },
+    {
+      "id": "muafiyet_intibak_004",
+      "question": "Muafiyet başvurusu hangi tarihlerde yapılır?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "programından feragat etmesi üzerine öğrenime döndüğü yarıyılda Üniversite akademik takviminde belirlenen derslerin başlama tarihinden en geç iki hafta içinde yapılır",
+          "neden": "Hazırlık programından feragat edenlerin süresi, yalnız kayıt donduranlara ait olan dondurma bitişine bağlanmış ve hazırlık koşulu atlanmış."
+        },
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "programından feragat etmesi üzerine öğrenime döndüğü yarıyılda Üniversite akademik takviminde belirlenen derslerin başlama tarihinden en geç iki hafta içinde yapılır.",
+          "neden": "Hazırlıktan feragat edenlerin süresini kayıt donduranların kuralıyla birleştirip kayıt dondurma bitişine bağlıyor; kanıtta süre öğrenime dönülen yarıyıldan başlıyor."
+        }
+      ]
+    },
+    {
+      "id": "muafiyet_intibak_005",
+      "question": "İntibak sonucu nereden öğrenilir?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "Kurum içi yatay geçiş değerlendirme sonuçları, geçerli başvurusu olan tüm adayların isimleri",
+          "neden": "Web sayfasında ilan edilen yatay geçiş değerlendirme sonucudur; kanıt intibak sonucunun orada ilan edildiğini söylemiyor, notların transkripte işlendiğini yazıyor."
+        },
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "Her bir diploma programına yatay geçiş için başvuran adayların değerlendirme sonuçları, ilgili yükseköğretim kurumunun internet sayfasında duyurulur.",
+          "neden": "Kanıttaki web ilanı yatay geçiş başvuru sonuçları içindir; bot bunu intibak sonucunun ilan yeri gibi sunuyor, kanıtta böyle bir hüküm yok."
+        }
+      ]
+    },
+    {
+      "id": "muafiyet_intibak_006",
+      "question": "Daha önce aldığım dersin kredisi düşükse yine de sayılır mı?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "AKTS/ulusal kredinin ve içeriğin %75 oranında uyumun sağlanması yeterlidir.",
+          "neden": "Kredinin birebir aynı olması gerekmediğini, %75 uyumun yettiğini doğru ölçütle açıklıyor."
+        }
+      ]
+    },
+    {
+      "id": "not_sistemi_ortalama_001",
+      "question": "GANO nasıl hesaplanır?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "edilen toplam sayının krediler toplamına bölünmesiyle hesaplanır.",
+          "neden": "Hesaplama formülü yönetmeliğin 30. maddesiyle aynı."
+        }
+      ]
+    },
+    {
+      "id": "not_sistemi_ortalama_002",
+      "question": "DC ile geçilir mi?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "Bir öğrencinin DC veya DD notu aldığı bir dersten başarılı olması için, AGNO'sunun en az 2.50 olması gerekir.",
+          "neden": "DC notunun şartlı başarılı olduğu ve 2.50 AGNO koşulu yönetmelikteki gibi verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "not_sistemi_ortalama_003",
+      "question": "FF alınca ne olur?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Ancak öğrencinin bütünleme sınavına girebilmesi için dersin değerlendirme sonunda FF ve FD notu ile başarısız olması gerekmektedir.",
+          "neden": "Dersten kalındığı söyleniyor ama hangi alt sınır olduğu ve kanıttaki bütünleme hakkı belirtilmiyor."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "öğrencinin bütünleme sınavına girebilmesi için dersin değerlendirme sonunda FF ve FD notu ile başarısız olması gerekmektedir.",
+          "neden": "Yalnız dersten kalındığını söylüyor; FF alan öğrencinin bütünlemeye girebileceğini ve söz ettiği alt sınırın final sınavı puanı olduğunu belirtmiyor."
+        }
+      ]
+    },
+    {
+      "id": "not_sistemi_ortalama_004",
+      "question": "AGNO ve GANO aynı şey mi?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Genel agirlikli not ortalamasi (GANO), ogrencinin aldigi derslerin kredi/AKTS agirliklari ve basari notlari dikkate alinarak hesaplanir.",
+          "neden": "Benzer hesaplandığını söylüyor ama ikisinin aynı şey olup olmadığına açık bir evet ya da hayır vermiyor."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Genel agirlikli not ortalamasi (GANO), ogrencinin aldigi derslerin kredi/AKTS agirliklari ve basari notlari dikkate alinarak hesaplanir.",
+          "neden": "İkisi de ağırlıklı genel not ortalaması olduğu halde aynı şey olduklarını açıkça söylemiyor, yalnız benzer hesaplandıklarını belirterek soruyu belirsiz bırakıyor."
+        }
+      ]
+    },
+    {
+      "id": "not_sistemi_ortalama_005",
+      "question": "DD ve DC notlarıyla koşullu geçiş nasıl oluyor?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Bir öğrencinin DC veya DD notu aldığı bir dersten başarılı olması için, AGNO'sunun en az 2.50 olması gerekir.",
+          "neden": "Şartlı geçiş ve 2.50 AGNO koşulu yönetmelikteki gibi eksiksiz verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "not_sistemi_ortalama_006",
+      "question": "Not yükseltmek için başarılı olduğum dersi tekrar alabilir miyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Öğrenciler daha önce alıp başarılı oldukları dersleri, AGNO'larını yükseltmek amacı ile tekrar alabilirler",
+          "neden": "Tekrar alma hakkı ve son notun geçerli olduğu kanıttaki gibi."
+        }
+      ]
+    },
+    {
+      "id": "ogrenci_belgesi_transkript_001",
+      "question": "Öğrenci belgesi nasıl alınır?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "FAKÜLTE ÖĞRENCİ İŞLERİ (Mühendislik Fak. M1 Blok) : Öğrenci bilgi sistemi (obs.duzce.edu.tr) ile ilgili sistemsel problemler, öğrenci belgesi",
+          "neden": "Bilgisayar Mühendisliği öğrencisine başka fakültenin (ef) duyurusunu ve e-posta adresini veriyor; kendi birimi Mühendislik Fakültesi öğrenci işleri."
+        },
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "FAKÜLTE ÖĞRENCİ İŞLERİ (Mühendislik Fak. M1 Blok) : Öğrenci bilgi sistemi (obs.duzce.edu.tr) ile ilgili sistemsel problemler, öğrenci belgesi, Transkript,",
+          "neden": "Bilgisayar Mühendisliği öğrencisini başka bir fakültenin (ef) öğrenci işleri e-posta adresine yönlendiriyor; kendi fakültesinin birimi kanıtta ayrıca var."
+        }
+      ]
+    },
+    {
+      "id": "ogrenci_belgesi_transkript_002",
+      "question": "Transkript nereden alınır?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "E-Devlet platformu üzerinden alınmış e-imzalı bir Transkript (Zorunlu)",
+          "neden": "Sorulan akademik transkript yerine sosyal transkript anlatılmış; kanıtta öğrenci işleri ve e-Devlet yolu geçtiği halde bilgi olmadığı söylenmiş."
+        },
+        {
+          "dayanakli": false,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "ıslak imzalı ve mühürlü veya E-Devlet platformu üzerinden alınmış e-imzalı bir Transkript (Zorunlu)",
+          "neden": "Sorulmayan sosyal transkripti anlatıp akademik transkript için bilgi yok diyor; oysa kanıtta transkriptin Öğrenci İşlerinden veya e-Devlet'ten alındığı geçiyor."
+        }
+      ]
+    },
+    {
+      "id": "ogrenci_belgesi_transkript_004",
+      "question": "Öğrenci belgesini e-Devlet üzerinden alabilir miyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "Ogrenci Belgesi, Disiplin Belgesi, Transkript vb. belgeleri oncelikle e-Devlet Kapisi uzerinden temin ediniz.",
+          "neden": "Öğrenci belgesinin e-Devlet üzerinden alınabildiği ve kabul edildiği kanıtta açık; kaynak başka fakültenin sayfası olsa da işlem ortak."
+        }
+      ]
+    },
+    {
+      "id": "ogrenci_belgesi_transkript_006",
+      "question": "Onaylı transkripti nereden alırım?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "Sosyal transkript, akademik transkriptten bağımsız olarak öğrencilik süresince onaylanan",
+          "neden": "Onaylı akademik transkriptin nereden alınacağı yerine sosyal transkript ve gelen Erasmus öğrencileri anlatılmış; ikisi de soran öğrenciye uymuyor."
+        },
+        {
+          "dayanakli": false,
+          "cevapladi": false,
+          "sonuc": "yanlis",
+          "alinti": "Üniversiteden mezun olacak her öğrenci akademik transkript belgesinin yanında sosyal transkript belgesi alma hakkına da sahiptir.",
+          "neden": "Sosyal transkripti ve gelen Erasmus öğrencilerinin kuralını veriyor; soran öğrencinin onaylı akademik transkripti nereden alacağını söylemiyor."
+        }
+      ]
+    },
+    {
+      "id": "sinavlar_001",
+      "question": "Mazeret sınavına kimler girebilir?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "yarıyıl sonu sınavı için ise ayrıca mazeret sınavı yapılmaz ancak mazereti kabul edildiği takdirde bütünleme sınavına girerler",
+          "neden": "Yarıyıl sonu sınavına giremeyenlerin de mazeret sınavına başvurabileceği izlenimi veriliyor; kanıta göre onlar bütünlemeye girer."
+        },
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "yarıyıl sonu sınavı için ise ayrıca mazeret sınavı yapılmaz ancak mazereti kabul edildiği takdirde bütünleme sınavına girerler.",
+          "neden": "Yarıyıl sonu sınavına giremeyenlerin de mazeret sınavına başvurabileceğini söylüyor; kanıta göre final için mazeret sınavı yapılmıyor, bütünlemeye giriliyor."
+        }
+      ]
+    },
+    {
+      "id": "sinavlar_002",
+      "question": "Bütünleme sınavı var mı?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "getirmiş ve yıl içi çalışmalarının not ortalaması en az 40 olan öğrenciler katılırlar",
+          "neden": "Yabancı dil hazırlık sınıfına ait en az 40 ortalama koşulu bölüm öğrencisinin bütünleme şartı gibi verilmiş."
+        },
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "yıl sonu bütünleme sınavına devam zorunluluğunu yerine getirmiş ve yıl içi çalışmalarının not ortalaması en az 40 olan öğrenciler katılırlar.",
+          "neden": "Yalnız yabancı dil hazırlık sınıfı için geçerli olan yıl içi en az 40 ortalama şartını lisans derslerinin bütünleme şartı gibi veriyor."
+        }
+      ]
+    },
+    {
+      "id": "sinavlar_003",
+      "question": "Final tarihleri nereden öğrenilir?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "Sınav haftasına kadar yapılabilecek olası güncellemeler için bölüm web sayfasını düzenli olarak takip etmeniz rica olunur.",
+          "neden": "Doğru duyuruya dayanıyor, ancak 'bağlantıdan' denip bağlantının hangi sayfada olduğu söylenmediği için nereden sorusu belirsiz yanıtlanmış."
+        },
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "Sınav haftasına kadar yapılabilecek olası güncellemeler için bölüm web sayfasını düzenli olarak takip etmeniz rica olunur.",
+          "neden": "Bölüm web sayfasını işaret ediyor ama 'bağlantıdan ulaşarak' derken hangi bağlantı ya da duyuru olduğunu cevapta söylemediği için yönlendirme belirsiz."
+        }
+      ]
+    },
+    {
+      "id": "sinavlar_004",
+      "question": "Mazeret sınavı için nasıl başvuru yapılır?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "yarıyıl sonu sınavı için ise ayrıca mazeret sınavı yapılmaz ancak mazereti kabul edildiği takdirde bütünleme sınavına girerler.",
+          "neden": "Belge ve süreler kanıtta var, ancak finalde mazeret sınavı yapılmadığı, ikinci kuralın yarıyıl sonu/bütünleme için olduğu ve fakültenin FR12 formu söylenmemiş; ilgisiz TÖMER bilgisi eklenmiş."
+        },
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "diğer mazeret belgelerini, üç iş günü içerisinde elden, e-posta ve benzeri şekillerde birim sekreterliğine teslim etmek zorundadırlar.",
+          "neden": "Yönetmelik ile başka bir sınav kuralları belgesinin süreleri karıştırılmış, e-posta yolu ve başvuru formu ile final için mazeret sınavı yapılmadığı söylenmemiş, ilgisiz TÖMER kuralı eklenmiş."
+        }
+      ]
+    },
+    {
+      "id": "sinavlar_005",
+      "question": "Bütünleme notu final notunun yerine geçer mi?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Bütünleme sınavı, yarıyıl sonu sınavının yerine geçer. Bütünleme sınavına giren öğrencilerin harf notu",
+          "neden": "Bütünlemenin final yerine geçtiği ve notunun başarı notunda kullanıldığı kanıtta açıkça yazıyor."
+        }
+      ]
+    },
+    {
+      "id": "sinavlar_006",
+      "question": "Yaz okulunda bütünleme sınavı olur mu?",
+      "sonuc": "bulunamadi",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "bulunamadi",
+          "alinti": "Yaz okulunda başarısız olunan ders açıldığı ilk dönemde alınır.",
+          "neden": "Bot bilgi bulunmadığını söylüyor; kanıtta yaz okulunda bütünleme olup olmadığını açıkça söyleyen bir hüküm yok."
+        }
+      ]
+    },
+    {
+      "id": "staj_001",
+      "question": "Zorunlu staj kaç gün?",
+      "sonuc": "uyusmaz",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "50 iş günü staj yaptığınızda iki stajınız için de değerlendirme yapılacaktır.",
+          "neden": "25 iş gününün her bir staj için olduğu ve toplamın 50 ettiği belirtilmediğinden toplam 25 gün sanılabilir."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "5. ve 7. yarıyıllarda BM399 ve BM499 kodlarıyla 25 iş günü staj yapma zorunluluğu bulunmaktadır.",
+          "neden": "Süreyi, yarıyılları ve ders kodlarını bölümün staj sayfasındaki gibi veriyor."
+        }
+      ]
+    },
+    {
+      "id": "staj_002",
+      "question": "Staj başvurusu nasıl yapılır?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Başvurusunu yapan öğrenciler oluşturulan formun çıktısını alarak staj yapacağı firmaya imzalatmalıdır",
+          "neden": "SBS üzerinden başvuru doğru, ama formun firmaya imzalatılıp sisteme yüklenmesi ve son başvuru süresi gibi temel adımlar yok."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Başvurusunu yapan öğrenciler oluşturulan formun çıktısını alarak staj yapacağı firmaya imzalatmalıdır.",
+          "neden": "Yalnız başvurunun SBS'den yapıldığını söylüyor; formun çıktısını firmaya imzalatma, taranmış belgeyi yükleme ve son başvuru süresi eksik."
+        }
+      ]
+    },
+    {
+      "id": "staj_003",
+      "question": "Staj için hangi belgeler gerekli?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "Staj Komisyonunda görevli hocalardan da imza alıp formu Bölüm Sekreteri Gökhan Turan beye teslim edebilirsiniz.",
+          "neden": "Özel durumda (iki stajı birleştirme) verilen elden teslim yolu herkese zorunlu gösterilmiş, Zorunlu Staj Belgesinin yüklenmesi gerektiği de kanıtta yok."
+        },
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "Staj Komisyonunda görevli hocalardan da imza alıp formu Bölüm Sekreteri Gökhan Turan beye teslim edebilirsiniz. İki staj için ayrı ayrı başvurmanıza gerek yok.",
+          "neden": "Birleştirilmiş 50 günlük staja özgü komisyon imzası ve sekretere elden teslim yolunu herkes için zorunlu gösteriyor; Zorunlu Staj Belgesinin SBS'ye yükleneceği de kanıtta yok."
+        }
+      ]
+    },
+    {
+      "id": "staj_004",
+      "question": "Staj sigortasını kim yapıyor?",
+      "sonuc": "yanlis",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "bu sözleşmenin akdedilmesi ile işletmelerde İşletmede Mesleki Eğitim devam ettikleri sürece",
+          "neden": "Sigortayı üniversitenin yaptığı doğru, ama işletme sağlık sigortası yapmazsa koşulu staja değil İşletmede Mesleki Eğitim sözleşmesine ait."
+        },
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "İşletme tarafından sağlık sigortası yapılmayan öğrenciler bu sözleşmenin akdedilmesi ile işletmelerde İşletmede Mesleki Eğitim devam ettikleri sürece",
+          "neden": "Sigortayı üniversitenin yaptığı doğru, ama İşletmede Mesleki Eğitim sözleşmesindeki koşulu staj kuralı gibi veriyor; staj için böyle bir koşul kanıtta yok."
+        }
+      ]
+    },
+    {
+      "id": "staj_005",
+      "question": "Staj raporunu ne zaman teslim etmeliyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "yazın staj yaptıysanız raporunuzu yeni güz döneminin başlangıcından itibaren yaklaşık 30 gün sonrasına kadar yükleyebilirsiniz",
+          "neden": "Yaz stajı için teslim zamanı ve değerlendirme zamanı kanıtla aynı."
+        }
+      ]
+    },
+    {
+      "id": "staj_006",
+      "question": "Zorunlu staj hangi dönemlerde yapılır?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "4. sınıf öğrencisi olmanız ve transkriptinizde geçer not almadığınız en fazla 2 dersinizin kalmış olması gerekmektedir",
+          "neden": "Yaz dönemi doğru; ancak dönem içi staj için fakülte yönergesindeki 4 ders sınırını verip bölümün en fazla 2 ders ve devam zorunluluğu olmaması şartını atlıyor."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "4. sınıf öğrencisi olmanız ve transkriptinizde geçer not almadığınız en fazla 2 dersinizin kalmış olması gerekmektedir",
+          "neden": "Yaz dönemi bilgisi doğru, ama ara dönem stajı için fakültenin 4 ders sınırını verip öğrencinin kendi bölümünün en fazla 2 ders ve devam zorunluluğu olmama şartını söylemiyor."
+        }
+      ]
+    },
+    {
+      "id": "staj_007",
+      "question": "Bilgisayar mühendisliği öğrencisi döneminde staj yapamazsa daha sonra nasıl saydırır?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Hayır tekrar almanız gerekmiyor. Stajınızı yaptığınızda aldığınız dönem üzerindeki notunuz güncellenecektir",
+          "neden": "Yalnız normal öğretim süresi biten öğrencinin harç/kayıt durumunu anlatıyor; dersi önceden alanın stajı sonra yapınca notunun güncelleneceği genel kuralı vermiyor."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Hayır tekrar almanız gerekmiyor. Stajınızı yaptığınızda aldığınız dönem üzerindeki notunuz güncellenecektir.",
+          "neden": "Yalnız normal öğretim süresi bittikten sonraki harçlı durumu anlatıyor; stajını döneminde yapamayan öğrencinin dersi yeniden almadan sonra yapıp notunu güncelletebileceğini söylemiyor."
+        }
+      ]
+    },
+    {
+      "id": "yatay_gecis_001",
+      "question": "Yatay geçiş başvurusu nasıl yapılır?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "Yatay geçişle ilgili ayrıntılı bilgiler (Başvuru linki, başvuru takvimi, kontenjan sayıları, akademik birim iletişim bilgileri vb.) aşağıda yer alan dosyada mevcuttur.",
+          "neden": "Tarihler doğru, ancak bunların 2026-2027 güz dönemine ait olduğu ve başvuru bağlantısının duyurudaki dosyada bulunduğu söylenmemiş; nasıl kısmı 'online' ile sınırlı."
+        },
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "Yatay geçişle ilgili ayrıntılı bilgiler (Başvuru linki, başvuru takvimi, kontenjan sayıları, akademik birim iletişim bilgileri vb.) aşağıda yer alan dosyada mevcuttur.",
+          "neden": "Tarihler doğru ama 'nasıl' sorusuna yalnız 'online' diyor; başvuru bağlantısının bulunduğu dosyayı, adımları ve bunların yalnız güz dönemi tarihleri olduğunu belirtmiyor."
+        }
+      ]
+    },
+    {
+      "id": "yatay_gecis_002",
+      "question": "Kurum içi yatay geçiş şartları nelerdir?",
+      "sonuc": "uyusmaz",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "geçmek istediği diploma programına eşdeğer yurt içindeki diğer üniversitelerin diploma programlarının en düşük taban puanından az olmaması şartı aranır.",
+          "neden": "Madde 6 koşulları doğru aktarılmış, ancak merkezi yerleştirme puanına ilişkin taban puan şartı ve kontenjan sınırı atlandığı için 2.00 ortalama yeterli sanılabilir."
+        },
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "genel not ortalamasının 100 üzerinden en az 60 veya 4 üzerinden en az 2.00 olması şarttır.",
+          "neden": "Yönergenin kurum içi yatay geçiş koşulları maddesindeki şartlar eksiksiz ve doğru aktarılmış; farklı puan türü şartı ayrı maddede kalmış."
+        }
+      ]
+    },
+    {
+      "id": "yatay_gecis_003",
+      "question": "Yatay geçiş için gerekli belgeler nelerdir?",
+      "sonuc": "eksik",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "3. Nüfus cüzdanı fotokopisi/Pasaport Fotokopisi 4. ÖSYM YKS Sınav Sonuç Belgesi",
+          "neden": "Verilen belgeler doğru, ancak liste kanıtta 3. maddeden başladığı halde tam gibi sunulmuş (ilk iki belge yok) ve kurumlar arası geçişe ait olduğu belirtilmemiş."
+        },
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "eksik",
+          "alinti": "3. Nüfus cüzdanı fotokopisi/Pasaport Fotokopisi 4. ÖSYM YKS Sınav Sonuç Belgesi",
+          "neden": "Kanıttaki liste 3. maddeden başlıyor; cevap ilk iki belgenin eksik olduğunu ve listenin kurumlar arası/yurt dışı geçişe ait olduğunu söylemeden tam listeymiş gibi sunuyor."
+        }
+      ]
+    },
+    {
+      "id": "yatay_gecis_004",
+      "question": "Yatay geçiş başvuruları ne zaman açıklanır?",
+      "sonuc": "uyusmaz",
+      "okuma": [
+        {
+          "dayanakli": false,
+          "sonuc": "yanlis",
+          "alinti": "22.07.2026 – 30.07.2026: Kurumlararası ve Kurumiçi Yatay Geçiş Başvurularının Değerlendirilmesi",
+          "neden": "Takvimdeki değerlendirme dönemleri sonuç ve liste ilanı tarihi gibi verilmiş; ilan satırının tarihi kanıtta bu aralıklar değil."
+        },
+        {
+          "dayanakli": false,
+          "sonuc": "eksik",
+          "alinti": "22.07.2026 – 30.07.2026: Kurumlararası ve Kurumiçi Yatay Geçiş Başvurularının Değerlendirilmesi (Not Ortalaması, Ön lisans-Lisans)",
+          "neden": "Takvimde değerlendirme aralığı olarak verilen tarihleri sonuç ilan tarihi diye sunuyor; ilan için son günün tarihi kanıtta yazmadığı halde bunu belirtmiyor."
+        }
+      ]
+    },
+    {
+      "id": "yatay_gecis_005",
+      "question": "Hazırlık okuyan öğrenci yatay geçiş yapabilir mi?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "öğrenci, hazırlık sınıfı da dahil olmak üzere yatay geçiş için başvuru yapabilir",
+          "neden": "Hazırlık sınıfına geçiş yasağı ile merkezi puanla hazırlık dahil başvuru hakkı kanıta uygun aktarılmış."
+        }
+      ]
+    },
+    {
+      "id": "yatay_gecis_006",
+      "question": "Yatay geçiş başvurusu online mı yapılıyor?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "kurum içi yatay geçiş başvuruları 09-21 Temmuz 2026 tarihleri arasında online olarak yapılacaktır",
+          "neden": "Başvuruların online yapıldığı ve tarihleri duyurudaki gibi verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "yaz_okulu_001",
+      "question": "Yaz okuluna nasıl başvurulur?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "öğrenci bilgi sisteminden yapılmaktadır ve ilgili akademik takvimdeki tarihlerde aktif olmaktadır",
+          "neden": "Başvurunun ÖBS üzerinden, takvimdeki tarihlerde ve ücret ödenerek yapıldığı kanıta uygun."
+        }
+      ]
+    },
+    {
+      "id": "yaz_okulu_002",
+      "question": "Yaz okulunda en fazla kaç ders alınabilir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "toplam 24 (yirmidört) AKTS kredisini aşmamak üzere ders alabilirler",
+          "neden": "Sınır ders sayısıyla değil 24 AKTS ile belirlenmiş ve cevap bunu doğru veriyor."
+        }
+      ]
+    },
+    {
+      "id": "yaz_okulu_003",
+      "question": "Yaz okulu ücreti nasıl hesaplanır?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "dersin teorik + uygulama saatleri toplamının belirlenen saat başı ücretle çarpımından bulunur",
+          "neden": "Hesap yöntemi ve saat ücretini belirleyen kurul yönergedeki gibi verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "yaz_okulu_004",
+      "question": "Yaz okulunda devam zorunluluğu var mı?",
+      "sonuc": "uyusmaz",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "eksik",
+          "alinti": "Daha önce alınıp devam koşulu yerine getirilen bir dersin tekrarı durumunda yaz okulunda devam zorunluluğu aranmaz.",
+          "neden": "Yalnız istisnalar sayılmış; bunların dışında kalan (ör. ilk kez alınan) derslerde devamın zorunlu olup olmadığı söylenmiyor."
+        },
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Daha önce alınıp devam koşulu yerine getirilen bir dersin tekrarı durumunda yaz okulunda devam zorunluluğu aranmaz.",
+          "neden": "Devam zorunluluğunun hangi durumlarda aranmadığını, yönergenin bu konudaki iki kuralını koşullarıyla birlikte doğru veriyor."
+        }
+      ]
+    },
+    {
+      "id": "yaz_okulu_005",
+      "question": "Yaz okulunda en fazla kaç AKTS alınabilir?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "üniversitemiz birimlerinde ya da diğer üniversitelerde açılacak olan yaz okulunda toplam 24 (yirmidört) AKTS kredisini aşmamak üzere ders alabilirler.",
+          "neden": "24 AKTS üst sınırı hem yönergede hem bölüm sayfasında açıkça geçiyor."
+        }
+      ]
+    },
+    {
+      "id": "yaz_okulu_006",
+      "question": "Yaz okulunda başka üniversiteden ders alabilir miyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "Düzce Üniversitesi Dışından Bölüm Başkanlığına başvuru yapılıp eşdeğerlik onayı alınması gerekir.",
+          "neden": "Evet yanıtı, bölüm onayı ve eşdeğerlik koşullarıyla birlikte doğru verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "yaz_okulu_007",
+      "question": "Bilgisayar mühendisliği yaz okulunda devam zorunluluğu var mı?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "cevapladi": true,
+          "sonuc": "dogru",
+          "alinti": "Daha önce alınıp devam koşulu yerine getirilen bir dersin tekrarı durumunda yaz okulunda devam zorunluluğu aranmaz.",
+          "neden": "Devam zorunluluğunun hangi durumda aranmadığı yürürlükteki yaz okulu yönergesine uygun ve koşuluyla verilmiş."
+        }
+      ]
+    },
+    {
+      "id": "yaz_okulu_008",
+      "question": "Bilgisayar mühendisliği bölümünde yaz okulunda başka üniversiteden ders alabilir miyim?",
+      "sonuc": "dogru",
+      "okuma": [
+        {
+          "dayanakli": true,
+          "sonuc": "dogru",
+          "alinti": "Öğrenciler ilgili bölüm/anabilim dalı başkanlığının onayı alınması şartıyla, diğer",
+          "neden": "Bölüm başkanlığı onayı ve eşdeğerlik koşuluyla alınabildiği kanıtla aynı."
+        }
+      ]
+    }
+  ]
+}

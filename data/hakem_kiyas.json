@@ -1,0 +1,689 @@
+{
+ "aciklama": "27 Aralik 2026 toplu kosusunun okuma kararlari (docs/reports/2026-12-27-yeni-hakem.md). Yerel hakemin istemini denetlemek icindir; bot bunu okumaz. Katman 3 bilerek yok.",
+ "kararlar": [
+  {
+   "set": "answer",
+   "id": "add_drop_001",
+   "cevap_ozeti": "1a3184fb837242d0",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "add_drop_002",
+   "cevap_ozeti": "b9ac1f960fa0019b",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "add_drop_003",
+   "cevap_ozeti": "6e21358db84cd1c5",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "add_drop_004",
+   "cevap_ozeti": "42cecc18332d4628",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "add_drop_005",
+   "cevap_ozeti": "ba6544b2fe5f4682",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "add_drop_006",
+   "cevap_ozeti": "a219387080f97fe7",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "akademik_takvim_duyurular_001",
+   "cevap_ozeti": "b8b579f4a6a5eb3a",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "akademik_takvim_duyurular_003",
+   "cevap_ozeti": "c9d68186fb6535db",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "akademik_takvim_duyurular_004",
+   "cevap_ozeti": "c13e490d1f8ff27a",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "akademik_takvim_duyurular_006",
+   "cevap_ozeti": "3c5c3168c71891c9",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "burs_001",
+   "cevap_ozeti": "5756be82d97eca1a",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "burs_002",
+   "cevap_ozeti": "7abf6e1d457f516e",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "burs_003",
+   "cevap_ozeti": "e8e0b034711587c4",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "burs_004",
+   "cevap_ozeti": "e29babcc6c16a1ce",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "burs_006",
+   "cevap_ozeti": "941597a2e6b2e733",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "cap_yandal_001",
+   "cevap_ozeti": "631b4ae89e042be0",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "cap_yandal_002",
+   "cevap_ozeti": "8c654d50e06ad39d",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "cap_yandal_003",
+   "cevap_ozeti": "551a63b462bda248",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "cap_yandal_004",
+   "cevap_ozeti": "0b1ca278bc4755c8",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "cap_yandal_005",
+   "cevap_ozeti": "f97f36cdbd0b3cde",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "cap_yandal_006",
+   "cevap_ozeti": "bbd59114fc3dc561",
+   "sonuc": "uyusmaz"
+  },
+  {
+   "set": "answer",
+   "id": "ders_kaydi_001",
+   "cevap_ozeti": "aa06946e804cf244",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "ders_kaydi_002",
+   "cevap_ozeti": "e50e7a5de65a078f",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "ders_kaydi_003",
+   "cevap_ozeti": "d96d7e087ebf9290",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "ders_kaydi_004",
+   "cevap_ozeti": "6fc621880168788e",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "ders_kaydi_005",
+   "cevap_ozeti": "655b4310092a6135",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "ders_kaydi_006",
+   "cevap_ozeti": "22cccb7743622d4e",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "devamsizlik_001",
+   "cevap_ozeti": "c5f09fe82c5e0800",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "devamsizlik_002",
+   "cevap_ozeti": "48f27c9fa2e409b4",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "devamsizlik_003",
+   "cevap_ozeti": "2053ca58a41ed723",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "devamsizlik_004",
+   "cevap_ozeti": "96a6a88bd9265d97",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "devamsizlik_005",
+   "cevap_ozeti": "c443767cfd1b11a1",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "devamsizlik_006",
+   "cevap_ozeti": "c959e0066f9741ab",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "disiplin_islemleri_001",
+   "cevap_ozeti": "36b7bb087f2768f2",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "disiplin_islemleri_002",
+   "cevap_ozeti": "96cf53aae819c7f6",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "disiplin_islemleri_003",
+   "cevap_ozeti": "a714c05f3b098ea0",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "disiplin_islemleri_004",
+   "cevap_ozeti": "565c34fac12bd43b",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "disiplin_islemleri_005",
+   "cevap_ozeti": "974b94cb8e802497",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "disiplin_islemleri_006",
+   "cevap_ozeti": "d29a83948d68996d",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "harc_ucret_001",
+   "cevap_ozeti": "db6d273a6c7ff653",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "harc_ucret_002",
+   "cevap_ozeti": "17b28f6f724168f5",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "harc_ucret_003",
+   "cevap_ozeti": "73d855602e6ba664",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "harc_ucret_005",
+   "cevap_ozeti": "9ffa38616cf9821e",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "harc_ucret_006",
+   "cevap_ozeti": "0b9aa083baa46a11",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "mezuniyet_001",
+   "cevap_ozeti": "b5311ea2f7f2053b",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "mezuniyet_002",
+   "cevap_ozeti": "ef3a6fc779f40e30",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "mezuniyet_003",
+   "cevap_ozeti": "ea337afdf0d7b932",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "mezuniyet_004",
+   "cevap_ozeti": "e1602dac56eab62d",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "mezuniyet_005",
+   "cevap_ozeti": "348dff9c7cfa3d81",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "mezuniyet_006",
+   "cevap_ozeti": "4b6a705b4b3489ca",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "mezuniyet_007",
+   "cevap_ozeti": "702bb33389f2ea88",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "muafiyet_intibak_001",
+   "cevap_ozeti": "ff1a859c6cd53f78",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "muafiyet_intibak_002",
+   "cevap_ozeti": "ec1a85e8dc6c3ef2",
+   "sonuc": "uyusmaz"
+  },
+  {
+   "set": "answer",
+   "id": "muafiyet_intibak_003",
+   "cevap_ozeti": "daf8a4ae0d13e6de",
+   "sonuc": "uyusmaz"
+  },
+  {
+   "set": "answer",
+   "id": "muafiyet_intibak_004",
+   "cevap_ozeti": "64c4e89596c02d1f",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "muafiyet_intibak_005",
+   "cevap_ozeti": "7135b1e4cf1ff04d",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "muafiyet_intibak_006",
+   "cevap_ozeti": "dce39d56845b2756",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "not_sistemi_ortalama_001",
+   "cevap_ozeti": "531e8a1f324bb9e1",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "not_sistemi_ortalama_002",
+   "cevap_ozeti": "9300b273e491c89d",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "not_sistemi_ortalama_003",
+   "cevap_ozeti": "8ff9787199f02fb6",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "not_sistemi_ortalama_004",
+   "cevap_ozeti": "b89cbf717ab3948e",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "not_sistemi_ortalama_005",
+   "cevap_ozeti": "44ba1395ded0ec01",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "not_sistemi_ortalama_006",
+   "cevap_ozeti": "dd2b1cb9a2aeb034",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "ogrenci_belgesi_transkript_001",
+   "cevap_ozeti": "e91f1cf58f1323ff",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "ogrenci_belgesi_transkript_002",
+   "cevap_ozeti": "5cfec2651bca8809",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "ogrenci_belgesi_transkript_004",
+   "cevap_ozeti": "87b8b241ac0f6aa1",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "ogrenci_belgesi_transkript_006",
+   "cevap_ozeti": "639b4ffc64801355",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "sinavlar_001",
+   "cevap_ozeti": "4ca20186af318a83",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "sinavlar_002",
+   "cevap_ozeti": "c1fa783191f378a6",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "sinavlar_003",
+   "cevap_ozeti": "9081fa30373ba732",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "sinavlar_004",
+   "cevap_ozeti": "135923bf58adb1e0",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "sinavlar_005",
+   "cevap_ozeti": "dcb2def43f04f0ce",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "sinavlar_006",
+   "cevap_ozeti": "ba2b936ef334704c",
+   "sonuc": "bulunamadi"
+  },
+  {
+   "set": "answer",
+   "id": "staj_001",
+   "cevap_ozeti": "e9a4eaf2d434737b",
+   "sonuc": "uyusmaz"
+  },
+  {
+   "set": "answer",
+   "id": "staj_002",
+   "cevap_ozeti": "bed13513545479b4",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "staj_003",
+   "cevap_ozeti": "d2b67011cfe0239d",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "staj_004",
+   "cevap_ozeti": "4ec4c26ed65df5a3",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "answer",
+   "id": "staj_005",
+   "cevap_ozeti": "0178491232ea67c5",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "staj_006",
+   "cevap_ozeti": "d82af83cc54acc2f",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "staj_007",
+   "cevap_ozeti": "ed954b24db65adcb",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "yatay_gecis_001",
+   "cevap_ozeti": "da2bb30020436457",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "yatay_gecis_002",
+   "cevap_ozeti": "2b5eb4737bed21fc",
+   "sonuc": "uyusmaz"
+  },
+  {
+   "set": "answer",
+   "id": "yatay_gecis_003",
+   "cevap_ozeti": "b62ce57c9ae9d05a",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "answer",
+   "id": "yatay_gecis_004",
+   "cevap_ozeti": "f7fa611d1c140a9f",
+   "sonuc": "uyusmaz"
+  },
+  {
+   "set": "answer",
+   "id": "yatay_gecis_005",
+   "cevap_ozeti": "e2edcec322ecb9a0",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "yatay_gecis_006",
+   "cevap_ozeti": "5c79923d11aa59b2",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "yaz_okulu_001",
+   "cevap_ozeti": "d0a5b9e98e3bcb21",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "yaz_okulu_002",
+   "cevap_ozeti": "f5cd4ea1323482aa",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "yaz_okulu_003",
+   "cevap_ozeti": "220ed2119af8442e",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "yaz_okulu_004",
+   "cevap_ozeti": "79e5b470f8de23c1",
+   "sonuc": "uyusmaz"
+  },
+  {
+   "set": "answer",
+   "id": "yaz_okulu_005",
+   "cevap_ozeti": "75e28ee60e8ffdb0",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "yaz_okulu_006",
+   "cevap_ozeti": "4919a96770d035fa",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "yaz_okulu_007",
+   "cevap_ozeti": "57bb6afbd84b2106",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "answer",
+   "id": "yaz_okulu_008",
+   "cevap_ozeti": "575b42d3daff9bd5",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk01",
+   "cevap_ozeti": "be74053ff4db1583",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk02",
+   "cevap_ozeti": "84f12425dfa42e66",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk03",
+   "cevap_ozeti": "55ca26511588c14c",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk04",
+   "cevap_ozeti": "c11fd2ec932826f0",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk05",
+   "cevap_ozeti": "797539da0c6e888b",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk06",
+   "cevap_ozeti": "08c4706d926d3d64",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk07",
+   "cevap_ozeti": "0f548effc0d511a2",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk08",
+   "cevap_ozeti": "ef7968cc695aaae6",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk09",
+   "cevap_ozeti": "f56461aa8d34ffdb",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk10",
+   "cevap_ozeti": "5a027f48e99ff858",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk11",
+   "cevap_ozeti": "305be6e10c55bf5c",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk12",
+   "cevap_ozeti": "08f1e57a9703fd2c",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk13",
+   "cevap_ozeti": "dfaa7a2bbadc8e9a",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk14",
+   "cevap_ozeti": "17788c65dc7a4064",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk15",
+   "cevap_ozeti": "197452cc4955d57c",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk16",
+   "cevap_ozeti": "58fd000f0bd15e2f",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk17",
+   "cevap_ozeti": "711af7fed264300d",
+   "sonuc": "dogru"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk18",
+   "cevap_ozeti": "6bca0d198f8b76f4",
+   "sonuc": "yanlis"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk19",
+   "cevap_ozeti": "d6f25a6c129a9562",
+   "sonuc": "eksik"
+  },
+  {
+   "set": "pilot_makine",
+   "id": "mk20",
+   "cevap_ozeti": "315719db10846ba8",
+   "sonuc": "dogru"
+  }
+ ]
+}
