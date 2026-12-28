@@ -75,6 +75,8 @@ from core.intents import (  # noqa: F401
     belongs_to_other_faculty,
     hidden_for_scope,
     infer_chunk_scope,
+    course_codes,
+    infer_course_code_scope,
     infer_query_scope,
     infer_query_topic,
     infer_topic,
@@ -394,6 +396,7 @@ class RAGChatbot:
         # "Staj yaptigim isletme" is yeridir; Isletme bolumu ancak acikca yazildiysa sayilir.
         if named == "isletme" and not re.search(r"isletme (?:bolum|fakulte)", normalize_text(query)):
             named = ""
+        named = named or infer_course_code_scope(query)
         return self.program_scope if named in {"", self.program_scope} else ""
 
     def _resolve_topic(self, query: str) -> str:
@@ -528,7 +531,7 @@ class RAGChatbot:
             for index in scores:
                 if self.chunks[index].get("etiket") is None and belongs_to_other_faculty(self.chunks[index], scope, query):
                     scores[index] *= OTHER_UNIT_PENALTY
-        elif not infer_query_scope(query):
+        elif not infer_query_scope(query) and not infer_course_code_scope(query):
             # Bolum secilmemis ve soruda birim yok: tek bir fakultenin belgesi geri plana alinir
             # (elenmez; baska kaynak yoksa yine gelir). Bkz. names_unnamed_unit.
             for index in scores:
@@ -965,8 +968,18 @@ class RAGChatbot:
         """
         if self.program_scope not in PROGRAM_SCOPE_LABELS:
             return ""
-        own, other = self._scope_label(self.program_scope), self._scope_label(infer_query_scope(query))
-        return (
+        named = infer_query_scope(query) or infer_course_code_scope(query)
+        own, other = self._scope_label(self.program_scope), self._scope_label(named)
+        codes = [code for code, scope in course_codes(query).items() if scope == named]
+        # Yalniz "bu {other} icin" demek yetmiyordu: model kodun kime ait oldugunu soylemeden kurali yaziyor ya da
+        # "planda yok" deyip geciyordu (28 Ara). Kodun sahibi bilindigi icin istemde acikca verilir.
+        code_rule = (
+            f"- Sorudaki {', '.join(codes)} {other} bölümünün ders kodudur. Cevabın ilk "
+            f"cümlesinde bunu açıkça yaz. Yerine {own} bölümünden benzer kodlu bir ders önerme.\n"
+            if codes
+            else ""
+        )
+        return code_rule + (
             f"- Öğrenci arayüzde {own} bölümünü seçti, ama sorusu {other} ile ilgili bir bölüm, ders kodu ya da belge "
             f"anıyor. İlk cümlede bunun {other} için olduğunu söyle, kuralı {other} kuralı olarak yaz ve {own} "
             f"öğrencisi için geçerli olduğunu ima etme. Kanıtlarda {own} için bilgi yoksa bunu da belirt.\n"

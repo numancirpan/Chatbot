@@ -58,6 +58,16 @@ PROGRAM_SCOPE_HINTS = {
 }
 
 
+# Ders kodunun on eki hangi bolumun dersi oldugunu soyler: BM (Turkce) ve CE (Ingilizce) Bilgisayar'in, MM Makine'nin.
+# MAT, FIZ, US gibi ortak kodlar burada yok. Yeni bolum eklenince on eki de eklenir.
+COURSE_CODE_SCOPES = {
+    "BM": "bilgisayar_muhendisligi",
+    "CE": "bilgisayar_muhendisligi",
+    "MM": "makine_muhendisligi",
+}
+_COURSE_CODE_PATTERN = re.compile(rf"\b({'|'.join(COURSE_CODE_SCOPES)})[ -]?(\d{{3}})\b", re.IGNORECASE)
+
+
 PROGRAM_SCOPE_LABELS = {
     "bilgisayar_muhendisligi": "Bilgisayar Mühendisliği",
     "makine_muhendisligi": "Makine Mühendisliği",
@@ -656,6 +666,20 @@ def infer_query_scope(query: str) -> str:
         if any(hint in normalized for hint in hints):
             return scope_name
     return ""
+
+
+def course_codes(query: str) -> Dict[str, str]:
+    """Sorudaki bolume ozgu ders kodlari ve bolumleri: "mm 232 kaç AKTS" -> {"MM232": "makine_muhendisligi"}."""
+    return {
+        f"{prefix.upper()}{number}": COURSE_CODE_SCOPES[prefix.upper()]
+        for prefix, number in _COURSE_CODE_PATTERN.findall(query)
+    }
+
+
+def infer_course_code_scope(query: str) -> str:
+    """Sorudaki ders kodlari tek bir bolume aitse o bolum; kod yoksa ya da iki bolumun kodu varsa bos."""
+    scopes = set(course_codes(query).values())
+    return scopes.pop() if len(scopes) == 1 else ""
 
 
 def infer_topic(chunk: Dict) -> str:
