@@ -195,7 +195,7 @@ UNANSWERED_FLAGS = {"no_answer", "clarification", "llm_unavailable"}
 
 # Yerel hakem 16.384 token okur (settings.JUDGE_NUM_CTX) ve Ollama uzun istemin basini sessizce keser. 20 parcalik
 # kanit en fazla ~27 bin karakterdi; butun belge okumada ~60 bin olabilir. Asan kanit kisaltilir (numaralar ayni).
-JUDGE_EVIDENCE_CHARS = 36000
+JUDGE_EVIDENCE_CHARS = 32000
 
 
 def judge_evidence(bot) -> str:
