@@ -55,3 +55,15 @@ def test_takipte_bekleme_istek_sayisina_gore(monkeypatch):
     assert [runner.requests_for_turn(n) for n in (1, 2, 5)] == [1, 2, 2]
     monkeypatch.setattr(runner.settings, "FOLLOW_UP_REWRITE", False, raising=False)
     assert runner.requests_for_turn(2) == 1
+
+
+def test_otomatik_kosuda_takip_istege_bagli():
+    yaml = __import__("pytest").importorskip("yaml")
+    text = (ROOT / ".github" / "workflows" / "k2-answers.yml").read_text(encoding="utf-8")
+    workflow = yaml.safe_load(text)
+    assert "takip" in workflow[True]["workflow_dispatch"]["inputs"]["cases"]["options"]
+    # Gonderimle baslayan kosuda yalniz commit mesajinda [takip] varsa; varsayilan toplu degismez.
+    assert "'[takip]'" in workflow["env"]["TAKIP_EKLE"]
+    assert workflow["env"]["CASES"].endswith("|| 'toplu' }}")
+    assert 'SETS="golden heldout pilot_makine"' in text
+    assert "python tests/eval_takip.py" in text

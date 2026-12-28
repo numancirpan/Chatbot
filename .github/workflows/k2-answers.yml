@@ -1,6 +1,7 @@
 # Katman 2/3 cevaplarini bulutta Gemini ile uretir (hakem YOK).
 # Iki yolla baslar:
 #   1) olcum/** dalina gonderim, son commit mesajinda [olcum] varsa: toplu kosu, canli ayarlarla.
+#      Mesajda [takip] da varsa takip testi (data/takip_questions.json, 43 istek) toplu kosuya eklenir.
 #      Ayni kota gununde (11.00'de yenilenir) en fazla 2 kosu; sayimi tests/olcum_kota.py yapar.
 #   2) Elle: Actions > k2-answers > Run workflow. Gunluk sinir elle baslatmayi durdurmaz.
 # pull_request ile BASLAMAZ: repo herkese acik, fork PR'i anahtara ulasamamali.
@@ -26,9 +27,9 @@ on:
         type: number
         default: 5
       cases:
-        description: "Soru seti (toplu = golden + heldout + pilot_makine tek kosuda, ~150 istek)"
+        description: "Soru seti (toplu = golden + heldout + pilot_makine tek kosuda, ~150 istek; takip = 5 sohbet zinciri, 43 istek)"
         type: choice
-        options: [golden, heldout, english, pilot_makine, toplu]
+        options: [golden, heldout, english, pilot_makine, takip, toplu]
         default: golden
       program:
         description: "Bolum secili mi (canli arayuz Bilgisayar Muhendisligi secili acilir; yok = 25 Ara ve oncesi olcumlerle ayni). pilot_makine her zaman Makine secili sorulur."
@@ -59,6 +60,8 @@ env:
   MODEL: ${{ inputs.model || 'gemini-3.5-flash-lite' }}
   LIMIT: ${{ inputs.limit || 0 }}
   CASES: ${{ inputs.cases || 'toplu' }}
+  # Gonderimle baslayan kosuda takip testi yalniz istenince: commit mesajinda [takip].
+  TAKIP_EKLE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[takip]') && '1' || '0' }}
   PROGRAM_SECIMI: ${{ inputs.program || 'bilgisayar_muhendisligi' }}
   ARAMA: ${{ inputs.arama || 'canli' }}
   PARCA: ${{ inputs.parca || '20' }}
@@ -178,7 +181,16 @@ jobs:
         run: |
           SETS="$CASES"
           if [ "$SETS" = "toplu" ]; then SETS="golden heldout pilot_makine"; fi
+          if [ "$TAKIP_EKLE" = "1" ]; then SETS="$SETS takip"; fi
           for SET in $SETS; do
+            if [ "$SET" = "takip" ]; then
+              # Zincirler tek sohbette sorulur; cikti takip_answers.json (hakem ayni komutla okur).
+              PROGRAM_ARG=""
+              if [ "$PROGRAM_SECIMI" != "yok" ]; then PROGRAM_ARG="--program $PROGRAM_SECIMI"; fi
+              echo "== takip ($PROGRAM_SECIMI)"
+              python tests/eval_takip.py $PROGRAM_ARG --out-dir k2-out
+              continue
+            fi
             CASES_ARG=""
             if [ "$SET" != "golden" ]; then CASES_ARG="--cases data/${SET}_questions.json"; fi
             PROGRAM="$PROGRAM_SECIMI"
@@ -199,7 +211,7 @@ jobs:
               rows = data["rows"]
               flags = collections.Counter(f for r in rows for f in r["flags"])
               secs = [r["answer_seconds"] for r in rows]
-              name = {'answer': 'Katman 2 (golden)', 'heldout': 'Katman 3 (heldout)'}.get(data['report_name'], data['report_name'])
+              name = {'answer': 'Katman 2 (golden)', 'heldout': 'Katman 3 (heldout)', 'takip': 'Takip testi (5 zincir)'}.get(data['report_name'], data['report_name'])
               print(f"\n### {name} cevaplari ({data['bot_model']})\n")
               setup = data.get("search_setup", {})
               print(f"- Arama yolu: {setup.get('vector_backend', '?')}, reranker {'acik' if setup.get('reranker') else 'kapali'}, bolum: {data.get('program_scope') or 'secilmemis'}")
