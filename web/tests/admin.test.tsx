@@ -29,6 +29,9 @@ const question = (id: number, status: string, extra = {}) => ({
   created_at: "2026-12-24T18:00:00+00:00",
   query: `kayıtlı soru ${id}`,
   status,
+  answer: `kayıtlı yanıt ${id}`,
+  conversation: "",
+  conversation_size: 1,
   program: "isletme",
   language: "tr",
   duration_ms: 2340,
@@ -37,6 +40,9 @@ const question = (id: number, status: string, extra = {}) => ({
   admin_note: "",
   ...extra,
 });
+
+const FOLLOW_UP = { conversation: "ozet-1", conversation_size: 2 };
+const LONG_ANSWER = `Sayın öğrencimiz,\n${"Genel not ortalaması aranır. ".repeat(20)}`;
 
 /** Küçük bir sunucu: şifre "dogru-sifre-12", jeton "jeton-1"; expire() jetonu geçersiz kılar. */
 function mockAdmin(loginStatus?: number, stats: () => Response = () => Response.json(STATS)) {
@@ -62,13 +68,20 @@ function mockAdmin(loginStatus?: number, stats: () => Response = () => Response.
         // Sunucu notu maskeler; ekranda onun döndürdüğü görünmeli.
         if (change.admin_note) change.admin_note = change.admin_note.replace(/\d{7,}/, "[numara]");
         const id = Number(path.split("/").at(-1));
-        return Response.json(path.includes("/questions/") ? question(id, "kaynak_yok", change) : { ...item(id, "down"), ...change });
+        // Sunucu sohbetin soru sayısını PATCH cevabında göndermez.
+        const { conversation_size: _, ...saved } = question(id, "kaynak_yok", { ...FOLLOW_UP, ...change });
+        return Response.json(path.includes("/questions/") ? saved : { ...item(id, "down"), ...change });
       }
       if (path.includes(".csv")) return new Response("\ufeff\"id\"\r\n");
       if (path.startsWith("/admin/questions")) {
+        if (path.includes("conversation=ozet-1&limit=100&before_id=8"))
+          return Response.json({ items: [question(5, "yanit", { query: "ÇAP şartı ne?", answer: LONG_ANSWER })], next_before_id: null });
+        if (path.includes("conversation=ozet-1")) return Response.json({ items: [question(8, "kaynak_yok", FOLLOW_UP)], next_before_id: 8 });
+        if (path.includes("status=hata"))
+          return Response.json({ items: [question(4, "hata", { answer: "" }), question(3, "yanit", { answer: "" })], next_before_id: null });
         if (path.includes("language=en")) return Response.json({ items: [], next_before_id: null });
         if (path.includes("before_id=7")) return Response.json({ items: [question(6, "kaynak_yok")], next_before_id: null });
-        return Response.json({ items: [question(8, "kaynak_yok"), question(7, "bolum_gerekli", { program: "", sources: [] })], next_before_id: 7 });
+        return Response.json({ items: [question(8, "kaynak_yok", FOLLOW_UP), question(7, "bolum_gerekli", { program: "", sources: [] })], next_before_id: 7 });
       }
       if (path.includes("rating=up")) return Response.json({ items: [], next_before_id: null });
       if (path.includes("before_id=2")) return Response.json({ items: [item(1, "up")], next_before_id: null });
@@ -228,13 +241,48 @@ describe("yönetim paneli", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Daha eskileri göster" }));
     expect(await screen.findByText("kayıtlı soru 6")).toBeInTheDocument();
-    expect(seen.at(-1)!.path).toContain("status=kaynak_yok&status=bolum_gerekli&limit=20&before_id=7");
+    expect(seen.at(-1)!.path).toBe("/admin/questions?limit=20&before_id=7"); // sekme bütün sorularla açılır
 
     await userEvent.selectOptions(screen.getByLabelText("Durum"), "Yanıtlandı");
     await userEvent.selectOptions(screen.getByLabelText("Bölüm"), "Bölüm seçmeden");
     await userEvent.selectOptions(screen.getByLabelText("Dil"), "English");
     expect(await screen.findByText("Bu süzgeçte soru yok.")).toBeInTheDocument();
     expect(seen.at(-1)!.path).toBe("/admin/questions?language=en&status=yanit&program=&limit=20");
+  });
+
+  it("yanıtı ve aynı sohbetin sorularını sırayla gösterir; iş durumu değişince sohbet kaybolmaz", async () => {
+    mockAdmin();
+    await open();
+    await signIn();
+    await openTab("Sorular");
+    const row = within((await screen.findByText("kayıtlı soru 8")).closest("li")!);
+    expect(row.getByText("kayıtlı yanıt 8")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Sohbetin tamamını göster/ })).toHaveLength(1); // tek soruluk sohbette yok
+
+    await userEvent.selectOptions(row.getByLabelText("İş durumu"), "İncelendi");
+    await waitFor(() => expect(row.getByLabelText("İş durumu")).toHaveValue("incelendi"));
+    await userEvent.click(row.getByRole("button", { name: "Sohbetin tamamını göster (2 soru)" }));
+    const list = within(await row.findByRole("list", { name: /Aynı sohbetin soruları/ }));
+    const rows = list.getAllByRole("listitem");
+    expect(rows.map((item) => item.querySelector(".font-semibold")!.textContent)).toEqual(["ÇAP şartı ne?", "kayıtlı soru 8"]);
+    expect(rows[1]).toHaveAttribute("aria-current", "true");
+    expect(rows[0]).not.toHaveTextContent("Sayın öğrencimiz"); // sohbet ekranında da gösterilmez
+
+    const more = list.getByRole("button", { name: "Yanıtın tamamını göster" });
+    await userEvent.click(more);
+    expect(more).toHaveAttribute("aria-expanded", "true");
+    await userEvent.click(row.getByRole("button", { name: "Sohbeti gizle" }));
+    expect(row.queryByRole("list", { name: /Aynı sohbetin soruları/ })).not.toBeInTheDocument();
+  });
+
+  it("yanıt metni yoksa nedenini söyler", async () => {
+    mockAdmin();
+    await open();
+    await signIn();
+    await openTab("Sorular");
+    await userEvent.selectOptions(await screen.findByLabelText("Durum"), "Sunucu hatası");
+    expect((await screen.findByText("kayıtlı soru 4")).closest("li")).toHaveTextContent("öğrenciye yanıt gitmedi");
+    expect(screen.getByText("kayıtlı soru 3").closest("li")).toHaveTextContent("yanıtlar kaydedilmeye başlamadan önce soruldu");
   });
 
   it("iş durumu seçilince, not Kaydet ile kaydedilir; ekranda sunucunun döndürdüğü görünür", async () => {

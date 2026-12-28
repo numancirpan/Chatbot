@@ -1,12 +1,14 @@
-"""Soru kaydi: botun hangi soruda yetersiz kaldigini gormek icin (yonetim paneli, Sorular sekmesi).
+"""Soru kaydi: sorulan her soru ve botun cevabi (yonetim paneli, Sorular sekmesi).
 
-KVKK geregi en az veri: maskelenmis soru, cevabin durumu, bolum, dil, sure, belge adresleri ve tarih.
-IP adresi, oturum kimligi, tarayici bilgisi ve cevap metni saklanmaz. Kayitlar 90 gun sonra silinir.
-Geri bildirimle ayni dosyada, ayri tabloda durur.
+Demoyu deneyenlerden ekran goruntusu istemeden ne sorduklari ve ne cevap aldiklari buradan okunur.
+Saklananlar: maskelenmis soru ve cevap, cevabin durumu, bolum, dil, sure, belge adresleri, tarih ve
+sohbetin ozeti (conversation_key). IP adresi, oturum kimliginin kendisi ve tarayici bilgisi saklanmaz.
+Kayitlar 90 gun sonra silinir. Geri bildirimle ayni dosyada, ayri tabloda durur.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 from datetime import datetime, timezone
 from typing import Any, Sequence
@@ -20,11 +22,22 @@ ERROR = "hata"
 UNANSWERED = ("kaynak_yok", "bolum_gerekli")
 
 MAX_QUERY_CHARS = 2000  # arayuzun siniri; API'yi dogrudan kullanan daha uzununu gonderebilir
+MAX_ANSWER_CHARS = 8000  # geri bildirimdeki cevap siniriyla ayni
+
+
+def conversation_key(session_id: str | None) -> str:
+    """Ayni sohbetin sorularini birlestiren ozet; kimlik verilmediyse bos.
+
+    Oturum kimligini bilen o sohbete soru yazabilir. Ozetten kimlige donulemedigi icin panelde ya da
+    indirilen dosyada gorunen deger sohbete erisim vermez.
+    """
+    session_id = (session_id or "").strip()
+    return hashlib.sha256(f"sohbet:{session_id}".encode()).hexdigest()[:16] if session_id else ""
 
 
 class QuestionLog(SqliteStore):
     TABLE = "questions"
-    SEARCH_COLUMNS = ("query", "admin_note")
+    SEARCH_COLUMNS = ("query", "answer", "admin_note")
     SCHEMA = """
     CREATE TABLE IF NOT EXISTS questions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,6 +50,12 @@ class QuestionLog(SqliteStore):
         sources TEXT NOT NULL DEFAULT '[]'
     )
     """
+    # Canlidaki tabloya sonradan eklendi; eski kayitlarda ikisi de bos kalir.
+    EXTRA_COLUMNS = {
+        **SqliteStore.EXTRA_COLUMNS,
+        "answer": "TEXT NOT NULL DEFAULT ''",
+        "conversation": "TEXT NOT NULL DEFAULT ''",
+    }
     BUSY_SECONDS = 2.0  # ogrencinin cevabi kayit icin uzun beklemesin
 
     def add(
@@ -44,6 +63,8 @@ class QuestionLog(SqliteStore):
         *,
         query: str,
         status: str,
+        answer: str = "",
+        conversation: str = "",
         program: str = "",
         language: str = "tr",
         duration_ms: int = 0,
@@ -52,9 +73,10 @@ class QuestionLog(SqliteStore):
         self._purge_daily()
         row = (
             self._timestamp(),
-            # Once maskele, sonra kes: sinira denk gelen numara yarim kalip maskeden kacmasin.
-            mask(query[: 2 * MAX_QUERY_CHARS].strip())[:MAX_QUERY_CHARS],
+            _masked(query, MAX_QUERY_CHARS),
             status,
+            _masked(answer, MAX_ANSWER_CHARS),
+            conversation,
             mask(program)[:100],
             language,
             int(duration_ms),
@@ -62,8 +84,8 @@ class QuestionLog(SqliteStore):
         )
         with self._lock, self._connect() as conn:
             cursor = conn.execute(
-                "INSERT INTO questions (created_at, query, status, program, language, duration_ms, sources)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO questions (created_at, query, status, answer, conversation, program, language, duration_ms, sources)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 row,
             )
             return int(cursor.lastrowid)
@@ -105,12 +127,17 @@ class QuestionLog(SqliteStore):
         until: datetime | None = None,
         before_id: int | None = None,
         review: str | None = None,
+        conversation: str | None = None,
         text: str = "",
     ) -> list[dict[str, Any]]:
-        """En yeniden eskiye. since dahil, until haric; program='' bolum secilmeden sorulanlardir."""
+        """En yeniden eskiye. since dahil, until haric; program='' bolum secilmeden sorulanlardir.
+
+        conversation_size, kaydin sohbetindeki toplam soru sayisidir (suzgece uymayanlar da sayilir).
+        """
         where = [
             ("program = ?", program),
             ("language = ?", language),
+            ("conversation = ?", conversation),
             ("id < ?", before_id),
             ("created_at >= ?", since and _utc_text(since)),
             ("created_at < ?", until and _utc_text(until)),
@@ -119,7 +146,26 @@ class QuestionLog(SqliteStore):
             # Tek parametre: liste JSON olarak gider, soru isareti sayisi degismez.
             where.append(("status IN (SELECT value FROM json_each(?))", json.dumps(list(statuses))))
         given = [(sql, value) for sql, value in where if value is not None]
-        return self._select(given, review=review, text=text, limit=limit)
+        rows = self._select(given, review=review, text=text, limit=limit)
+        sizes = self._conversation_sizes({row["conversation"] for row in rows} - {""})
+        return [{**row, "conversation_size": sizes.get(row["conversation"], 1)} for row in rows]
+
+    def _conversation_sizes(self, keys: set[str]) -> dict[str, int]:
+        if not keys:
+            return {}
+        with self._connect() as conn:
+            return dict(
+                conn.execute(
+                    "SELECT conversation, COUNT(*) FROM questions"
+                    " WHERE conversation IN (SELECT value FROM json_each(?)) GROUP BY conversation",
+                    (json.dumps(sorted(keys)),),
+                ).fetchall()
+            )
+
+
+def _masked(text: str, limit: int) -> str:
+    # Once maskele, sonra kes: sinira denk gelen numara yarim kalip maskeden kacmasin.
+    return mask(text[: 2 * limit].strip())[:limit]
 
 
 def _utc_text(moment: datetime) -> str:

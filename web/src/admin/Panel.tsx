@@ -4,6 +4,7 @@ import { FeedbackList } from "@/admin/FeedbackList";
 import { Improvement } from "@/admin/Improvement";
 import { Failed, Loading } from "@/admin/LoadState";
 import { Overview } from "@/admin/Overview";
+import { ALL_VIEW, UNANSWERED_VIEW } from "@/admin/question-filters";
 import { QuestionList } from "@/admin/QuestionList";
 import { SystemInfo } from "@/admin/SystemInfo";
 import { useLoadErrors } from "@/admin/use-load-errors";
@@ -16,6 +17,12 @@ export function Panel({ onExpired }: { onExpired: () => void }) {
   const { failed, attempt, fail, retry } = useLoadErrors(onExpired);
   const [stats, setStats] = useState<Stats | null>(null);
   const [tab, setTab] = useState("summary");
+  // Sekmeden girilince bütün sorular, özetteki "Cevapsızları göster" ile girilince yalnız onlar görünür.
+  const [questionView, setQuestionView] = useState(ALL_VIEW);
+  const openQuestions = (view: typeof ALL_VIEW) => {
+    setQuestionView(view);
+    setTab("questions");
+  };
 
   useEffect(() => {
     let current = true;
@@ -28,7 +35,7 @@ export function Panel({ onExpired }: { onExpired: () => void }) {
 
   const waiting = failed ? <Failed onRetry={retry} /> : <Loading />;
   return (
-    <Tabs value={tab} onValueChange={setTab}>
+    <Tabs value={tab} onValueChange={(next) => (next === "questions" ? openQuestions(ALL_VIEW) : setTab(next))}>
       <TabsList aria-label={t("admin.sections")}>
         <TabsTrigger value="summary">{t("admin.summary")}</TabsTrigger>
         <TabsTrigger value="questions">{t("admin.questions")}</TabsTrigger>
@@ -37,10 +44,10 @@ export function Panel({ onExpired }: { onExpired: () => void }) {
         <TabsTrigger value="system">{t("admin.system")}</TabsTrigger>
       </TabsList>
       <TabsContent value="summary">
-        {stats ? <Overview stats={stats} onShowUnanswered={() => setTab("questions")} /> : waiting}
+        {stats ? <Overview stats={stats} onShowUnanswered={() => openQuestions(UNANSWERED_VIEW)} /> : waiting}
       </TabsContent>
       <TabsContent value="questions">
-        <QuestionList onExpired={onExpired} />
+        <QuestionList initial={questionView} onExpired={onExpired} />
       </TabsContent>
       <TabsContent value="feedback">
         <FeedbackList onExpired={onExpired} />

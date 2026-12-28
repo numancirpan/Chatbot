@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from core.admin import AdminAuth
 from core.doc_urls import current_document_url
 from core.feedback import FeedbackStore
-from core.question_log import MAX_QUERY_CHARS, QuestionLog
+from core.question_log import MAX_ANSWER_CHARS, MAX_QUERY_CHARS, QuestionLog, conversation_key
 from core.sqlite_store import PURGE_SECONDS
 
 PASSWORD = "test-sifresi-123"
@@ -28,10 +28,10 @@ class Clock:
 # --- Depo ---
 
 
-def test_kayitta_ip_oturum_tarayici_ve_cevap_alani_yok(tmp_path):
+def test_kayitta_ip_oturum_ve_tarayici_alani_yok(tmp_path):
     log = QuestionLog(tmp_path / "kayit.db")
     columns = {row[1] for row in sqlite3.connect(log.path).execute("PRAGMA table_info(questions)")}
-    assert columns == {"id", "created_at", "query", "status", "program", "language", "duration_ms", "sources", "review", "admin_note", "reason"}
+    assert columns == {"id", "created_at", "query", "status", "program", "language", "duration_ms", "sources", "review", "admin_note", "reason", "answer", "conversation"}
 
 
 def test_yazmadan_once_maskeler_ve_uzun_soruyu_keser(tmp_path):
@@ -45,16 +45,44 @@ def test_yazmadan_once_maskeler_ve_uzun_soruyu_keser(tmp_path):
     assert b"05321234567" not in log.path.read_bytes()
 
 
+def test_cevap_da_maskelenir_ve_kesilir(tmp_path):
+    log = QuestionLog(tmp_path / "kayit.db")
+    log.add(query="a", status="yanit", answer="Bölüm sekreteri: 05321234567, a@example.com")
+    log.add(query="b", status="yanit", answer="x" * (MAX_ANSWER_CHARS - 3) + " 10000000146")
+    long, first = log.recent()
+    assert first["answer"] == "Bölüm sekreteri: [telefon], [e-posta]"
+    assert len(long["answer"]) == MAX_ANSWER_CHARS and not any(ch.isdigit() for ch in long["answer"])
+    assert b"05321234567" not in log.path.read_bytes()
+
+
+def test_sohbet_ozeti_ayni_oturumda_ayni_kimlikten_farkli():
+    key = conversation_key("oturum-1")
+    assert key == conversation_key(" oturum-1 ") != conversation_key("oturum-2")
+    assert "oturum-1" not in key and len(key) == 16
+    assert conversation_key(None) == conversation_key("  ") == ""
+
+
+def test_sohbetin_sorulari_birlikte_okunur(tmp_path):
+    log = QuestionLog(tmp_path / "kayit.db")
+    for query, status, conversation in [("çap?", "yanit", "s1"), ("staj?", "yanit", "s2"), ("peki yandal?", "kaynak_yok", "s1"), ("eski", "yanit", "")]:
+        log.add(query=query, status=status, conversation=conversation)
+    assert [row["query"] for row in log.recent(conversation="s1")] == ["peki yandal?", "çap?"]
+    # Suzgec sohbetin yalniz bir sorusunu gosterse de sayi butun sohbetindir; kimliksiz kayitlar birlesmez.
+    assert [row["conversation_size"] for row in log.recent(statuses=["kaynak_yok"])] == [2]
+    assert {row["query"]: row["conversation_size"] for row in log.recent()} == {"çap?": 2, "peki yandal?": 2, "staj?": 1, "eski": 1}
+
+
 def test_doksan_gunden_eski_kayit_silinir_ve_dosyada_kalmaz(tmp_path):
     clock = Clock()
     log = QuestionLog(tmp_path / "kayit.db", clock)
-    log.add(query="eski-soru-izi", status="yanit")
+    log.add(query="eski-soru-izi", status="yanit", answer="eski-cevap-izi")
     clock.now += 89 * DAY
     log.add(query="yeni", status="yanit")
     assert [row["query"] for row in log.recent()] == ["yeni", "eski-soru-izi"]
     clock.now += 2 * DAY
     assert [row["query"] for row in log.recent()] == ["yeni"]
-    assert b"eski-soru-izi" not in log.path.read_bytes()
+    raw = log.path.read_bytes()
+    assert b"eski-soru-izi" not in raw and b"eski-cevap-izi" not in raw
 
 
 def test_panel_acilmasa_da_acilista_ve_gunde_bir_yazarken_silinir(tmp_path):
@@ -164,9 +192,42 @@ def test_iki_sohbet_yolu_da_kaydeder(client, path):
     assert (row["query"], row["status"], row["program"], row["language"]) == (QUESTION, "yanit", "isletme", "tr")
     assert row["sources"] == [source["url"] for source in body["kaynaklar"]] != []
     assert row["duration_ms"] >= 0
+    assert row["answer"] == body["cevap"] != ""
+    assert row["conversation"] == conversation_key("gizli-oturum")
     raw = api.get_question_log().path.read_bytes()
     for secret in (b"gizli-oturum", b"gizli-tarayici", b"10.9.8.7"):
         assert secret not in raw
+
+
+@pytest.mark.parametrize("path", ["/chat", "/chat/stream"])
+@pytest.mark.parametrize("quota, status", [("gunluk", "kota"), ("", "kesinti")])
+def test_kota_ve_kesinti_metni_de_cevap_olarak_yazilir(client, monkeypatch, path, quota, status):
+    import core.chatbot as chatbot
+    from core.llm import LLMError
+    from tests.conftest import RecordingProvider
+
+    http, api = client
+    error = LLMError("kota doldu", quota=True, quota_kind=quota) if quota else LLMError("baglanti reddedildi")
+    monkeypatch.setattr(chatbot, "get_provider", lambda: RecordingProvider(error=error))
+    response = http.post(path, json={"query": QUESTION, "session_id": "A"})
+    body = response.json() if path == "/chat" else last_event(response)[1]
+    (row,) = api.get_question_log().recent()
+    assert (row["status"], row["answer"]) == (status, body["cevap"])
+    assert row["answer"]
+
+
+def test_takip_sorusu_ayni_sohbette_gorunur(client):
+    http, api = client
+    for session, query in [("A", QUESTION), ("B", "Staj kaç gün?"), ("A", "Peki güz döneminde?")]:
+        assert http.post("/chat", json={"query": query, "session_id": session}).status_code == 200
+    headers = bearer(http)
+    latest = http.get("/admin/questions?limit=1", headers=headers).json()["items"][0]
+    assert latest["conversation_size"] == 2
+    same = http.get(f"/admin/questions?conversation={latest['conversation']}", headers=headers).json()["items"]
+    assert [row["query"] for row in same] == ["Peki güz döneminde?", QUESTION]
+    # Paneldeki deger sohbete giris vermez: kimlik diye gonderilirse yeni ve bos bir sohbet acilir.
+    http.post("/chat", json={"query": "Merhaba", "session_id": latest["conversation"]})
+    assert api._sessions[latest["conversation"]] is not api._sessions["A"]
 
 
 def test_cevap_yoksa_modelin_inceledigi_belgeler_yazilir(client, monkeypatch):
@@ -219,7 +280,7 @@ def test_sunucu_hatasi_hata_olarak_kaydedilir(client, monkeypatch):
     monkeypatch.setattr(api.RAGChatbot, "chat", broken)
     assert http.post("/chat", json={"query": QUESTION}).status_code == 500
     assert last_event(http.post("/chat/stream", json={"query": QUESTION}))[0] == "error"
-    assert [row["status"] for row in api.get_question_log().recent()] == ["hata", "hata"]
+    assert [(row["status"], row["answer"]) for row in api.get_question_log().recent()] == [("hata", "")] * 2
 
 
 @pytest.mark.parametrize("path", ["/chat", "/chat/stream"])
@@ -227,6 +288,7 @@ def test_kayit_bozulunca_sohbet_surer_ve_gunluge_soru_yazilmaz(client, monkeypat
     http, api = client
 
     def broken(self, **kwargs):
+        assert kwargs["answer"]
         raise sqlite3.OperationalError("disk dolu")
 
     monkeypatch.setattr(QuestionLog, "add", broken)
@@ -234,7 +296,7 @@ def test_kayit_bozulunca_sohbet_surer_ve_gunluge_soru_yazilmaz(client, monkeypat
     body = response.json() if path == "/chat" else last_event(response)[1]
     assert response.status_code == 200 and body["durum"] == "yanit"
     out = capsys.readouterr().out
-    assert "soru kaydedilemedi: disk dolu" in out and QUESTION not in out
+    assert "soru kaydedilemedi: disk dolu" in out and QUESTION not in out and body["cevap"] not in out
 
 
 def test_panel_sorulari_suzer_ve_sayfalar(client):
