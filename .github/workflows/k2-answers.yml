@@ -193,7 +193,7 @@ jobs:
           CHATBOT_ANSWER_CHUNKS: ${{ env.PARCA }}
           CHATBOT_WHOLE_DOCUMENTS: ${{ env.BUTUN_BELGE }}
           CHATBOT_LLM_RPM: ${{ env.BUTUN_BELGE == '1' && '9' || '12' }}
-          CHATBOT_EVAL_PACE_SECONDS: ${{ env.BUTUN_BELGE == '1' && '7' || '4' }}
+          CHATBOT_EVAL_PACE_SECONDS: ${{ env.BUTUN_BELGE == '1' && '7' || '7' }}
         run: |
           SETS="$CASES"
           if [ "$SETS" = "toplu" ]; then SETS="golden heldout pilot_makine"; fi
