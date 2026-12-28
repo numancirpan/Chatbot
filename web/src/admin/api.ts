@@ -36,6 +36,12 @@ export interface QuestionItem extends Tracking {
   created_at: string;
   query: string;
   status: QuestionStatus;
+  /** Öğrencinin gördüğü metin. Sunucu hatasında ve yanıtlar kaydedilmeden önceki sorularda boştur. */
+  answer: string;
+  /** Aynı sohbetin sorularında aynı olan özet; oturum kimliği değildir. Eski kayıtlarda boştur. */
+  conversation: string;
+  /** Sohbetteki toplam soru sayısı. Kayıt değiştirilince (PATCH) dönmez, listedeki değer kalır. */
+  conversation_size: number;
   /** config/site.ts içindeki bölüm değeri; boşsa bölüm seçilmeden sorulmuştur. */
   program: string;
   language: string;
@@ -162,6 +168,18 @@ function questionParams({ statuses, program, ...rest }: QuestionQuery): URLSearc
 
 export const getQuestions = (query: QuestionQuery, beforeId: number | null = null) =>
   call<Page<QuestionItem>>(`/admin/questions?${paged(questionParams(query), beforeId)}`);
+/** Bir sohbetin bütün soruları, soruldukları sırayla. */
+export async function getConversation(conversation: string): Promise<QuestionItem[]> {
+  const items: QuestionItem[] = [];
+  let beforeId: number | null = null;
+  do {
+    const query = new URLSearchParams({ conversation, limit: "100", ...(beforeId ? { before_id: String(beforeId) } : {}) });
+    const page: Page<QuestionItem> = await call(`/admin/questions?${query}`);
+    items.push(...page.items);
+    beforeId = page.next_before_id;
+  } while (beforeId);
+  return items.reverse();
+}
 export const getQuestionsCsv = async (query: QuestionQuery) => (await send(`/admin/questions.csv?${questionParams(query)}`)).blob();
 export const trackQuestion = (id: number, change: Partial<Tracking>) => write<QuestionItem>("PATCH", `/admin/questions/${id}`, change);
 

@@ -21,7 +21,7 @@ from core.csv_export import csv_lines
 from core.doc_urls import current_document_url
 from core.feedback import FeedbackStore
 from core.question_groups import group_similar, summarize
-from core.question_log import ERROR, UNANSWERED, QuestionLog
+from core.question_log import ERROR, UNANSWERED, QuestionLog, conversation_key
 from core.sohbet import is_crisis
 from core.sqlite_store import SqliteStore
 from core.candidates import CandidateStore, DuplicateCandidate, PersonalDataError
@@ -85,7 +85,7 @@ class ChatRequest(BaseModel):
         default=None,
         description="Cevap dili (arayuz dili). Verilmezse soru Ingilizceyse Ingilizce, degilse Turkce cevaplanir.",
     )
-    deneme: bool = Field(default=False, description="Deneme sorusu: cevaplanir ama soru kaydina yazilmaz")
+    deneme: bool = Field(default=False, description="Deneme sorusu: cevaplanir ama soru da cevap da kaydedilmez")
 
 
 class ResetMemoryRequest(BaseModel):
@@ -238,23 +238,25 @@ def _document_urls(bot: RAGChatbot, result: Dict[str, Any]) -> List[str]:
 
 
 def _ask(bot: RAGChatbot, payload: ChatRequest, on_event: Callable[[str, Any], None] | None = None) -> Dict[str, Any]:
-    """Soruyu sorar ve kaydeder; /chat ve /chat/stream ayni yoldan gecer.
+    """Soruyu sorar, cevabiyla birlikte kaydeder; /chat ve /chat/stream ayni yoldan gecer.
 
+    Kota ve kesinti metinleri de cevap olarak yazilir. Istisnada ogrenciye cevap gitmedigi icin alan bostur.
     Sure, ogrencinin bekledigi suredir: siradaki sorunun bitmesini beklemek de icindedir.
     """
     started = time.monotonic()
-    status, sources = ERROR, []
+    status, answer, sources = ERROR, "", []
     # Kendine zarar vermekten soz eden mesaj hassas saglik bilgisidir; soru kaydina hic yazilmaz.
     log = not payload.deneme and not is_crisis(payload.query)
     try:
         with _chat_lock:
             result = bot.chat(payload.query, on_event=on_event, language=payload.language)
             if log:
+                answer = str(result.get("cevap") or "")
                 status, sources = _outcome(bot, result)
         return result
     finally:
         if log:
-            _log_question(bot, payload, status, sources, time.monotonic() - started)
+            _log_question(bot, payload, status, answer, sources, time.monotonic() - started)
 
 
 def _outcome(bot: RAGChatbot, result: Dict[str, Any]) -> tuple[str, List[str]]:
@@ -266,12 +268,16 @@ def _outcome(bot: RAGChatbot, result: Dict[str, Any]) -> tuple[str, List[str]]:
         return status, []
 
 
-def _log_question(bot: RAGChatbot, payload: ChatRequest, status: str, sources: List[str], seconds: float) -> None:
-    """Kayit hatasi sohbeti bozmaz. Uyariya soru yazilmaz; sunucu gunlugu maskelenmez."""
+def _log_question(
+    bot: RAGChatbot, payload: ChatRequest, status: str, answer: str, sources: List[str], seconds: float
+) -> None:
+    """Kayit hatasi sohbeti bozmaz. Uyariya soru ve cevap yazilmaz; sunucu gunlugu maskelenmez."""
     try:
         get_question_log().add(
             query=payload.query,
             status=status,
+            answer=answer,
+            conversation=conversation_key(payload.session_id),
             program=bot.program_scope or "",
             language=payload.language or bot.answer_language,
             duration_ms=round(seconds * 1000),
@@ -384,7 +390,8 @@ def question_filters(
     since: datetime | None = Query(default=None, description="Bu andan itibaren (dahil)"),
     until: datetime | None = Query(default=None, description="Bu ana kadar (haric)"),
     review: Review | None = None,
-    q: str = Query(default="", max_length=200, description="Soruda ve yonetici notunda gecen kelimeler"),
+    q: str = Query(default="", max_length=200, description="Soruda, cevapta ve yonetici notunda gecen kelimeler"),
+    conversation: str | None = Query(default=None, max_length=64, description="Ayni sohbetin sorulari"),
 ) -> Dict[str, Any]:
     return {
         "statuses": status,
@@ -393,6 +400,7 @@ def question_filters(
         "since": since,
         "until": until,
         "review": review,
+        "conversation": conversation,
         "text": q,
     }
 
@@ -450,7 +458,7 @@ def admin_questions(
 
 @app.get("/admin/questions.csv", dependencies=[Depends(require_admin)])
 def admin_questions_csv(filters: Dict[str, Any] = Depends(question_filters)) -> StreamingResponse:
-    columns = ["id", "created_at", "status", "review", "reason", "query", "admin_note", "program", "language", "duration_ms", "sources"]
+    columns = ["id", "created_at", "status", "review", "reason", "conversation", "query", "answer", "admin_note", "program", "language", "duration_ms", "sources"]
     return _csv(get_question_log(), filters, columns)
 
 

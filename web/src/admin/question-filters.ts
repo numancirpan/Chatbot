@@ -14,7 +14,8 @@ export interface QuestionFilters {
   text: string;
 }
 
-export const UNANSWERED_VIEW: QuestionFilters = { status: "unanswered", program: null, language: "", from: "", to: "", review: null, text: "" };
+export const ALL_VIEW: QuestionFilters = { status: "all", program: null, language: "", from: "", to: "", review: null, text: "" };
+export const UNANSWERED_VIEW: QuestionFilters = { ...ALL_VIEW, status: "unanswered" };
 
 /** Gün, yöneticinin kendi saatine göre başlar; sunucuya o an UTC olarak gider. */
 function dayStart(day: string, plusDays = 0): string | null {
