@@ -616,6 +616,20 @@ def names_international(query: str) -> bool:
     return any(f" {word}" in padded for word in _INTERNATIONAL_QUERY_WORDS)
 
 
+def names_group(words, query: str) -> bool:
+    """Soru belgenin ozel grubunu (etiket "yalniz_anilinca") aniyor mu? Kelime listesi bossa belge herkes icindir.
+
+    27-28 Aralik olcumlerinde K2 yanlislarinin cogu, soranin degil baska bir grubun kuralini veriyordu:
+    "Bütünleme sınavı var mı?" sorusuna hazirlik sinifi yonergesinin kosulu, "Final tarihleri nereden
+    öğrenilir?" sorusuna azami sure sonu ek sure ogrencilerinin takvimi, "Transkript nereden alınır?" sorusuna
+    sosyal transkript. Belge elenmez, yalniz puani dusurulur: baska kaynak yoksa yine gelir.
+    """
+    if not words:
+        return True
+    padded = f" {normalize_text(query)}"
+    return any(f" {word}" in padded for word in words)
+
+
 def names_other_level(chunk: Dict, query: str) -> bool:
     """Belgenin basligi lisans disinda bir duzeyi (ön lisans, lisansüstü) ya da ayri bir programi
     (pedagojik formasyon) adlandiriyor ve soru o duzeyi anmiyor mu?
@@ -623,12 +637,15 @@ def names_other_level(chunk: Dict, query: str) -> bool:
     Iki duzeyi birlikte kapsayan belgeler ("Önlisans/Lisans Yatay Geçiş Yönetmeliği") sayilmaz.
     Belge elenmez, yalniz puani dusurulur: baska kaynak yoksa yine gelir.
     Yalniz yabanci uyruklu ogrencilere ait belge de (etiket hedefi "uluslararasi") soru bunu anmiyorsa
-    ayni sekilde geri plana alinir (bkz. names_international).
+    ayni sekilde geri plana alinir (bkz. names_international). Ozel bir grubun belgesi de (etiket
+    "yalniz_anilinca") soru o grubu anmiyorsa geri plana alinir (bkz. names_group).
     Etiketli belgede duzey basliktan degil etiketten gelir ("Yeterlilik Sınavı" lisansustudur, "Ön Lisans
     Diploması Talep Formu"nu lisans ogrencisi doldurur; basliklari ikisini de soylemez).
     """
     label = chunk.get("etiket")
     if label is not None and getattr(label, "audience", "") == INTERNATIONAL and not names_international(query):
+        return True
+    if label is not None and not names_group(getattr(label, "named_only", ()), query):
         return True
     title = normalize_text(chunk.get("source_title", ""))
     if label is None and not title:
