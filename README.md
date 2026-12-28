@@ -1,8 +1,8 @@
 # Hakem durumu
 
-**Açıldı, yeni koşu bekliyor**
+**Bekliyor, yeni koşu yok**
 
-Son haber: 28.12.2026 09:16
+Son haber: 28.12.2026 10:16
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
