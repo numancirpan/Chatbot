@@ -560,7 +560,9 @@ class RAGChatbot:
         ranked = [i for i in ranked if i not in other_level] + [i for i in ranked if i in other_level]
         ranked = spread_table_chunks(ranked, self.chunks)
         # Tarih soran soruda guncel akademik takvimin ilgili satirlari ilk k'ya alinir (core/takvim.py).
-        ranked = promote_calendar_rows(ranked, self.chunks, query, self.bm25_search.bm25, k, self._calendar_indexes())
+        ranked = promote_calendar_rows(
+            ranked, self.chunks, query, getattr(self.bm25_search, "bm25", None), k, self._calendar_indexes()
+        )
         candidates = unique_chunks((self.chunks[index] for index in ranked), pool_size)
         if not self.enable_reranker or len(candidates) <= 1:
             return candidates[:k]

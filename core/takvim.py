@@ -68,8 +68,10 @@ def calendar_query(query: str) -> str:
 
 def promote_calendar_rows(ranked: List[int], chunks: List[Dict], query: str, bm25, k: int,
                           calendar: List[int] = None) -> List[int]:
-    """Tarih soran soruda en yeni takvimin soruyla eslesen en iyi satirlarini ilk k'ya alir."""
-    if not asks_date(query):
+    """Tarih soran soruda en yeni takvimin soruyla eslesen en iyi satirlarini ilk k'ya alir.
+
+    bm25: rank_bm25 nesnesi (get_scores); yoksa (testlerdeki sahte arama) siralama degismez."""
+    if bm25 is None or not asks_date(query):
         return ranked
     calendar = newest_calendar_indexes(chunks) if calendar is None else calendar
     text = calendar_query(query)
