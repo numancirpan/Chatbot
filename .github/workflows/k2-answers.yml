@@ -98,7 +98,7 @@ jobs:
         id: kota
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          GUNLUK_SINIR: "2"
+          GUNLUK_SINIR: "3"  # yalniz bu olcum dali, 28 Aralik gecesi (Numan onayladi); main 2
         run: python3 tests/olcum_kota.py
 
   answers:
