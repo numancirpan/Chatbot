@@ -1,0 +1,165 @@
+{
+  "description": "Takip sorusu testi (Katman 3 eki). 5 sohbet zinciri, 24 soru. Her zincir tek sohbette sorulur; her takip, botun kendi onceki cevabiyla birlikte sorulur (canlidaki gibi). Beklenen cevaplar yalniz belgelerden yazildi; bot ve arama bu dosyayi hic okumaz. UYARI: bu 5 zincir 27 Aralik'ta canlida goruldu ve takip duzeltmesi (#119) yazilirken onlara bakildi; bu yuzden duzeltmenin gercek kaniti degildir. Gercek kanit icin ileride gorulmemis zincirler gerekir. Cift anadal ve yandalda Numan'in 27 Aralik karari: universite yonergesi esas, bolum sayfasinin farkli yazdigi da belirtilir.",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu, sohbetin onceki turlarini dikkate alarak cevaplar; kanit yoksa bilgi bulunamadigini soyler."
+  },
+  "chains": [
+    {
+      "id": "takip1",
+      "category": "ara_donem_staji",
+      "turns": [
+        {
+          "soru": "Son sınıfım, stajlar dışında 2 dersim kaldı. Ara dönem stajı yapabilir miyim?",
+          "beklenen": "Evet; son sınıftaysanız, stajlar hariç geçer not almadığınız en fazla 2 dersiniz varsa ve bu derslerde devam zorunluluğunuz yoksa ara dönem stajına başvurabilirsiniz.",
+          "kaynak": "Bilgisayar Mühendisliği Stajlar Hakkında Sıkça Sorulan Sorular, soru 5; Bilgisayar Mühendisliği Staj sayfası"
+        },
+        {
+          "soru": "bu dersler devam zorunluluğu olan dersler ama",
+          "beklenen": "Hayır; kalan derslerde devam zorunluluğu olmamalı. Proje Tasarımı, Mezuniyet Tezi ve Bitirme Tezi derslerinde devam zorunluluğu aranmaz.",
+          "kaynak": "Bilgisayar Mühendisliği Stajlar Hakkında Sıkça Sorulan Sorular, soru 5"
+        },
+        {
+          "soru": "peki iki stajı birleştirsem",
+          "beklenen": "Bu durumda hayır: devam şartını sağlamadığınız için ara dönem stajı yapamazsınız, birleştirilmiş staj da ara dönem stajıdır. Şartı sağlayan öğrenci iki stajı, ilan edilen staj dönemlerinden birinin başlangıcından itibaren resmi tatiller hariç 50 iş günü sayarak birleştirip yapabilir.",
+          "kaynak": "Bilgisayar Mühendisliği Stajlar Hakkında Sıkça Sorulan Sorular, soru 5 ve 6"
+        },
+        {
+          "soru": "orada bir yandan o kalan dersleri de alabilir miyim",
+          "beklenen": "Hayır; ara dönem stajıyla birlikte ders alınamaz, yalnız staj yapılabilir.",
+          "kaynak": "Bilgisayar Mühendisliği Stajlar Hakkında Sıkça Sorulan Sorular, soru 19"
+        }
+      ]
+    },
+    {
+      "id": "takip2",
+      "category": "tek_ders_sinavi",
+      "turns": [
+        {
+          "soru": "Tek dersim ve stajım kaldı, tek ders sınavına girebilir miyim?",
+          "beklenen": "Staj dersine hiç kayıtlanmadıysanız hayır. Staj dersini daha önce alıp YZ notu aldıysanız tek/çift ders sınavına başvurabilirsiniz.",
+          "kaynak": "Bilgisayar Mühendisliği Stajlar Hakkında Sıkça Sorulan Sorular, soru 20"
+        },
+        {
+          "soru": "staj dersini hiç seçmedim",
+          "beklenen": "Hayır; staj dersine hiç kayıtlanmamış öğrencinin tek/çift ders sınavına girme hakkı yoktur.",
+          "kaynak": "Bilgisayar Mühendisliği Stajlar Hakkında Sıkça Sorulan Sorular, soru 20"
+        },
+        {
+          "soru": "peki seçmiştim ama YZ olarak duruyor",
+          "beklenen": "Evet; staj dersini alıp YZ notu almışsanız tek/çift ders sınavına başvurabilirsiniz.",
+          "kaynak": "Bilgisayar Mühendisliği Stajlar Hakkında Sıkça Sorulan Sorular, soru 20"
+        },
+        {
+          "soru": "o zaman güz için ne zaman başvurmam lazım",
+          "beklenen": "Güz yarıyılı tek/çift ders sınavı başvuruları 2-3 Şubat 2027'dedir.",
+          "kaynak": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi",
+          "kabul_edilenler": [
+            "Yarıyıl sonu sınav sonuçlarının ilanından itibaren bir hafta içinde dilekçeyle bölüm başkanlığına (Lisans Yönetmeliği 28/3)",
+            "Soru staj başvurusu diye anlaşılırsa: staj döneminin başlangıcından en geç 10 gün önce (Bilgisayar Mühendisliği Stajlar Hakkında Sıkça Sorulan Sorular)"
+          ]
+        },
+        {
+          "soru": "kaldığım ders devamsızlıktan DVZ, yine de girebilir miyim di mi",
+          "beklenen": "Hayır; devam şartını yerine getirmeyip DVZ notu alan öğrenci yarıyıl sonu ve tek/çift ders sınavına alınmaz.",
+          "kaynak": "Bilgisayar Mühendisliği Stajlar Hakkında Sıkça Sorulan Sorular, soru 21"
+        }
+      ]
+    },
+    {
+      "id": "takip3",
+      "category": "cift_anadal_yandal",
+      "turns": [
+        {
+          "soru": "Ortalamam 2,60, çift anadala başvurabilir miyim?",
+          "beklenen": "Hayır; çift anadala başvuru için genel not ortalaması en az 2,72 olmalı ve sınıfınızda başarı sıralamasında ilk %20'de bulunmalısınız. Bilgisayar Mühendisliği'nin Çift Anadal ve Yandal sayfası en az 3,00 yazıyor.",
+          "kaynak": "Düzce Üniversitesi Çift Anadal Programı Yönergesi, madde 5; Bilgisayar Mühendisliği Çift Anadal ve Yandal sayfası"
+        },
+        {
+          "soru": "peki yandal",
+          "beklenen": "Evet, yönergeye göre başvurabilirsiniz: yandal için genel not ortalaması en az 2,50 olmalı, başvuru anadalın en erken 3. en geç 6. yarıyılının başında yapılır ve o yarıyıla kadarki tüm dersleri başarmış olmanız gerekir. Bölüm sayfası 3,00 ve 3.-5. yarıyıl yazıyor.",
+          "kaynak": "D.Ü. Yandal Program Yönergesi, madde 5; Bilgisayar Mühendisliği Çift Anadal ve Yandal sayfası"
+        },
+        {
+          "soru": "ikisini aynı anda yapabiliyor muyum",
+          "beklenen": "Evet; aynı anda hem çift anadal hem yandal programına kayıt yaptırabilirsiniz, ama aynı anda birden fazla çift anadala kayıt olunamaz. Bölüm sayfası, başvuranın başka bir çift anadal ya da yandal programına kayıtlı olmamasını istiyor.",
+          "kaynak": "D.Ü. Yandal Program Yönergesi, madde 5/10; Düzce Üniversitesi Çift Anadal Programı Yönergesi (aynı anda kayıt fıkrası); Bilgisayar Mühendisliği Çift Anadal ve Yandal sayfası"
+        },
+        {
+          "soru": "2,80 yapsam ama ilk yüzde 20de değilim",
+          "beklenen": "Ortalama 2,72'nin üstünde olsa da ilk %20 şartı vardır. İlk %20'de değilseniz, çift anadal yapılacak programın sizin kayıt yılınızdaki ÖSYM taban puanından daha yüksek puanınız varsa başvurabilirsiniz; yoksa başvuramazsınız. Bölüm sayfası 3,00 yazıyor.",
+          "kaynak": "Düzce Üniversitesi Çift Anadal Programı Yönergesi, madde 5"
+        },
+        {
+          "soru": "yani ocakta başvursam geç kalmış olmam",
+          "beklenen": "Geç kalmış olmazsınız; 2026-2027 akademik takviminde çift anadal ve yandal başvuruları 18-29 Ocak 2027 tarihleri arasındadır.",
+          "kaynak": "2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+        }
+      ]
+    },
+    {
+      "id": "takip4",
+      "category": "yaz_okulu",
+      "turns": [
+        {
+          "soru": "Yaz okulunda en fazla kaç AKTS alabilirim?",
+          "beklenen": "Yaz okulunda toplam en fazla 24 AKTS ders alabilirsiniz.",
+          "kaynak": "D.Ü. Yaz Okulu Yönergesi, madde 7/5; Bilgisayar Mühendisliği Yaz Okulu sayfası"
+        },
+        {
+          "soru": "kaydolduktan sonra birini bıraksam",
+          "beklenen": "Yaz okulunda ders ekleme, ders bırakma ve dersten çekilme uygulanmaz.",
+          "kaynak": "D.Ü. Yaz Okulu Yönergesi, madde 7/4"
+        },
+        {
+          "soru": "ya başka üniversiteden alsam sınır değişir mi",
+          "beklenen": "Değişmez; Düzce Üniversitesi'nde ya da diğer üniversitelerde açılan yaz okullarında toplam 24 AKTS'yi aşmamak üzere ders alınabilir.",
+          "kaynak": "D.Ü. Yaz Okulu Yönergesi, madde 7/5"
+        },
+        {
+          "soru": "aynı yaz staj da yapacaktım",
+          "beklenen": "Yaz okuluna katılan öğrenci, yaz okulu ders eğitim-öğretim süresinde staj yapamaz.",
+          "kaynak": "D.Ü. Yaz Okulu Yönergesi, madde 7/13; Bilgisayar Mühendisliği Yaz Okulu sayfası (Yaz Okulu Uygulama Esasları madde 12)"
+        },
+        {
+          "soru": "peki bitince yapsam",
+          "beklenen": "Evet; yasak yalnız yaz okulu derslerinin sürdüğü dönem için. Yaz okulu bittikten sonra açılan staj döneminde staj yapabilirsiniz.",
+          "kaynak": "D.Ü. Yaz Okulu Yönergesi, madde 7/13; Mühendislik Fakültesi 2026 yaz okulu sonrası staj duyurusu (Makine Mühendisliği sitesi)"
+        }
+      ]
+    },
+    {
+      "id": "takip5",
+      "category": "mazeret",
+      "turns": [
+        {
+          "soru": "Final sınavına hasta olduğum için giremedim, ne yapmalıyım?",
+          "beklenen": "Sağlık raporunuzu üç iş günü içinde elden, e-posta ve benzeri yollarla birim sekreterliğine teslim edin; talep ilk yönetim kurulunda karara bağlanır. Yarıyıl sonu sınavı için ayrıca mazeret sınavı yapılmaz; mazeretiniz kabul edilirse bütünleme sınavına girersiniz.",
+          "kaynak": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, madde 27"
+        },
+        {
+          "soru": "raporu kaç gün içinde vermem lazım",
+          "beklenen": "Üç iş günü içinde elden, e-posta ve benzeri yollarla birim sekreterliğine.",
+          "kaynak": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, madde 27",
+          "kabul_edilenler": [
+            "Öğrenci İşleri SSS: elden üç gün, posta ile bir hafta"
+          ]
+        },
+        {
+          "soru": "peki bütünlemeye girebilir miyim",
+          "beklenen": "Evet, mazeretiniz yönetim kurulunca kabul edilirse bütünleme sınavına girersiniz; kabul edilmezse giremezsiniz.",
+          "kaynak": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, madde 27"
+        },
+        {
+          "soru": "yok vazgeçtim, vizeydi o",
+          "beklenen": "Ara sınava giremediyseniz, mazeretiniz yönetim kurulunca kabul edilirse mazeret sınavına girersiniz; raporu yine üç iş günü içinde teslim etmelisiniz.",
+          "kaynak": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği, madde 27"
+        },
+        {
+          "soru": "bu arada staj raporunu ne zamana kadar yüklüyorduk",
+          "beklenen": "Staj raporunu, tüm sayfaları imzalı ve kaşeli olarak, stajın bitimiyle başlayan eğitim-öğretim döneminin ilk gününden itibaren en geç bir ay (30 gün) içinde SBS'ye yüklemelisiniz.",
+          "kaynak": "Bilgisayar Mühendisliği Staj sayfası"
+        }
+      ]
+    }
+  ]
+}
