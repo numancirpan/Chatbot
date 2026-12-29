@@ -1,11 +1,11 @@
 import { AuiIf, ComposerPrimitive } from "@assistant-ui/react";
 import { ArrowUpIcon, SquareIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { PrivacyLink } from "@/components/PrivacyLink";
 import { useI18n } from "@/i18n";
 import { isTrial } from "@/lib/trial";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
+import { PrivacyLink } from "@/components/PrivacyLink";
 
 /** Yazı alanı. Enter gönderir, Shift+Enter alt satıra geçer; cevap yazılırken gönder düğmesi durdura döner. */
 export function Composer({ first = false, className }: { first?: boolean; className?: string }) {
