@@ -74,6 +74,7 @@ env:
   # Takip testi yalniz istenince: elle baslatmada "takip" kutusu, gonderimde commit mesajinda [takip].
   TAKIP_EKLE: ${{ (inputs.takip || (github.event_name == 'push' && contains(github.event.head_commit.message, '[takip]'))) && '1' || '0' }}
   INGILIZCE_EKLE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ingilizce]')) && '1' || '0' }}
+  PILOTLAR_EKLE: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[pilotlar]')) && '1' || '0' }}
   BUTUN_BELGE: ${{ (inputs.butun_belge || (github.event_name == 'push' && contains(github.event.head_commit.message, '[butun-belge]'))) && '1' || '0' }}
   PROGRAM_SECIMI: ${{ inputs.program || 'bilgisayar_muhendisligi' }}
   ARAMA: ${{ inputs.arama || 'canli' }}
@@ -221,6 +222,39 @@ jobs:
             if [ "$SET" = "english" ]; then PACE_ARG="--pace $([ "$BUTUN_BELGE" = "1" ] && echo 14 || echo 11)"; fi
             echo "== $SET ($PROGRAM)"
             python tests/eval_answers.py --answers-only --limit "$LIMIT" $CASES_ARG $PROGRAM_ARG $PACE_ARG --out-dir k2-out
+          done
+
+      # Yeni bolumlerin testi kendi verisi ve koduyla ayri klasorde sorulur; ustteki setlerin aramasi degismez.
+      - name: Bolum pilotlarinin dalini al
+        if: steps.key.outputs.skip != 'true' && env.PILOTLAR_EKLE == '1'
+        uses: actions/checkout@v4
+        with:
+          ref: hazirlik/pilotlar-29
+          path: pilotlar
+          persist-credentials: false
+      - name: Bolum pilotlarinin cevaplarini uret (Gemini)
+        if: steps.key.outputs.skip != 'true' && env.PILOTLAR_EKLE == '1'
+        working-directory: pilotlar
+        env:
+          LLM_PROVIDER: openai
+          LLM_API_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+          LLM_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CHATBOT_MODEL: ${{ env.MODEL }}
+          CHATBOT_ENABLE_RERANKER: "0"
+          CHATBOT_VECTOR_BACKEND: light
+          CHATBOT_LLM_TIMEOUT: "120"
+          CHATBOT_ANSWER_CHUNKS: ${{ env.PARCA }}
+          CHATBOT_WHOLE_DOCUMENTS: ${{ env.BUTUN_BELGE }}
+          CHATBOT_LLM_RPM: ${{ env.BUTUN_BELGE == '1' && '9' || '12' }}
+          CHATBOT_EVAL_PACE_SECONDS: "7"
+        run: |
+          mkdir -p models && cp -r ../models/e5-onnx models/
+          python pipeline/build_vectors.py --skip-download
+          for BOLUM in endustri eem mekatronik insaat biyomedikal cevre; do
+            DOSYA="data/pilot_${BOLUM}_questions.json"
+            PROGRAM="$(python -c "import json,sys; print(json.load(open(sys.argv[1], encoding='utf-8'))['program'])" "$DOSYA")"
+            echo "== pilot_$BOLUM ($PROGRAM)"
+            python tests/eval_answers.py --answers-only --cases "$DOSYA" --program "$PROGRAM" --out-dir ../k2-out
           done
 
       - name: Ozet
