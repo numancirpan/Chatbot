@@ -21,7 +21,7 @@ const jobs = matrix.map(([n, o]) => () => guard(n, async () => {
   const p = await page(o), en = n.endsWith("en");
   await p.goto(URL); await S(1300); await shot(p, `${n}-1-ana`);
   check(`${n}: ana ekran yana taşmıyor`, await overflow(p));
-  check(`${n}: ana ekran tam sığıyor, manzaranın altında boşluk yok`, await p.evaluate(() => { const m = document.querySelector("main"); return m.scrollHeight === m.firstElementChild.offsetHeight && m.scrollHeight === m.clientHeight; }));
+  check(`${n}: ana ekran tam sığıyor, manzaranın altında boşluk yok`, await p.evaluate(() => { const m = document.querySelector("main"); return m.scrollHeight === m.firstElementChild.offsetHeight && m.scrollHeight === m.clientHeight; }), await p.evaluate(() => { const m = document.querySelector("main"); return [m.scrollHeight, m.firstElementChild.offsetHeight, m.clientHeight].join(); }));
   await p.fill("#soru", en ? "How many days of" : "Zorunlu staj kaç"); await S(300); await shot(p, `${n}-2-yazarken`);
   await ask(p, en ? "How many working days is the compulsory internship?" : Q); await S(1500); await shot(p, `${n}-3-aranirken`);
   await p.getByText(en ? "Sources" : "Kaynaklar", { exact: true }).waitFor(); await S(900); await shot(p, `${n}-4-yanit`);
