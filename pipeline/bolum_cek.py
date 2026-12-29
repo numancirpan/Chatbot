@@ -16,6 +16,8 @@ erisilemedigi icin kendi bilgisayarinda calistirilir. Proje klasorunde, sanal or
 - Alinamayan ya da metni okunamayan dosyalar adi ve adresiyle ekrana ve
   data/reports/bolum_<bolum>.md dosyasina yazilir; elle indirilip bakilabilir.
 - Kaynaklarin yarisindan azi alinirsa hicbir dosya degismeden durur (ag ya da site sorunu).
+- Listedeki "genel" girisi bolum degildir: universitenin butun ogrencileri icin gecerli sayfalar (burs, yurt,
+  kutuphane). Belgeleri birim adiyla ("universite") ve butun duzeyler icin etiketlenir.
 - Yalniz duzce.edu.tr altindaki acik adresler cekilir, robots.txt'ye uyulur (pipeline/veri_guvenlik.py).
 - --ham: tablo, Excel ve sema gibi zor dosyalarin okuyucusu gercek dosyayla denenebilsin diye PDF, Word ve
   Excel dosyalarinin asli data/ham/<bolum>/ altinda ayri bir dala konur. O dal main'e birlesmez; bilgi
@@ -49,13 +51,21 @@ RAW = ROOT / "data" / "ham"
 MIN_TEXT = 200
 MIN_FETCHED_RATIO = 0.5
 MAX_RAW_BYTES = 15_000_000
-CATEGORY = "fakulte_bolum"
+CATEGORY, GENERAL_CATEGORY = "fakulte_bolum", "merkezi_mevzuat"
+ALL_LEVELS = ["on_lisans", "lisans", "lisansustu"]
+
+NOT_CHUNKED = 3  # cikis kodu: belgeler alindi ve kaydedildi, parcalar yenilenemedi
 
 Problem = Tuple[Dict, str]
 
 
 def load_departments() -> Dict[str, Dict]:
     return json.loads(SOURCES.read_text(encoding="utf-8"))["bolumler"]
+
+
+def load_general() -> Dict[str, Dict]:
+    """Universite geneli kaynaklar: birim -> kaynaklar. Bolum listesinden ayri durur, bot bunlari bolum sanmaz."""
+    return json.loads(SOURCES.read_text(encoding="utf-8")).get("genel", {})
 
 
 def make_crawler():
@@ -68,14 +78,18 @@ def make_crawler():
     return crawler
 
 
-def fetch(sources: List[Dict], crawler) -> Tuple[List[Dict], List[Problem]]:
+def fetch(sources: List[Dict], crawler, category: str = CATEGORY) -> Tuple[List[Dict], List[Problem]]:
     """Listedeki adresleri ceker. Donus: (kayitlar, sorunlular); az metinli kayit iki listede de yer alir."""
     crawler.full_tables = True
     records, problems = [], []
     for source in sources:
         url = source["adres"]
         crawler.side_names = tuple(source.get("yan_yana", ()))
-        record = crawler.process_url(url, CATEGORY)
+        try:
+            record = crawler.process_url(url, category)
+        except Exception as error:  # tek bozuk dosya butun bolumu dusurmesin; raporda adiyla gorunur
+            problems.append((source, f"okunurken hata: {type(error).__name__}: {error}"))
+            continue
         if not record:
             problems.append((source, crawler.fetch_errors.get(url) or "alinamadi"))
             continue
@@ -95,16 +109,18 @@ def merge_records(existing: List[Dict], fetched: List[Dict]) -> List[Dict]:
     return [record for record in existing if label_key(record.get("url", "")) not in keys] + fetched
 
 
-def add_labels(sources: List[Dict], unit: str, path: Path = LABELS) -> int:
+def add_labels(sources: List[Dict], unit: str, path: Path = LABELS, general: bool = False) -> int:
     """Etiketi olmayan kaynaklari dosyanin sonuna, var olan satir bicimiyle ekler. Donus: eklenen sayisi."""
     data = read_labels_file(str(path))
     known = {document_key(url) for item in data["belgeler"] for url in [item["adres"], *item.get("kopyalar", [])]}
+    levels = ALL_LEVELS if general else ["lisans"]
+    reason = f"{'üniversitenin' if general else 'bölümün'} kendi sitesi (data/bolum_kaynaklari.json)"
     lines = []
     for source in sources:
         if document_key(source["adres"]) in known:
             continue
-        label = {"adres": source["adres"], "baslik": source["baslik"], "duzey": ["lisans"], "birim": [unit],
-                 "konu": source["konu"], "dayanak": "bölümün kendi sitesi (data/bolum_kaynaklari.json)"}
+        label = {"adres": source["adres"], "baslik": source["baslik"], "duzey": levels, "birim": [unit],
+                 "konu": source["konu"], "dayanak": reason}
         lines.append("    " + json.dumps(label, ensure_ascii=False))
     if not lines:
         return 0
@@ -195,7 +211,8 @@ def push_raw(unit: str, folder: Path) -> None:
 
 
 def main(argv: List[str] | None = None) -> int:
-    departments = load_departments()
+    general = load_general()
+    departments = {**load_departments(), **general}
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("bolum", nargs="*", help=f"bolum adlari: {', '.join(sorted(departments))}")
     parser.add_argument("--hepsi", action="store_true", help="listedeki butun bolumler")
@@ -224,7 +241,8 @@ def main(argv: List[str] | None = None) -> int:
 
     crawler, taken, skipped = make_crawler(), {}, []
     for unit in units:
-        records = fetch_department(unit, departments[unit]["kaynaklar"], crawler)
+        records = fetch_department(unit, departments[unit]["kaynaklar"], crawler,
+                                   GENERAL_CATEGORY if unit in general else CATEGORY)
         if records is None:
             skipped.append(unit)
         else:
@@ -239,11 +257,14 @@ def main(argv: List[str] | None = None) -> int:
     KB.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     keys = {unit: {document_key(record["url"]) for record in records} for unit, (records, _) in taken.items()}
     added = sum(
-        add_labels([s for s in departments[unit]["kaynaklar"] if document_key(s["adres"]) in keys[unit]], unit, LABELS)
+        add_labels([s for s in departments[unit]["kaynaklar"] if document_key(s["adres"]) in keys[unit]], unit, LABELS,
+                   general=unit in general)
         for unit in taken
     )
-    for script in (["pipeline/smart_chunker.py"], ["pipeline/noise_audit.py", "--apply"]):
-        subprocess.run([sys.executable, *script], cwd=ROOT, check=True)
+    chunked = all(
+        subprocess.run([sys.executable, *script], cwd=ROOT).returncode == 0
+        for script in (["pipeline/smart_chunker.py"], ["pipeline/noise_audit.py", "--apply"])
+    )
 
     REPORTS.mkdir(exist_ok=True)
     chunks = json.loads(CHUNKS.read_text(encoding="utf-8"))
@@ -257,15 +278,18 @@ def main(argv: List[str] | None = None) -> int:
         print(f"  {unit}: {len(records)}/{len(departments[unit]['kaynaklar'])} kaynak, {own} parca. Rapor: {report}")
     if skipped:
         print(f"  CEKILEMEDI (verisi degismedi): {', '.join(skipped)}")
+    if not chunked:
+        print("UYARI: parcalar yenilenemedi, data/chunks.json eski olabilir. Belgeler kaydedildi.")
+        return NOT_CHUNKED
     if args.push:
         push(list(taken), reports)
     return 0
 
 
-def fetch_department(unit: str, sources: List[Dict], crawler) -> Tuple[List[Dict], List[Problem]] | None:
+def fetch_department(unit: str, sources: List[Dict], crawler, category: str = CATEGORY) -> Tuple[List[Dict], List[Problem]] | None:
     """Bir bolumun kaynaklari; yarisindan azi alindiysa None (o bolumun verisi degismez)."""
     print(f"\n{unit}: {len(sources)} kaynak cekiliyor...")
-    records, problems = fetch(sources, crawler)
+    records, problems = fetch(sources, crawler, category)
     print(f"Alinan: {len(records)}/{len(sources)}")
     if problems:
         print("Okunamayan ya da az metin veren kaynaklar (elle indirip bakabilirsin):")

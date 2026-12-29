@@ -20,7 +20,7 @@ def listing(address="https://deneme.mf.duzce.edu.tr/sayfa/1a2b/staj", **extra):
 
 
 def test_bugunku_liste_kurallara_uyuyor():
-    assert check_departments(bolum_cek.load_departments()) == []
+    assert check_departments({**bolum_cek.load_departments(), **bolum_cek.load_general()}) == []
 
 
 @pytest.mark.parametrize("address", [
@@ -110,11 +110,13 @@ def test_bekleyen_istekler():
 # main'deki cekme betiginin yerine gecer: listeyi okur, veriyi ve raporu yazar.
 FAKE_FETCH = '''
 import json, sys, pathlib
-units = json.loads(pathlib.Path("data/bolum_kaynaklari.json").read_text(encoding="utf-8"))["bolumler"]
-assert all(unit in units for unit in sys.argv[1:])
+units = json.loads(pathlib.Path("data/bolum_kaynaklari.json").read_text(encoding="utf-8"))
+assert all(unit in {**units["bolumler"], **units.get("genel", {})} for unit in sys.argv[1:])
 pathlib.Path("data/chunks.json").write_text(json.dumps(["yeni"]))
 pathlib.Path("data/reports").mkdir(exist_ok=True)
 for unit in sys.argv[1:]:
+    if unit == "bozuk_bolum":
+        raise SystemExit(1)
     pathlib.Path(f"data/reports/bolum_{unit}.md").write_text("Listede 1 kaynak, alınan 1, bakılması gereken 0.", encoding="utf-8")
 '''
 
@@ -195,7 +197,8 @@ def test_elle_cekme_ayri_klasorde_calisir_acik_dala_dokunmaz(request_repo, monke
     (folder / "data" / "bolum_kaynaklari.json").write_text(json.dumps(listing(), ensure_ascii=False), encoding="utf-8")
     monkeypatch.setattr(hb, "ROOT", folder)
     monkeypatch.setattr(hb, "WORK_DIR", folder / "var")
-    branch = veri_istegi.fetch_here(folder, hb.git, folder / "var", hb.push_files)
+    branch, failed = veri_istegi.fetch_here(folder, hb.git, folder / "var", hb.push_files)
+    assert failed == []
     # Hakem ayni anda kendi klasorunden rapor gonderebiliyor
     monkeypatch.setattr(hb, "ROOT", main_folder)
     monkeypatch.setattr(hb, "WORK_DIR", tmp_path / "var")
@@ -204,3 +207,52 @@ def test_elle_cekme_ayri_klasorde_calisir_acik_dala_dokunmaz(request_repo, monke
     hb.fetch(branch)
     assert hb.show_json(f"origin/{branch}", "data/chunks.json") == ["yeni"]
     assert hb.remote_branches("rapor/*") == {"rapor/kosu-30"}
+
+
+def _by_hand(repo, folder, monkeypatch, sources):
+    repo("branch", "cekim")
+    repo("worktree", "add", "-q", str(folder), "cekim")
+    (folder / "data" / "bolum_kaynaklari.json").write_text(json.dumps(sources, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(hb, "ROOT", folder)
+    monkeypatch.setattr(hb, "WORK_DIR", folder / "var")
+    monkeypatch.setattr(veri_istegi, "PUSH_WAIT", 0)
+
+
+def _three_lists():
+    one = listing()["bolumler"][UNIT]
+    return {"bolumler": {UNIT: one, "bozuk_bolum": one}, "genel": {"universite": {"ad": "Düzce Üniversitesi", "kaynaklar": one["kaynaklar"]}}}
+
+
+def test_bir_bolum_cekilemezse_otekiler_ve_universite_sayfalari_gonderilir(request_repo, monkeypatch, tmp_path, capsys):
+    repo, _ = request_repo  # noqa: F811
+    _by_hand(repo, tmp_path / "cekim", monkeypatch, _three_lists())
+    pushes = []
+
+    def push_files(branch, base, files, message):
+        pushes.append(message)
+        if len(pushes) == 1:
+            raise hb.HakemError("ag koptu")  # sonraki gonderim bunu da tasir
+        hb.push_files(branch, base, files, message)
+
+    branch, failed = veri_istegi.fetch_here(tmp_path / "cekim", hb.git, tmp_path / "cekim" / "var", push_files)
+    assert failed == ["bozuk_bolum"] and len(pushes) == 2
+    hb.fetch(branch)
+    files = repo("ls-tree", "-r", "--name-only", f"origin/{branch}").splitlines()
+    assert f"data/reports/bolum_{UNIT}.md" in files and "data/reports/bolum_universite.md" in files
+    assert "bozuk_bolum cekilemedi" in capsys.readouterr().out
+
+
+def test_her_bolumden_sonra_ayni_dala_gonderilir(request_repo, monkeypatch, tmp_path):
+    repo, _ = request_repo  # noqa: F811
+    _by_hand(repo, tmp_path / "cekim", monkeypatch, _three_lists())
+    branch, _ = veri_istegi.fetch_here(tmp_path / "cekim", hb.git, tmp_path / "cekim" / "var", hb.push_files)
+    hb.fetch(branch)
+    assert repo("log", "--format=%s", f"cekim..origin/{branch}").splitlines() == [f"Veri: {UNIT}, universite", f"Veri: {UNIT}"]
+
+
+def test_genel_liste_de_denetlenir():
+    sources = _three_lists()
+    assert check_departments(veri_istegi.all_lists(sources)) == []
+    sources["genel"]["universite"]["kaynaklar"] = [{"adres": "https://kotu.com/a", "baslik": "x", "konu": "burs"}]
+    assert check_departments(veri_istegi.all_lists(sources))
+    assert veri_istegi.all_lists({"bolumler": [], "genel": {}}) == {}
