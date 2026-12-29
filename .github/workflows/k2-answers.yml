@@ -181,6 +181,20 @@ jobs:
         if: steps.key.outputs.skip != 'true' && env.ARAMA == 'canli' && steps.light-cache.outputs.cache-hit != 'true'
         run: python pipeline/build_vectors.py
 
+      # Yeni bolumlerin testi kendi verisi ve koduyla ayri klasorde sorulur; ustteki setlerin aramasi degismez.
+      - name: Bolum pilotlarinin dalini al
+        if: steps.key.outputs.skip != 'true' && env.PILOTLAR_EKLE == '1'
+        uses: actions/checkout@v4
+        with:
+          ref: hazirlik/pilotlar-29
+          path: pilotlar
+          persist-credentials: false
+      # Once hazirlik: burada hata cikarsa Gemini'ye hic soru gitmez (kosu 29'da soru yarisinda durdu).
+      - name: Bolum pilotlarinin arama dosyalari
+        if: steps.key.outputs.skip != 'true' && env.PILOTLAR_EKLE == '1'
+        working-directory: pilotlar
+        run: python pipeline/build_vectors.py
+
       - name: Cevaplari uret (Gemini)
         if: steps.key.outputs.skip != 'true'
         env:
@@ -196,7 +210,7 @@ jobs:
           CHATBOT_LLM_RPM: ${{ env.BUTUN_BELGE == '1' && '9' || '12' }}
           CHATBOT_EVAL_PACE_SECONDS: ${{ env.BUTUN_BELGE == '1' && '7' || '7' }}
         run: |
-          # Kosu 24 (ayni kod, ayni ayar) gunluk kotada durdu; cevaplanan 92 soru yeniden sorulmaz.
+          # Kosu 24 ve 29'un (ayni kod, ayni ayar) 149 cevabi yeniden sorulmaz.
           mkdir -p k2-out && cp tests/surdur/*.jsonl k2-out/
           SETS="$CASES"
           if [ "$SETS" = "toplu" ]; then SETS="golden heldout pilot_makine"; fi
@@ -224,14 +238,6 @@ jobs:
             python tests/eval_answers.py --answers-only --limit "$LIMIT" $CASES_ARG $PROGRAM_ARG $PACE_ARG --out-dir k2-out
           done
 
-      # Yeni bolumlerin testi kendi verisi ve koduyla ayri klasorde sorulur; ustteki setlerin aramasi degismez.
-      - name: Bolum pilotlarinin dalini al
-        if: steps.key.outputs.skip != 'true' && env.PILOTLAR_EKLE == '1'
-        uses: actions/checkout@v4
-        with:
-          ref: hazirlik/pilotlar-29
-          path: pilotlar
-          persist-credentials: false
       - name: Bolum pilotlarinin cevaplarini uret (Gemini)
         if: steps.key.outputs.skip != 'true' && env.PILOTLAR_EKLE == '1'
         working-directory: pilotlar
@@ -248,8 +254,6 @@ jobs:
           CHATBOT_LLM_RPM: ${{ env.BUTUN_BELGE == '1' && '9' || '12' }}
           CHATBOT_EVAL_PACE_SECONDS: "7"
         run: |
-          mkdir -p models && cp -r ../models/e5-onnx models/
-          python pipeline/build_vectors.py --skip-download
           for BOLUM in endustri eem mekatronik insaat biyomedikal cevre; do
             DOSYA="data/pilot_${BOLUM}_questions.json"
             PROGRAM="$(python -c "import json,sys; print(json.load(open(sys.argv[1], encoding='utf-8'))['program'])" "$DOSYA")"
