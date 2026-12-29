@@ -25,7 +25,8 @@ function Tree({ className }: { className: string }) {
 
 /** hidden: sohbet ekranında tepeler ekranın altına inmiş, gökyüzü sönmüş durur. */
 export function CampusScene({ lit, hidden }: { lit: number; hidden: boolean }) {
-  const layer = cn("absolute inset-0", hidden && "translate-y-full");
+  // translate-y-full olmaz: Tailwind onu "translate" özelliğiyle yazar, Stage ise "transform" ile oynatır; ikisi toplanırdı.
+  const layer = cn("absolute inset-0", hidden && "transform-[translateY(100%)]");
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <div data-sky className={cn("absolute inset-0 bg-hero", hidden && "opacity-0")} />
