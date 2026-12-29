@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT))
 
 from core import settings  # noqa: E402
 from core.chatbot import RAGChatbot  # noqa: E402
-from tests.eval_answers import deterministic_flags  # noqa: E402
+from tests.eval_answers import deterministic_flags, judge_evidence  # noqa: E402
 
 CASES_PATH = ROOT / "data" / "takip_questions.json"
 
@@ -67,7 +67,7 @@ def ask_chain(bot, chain: dict, behavior_text: str, pace: float = 0.0) -> list:
             "turns": list(asked),
             "question": turn["soru"],
             "answer": result["cevap"],
-            "evidence": bot._format_evidence_text(bot.last_answer_context),
+            "evidence": judge_evidence(bot),
             "flags": deterministic_flags(result["cevap"]),
             "source_hit": None,
             "evidence_hit": None,

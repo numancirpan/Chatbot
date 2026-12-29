@@ -35,6 +35,7 @@ from core.chatbot import LLM_UNAVAILABLE_TEXT, NO_ANSWER_TEXT, SCOPE_CLARIFICATI
 from core import settings  # noqa: E402
 from core.doc_urls import document_guid, resolve_source_url, source_key  # noqa: E402
 from core.llm import LLMError, get_provider  # noqa: E402
+from core.whole_documents import shorten_for_judge  # noqa: E402
 from tests.test_retrieval import load_cases  # noqa: E402
 
 FORBIDDEN = ["saygilarimla", "saygilarimizla", "according", "please", "however"]
@@ -192,10 +193,41 @@ def copy_index() -> CopyIndex:
 UNANSWERED_FLAGS = {"no_answer", "clarification", "llm_unavailable"}
 
 
+# Yerel hakem 16.384 token okur (settings.JUDGE_NUM_CTX) ve Ollama uzun istemin basini sessizce keser. 20 parcalik
+# kanit en fazla ~27 bin karakterdi; butun belge okumada ~60 bin olabilir. Asan kanit kisaltilir (numaralar ayni).
+JUDGE_EVIDENCE_CHARS = 32000
+
+
+def judge_evidence(bot) -> str:
+    """Hakeme giden kanit metni: sigiyorsa modele giden metnin aynisi, sigmiyorsa once atif yapilan belgeler."""
+    items = shorten_for_judge(bot.last_answer_context, bot.last_cited_indexes, JUDGE_EVIDENCE_CHARS)
+    return bot._format_evidence_text(items)
+
+
+_sent = {"requests": 0}
+
+
+def count_requests() -> None:
+    """Dil modeline giden her istegi sayar (yeniden deneme ve ceviri dahil); kota tahmini sayima dayansin."""
+    from core import llm
+
+    send = llm.requests.post
+    if getattr(send, "counted", False):
+        return
+
+    def counted(*args, **kwargs):
+        _sent["requests"] += 1
+        return send(*args, **kwargs)
+
+    counted.counted = True
+    llm.requests.post = counted
+
+
 def ask_case(bot, case: dict) -> dict:
     """Bir soruyu sorar ve satiri kurar. Dil modeli hatasi (core/chatbot.py "UYARI:" satiri) satira yazilir."""
     bot.clear_memory()
     started = time.time()
+    sent_before = _sent["requests"]
     printed = io.StringIO()
     with contextlib.redirect_stdout(printed):
         for turn in case["turns"]:
@@ -211,7 +243,7 @@ def ask_case(bot, case: dict) -> dict:
         "turns": case["turns"],
         "question": case["turns"][-1],
         "answer": result["cevap"],
-        "evidence": bot._format_evidence_text(bot.last_answer_context),
+        "evidence": judge_evidence(bot),
         "flags": deterministic_flags(result["cevap"], allow_english=case["behavior"].endswith("_en")),
         # Belge kimligiyle karsilastirilir (eski cdn ve yeni content adresi ayni belge; core/doc_urls.py)
         "source_hit": expected in [source_key(s.get("url")) for s in result["kaynaklar"]] if expected else None,
@@ -223,6 +255,8 @@ def ask_case(bot, case: dict) -> dict:
         "answer_seconds": round(time.time() - started, 1),
         "bot_model": bot.model_name,
     }
+    row["llm_requests"] = _sent["requests"] - sent_before
+    row["evidence_chars"] = sum(len(item.get("content", "")) for item in bot.last_answer_context)  # modele giden
     if warnings:
         row["llm_error"] = warnings[-1][len("UYARI:"):].strip()
     if getattr(bot, "last_status", "") == "kota":
@@ -438,6 +472,7 @@ def main(argv: list | None = None) -> int:
         cases, report_name = load_eval_cases(args.cases)
         cases = cases[: args.limit or None]
         program_scope = args.program
+        count_requests()
         bot = RAGChatbot()
         if program_scope:
             bot = bot.new_session(program_scope)  # canli arayuzdeki gibi bolum secili
