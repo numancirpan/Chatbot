@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import type { AssistantMessage } from "@/chat/store";
 import { FeedbackButtons, FeedbackNote, useFeedback } from "@/components/Feedback";
 import { Markdown } from "@/components/Markdown";
+import { ContactCard, Suggestions } from "@/components/NextSteps";
 import { Sources } from "@/components/Sources";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
@@ -101,6 +102,8 @@ export function AnswerMessage({ message, isLast }: { message: AssistantMessage; 
   const kind = message.kind;
   const done = message.status === "done";
   const busy = done && (kind === "busy" || kind === "quota" || kind === "quotaDaily");
+  // Hazır sorular yalnızca son cevabın altında durur; konuşma ilerleyince eskiler ekranı doldurmasın.
+  const suggestions = done && isLast ? (message.suggestions ?? []) : [];
 
   return (
     <MessagePrimitive.Root className="space-y-3">
@@ -117,7 +120,16 @@ export function AnswerMessage({ message, isLast }: { message: AssistantMessage; 
       ) : (
         <MessagePrimitive.Parts components={{ Text: Markdown }} />
       )}
-      {done && kind === "noSource" ? <Notice title={t("sources.noneTitle")}>{t("sources.noneBody")}</Notice> : null}
+      {done && kind === "noSource" ? (
+        <>
+          {suggestions.length ? (
+            <Suggestions title={t("next.nearby")} questions={suggestions} />
+          ) : (
+            <Notice title={t("sources.noneTitle")}>{t("sources.noneBody")}</Notice>
+          )}
+          {message.contact ? <ContactCard contact={message.contact} /> : null}
+        </>
+      ) : null}
       {done && kind === "plain" && !message.sources.length ? <p className="text-sm text-muted-foreground">{t("sources.none")}</p> : null}
       {/* Yanıt bulunamadıysa sunucunun yine de listelediği belgeler soruyla ilgili değildir. */}
       {kind === "noSource" ? null : <Sources messageId={message.id} sources={message.sources} />}
@@ -156,6 +168,7 @@ export function AnswerMessage({ message, isLast }: { message: AssistantMessage; 
           <FeedbackNote feedback={feedback} />
         </>
       ) : null}
+      {kind === "answer" ? <Suggestions title={t("next.follow")} questions={suggestions} /> : null}
     </MessagePrimitive.Root>
   );
 }

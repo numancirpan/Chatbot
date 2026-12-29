@@ -5,7 +5,7 @@ import type { Candidate, Group } from "@/admin/api";
 import { Improvement } from "@/admin/Improvement";
 import { I18nProvider } from "@/i18n";
 
-const tracking = { review: "yeni", admin_note: "", reason: "" } as const;
+const tracking = { review: "yeni", admin_note: "", reason: "", user_reason: "" } as const;
 const GROUP: Group = {
   query: "staj defteri nereye teslim edilir",
   count: 12,

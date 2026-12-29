@@ -74,6 +74,8 @@ _admin_auth: AdminAuth | None = None
 AnswerStatus = Literal["yanit", "kaynak_yok", "bolum_gerekli", "kota", "kesinti", "sohbet"]
 QuestionStatus = Literal[AnswerStatus, "hata"]
 Review = Literal["yeni", "incelendi", "duzeltildi"]
+# Ogrencinin begenmeme nedeni; asagidaki Reason ise yoneticinin teshisidir.
+UserReason = Literal["", "yanlis", "eksik", "eski"]
 Reason = Literal["", "belge_yok", "arama_bulamadi", "model_kacindi", "cevap_yanlis", "kapsam_disi"]
 
 
@@ -92,12 +94,30 @@ class ResetMemoryRequest(BaseModel):
     session_id: str | None = Field(default=None, description="Opsiyonel sohbet oturumu kimligi")
 
 
+class Passage(BaseModel):
+    kaynak_no: int = Field(..., description="Cevaptaki [Kaynak n] etiketinin numarasi")
+    madde: str | None = Field(default=None, description='Madde numarasi ("5"); belge maddelere ayrilmiyorsa bos')
+    alinti: str | None = Field(default=None, description="Belgede birebir gecen cumle; dogrulanamadiysa bos")
+
+
 class SourceItem(BaseModel):
     kategori: str
     baslik: str
     url: str
     guven_skoru: float | None = None
     kaynak_no: int | None = Field(default=None, description="Cevaptaki [Kaynak n] etiketinin numarasi")
+    dayanaklar: List[Passage] = Field(default_factory=list, description="Belgenin dayanilan maddeleri ve cumleleri")
+
+
+class Contact(BaseModel):
+    """data/bolum_iletisim.json: hepsi resmi sayfadan okundu; sayfada yazmayan alan bostur."""
+
+    birim: str
+    telefon: str | None = None
+    dahili: str | None = None
+    eposta: str | None = None
+    kaynak: str = Field(..., description="Bilginin yazdigi resmi sayfa")
+    kontrol: str = Field(..., description="O sayfanin okundugu gun (YYYY-AA-GG)")
 
 
 class ChatResponse(BaseModel):
@@ -110,6 +130,10 @@ class ChatResponse(BaseModel):
     kota_turu: Literal["gunluk", "dakikalik"] | None = Field(
         default=None, description="Yalniz durum 'kota' iken: gunluk kota mi doldu, dakikalik sinir mi"
     )
+    oneriler: List[str] = Field(
+        default_factory=list, description="Hazir listeden sorular: 'yanit'ta devam sorulari, 'kaynak_yok'ta yakin sorular"
+    )
+    iletisim: Contact | None = Field(default=None, description="Yalniz durum 'kaynak_yok' iken: basvurulacak birim")
 
 
 class FeedbackRequest(BaseModel):
@@ -117,6 +141,7 @@ class FeedbackRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=2000, description="Cevabi alinan soru")
     answer: str = Field(..., min_length=1, max_length=8000, description="Botun verdigi cevap")
     note: str = Field(default="", max_length=1000, description="Istege bagli kisa not")
+    user_reason: UserReason = Field(default="", description="Begenmeme nedeni; begenide yok sayilir")
     sources: List[str] = Field(default_factory=list, max_length=10, description="Cevaptaki kaynak adresleri")
     language: Literal["tr", "en"] = Field(default="tr", description="Arayuz dili")
 
@@ -317,6 +342,7 @@ def feedback(payload: FeedbackRequest) -> Dict[str, Any]:
         query=payload.query,
         answer=payload.answer,
         note=payload.note,
+        user_reason=payload.user_reason,
         sources=sources,
         language=payload.language,
         model=settings.ANSWER_MODEL,
@@ -378,9 +404,10 @@ def admin_logout(token: str = Depends(require_admin), auth: AdminAuth = Depends(
 def feedback_filters(
     rating: Literal["up", "down"] | None = None,
     review: Review | None = None,
+    user_reason: UserReason | None = Query(default=None, description="Bos metin: neden secilmemis"),
     q: str = Query(default="", max_length=200, description="Soru, cevap ve notlarda gecen kelimeler"),
 ) -> Dict[str, Any]:
-    return {"rating": rating, "review": review, "text": q}
+    return {"rating": rating, "review": review, "user_reason": user_reason, "text": q}
 
 
 def question_filters(
@@ -438,7 +465,7 @@ def admin_feedback(
 
 @app.get("/admin/feedback.csv", dependencies=[Depends(require_admin)])
 def admin_feedback_csv(filters: Dict[str, Any] = Depends(feedback_filters)) -> StreamingResponse:
-    columns = ["id", "created_at", "rating", "review", "reason", "query", "answer", "note", "admin_note", "sources", "language", "model"]
+    columns = ["id", "created_at", "rating", "user_reason", "review", "reason", "query", "answer", "note", "admin_note", "sources", "language", "model"]
     return _csv(get_feedback_store(), filters, columns)
 
 

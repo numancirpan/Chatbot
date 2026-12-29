@@ -35,6 +35,8 @@ RUN pip install -r requirements-api.txt
 
 COPY core/ core/
 COPY data/chunks.json data/knowledge_base.json data/belge_etiketleri.json data/bolum_kaynaklari.json data/
+# Cevabin altindaki hazir sorular ve bulunamayinca gosterilen iletisim (core/next_steps.py)
+COPY data/onerilen_sorular.json data/bolum_iletisim.json data/
 COPY api.py .
 COPY --from=hazirlik /app/models/e5-onnx/ models/e5-onnx/
 COPY --from=hazirlik /app/db/vectors/ db/vectors/
