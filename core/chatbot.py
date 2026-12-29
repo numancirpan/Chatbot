@@ -512,24 +512,32 @@ class RAGChatbot:
         if scope and is_program_specific_query(query) and infer_query_scope(query) != scope:
             queries.append(f"{search_query} {self._scope_label(scope)}")
 
-        def add_ranking(chunk_ids: List[Any]) -> None:
-            indexes = [self.chunk_index_by_id[chunk_id] for chunk_id in chunk_ids if chunk_id in self.chunk_index_by_id]
-            indexes = [i for i in indexes if not hidden_for_scope(self.chunks[i], scope, query)]
+        def add_ranking(search: Callable[[int], List[Any]]) -> None:
+            """search(derinlik) parca kimlikleri dondurur. Eleme sonrasi pool kadar aday kalmadiysa daha derine
+            inilir: yedi bolumun benzer sayfalari ilk siralari doldurunca kendi bolumunun belgesi hic gelmiyordu."""
+            depth = pool * 2
+            while True:
+                found = search(depth)
+                indexes = [self.chunk_index_by_id[chunk_id] for chunk_id in found if chunk_id in self.chunk_index_by_id]
+                indexes = [i for i in indexes if not hidden_for_scope(self.chunks[i], scope, query)]
+                if len(indexes) >= pool or len(found) < depth or depth >= len(self.chunks):
+                    break
+                depth = min(depth * 4, len(self.chunks))
             for rank, index in enumerate(indexes[:pool]):
                 scores[index] = scores.get(index, 0.0) + 1.0 / (rrf_c + rank)
 
-        depth = pool * 2  # eleme sonrasi da pool kadar aday kalsin
-        vector_store = self._get_vector_store()
-        for text in queries:
-            add_ranking([result.get("chunk_id") for result in self.bm25_search.search(text, k=depth)])
-            if vector_store is None:
-                continue
+        def vector_ids(text: str, depth: int) -> List[Any]:
             try:
-                vector_docs = vector_store.similarity_search(text, k=depth)
+                return [doc.metadata.get("chunk_id") for doc in vector_store.similarity_search(text, k=depth)]
             except Exception as exc:
                 print(f"Vektor arama hatasi, BM25 ile devam: {exc}")
-                vector_docs = []
-            add_ranking([doc.metadata.get("chunk_id") for doc in vector_docs])
+                return []
+
+        vector_store = self._get_vector_store()
+        for text in queries:
+            add_ranking(lambda depth: [result.get("chunk_id") for result in self.bm25_search.search(text, k=depth)])
+            if vector_store is not None:
+                add_ranking(lambda depth: vector_ids(text, depth))
         if scope:
             # Yeni taranmis, henuz etiketlenmemis belge saklanmaz; basligi baska fakulteyi adlandiriyorsa geri kalir.
             for index in scores:
