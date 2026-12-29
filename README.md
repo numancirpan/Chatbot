@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 29.12.2026 14:41
+Son haber: 29.12.2026 14:52
 
-pilot_makine (eski istem): 10/25
+pilot_makine (siki istem): 8/25
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
