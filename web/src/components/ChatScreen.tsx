@@ -38,10 +38,9 @@ function useConversation(needed: boolean) {
 
 /** Soru ekranı ve sohbet. İkisi tek ekrandır: yazı alanı ve manzara aynı kalır, Stage yerlerini değiştirir. */
 export function ChatScreen() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const { store, active } = useChat();
   const { program } = useProgram();
-  const { language } = useI18n();
   const [draft, setDraft] = useState("");
   const { View, failed } = useConversation(active.messages.length > 0);
 
