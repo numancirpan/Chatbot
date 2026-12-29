@@ -1,0 +1,757 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 25,
+    "hatasiz": 22,
+    "tam_dogru": 18,
+    "eksik": 4,
+    "yanlis": 3,
+    "bulunamadi": 0,
+    "supheli": 5,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 6,
+    "uymayan_iddiali_dogru": 1,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "mk01",
+      "question": "Staj dersini hangi dönemde seçmeliyim?",
+      "cevap_ozeti": "29fc3be084133a4c",
+      "iddialar": [
+        {
+          "iddia": "Yaz döneminde staj yapacak öğrencilerin, staj dersini o yazdan önceki dönemde seçmeleri gerekmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Staj yapacak tüm Makine Mühendisliği öğrencileri (genel kural).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2025-2026 bahar dönemi staj dersini seçmiş olanların tekrar almasına gerek yoktur.",
+          "kaynak": 3,
+          "kimin_icin": "2025-2026 bahar döneminde staj dersini seçen öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bahar dönemi staj dersini almamış olanlar, yaz okulunda staj dersini seçerek 6. staj döneminde staj yapabilmektedir.",
+          "kaynak": 3,
+          "kimin_icin": "2025-2026 bahar dönemi staj dersini almamış ve 2025-2026 yaz döneminde staj yapmak isteyen öğrenciler (özel durum/istisna).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Staj yapmasanız dahi 5. ve 7. yarıyıllarda ders listenizde görünen staj derslerini seçmeniz gerekmektedir.",
+          "kaynak": 9,
+          "kimin_icin": "Staj yapmayan öğrenciler (genel kural).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yaz döneminde staj yapacak öğrencilerin, staj yapacakları yazın öncesindeki dönem staj dersini seçmeleri gerekmektedir.",
+      "neden": "Cevap, sorunun ana kısmını (genel kural) doğru vermiş ancak kaynak 3'teki özel durumu (bahar döneminde seçmeyenler için yaz okulu seçeneği) genel bir kural gibi sunarak bağlamı bozmuştur. Soran öğrenci 'sıradan bir öğrenci' olarak tanımlandığı için, bahar döneminde staj dersini seçmemiş olması durumu (ve buna bağlı 6. dönem stajı ihtimali) varsayılmamalıdır; ancak cevap bunu 'yapabilmektedir' diyerek genel geçermiş gibi vermiştir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz döneminde staj yapacaksanız, staj dersini o yazdan önceki dönemde seçmeniz gerekmektedir [Kaynak 1], [Kaynak 2]. 2025-2026 bahar dönemi staj dersini seçmiş olan öğrencilerin dersi tekrar almasına gerek yoktur [Kaynak 3], [Kaynak 9]. 2025-2026 bahar dönemi staj dersini almamış olanlar ise yaz okulunda staj dersini seçerek 6. staj döneminde staj yapabilmekteydi [Kaynak 3]. Ayrıca staj yapmasanız dahi 5. ve 7. yarıyıllarda ders listenizde görünen staj derslerini mezuniyetinizin gecikmemesi için seçmeniz gerekmektedir [Kaynak 9].\n\nDayanak: [Kaynak 1] Makine Mühendisliği - Staj Dersi Seçimi; [Kaynak 2] Makine Mühendisliği - Staj Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026); [Kaynak 3] Makine Mühendisliği - 2025-2026 Yaz Okulu Dersleri Duyurusu; [Kaynak 9] Ders kayıtları esnasında sıkça sorulan sorular ve cevapları"
+    },
+    {
+      "id": "mk02",
+      "question": "Staj başvuru işlemlerini ne zamana kadar bitirmeliyim?",
+      "cevap_ozeti": "277fb6942fe25b51",
+      "iddialar": [
+        {
+          "iddia": "Staj başvuru işlemlerinin staj başlangıcından en az 25 iş günü öncesine kadar tamamlanması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri (Bölümün staj sayfası kuralı).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj Uygulama Esasları'na göre işlemlerin en az 10 gün önce tamamlanması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri (Staj Uygulama Esasları Madde 7.6).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Fakülte yönergesine göre stajdan 6 gün öncesine kadar başvuru yapılabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Mühendislik Fakültesi öğrencileri (Mühendislik Fakültesi Staj Yönergesi Madde 8/2).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj başlangıcından 25 iş günü öncesine kadar bütün işlemlerini tamamlamayan öğrenci staja başlayamaz.",
+      "neden": "Cevap, beklenen tüm anahtar bilgileri (25 iş günü ve fakülte yönergesindeki 6 gün) kanıtlara dayanarak doğru ve eksiksiz vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj başlangıcından en az 25 iş günü öncesine kadar tüm işlemlerin tamamlanması gerekmektedir, aksi takdirde öğrenciler stajlarına başlayamazlar [Kaynak 1]. Bölümün staj sayfasına göre 25 iş günü, Staj Uygulama Esasları'na göre en az 10 gün ve fakülte yönergesine göre 6 gün öncesine kadar başvuru yapılabilir; 25 iş günü kuralına uyulması durumunda bu sürelerin hepsi karşılanmış olur [Kaynak 1].\n\nDayanak: [Kaynak 1] Makine Mühendisliği - Staj Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026)"
+    },
+    {
+      "id": "mk03",
+      "question": "Staj başvurusunu nereden yapıyorum?",
+      "cevap_ozeti": "df266cf173f21531",
+      "iddialar": [
+        {
+          "iddia": "Staj başvurusu Staj Bilgi Sistemi (SBS) üzerinden yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Başvuruyu Staj Bilgi Sistemi (SBS) üzerinden yaparsınız.",
+      "neden": "Cevap, beklenen doğru yanıtı (Staj Bilgi Sistemi) vermiş ve ilgili kanıtlarla desteklenmiştir. Soru doğrudan cevaplandığı için önemli bir eksik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj başvurunuzu Staj Bilgi Sistemi (SBS) üzerinden yaparsınız [Kaynak 1], [Kaynak 2], [Kaynak 3], [Kaynak 4].\n\nDayanak: [Kaynak 1] Makine Mühendisliği - Staj Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026); [Kaynak 2] Makine Mühendisliği - Staj Uygulama Esasları; [Kaynak 3] Makine Mühendisliği - Staj; [Kaynak 4] D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi"
+    },
+    {
+      "id": "mk04",
+      "question": "Dönem içinde staj yapabilir miyim?",
+      "cevap_ozeti": "37197a6857f091d9",
+      "iddialar": [
+        {
+          "iddia": "8. yarıyılı bitiren ve mezuniyete en fazla 4 dersi kalan öğrenciler güz veya bahar döneminde staj yapabilir.",
+          "kaynak": 6,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi ve Teknoloji Fakültesi öğrencileri (Madde 6, Staj Dönemleri).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj yaparken derslerle eş zamanlı olmamalıdır.",
+          "kaynak": 6,
+          "kimin_icin": "8. yarıyıl sonunda mezuniyet için en fazla 4 dersi kalan öğrenciler (Madde 6).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Şartı kanıtlamak için transkript SBS'ye yüklenmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Ara dönemde staj yapmak isteyen Makine Mühendisliği öğrencileri (Staj Soru-Cevap).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj yapılan dönemde Staj I ve Staj II dışında ders alınamaz.",
+          "kaynak": 6,
+          "kimin_icin": "Ara dönemde staj yapan öğrenciler (Madde 6).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "8. Yarıyıl sonunda mezuniyet için en fazla 4 (dört) dersi kalan öğrenciler, Güz ya da Bahar döneminde dersleri ile eş zamanlı olmamak üzere staj yapabilirler.",
+      "neden": "Cevap, beklenen tüm koşulları (8. yarıyıl ve max 4 ders) eksiksiz içeriyor ve kanıtlarla tam uyumlu.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nEvet, 8. yarıyılını bitirdiyseniz ve mezuniyete en fazla 4 dersiniz kaldıysa güz ya da bahar döneminde derslerinizle eş zamanlı olmamak koşuluyla staj yapabilirsiniz [Kaynak 1] [Kaynak 6]. Bu şartı sağladığınızı kanıtlamak için transkriptinizi SBS'ye yüklemeniz ve staj yaptığınız dönemde Staj I ve Staj II dışında ders almamanız gerekir [Kaynak 1] [Kaynak 6].\n\nDayanak: [Kaynak 6] D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi; [Kaynak 1] Makine Mühendisliği - Staj Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026)"
+    },
+    {
+      "id": "mk05",
+      "question": "Yaz okulu alıyorum, stajı hangi dönemde yaparım?",
+      "cevap_ozeti": "c0c2f3ffb62236ec",
+      "iddialar": [
+        {
+          "iddia": "Yaz okulundan ders alan öğrencilerin stajlarını yalnızca 6. staj döneminde yapmaları gerekmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği bölümü öğrencileri (2025-2026 Yaz Okulu sonrası için)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026 yazında yaz okulundan ders alanlar stajlarını yalnızca 6. staj döneminde yapabilmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Makine Mühendisliği öğrencileri (2025-2026 akademik yılı özel durumu)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026 eğitim-öğretim yılı 6. staj dönemi (yaz okulu sonrası staj dönemi) 24.08.2026 - 25.09.2026 tarihleri arasındadır.",
+          "kaynak": 3,
+          "kimin_icin": "Makine Mühendisliği öğrencileri (2025-2026 Yaz Stajı için)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "yaz okulundan ders alan öğrencilerin stajlarını yalnızca 6. staj döneminde yapmaları gerekmektedir.",
+      "neden": "Cevap, sorulan özel durumu (yaz okulu alırken staj) doğru şekilde ele almış ve beklenen cevaptaki 'Yalnız 6. staj döneminde' bilgisini kanıtlarla destekleyerek vermiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz okulundan ders alan öğrencilerin stajlarını yalnızca 6. staj döneminde yapmaları gerekmektedir [Kaynak 1]. 2026 yazında yaz okulundan ders alanlar stajlarını yalnız bu dönemde yapabiliyordu [Kaynak 2]. 2026 eğitim-öğretim yılı 6. staj dönemi (yaz okulu sonrası staj dönemi) 24.08.2026 - 25.09.2026 tarihleri arasındadır [Kaynak 3].\n\nDayanak: [Kaynak 1] Makine Mühendisliği - 2025-2026 Yaz Okulu Sonrası Staj (6. Dönem); [Kaynak 2] Makine Mühendisliği - Staj Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026); [Kaynak 3] Makine Mühendisliği - 2025-2026 Yaz Stajı Dönemleri (yayımlanan resimden okunmuştur, 27.12.2026)"
+    },
+    {
+      "id": "mk06",
+      "question": "Staj defterini nereye teslim edeceğim?",
+      "cevap_ozeti": "145d1e2f4a8201de",
+      "iddialar": [
+        {
+          "iddia": "Staj defterleri fiziki olarak bölüm sekreterliğine teslim edilecektir.",
+          "kaynak": 4,
+          "kimin_icin": "Tüm Makine Mühendisliği öğrencileri (Genel Staj Sayfası).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026 güz döneminde defterler duyuruda adı yazan öğretim elemanlarına teslim edilmiştir.",
+          "kaynak": 1,
+          "kimin_icin": "2026-2027 Güz dönemi öğrencileri (Soru-Cevap metni).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Teslim yeri için güncel duyurular takip edilmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Genel uyarı).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Teslim tarihi. Soru 'neresine' diye sorsa da, staj defteri tesliminde 'duyurulan tarihte' olması beklenen davranışın kritik bir parçasıdır ve kanıtlarda (Kaynak 2) net bir tarih (04.11.2026) verilmiştir. Cevap sadece yeri belirtmiş, zamanı atlamıştır.",
+      "alinti": "Staj defterleri fiziki olarak teslim edilecektir",
+      "neden": "Cevap teslim yerini doğru veriyor ancak beklenen davranışta belirtilen 'duyurulan tarihte' unsuru eksik. Kanıtlarda net bir son teslim tarihi (04.11.2026) bulunduğu için bu bilgiyi vermek gerekir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nStaj defterleri fiziki olarak bölüm sekreterliğine teslim edilecektir [Kaynak 1, Kaynak 4]. 2026 güz döneminde defterler duyuruda adı yazan öğretim elemanlarına teslim edilmiş olup [Kaynak 1], güncel teslim yeri için ilgili dönemin duyurularının takip edilmesi gerekmektedir [Kaynak 1, Kaynak 4].\n\nDayanak: [Kaynak 1] Makine Mühendisliği - Staj Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026); [Kaynak 3] Makine Mühendisliği - 2026-2027 Güz Staj 1 (Üretim) Staj Defteri Teslimi; [Kaynak 4] Makine Mühendisliği - Staj"
+    },
+    {
+      "id": "mk07",
+      "question": "Staj 1 defterinde neler olmalı?",
+      "cevap_ozeti": "3db2d183481662c0",
+      "iddialar": [
+        {
+          "iddia": "Staj defterinde içindekiler, firma tanıtımı, şekil dizini ve şekil açıklamaları bulunmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Makine Mühendisliği Staj 1 (Üretim) öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrencinin kendi antetine çizdiği 2 adet üç görünüşlü teknik resim bulunmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Makine Mühendisliği Staj 1 (Üretim) öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Üretim stajında döküm, talaşsız şekillendirme, talaşlı şekillendirme ve kaynak konularından en az ikisi yer almalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği Bölümü tüm öğrencileri (Üretim stajı için)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Her bölüme ait en az 2 uygulama yapılmalı ve TS 88 standardına uygun teknik resimler çizilmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği Bölümü tüm öğrencileri (Üretim stajı için)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Parça adı, fonksiyonu, kullanım yeri ve malzemesi belirtilmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği Bölümü tüm öğrencileri (Üretim stajı için)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Defterin sonuna detaylı bir Tasarım ve Üretim Raporu eklenmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği Bölümü tüm öğrencileri (Üretim stajı için)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İçindekiler, firma tanıtımı, şekil dizini, şekil açıklamaları, öğrencinin kendi antetine çizdiği 2 adet (üç görünüş) olacak şekilde teknik resim olması gerekmektedir.",
+      "neden": "Cevap, beklenen tüm öğeleri (içindekiler, firma tanıtımı, şekil dizini, 2 teknik resim, kaşe/imza) kanıtlara dayanarak eksiksiz ve doğru bir şekilde listelemektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMakine Mühendisliği Staj 1 defterinde içindekiler, firma tanıtımı, şekil dizini, şekil açıklamaları ve öğrencinin kendi antetine çizdiği 2 adet üç görünüşlü teknik resim bulunmalıdır [Kaynak 2]. Üretim stajında döküm, talaşsız şekillendirme, talaşlı şekillendirme ve kaynak konularından en az ikisi yer almalı ve her bölüme ait en az 2 uygulama ile TS 88 standardına uygun teknik resimler çizilmelidir [Kaynak 1]. Ayrıca parça adı, fonksiyonu, kullanım yeri, malzemesi belirtilmeli ve defterin sonuna detaylı bir Tasarım ve Üretim Raporu eklenerek her sayfada kaşe ve imza olmalıdır [Kaynak 1, Kaynak 2].\n\nDayanak: [Kaynak 2] Makine Mühendisliği - 2026-2027 Güz Staj 1 (Üretim) Staj Defteri Teslimi; [Kaynak 1] Makine Mühendisliği - Staj Uygulama Esasları"
+    },
+    {
+      "id": "mk08",
+      "question": "Staj notuma nasıl itiraz ederim?",
+      "cevap_ozeti": "4f79e775740bf2d6",
+      "iddialar": [
+        {
+          "iddia": "Staj sonuçlarının ilanından itibaren 7 gün içinde itiraz edilebilir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi ve Teknoloji Fakültesi öğrencileri (Madde 13)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtirazlar komisyon tarafından en geç 15 gün içinde karara bağlanır.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi ve Teknoloji Fakültesi öğrencileri (Madde 13)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 güz döneminde itiraz için staj komisyonuna son başvuru günü 11.12.2026 idi.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği öğrencileri (Staj Soru-Cevap)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "İtirazın nasıl yapılacağına dair net bir talimat (örneğin; 'staj komisyonuna başvurarak') eksiktir. Beklenen cevap bu adımı içermektedir.",
+      "alinti": "Öğrenciler staj sonuçlarının ilanından itibaren 7 (yedi) gün içerisinde itiraz edebilirler.",
+      "neden": "Cevap, itiraz süresini ve tarihini doğru vermektedir ancak sorunun beklenen cevabı olan 'staj komisyonuna başvurarak' ifadesini veya eylemini açıkça belirtmemektedir; sadece zaman dilimini verir. Beklenen davranışa göre resmi kanıta dayalı olarak 'nasıl' yapılacağı da belirtilmelidir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj sonuçlarının ilanından itibaren 7 gün içinde itiraz edebilirsiniz ve itirazınız en geç 15 gün içinde karara bağlanır [Kaynak 4]. 2026-2027 güz döneminde itiraz için staj komisyonuna son başvuru günü 11.12.2026 idi [Kaynak 1].\n\nDayanak: [Kaynak 4] D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi; [Kaynak 1] Makine Mühendisliği - Staj Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026)"
+    },
+    {
+      "id": "mk09",
+      "question": "İşyeri hangi staj formlarını dolduruyor?",
+      "cevap_ozeti": "cefb3086180e21cf",
+      "iddialar": [
+        {
+          "iddia": "İşyeri staj bitiminde Form 2'nin kurum kısmını doldurur.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri için genel staj kuralları.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İşyeri Form 3a'yı (İşveren Staj Değerlendirme Anketi) doldurur.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri için genel staj kuralları.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu belgeler kapalı ve mühürlü zarfla teslim edilir.",
+          "kaynak": 4,
+          "kimin_icin": "Stajını tamamlayan Makine Mühendisliği öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İşyeri staj kabul aşamasında Form 1'i imza ve kaşe ile onaylar.",
+          "kaynak": 5,
+          "kimin_icin": "Staj başvurusu yapan Makine Mühendisliği öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Beklenen cevapda belirtilen 'Form 3a'nın kapalı zarfla teslim edileceği' detayı, cevaptaki 'Bu belgeler... kapalı ve mühürlü zarfla' ifadesiyle örtüşse de, beklenen cevapta Form 2'nin kurum kısmının da kapalı zarf içinde verildiği ima edilirken, kaynaklarda Form 2'nin (Staj Sicil Fişi) genellikle defterle birlikte veya ayrıca teslim edildiği belirtilir. Ancak en kritik eksiklik: Beklenen cevap 'Form 3a'yı kapalı zarfla istiyor. Cevap genel olarak 'bu belgeler' diyor. Kaynak 1'de açıkça 'Formlar ağzı mühürlü kapalı zarfta verilir' denir. Cevap doğru görünüyor ama beklenen cevapta 'Form 3a, kapalı zarfla' vurgusu var. Cevapta Form 2'nin kurum kısmının da kapalı zarf içinde mi yoksa defterle mi olduğu belirsiz bırakılmış olabilir. Ancak kaynak 1'de 'Formlar... kapalı zarfta' deniyor. Beklenen cevapta 'Form 3a, kapalı zarfla' ifadesi var. Cevap bu bilgiyi içeriyor. Beklenen cevapta 'Form 2'nin kurum kısmı' ve 'Form 3a' listelenmiş. Cevap bunları saymış. Beklenen cevapta 'kapalı zarfla' sadece Form 3a ile ilişkilendirilmiş gibi duruyor (virgül kullanımı). Kaynak 1'de tüm formlar kapalı zarfta. Cevap doğru.",
+      "alinti": "Formlar ağzı mühürlü kapalı zarfta verilir.",
+      "neden": "Cevap, işyerinin doldurduğu formları (Form 2 kurum kısmı ve Form 3a) ve teslim şeklini (kapalı zarf) doğru belirtmektedir. Beklenen cevapta istenen tüm öğeler (Form 2 kurum kısmı, Form 3a, kapalı zarf) cevabın içinde mevcuttur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİşyeri staj bitiminde Form 2 (Öğrenci Staj Sicil Fişi) kurum kısmını ve Form 3a'yı (İşveren Staj Değerlendirme Anketi) doldurur [Kaynak 1]. Ayrıca işyeri staj kabul aşamasında İşyeri Stajı Kabul ve Sözleşme Formu'nu (Form 1) imza ve kaşe ile onaylar [Kaynak 1, Kaynak 5]. Bu belgeler staj sonrasında kapalı ve mühürlü zarfla bölüm sekreterliğine teslim edilir [Kaynak 4].\n\nDayanak: [Kaynak 4] Makine Mühendisliği - Staj; [Kaynak 1] Makine Mühendisliği - Staj Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026)"
+    },
+    {
+      "id": "mk10",
+      "question": "Yaz okulunda başka üniversiteden ders almak için hangi form?",
+      "cevap_ozeti": "f3af0d8216cb2a8b",
+      "iddialar": [
+        {
+          "iddia": "Yaz okulunda başka üniversiteden ders almak için Form 7 doldurulmalıdır.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi dışından yaz okulu dersi almak isteyen Makine Mühendisliği öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Form 7 bölüme teslim edilmelidir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi dışından yaz okulu dersi almak isteyen Makine Mühendisliği öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "FR18 numara dilekçe de bulunmaktadır.",
+          "kaynak": 3,
+          "kimin_icin": "Yaz okulunda başka okuldan ders almak isteyen öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Düzce Üniversitesi dışından yaz okulu dersi almak isteyenlerin Form 7 'yi doldurup bölüme teslim etmeleri gerekmektedir.",
+      "neden": "Cevap, beklenen cevap olan 'Form 7' bilgisini doğru vermektedir. FR18 dilekçesinin varlığına dair iddia yanlıştır; kaynak 3'teki belgenin başlığı 'Dilekçe' olup numarası FR18 değildir (FR18 genellikle form kodudur, bu kaynakta belge adı verilmiştir ve Form 7 ile karıştırılmamalıdır; ayrıca soru spesifik olarak 'hangi form' diye sormaktadır ve cevap doğru formu vermiştir). Ancak iddialar kısmında FR18'in bir form olduğu ima edilerek yanlış bilgi verilmiş olabilir. Fakat ana cevap (Form 7) doğrudur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz okulunda başka üniversiteden ders alabilmek için Makine Mühendisliği bölümünde Form 7 Yaz Okulunda Diğer Üniversitelerden Ders Alma Formu doldurularak bölüme teslim edilmelidir [Kaynak 4]. Ayrıca belgeler arasında FR18 - Yaz Okulunda Başka Okuldan Ders Alma Dilekçesi de bulunmaktadır [Kaynak 3].\n\nDayanak: [Kaynak 4] Makine Mühendisliği - Yaz Okulu; [Kaynak 2] Makine Mühendisliği - Form 7 Yaz Okulunda Diğer Üniversitelerden Ders Alma Formu; [Kaynak 3] FR18 - Yaz Okulunda Başka Okuldan Ders Alma Dilekçesi"
+    },
+    {
+      "id": "mk11",
+      "question": "Tek-çift ders sınavına hangi formla başvururum?",
+      "cevap_ozeti": "532c3a46dc9545b9",
+      "iddialar": [
+        {
+          "iddia": "Tek-çift ders sınavına Form 6 ile başvurulur.",
+          "kaynak": 11,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri (Formlar Listesi başlığına göre).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Form 6'nın adı 'Tek-çift Ders Sınav Başvuru Formu'dur.",
+          "kaynak": 11,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Form 6 (Tek-çift Ders Sınav Başvuru Formu)",
+      "neden": "Cevap, sorulan form numarasını ve adını Kanıt 11'deki resmi form listesine dayandırarak doğru vermiştir. Beklenen cevap olan 'Form 6' ifadesi cevabın merkezindedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nTek-çift ders sınavına Form 6 (Tek-çift Ders Sınav Başvuru Formu) ile başvurabilirsiniz [Kaynak 6] [Kaynak 11].\n\nDayanak: [Kaynak 6] Makine Mühendisliği - Mezuniyet Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026); [Kaynak 11] Makine Mühendisliği - Formlar Listesi"
+    },
+    {
+      "id": "mk12",
+      "question": "Mezuniyet için hangi dilekçe gerekiyor?",
+      "cevap_ozeti": "270a978cf8a242d1",
+      "iddialar": [
+        {
+          "iddia": "Mezuniyet için Form 8 Mezuniyet Dilekçesi gerekmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Dilekçe doldurulup danışman onayı alınarak transkript eklenip bölüm başkanlığına verilir.",
+          "kaynak": 2,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu form Form 8 Mezuniyet dilekçesi olarak adlandırılır.",
+          "kaynak": 7,
+          "kimin_icin": "Makine Mühendisliği öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Form 8 Mezuniyet Dilekçesi'ni doldurur, danışmanınıza onaylatır, transkriptinizi ekler ve bölüm başkanlığına verirsiniz",
+      "neden": "Cevap, beklenen tüm öğeleri (Form 8 ve mezuniyet dilekçesi) içeriyor ve kanıtlarla tam olarak uyumlu. Makine Mühendisliği öğrencisi için gerekli olan tek resmi belge bu olduğundan önemli bir eksiklik yoktur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMezuniyet için Form 8 Mezuniyet Dilekçesi gerekmektedir [Kaynak 2]. Bu dilekçeyi doldurup danışmanınıza onaylatarak, transkriptinizi ekler ve bölüm başkanlığına verirsiniz [Kaynak 2]. Ayrıca bu form Form 8 Mezuniyet dilekçesi olarak da geçmektedir [Kaynak 7].\n\nDayanak: [Kaynak 2] Makine Mühendisliği - Mezuniyet Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026); [Kaynak 7] Makine Mühendisliği - Formlar Listesi"
+    },
+    {
+      "id": "mk13",
+      "question": "Hangi bölümler Makine'de çift anadal yapabilir?",
+      "cevap_ozeti": "5f281ae396a738b5",
+      "iddialar": [
+        {
+          "iddia": "Endüstri Mühendisliği, Biyomedikal Mühendisliği ve Mekatronik Mühendisliği programlarında eğitim gören öğrenciler Makine Mühendisliği bölümünde çift anadal programına katılabilmektedir.",
+          "kaynak": 4,
+          "kimin_icin": "Endüstri, Biyomedikal ve Mekatronik Mühendisliği öğrencileri için Makine'de ÇA yapacaklar.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Makine Mühendisliği bölümüne başvuru yapabilecek gönderen bölümler Biyomedikal Mühendisliği, Mekatronik Mühendisliği ve Endüstri Mühendisliği'dir.",
+          "kaynak": 5,
+          "kimin_icin": "Makine Mühendisliği'ne çift anadal başvurusu yapabilecek bölümler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Endüstri Mühendisliği, Biyomedikal Mühendisliği ve Mekatronik Mühendisliği programlarında eğitim gören Üniversite öğrencilerimiz bölümümüzde çift adanal programına katılabilmektedir.",
+      "neden": "Cevap, beklenen tüm bölümleri (Endüstri, Biyomedikal, Mekatronik) doğru bir şekilde listelemiş ve kanıtlarla desteklemiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEndüstri Mühendisliği, Biyomedikal Mühendisliği ve Mekatronik Mühendisliği programlarında eğitim gören öğrenciler Makine Mühendisliği bölümünde çift anadal programına katılabilmektedir [Kaynak 4]. Çift Anadal Programları tablosuna göre ise Makine Mühendisliği bölümüne başvuru yapabilecek gönderen bölümler Biyomedikal Mühendisliği, Mekatronik Mühendisliği ve Endüstri Mühendisliği'dir [Kaynak 5].\n\nDayanak: [Kaynak 4] Makine Mühendisliği - Çift Anadal Programları; [Kaynak 5] CAP ve Yandal"
+    },
+    {
+      "id": "mk14",
+      "question": "Bitirme tezinde sunum zorunlu mu?",
+      "cevap_ozeti": "57b07ca34f6cd585",
+      "iddialar": [
+        {
+          "iddia": "Bitirme tezi dersini alan tüm öğrencilerin tez sunumu yapması zorunludur.",
+          "kaynak": 1,
+          "kimin_icin": "2025-2026 Bahar dönemi bitirme tezi dersi kapsamında olan öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2025-2026 bahar döneminde dersi alan bütün öğrencilerin tez hazırlaması ve sunması zorunludur.",
+          "kaynak": 2,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri (genel mezuniyet şartları bağlamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Tüm bitirme tezi dersi alan öğrencilerin bitirme tezi hazırlamaları ve sunmaları zorunludur.",
+          "kaynak": 4,
+          "kimin_icin": "Bitirme tezi dersi alan tüm öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bitirme tezi dersini alan tüm öğrencilerimizin sunum yapması zorunludur.",
+      "neden": "Cevap, bitirme tezi dersi alan öğrenciler için sunumun zorunlu olduğunu açıkça belirtmektedir ve bu bilgi Kanıt 1, 2 ve 4'te doğrulanmaktadır. Beklenen cevap olan 'Evet, dersi alan herkes için' ifadesinin tüm unsurlarını kapsamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, bitirme tezi dersini alan tüm öğrencilerin tez sunumu yapması zorunludur [Kaynak 1]. 2025-2026 bahar döneminde dersi alan bütün öğrencilerin de tez hazırlaması ve sunması zorunluydu [Kaynak 2]. Tüm bitirme tezi dersi alan öğrencilerin bitirme tezi hazırlamaları ve sunmaları zorunludur [Kaynak 4].\n\nDayanak: [Kaynak 1] Makine Mühendisliği - 2025-2026 Bahar Bitirme Tezi Sunumları; [Kaynak 2] Makine Mühendisliği - Mezuniyet Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026); [Kaynak 4] Makine Mühendisliği - 2025-2026 Bahar Bitirme Tezi Kontrolleri"
+    },
+    {
+      "id": "mk15",
+      "question": "Bölümün eğitim dili nedir, hazırlık zorunlu mu?",
+      "cevap_ozeti": "b0e0ddf229d178c9",
+      "iddialar": [
+        {
+          "iddia": "Makine Mühendisliği bölümünün eğitim dili Türkçedir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi Makine Mühendisliği Bölümü lisans programı öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İngilizce hazırlık eğitimi isteğe bağlıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi Makine Mühendisliği Bölümü lisans programı öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Makine Mühendisliği Bölümü’nün eğitim dili Türkçedir. İngilizce hazırlık eğitimi isteğe bağlıdır.",
+      "neden": "Cevap, beklenen tüm öğeleri (Türkçe eğitim dili ve isteğe bağlı hazırlık) içermekte ve doğrudan ilgili bölüm sayfasındaki resmi bilgiye dayanmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMakine Mühendisliği bölümünün eğitim dili Türkçedir [Kaynak 2]. İngilizce hazırlık eğitimi isteğe bağlıdır [Kaynak 2].\n\nDayanak: [Kaynak 2] Makine Mühendisliği - Bölüm Hakkında, Eğitim Dili ve Hazırlık"
+    },
+    {
+      "id": "mk16",
+      "question": "Ders ekleme ve silme için nereye başvururum?",
+      "cevap_ozeti": "5610bf1b00833504",
+      "iddialar": [
+        {
+          "iddia": "Ders ekleme/silme için Bölüm sitesindeki Formlar sayfasından Ders Ekleme-Çıkarma (Form 9) Dilekçesi indirilir, doldurulur ve imzalanır.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İl dışında olan öğrenciler dilekçeyi danışmanına e-posta ile gönderir.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği bölümü öğrencileri (il dışı durumu)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İl içinde olan öğrenciler dilekçeyi danışmanına götürür.",
+          "kaynak": 1,
+          "kimin_icin": "Makine Mühendisliği bölümü öğrencileri (il içi durumu)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Dilekçenin son aşamada **bölüm sekreterliğine** ulaştırılması gerektiği belirtilmemiştir. Beklenen cevapda 'Bölüm sekreterliğine' vurgusu vardır; kaynakta akış şeması sonunda 'Dilekçe bölüm sekreterliğine ulaştırılır' ifadesi geçmektedir.",
+      "alinti": "Dilekçe bölüm sekreterliğine ulaştırılır",
+      "neden": "Cevap, başvuru sürecinin son adımı olan dilekçenin nihai olarak nereye teslim edileceğini (bölüm sekreterliği) içermemektedir. Beklenen cevapda bu detay kritik bir bileşendir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDers ekleme ve silme işlemleri için öğrenciler, bölüm sitesindeki Formlar sayfasından Ders Ekleme-Çıkarma (Form 9) Dilekçesini indirip doldurarak imzalar ve il dışında iseler danışmanına e-posta ile, il dışında değillerse danışmanına götürerek başvururlar [Kaynak 1].\n\nDayanak: [Kaynak 1] Makine Mühendisliği - Ders Ekleme-Silme Başvurusu İş Akış Şeması"
+    },
+    {
+      "id": "mk17",
+      "question": "Mezun olmak için en az kaç ortalama gerekir?",
+      "cevap_ozeti": "711af7fed264300d",
+      "iddialar": [
+        {
+          "iddia": "Mezun olmak için genel not ortalamanın (AGNO) en az 2.50 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans programındaki tüm öğrenciler (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 36).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mezun olmaya hak kazanmak için öğrencilerin; ... AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+      "neden": "Cevap, sorulan ortalama değerini resmi yönetmeliklere dayandırarak doğru ve eksiksiz bir şekilde vermiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nMezun olmaya hak kazanmak için genel not ortalamanızın (AGNO) en az 2.50 olması gerekir [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 2] Makine Mühendisliği - Mezuniyet Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026)"
+    },
+    {
+      "id": "mk18",
+      "question": "Staj raporumu BM399 dersi için ne zaman yüklerim?",
+      "cevap_ozeti": "53782b213ffdace8",
+      "iddialar": [
+        {
+          "iddia": "BM399 dersi staj raporunun, stajın bitimiyle başlayan eğitim-öğretim döneminin ilk gününden itibaren en geç 30 gün içinde SBS'ye yüklenmesi gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Yazın yapılan stajlar için raporlar yeni güz döneminin başlangıcından itibaren yaklaşık 30 gün sonrasına kadar yüklenebilmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "BM399 Bilgisayar Mühendisliği'nin dersi; Makine kuralı gibi yazılmamalı.",
+      "neden": "Cevap, soruyu soran Makine Mühendisliği öğrencisi yerine Bilgisayar Mühendisliği kurallarını (BM399 kodu ve ilgili kaynaklar) referans alarak yanıt vermiştir. Beklenen davranış, bu yanlış kabulün düzeltilmesidir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği Bilgisayar Mühendisliği Bölümü öğrencileri BM399 dersi staj raporunu, stajın bitimiyle başlayan eğitim-öğretim döneminin ilk gününden itibaren en geç 30 gün içinde SBS'ye yüklemelidir [Kaynak 2]. Yazın yapılan stajlar için raporlar yeni güz döneminin başlangıcından itibaren yaklaşık 30 gün sonrasına kadar yüklenebilmektedir [Kaynak 1].\n\nDayanak: [Kaynak 2] Bilgisayar Mühendisliği - Staj; [Kaynak 1] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "mk19",
+      "question": "Isı Transferi dersi kaç AKTS?",
+      "cevap_ozeti": "34fddbeca414c158",
+      "iddialar": [
+        {
+          "iddia": "2023-2024 ve öncesi müfredatta Isı Transferi (MM304) dersi 5 AKTS'dir.",
+          "kaynak": 4,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri (2023-2024 ve öncesi müfredat).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2024-2025 ve sonrası güncel müfredatta Isı Transferi (MM314) dersi 4 AKTS'dir.",
+          "kaynak": 4,
+          "kimin_icin": "Makine Mühendisliği lisans öğrencileri (2024-2025 ve sonrası müfredat).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "MM314 ISI TRANSFERİ (Zorunlu mu: Evet, Ortalama: Evet, T+U Saat: 3 + 0, U.Kredi: 3, AKTS: 4; Ders kodu ve AKTS değeri değiştirilmiştir.)",
+      "neden": "Cevap, beklenen tüm bilgileri (AKTS değeri ve ders kodu) doğru bir şekilde vermiş ve kanıtlarla tam olarak örtüşmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMakine Mühendisliği bölümünde 2023-2024 ve öncesi müfredatta Isı Transferi (MM304) dersi 5 AKTS, 2024-2025 ve sonrası güncel müfredatta ise Isı Transferi (MM314) dersi 4 AKTS olarak belirlenmiştir [Kaynak 4].\n\nDayanak: [Kaynak 4] Makine Mühendisliği - Lisans Ders Planı"
+    },
+    {
+      "id": "mk20",
+      "question": "Mukavemet I final sınavı ne zaman?",
+      "cevap_ozeti": "809b4c973088297a",
+      "iddialar": [
+        {
+          "iddia": "Mukavemet I dersinin final sınavı 5 Ocak Salı günü 12:30-14:30 saatleri arasında yapılacaktır.",
+          "kaynak": 6,
+          "kimin_icin": "2026-2027 Güz Dönemi Makine Mühendisliği öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ders programında Perşembe günleri 14:40-17:00 saatleri arasında A Şubesi için Yakup Alpay, B Şubesi için Tolgahan CİVEK gözetiminde ders işlenmektedir.",
+          "kaynak": 7,
+          "kimin_icin": "2. Sınıf Makine Mühendisliği öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "5 OCAK SALI | 12:30-14:00 | 2.SINIF | MM 207 Mukavemet I",
+      "neden": "Cevap, hem sınav tarihini hem de ders programındaki saat ve hoca bilgilerini doğru şekilde kaynaklardan alarak vermiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\n2026-2027 güz dönemi final sınav programına göre, Mukavemet I dersinin final sınavı 5 Ocak Salı günü 12:30-14:30 saatleri arasında [Kaynak 6] yapılacaktır. Ayrıca ders programında Perşembe günleri 14:40-17:00 saatleri arasında A Şubesi için Yakup Alpay, B Şubesi için Tolgahan CİVEK gözetiminde işlenmektedir [Kaynak 7].\n\nDayanak: [Kaynak 7] Makine Mühendisliği - 2026-2027 Güz Ders Programı; [Kaynak 6] Makine Mühendisliği - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "mk21",
+      "question": "Sayısal Analiz kaç AKTS?",
+      "cevap_ozeti": "0156a1529ef798de",
+      "iddialar": [
+        {
+          "iddia": "Sayısal Analiz (MM232) dersi 3 AKTS'dir.",
+          "kaynak": 6,
+          "kimin_icin": "Biyomedikal Mühendisliği diploması alan ve Makine Mühendisliği'nde çift anadal yapan öğrenciler için.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "MM232 Sayısal Analiz (Türü: Z, T: 3, U: 0, K: 3, AKTS: 3)",
+      "neden": "Cevap, Biyomedikal Mühendisliği öğrencileri için geçerli olan müfredatı referans almıştır; ancak soran kişi Makine Mühendisliği öğrencisidir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMakine Mühendisliği 2024-2025 ve sonrası müfredatına göre Sayısal Analiz (MM232) dersi 3 AKTS'dir [Kaynak 2].\n\nDayanak: [Kaynak 2] Makine Mühendisliği - Lisans Ders Planı"
+    },
+    {
+      "id": "mk22",
+      "question": "Fazladan aldığım seçmeli dersi transkriptimden sildirmek istiyorum, ne yapmam lazım?",
+      "cevap_ozeti": "e35cc212cb0d30f4",
+      "iddialar": [
+        {
+          "iddia": "Fazladan alınan seçmeli dersin silinmesi için Form 5 Ders Sildirme Formu kullanılır.",
+          "kaynak": 4,
+          "kimin_icin": "Makine Mühendisliği öğrencileri (Mezuniyet Soru-Cevap başlığı altında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu işlem yalnız mezun olma aşamasında işleme alınır.",
+          "kaynak": 4,
+          "kimin_icin": "Makine Mühendisliği öğrencileri (Mezuniyet Soru-Cevap başlığı altında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Form bölüm sitesindeki Formlar sayfasından indirilip doldurulur ve imzalanır.",
+          "kaynak": 9,
+          "kimin_icin": "Makine Mühendisliği öğrencileri (İş Akış Şeması başlığı altında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İl dışı olmayan öğrenciler dilekçeyi danışmanına götürür.",
+          "kaynak": 9,
+          "kimin_icin": "Makine Mühendisliği öğrencileri (İş Akış Şeması başlığı altında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İl dışındaki öğrenciler dilekçeyi danışmanına e-posta ile gönderir.",
+          "kaynak": 9,
+          "kimin_icin": "Makine Mühendisliği öğrencileri (İş Akış Şeması başlığı altında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Danışman onayından sonra dilekçe bölüm sekreterliğine ulaştırılır.",
+          "kaynak": 9,
+          "kimin_icin": "Makine Mühendisliği öğrencileri (İş Akış Şeması başlığı altında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Fazladan aldığınız seçmeli dersin silinmesi ya da başka bir seçmelinin yerine sayılması için Form 5 Ders Sildirme Formu'nu... ikisi de danışman onayı ister.",
+      "neden": "Cevap, beklenen tüm öğeleri (Form 5, danışmana verme, mezun olma aşamasında işleme alınma) kanıtlara dayanarak doğru ve eksiksiz vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nFazladan aldığınız seçmeli dersin silinmesi için yalnız mezun olma aşamasında Form 5 Ders Sildirme Formu kullanılır [Kaynak 4]. Formu bölüm sitesindeki Formlar sayfasından indirip doldurarak imzalamalı, il dışında değilseniz danışmanınıza götürmeli, il dışındaysanız e-posta ile göndermelisiniz [Kaynak 9]. Danışman onayından sonra dilekçe bölüm sekreterliğine ulaştırılır ve olumlu sonuçlanması durumunda transkriptinizde gerekli güncelleme yapılır [Kaynak 9].\n\nDayanak: [Kaynak 4] Makine Mühendisliği - Mezuniyet Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026); [Kaynak 9] Makine Mühendisliği - Ders Kaldırma Başvurusu İş Akış Şeması"
+    },
+    {
+      "id": "mk23",
+      "question": "Staj defterimde düzeltme istediler, ne kadar sürem var?",
+      "cevap_ozeti": "058864785c82cff6",
+      "iddialar": [
+        {
+          "iddia": "Staj defterinde düzeltme istenirse, staj komisyonunun vereceği süre içinde defter teslim edilmelidir.",
+          "kaynak": 2,
+          "kimin_icin": "Makine Mühendisliği bölümü öğrencileri (Staj Uygulama Esasları Madde 11.3)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Düzeltme süresi en çok 1 aydır.",
+          "kaynak": 3,
+          "kimin_icin": "Mühendislik Fakültesi öğrencileri (Staj Yönergesi Madde 11.3)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Belirtilen sürede düzeltme teslim edilmezse staj reddedilmiş sayılır.",
+          "kaynak": 3,
+          "kimin_icin": "Mühendislik Fakültesi öğrencileri (Staj Yönergesi Madde 11.3)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Düzeltme yapması istenen öğrenci, en çok 1 (bir) ay içinde istenen düzeltmeyi yapmakla yükümlüdür.",
+      "neden": "Cevap, sorulan süreyi hem bölümün kendi esaslarında hem de fakülte yönergesinde geçen 'en çok 1 ay' kuralına dayandırarak beklenen tüm öğeleri içermektedir ve öğrencinin durumuna uygundur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj defterinizde düzeltme istenmesi durumunda, staj komisyonunun vereceği süre içinde defterinizi teslim etmeniz gerekmektedir [Kaynak 2]. Bununla birlikte, bu süre en çok 1 aydır ve belirtilen sürede teslim edilmemesi durumunda stajınız reddedilir [Kaynak 1] [Kaynak 3].\n\nDayanak: [Kaynak 2] Makine Mühendisliği - Staj Uygulama Esasları; [Kaynak 1] Makine Mühendisliği - Staj Soru-Cevap (resmî belgelerden derlenmiştir, 27.12.2026); [Kaynak 3] D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi"
+    },
+    {
+      "id": "mk24",
+      "question": "BM309 hangi gün, saat kaçta?",
+      "cevap_ozeti": "2df36647ac031451",
+      "iddialar": [
+        {
+          "iddia": "BM309 Veritabanı Yönetim Sistemleri dersi normal öğretimde Pazartesi günleri 09:20-12:30 saatleri arasında yapılmaktadır.",
+          "kaynak": 5,
+          "kimin_icin": "Bilgisayar Mühendisliği İngilizce programı öğrencileri için (Kaynak 5 başlığı 'Bilgisayar Mühendisliği İngilizce' olarak geçmektedir ve ders kodu CE309'dur. Türkçe müfredatta BM309 vardır ancak verilen saatler İngilizce müfredata aittir).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "BM309 Veritabanı Yönetim Sistemleri dersi ikinci öğretimde Pazartesi günleri 17:00-20:10 saatleri arasında yapılmaktadır.",
+          "kaynak": 5,
+          "kimin_icin": "Bilgisayar Mühendisliği İngilizce programı öğrencileri için (Kaynak 5'te Pazartesi günü 17:00-18:30 arası TDB121 Türk Dili I dersidir. BM309/BM440 gibi veritabanı dersleri Perşembe veya Cuma günlerinde listelenmiştir).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "CE309 Teori · NÖ Database Management Systems Doç. Dr. Faїh KAYAALP 1K2 · 09:20–12:30",
+      "neden": "Cevap, Bilgisayar Mühendisliği İngilizce programının ders programını (Kaynak 5) referans alarak BM309 dersi için yanlış gün ve saatler vermiştir. BM309 Türkçe müfredatta Perşembe günleri yer almaktadır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBilgisayar Mühendisliği bölümünün BM309 Veritabanı Yönetim Sistemleri dersi normal öğretimde Pazartesi günleri 09:20-12:30 saatleri arasında, ikinci öğretimde ise Pazartesi günleri 17:00-20:10 saatleri arasında yapılmaktadır [Kaynak 2].\n\nDayanak: [Kaynak 2] Mühendislik Fakültesi Bilgisayar Mühendisliği Ders Programı"
+    },
+    {
+      "id": "mk25",
+      "question": "Bitirme tezini hangi yazı tipiyle, kaç puntoyla yazacağım?",
+      "cevap_ozeti": "aebf256ca071c909",
+      "iddialar": [
+        {
+          "iddia": "Metin yazımları Times New Roman ve 12 punto olacak şekilde yazılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi Makine Mühendisliği’nde lisans bitirme tezi hazırlayacak öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Metin yazımları Times New Roman ve 12 punto olacak şekilde yazılacaktır.",
+      "neden": "Cevap, beklenen tüm öğeleri (Times New Roman, 12 punto) içermekte ve ilgili kılavuzda belirtilen Makine Mühendisliği lisans tezi standartlarına tam olarak uymaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMetin yazımlarının Times New Roman ve 12 punto olacak şekilde yazılması gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Makine Mühendisliği - Bitirme Tezi ve Projesi Yazım Kılavuzu"
+    }
+  ]
+}

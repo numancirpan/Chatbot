@@ -1,0 +1,16 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 30,
+    "hatasiz": 24,
+    "tam_dogru": 17,
+    "eksik": 6,
+    "yanlis": 6,
+    "bulunamadi": 1,
+    "supheli": 7,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 13,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  }
+}

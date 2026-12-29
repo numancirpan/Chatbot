@@ -1,0 +1,65 @@
+{
+  "kosu": 31,
+  "klasor": "2026-12-29_1935_kosu-31",
+  "dal": "olcum/2026-12-29-b4",
+  "commit": "ac13a8495d0779edab4c2c69ea9f8237b5caf487",
+  "kosu_id": "52557187187",
+  "model": "gemini-3.5-flash-lite",
+  "setler": "toplu",
+  "limit": "0",
+  "cevap_isi": "success",
+  "hakem": "qwen3.6:35b-a3b",
+  "istemler": [
+    "eski",
+    "siki"
+  ],
+  "siki_istem": "siki-1",
+  "sure_dakika": 178,
+  "ozet": [
+    "answer, eski istem: 87/94",
+    "answer, siki istem: hatasiz 89/94, tam dogru 55, eksik 32, supheli 10",
+    "heldout, eski istem: 29/30",
+    "heldout, siki istem: hatasiz 24/30, tam dogru 17, eksik 6, supheli 7",
+    "pilot_makine, eski istem: 25/25",
+    "pilot_makine, siki istem: hatasiz 22/25, tam dogru 18, eksik 4, supheli 5",
+    "pilot_makine, 27 Aralik okumasiyla: bilinen 0 yanlisin 0'ini yakaladi, 1 dogrunun 0'ine yanlis dedi; supheli listesinde yanlislarin 0'i, dogrularin 0'i var"
+  ],
+  "kiyas": [
+    {
+      "set": "pilot_makine",
+      "ortak_cevap": 1,
+      "ayni_karar": 1,
+      "bilinen_yanlis": 0,
+      "bilinen_yanlisi_yakaladi": 0,
+      "bilinen_dogru": 1,
+      "dogruya_yanlis_dedi": 0,
+      "bilinen_yanlisi_isaretledi": 0,
+      "dogruyu_isaretledi": 0,
+      "kacirdiklari": [],
+      "bosuna_yanlis_dedikleri": [],
+      "eski_hakem_yakaladi": 0,
+      "eski_hakem_dogruya_yanlis_dedi": 0
+    }
+  ],
+  "kontrol_edilecek": {
+    "answer": [
+      "burs_006",
+      "cap_yandal_002",
+      "not_sistemi_ortalama_004",
+      "ogrenci_belgesi_transkript_002",
+      "ogrenci_belgesi_transkript_006",
+      "sinavlar_003",
+      "sinavlar_006",
+      "yatay_gecis_001",
+      "yatay_gecis_003",
+      "yaz_okulu_001"
+    ],
+    "pilot_makine": [
+      "mk01",
+      "mk10",
+      "mk18",
+      "mk21",
+      "mk24"
+    ]
+  }
+}
