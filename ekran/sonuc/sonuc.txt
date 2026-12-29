@@ -1,18 +1,24 @@
 GECTI  mobil-acik: ana ekran yana taşmıyor 
 GECTI  masaustu-acik: ana ekran yana taşmıyor 
 GECTI  masaustu-koyu: ana ekran yana taşmıyor 
+GECTI  mobil-acik: ana ekran tam sığıyor, manzaranın altında boşluk yok 
+KALDI  masaustu-acik: ana ekran tam sığıyor, manzaranın altında boşluk yok 
+KALDI  masaustu-koyu: ana ekran tam sığıyor, manzaranın altında boşluk yok 
 GECTI  mobil-acik: sohbet yana taşmıyor 
 GECTI  masaustu-koyu: sohbet yana taşmıyor 
 GECTI  masaustu-acik: sohbet yana taşmıyor 
-GECTI  masaustu-acik: hatada tekrar dene var 
-GECTI  masaustu-acik: konsol temiz ["error Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
 GECTI  masaustu-koyu: hatada tekrar dene var 
 GECTI  masaustu-koyu: konsol temiz ["error Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
+GECTI  masaustu-acik: hatada tekrar dene var 
+GECTI  masaustu-acik: konsol temiz ["error Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
 GECTI  mobil-acik: hatada tekrar dene var 
 GECTI  mobil-acik: konsol temiz ["error Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
-GECTI  masaustu-en: ana ekran yana taşmıyor 
 GECTI  mobil-koyu: ana ekran yana taşmıyor 
+GECTI  masaustu-en: ana ekran yana taşmıyor 
+GECTI  mobil-koyu: ana ekran tam sığıyor, manzaranın altında boşluk yok 
+KALDI  masaustu-en: ana ekran tam sığıyor, manzaranın altında boşluk yok 
 GECTI  mobil-en: ana ekran yana taşmıyor 
+GECTI  mobil-en: ana ekran tam sığıyor, manzaranın altında boşluk yok 
 GECTI  masaustu-en: sohbet yana taşmıyor 
 GECTI  mobil-koyu: sohbet yana taşmıyor 
 GECTI  mobil-en: sohbet yana taşmıyor 
@@ -51,12 +57,13 @@ GECTI  hareketi azalt: sohbet hemen geldi
 GECTI  hareketi azalt: animasyon yok, pencereler yanık {"n":0,"lit":true}
 GECTI  geçişin 250. ms'sinde durdurma çalışıyor 
 GECTI  eski kayıtlar tarih gruplarında Dün,Son 7 gün,Daha eski
+GECTI  kısa ekran: manzaranın altında boşluk yok 
 GECTI  eski sohbet açılıyor 
 GECTI  sohbetten sohbete geçiş 
 GECTI  silince liste kısalıyor 
 GECTI  geri alınca sohbet yeniden açık 
 GECTI  kısa ekran: taşma yok 
-GECTI  ilk açılışta sohbet kodu beklenmiyor, sonra arkadan iniyor index-Beq0wfHr.js
+GECTI  ilk açılışta sohbet kodu beklenmiyor, sonra arkadan iniyor index-BiqxWSeN.js
 GECTI  sekme ikonu 
 GECTI  yönetim sayfası açılıyor 
 GECTI  sohbet kodu inmezse açıklama ve yenile düğmesi 
@@ -64,4 +71,4 @@ GECTI  8 sn sonra geri al kapanıyor
 GECTI  gizli panel hatırlanıyor 
 GECTI  örnek sorular bölüme göre 
 GECTI  geçmiş: konsol temiz []
-HEPSI GECTI
+3 KALDI
