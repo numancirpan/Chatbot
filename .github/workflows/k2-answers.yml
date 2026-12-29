@@ -99,7 +99,7 @@ jobs:
         id: kota
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          GUNLUK_SINIR: "2"
+          GUNLUK_SINIR: "3"
         run: python3 tests/olcum_kota.py
 
   answers:
@@ -250,8 +250,9 @@ jobs:
           CHATBOT_VECTOR_BACKEND: light
           CHATBOT_LLM_TIMEOUT: "120"
           CHATBOT_ANSWER_CHUNKS: ${{ env.PARCA }}
-          CHATBOT_WHOLE_DOCUMENTS: ${{ env.BUTUN_BELGE }}
-          CHATBOT_LLM_RPM: ${{ env.BUTUN_BELGE == '1' && '9' || '12' }}
+          # Pilotlar canli ayarla sorulur: butun belge okuma kapali.
+          CHATBOT_WHOLE_DOCUMENTS: "0"
+          CHATBOT_LLM_RPM: "12"
           CHATBOT_EVAL_PACE_SECONDS: "7"
         run: |
           for BOLUM in endustri eem mekatronik insaat biyomedikal cevre; do
@@ -275,7 +276,7 @@ jobs:
               print(f"\n### {name} cevaplari ({data['bot_model']})\n")
               setup = data.get("search_setup", {})
               print(f"- Arama yolu: {setup.get('vector_backend', '?')}, reranker {'acik' if setup.get('reranker') else 'kapali'}, bolum: {data.get('program_scope') or 'secilmemis'}")
-              print(f"- Modele giden parca: {os.environ.get('PARCA', '?')}, butun belge: {'acik' if os.environ.get('BUTUN_BELGE') == '1' else 'kapali'}")
+              print(f"- Modele giden parca: {os.environ.get('PARCA', '?')}, butun belge: {'acik' if os.environ.get('BUTUN_BELGE') == '1' and data['report_name'] not in ('pilot_endustri','pilot_eem','pilot_mekatronik','pilot_insaat','pilot_biyomedikal','pilot_cevre') else 'kapali'}")
               chars = sorted(r["evidence_chars"] for r in rows if "evidence_chars" in r)
               sent = sum(r.get("llm_requests", 0) for r in rows)
               if sent:
@@ -290,13 +291,23 @@ jobs:
           print("\nHakem bu iste calismaz. Cevaplar olcum-sonuclari dalina da yazilir; puanlama docs/hakem-yonergesi.md ile yapilir.")
           PY
 
+      # Bolum pilotlari beklenen cevapla elle karsilastirilir; baska adla saklanir ki hakem penceresi onlara vakit harcamasin.
+      - name: Bolum pilotlarini hakemden ayir
+        if: ${{ !cancelled() && steps.key.outputs.skip != 'true' && env.PILOTLAR_EKLE == '1' }}
+        run: |
+          for BOLUM in endustri eem mekatronik insaat biyomedikal cevre; do
+            if [ -f "k2-out/pilot_${BOLUM}_answers.json" ]; then mv "k2-out/pilot_${BOLUM}_answers.json" "k2-out/pilot_${BOLUM}_elle.json"; fi
+          done
+
       # Toplu kosuda kota ikinci sette biterse ilk setin cevaplari kaybolmasin diye hata olsa da saklanir.
       - name: Cevaplari sakla
         if: ${{ !cancelled() && steps.key.outputs.skip != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: k2-cevaplar
-          path: k2-out/*_answers.json
+          path: |
+            k2-out/*_answers.json
+            k2-out/*_elle.json
           if-no-files-found: ignore
           retention-days: 30
 
@@ -338,7 +349,7 @@ jobs:
           fi
           KLASOR="$(TZ=Europe/Istanbul date +%Y-%m-%d_%H%M)_kosu-$GITHUB_RUN_NUMBER"
           mkdir -p "sonuc/$KLASOR"
-          cp cevaplar/*_answers.json "sonuc/$KLASOR/"
+          cp cevaplar/*.json "sonuc/$KLASOR/"
           jq -n --arg dal "$DAL" --arg commit "$GITHUB_SHA" --arg kosu "$GITHUB_RUN_ID" --arg model "$MODEL" \
             --arg setler "$CASES" --arg limit "$LIMIT" --arg sonuc "$CEVAP_SONUCU" \
             '{dal: $dal, commit: $commit, kosu_id: $kosu, model: $model, setler: $setler, limit: $limit, cevap_isi: $sonuc}' > "sonuc/$KLASOR/bilgi.json"
