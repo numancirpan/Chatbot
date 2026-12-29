@@ -4,7 +4,7 @@ on:
   push:
     branches: ["arayuz/kaynak-geri-bildirim-cj8fsp"]
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: ekran-${{ github.ref }}
   cancel-in-progress: true
@@ -38,5 +38,17 @@ jobs:
           for i in $(seq 60); do curl -sf localhost:8000/health >/dev/null && break; sleep 2; done
           node ekran/gez.mjs "$PWD/sonuc"
       - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: "ekran-${{ matrix.surum }}", path: sonuc/ }
+        run: |
+          pip install -q pillow
+          git config user.name "Numan Çırpan"
+          git config user.email "196259149+numancirpan@users.noreply.github.com"
+          git fetch -q origin "$GITHUB_REF_NAME" && git worktree add -q --detach /tmp/dal FETCH_HEAD
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          out = Path("/tmp/dal/ekran/sonuc/${{ matrix.surum }}"); out.mkdir(parents=True, exist_ok=True)
+          for f in Path("sonuc").glob("*.png"):
+              Image.open(f).convert("RGB").quantize(128, dither=0).save(out / f.name, optimize=True)
+          PY
+          cd /tmp/dal && git add -f ekran/sonuc && git commit -qm "Ekran görüntüleri"
+          for i in 1 2 3; do git push -q origin "HEAD:$GITHUB_REF_NAME" && break; git pull -q --rebase origin "$GITHUB_REF_NAME"; done
