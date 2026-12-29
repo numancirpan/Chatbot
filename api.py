@@ -1,13 +1,13 @@
 from __future__ import annotations
 
+import asyncio
 import json
-import queue
 import time
 from collections import OrderedDict
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from datetime import datetime
 from threading import Lock, Thread
-from typing import Any, AsyncIterator, Callable, Dict, Iterator, List, Literal
+from typing import Any, AsyncIterator, Callable, Dict, List, Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -58,11 +58,14 @@ app.add_middleware(
 # Agir kaynaklar (chunk'lar, BM25, ChromaDB, modeller) tek bir motorda durur.
 # Her sohbet oturumu bu motordan new_session() ile turetilir ve yalnizca kendi
 # gecmisini tasir; boylece her yeni sekme modelleri yeniden yuklemez.
+#
+# Ayni anda gelen sorular: arama butun sohbetlerde sirayla (RAGChatbot.search_lock), dil modelini beklemek
+# birlikte yurur. Bir sohbetin kendi mesajlari ise sirayla islenir (bot.turn_lock), cunku ikincisi birincinin
+# cevabini gecmiste gorur ve ikisi de ayni oturumun alanlarina yazar.
 MAX_SESSIONS = 200
 DEFAULT_SESSION_ID = "_default"
 
 _engine_lock = Lock()
-_chat_lock = Lock()  # modeller es zamanli cagrilara karsi korunur: ayni anda tek soru
 _engine: RAGChatbot | None = None
 _sessions: "OrderedDict[str, RAGChatbot]" = OrderedDict()
 _feedback_store: FeedbackStore | None = None
@@ -206,12 +209,16 @@ def get_session(session_id: str | None = None, program_scope: str | None = None)
                 _sessions.popitem(last=False)
         else:
             _sessions.move_to_end(key)
-            if program_scope is not None:
-                scope = program_scope.strip()
-                bot.program_scope = scope
-                if not bot.conversation_state.get("program_scope"):
-                    bot.conversation_state["program_scope"] = scope
         return bot
+
+
+def _select_program(bot: RAGChatbot, program_scope: str | None) -> None:
+    """Arayuzde secili bolum. Oturumun sirasi (turn_lock) alinmisken cagrilir: yazilmakta olan cevabin bolumu degismesin."""
+    if program_scope is None:
+        return
+    bot.program_scope = program_scope.strip()
+    if not bot.conversation_state.get("program_scope"):
+        bot.conversation_state["program_scope"] = bot.program_scope
 
 
 @app.get("/health")
@@ -241,22 +248,32 @@ def _ask(bot: RAGChatbot, payload: ChatRequest, on_event: Callable[[str, Any], N
     """Soruyu sorar, cevabiyla birlikte kaydeder; /chat ve /chat/stream ayni yoldan gecer.
 
     Kota ve kesinti metinleri de cevap olarak yazilir. Istisnada ogrenciye cevap gitmedigi icin alan bostur.
-    Sure, ogrencinin bekledigi suredir: siradaki sorunun bitmesini beklemek de icindedir.
+    Sureler ogrencinin bekledigi suredir: aramada ve dakikalik model sinirinda sira beklemek de icindedir.
     """
     started = time.monotonic()
-    status, answer, sources = ERROR, "", []
+    elapsed_ms = lambda: round((time.monotonic() - started) * 1000)
+    status, answer, sources, first_token_ms = ERROR, "", [], None
+
+    def notify(kind: str, data: Any) -> None:
+        nonlocal first_token_ms
+        if kind == "token" and first_token_ms is None:
+            first_token_ms = elapsed_ms()
+        on_event(kind, data)
+
     # Kendine zarar vermekten soz eden mesaj hassas saglik bilgisidir; soru kaydina hic yazilmaz.
     log = not payload.deneme and not is_crisis(payload.query)
-    try:
-        with _chat_lock:
-            result = bot.chat(payload.query, on_event=on_event, language=payload.language)
+    with bot.turn_lock:
+        _select_program(bot, payload.program_scope)
+        try:
+            result = bot.chat(payload.query, on_event=notify if on_event else None, language=payload.language)
             if log:
                 answer = str(result.get("cevap") or "")
                 status, sources = _outcome(bot, result)
-        return result
-    finally:
-        if log:
-            _log_question(bot, payload, status, answer, sources, time.monotonic() - started)
+            return result
+        finally:
+            # Sira birakilmadan yazilir: kayit bot.program_scope ve dili okur, sonraki soru onlari degistirebilir.
+            if log:
+                _log_question(bot, payload, status, answer, sources, elapsed_ms(), first_token_ms)
 
 
 def _outcome(bot: RAGChatbot, result: Dict[str, Any]) -> tuple[str, List[str]]:
@@ -269,7 +286,13 @@ def _outcome(bot: RAGChatbot, result: Dict[str, Any]) -> tuple[str, List[str]]:
 
 
 def _log_question(
-    bot: RAGChatbot, payload: ChatRequest, status: str, answer: str, sources: List[str], seconds: float
+    bot: RAGChatbot,
+    payload: ChatRequest,
+    status: str,
+    answer: str,
+    sources: List[str],
+    duration_ms: int,
+    first_token_ms: int | None,
 ) -> None:
     """Kayit hatasi sohbeti bozmaz. Uyariya soru ve cevap yazilmaz; sunucu gunlugu maskelenmez."""
     try:
@@ -280,7 +303,8 @@ def _log_question(
             conversation=conversation_key(payload.session_id),
             program=bot.program_scope or "",
             language=payload.language or bot.answer_language,
-            duration_ms=round(seconds * 1000),
+            duration_ms=duration_ms,
+            first_token_ms=first_token_ms,
             sources=sources,
         )
     except Exception as exc:
@@ -301,7 +325,7 @@ def chat(payload: ChatRequest) -> ChatResponse:
 @app.post("/reset-memory")
 def reset_memory(payload: ResetMemoryRequest | None = None) -> Dict[str, str]:
     bot = get_session(payload.session_id if payload else None)
-    with _chat_lock:
+    with bot.turn_lock:
         bot.clear_memory()
     return {"status": "ok"}
 
@@ -458,7 +482,7 @@ def admin_questions(
 
 @app.get("/admin/questions.csv", dependencies=[Depends(require_admin)])
 def admin_questions_csv(filters: Dict[str, Any] = Depends(question_filters)) -> StreamingResponse:
-    columns = ["id", "created_at", "status", "review", "reason", "conversation", "query", "answer", "admin_note", "program", "language", "duration_ms", "sources"]
+    columns = ["id", "created_at", "status", "review", "reason", "conversation", "query", "answer", "admin_note", "program", "language", "first_token_ms", "duration_ms", "sources"]
     return _csv(get_question_log(), filters, columns)
 
 
@@ -552,21 +576,28 @@ def chat_stream(payload: ChatRequest) -> StreamingResponse:
     done (son cevap; /chat ile ayni bicim) ve hata olursa error.
     """
     bot = get_session(payload.session_id, payload.program_scope)
-    events: "queue.Queue[tuple[str, Any] | None]" = queue.Queue()
 
-    def work() -> None:
-        try:
-            result = _ask(bot, payload, on_event=lambda kind, data: events.put((kind, data)))
-            events.put(("done", ChatResponse(**result).model_dump()))
-        except Exception as exc:  # akis basladiktan sonra HTTP kodu degistirilemez; hata olay olarak gider
-            events.put(("error", {"detail": str(exc)}))
-        finally:
-            events.put(None)
+    async def stream() -> AsyncIterator[str]:
+        # Bekleme olay dongusundedir: her acik akis FastAPI'nin 40 is parcacigindan birini tutsaydi, 40 kisi
+        # cevap beklerken giris ve saglik kontrolu de siraya girerdi.
+        loop = asyncio.get_running_loop()
+        events: "asyncio.Queue[tuple[str, Any] | None]" = asyncio.Queue()
 
-    Thread(target=work, daemon=True).start()
+        def publish(item: "tuple[str, Any] | None") -> None:
+            with suppress(RuntimeError):  # sunucu kapaniyor, dongu artik yok
+                loop.call_soon_threadsafe(events.put_nowait, item)
 
-    def stream() -> Iterator[str]:
-        while (item := events.get()) is not None:
+        def work() -> None:
+            try:
+                result = _ask(bot, payload, on_event=lambda kind, data: publish((kind, data)))
+                publish(("done", ChatResponse(**result).model_dump()))
+            except Exception as exc:  # akis basladiktan sonra HTTP kodu degistirilemez; hata olay olarak gider
+                publish(("error", {"detail": str(exc)}))
+            finally:
+                publish(None)
+
+        Thread(target=work, daemon=True).start()
+        while (item := await events.get()) is not None:
             yield _sse(*item)
 
     return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})

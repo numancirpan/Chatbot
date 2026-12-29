@@ -4,6 +4,7 @@ import os
 import re
 import sqlite3
 from collections import Counter
+from threading import Lock
 from typing import Any, Callable, Dict, Iterable, List, Optional
 
 from langchain_core.chat_history import InMemoryChatMessageHistory
@@ -267,6 +268,10 @@ def unique_chunks(chunks: Iterable[Dict], limit: int) -> List[Dict]:
 
 
 class RAGChatbot:
+    # Arama butun sohbetlerde ayni anda bir kez calisir: tek cekirdekli, 1 GB'lik sunucuda ust uste binen aramalar
+    # birbirini yavaslatir ve bellegi buyutur. Dil modeli cagrilari bu kilidin DISINDADIR; onlar bekleyerek gecer.
+    search_lock = Lock()
+
     def __init__(self, program_scope: str = DEFAULT_PROGRAM_SCOPE):
         self.program_scope = program_scope
         self.model_name = self._resolve_model_name()
@@ -312,6 +317,7 @@ class RAGChatbot:
         }
         self.last_answer_context: List[Dict] = []
         self.last_cited_indexes: List[int] = []
+        self.turn_lock = Lock()  # ayni sohbette iki soru ust uste islenmesin (api.py); her oturumun kendi kilidi var
         self.said_sentences: set = set()  # bu sohbette soylenen anlayis cumleleri; ayni cumle iki kez gelmez
 
         self._ollama_kontrol()
@@ -365,6 +371,7 @@ class RAGChatbot:
         session.last_answer_context = []
         session.last_cited_indexes = []
         session.said_sentences = set()
+        session.turn_lock = Lock()
         return session
 
     def _get_embedding_function(self):
@@ -1345,7 +1352,8 @@ KANITLAR:
             translate = settings.TRANSLATE_ENGLISH and needs_turkish_search(query, self.answer_language)
             if translate or settings.QUERY_REWRITE:
                 retrieval_query = self._build_search_query(self._rewrite_for_search(query))
-        results = self.hybrid_search(retrieval_query, k=max(7, settings.ANSWER_CHUNKS))
+        with self.search_lock:
+            results = self.hybrid_search(retrieval_query, k=max(7, settings.ANSWER_CHUNKS))
         # Takip sorusunda modele ogrencinin kendi cumlesi gider; onceki soru zaten sohbet gecmisinde. Birlestirilmis
         # metin ("yani önce alsam sorun olmaz Staj staj dersi alıp ...") modele onceki soruyu yeniden sorduruyordu.
         # Yalniz bolum adi yazilan cevapta ("Bilgisayar Mühendisliği") soru, birlestirilmis metindedir.
