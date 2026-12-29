@@ -1,0 +1,27 @@
+{
+  "kosu": 28,
+  "klasor": "2026-12-29_1242_kosu-28",
+  "dal": "olcum/2026-12-29-a",
+  "commit": "0444bb4d7baa3fd9ede38a0d9b165bbf2cb75701",
+  "kosu_id": "52488568114",
+  "model": "gemini-3.5-flash-lite",
+  "setler": "toplu",
+  "limit": "0",
+  "cevap_isi": "success",
+  "hakem": "qwen3.6:35b-a3b",
+  "istemler": [
+    "eski",
+    "siki"
+  ],
+  "siki_istem": "siki-1",
+  "sure_dakika": 132,
+  "ozet": [
+    "answer, eski istem: 89/94",
+    "answer, siki istem: hatasiz 92/94, tam dogru 61, eksik 30",
+    "heldout, eski istem: 28/30",
+    "heldout, siki istem: hatasiz 23/30, tam dogru 17, eksik 6",
+    "pilot_makine, eski istem: 24/25",
+    "pilot_makine, siki istem: hatasiz 22/25, tam dogru 20, eksik 2"
+  ],
+  "kiyas": []
+}
