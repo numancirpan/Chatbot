@@ -30,7 +30,7 @@ def engine():
         ("ce 209 zorunlu mu", BM),
         ("mm-314 kaç AKTS", MM),
         ("MAT101 kaç AKTS?", ""),  # ortak ders kodu bolum soylemez
-        ("BMM210 kaç kredi?", ""),  # Biyomedikal'in kodu BM sayilmaz
+        ("BMM210 kaç kredi?", "biyomedikal_muhendisligi"),  # Biyomedikal'in kodu BM sayilmaz
         ("cm 210 kağıt", ""),
         ("BM229 yerine MM232 sayılır mı?", ""),  # iki bolum birden: secilen bolum gecerli kalir
     ],
