@@ -21,6 +21,7 @@ from functools import lru_cache
 from typing import Dict, FrozenSet, List, Optional, Tuple
 from urllib.parse import urldefrag, urlparse
 
+from core.bolumler import in_preparation, label_units
 from core.doc_urls import document_guid
 from core.text import normalize_text
 
@@ -196,8 +197,16 @@ def label_errors(data: Dict) -> List[str]:
 
 
 def read_labels_file(path: str = LABELS_FILE) -> Dict:
+    """Etiket dosyasi; birimlere kaynak listesindeki bolumler eklenir (core/bolumler.py). Dosyada elle yazilmis
+    birimin adi ve kelimeleri korunur, "hazirlik" isareti her zaman listedeki durumdan gelir."""
     with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle)
+        data = json.load(handle)
+    for unit, listed in label_units().items():
+        info = data["birimler"].setdefault(unit, listed)
+        info.pop("hazirlik", None)
+        if in_preparation(unit):
+            info["hazirlik"] = True
+    return data
 
 
 def load_labels(path: str = LABELS_FILE) -> Labels:

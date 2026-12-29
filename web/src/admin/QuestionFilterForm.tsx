@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import type { QuestionStatus } from "@/admin/api";
 import { Field, INPUT, ReviewField, SearchField } from "@/admin/Field";
 import type { QuestionFilters } from "@/admin/question-filters";
-import { STATUS_LABELS } from "@/admin/QuestionItem";
+import { STATUS_LABELS } from "@/admin/status-labels";
 import { Select } from "@/components/ui/select";
 import { site } from "@/config/site";
 import { useI18n } from "@/i18n";

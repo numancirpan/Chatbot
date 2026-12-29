@@ -43,7 +43,7 @@ export function usePages<T extends { id: number }>(load: (beforeId: number | nul
   const update = async (request: Promise<T>) => {
     try {
       const item = await request;
-      setPage((now) => now && { ...now, items: now.items.map((old) => (old.id === item.id ? item : old)) });
+      setPage((now) => now && { ...now, items: now.items.map((old) => (old.id === item.id ? { ...old, ...item } : old)) });
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) onExpired();
       throw error;

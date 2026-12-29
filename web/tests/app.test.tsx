@@ -37,7 +37,7 @@ describe("karşılama", () => {
   it("soruların kaydedildiğini söyler; ?deneme=1 ile açılınca kaydettirmez ve bunu yazar", async () => {
     const calls = mockApi();
     const { unmount } = open();
-    expect(screen.getByText(/90 gün sonra silinir; kişisel bilgi yazmayın/)).toBeInTheDocument();
+    expect(screen.getByText(/Sorular ve yanıtlar, .* 90 gün sonra silinir; kişisel bilgi yazmayın/)).toBeInTheDocument();
     await ask("Kaç AKTS?");
     expect(calls.findLast((call) => call.path === "/chat/stream")!.body).not.toHaveProperty("deneme");
     unmount();
@@ -46,7 +46,7 @@ describe("karşılama", () => {
     try {
       localStorage.removeItem("asistan.sohbetler");
       open();
-      expect(screen.getByText(/Deneme modu: sorular kaydedilmez/)).toBeInTheDocument();
+      expect(screen.getByText(/Deneme modu: sorular ve yanıtlar kaydedilmez/)).toBeInTheDocument();
       expect(screen.queryByText(/90 gün sonra silinir/)).not.toBeInTheDocument();
       await ask("Kaç AKTS?");
       expect(calls.findLast((call) => call.path === "/chat/stream")!.body.deneme).toBe(true);

@@ -1,24 +1,15 @@
-import type { QuestionItem as Item, QuestionStatus } from "@/admin/api";
+import { AnswerText } from "@/admin/AnswerText";
+import type { QuestionItem as Item } from "@/admin/api";
+import { Conversation } from "@/admin/Conversation";
 import { UNANSWERED } from "@/admin/question-filters";
 import { SourceLinks } from "@/admin/SourceLinks";
+import { STATUS_LABELS } from "@/admin/status-labels";
 import { site } from "@/config/site";
 import { useI18n } from "@/i18n";
-import type { StringKey } from "@/i18n/strings";
 import { cn } from "@/lib/utils";
 
-/** Sunucudaki durum değerlerinin paneldeki adları (core/chatbot.py last_status ve api.py "hata"). */
-export const STATUS_LABELS: Record<QuestionStatus, StringKey> = {
-  yanit: "status.answer",
-  kaynak_yok: "status.noSource",
-  bolum_gerekli: "status.clarify",
-  kota: "status.quota",
-  kesinti: "status.busy",
-  hata: "status.error",
-  sohbet: "status.plain",
-};
-
-/** Bir soru kaydı. Cevap metni saklanmadığı için gösterilemez; onun yerine belgeler listelenir. */
-export function QuestionItem({ item }: { item: Item }) {
+/** Bir soru kaydı: soru, botun yanıtı, belgeler ve takip sorusuysa sohbetin geri kalanı. */
+export function QuestionItem({ item, onExpired }: { item: Item; onExpired: () => void }) {
   const { t, pick, language } = useI18n();
   const program = site.programs.find(({ value }) => value === item.program);
   const unanswered = UNANSWERED.includes(item.status);
@@ -35,6 +26,7 @@ export function QuestionItem({ item }: { item: Item }) {
         <span>{t("admin.seconds", { n: seconds })}</span>
       </p>
       <p className="font-semibold break-words whitespace-pre-wrap">{item.query}</p>
+      <AnswerText item={item} />
       {item.sources.length ? (
         <details>
           <summary className="flex min-h-11 cursor-pointer items-center text-link underline underline-offset-4">
@@ -45,6 +37,7 @@ export function QuestionItem({ item }: { item: Item }) {
       ) : unanswered ? (
         <p className="text-sm text-muted-foreground">{t("admin.noneReviewed")}</p>
       ) : null}
+      {item.conversation && item.conversation_size > 1 ? <Conversation item={item} onExpired={onExpired} /> : null}
     </>
   );
 }

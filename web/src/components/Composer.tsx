@@ -39,7 +39,7 @@ export function Composer({ first = false, className }: { first?: boolean; classN
   );
 }
 
-/** Yazı alanının altındaki iki uyarı: yanıtı doğrulama ve soruların kaydedilmesi. */
+/** Yazı alanının altındaki iki uyarı: yanıtı doğrulama ve soru ve yanıtların kaydedilmesi. */
 export function ComposerNote() {
   const { t } = useI18n();
   return (

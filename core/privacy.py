@@ -1,6 +1,6 @@
 """Saklanan metinlerdeki kisisel bilgi: maskeleme ve saklama suresi (KVKK).
 
-Soru kaydi (core/question_log.py) ve geri bildirim (core/feedback.py) metni diske yazmadan once
+Soru ve cevap kaydi (core/question_log.py) ile geri bildirim (core/feedback.py) metni diske yazmadan once
 mask() ile gecirir. Isim ve adres gibi kalibi olmayan bilgiler yakalanamaz; bu yuzden sohbet
 ekraninda ayrica "kisisel bilgi yazmayin" denir.
 """
