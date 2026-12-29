@@ -1,6 +1,7 @@
 import { AuiIf, ComposerPrimitive } from "@assistant-ui/react";
 import { ArrowUpIcon, SquareIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { PrivacyLink } from "@/components/PrivacyLink";
 import { useI18n } from "@/i18n";
 import { isTrial } from "@/lib/trial";
 import { useMediaQuery } from "@/lib/use-media-query";
@@ -44,7 +45,8 @@ export function ComposerNote() {
   const { t } = useI18n();
   return (
     <p className="text-center text-[0.8125rem] leading-snug text-balance text-muted-foreground">
-      {t("composer.note")} {t(isTrial() ? "composer.trial" : "composer.recorded")}
+      {t("composer.note")} {t(isTrial() ? "composer.trial" : "composer.recorded")}{" "}
+      <PrivacyLink />
     </p>
   );
 }

@@ -12,17 +12,20 @@ applyTheme(initialTheme());
 // Yönetim paneli yalnızca #/yonetim adresinde ve o zaman indirilir; öğrencinin sayfasını büyütmez.
 // Adres # ile başladığı için statik sunucuda ek yönlendirme ayarı gerekmez.
 const AdminPage = lazy(() => import("@/admin/AdminPage"));
+// Gizlilik metni de öyle: yalnızca #/gizlilik açılınca indirilir.
+const PrivacyPage = lazy(() => import("@/components/PrivacyPage"));
 const onHash = (listener: () => void) => {
   window.addEventListener("hashchange", listener);
   return () => window.removeEventListener("hashchange", listener);
 };
 
 function Root() {
-  const admin = useSyncExternalStore(onHash, () => window.location.hash === "#/yonetim");
-  if (!admin) return <App />;
+  const hash = useSyncExternalStore(onHash, () => window.location.hash);
+  const Page = hash === "#/yonetim" ? AdminPage : hash === "#/gizlilik" ? PrivacyPage : null;
+  if (!Page) return <App />;
   return (
     <Suspense>
-      <AdminPage />
+      <Page />
     </Suspense>
   );
 }
