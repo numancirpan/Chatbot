@@ -251,11 +251,16 @@
         {"adres": "https://im.mf.duzce.edu.tr/sayfa/117e/letisim", "baslik": "İnşaat Mühendisliği - İletişim", "konu": "ders_kaydi"},
         {"adres": "https://im.mf.duzce.edu.tr/duyuru/b107/2026-2027-guz-yariyili-ders-kayitlari", "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Ders Kayıtları Duyurusu", "konu": "ders_kaydi", "donem": "2026-2027 güz"},
         {"adres": "https://im.mf.duzce.edu.tr/duyuru/8058/ngilizce---dersleri-muafiyet-sinavi", "baslik": "İnşaat Mühendisliği - 2026-2027 Güz İngilizce I-II Muafiyet Sınavı", "konu": "yabanci_dil", "donem": "2026-2027 güz"},
+        {"adres": "https://im.mf.duzce.edu.tr/duyuru/677f/yaz-okulu-genel-bilgiler", "baslik": "İnşaat Mühendisliği - 2025-2026 Yaz Okulu Genel Bilgiler Duyurusu", "konu": "yaz_okulu", "donem": "2025-2026"},
+        {"adres": "https://im.mf.duzce.edu.tr/duyuru/43ec/yaz-okulunda-diger-universitelerden-ders-alma-hk", "baslik": "İnşaat Mühendisliği - 2025-2026 Yaz Okulunda Diğer Üniversitelerden Ders Alma", "konu": "yaz_okulu", "donem": "2025-2026"},
+        {"adres": "https://im.mf.duzce.edu.tr/duyuru/4571/2025-2026-egitim-ogretim-yili-yaz-okulunda-acilacak-olan-dersler-hk", "baslik": "İnşaat Mühendisliği - 2025-2026 Yaz Okulunda Açılan Dersler Duyurusu", "konu": "yaz_okulu", "donem": "2025-2026"},
+        {"adres": "https://im.mf.duzce.edu.tr/duyuru/96d3/azami-sure-sonu-ve-ek-sure-sonu-sinavlari-hk", "baslik": "İnşaat Mühendisliği - 2025-2026 Güz Azami Süre Sonu ve Ek Süre Sonu Sınavları", "konu": "sinavlar", "donem": "2025-2026 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/b2d62f9d-1a5f-4cde-87ad-85c195759ae4", "baslik": "İnşaat Mühendisliği - Form 18 Yaz Okulunda Başka Üniversiteden Ders Alma Dilekçesi", "konu": "yaz_okulu"},
+        {"adres": "https://content.duzce.edu.tr/file/badd6d23-8ae2-4339-9ce7-7d9f7b219c9f", "baslik": "İnşaat Mühendisliği - 2025-2026 Yaz Okulunda Açılan ve Eşdeğer Sayılan Dersler", "konu": "yaz_okulu", "donem": "2025-2026"},
         {"adres": "https://im.mf.duzce.edu.tr/duyuru/6add/2026-2027-guz-yariyili-muhendislik-fakultesi-nsaat-muhendisligi-bolumu-ders-programi", "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Ders Programı Duyurusu", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
         {"adres": "https://im.mf.duzce.edu.tr/duyuru/a1e9/2026-2027-guz-donemi-nsaat-muhendisligi-bolumu-final-sinav-programi-revize-28122026", "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
         {"adres": "https://content.duzce.edu.tr/file/d97dc508-4a5e-488d-9562-f7e9b7a235ee", "baslik": "İnşaat Mühendisliği - Mezuniyet Dilekçesi", "konu": "mezuniyet"},
         {"adres": "https://content.duzce.edu.tr/file/165476b0-def3-49a1-9f31-76b399aff4c0", "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Ders Kayıtları Bilgilendirmesi", "konu": "ders_kaydi", "donem": "2026-2027 güz"},
-        {"adres": "https://cdn.duzce.edu.tr/File/GetFile/4d2eda77-10c6-4202-b5e5-6d7aebcbb5f4", "baslik": "İnşaat Mühendisliği - Form 18 Yaz Okulunda Başka Okuldan Ders Alma Dilekçesi", "konu": "yaz_okulu"},
         {"adres": "https://content.duzce.edu.tr/file/59c2c658-aced-4f67-b82c-48126e111125", "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
         {"adres": "https://content.duzce.edu.tr/file/aa772d73-976f-4328-87d3-954d904811dd", "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
@@ -319,6 +324,7 @@
       "durum": "hazirlik",
       "kaynaklar": [
         {"adres": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj", "baslik": "Çevre Mühendisliği - Staj", "konu": "staj"},
+        {"adres": "https://cevre.mf.duzce.edu.tr/Dokumanlar/cevre_mf/Dosyalar/STAJYER%20%C3%96GRENCILER%20I%C3%87IN%20IZLENECEK%20YOL_5050830.docx", "baslik": "Çevre Mühendisliği - Stajyer Öğrenciler İçin İzlenecek Yol", "konu": "staj"},
         {"adres": "https://cevre.mf.duzce.edu.tr/sayfa/81fb/s-yeri-egitimi", "baslik": "Çevre Mühendisliği - İş Yeri Eğitimi", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://cevre.mf.duzce.edu.tr/sayfa/2748/bolum-baskanindan-mesaj", "baslik": "Çevre Mühendisliği - Bölüm Tanıtımı", "konu": "yabanci_dil"},
         {"adres": "https://cevre.mf.duzce.edu.tr/sayfa/86ac/letisim", "baslik": "Çevre Mühendisliği - İletişim", "konu": "ders_kaydi"},
