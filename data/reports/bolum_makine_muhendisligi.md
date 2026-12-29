@@ -1,14 +1,15 @@
 # Bölüm verisi: makine_muhendisligi
 
-Tarih: 2026-12-27 12:21
+Tarih: 2026-12-29 13:58
 
-Listede 49 kaynak, alınan 49, bakılması gereken 4.
+Listede 52 kaynak, alınan 51, bakılması gereken 5.
 
 ## Okunamayan ya da az metin veren kaynaklar
 
 - Makine Mühendisliği - Bitirme Tezi Yazım Kılavuzu Sayfası: https://mm.mf.duzce.edu.tr/sayfa/a8f6/lsans-btrme-tez-ve-projes-yazm-klavuzu (az metin: 125 karakter, taranmis resim ya da bos form olabilir)
 - Makine Mühendisliği - 2025-2026 Yaz Stajı Dönemleri Duyurusu: https://mm.mf.duzce.edu.tr/duyuru/7e0f/yaz-staji-donemleri-hk (az metin: 70 karakter, taranmis resim ya da bos form olabilir)
 - Makine Mühendisliği - 2026-2027 Güz Staj Ders Notları ve İtiraz: https://mm.mf.duzce.edu.tr/duyuru/e83b/staj-ders-notlari-girisi-hk (az metin: 185 karakter, taranmis resim ya da bos form olabilir)
+- Makine Mühendisliği - 2026-2027 Güz Yabancı Dil Muafiyet Sınavı: https://content.duzce.edu.tr/file/ac6c3dd9-4ce6-4c59-80aa-0418b83196ae (okunamayan_dosya: resim (PNG/JPEG))
 - Makine Mühendisliği - Staj Defteri Biçimi: https://content.duzce.edu.tr/file/111f7d8d-c73b-4751-a10a-d5a099780122 (az metin: 137 karakter, taranmis resim ya da bos form olabilir)
 
 ## Alınan kaynaklar
@@ -28,6 +29,7 @@ Listede 49 kaynak, alınan 49, bakılması gereken 4.
 | Makine Mühendisliği - 2025-2026 Yaz Okulu Sonrası Staj (6. Dönem) | html | 335 | https://mm.mf.duzce.edu.tr/duyuru/8c23/yaz-okulu-sonrasi-staj-hk-6-donem |
 | Makine Mühendisliği - 2025-2026 Yazı 6. Staj Dönemi | html | 234 | https://mm.mf.duzce.edu.tr/duyuru/c14e/6-staj-donemi-hk |
 | Makine Mühendisliği - 2026-2027 Güz Staj 1 (Üretim) Staj Defteri Teslimi | html | 758 | https://mm.mf.duzce.edu.tr/duyuru/4155/guncellendi-staj-1-uretim-staj-defteri-teslimi-hk |
+| Makine Mühendisliği - 2026-2027 Güz Staj 2 Defter Teslimi Tarihleri | html | 576 | https://mm.mf.duzce.edu.tr/duyuru/21ec/staj--defter-teslimi-tarihleri-hakkinda |
 | Makine Mühendisliği - 2026-2027 Güz Staj Defterleri Son Teslim Tarihi | html | 215 | https://mm.mf.duzce.edu.tr/duyuru/9b55/staj-defterleri-son-teslim-tarihi-hk |
 | Makine Mühendisliği - 2026-2027 Güz Staj Ders Notları ve İtiraz | html | 185 | https://mm.mf.duzce.edu.tr/duyuru/e83b/staj-ders-notlari-girisi-hk |
 | Makine Mühendisliği - 2025-2026 Yaz Okulu Dersleri Duyurusu | html | 938 | https://mm.mf.duzce.edu.tr/duyuru/83ff/2025-2026-yaz-okulu-dersler-hk |
@@ -37,6 +39,7 @@ Listede 49 kaynak, alınan 49, bakılması gereken 4.
 | Makine Mühendisliği - 2025-2026 Bahar Bitirme Tezi Sunumları | html | 541 | https://mm.mf.duzce.edu.tr/duyuru/5328/bitirme-tezi-sunumlari-hakkinda |
 | Makine Mühendisliği - 2026-2027 Güz Ders Programı Duyurusu | html | 330 | https://mm.mf.duzce.edu.tr/duyuru/a717/guncellendi-2026-2027-egtm-ogretm-yl-guz-donem-ders-program-08092026 |
 | Makine Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu | html | 2781 | https://mm.mf.duzce.edu.tr/duyuru/11a3/2026-2027-guz-donemi-final-sinav-programi |
+| Makine Mühendisliği - Sınavlarda Uyulması Gereken Kurallar | html | 4787 | https://mm.mf.duzce.edu.tr/sayfa/8869/sinavlarda-uyulmasi-gereken-kurallar |
 | Makine Mühendisliği - Staj Uygulama Esasları | docx | 19715 | https://content.duzce.edu.tr/file/2d6a9f7a-eed3-42ad-96ea-42dd53ed256d |
 | Makine Mühendisliği - Staj Raporu Hazırlama Kılavuzu | pdf | 14190 | https://content.duzce.edu.tr/file/6a1dbdd5-3c9d-4fde-a698-4d69aaf9cacf |
 | Makine Mühendisliği - Staj Defteri Biçimi | docx | 138 | https://content.duzce.edu.tr/file/111f7d8d-c73b-4751-a10a-d5a099780122 |
