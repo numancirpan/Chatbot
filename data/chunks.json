@@ -42594,7 +42594,8 @@
     "chunk_id": "9790339a66dc5462ed821d4482204217",
     "source_hash": "eda7dfec3b818d32c28a20dd6e3ed37e",
     "alt_urls": [
-      "https://content.duzce.edu.tr/file/ad1e95f7-1da2-46d7-b29f-79df3319f735"
+      "https://content.duzce.edu.tr/file/ad1e95f7-1da2-46d7-b29f-79df3319f735",
+      "https://content.duzce.edu.tr/file/ff66a0ae-01fd-4be7-aa5d-d94909e4e426"
     ]
   },
   {
@@ -42608,7 +42609,8 @@
     "chunk_id": "2fb0d270c23dba7a8fe84ec9dfea213c",
     "source_hash": "eda7dfec3b818d32c28a20dd6e3ed37e",
     "alt_urls": [
-      "https://content.duzce.edu.tr/file/ad1e95f7-1da2-46d7-b29f-79df3319f735"
+      "https://content.duzce.edu.tr/file/ad1e95f7-1da2-46d7-b29f-79df3319f735",
+      "https://content.duzce.edu.tr/file/ff66a0ae-01fd-4be7-aa5d-d94909e4e426"
     ]
   },
   {
@@ -42622,7 +42624,8 @@
     "chunk_id": "dc7126815937a283311747228adda397",
     "source_hash": "c52301f2d66a0403fa274d95c79c7c46",
     "alt_urls": [
-      "https://content.duzce.edu.tr/file/68858855-5c14-432b-adc5-afa898622f21"
+      "https://content.duzce.edu.tr/file/68858855-5c14-432b-adc5-afa898622f21",
+      "https://content.duzce.edu.tr/file/2f81f059-0958-4981-b91c-67adf9e34152"
     ]
   },
   {
@@ -42636,7 +42639,8 @@
     "chunk_id": "eb7584d522edcb0804be69357e26f217",
     "source_hash": "c52301f2d66a0403fa274d95c79c7c46",
     "alt_urls": [
-      "https://content.duzce.edu.tr/file/68858855-5c14-432b-adc5-afa898622f21"
+      "https://content.duzce.edu.tr/file/68858855-5c14-432b-adc5-afa898622f21",
+      "https://content.duzce.edu.tr/file/2f81f059-0958-4981-b91c-67adf9e34152"
     ]
   },
   {
@@ -42650,7 +42654,8 @@
     "chunk_id": "8010e823bc808ecce32b7dad55cb95d3",
     "source_hash": "c52301f2d66a0403fa274d95c79c7c46",
     "alt_urls": [
-      "https://content.duzce.edu.tr/file/68858855-5c14-432b-adc5-afa898622f21"
+      "https://content.duzce.edu.tr/file/68858855-5c14-432b-adc5-afa898622f21",
+      "https://content.duzce.edu.tr/file/2f81f059-0958-4981-b91c-67adf9e34152"
     ]
   },
   {
@@ -42664,7 +42669,8 @@
     "chunk_id": "e2f7df79a7f0491d89a5a724cd41b6e2",
     "source_hash": "4deca479a3baaac9927de7c6057426b6",
     "alt_urls": [
-      "https://content.duzce.edu.tr/file/aaf451cd-7af0-4351-8e53-07a4869a8164"
+      "https://content.duzce.edu.tr/file/aaf451cd-7af0-4351-8e53-07a4869a8164",
+      "https://content.duzce.edu.tr/file/c730e403-c9d8-4878-b3f7-7bbe0ef2d38e"
     ]
   },
   {
@@ -42678,7 +42684,8 @@
     "chunk_id": "a64deb9d20d4e906a8bc24a283bec454",
     "source_hash": "4deca479a3baaac9927de7c6057426b6",
     "alt_urls": [
-      "https://content.duzce.edu.tr/file/aaf451cd-7af0-4351-8e53-07a4869a8164"
+      "https://content.duzce.edu.tr/file/aaf451cd-7af0-4351-8e53-07a4869a8164",
+      "https://content.duzce.edu.tr/file/c730e403-c9d8-4878-b3f7-7bbe0ef2d38e"
     ]
   },
   {
@@ -42692,7 +42699,8 @@
     "chunk_id": "9c3ee60a2a4671d300ec43b296004bd7",
     "source_hash": "4deca479a3baaac9927de7c6057426b6",
     "alt_urls": [
-      "https://content.duzce.edu.tr/file/aaf451cd-7af0-4351-8e53-07a4869a8164"
+      "https://content.duzce.edu.tr/file/aaf451cd-7af0-4351-8e53-07a4869a8164",
+      "https://content.duzce.edu.tr/file/c730e403-c9d8-4878-b3f7-7bbe0ef2d38e"
     ]
   },
   {
@@ -48121,5 +48129,172 @@
     "chunk_tipi": "paragraf",
     "chunk_id": "3689ee2a6d8469a66d8a75c757d7bdd3",
     "source_hash": "998b769fe7e96aa56351b659cd9b0a43"
+  },
+  {
+    "content": "Çevre Mühendisliği bölümü staj kabul işlemleri Düzce Üniversitesi Staj Sistemine entegre edilmiştir.\nStaj kabul işlemleri http://sbs.duzce.edu.tr sistem üzerinden online olarak yapılacaktır.",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - Staj",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:11",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "b45c93bf2d48b7a68420ef2e37459073",
+    "source_hash": "991a695bbe9c800f1550b9131c420043"
+  },
+  {
+    "content": "STAJDAN ÖNCE YAPILMASI GEREKEN İŞLEMLER\n1) Staj ile ilgili hiç bir işleme başlanmadan önce yapılması gereken ilk iş, stajyer öğrencilerin izleyecekleri yol isimli belgeyi indirip dikkatli bir şekilde okumak olmalıdır. Belgeye ulaşmak için tıklayınız .\n2) Staj yapılması düşünülen firma için staj komisyonunda ki danışmanlardan gerekli onay alınır.\n2.ve 3. sınıfla r - Ergün Güngör, ergungungor@duzce.edu.tr\n4. sınıflar - Fatih Aktaş fatihaktas@duzce.edu.tr\nStaj ile ilgili fakülte sitesinde yayınlanan bilgilerin takip edilmesi ve güncel formların fakülte sayfasından indirilerek doldurulması gerekmektedir.\nFakülte Staj Bilgileri Sayfası\n3 ) Firmadan staj yapılabileceğine dair onay alındıktan sonra fakülte sayfasında belirtilen formların eksiksiz bir şekilde doldurularak bölüme teslim edilmesi gerekmektedir.",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - Staj",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:11",
+    "chunk_tipi": "paragraf",
+    "baglam": "STAJDAN ÖNCE YAPILMASI GEREKEN İŞLEMLER",
+    "chunk_id": "7a70b54a1d2874822178e0695d9d17b9",
+    "source_hash": "991a695bbe9c800f1550b9131c420043"
+  },
+  {
+    "content": "STAJDAN ESNASINDA YAPILMASI GEREKEN İŞLEMLER\n1) Staj defteri staj bilgilendirme toplantısında belirtilen şekilde ve bilgisayar ortamında, sadece firma, kurum, yönetmelik vb. kaynaklardan kopyala-yapıştır yöntemiyle değil, edinilen bilgilerin size olan katkısı ve bunları nasıl kullanabileceğiniz sentezlenerek oluşturulmalıdır. Bu dönem içeriği kopyala-yapıştır olarak teslim edilen staj defterleri, öğrencileri mülakata çağırmadan yetersiz olarak sisteme girilecektir.\nStaj defterleri 25-40 sayfa aralığında olacak şekilde hazırlanmalıdır",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - Staj",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:11",
+    "chunk_tipi": "paragraf",
+    "baglam": "STAJDAN ESNASINDA YAPILMASI GEREKEN İŞLEMLER",
+    "chunk_id": "0a55266ce24e37cbfee6d4af3cbbe69e",
+    "source_hash": "991a695bbe9c800f1550b9131c420043"
+  },
+  {
+    "content": "STAJDAN SONRA YAPILMASI GEREKEN İŞLEMLER 1) Staj Sicil Fişi ( Form-2 ) ve İş Veren Staj Değerlendirme formu ( Form-3a ) gerekli kısımlarını işyeri yetkilisi tarafından doldurularak kapalı ve mühürlü bir zarf içerisinde Mühendislik Fakültesi Çevre Mühendisliği Bölüm Sekreterliğine teslim edilir. 2) Öğrenci Staj Değerlendirme Anketi ( Form-3b )’ni doldurarak Mühendislik Fakültesi Çevre Mühendisliği Bölüm Sekreterliğine teslim edilir. 3) Staj Defteri, yayınlanan Staj Defteri Hazırlama Kitapçığına uygun olarak hazırlanıp Mühendislik Fakültesi Çevre Mühendisliği Bölüm Sekreterliğine teslim edilir. Staj Defteri Taslağı 1. Yaz Dönemi Staj Tarihleri Düzce Üniversitesi Mühendislik Fakültesi tarafından belirlenen staj başlangıç ve bitiş tarihleri güncellenerek her dönem için duyurular kısmında yayınlanacaktır. Bu tarihler dışında başlayan ve biten stajlar kabul edilmeyecektir. Staj yapacağınız kurumlar ile iletişime geçerken staj tarihlerinin uygunluğundan emin olunuz. 2. STAJ İLE İLGİLİ ÖNEMLİ BİLGİLER; Staj türünden ( şantiye, laboratuvar, büro, yönetim-planlama ve işletme ), en az birinin yapılması ve son yılda işyeri eğitminin tamamlanması gereklidir.",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - Staj",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:11",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "e181a72ca9dc252039a6ce3493d24314",
+    "source_hash": "991a695bbe9c800f1550b9131c420043"
+  },
+  {
+    "content": "Stajın toplam süresi bir defada tamamlanamaz. Stajlara 2. sınıf sonunda başlanabilir. Staj etkinliklerinin esaslara uygun olarak yönlendirilmesini ve koordinasyonunu “Bölüm Staj Komisyonu” yürütür. Ders programını başarıyla tamamlamış ancak staj yükümlülüklerini yerine getirmemiş olan öğrenciler mezuniyet belgesi alamazlar. Staj yapılan yerlerde eğer Cumartesi da çalışılıyorsa bu da staj gününe dahil edilir. Staj yapılacak firma, Çevre Mühendisliği ile ilgili bir alanda faaliyet gösteriyor olmalıdır ve firmada en az bir Çevre Mühendisi çalışmalıdır. Staj süresi 25 iş günüdür. 3. STAJ HANGİ KURUM VE/VEYA KURULUŞLARDA YAPILABİLİR? Staj Yapılabilecek Kurum ve Kuruluşlar Örnek Kurum ve/veya Kuruluş Elde Edilecek Kazanımlar Staj Yapılabilecek Kurum ve Kuruluşlar Örnek Kurum ve/veya Kuruluş Elde Edilecek Kazanımlar Orman ve Su İşleri Bakanlığı ile bağlı kuruluşları (İl-İlçe Müdürlükleri) i. Bakanlık ii. Düzce Orman ve Su İşleri İl Müdürlüğü i. Mevzuat konusunda kazanımlar Orman ve Su İşleri Bakanlığı ile bağlı kuruluşları (İl-İlçe Müdürlükleri) ii.",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - Staj",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:11",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "7a269ee03a1cccd5d23771537a2f8f32",
+    "source_hash": "991a695bbe9c800f1550b9131c420043"
+  },
+  {
+    "content": "Düzce Orman ve Su İşleri İl Müdürlüğü i. Mevzuat konusunda kazanımlar Çevre ve Şehircilik Bakanlığı ile bağlı kuruluşları (İl-İlçe Müdürlükleri) i. Bakanlık ii. Düzce Çevre ve Şehircilik İl Müdürlüğü i. Mevzuat konusundaki kazanımlar Çevre ve Şehircilik Bakanlığı ile bağlı kuruluşları (İl-İlçe Müdürlükleri) ii. Düzce Çevre ve Şehircilik İl Müdürlüğü i. Mevzuat konusundaki kazanımlar Belediyelere bağlı İçme suyu, Atıksu arıtma tesisleri ve katı atık tesisleri i. Düzce Belediyesi ii. İstanbul Büyükşehir Belediyesi (İSKİ) i. İçme Suyu Arıtma tesisi işletimi-Laboratuvar Deneyimi ii. Atıksu Arıtma Tesisi işletimi-Laboratuvar Deneyimi iii. Katı Atık Depolama Tesisi işletimi Belediyelere bağlı İçme suyu, Atıksu arıtma tesisleri ve katı atık tesisleri ii. İstanbul Büyükşehir Belediyesi (İSKİ) i. İçme Suyu Arıtma tesisi işletimi-Laboratuvar Deneyimi ii. Atıksu Arıtma Tesisi işletimi-Laboratuvar Deneyimi iii. Katı Atık Depolama Tesisi işletimi İl Bank i. İlbank Ankara Bölge Müdürlüğü i. Altyapı projelendirme i. İlbank Ankara Bölge Müdürlüğü i. Altyapı projelendirme Arıtma Tesisi Projelendiren Şirketler i. Entech Environmental Technologies ii. Egesis Çevre Teknolojileri Ltd. Şti.",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - Staj",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:11",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "36ba090af50d0201f840e7586d0e89fd",
+    "source_hash": "991a695bbe9c800f1550b9131c420043"
+  },
+  {
+    "content": "i. Staj yapılacak arıtma tesisi şirketinin içeriğine bağlı olarak elde edilecek kazanımlar (Örnek: Paket biyolojik arıtma, kimyasal arıtma tasarımı, işletimi, kurulumu vb.) Arıtma Tesisi Projelendiren Şirketler i. Entech Environmental Technologies ii. Egesis Çevre Teknolojileri Ltd. Şti. i. Staj yapılacak arıtma tesisi şirketinin içeriğine bağlı olarak elde edilecek kazanımlar (Örnek: Paket biyolojik arıtma, kimyasal arıtma tasarımı, işletimi, kurulumu vb.) Endüstriyel Sanayii Kuruluşları i. Arçelik A.Ş. ii. ENKA Holding iii. Norm Çevre Teknolojileri San. ve Tic. A.Ş. iv. Nobel Farma İlaç San. i. Sanayi kuruluşunun niteliğine bağlı olarak ve açığa çıkan atık/atıksu niteliğine bağlı olarak elde edilecek kazanımlar ii. Endüstriyel atıksu arıtımı (tesis işletimi, laboratuvar deneyimi) iii. Endüstriyel üretimden kaynaklanan hava kirliliği ve kontrolü iv. Endüstriyel işletmenin ISO 9001, ISO 14001 ve OHSAS 18001 konularında sertifikasyonu bulunması durumunda kalite yönetim sistemleri konusunda elde edilecek kazanımlar v. Altyapı projelendirme konularında deneyim Endüstriyel Sanayii Kuruluşları iii. Norm Çevre Teknolojileri San. ve Tic. A.Ş. iv. Nobel Farma İlaç San.",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - Staj",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:11",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "22c1f12fba3b1086dd2178cb7652fe1d",
+    "source_hash": "991a695bbe9c800f1550b9131c420043"
+  },
+  {
+    "content": "i. Sanayi kuruluşunun niteliğine bağlı olarak ve açığa çıkan atık/atıksu niteliğine bağlı olarak elde edilecek kazanımlar ii. Endüstriyel atıksu arıtımı (tesis işletimi, laboratuvar deneyimi) iii. Endüstriyel üretimden kaynaklanan hava kirliliği ve kontrolü iv. Endüstriyel işletmenin ISO 9001, ISO 14001 ve OHSAS 18001 konularında sertifikasyonu bulunması durumunda kalite yönetim sistemleri konusunda elde edilecek kazanımlar v. Altyapı projelendirme konularında deneyim Akredite Özel Çevre Analiz Laboratuvarları i. Enerji Sistemleri ve Çevre Etüt Merkezi San. ve Tic. Ltd. Şti. (ESÇEM) ii. ARTEK i. Analiz Laboratuvarının niteliğine bağlı olarak HPLC, GC-MS gibi spesifik cihazlar konusunda deneyim Akredite Özel Çevre Analiz Laboratuvarları i. Enerji Sistemleri ve Çevre Etüt Merkezi San. ve Tic. Ltd. Şti. (ESÇEM) i. Analiz Laboratuvarının niteliğine bağlı olarak HPLC, GC-MS gibi spesifik cihazlar konusunda deneyim Çevre konusunda Danışmanlık veren Özel Şirketler i. ARÜV ÇEVRE Mühendislik Müşavirlik Hizmetleri Sanayi ve Ticaret Ltd. Şti. i. Tesis denetim, izleme ve kontrollerinde sürekli danışmanlık hizmeti sunulması ii. Çevresel etki değerlendirmesi (ÇED) raporlarının hazırlanması iii.",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - Staj",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:11",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "f93d37992ac0eaf572805064c5a0b5d3",
+    "source_hash": "991a695bbe9c800f1550b9131c420043"
+  },
+  {
+    "content": "Atıksu arıtma tesisi bakım ve danışmanlık hizmetleri iv. Atıksu arıtma tesisi mekanik ekipmanları imalat, pazarlama ve montajı Çevre konusunda Danışmanlık veren Özel Şirketler i. ARÜV ÇEVRE Mühendislik Müşavirlik Hizmetleri Sanayi ve Ticaret Ltd. Şti. i. Tesis denetim, izleme ve kontrollerinde sürekli danışmanlık hizmeti sunulması ii. Çevresel etki değerlendirmesi (ÇED) raporlarının hazırlanması iii. Atıksu arıtma tesisi bakım ve danışmanlık hizmetleri iv. Atıksu arıtma tesisi mekanik ekipmanları imalat, pazarlama ve montajı Çevre Analiz cihazları satan şirketler i. SEM Laboratuvar Cihazları Pazarlama San. ve Tic. A.Ş. i. Satış ve pazarlama ii. Cihaz kalibrasyonu iii. Ar-Ge Çevre Analiz cihazları satan şirketler i. SEM Laboratuvar Cihazları Pazarlama San. ve Tic. A.Ş. i. Satış ve pazarlama ii. Cihaz kalibrasyonu Son güncelleme: 02 Aralık 2022",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - Staj",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:11",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "7b01098410ee57191e07ba901e23a86f",
+    "source_hash": "991a695bbe9c800f1550b9131c420043"
+  },
+  {
+    "content": "Burada iş yeri eğitimi ile ilgili bilgi ve belgeler yer almaktadır. İş yeri eğitimine dahil olan öğrencilerimizin burada bulunan ve aşağıda verilen linkteki bütün bilgileri detaylı bir şekilde incelemesi gerekmektedir.\nİş yeri eğitimi uygulamasına ilişkin ve yaz stajına ait gerekli evraklara ulaşmak için tıklayınız .\n1- Çevre Mühendisliği Bölümü İş yeri Eğitimi puanlama sistemi ile ilgili olarak sınav değerlendirme kriterleri ve % puanlama değerleri aşağıda verilmiştir\nDönem sonu sınavı/değerlendirmesi %50\nBölümdeki Akademik Danışmanın Değerlendirmesi: %25\nİş yeri Danışmanının Değerlendirmesi: %25\n2- İş yeri eğitim değerlendirme süreci için değerlendirme takvimi komisyon tarafından belirlenmektedir. İlgili takvim duyurular sekmesinde duyurulmaktadır.\nSon güncelleme: 02 Aralık 2022",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/81fb/s-yeri-egitimi",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - İş Yeri Eğitimi",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:14",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "ee0b5b8d5aef53d7f869e3e0f33fa358",
+    "source_hash": "7cf01e744e78e9cefd711e9f1ec064c6"
+  },
+  {
+    "content": "Sevgili Öğrenciler; Düzce Üniversitesi, Mühendislik Fakültesi, Çevre Mühendisliği Bölümü’ne hoş geldiniz. Tüm dünyada ve ülkemizde geçmişin, günümüzün ve geleceğin bir gereklilik haline gelmiş olan mesleklerinden biri olan çevre mühendisi olabilmek için; genç ve dinamik yapısı, ve değer üreten öğretim elemanlarıyla, kurulalı henüz altı yıl olmasına rağmen; bir dünya üniversitesi olma yolunda ilerleyen üniversitemize geldiniz. Hızla gelişen teknoloji, bir yandan dünyayı daha konforlu yaşanılır bir yer haline getirirken, diğer yandan da beraberinde birçok çevresel sorunlara neden olmaktadır. Birçok kaynaktan sürekli olarak açığa çıkan katı,sıvı ve gaz halindeki kirletici atıklar çevresel kirliliğe neden olmaktadır.",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/2748/bolum-baskanindan-mesaj",
+    "kategori": "fakulte_bolum",
+    "source_title": "Çevre Mühendisliği - Bölüm Tanıtımı",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:16",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "200151336ba8d9dea1e3297971a50766",
+    "source_hash": "ad34f9582af6a603ddef605f3c3309b7"
+  },
+  {
+    "content": "Çevre mühendisliği hava, su ve toprak katmanları üzerinde olumsuz etkilerin oluşması ile ortaya çıkan ve canlıların aktivitelerini olumsuz yönde etkileyen bozucu etkenleri araştıran ve bu etkenleri ortadan kaldırmaya çalışan, kaynakların daha verimli kullanılması ve çevreye zarar vermeyen üretim teknolojilerinin geliştirilmesi, alternatif enerjiler ve yenilenebilir enerji gibi çok boyutlu konularda karmaşık problemleri belirleyip, çözümler üretebilenbir mühendislik alanıdır. Hiç şüphesiz çevre zararlarının en aza indirilmesi ve sürdürülebilir kalkınmaya olan ihtiyacın artması nedeniyle, endüstride, kamuda ve denetim kurumlarında çalışabilecek nitelikli çevre mühendislerine olan talep de hızla artmaktadır. Bu talep artışı günümüzde ve gelecekte hiç şüphesiz çevre mühendislerine büyük sorumluluklar yükleyecektir. Bölümümüzün temel hedefi, çevre sorunlarının belirlenmesi ve çözümünde araştırmacı, teknolojiyi takip eden ve rekabeti öngören, çevre mühendisliği alanında tasarım, projelendirme ve uygulama yeteneklerine sahip mühendisler yetiştirmektir.",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/2748/bolum-baskanindan-mesaj",
+    "kategori": "fakulte_bolum",
+    "source_title": "Çevre Mühendisliği - Bölüm Tanıtımı",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:16",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "4eefe7130aa24ffcdb8a80c0ec64ed31",
+    "source_hash": "ad34f9582af6a603ddef605f3c3309b7"
+  },
+  {
+    "content": "Bu amaçla, Sizleri hedeflerinize ulaşmanız ve iyi bir eğitim için Düzce Üniversitesi, Mühendislik Fakültesi, Çevre Mühendisliği Bölümü'ne davet ediyor sizlerin de donanımlı ve rekabet gücü yüksek mezunlarımızın arasında yer aldığınızı görmek istiyor ve öğrencilik hayatınızda başarılar diliyorum. Prof. Dr. Fatih TAŞPINAR Çevre Mühendisliği Bölüm Başkanı Son güncelleme: 20 Kasım 2024",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/2748/bolum-baskanindan-mesaj",
+    "kategori": "fakulte_bolum",
+    "source_title": "Çevre Mühendisliği - Bölüm Tanıtımı",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:16",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "eaf9a07ee27032b48d4638f8bb645790",
+    "source_hash": "ad34f9582af6a603ddef605f3c3309b7"
+  },
+  {
+    "content": "Adres Düzce Üniversitesi Mühendislik Fakültesi M2 Blok Giriş Kat Konuralp Yerleşkesi Merkez/Düzce 81620\nTelefon (0380) 542 10 36 Dahili: 4570\nFax (0380) 542 10 37\nE-Posta muzafferilac@duzce.edu.tr (Bölüm Sekreteri)\nSon güncelleme: 20 Kasım 2024",
+    "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/86ac/letisim",
+    "kategori": "fakulte_bolum",
+    "source_title": "Çevre Mühendisliği - İletişim",
+    "icerik_tipi": "html",
+    "cekim_tarihi": "2026-12-29 13:51:18",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "9e2de7e20ec878baa060fc4a0857c54c",
+    "source_hash": "3f9dc48ea789c59f350f63bd4169a57e"
+  },
+  {
+    "content": "T.C.\nMÜHENDİSLİK FAKÜLTESİ\nÇEVRE MÜHENDİSLİĞİ BÖLÜMÜ\nZORUNLU STAJ RAPORU\nDosyayı Hazırlayan\nİsim-Soyisim\nNumara\nKuruluşun İsmi ve Yeri\nStaj Tarihleri : …../….../20….. – …../….../20…..\nİmza\nDüzce-20…..\n1. ŞİRKET HAKKINDA BİLGİ 2. ŞİRKET/KURUM VE/VEYA KURULUŞUN ÇEVRE MÜHENDİSLİĞİ ALANINDA YÜRÜTTÜĞÜ FAALİYETLER 3. SONUÇ-ELDE EDİLEN KAZANIMLAR 4. EKLER 5. KAYNAKLAR 6. STAJ ÇALIŞMA TAKVİMİ-STAJDA YÜRÜTÜLEN ÇALIŞMALAR",
+    "source_url": "https://content.duzce.edu.tr/file/5c10b16d-80c9-4439-b544-89aecb5472d9",
+    "kategori": "staj",
+    "source_title": "Çevre Mühendisliği - Staj Defteri Taslağı",
+    "icerik_tipi": "docx",
+    "cekim_tarihi": "2026-12-29 13:51:28",
+    "chunk_tipi": "paragraf",
+    "chunk_id": "de3d2c3ed41f6aab0461a468d283de47",
+    "source_hash": "9c8752802f8ab44bd50644fe0b027ea3"
   }
 ]
