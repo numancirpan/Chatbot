@@ -918,6 +918,23 @@ SEARCH_PAIR_EXPANSIONS = [
     (("mezun",), ("sart", "kosul", "gerek", "olabil", "olmak"), "mezun olmaya hak kazanmak"),
 ]
 
+# Ogrenci bir belgeyi "nereden alırım / nasıl alınır" diye sorar; belgeyi anlatan duyurular ayni isi
+# "e-Devlet Kapısı üzerinden temin ediniz", "Öğrenci İşleri Bürosundan temin edebilirsiniz" diye yazar
+# (28-29 Ara olcumleri: "Transkript nereden alınır?" sorusunda bu duyuru BM25'te 94. siradaydi, bot
+# "bilgi bulunamadı" dedi; kanitlara transkriptin gectigi staj ve muafiyet sayfalari doldu).
+# Mezuniyet belgesi ve diploma eklenmez: onlari Diploma Yönergesi anlatir, e-Devlet duyurusu degil.
+DOCUMENT_REQUEST_SEARCH = "e-devlet kapısı üzerinden temin belge talebi öğrenci işleri bürosu"
+_DOCUMENT_STEMS = ("transkript", "belge", "dokum", "karne")
+_DOCUMENT_ASK_STEMS = ("nereden", "nerden", "nasil", "alin", "alabil", "alir", "temin", "cikar", "edin")
+_DOCUMENT_OTHER_RULES = ("mezun", "diploma")
+
+
+def _asks_for_document(words: list) -> bool:
+    def has(stems):
+        return any(word.startswith(stem) for word in words for stem in stems)
+
+    return has(_DOCUMENT_STEMS) and has(_DOCUMENT_ASK_STEMS) and not has(_DOCUMENT_OTHER_RULES)
+
 
 def expand_search_terms(query: str) -> str:
     """Sorudaki terimin belgedeki karsiligini aramaya ekler. Terim kelime olarak eslesir ("cap" "kacap"ta degil),
@@ -936,6 +953,8 @@ def expand_search_terms(query: str) -> str:
             word.startswith(stem) for word in words for stem in second_stems
         ):
             extra.append(value)
+    if _asks_for_document(words):
+        extra.append(DOCUMENT_REQUEST_SEARCH)
     return " ".join([query, *extra]) if extra else query
 
 

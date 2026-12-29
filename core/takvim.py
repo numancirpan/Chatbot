@@ -59,7 +59,15 @@ def newest_calendar_indexes(chunks: List[Dict]) -> List[int]:
 
 
 def calendar_query(query: str) -> str:
-    normalized = normalize_text(query)
+    """Takvim satiri secmek icin sorgu: tarih kelimeleri atilir, takvimdeki adlar eklenir.
+
+    Aramanin genel karsiliklari da eklenir (core/intents.py expand_search_terms): takvimde "final" yok,
+    "Dönem Sonu Sınavları" var. 29 Ara olcumunde "Final tarihleri nereden öğrenilir?" sorusunda bu yuzden
+    takvim satiri one alinmadi ve bot tarih yerine not sayfasinin adresini verdi.
+    """
+    from core.intents import expand_search_terms
+
+    normalized = normalize_text(expand_search_terms(query))
     padded = f" {normalized} "
     words = [w for w in normalized.split() if w not in _DATE_WORDS]
     extra = [value for key, value in CALENDAR_SYNONYMS.items() if f" {key}" in padded]
