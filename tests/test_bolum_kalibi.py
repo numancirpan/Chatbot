@@ -96,6 +96,27 @@ def test_etiketler_veriyle_birlikte_eklenir_ve_dosya_bicimi_korunur(tmp_path):
     assert set(original.splitlines()) - set(path.read_text(encoding="utf-8").splitlines()) <= {original.splitlines()[-3]}
 
 
+def test_universite_geneli_sayfa_butun_ogrencilere_gorunur(tmp_path):
+    path = tmp_path / "etiketler.json"
+    path.write_text((ROOT / "data" / "belge_etiketleri.json").read_text(encoding="utf-8"), encoding="utf-8")
+    source = {"adres": "https://duzce.edu.tr/sayfa/fff3/yurt", "baslik": "Düzce Üniversitesi - Yurt", "konu": "ogrenci_yasami"}
+    assert bolum_cek.add_labels([source], "universite", path, general=True) == 1
+    assert label_errors(read_labels_file(str(path))) == []
+    label = load_labels(str(path)).label_for(source["adres"])
+    assert label.units == {"universite"} and label.levels == {"on_lisans", "lisans", "lisansustu"}
+
+
+def test_tek_bozuk_dosya_bolumu_dusurmez():
+    class Broken(FakeCrawler):
+        def process_url(self, url, category):
+            if "bozuk" in url:
+                raise ValueError("okunamadi")
+            return super().process_url(url, category)
+
+    records, problems = bolum_cek.fetch([_source("sayfa/1/bozuk"), _source("sayfa/3/staj")], Broken())
+    assert len(records) == 1 and "okunurken hata: ValueError" in problems[0][1]
+
+
 def test_cogu_alinamazsa_veri_degismez(tmp_path, monkeypatch, capsys):
     kb = tmp_path / "kb.json"
     kb.write_text("[]", encoding="utf-8")
