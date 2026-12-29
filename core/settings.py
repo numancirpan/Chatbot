@@ -86,6 +86,9 @@ JUDGE_MODEL = _text("CHATBOT_JUDGE_MODEL", "qwen3.6:35b-a3b")
 # Cevap yazan modele giden kanit parcasi sayisi (tek ayar). Parcalar ortalama ~700, en fazla 1200
 # karakter; 20 parca + istem ~5-9 bin token eder. Ilk kelime canlida 5 saniyeyi asarsa 15'e indirilebilir.
 ANSWER_CHUNKS = max(1, _number("CHATBOT_ANSWER_CHUNKS", 20))
+# Ayni belgenin art arda gelen kanit parcalari metindeki sirasiyla tek kanitta birlesir
+# (core/chatbot.py _join_consecutive_parts). Kapatmak icin CHATBOT_JOIN_CONSECUTIVE_PARTS=0.
+JOIN_CONSECUTIVE_PARTS = _flag("CHATBOT_JOIN_CONSECUTIVE_PARTS", True)
 # Ollama'nin varsayilan baglami 4096 token; uzun kanitta istem kesiliyordu (CHECKPOINT.md).
 # 20 kanit parcasiyla istem ~8-10 bin token (Turkce ~3 karakter/token); 8192 kesiyordu.
 ANSWER_NUM_CTX = _number("CHATBOT_ANSWER_NUM_CTX", 16384)

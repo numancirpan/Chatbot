@@ -137,8 +137,15 @@ def _english_hints(query: str) -> int:
 def looks_english(query: str) -> bool:
     """Arayuz dili verilmediginde: soru Ingilizce mi? Turkce harf yoksa ve en az iki Ingilizce
     ishlev kelimesi varsa evet ("Is the internship mandatory?"). "staj kac gun" gibi
-    Turkce harfsiz Turkce sorular bu kelimeleri tasimaz."""
-    return not _TURKISH_LETTERS.search(str(query or "")) and _english_hints(query) >= 2
+    Turkce harfsiz Turkce sorular bu kelimeleri tasimaz.
+
+    Uc ya da daha fazla Ingilizce islev kelimesi varsa Turkce harf olsa da Ingilizcedir: Ingilizce cumle icinde
+    Turkce bir kisaltma ya da ad ("How do I apply for the double major program (ÇAP)?", "Düzce") soruyu Turkce
+    yapmaz; once bu soruya Turkce cevap gidiyordu (29 Ara, Gemini'siz yol kontrolu)."""
+    hints = _english_hints(query)
+    if hints >= 3:
+        return True
+    return not _TURKISH_LETTERS.search(str(query or "")) and hints >= 2
 
 
 def needs_turkish_search(query: str, answer_language: str) -> bool:

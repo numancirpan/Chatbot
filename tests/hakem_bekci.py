@@ -13,6 +13,9 @@ Calisma klasorune dokunmaz: git'ten okur (git show) ve rapor commit'ini gecici b
 acik dal, degisiklikler ve main oldugu gibi kalir. force-push yapmaz. Ara kararlar var/hakem altinda
 saklanir; bilgisayar kapanirsa ayni kosu kaldigi yerden surer.
 
+Veri cekme: ayni pencere, GitHub'da bekleyen bolum listesi varsa (veri-istek/<ad>) onu da ceker ve sonucu
+veri/<ad> dalina gonderir; kurallari ve guvenlik sinirlari pipeline/veri_istegi.py'de.
+
 Uzaktan izleme: durum hakem-durum dalindaki README.md'ye yazilir (is basinda, puanlarken ve beklerken
 araliklarla); telefondan GitHub'da acilir. "Son haber" eskidiyse script ya da bilgisayar durmustur.
 """
@@ -31,6 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from pipeline import veri_istegi  # noqa: E402
 from tests import hakem_siki  # noqa: E402
 
 RESULT_BRANCH = "olcum-sonuclari"
@@ -409,10 +413,31 @@ def trial_sets() -> list:
     ]
 
 
+def fetch_requested_data(attempts: dict) -> None:
+    """Bekleyen veri isteklerini yapar. Hata bekciyi durdurmaz; istek MAX_ATTEMPTS kez denenir."""
+    for branch in veri_istegi.waiting(remote_branches(f"{veri_istegi.REQUEST_PREFIX}*"), remote_branches(f"{veri_istegi.RESULT_PREFIX}*")):
+        if attempts.get(branch, 0) >= MAX_ATTEMPTS:
+            continue
+        attempts[branch] = attempts.get(branch, 0) + 1
+        name = branch.removeprefix(veri_istegi.REQUEST_PREFIX)
+        say(f"Veri istegi: {name}. Universite sitesinden yavas yavas cekiliyor, uzun surebilir.")
+        status.write(f"Veri çekiliyor: {name}")
+        try:
+            counts = veri_istegi.run_request(branch, git, WORK_DIR, push_files)
+        except (HakemError, ValueError, OSError, subprocess.SubprocessError) as exc:
+            say(f"UYARI veri istegi {name}: {exc}")
+            status.write(f"Sorun: veri {name}", public_text(exc))
+            continue
+        summary = ", ".join(f"{unit}: {count} kaynak" for unit, count in counts.items())
+        say(f"Veri gonderildi: {veri_istegi.RESULT_PREFIX}{name} ({summary})")
+        status.write(f"Veri geldi: {name}", summary)
+
+
 def watch(prompts: list, minutes: float) -> None:
     say(f"Bekliyor: {RESULT_BRANCH} dalina {minutes:g} dakikada bir bakiliyor. Durdurmak icin Ctrl+C.")
     status.write("Açıldı, yeni koşu bekliyor")
     attempts: dict = {}
+    data_attempts: dict = {}
     announced = None
     while True:
         try:
@@ -435,6 +460,7 @@ def watch(prompts: list, minutes: float) -> None:
                         attempts[number] = 0  # gecici engel (ag, Ollama): duzelene kadar denenir
                     elif attempts[number] >= MAX_ATTEMPTS:
                         say(f"Kosu {number} {MAX_ATTEMPTS} kez denendi, bekci yeniden acilana kadar atlaniyor.")
+            fetch_requested_data(data_attempts)  # once puanlama, sonra veri
         except HakemError as exc:
             say(f"UYARI: {exc}")
         status.write("Bekliyor, yeni koşu yok", every=STATUS_WAITING_MINUTES)
