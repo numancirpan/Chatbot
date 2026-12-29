@@ -162,7 +162,7 @@ export class Stage extends Component<Props> {
     return (
       <main ref={this.root} className={this.props.className}>
         {this.props.children}
-        <div ref={this.flight} aria-hidden className="pointer-events-none absolute z-20 origin-top-left opacity-0">
+        <div ref={this.flight} aria-hidden className="pointer-events-none absolute top-0 left-0 z-20 w-0 origin-top-left opacity-0">
           <Building />
         </div>
       </main>
