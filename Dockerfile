@@ -16,7 +16,7 @@ COPY requirements-api.txt .
 RUN pip install -r requirements-api.txt onnx==1.24.0 huggingface_hub==1.33.0
 COPY core/ core/
 COPY pipeline/ pipeline/
-COPY data/chunks.json data/
+COPY data/chunks.json data/bolum_kaynaklari.json data/
 RUN python pipeline/build_vectors.py
 
 
@@ -34,7 +34,7 @@ COPY requirements-api.txt .
 RUN pip install -r requirements-api.txt
 
 COPY core/ core/
-COPY data/chunks.json data/knowledge_base.json data/belge_etiketleri.json data/
+COPY data/chunks.json data/knowledge_base.json data/belge_etiketleri.json data/bolum_kaynaklari.json data/
 COPY api.py .
 COPY --from=hazirlik /app/models/e5-onnx/ models/e5-onnx/
 COPY --from=hazirlik /app/db/vectors/ db/vectors/
