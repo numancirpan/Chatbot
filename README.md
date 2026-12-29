@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 29.12.2026 20:09
+Son haber: 29.12.2026 20:19
 
-answer (eski istem): 57/94
+answer (eski istem): 77/94
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
