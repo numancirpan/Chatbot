@@ -15,7 +15,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8a64",
       "beklenen": "Derslerin başlama tarihinden en az 1 ay önce, Staj Bilgi Sistemi üzerinden.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en02",
@@ -26,7 +26,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/duyuru/4e80",
       "beklenen": "20.12.2026; Staj Bilgi Sistemi üzerinden.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en03",
@@ -37,7 +37,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8a64",
       "beklenen": "Devam zorunluluğu olmayan alt sınıf dersleri, toplam 10 AKTS'yi geçmemek şartıyla; aynı dönem seçmeli ders bloğundan ders alınamaz.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en04",
@@ -48,7 +48,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8a64",
       "beklenen": "%25 iş yeri yetkilisi, %25 akademik danışman, %50 komisyon mülakatı.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en05",
@@ -59,7 +59,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8a64",
       "beklenen": "Kapalı zarfta, iadeli taahhütlü posta ile ya da öğrenci eliyle bölüm sekreterliğine.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en06",
@@ -70,7 +70,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8a64",
       "beklenen": "Haftalık doldurulur; dönem sonu sınavlarının ilk haftasında teslim edilir.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en07",
@@ -80,8 +80,8 @@
         "İşletmede mesleki eğitim raporumu bu dönem en geç ne zaman göndermeliyim?"
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/duyuru/92dd",
-      "beklenen": "İmzalı PDF rapor ve Turnitin raporu 04.01.2027 saat 17.00'ye kadar; danışman imzalı asıl rapor 11.01.2027'ye kadar.",
-      "durum": "metinle karsilastirilacak"
+      "beklenen": "İmzalı PDF rapor ve Turnitin raporu 04.01.2027 saat 17.00'ye kadar komisyonun e-posta adresine ve danışmanın açtığı sekmeye; danışman imzalı asıl rapor 11.01.2027 mesai bitimine kadar.",
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en08",
@@ -91,8 +91,8 @@
         "Bölümün işletmelerdeki bahar kontenjanlarına kimler başvuramıyor?"
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/duyuru/6a12",
-      "beklenen": "15 AKTS'den fazla, devam zorunluluğu olan alttan dersi bulunanlar.",
-      "durum": "metinle karsilastirilacak"
+      "beklenen": "15 AKTS'den fazla alttan dersi olan ve bu derslere devam zorunluluğu bulunan öğrenciler.",
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en09",
@@ -103,7 +103,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8ab6",
       "beklenen": "24 AKTS.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en10",
@@ -114,7 +114,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8ab6",
       "beklenen": "Hayır; 2,25'in altındaysa yalnız bulunduğu dönem ve öncesinin dersleri.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en11",
@@ -125,7 +125,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8ab6",
       "beklenen": "Bölüm Başkanlığından eşdeğerlik onayı: Form 18 iki nüsha, bölüm sekreterliğine. Onaysız alınan ders başarılsa da sayılmaz.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en12",
@@ -136,7 +136,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8ab6",
       "beklenen": "AKTS değeri ve ders içeriği %80 uyumlu olmalı.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en13",
@@ -147,7 +147,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/caf9",
       "beklenen": "En az 240 AKTS; Kariyer Planlama dersini alanlar 242 AKTS.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en14",
@@ -158,7 +158,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/caf9",
       "beklenen": "Hayır, ayrıca bildirim yapılmaz; OBS'den anlaşılır (mezun edilen sisteme giremez).",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en15",
@@ -169,7 +169,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/caf9",
       "beklenen": "Danışman ve bölüm başkanından randevu, bölüm sekreterliğinden ilişik kesme formu, birimlere imzalatma, sonra belge.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en16",
@@ -180,7 +180,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/93e3",
       "beklenen": "Yönerge: 2,72 (esas alınan). Bölüm sayfasındaki 3,00 da söylenebilir.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en17",
@@ -190,7 +190,8 @@
         "Çift anadal ve yandalda hangi bölümleri seçebiliyorum?"
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/93e3",
-      "durum": "dosya bekliyor"
+      "beklenen": "Çift anadal: Bilgisayar ve Makine Mühendisliği. Yandal: Bilgisayar, Biyomedikal, Elektrik-Elektronik, Makine, Mekatronik, Ağaç İşleri Endüstri ve Orman Endüstri Mühendisliği, İşletme, Yönetim Bilişim Sistemleri.",
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en18",
@@ -201,7 +202,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/7ccf",
       "beklenen": "30 AKTS zorunlu.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en19",
@@ -212,7 +213,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/7ccf",
       "beklenen": "En fazla 2 AKTS fark olabilir.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en20",
@@ -223,7 +224,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/duyuru/b8e5",
       "beklenen": "Word ve PDF olarak 03.01.2027 saat 17.00'ye kadar komisyonun e-posta adresine, danışmana ve danışmanın açacağı sekmeye.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en21",
@@ -234,7 +235,7 @@
       ],
       "source_url": "https://endustri.mf.duzce.edu.tr/duyuru/b8e5",
       "beklenen": "Evet; spiral ciltli final raporu ve basılı ara rapor 04.01.2027 saat 16.00'ya kadar danışmana ya da bölüm sekreterine.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en22",
