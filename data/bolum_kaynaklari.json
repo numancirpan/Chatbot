@@ -5,6 +5,7 @@
     "Yeni bolum: bolumler altina bir giris yeter; kod degismez (core/bolumler.py okur). ad, fakulte, site, ders_kodlari ve durum alanlari orada anlatilir. Arayuz secenegi web/src/config/site.ts'de closed: true ile durur.",
     "durum: hazirlik = testi gecmedi, belgeleri yalniz bolum secilince ya da anilinca gelir; acik = testi gecti. acik yapilinca site.ts'deki closed da kalkar (tests/test_bolum_kalibi.py ikisini birlikte denetler).",
     "baslik: ogrencinin kaynak olarak gorecegi ad; bolumun adiyla baslar. konu: belge_etiketleri.json'daki konular'dan biri. donem: yalniz o doneme ait kaynakta; donem degisince guncellenir.",
+    "genel: bolum degildir; universitenin butun ogrencileri icin gecerli sayfalar (burs, yurt, ulasim, kutuphane, Erasmus). core/bolumler.py bu girisi okumaz, bot onu bolum sanmaz. Alinmayanlar: tarihi gecmis burs duyurulari, bos basvuru formlari, sik degisen fiyat listeleri ve ogrenci adi tasiyan sonuc listeleri.",
     "yan_yana: belgede iki liste yan yana duruyorsa (eski ve yeni mufredat) soldan saga adlari; her liste ayri okunur.",
     "Ogrenci listesi, not listesi gibi kisi adi tasiyan dosyalar eklenmez.",
     "Makine'den alinmayanlar: 2024 oncesi kayitlilarin uc cift anadal plani (taranmis resim) ve 2025-2026 yaz okulu ders listesi (Excel'in icinde resim) okunamiyor; Staj Uygulama Esaslari'nin 2023 surumunun yenisi listede; tarihi gecmis sinav programlari, bilgilendirme toplantisi duyurulari ve lisansustu sayfalari alinmadi (29 Aralik'ta butun sayfalar yeniden tarandi); yaz staji donemleri resmi data/supplemental_sources.json'a elle yazildi.",
@@ -332,6 +333,44 @@
         {"adres": "https://content.duzce.edu.tr/file/2f81f059-0958-4981-b91c-67adf9e34152", "baslik": "Çevre Mühendisliği - Form 3a İşveren Staj Değerlendirme Anketi", "konu": "staj"},
         {"adres": "https://content.duzce.edu.tr/file/c730e403-c9d8-4878-b3f7-7bbe0ef2d38e", "baslik": "Çevre Mühendisliği - Form 3b Öğrenci Staj Değerlendirme Anketi", "konu": "staj"},
         {"adres": "https://content.duzce.edu.tr/file/5c10b16d-80c9-4439-b544-89aecb5472d9", "baslik": "Çevre Mühendisliği - Staj Defteri Taslağı", "konu": "staj"}
+      ]
+    }
+  },
+  "genel": {
+    "universite": {
+      "ad": "Düzce Üniversitesi",
+      "site": "duzce.edu.tr",
+      "kaynaklar": [
+        {"adres": "https://duzce.edu.tr/sayfa/0cc5/ucretsiz-yemek-bursu-destegi", "baslik": "Düzce Üniversitesi - Ücretsiz Yemek Bursu Desteği", "konu": "burs"},
+        {"adres": "https://content.duzce.edu.tr/file/b3d55112-e645-4485-aa49-ff0bfe53f8a7", "baslik": "Düzce Üniversitesi - Yemek Bursu Yönergesi (yemek bursu sayfasındaki)", "konu": "burs"},
+        {"adres": "https://sks.duzce.edu.tr/sayfa/E44A/sikca-sorulan-sorular", "baslik": "Düzce Üniversitesi - Kısmi Zamanlı Öğrenci Sıkça Sorulan Sorular", "konu": "burs"},
+        {"adres": "https://content.duzce.edu.tr/file/a1e5d3f6-1e32-4065-8fd2-da088e42b1ab", "baslik": "Düzce Üniversitesi - Kısmi Zamanlı Öğrenci Mevzuatı", "konu": "burs"},
+        {"adres": "https://sks.duzce.edu.tr/duyuru/3758/skur-genclik-programi-basvulari-basladi", "baslik": "Düzce Üniversitesi - İŞKUR Gençlik Programı Bilgilendirme ve Katılım Şartları", "konu": "burs", "donem": "2026-2027"},
+        {"adres": "https://cdn.duzce.edu.tr/File/GetFile/a0651162-035e-49e8-93c6-5be5894fe17a", "baslik": "Düzce Üniversitesi - YÖK Destek Bursları", "konu": "burs"},
+        {"adres": "https://duzce.edu.tr/sayfa/2b7e/ogrenci-barinma-destek-birimi", "baslik": "Düzce Üniversitesi - Öğrenci Barınma Destek Birimi", "konu": "ogrenci_yasami"},
+        {"adres": "https://duzce.edu.tr/sayfa/73ee/yurt-bilgileri", "baslik": "Düzce Üniversitesi - Yurt Bilgileri", "konu": "ogrenci_yasami"},
+        {"adres": "https://duzce.edu.tr/sayfa/a32b/ogrencilerimize-ucretsiz-ring-seferleri", "baslik": "Düzce Üniversitesi - Ücretsiz Ring Seferleri", "konu": "ogrenci_yasami"},
+        {"adres": "https://duzce.edu.tr/sayfa/75d1/yemekhane-ve-kafeteryalar", "baslik": "Düzce Üniversitesi - Yemekhane ve Kafeteryalar", "konu": "ogrenci_yasami"},
+        {"adres": "https://w3.api.duzce.edu.tr/ed37/beslenme-hizmetleri", "baslik": "Düzce Üniversitesi - Beslenme Hizmetleri", "konu": "ogrenci_yasami"},
+        {"adres": "https://duzce.edu.tr/sayfa/0cf2/kizilay-butik-ogrenci-butigi", "baslik": "Düzce Üniversitesi - Kızılay Butik (Öğrenci Butiği)", "konu": "ogrenci_yasami"},
+        {"adres": "https://content.duzce.edu.tr/file/bc9ead0f-2b29-4967-9217-dc335c3d9d67", "baslik": "Düzce Üniversitesi - Kızılay Butik Yararlanma Koşulları", "konu": "ogrenci_yasami"},
+        {"adres": "https://duzce.edu.tr/sayfa/bf46/pskolojk-dansma-ve-rehberlk-brm", "baslik": "Düzce Üniversitesi - Psikolojik Danışma ve Rehberlik Birimi", "konu": "ogrenci_yasami"},
+        {"adres": "https://sks.duzce.edu.tr/sayfa/180b/saglik-hizmetleri-birimi", "baslik": "Düzce Üniversitesi - Sağlık Hizmetleri Birimi", "konu": "ogrenci_yasami"},
+        {"adres": "https://engelsiz.duzce.edu.tr/sayfa/5a09/basvurular-ve-sleyis", "baslik": "Düzce Üniversitesi - Engelsiz Üniversite Başvurular ve İşleyiş", "konu": "ogrenci_yasami"},
+        {"adres": "https://kutuphane.duzce.edu.tr/sayfa/f58c/s-s-s", "baslik": "Düzce Üniversitesi - Kütüphane Sıkça Sorulan Sorular", "konu": "ogrenci_yasami"},
+        {"adres": "https://kutuphane.duzce.edu.tr/sayfa/d322/kitap-odunc-islemleri", "baslik": "Düzce Üniversitesi - Kütüphane Kitap Ödünç İşlemleri", "konu": "ogrenci_yasami"},
+        {"adres": "https://duzce.edu.tr/sayfa/9577/spor-tesisleri", "baslik": "Düzce Üniversitesi - Spor Tesisleri", "konu": "ogrenci_yasami"},
+        {"adres": "https://sks.duzce.edu.tr/sayfa/9F2F/spor-tesisleri", "baslik": "Düzce Üniversitesi - Spor Tesisleri (Sağlık Kültür ve Spor)", "konu": "ogrenci_yasami"},
+        {"adres": "https://duzce.edu.tr/idari/sks/2e00/spor-hizmetleri-birimi", "baslik": "Düzce Üniversitesi - Spor Hizmetleri Birimi", "konu": "ogrenci_yasami"},
+        {"adres": "https://sks.duzce.edu.tr/duyuru/a8ad/ogrenci-topluluklari-guncelleme-ve-kurulus-slemleri", "baslik": "Düzce Üniversitesi - Öğrenci Toplulukları Güncelleme ve Kuruluş İşlemleri", "konu": "ogrenci_yasami", "donem": "2026-2027"},
+        {"adres": "https://duzce.edu.tr/sayfa/17c9/kampuslerimiz", "baslik": "Düzce Üniversitesi - Kampüslerimiz", "konu": "ogrenci_yasami"},
+        {"adres": "https://eduroam.duzce.edu.tr/sayfa/ae12/os", "baslik": "Düzce Üniversitesi - Eduroam Kablosuz Ağ Bağlantısı", "konu": "ogrenci_yasami"},
+        {"adres": "https://panel.duzce.edu.tr/Dosya/GetFile/af446c05-a4bf-41fa-be33-853f0cf7dcc3", "baslik": "Düzce Üniversitesi - OBS Şifresini Unutma ve Yeni Şifre Alma", "konu": "ders_kaydi"},
+        {"adres": "https://ogrenciisleri.duzce.edu.tr/duyuru/8324/2026-2027-guz-yariyili-ders-kayitlari", "baslik": "Düzce Üniversitesi - 2026-2027 Güz Yarıyılı Ders Kayıtları", "konu": "ders_kaydi", "donem": "2026-2027 Güz"},
+        {"adres": "https://uluslararasiofis.duzce.edu.tr/sayfa/cc6f/erasmus-ogrenm-harketllg", "baslik": "Düzce Üniversitesi - Erasmus+ Öğrenim Hareketliliği", "konu": "degisim"},
+        {"adres": "https://uluslararasiofis.duzce.edu.tr/sayfa/318e/erasmus-staj-hareketllg", "baslik": "Düzce Üniversitesi - Erasmus+ Staj Hareketliliği", "konu": "degisim"},
+        {"adres": "https://uluslararasiofis.duzce.edu.tr/sayfa/f59d/skca-sorulan-sorular", "baslik": "Düzce Üniversitesi - Uluslararası Ofis Sıkça Sorulan Sorular", "konu": "degisim"},
+        {"adres": "https://duzce.edu.tr/Sayfa/270c/farabi-degisim-programi", "baslik": "Düzce Üniversitesi - Farabi Değişim Programı", "konu": "degisim"}
       ]
     }
   }
