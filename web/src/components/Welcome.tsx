@@ -10,7 +10,7 @@ const order = (n: number) => ({ "--n": n }) as CSSProperties;
 export function WelcomeTitle() {
   const { pick } = useI18n();
   return (
-    <div data-fade className="relative w-full max-w-180 px-4.5 pt-[clamp(1.25rem,9vh,6.5rem)] pb-6.5 text-center text-hero-foreground">
+    <div data-fade className="relative w-full max-w-220 px-4.5 pt-[clamp(1.25rem,8vh,6.5rem)] pb-6.5 text-center text-hero-foreground">
       <h1 className="rise text-[clamp(2rem,5vw,3.125rem)] leading-[1.12] font-bold text-balance">{pick(site.welcome.title)}</h1>
       <p className="rise mx-auto mt-2.5 max-w-[46ch] text-balance text-hero-muted" style={order(1)}>
         {pick(site.welcome.body)}
@@ -24,7 +24,7 @@ export function WelcomeQuestions({ onAsk }: { onAsk: (question: string) => void 
   const { t, pick } = useI18n();
   const { program } = useProgram();
   return (
-    <div data-fade className="relative w-full max-w-180 px-3.5 pt-3.5 pb-[calc(var(--scene)+0.5rem)] text-hero-muted">
+    <div data-fade className="relative w-full max-w-220 px-3.5 pt-3.5 pb-[calc(var(--scene)+0.5rem)] text-hero-muted">
       <ul aria-label={t("welcome.questions")} className="flex flex-wrap justify-center gap-2 pb-4">
         {sampleQuestionsFor(program).map(({ question }, index) => (
           // Telefonda üç soru: dördüncüsü manzarayı ekranın dışına iterdi.
