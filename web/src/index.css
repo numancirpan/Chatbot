@@ -42,6 +42,17 @@
   #root {
     height: 100%;
   }
+  :root {
+    /* Karşılama manzarasının ve binanın boyu. */
+    --scene: clamp(150px, 34vh, 300px);
+    --house: clamp(110px, 21vh, 180px);
+  }
+  @media (max-width: 520px) {
+    :root {
+      --scene: 150px;
+      --house: 96px;
+    }
+  }
   body {
     background: var(--background);
     color: var(--foreground);
@@ -68,7 +79,68 @@
   }
 }
 
+/* Girişler ve bina. Ekranlar arası geçiş burada değil, components/Stage.tsx'te. Yalnızca transform ve opacity. */
+@layer components {
+  .rise {
+    animation: rise 0.28s cubic-bezier(0.2, 0.85, 0.25, 1) calc(var(--n, 0) * 50ms) backwards;
+  }
+  .hill-in {
+    animation: hill-in 0.7s cubic-bezier(0.2, 0.85, 0.25, 1) backwards;
+  }
+  .shake {
+    animation: shake 0.3s;
+  }
+  .building [data-lit] {
+    opacity: 0.16;
+    transition: opacity 0.2s;
+  }
+  .building [data-lit="true"] {
+    opacity: 1;
+  }
+  .building.is-searching [data-lit] {
+    animation: lamp 1.5s calc(var(--i) * 0.17s) infinite both;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes hill-in {
+  from {
+    opacity: 0;
+    transform: translateY(70%);
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+@keyframes lamp {
+  0%,
+  55%,
+  100% {
+    opacity: 0.15;
+  }
+  20%,
+  35% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* Aramada pencereler sönük kalmasın: hareketsiz ve yanık durur. */
+  .building.is-searching [data-lit] {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {

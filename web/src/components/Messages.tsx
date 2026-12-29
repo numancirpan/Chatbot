@@ -1,5 +1,5 @@
 import { ActionBarPrimitive, MessagePrimitive } from "@assistant-ui/react";
-import { CheckIcon, CircleAlertIcon, CopyIcon, InfoIcon, RefreshCwIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, InfoIcon, RefreshCwIcon } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import type { AssistantMessage } from "@/chat/store";
 import { FeedbackButtons, FeedbackNote, useFeedback } from "@/components/Feedback";
@@ -8,6 +8,7 @@ import { Sources } from "@/components/Sources";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 import { copyText, dailyQuotaResetHour } from "@/lib/answer";
+import { cn } from "@/lib/utils";
 
 export function UserMessage() {
   return (
@@ -32,19 +33,10 @@ function Waiting({ stage }: { stage: AssistantMessage["stage"] }) {
   const label =
     stage?.step === "read" ? t("stage.read", { n: stage.titles.length }) : stage?.step === "write" ? t("stage.write") : t("stage.search");
   return (
-    <div className="flex gap-3">
-      <span aria-hidden className="mt-2 flex h-3 shrink-0 items-center gap-1">
-        {[0, 150, 300].map((delay) => (
-          <span key={delay} className="size-2 animate-pulse rounded-full bg-link" style={{ animationDelay: `${delay}ms` }} />
-        ))}
-      </span>
-      <div className="min-w-0">
-        <p>{label}</p>
-        {stage?.step === "read" ? (
-          <p className="line-clamp-2 text-sm text-muted-foreground">{stage.titles.slice(0, 3).join(" · ")}</p>
-        ) : null}
-        {slow ? <p className="text-sm text-muted-foreground">{t("stage.slow")}</p> : null}
-      </div>
+    <div className="text-muted-foreground">
+      <p>{label}</p>
+      {stage?.step === "read" ? <p className="line-clamp-2 text-sm">{stage.titles.slice(0, 3).join(" · ")}</p> : null}
+      {slow ? <p className="text-sm">{t("stage.slow")}</p> : null}
     </div>
   );
 }
@@ -62,10 +54,12 @@ function Notice({ title, children, action }: { title?: string; children: ReactNo
   );
 }
 
-const Retry = () => {
+const Retry = ({ primary = false }: { primary?: boolean }) => {
   const { t } = useI18n();
   return (
-    <ActionBarPrimitive.Reload className={buttonVariants({ variant: "outline", className: "mt-2.5 text-foreground" })}>
+    <ActionBarPrimitive.Reload
+      className={buttonVariants({ variant: primary ? "default" : "outline", className: cn("mt-2.5", !primary && "text-foreground") })}
+    >
       <RefreshCwIcon />
       {t("error.retry")}
     </ActionBarPrimitive.Reload>
@@ -129,12 +123,9 @@ export function AnswerMessage({ message, isLast }: { message: AssistantMessage; 
         </div>
       ) : null}
       {message.status === "error" ? (
-        <div role="alert" className="flex gap-2.5">
-          <CircleAlertIcon className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden />
-          <div>
-            <p>{t(message.error === "network" ? "error.network" : "error.server")}</p>
-            {isLast ? <Retry /> : null}
-          </div>
+        <div role="alert">
+          <p className="text-destructive">{t(message.error === "network" ? "error.network" : "error.server")}</p>
+          {isLast ? <Retry primary /> : null}
         </div>
       ) : null}
 

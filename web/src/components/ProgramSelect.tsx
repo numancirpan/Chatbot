@@ -9,19 +9,20 @@ import { cn } from "@/lib/utils";
  * cihazın kendi seçim listesi açılır, klavye ve ekran okuyucu ek kod istemeden çalışır, dokunma
  * alanı da üniversite adıyla birlikte bütün bloktur.
  */
-export function ProgramSelect({ onHero }: { onHero: boolean }) {
+export function ProgramSelect({ panelOpen }: { panelOpen: boolean }) {
   const { t, pick } = useI18n();
   const { program, setProgram } = useProgram();
   const current = openPrograms.find((item) => item.value === program);
 
   return (
     <div className="relative flex min-h-11 w-fit max-w-full min-w-0 flex-col justify-center rounded-xl leading-tight has-focus-visible:ring-3 has-focus-visible:ring-ring px-1.5">
-      <p className="truncate font-heading text-base font-bold md:hidden">{pick(site.university)}</p>
+      {/* Masaüstünde ad yan panelde yazar; panel gizliyse burada. */}
+      <p className={cn("truncate font-heading text-base font-bold", panelOpen && "md:hidden")}>{pick(site.university)}</p>
       <p
         aria-hidden
         className={cn(
-          "flex min-w-0 items-center gap-1 text-[0.8125rem] md:text-base md:font-semibold",
-          onHero ? "text-hero-muted md:text-hero-foreground" : "text-muted-foreground md:text-foreground",
+          "flex min-w-0 items-center gap-1 text-[0.8125rem] text-hero-muted",
+          panelOpen && "md:text-base md:font-semibold md:text-hero-foreground",
         )}
       >
         <span className="truncate">{current ? pick(current.label) : null}</span>
