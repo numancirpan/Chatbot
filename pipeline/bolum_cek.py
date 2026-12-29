@@ -161,7 +161,7 @@ def raw_type(content: bytes) -> str:
     if content[:4] == b"\xd0\xcf\x11\xe0":
         return "ole"  # eski .doc/.xls
     if content[:2] == b"PK":
-        return "xlsx" if b"xl/workbook" in content else "docx"
+        return "xlsx" if b"xl/workbook" in content else "pptx" if b"ppt/slides/" in content else "docx"
     if content[:3] == b"\xff\xd8\xff":
         return "jpg"
     if content[:4] == b"\x89PNG":
