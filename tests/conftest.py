@@ -91,3 +91,14 @@ def own_record_db(tmp_path, monkeypatch):
         monkeypatch.setattr(sys.modules["api"], "_feedback_store", None)
         monkeypatch.setattr(sys.modules["api"], "_question_log", None)
         monkeypatch.setattr(sys.modules["api"], "_candidate_store", None)
+
+
+@pytest.fixture(autouse=True)
+def no_question_limits(monkeypatch):
+    """Testler tek adresten art arda sorar; soru siniri yalniz tests/test_soru_siniri.py'de aciktir."""
+    from core import settings
+
+    for name in ("BROWSER_QUESTIONS_PER_MINUTE", "BROWSER_QUESTIONS_PER_DAY", "NETWORK_QUESTIONS_PER_MINUTE", "NETWORK_QUESTIONS_PER_DAY"):
+        monkeypatch.setattr(settings, name, 0)
+    if "api" in sys.modules:
+        monkeypatch.setattr(sys.modules["api"], "_question_limiter", None)

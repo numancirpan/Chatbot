@@ -1,6 +1,22 @@
 # SITE_ADDRESS ornekleri:
 #   1-2-3-4.sslip.io  -> HTTPS (Let's Encrypt sertifikasi otomatik)
 #   :80               -> yalnizca HTTP (CI testi ya da yerel deneme)
+{
+	# Ziyaretcinin IP adresi hicbir gunlukte kalmasin (sitede "IP adresiniz kaydedilmez" yaziyor). Erisim gunlugu
+	# zaten acik degil, ama Caddy bir istek hata alinca (or. yayin sirasinda api kapaliyken) istegin tamamini yaziyor.
+	log {
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip delete
+				request>remote_port delete
+				request>client_ip delete
+				request>headers delete
+			}
+		}
+	}
+}
+
 {$SITE_ADDRESS} {
 	encode gzip
 

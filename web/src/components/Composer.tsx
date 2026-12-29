@@ -1,6 +1,8 @@
-import { AuiIf, ComposerPrimitive } from "@assistant-ui/react";
+import { AuiIf, ComposerPrimitive, useAuiState } from "@assistant-ui/react";
 import { ArrowUpIcon, SquareIcon } from "lucide-react";
+import { QuestionLength } from "@/components/QuestionLength";
 import { buttonVariants } from "@/components/ui/button";
+import { MAX_QUESTION_CHARS } from "@/config/limits";
 import { useI18n } from "@/i18n";
 import { isTrial } from "@/lib/trial";
 import { useMediaQuery } from "@/lib/use-media-query";
@@ -11,16 +13,17 @@ export function Composer({ first = false, className }: { first?: boolean; classN
   const { t } = useI18n();
   // Dokunmatikte kendiliğinden odaklanmak klavyeyi açıp ekranın yarısını kapatır.
   const mouse = useMediaQuery("(pointer: fine)");
+  const length = useAuiState((state) => state.composer.text.length);
   return (
     <ComposerPrimitive.Root
-      className={cn("flex items-end gap-2 rounded-2xl border-[1.5px] bg-card p-1.5 pl-4 focus-within:border-link", className)}
+      className={cn("flex flex-wrap items-end gap-x-2 rounded-2xl border-[1.5px] bg-card p-1.5 pl-4 focus-within:border-link", className)}
     >
       <ComposerPrimitive.Input
         id="soru"
         autoFocus={mouse}
         rows={1}
         maxRows={6}
-        maxLength={2000}
+        maxLength={MAX_QUESTION_CHARS}
         aria-label={t("composer.label")}
         placeholder={t(first ? "composer.first" : "composer.next")}
         className="min-h-11 min-w-0 flex-1 resize-none bg-transparent py-2.5 leading-6 outline-none placeholder:text-muted-foreground"
@@ -35,6 +38,7 @@ export function Composer({ first = false, className }: { first?: boolean; classN
           <SquareIcon className="size-4! fill-current" />
         </ComposerPrimitive.Cancel>
       </AuiIf>
+      <QuestionLength length={length} />
     </ComposerPrimitive.Root>
   );
 }

@@ -3,6 +3,7 @@ import { CheckIcon, CircleAlertIcon, CopyIcon, InfoIcon, RefreshCwIcon } from "l
 import { useEffect, useState, type ReactNode } from "react";
 import type { AssistantMessage } from "@/chat/store";
 import { FeedbackButtons, FeedbackNote, useFeedback } from "@/components/Feedback";
+import { LimitNotice } from "@/components/LimitNotice";
 import { Markdown } from "@/components/Markdown";
 import { Sources } from "@/components/Sources";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -122,6 +123,9 @@ export function AnswerMessage({ message, isLast }: { message: AssistantMessage; 
       {/* Yanıt bulunamadıysa sunucunun yine de listelediği belgeler soruyla ilgili değildir. */}
       {kind === "noSource" ? null : <Sources messageId={message.id} sources={message.sources} />}
 
+      {message.status === "limited" && message.limit ? (
+        <LimitNotice limit={message.limit}>{isLast ? <Retry /> : null}</LimitNotice>
+      ) : null}
       {message.status === "stopped" ? (
         <div className="text-muted-foreground">
           <p>{t("stopped")}</p>
