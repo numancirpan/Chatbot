@@ -103,6 +103,11 @@ jobs.push(() => guard("eski sohbet", async () => {
   check("eski sohbet: kaynak bağlantısı ve eski açıklama duruyor", (await p.getByRole("link", { name: /Bilgisayar Mühendisliği - Staj/ }).isVisible()) && (await p.getByText("Kaynak bulunamadı").isVisible()));
   check("eski sohbet: konsol temiz", !p.errs.length, JSON.stringify(p.errs)); await p.context().close();
 }));
+for (const [n, vp, dark] of [["masaustu", DESK, true], ["mobil", MOB, false]]) jobs.push(() => guard(`madde ${n}`, async () => {
+  const p = await page({ vp, dark }); await ask(p, "Yaz okulunda en fazla kaç AKTS ders alabilirim?"); await p.getByRole("heading", { name: "Kaynaklar" }).waitFor(); await S(800);
+  const card = p.locator("button[data-numbers]", { hasText: /Madde \d+/ }).first(); await card.click(); await S(500); await card.scrollIntoViewIfNeeded(); await shot(p, `madde-${n}`);
+  check(`madde ${n}: açılan kartta madde ve cümle var`, await p.locator("figure:visible", { hasText: /Madde \d+/ }).first().isVisible()); await p.context().close();
+}));
 jobs.push(() => guard("selam ve kriz", async () => {
   const p = await page();
   for (const q of ["merhaba", "yaşamak istemiyorum"]) {
