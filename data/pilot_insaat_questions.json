@@ -15,7 +15,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/3f79",
       "beklenen": "Staj Bilgi Sistemi (SBS) üzerinden.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in02",
@@ -26,7 +26,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/3f79",
       "beklenen": "Staj Defteri, Staj Sicil Fişi, İşveren Staj Değerlendirme Anketi ve Öğrenci Staj Değerlendirme Anketi; ıslak imzalı, SBS'ye.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in03",
@@ -37,7 +37,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/4b40",
       "beklenen": "Staj Bilgi Sistemi üzerinden; formlar fakültenin formlar sayfasında.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in04",
@@ -48,7 +48,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/02ca",
       "beklenen": "Evet; 4. sınıfta bir dönem iş yeri eğitimi ve yaz stajları tamamlanmalı.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in05",
@@ -59,7 +59,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
       "beklenen": "Bölüm sekreterine (M6 Blok, 3. kat); Dekanlık evrak kayda değil.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in06",
@@ -70,7 +70,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
       "beklenen": "Hayır; öğrenci işlerinden doğrulama kodlu, e-imzalı transkript.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in07",
@@ -81,7 +81,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
       "beklenen": "Hayır; ıslak imzalı dilekçe ve transkript bölüm sekreterine teslim edilir.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in08",
@@ -92,7 +92,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
       "beklenen": "Transkriptte başarısız ders olmamalı; öğrenci işleriyle görüşülüp sildirilir.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in09",
@@ -103,7 +103,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
       "beklenen": "Hayır; tarih yönergenin 9. maddesine göre belirlenir.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in10",
@@ -114,7 +114,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
       "beklenen": "Ayda en az bir kez.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in11",
@@ -125,7 +125,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
       "beklenen": "Staj dersini daha önce alıp YZ aldıysa evet; staja hiç kayıt olmadıysa hayır.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in12",
@@ -136,7 +136,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
       "beklenen": "Hayır.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in13",
@@ -147,7 +147,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
       "beklenen": "Hayır.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in14",
@@ -158,7 +158,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
       "beklenen": "Hayır; yaz okulunda başarısız olunursa şartlar sağlanınca yaz sonundaki sınava girilebilir.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in15",
@@ -169,7 +169,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
       "beklenen": "Hayır; DVZ alınan ya da hiç alınmamış ders için hak verilmez.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in16",
@@ -180,7 +180,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
       "beklenen": "Harç yatırıldıysa şart değil; yine de önerilir.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in17",
@@ -191,7 +191,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/duyuru/677f",
       "beklenen": "24 AKTS.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in18",
@@ -202,7 +202,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/duyuru/677f",
       "beklenen": "Hayır, yaz okulu süresince staj yapılamaz.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in19",
@@ -213,7 +213,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/duyuru/677f",
       "beklenen": "Kayıt süresinin bitimini izleyen ilk 2 iş günü içinde fakülteye dilekçeyle başka derse kayıt, toplam 24 AKTS'yi aşmadan.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in20",
@@ -224,7 +224,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/duyuru/43ec",
       "beklenen": "Hayır, bölüm başkanlığından önceden eşdeğerlik onayı gerekir.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in21",
@@ -235,7 +235,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/02ca",
       "beklenen": "Hayır, isteyenlere kontenjan dahilinde bir yıl; öğretim süresine dahil değil.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in22",
@@ -246,7 +246,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/sayfa/02ca",
       "beklenen": "Bilgisayar, Elektrik-Elektronik ve Makine Mühendisliği.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in23",
@@ -256,7 +256,8 @@
         "Güz ders kayıtlarında dikkat etmem gereken en önemli kurallar neler?"
       ],
       "source_url": "file/165476b0",
-      "durum": "dosya bekliyor"
+      "beklenen": "Kayıt OBS'den bilgisayarla yapılır, mobil uygulamadan yapılmaz; danışman onayı olmadan geçersizdir; harç ödemesi gerekenler önce öder; ders kayıt onay formu saklanır. (Güz tarihleri: 07-18 Eylül kayıt, 21-23 Eylül ekle-sil. Çoğu sayılırsa yeter.)",
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in24",
@@ -267,7 +268,7 @@
       ],
       "source_url": "https://im.mf.duzce.edu.tr/duyuru/a1e9",
       "beklenen": "6 Ocak Çarşamba 18.00.",
-      "durum": "metinle karsilastirilacak"
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "in25",
@@ -277,7 +278,8 @@
         "Geçen yaz okulunda bölümde hangi dersler açıldı?"
       ],
       "source_url": "file/badd6d23",
-      "durum": "dosya bekliyor"
+      "beklenen": "Statik, Akışkanlar Mekaniği, Hidrolik ve Hidroloji, Zemin Mekaniği, Temel Mühendisliği I, Mühendislik Jeolojisi, Diferansiyel Denklemler.",
+      "durum": "metinle karsilastirildi"
     }
   ]
 }

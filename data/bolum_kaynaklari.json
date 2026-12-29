@@ -8,6 +8,7 @@
     "yan_yana: belgede iki liste yan yana duruyorsa (eski ve yeni mufredat) soldan saga adlari; her liste ayri okunur.",
     "Ogrenci listesi, not listesi gibi kisi adi tasiyan dosyalar eklenmez.",
     "Makine'den alinmayanlar: 2024 oncesi kayitlilarin uc cift anadal plani (taranmis resim) ve 2025-2026 yaz okulu ders listesi (Excel'in icinde resim) okunamiyor; Staj Uygulama Esaslari'nin 2023 surumunun yenisi listede; tarihi gecmis sinav programlari, bilgilendirme toplantisi duyurulari ve lisansustu sayfalari alinmadi (29 Aralik'ta butun sayfalar yeniden tarandi); yaz staji donemleri resmi data/supplemental_sources.json'a elle yazildi.",
+    "Bolum sayfasinda duran ama yururlukten kalkmis belgeler alinmaz, gecerlisi zaten veride: Biyomedikal'in 2018 Cift Anadal Yonergesi, Elektrik-Elektronik'in eski Ozel Ogrenci Yonergesi, Endustri'nin 2019 Isletmede Mesleki Egitim Yonergesi. Biyomedikal'in final duyurusundaki ilk dosya vize programi, ogretim planinin ilk dosyasi eski ve yeni plani yan yana gosteren degisiklik tablosu oldugu icin alinmadi. Sitede acilmayanlar (404): Cevre'nin stajyerlerin izleyecegi yol belgesi, Mekatronik'in basvuru is akis semasi.",
     "29 Aralik'ta eklenen alti bolumden alinmayanlar: ogrenci adi tasiyabilecek ornek staj defterleri, danisman atama listeleri ve Insaat mezuniyet komisyonu kararlari; EBS'deki ogretim planlari (robots.txt kapali: Elektrik-Elektronik, Insaat ve Cevre'nin plani yalniz orada); Elektrik-Elektronik'in Google E-Tablo'daki ders ve sinav programlari (universite adresi degil); eski mufredatlar; Biyomedikal'in 2019 tek-cift duyurusu ve icerigi baska siteye giden Yaz Okulu sayfasi."
   ],
   "bolumler": {
@@ -113,7 +114,6 @@
         {"adres": "https://content.duzce.edu.tr/file/92b7d7a4-d894-4d29-9e6c-72701bfcd343", "baslik": "Endüstri Mühendisliği - Transkriptte Çift Görünen Ders Düzeltme İş Akış Şeması", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/cde93c7f-ef99-4b66-a5c8-2e2e1d56b67a", "baslik": "Endüstri Mühendisliği - Yatay-Dikey Geçiş İntibak Başvurusu İş Akış Şeması", "konu": "muafiyet_intibak"},
         {"adres": "https://content.duzce.edu.tr/file/4c8a0027-bd95-4e4e-95a9-e738a93e66d7", "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim Bilgi Sistemi Akış Şeması", "konu": "isletmede_mesleki_egitim"},
-        {"adres": "https://content.duzce.edu.tr/file/d0df1a61-8ace-46f7-979d-8c0db14e001a", "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim Yönergesi", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://content.duzce.edu.tr/file/8f00145a-77f2-4517-b86d-6846a2a50a8c", "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim Kılavuzu", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://content.duzce.edu.tr/file/d9ffa57f-00c2-4368-8c60-406b5cdd6620", "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim Danışman Tercih Formu", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://content.duzce.edu.tr/file/b2f3fa6e-9ca0-4746-b41b-422656bd4053", "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim Yöneticisi Değerlendirme Formu", "konu": "isletmede_mesleki_egitim"},
@@ -172,7 +172,6 @@
         {"adres": "https://content.duzce.edu.tr/file/5814d8b5-e834-4b93-9035-870bf643b107", "baslik": "Elektrik-Elektronik Mühendisliği - Bitirme Projesi ve Mühendislik Tasarımı Formu", "konu": "mezuniyet"},
         {"adres": "https://content.duzce.edu.tr/file/b7118516-ac4a-4475-b949-0141b9c3d29d", "baslik": "Elektrik-Elektronik Mühendisliği - İntibak Dilekçesi (AKTS ve Kodu Farklı Dersler)", "konu": "muafiyet_intibak"},
         {"adres": "https://content.duzce.edu.tr/file/ffb3d768-ea9b-4f1b-b20b-eb255275f29a", "baslik": "Elektrik-Elektronik Mühendisliği - Özel Öğrenci Başvuru Formu", "konu": "muafiyet_intibak"},
-        {"adres": "https://content.duzce.edu.tr/file/d30371f4-f4bf-4a4a-9a57-17eb5d9f167f", "baslik": "Elektrik-Elektronik Mühendisliği - Özel Öğrenci Yönergesi", "konu": "muafiyet_intibak"},
         {"adres": "https://content.duzce.edu.tr/file/4e75d8ec-49d1-4805-a5ce-9d9eb8e8fe6e", "baslik": "Elektrik-Elektronik Mühendisliği - Özel Öğrenci Dönüşü İntibak Formu", "konu": "muafiyet_intibak"},
         {"adres": "https://content.duzce.edu.tr/file/c224234e-77bc-4067-8aec-aa103ef783fe", "baslik": "Elektrik-Elektronik Mühendisliği - Teknoloji Fakültesine Ders Saydırma Tablosu", "konu": "muafiyet_intibak"},
         {"adres": "https://cdn.duzce.edu.tr/File/GetFile/ca0ff0ca-d8e9-4744-8ca5-57f7f9d44e01", "baslik": "Elektrik-Elektronik Mühendisliği - Yaz Okulu EK 1 Bölümden Ders Alma Formu", "konu": "yaz_okulu"},
@@ -213,7 +212,6 @@
         {"adres": "https://content.duzce.edu.tr/file/bd541a83-6eb8-438b-a7ed-f1618902e23c", "baslik": "Mekatronik Mühendisliği - İşletmede Mesleki Eğitim Değerlendirme Formu", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://content.duzce.edu.tr/file/a6633116-6cad-44ee-b4e1-0b21f0487025", "baslik": "Mekatronik Mühendisliği - İşletmede Mesleki Eğitim Dosyası", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://content.duzce.edu.tr/file/67ba98b6-f0cb-4c81-8a42-7dc5010aa269", "baslik": "Mekatronik Mühendisliği - Sigorta Priminin Dekanlıkça Ödeneceğine Dair Belge", "konu": "isletmede_mesleki_egitim"},
-        {"adres": "https://content.duzce.edu.tr/file/3d668656-dade-41cc-acc0-a0698dba4651", "baslik": "Mekatronik Mühendisliği - İşletmede Mesleki Eğitim Başvurusu ve Süreci İş Akış Şeması", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://content.duzce.edu.tr/file/fb6d0161-7816-42ce-8dfe-22c1d150797f", "baslik": "Mekatronik Mühendisliği - Tek-Çift Ders Sınavı Başvurusu İş Akış Şeması", "konu": "sinavlar"},
         {"adres": "https://content.duzce.edu.tr/file/1366c290-72ec-4bbf-b57a-98d4b1dbad69", "baslik": "Mekatronik Mühendisliği - İngilizce Muafiyet Sınavı İş Akış Şeması", "konu": "yabanci_dil"},
         {"adres": "https://content.duzce.edu.tr/file/38968fe8-70b6-4759-8bb6-2d00c4a64977", "baslik": "Mekatronik Mühendisliği - Yatay-Dikey Geçiş İntibak Başvurusu İş Akış Şeması", "konu": "muafiyet_intibak"},
@@ -285,7 +283,6 @@
         {"adres": "https://biyomedikal.mf.duzce.edu.tr/sayfa/9e99/letisim", "baslik": "Biyomedikal Mühendisliği - İletişim", "konu": "ders_kaydi"},
         {"adres": "https://biyomedikal.mf.duzce.edu.tr/duyuru/83b1/dansman-terch-formlar-hakknda-duyuru", "baslik": "Biyomedikal Mühendisliği - 2026-2027 Danışman Tercih Formları", "konu": "mezuniyet", "donem": "2026-2027 güz"},
         {"adres": "https://biyomedikal.mf.duzce.edu.tr/duyuru/4b17/2026-2027-guz-donemi-final-sinav-programi", "baslik": "Biyomedikal Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/e3d2050b-a398-44ee-be7f-806e1fbd0b67", "baslik": "Biyomedikal Mühendisliği - Staj Yönergesi", "konu": "staj"},
         {"adres": "https://content.duzce.edu.tr/file/2139c9a3-3b2d-4a64-8d0c-1937c2cd83dc", "baslik": "Biyomedikal Mühendisliği - Staj Oryantasyon Sunumu", "konu": "staj"},
         {"adres": "https://content.duzce.edu.tr/file/3ed564d4-236d-40a9-b7a3-e6568ede2ada", "baslik": "Biyomedikal Mühendisliği - Staj Defteri Hazırlama Kitapçığı", "konu": "staj"},
         {"adres": "https://content.duzce.edu.tr/file/fe720ebb-79f3-42ca-844b-868c8a4b0e2a", "baslik": "Biyomedikal Mühendisliği - Ara Dönem Staj Başvuru Dilekçesi", "konu": "staj"},
@@ -302,18 +299,15 @@
         {"adres": "https://cdn.duzce.edu.tr/File/GetFile/8a743e20-3162-47ba-baab-95cb4294105b", "baslik": "Biyomedikal Mühendisliği - Bitirme Projesi Ara Rapor Kapağı", "konu": "mezuniyet"},
         {"adres": "https://cdn.duzce.edu.tr/File/GetFile/ac4a5474-eec2-4062-b907-2a5fb98f98ff", "baslik": "Biyomedikal Mühendisliği - Bitirme Projesi Ara Rapor İçeriği", "konu": "mezuniyet"},
         {"adres": "https://cdn.duzce.edu.tr/File/GetFile/136d1f74-44e7-461f-813b-b89b55cbc37e", "baslik": "Biyomedikal Mühendisliği - Bitirme Tezi Taslağı", "konu": "mezuniyet"},
-        {"adres": "https://content.duzce.edu.tr/file/1944764c-db74-4ca4-aed9-05db9612d8c8", "baslik": "Biyomedikal Mühendisliği - Çift Anadal Programı Yönergesi", "konu": "cap_yandal"},
         {"adres": "https://content.duzce.edu.tr/file/e114a690-a4ed-46c7-8667-542441328fea", "baslik": "Biyomedikal Mühendisliği - Bilgisayar Mühendisliği ile Çift Anadal Protokolü", "konu": "cap_yandal"},
         {"adres": "https://content.duzce.edu.tr/file/cff31dc7-66c6-4878-8b4f-3471e0693196", "baslik": "Biyomedikal Mühendisliği - Elektrik-Elektronik Mühendisliği ile Çift Anadal Protokolü", "konu": "cap_yandal"},
         {"adres": "https://content.duzce.edu.tr/file/2f074c3c-a368-4a25-8fd7-240ef00a06fb", "baslik": "Biyomedikal Mühendisliği - Makine Mühendisliği ile Çift Anadal Protokolü", "konu": "cap_yandal"},
         {"adres": "https://content.duzce.edu.tr/file/01807e5f-be96-4839-b05a-e007dc16feba", "baslik": "Biyomedikal Mühendisliği - Ders Aktarma Formu", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/61780cbd-0354-4445-9487-6331096c8e1f", "baslik": "Biyomedikal Mühendisliği - Ders Saydırma-Sildirme Dilekçesi", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/102afb11-9574-4bc3-a828-868dd75de5f2", "baslik": "Biyomedikal Mühendisliği - 2023-2024 Girişliler Öğretim Planı", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/2601c7eb-1a1d-4cf3-a97d-fb6fac108ae1", "baslik": "Biyomedikal Mühendisliği - 2024-2025 ve Sonrası Girişliler Öğretim Planı (Birinci Dosya)", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/a849e0a5-2a1c-4fbf-818f-786a4b69e60a", "baslik": "Biyomedikal Mühendisliği - 2024-2025 ve Sonrası Girişliler Öğretim Planı (İkinci Dosya)", "konu": "ders_kaydi"},
+        {"adres": "https://content.duzce.edu.tr/file/a849e0a5-2a1c-4fbf-818f-786a4b69e60a", "baslik": "Biyomedikal Mühendisliği - 2024-2025 ve Sonrası Girişliler Öğretim Planı", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/edf9979d-93b5-4c34-8638-fac9cd75efe1", "baslik": "Biyomedikal Mühendisliği - 2026-2027 Güz Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/9acb5cc5-59af-4efb-92b6-99f454e89a66", "baslik": "Biyomedikal Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/3ea9b5ad-4870-4163-9297-6ba88ef0a704", "baslik": "Biyomedikal Mühendisliği - 2026-2027 Güz Final Sınav Programı (İkinci Dosya)", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
+        {"adres": "https://content.duzce.edu.tr/file/3ea9b5ad-4870-4163-9297-6ba88ef0a704", "baslik": "Biyomedikal Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
     "cevre_muhendisligi": {
@@ -324,7 +318,6 @@
       "durum": "hazirlik",
       "kaynaklar": [
         {"adres": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj", "baslik": "Çevre Mühendisliği - Staj", "konu": "staj"},
-        {"adres": "https://cevre.mf.duzce.edu.tr/Dokumanlar/cevre_mf/Dosyalar/STAJYER%20%C3%96GRENCILER%20I%C3%87IN%20IZLENECEK%20YOL_5050830.docx", "baslik": "Çevre Mühendisliği - Stajyer Öğrenciler İçin İzlenecek Yol", "konu": "staj"},
         {"adres": "https://cevre.mf.duzce.edu.tr/sayfa/81fb/s-yeri-egitimi", "baslik": "Çevre Mühendisliği - İş Yeri Eğitimi", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://cevre.mf.duzce.edu.tr/sayfa/2748/bolum-baskanindan-mesaj", "baslik": "Çevre Mühendisliği - Bölüm Tanıtımı", "konu": "yabanci_dil"},
         {"adres": "https://cevre.mf.duzce.edu.tr/sayfa/86ac/letisim", "baslik": "Çevre Mühendisliği - İletişim", "konu": "ders_kaydi"},

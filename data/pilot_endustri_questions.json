@@ -245,7 +245,8 @@
         "2025 girişliyim, birinci sınıf güz döneminde toplam kaç AKTS ders var?"
       ],
       "source_url": "file/d26eb0c7",
-      "durum": "dosya bekliyor"
+      "beklenen": "30 AKTS (2024-2025 ve sonrası girişlilerin planı, 1. yarıyıl).",
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en23",
@@ -255,7 +256,8 @@
         "Bitirme projesinde danışmanı nasıl seçiyoruz?"
       ],
       "source_url": "file/ff4cdaca",
-      "durum": "dosya bekliyor"
+      "beklenen": "Proje konusu öğretim elemanıyla önceden görüşülür, Bitirme Projesi Danışman Tercih Formu doldurulup ilan edilen tarihlerde Bitirme Projesi Komisyonuna iletilir; atamayı tercihleri dikkate alarak komisyon yapar. TÜBİTAK gibi projesi süren öğrenci istediği danışmanla çalışabilir.",
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en24",
@@ -265,7 +267,8 @@
         "Güz dönemi ilk final sınavı hangi gün?"
       ],
       "source_url": "file/c43a74ac",
-      "durum": "dosya bekliyor"
+      "beklenen": "4 Ocak 2027 Pazartesi (ilk sınavlar 10.30'da).",
+      "durum": "metinle karsilastirildi"
     },
     {
       "id": "en25",
@@ -275,7 +278,8 @@
         "İngilizce I-II muafiyet sınavına nasıl başvuruyorum?"
       ],
       "source_url": "file/bb5826f8",
-      "durum": "dosya bekliyor"
+      "beklenen": "Bölümün Formlar sayfasındaki başvuru dilekçesi doldurulup çıktısı imzalanır; bölüm sekreterliğine elden götürülür, il dışındaysa e-postayla gönderilir. Uygun bulunursa öğrencinin adı sitedeki listeye eklenir.",
+      "durum": "metinle karsilastirildi"
     }
   ]
 }
