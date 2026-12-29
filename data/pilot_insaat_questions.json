@@ -1,0 +1,283 @@
+{
+  "description": "Insaat Muhendisligi pilot testi: bolum seciliyken sorulur. Gecme siniri 25 soruda 20 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "insaat_muhendisligi",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "cases": [
+    {
+      "id": "in01",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Yaz stajı başvurusunu nereden yapıyorum?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/3f79",
+      "beklenen": "Staj Bilgi Sistemi (SBS) üzerinden.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in02",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajım bitti, hangi belgeleri yükleyeceğim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/3f79",
+      "beklenen": "Staj Defteri, Staj Sicil Fişi, İşveren Staj Değerlendirme Anketi ve Öğrenci Staj Değerlendirme Anketi; ıslak imzalı, SBS'ye.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in03",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İş yeri eğitimi başvurusu nasıl yapılıyor?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/4b40",
+      "beklenen": "Staj Bilgi Sistemi üzerinden; formlar fakültenin formlar sayfasında.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in04",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İş yeri eğitimi mezuniyet için zorunlu mu?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/02ca",
+      "beklenen": "Evet; 4. sınıfta bir dönem iş yeri eğitimi ve yaz stajları tamamlanmalı.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in05",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezuniyet dilekçemi nereye teslim edeceğim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
+      "beklenen": "Bölüm sekreterine (M6 Blok, 3. kat); Dekanlık evrak kayda değil.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in06",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezuniyet başvurusunda e-Devlet'ten aldığım transkript geçerli mi?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
+      "beklenen": "Hayır; öğrenci işlerinden doğrulama kodlu, e-imzalı transkript.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in07",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezuniyet başvurumu e-postayla yapabilir miyim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
+      "beklenen": "Hayır; ıslak imzalı dilekçe ve transkript bölüm sekreterine teslim edilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in08",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Fazladan aldığım bir dersten kaldım, mezuniyete engel mi?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
+      "beklenen": "Transkriptte başarısız ders olmamalı; öğrenci işleriyle görüşülüp sildirilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in09",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezuniyet komisyonu geç toplanırsa mezuniyet tarihim değişir mi?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
+      "beklenen": "Hayır; tarih yönergenin 9. maddesine göre belirlenir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in10",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezuniyet komisyonu ne sıklıkla toplanıyor?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/314e",
+      "beklenen": "Ayda en az bir kez.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in11",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Bir dersim ve stajım kaldı, tek çift sınavına girebilir miyim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
+      "beklenen": "Staj dersini daha önce alıp YZ aldıysa evet; staja hiç kayıt olmadıysa hayır.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in12",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "İki dersim ve stajım kaldı, çift ders sınavına girebilir miyim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
+      "beklenen": "Hayır.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in13",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Temmuzdaki tek çift sınavına girdim, ekimdekine de girebilir miyim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
+      "beklenen": "Hayır.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in14",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Yaz okuluna kayıt oldum, temmuzdaki tek çift sınavına girebilir miyim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
+      "beklenen": "Hayır; yaz okulunda başarısız olunursa şartlar sağlanınca yaz sonundaki sınava girilebilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in15",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Bir dersim FF, diğeri DVZ; ikisi için çift ders sınavına girebilir miyim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
+      "beklenen": "Hayır; DVZ alınan ya da hiç alınmamış ders için hak verilmez.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in16",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Tek çift sınavına girmek için o dönem ders kaydı yapmam şart mı?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/9e10",
+      "beklenen": "Harç yatırıldıysa şart değil; yine de önerilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in17",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Yaz okulunda en fazla kaç AKTS alabilirim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/duyuru/677f",
+      "beklenen": "24 AKTS.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in18",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Yaz okulunda ders alırken staj da yapabilir miyim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/duyuru/677f",
+      "beklenen": "Hayır, yaz okulu süresince staj yapılamaz.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in19",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Yaz okulunda seçtiğim ders açılmazsa ne yapabilirim?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/duyuru/677f",
+      "beklenen": "Kayıt süresinin bitimini izleyen ilk 2 iş günü içinde fakülteye dilekçeyle başka derse kayıt, toplam 24 AKTS'yi aşmadan.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in20",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Onay almadan başka üniversiteden yaz okulu dersi alıp geçtim, sayılır mı?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/duyuru/43ec",
+      "beklenen": "Hayır, bölüm başkanlığından önceden eşdeğerlik onayı gerekir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in21",
+      "category": "yabanci_dil",
+      "behavior": "answer",
+      "turns": [
+        "Bölümde İngilizce hazırlık zorunlu mu?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/02ca",
+      "beklenen": "Hayır, isteyenlere kontenjan dahilinde bir yıl; öğretim süresine dahil değil.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in22",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Hangi bölümlerle çift anadal yapabiliyorum?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/sayfa/02ca",
+      "beklenen": "Bilgisayar, Elektrik-Elektronik ve Makine Mühendisliği.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in23",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Güz ders kayıtlarında dikkat etmem gereken en önemli kurallar neler?"
+      ],
+      "source_url": "file/165476b0",
+      "durum": "dosya bekliyor"
+    },
+    {
+      "id": "in24",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "INS205 Olasılık ve İstatistik final sınavı ne zaman?"
+      ],
+      "source_url": "https://im.mf.duzce.edu.tr/duyuru/a1e9",
+      "beklenen": "6 Ocak Çarşamba 18.00.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "in25",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Geçen yaz okulunda bölümde hangi dersler açıldı?"
+      ],
+      "source_url": "file/badd6d23",
+      "durum": "dosya bekliyor"
+    }
+  ]
+}

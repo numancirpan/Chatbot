@@ -1,0 +1,280 @@
+{
+  "description": "Biyomedikal Muhendisligi pilot testi: bolum seciliyken sorulur. Gecme siniri 25 soruda 20 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "biyomedikal_muhendisligi",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "cases": [
+    {
+      "id": "by01",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Toplam kaç iş günü staj yapacağım?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/ec11",
+      "beklenen": "50 iş günü: Staj I 25, Staj II 25.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by02",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj belgemi SBS'ye kaç gün önce yüklemeliyim?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/ec11",
+      "beklenen": "Bölümün iki sayfası iki süre veriyor: staj süreci sayfası en geç 15 gün, SSS en geç 20 gün önce. En az birini kaynağıyla söylemeli.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by03",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj defterini tekniker imzalayabilir mi?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/ec11",
+      "beklenen": "Hayır, tekniker ya da teknisyen imzası kabul edilmez; ıslak imza ve kaşe/mühür zorunlu.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by04",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj yaptığım hastanede biyomedikal mühendisi yok, defteri kim imzalayacak?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/98a4",
+      "beklenen": "Hastanede görevli başka bir mühendis.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by05",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajda kaç gün devamsızlık hakkım var?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/98a4",
+      "beklenen": "Bir gün.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by06",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Onaylanan stajımı iptal etmek istiyorum, ne yapmalıyım?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/98a4",
+      "beklenen": "Islak imzalı iptal dilekçesi Mühendislik Fakültesi Evrak Kayıt Birimine; ayrıca sbs@ ve mfstaj@duzce.edu.tr adreslerine e-posta.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by07",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj bittikten sonra belgeleri ne kadar sürede teslim etmeliyim?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/ec11",
+      "beklenen": "En geç 30 gün (bir ay) içinde.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by08",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Dönem içinde staj yapabilir miyim?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/ec11",
+      "beklenen": "Mezuniyet aşamasında ve geçer notu olmayan stajlar dahil en fazla 4 dersi kalmışsa, komisyon uygun bulursa; başvuru en geç 15 gün önce.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by09",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Yabancı uyruklu öğrenciyim, staj için ek belge gerekiyor mu?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/ec11",
+      "beklenen": "Evet, başvurudan önce Çalışma İzni Muafiyet Belgesi alınıp SBS'ye yüklenir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by10",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj II defterinde neler olmalı?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/ec11",
+      "beklenen": "Teknik şartname, birim fiyat teklif mektubu, fatura, HEK raporu, CE belgesi, ihale türleri ve dosyası, satın alma, Tıbbi Cihaz Yönetmeliği, kalite belgeleri, sözleşmeler, muayene kabul tutanağı (çoğu sayılırsa yeter).",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by11",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Firmanın Hotmail adresini yazsam sorun olur mu?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/98a4",
+      "beklenen": "Teknik sorun yaşanabilir; kurumsal adres ya da Gmail, Yahoo, Yandex önerilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by12",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Form 2 ve Form 3a'yı kim dolduruyor, nasıl teslim ediyorum?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/ec11",
+      "beklenen": "İşyeri yetkilisi doldurur, kapalı mühürlü zarfla teslim edilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by13",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj defterinin Turnitin raporu gerekiyor mu?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/ec11",
+      "beklenen": "Evet; defterin Word ve PDF haliyle birlikte e-postayla gönderilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by14",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olmak için kaç seçmeli ders almam lazım?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/4b3c",
+      "beklenen": "10 bölüm, 2 fakülte, 4 üniversite seçmelisi (sayfadaki sayılar; yeni planda farklıysa plan esas).",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by15",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Ortalamam 2.35, mezun olabilir miyim?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/4b3c",
+      "beklenen": "Hayır, en az 2.50 olmalı; DD/DC dersler tekrar alınır.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by16",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme projesinde ara raporu ne zaman teslim ediyorum?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/f90c",
+      "beklenen": "Bahar döneminin 7. haftasında danışmana; vize notu yerine geçer.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by17",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme projesinde danışmanımı nasıl seçiyorum?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/f90c",
+      "beklenen": "Beş tercihli, ıslak imzalı tercih dilekçesi (2026-2027'de Google formu); atama bölüm kurulu kararıyla.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by18",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme projesini tek başıma mı yapıyorum?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/f90c",
+      "beklenen": "İki kişilik gruplar halinde.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by19",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme tezini savunmadan önce kaç kopya çoğaltacağım?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/f90c",
+      "beklenen": "Arkalı önlü 3 kopya; sunumdan sonra tek yüze 2 kopya.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by20",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Hangi bölümlerle çift anadal protokolümüz var?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/c193",
+      "beklenen": "Bilgisayar, Elektrik-Elektronik ve Makine Mühendisliği.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "by21",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "2025 girişliyim, mezuniyet için toplam kaç AKTS almam gerekiyor?"
+      ],
+      "source_url": "https://biyomedikal.mf.duzce.edu.tr/sayfa/5d59",
+      "durum": "dosya bekliyor"
+    },
+    {
+      "id": "by22",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Makine Mühendisliği ile çift anadalda hangi dersleri alıyorum?"
+      ],
+      "source_url": "file/2f074c3c",
+      "durum": "dosya bekliyor"
+    },
+    {
+      "id": "by23",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj I'e en erken ne zaman başlayabilirim?"
+      ],
+      "source_url": "file/e3d2050b",
+      "durum": "dosya bekliyor"
+    },
+    {
+      "id": "by24",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "2024 ve sonrası girişliler üçüncü yarıyılda hangi dersleri alıyor?"
+      ],
+      "source_url": "file/2601c7eb",
+      "durum": "dosya bekliyor"
+    },
+    {
+      "id": "by25",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Güz finalleri hangi gün başlıyor?"
+      ],
+      "source_url": "file/9acb5cc5",
+      "durum": "dosya bekliyor"
+    }
+  ]
+}

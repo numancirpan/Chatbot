@@ -1,0 +1,281 @@
+{
+  "description": "Mekatronik Muhendisligi pilot testi: bolum seciliyken sorulur. Gecme siniri 25 soruda 20 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "mekatronik_muhendisligi",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "cases": [
+    {
+      "id": "mt01",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "2026-2027 bahar dönemi işletmede mesleki eğitim başvurusu en geç ne zaman?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/9afd",
+      "beklenen": "22 Ocak 2027 Cuma, Staj Bilgi Sistemi üzerinden.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt02",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitimle birlikte alttan ders alabilir miyim?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/9afd",
+      "beklenen": "Devam zorunluluğu olmayan alt sınıf dersleri, toplam 15 AKTS'yi geçmeyecek şekilde; ders bloğundan ders seçilemez.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt03",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitimde gece vardiyasında çalışabilir miyim?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/9afd",
+      "beklenen": "Hayır, kesinlikle yasak (Yönerge 13/4).",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt04",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmem cumartesi de çalışmamı istiyor, ne yapmalıyım?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/9afd",
+      "beklenen": "Önceden bildirilmeli, prim günü 6 gün üzerinden hesaplanmalı; habersiz çalışma sigorta açısından risklidir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt05",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitim mülakatı ne zaman yapılıyor?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/9afd",
+      "beklenen": "Final sınavlarının ikinci haftasında, yüz yüze; tarih ve yer final programında duyurulur.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt06",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitim dosyasını ne zaman teslim ediyorum?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/9afd",
+      "beklenen": "Finallerin ilk haftasında; renkli taranıp SBS'ye yüklenir, ıslak imzalı hali mülakatta komisyona verilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt07",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşyeri yetkilisi değerlendirme formunu sisteme yükleyemezse ne olacak?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/9afd",
+      "beklenen": "İmzalı ve kaşeli form kapalı zarfta iadeli taahhütlü posta ile ya da öğrenci eliyle ulaştırılır; elden getirilen zarf mülakatta komisyona verilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt08",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "MEM490 dersinde özet raporu ne sıklıkla gönderiyorum?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/duyuru/7dcd",
+      "beklenen": "Her 2 haftada bir, bir sayfalık Word raporu; dönemin son iş gününde ders sorumlusuna e-postayla.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt09",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitim dersini hiç almadım, tek çift ders sınavına girebilir miyim?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/d8bb",
+      "beklenen": "Hayır.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt10",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Tek çift ders sınavına başvuru formunu nereye veriyorum?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/d8bb",
+      "beklenen": "Form-15 danışmana imzalatılıp M1 Blok giriş katındaki Evrak Kayıt birimine verilir ya da mf@duzce.edu.tr adresine gönderilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt11",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Bahar sonundaki tek çift sınavında kalırsam yaz okulundan sonrakine girebilir miyim?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/d8bb",
+      "beklenen": "Hayır; bahar sonrası hak bir kez kullanılır.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt12",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Tek çift ders sınavının mazereti var mı?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/d8bb",
+      "beklenen": "Hayır.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt13",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Finale girmedim ve mazeret bildirmedim, bütünlemeye girebilir miyim?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/6f72",
+      "beklenen": "Hayır; girilirse not iptal edilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt14",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Ortalamamı yükseltmek için bütünlemeye girebilir miyim?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/6f72",
+      "beklenen": "Hayır, yalnız başarısız olunan dersler için.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt15",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Bölüme DGS ile geldim, okulu en fazla kaç yılda bitirmem gerekiyor?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/79e0",
+      "beklenen": "5 yıl.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt16",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Azami süre sonu sınavına ne kadar önce başvurmalıyım?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/79e0",
+      "beklenen": "Sınavdan 7 gün önce.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt17",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Son sınıftayım, bir dönemde en fazla kaç AKTS alabilirim?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/duyuru/1043",
+      "beklenen": "45 AKTS, alttan dersleri öncelikle almak şartıyla.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt18",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Biri FF ile kaldığım, diğeri ilk kez alacağım iki ders çakışıyor, ikisini de alabilir miyim?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/duyuru/1043",
+      "beklenen": "Evet; en az biri daha önce alınmış ve devamsızlıktan kalınmamış olmalı.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt19",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Danışmanım onayladıktan sonra ders seçimimi değiştirebilir miyim?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/duyuru/1043",
+      "beklenen": "Hayır, sonraki değişikliği yalnız danışman yapabilir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt20",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olmak için toplam kaç AKTS gerekiyor?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/9d29",
+      "beklenen": "240 AKTS; Kariyer Planlama dersini alanlar 242.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt21",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Diplomam hazırlansın diye ilişik kesmem gerekiyor mu?"
+      ],
+      "source_url": "https://mekatronik.mf.duzce.edu.tr/sayfa/9d29",
+      "beklenen": "Hayır, diploma kendiliğinden hazırlanır; teslim alırken gerekir.",
+      "durum": "metinle karsilastirilacak"
+    },
+    {
+      "id": "mt22",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "2024 girişliyim, ikinci sınıfta hangi zorunlu dersleri alacağım?"
+      ],
+      "source_url": "file/9984677d",
+      "durum": "dosya bekliyor"
+    },
+    {
+      "id": "mt23",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme tezinde hangi yazı tipi ve punto kullanılıyor?"
+      ],
+      "source_url": "file/fe8e97e9",
+      "durum": "dosya bekliyor"
+    },
+    {
+      "id": "mt24",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Yaz okulunda başka üniversiteden aldığım dersi nasıl saydırırım?"
+      ],
+      "source_url": "file/e2c83b25",
+      "durum": "dosya bekliyor"
+    },
+    {
+      "id": "mt25",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Güz finalleri hangi gün başlıyor?"
+      ],
+      "source_url": "file/859cc47d",
+      "durum": "dosya bekliyor"
+    }
+  ]
+}
