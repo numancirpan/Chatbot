@@ -82,7 +82,7 @@ export const site: SiteConfig = {
     { value: "mekatronik_muhendisligi", label: { tr: "Mekatronik Mühendisliği", en: "Mechatronics Engineering" }, closed: true },
     { value: "biyomedikal_muhendisligi", label: { tr: "Biyomedikal Mühendisliği", en: "Biomedical Engineering" }, closed: true },
     { value: "cevre_muhendisligi", label: { tr: "Çevre Mühendisliği", en: "Environmental Engineering" }, closed: true },
-    { value: "makine_muhendisligi", label: { tr: "Makine Mühendisliği", en: "Mechanical Engineering" }, closed: true },
+    { value: "makine_muhendisligi", label: { tr: "Makine Mühendisliği", en: "Mechanical Engineering" } },
     { value: "mimarlik", label: { tr: "Mimarlık", en: "Architecture" } },
     { value: "orman_muhendisligi", label: { tr: "Orman Mühendisliği", en: "Forest Engineering" } },
     { value: "", label: { tr: "Bölüm seçmeden", en: "No department" } },
