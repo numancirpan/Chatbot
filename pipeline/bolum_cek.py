@@ -109,12 +109,12 @@ def merge_records(existing: List[Dict], fetched: List[Dict]) -> List[Dict]:
     return [record for record in existing if label_key(record.get("url", "")) not in keys] + fetched
 
 
-def add_labels(sources: List[Dict], unit: str, path: Path = LABELS, general: bool = False) -> int:
+def add_labels(sources: List[Dict], unit: str, path: Path = LABELS, general: bool = False, reason: str = "") -> int:
     """Etiketi olmayan kaynaklari dosyanin sonuna, var olan satir bicimiyle ekler. Donus: eklenen sayisi."""
     data = read_labels_file(str(path))
     known = {document_key(url) for item in data["belgeler"] for url in [item["adres"], *item.get("kopyalar", [])]}
     levels = ALL_LEVELS if general else ["lisans"]
-    reason = f"{'üniversitenin' if general else 'bölümün'} kendi sitesi (data/bolum_kaynaklari.json)"
+    reason = reason or f"{'üniversitenin' if general else 'bölümün'} kendi sitesi (data/bolum_kaynaklari.json)"
     lines = []
     for source in sources:
         if document_key(source["adres"]) in known:

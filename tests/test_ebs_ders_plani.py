@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from core.etiketler import load_labels
+from pipeline import ebs_ders_plani
 from pipeline.ebs_ders_plani import PROGRAMS, add_turkish_names, plan_text, problems, read_page, turkish_names
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +54,37 @@ def test_iki_yariyilin_ortak_secmelileri_bir_kez_yazilir():
     assert "1. ve 2. YARIYIL SEÇMELİ DERSLERİ (BM Seçmelisi), her ders için T+U Saat: 3 + 0, Kredi: 3, AKTS: 4: BM420 Mimari; BM421 Grafik" in text
     assert re.search(r"1\. YARIYIL SEÇMELİ DERSLERİ .*BM472 Ağ \(.*AKTS: 5\)", text)
     assert re.search(r"2\. YARIYIL SEÇMELİ DERSLERİ .*BM472 Ağ \(.*AKTS: 4\)", text)
+
+
+def _department_page(name, *semesters):
+    return _html(*semesters).replace("Bilgisayar Mühendisliği", f"Mühendislik Fakültesi {name} Normal Öğretim")
+
+
+def test_tek_programli_bolumun_plani_kendi_adiyla_yazilir(tmp_path, monkeypatch):
+    """Elektrik-Elektronik, İnşaat ve Çevre'nin planı yalnız Eğitim Bilgi Sistemi'nde."""
+    records, labels, page = tmp_path / "ek.json", tmp_path / "etiket.json", tmp_path / "cevre.html"
+    records.write_text("[]", encoding="utf-8")
+    labels.write_text((ROOT / "data" / "belge_etiketleri.json").read_text(encoding="utf-8"), encoding="utf-8")
+    page.write_text(_department_page("Çevre Mühendisliği", [_course("CEV101", "Çevreye Giriş"), ["Toplam:", "3", "4"]]), encoding="utf-8")
+    monkeypatch.setattr(ebs_ders_plani, "SUPPLEMENTAL", records)
+    monkeypatch.setattr(ebs_ders_plani, "LABELS", labels)
+    assert ebs_ders_plani.main(["--bolum", f"cevre_muhendisligi={page}"]) == 0
+    assert ebs_ders_plani.main(["--bolum", f"cevre_muhendisligi={page}"]) == 0  # ikinci kez ekleyince çoğalmaz
+    (record,) = json.loads(records.read_text(encoding="utf-8"))
+    assert record["baslik"] == "Çevre Mühendisliği - Lisans Ders Planı, 2026-2027 Müfredatı"
+    assert "2026-2027 müfredatı, Çevre Mühendisliği, 1. YARIYIL DERS PLANI (yarıyıl toplamı 3 kredi, 4 AKTS): CEV101" in record["icerik"]
+    assert "Bilgisayar" not in record["icerik"] and "programın planı" not in record["icerik"]
+    lines = [line for line in labels.read_text(encoding="utf-8").splitlines() if record["url"] in line]
+    assert len(lines) == 1 and '"birim": ["cevre_muhendisligi"]' in lines[0]
+
+
+def test_yanlis_bolumun_sayfasi_yazilmaz(tmp_path, monkeypatch):
+    records, page = tmp_path / "ek.json", tmp_path / "insaat.html"
+    records.write_text("[]", encoding="utf-8")
+    page.write_text(_department_page("Çevre Mühendisliği", [_course("CEV101", "Çevreye Giriş"), ["Toplam:", "3", "4"]]), encoding="utf-8")
+    monkeypatch.setattr(ebs_ders_plani, "SUPPLEMENTAL", records)
+    assert ebs_ders_plani.main(["--bolum", f"insaat_muhendisligi={page}"]) == 1
+    assert json.loads(records.read_text(encoding="utf-8")) == []
 
 
 @pytest.fixture(scope="module")
