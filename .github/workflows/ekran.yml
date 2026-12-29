@@ -1,0 +1,37 @@
+# Yalnizca ekran/** dallarinda calisir: arayuzu sahte API ile acar, gercek tarayicida gezer,
+# ekran goruntulerini ve sonucu ayni dala yazar. Gemini'ye istek gitmez. main'e birlestirilmez.
+name: ekran
+on:
+  push:
+    branches: ["ekran/**"]
+    paths-ignore: ["ekran/sonuc/**"]
+permissions:
+  contents: write
+concurrency:
+  group: ekran-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ekran:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Arayuzu derle
+        run: cd web && npm ci --no-audit --no-fund && npm run build
+      - name: Tarayici
+        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Ekranlari gez
+        run: |
+          node ekran/sahte-api.mjs &
+          (cd web && npx vite preview &)
+          sleep 3
+          rm -rf ekran/sonuc && mkdir -p ekran/sonuc
+          node ekran/gez.mjs 2>&1 | tee ekran/sonuc/sonuc.txt || true
+      - name: Sonucu dala yaz
+        run: |
+          git config user.name "Numan Çırpan"
+          git config user.email "196259149+numancirpan@users.noreply.github.com"
+          git add -f ekran/sonuc && git commit -qm "Ekran görüntüleri" && git push -q
