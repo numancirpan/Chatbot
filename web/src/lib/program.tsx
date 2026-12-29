@@ -1,11 +1,11 @@
 import { createContext, use, useMemo, useState, type ReactNode } from "react";
-import { site } from "@/config/site";
+import { openPrograms, site } from "@/config/site";
 import { readItem, writeItem } from "@/lib/storage";
 
 /** Bu tarayıcıda daha önce seçilen bölüm; yoksa ya da listeden kalkmışsa ayar dosyasındaki varsayılan. */
 export function initialProgram(): string {
   const saved = readItem("bolum");
-  return site.programs.some((program) => program.value === saved) ? saved! : site.defaultProgram;
+  return openPrograms.some((program) => program.value === saved) ? saved! : site.defaultProgram;
 }
 
 const ProgramContext = createContext<{ program: string; setProgram: (value: string) => void } | null>(null);

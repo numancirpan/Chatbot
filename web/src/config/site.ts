@@ -44,6 +44,13 @@ export interface SampleQuestion {
   question: Localized;
 }
 
+export interface Program {
+  value: string;
+  label: Localized;
+  /** Verisi hazırlanan ama kendi testini geçmemiş bölüm: listede durur, öğrenciye gösterilmez. */
+  closed?: true;
+}
+
 export interface SiteConfig {
   university: Localized;
   assistantName: Localized;
@@ -53,7 +60,7 @@ export interface SiteConfig {
    * Üst çubuktaki bölüm listesi. value, sunucuya program_scope olarak gider (core/intents.py'deki adlar);
    * boş değer bölüm seçmeden sormaktır, bot gerekirse bölümü sorar.
    */
-  programs: { value: string; label: Localized }[];
+  programs: Program[];
   /** Öğrenci başka bölüm seçmediyse açılışta seçili gelen bölümün value değeri. */
   defaultProgram: string;
   defaultLanguage: Language;
@@ -70,6 +77,7 @@ export const site: SiteConfig = {
     { value: "bilgisayar_muhendisligi", label: { tr: "Bilgisayar Mühendisliği", en: "Computer Engineering" } },
     { value: "insaat_muhendisligi", label: { tr: "İnşaat Mühendisliği", en: "Civil Engineering" } },
     { value: "isletme", label: { tr: "İşletme", en: "Business Administration" } },
+    { value: "makine_muhendisligi", label: { tr: "Makine Mühendisliği", en: "Mechanical Engineering" }, closed: true },
     { value: "mimarlik", label: { tr: "Mimarlık", en: "Architecture" } },
     { value: "orman_muhendisligi", label: { tr: "Orman Mühendisliği", en: "Forest Engineering" } },
     { value: "", label: { tr: "Bölüm seçmeden", en: "No department" } },
@@ -177,3 +185,6 @@ export const site: SiteConfig = {
     },
   },
 };
+
+/** Öğrencinin seçebildiği bölümler; testi geçmemiş olanlar yok. */
+export const openPrograms = site.programs.filter((program) => !program.closed);

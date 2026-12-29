@@ -268,9 +268,47 @@ def test_toplu_kosu_uc_seti_dogru_bolumle_sorar():
     assert 'if [ "$SET" = "pilot_makine" ]; then PROGRAM="makine_muhendisligi"; fi' in workflow
 
 
-def test_arayuzde_olmayan_pilot_bolum_hazirlikta():
-    """Makine arayuze eklenirken (PR 3) etiket dosyasindaki "hazirlik" isareti de kalkmali; ikisi birlikte degisir."""
+@pytest.mark.parametrize("unit", sorted(DEPARTMENTS))
+def test_arayuz_secenegi_bolumun_durumuyla_ayni(unit):
+    """Testi gecmemis bolum arayuzde kapali durur ve belgeleri baska soruya gelmez; ikisi birlikte degisir."""
     site = (ROOT / "web" / "src" / "config" / "site.ts").read_text(encoding="utf-8")
-    units = load_labels().units
-    for unit in DEPARTMENTS:
-        assert bool(units[unit].get("hazirlik")) != (f'"{unit}"' in site), unit
+    line = next(line for line in site.splitlines() if f'value: "{unit}"' in line)
+    waiting = DEPARTMENTS[unit]["durum"] == "hazirlik"
+    assert ("closed: true" in line) == waiting
+    assert bool(load_labels().units[unit].get("hazirlik")) == waiting
+
+
+def test_yeni_bolum_yalniz_listeden_taninir(monkeypatch):
+    """Koda ve etiket dosyasina satir eklemeden: ad, site, fakulte, ders kodu ve hazirlik isareti listeden gelir."""
+    import importlib
+
+    from core import bolumler, etiketler, intents
+
+    new = {"ad": "Deneme Mühendisliği", "fakulte": "muhendislik", "site": "deneme.mf.duzce.edu.tr", "ders_kodlari": ["DNM"],
+           "durum": "hazirlik", "kaynaklar": []}
+    listed = {**bolumler.departments(), "deneme_muhendisligi": new}
+    try:
+        monkeypatch.setattr(bolumler, "departments", lambda: listed)
+        fresh = importlib.reload(intents)
+        assert fresh.infer_query_scope("Deneme Mühendisliği bölümünde staj kaç gün?") == "deneme_muhendisligi"
+        assert fresh.infer_course_code_scope("DNM 101 kaç AKTS?") == "deneme_muhendisligi"
+        assert fresh.PROGRAM_SCOPE_LABELS["deneme_muhendisligi"] == new["ad"]
+        assert fresh.SCOPE_FACULTIES["deneme_muhendisligi"] == "muhendislik"
+        labels = etiketler.load_labels()
+        assert labels.unit_chain("deneme_muhendisligi") == ["deneme_muhendisligi", "muhendislik_fakultesi", "universite"]
+        assert labels.units["deneme_muhendisligi"]["hazirlik"] is True
+        assert labels.units["deneme_muhendisligi"]["soruda"] == ["deneme muhendis"]
+    finally:
+        monkeypatch.undo()
+        importlib.reload(intents)
+
+
+@pytest.mark.parametrize("question,scope", [
+    ("Orman Endüstri Mühendisliği stajı kaç gün?", "orman_endustri_muhendisligi"),
+    ("Ağaç İşleri Endüstri Mühendisliği stajı", "agac_isleri_endustri_muhendisligi"),
+    ("İşletmede Mesleki Eğitim dersi ne zaman seçilir?", ""),
+    ("İşletme bölümünde İşletmede Mesleki Eğitim var mı?", "isletme"),
+    ("Makine Mühendisliğinde işletmede mesleki eğitim var mı?", MAKINE),
+])
+def test_bir_bolumun_adi_baskasininkine_karismaz(question, scope):
+    assert infer_query_scope(question) == scope
