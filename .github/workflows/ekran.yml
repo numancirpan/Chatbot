@@ -1,0 +1,42 @@
+# Gecici: yalniz bu dalda calisir, PR'dan once silinir. Arayuzu gercek API ve sahte dil modeliyle gezer.
+name: ekran
+on:
+  push:
+    branches: ["arayuz/kaynak-geri-bildirim-cj8fsp"]
+permissions:
+  contents: read
+concurrency:
+  group: ekran-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ekran:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        surum: [bu-dal, birlesik]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # birlesik: acik iki PR ile birlikte nasil gorunecegi. Sonuc hicbir yere gonderilmez.
+      - if: matrix.surum == 'birlesik'
+        run: |
+          git config user.name x && git config user.email x@x
+          git merge -q --no-edit origin/arayuz/ana-sayfa && git merge -q --no-edit origin/hiz/ayni-anda-cok-soru
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements-api.txt
+      - run: cd web && npm ci --no-audit --no-fund && npm run build
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: |
+          python ekran/api.py &
+          (cd web && npx vite preview &)
+          for i in $(seq 60); do curl -sf localhost:8000/health >/dev/null && break; sleep 2; done
+          node ekran/gez.mjs "$PWD/sonuc"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "ekran-${{ matrix.surum }}", path: sonuc/ }
