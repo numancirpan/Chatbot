@@ -1,6 +1,7 @@
 import type { Language } from "@/config/site";
 import type { AnswerKind } from "@/lib/answer";
-import { ApiError, resetMemory, sendFeedback, streamChat, type Contact, type Source, type UserReason } from "@/lib/api";
+import type { Contact, UserReason } from "@/lib/api";
+import { ApiError, resetMemory, sendFeedback, streamChat, type Source } from "@/lib/api";
 import { readItem, writeItem } from "@/lib/storage";
 import { createId } from "@/lib/utils";
 
