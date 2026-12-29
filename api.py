@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import functools
 import json
 import queue
 import time
@@ -8,6 +7,7 @@ import traceback
 from collections import OrderedDict
 from contextlib import asynccontextmanager
 from datetime import datetime
+from functools import wraps
 from threading import Lock, Thread
 from typing import Any, AsyncIterator, Callable, Dict, Iterator, List, Literal
 
@@ -267,7 +267,7 @@ def _print_failure(exc: Exception) -> None:
 def _without_details(ask: Callable[..., Dict[str, Any]]) -> Callable[..., Dict[str, Any]]:
     """Cevabi API bicimine getirir; hatanin ayrintisini gunlukte birakir, cagirana AnswerFailed verir."""
 
-    @functools.wraps(ask)
+    @wraps(ask)
     def wrapped(*args: Any, **kwargs: Any) -> Dict[str, Any]:
         try:
             return ChatResponse(**ask(*args, **kwargs)).model_dump()
