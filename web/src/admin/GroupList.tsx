@@ -112,7 +112,7 @@ function GroupItem({ group, onChanged, onCandidate, onExpired }: { group: Group 
         <ul className="divide-y border-l-[3px] pl-4">
           {group.records.map((record) => (
             <li key={`${record.kind}-${record.id}`} className="space-y-2 py-3">
-              {record.kind === "question" ? <QuestionItem item={record} /> : <FeedbackItem item={record} />}
+              {record.kind === "question" ? <QuestionItem item={record} onExpired={onExpired} /> : <FeedbackItem item={record} />}
             </li>
           ))}
         </ul>

@@ -12,6 +12,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from core import settings
 from core.doc_urls import current_document_url, source_key
 from core.intents import drop_excluded_terms, expand_search_terms
+from core.takvim import newest_calendar_indexes, promote_calendar_rows
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider, strip_code_fence, wait_notice
 
@@ -176,6 +177,8 @@ def choose_vector_backend() -> str:
 OTHER_UNIT_PENALTY = float(os.getenv("CHATBOT_OTHER_UNIT_PENALTY", "0.75"))
 # Lisans disi duzeyin (ön lisans, lisansüstü) ya da ayri programin (formasyon) belgesi; bolum secili olsa da uygulanir.
 OTHER_LEVEL_PENALTY = float(os.getenv("CHATBOT_OTHER_LEVEL_PENALTY", "0.75"))
+# Baska duzey / ozel grup parcalari adaylari doldurunca arama havuzu en cok bu kadara buyutulur (bkz. hybrid_search).
+MAX_SEARCH_POOL = int(os.getenv("CHATBOT_MAX_SEARCH_POOL", "160"))
 # Ayni tablonun (ayni belge, ayni tablo basligi) en fazla kac parcasi one gelir; fazlasi siranin sonuna gider.
 TABLE_CHUNKS_PER_TABLE = int(os.getenv("CHATBOT_TABLE_CHUNKS_PER_TABLE", "3"))
 
@@ -542,6 +545,11 @@ class RAGChatbot:
             if names_other_level(self.chunks[index], query):
                 scores[index] *= OTHER_LEVEL_PENALTY
                 other_level.add(index)
+        # Adaylarin cogu baska duzey ya da ozel grup belgesiyse (or. "Devamsızlık sınırı nedir?" sorusunda hazirlik
+        # yonergesinin onlarca parcasi) k sonucu doldurmaya yetecek kadar lisans parcasi kalmayabilir; o zaman
+        # aday havuzu bir kez buyutulur ki doldurmak icin geri plana alinan belgelere inilmesin.
+        if len(scores) - len(other_level) < k and other_level and pool < MAX_SEARCH_POOL:
+            return self.hybrid_search(query, k=k, pool=min(pool * 2, MAX_SEARCH_POOL))
         self._promote_matching_madde(scores, query, k)
         pool_size = max(k, RERANK_POOL) if self.enable_reranker else k
         ranked = sorted(scores, key=scores.get, reverse=True)
@@ -551,6 +559,10 @@ class RAGChatbot:
         # Bu yuzden baska duzey parcalari lisans parcalari bittikten sonra gelir: yeterli lisans parcasi varsa hic gelmez.
         ranked = [i for i in ranked if i not in other_level] + [i for i in ranked if i in other_level]
         ranked = spread_table_chunks(ranked, self.chunks)
+        # Tarih soran soruda guncel akademik takvimin ilgili satirlari ilk k'ya alinir (core/takvim.py).
+        ranked = promote_calendar_rows(
+            ranked, self.chunks, query, getattr(self.bm25_search, "bm25", None), k, self._calendar_indexes()
+        )
         candidates = unique_chunks((self.chunks[index] for index in ranked), pool_size)
         if not self.enable_reranker or len(candidates) <= 1:
             return candidates[:k]
@@ -558,6 +570,12 @@ class RAGChatbot:
         order = sorted(range(len(candidates)), key=lambda i: rerank_scores[i], reverse=True)
         return [candidates[i] for i in order[:k]]
 
+
+    def _calendar_indexes(self) -> List[int]:
+        """En yeni akademik takvimin parca indeksleri (bir kez hesaplanir)."""
+        if getattr(self, "_calendar_cache", None) is None:
+            self._calendar_cache = newest_calendar_indexes(self.chunks)
+        return self._calendar_cache
 
     def _chunks_of_source(self, source_url: str) -> List[int]:
         return self._source_chunk_indexes.get(source_url, [])
@@ -986,11 +1004,81 @@ class RAGChatbot:
         Kac parca gidecegi settings.ANSWER_CHUNKS'tan gelir (onceden sabit 5).
         """
         limit = settings.ANSWER_CHUNKS if limit is None else limit
-        return [
+        selected = [
             dict(chunk, source_title=chunk.get("source_title") or infer_source_title(chunk))
             for chunk in context[:limit]
             if chunk.get("content", "").strip()
         ]
+        return self._join_consecutive_parts(selected) if settings.JOIN_CONSECUTIVE_PARTS else selected
+
+    def _join_consecutive_parts(self, items: List[Dict]) -> List[Dict]:
+        """Ayni belgenin art arda gelen parcalarini metindeki sirasiyla tek kanita birlestirir.
+
+        Uzun bir madde parcalara bolununce cumle bazen parcanin sonunda yarida kaliyor. Iki parca kanitta
+        ayri ve ters sirada duruyordu: 28 Aralik olcumunde 94 sorunun 89'unda boyle bir cift vardi, 480 ciftin
+        435'i birbirinden ayri ve 181'inde cumle bolunmustu. "Mazeret sinavina kimler girebilir?" sorusunda
+        model "ara sinavina veya yariyil sonu sinavina giremeyen ogrenciler; ..." diye yarida kalan cumleyi
+        "ikisine de mazeret sinavi var" diye okudu; cumlenin devami (finalde mazeret sinavi yok) baska bir
+        kanittaydi. Birlesik kanit, parcalarindan en ust sirada olaninin yerinde durur. Parca sayisi ve
+        metin ayni kalir, yalniz sira ve birlesme degisir.
+        """
+        index_of = getattr(self, "chunk_index_by_id", {}) or {}
+        positions = {}
+        for rank, item in enumerate(items):
+            index = index_of.get(item.get("chunk_id"))
+            if index is not None and index not in positions:
+                positions[index] = rank
+        used = set()
+        joined = []
+        for rank, item in enumerate(items):
+            if rank in used:
+                continue
+            index = index_of.get(item.get("chunk_id"))
+            if index is None or index not in positions or positions[index] != rank:
+                joined.append(item)
+                continue
+            url = item.get("source_url", "")
+            start = index
+            while start - 1 in positions and self.chunks[start - 1].get("source_url", "") == url:
+                start -= 1
+            end = index
+            while end + 1 in positions and self.chunks[end + 1].get("source_url", "") == url:
+                end += 1
+            if start == end:
+                joined.append(item)
+                continue
+            parts = [items[positions[i]] for i in range(start, end + 1)]
+            used.update(positions[i] for i in range(start, end + 1))
+            text = parts[0].get("content", "").strip()
+            for part in parts[1:]:
+                piece = part.get("content", "").strip()
+                # Cumle yarida kaldiysa bosluk, bittiyse yeni satirla devam et.
+                text += (" " if text and text[-1] not in ".:;!?)" else "\n") + piece
+            merged = dict(parts[0], content=text)
+            merged["joined_chunk_ids"] = [part.get("chunk_id") for part in parts]
+            joined.append(merged)
+        return joined
+
+    @staticmethod
+    def _newer_rule_note(item: Dict) -> str:
+        """Etikette daha yeni tarihli ust belge yazan kaynagin basina not (data/belge_etiketleri.json "yeni_ust_belge").
+
+        Bolum sayfasi universite yonergesindeki kurali eski haliyle tekrar ediyorsa (Bilgisayar'in Cift Anadal ve
+        Yandal sayfasi 3,00 diyor, 1 Agustos 2024 yonergeleri 2,72 ve 2,50) bot ikisini ayni agirlikta veriyordu.
+        Not yalniz bu alanla isaretlenen belgede cikar: bolumun kendi gecerli kurali (Makine'de staj gibi, bolum
+        kurali fakulteden once gelir) isaretlenmez. Karar elle verilir, cunku sayfanin "son guncelleme" tarihi
+        metnin yasini gostermiyor.
+        """
+        label = item.get("etiket")
+        newer = getattr(label, "newer_rules", ()) if label is not None else ()
+        if not newer:
+            return ""
+        names = ", ".join(f"{title} ({date})" for title, date in newer)
+        return (
+            f"Not: Bu sayfanın metni aynı konudaki daha yeni tarihli şu belgelerden eskidir: {names}. Bir koşul, değer, "
+            "tarih ya da başvuru yolu o belgelerde de varsa cevabı o belgelere göre kur ve önce onu yaz; bu sayfanın "
+            "farklı değerini ondan sonra, sayfanın adıyla ayrıca belirt.\n"
+        )
 
     def _format_evidence_text(self, evidence_context: List[Dict]) -> str:
         parts = []
@@ -1001,7 +1089,7 @@ class RAGChatbot:
             # Bolunmus maddenin devam parcasinda hangi madde ve fikra oldugu (smart_chunker "baglam").
             context = item.get("baglam", "")
             where = f"Bölüm: {context}\n" if context and context.lower() not in content[:200].lower() else ""
-            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{content}")
+            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{RAGChatbot._newer_rule_note(item)}{content}")
         return "\n\n---\n\n".join(parts)
 
     # Son cevabin turu (API'de "durum"). Arayuz cevap metnine bakarak tahmin etmesin diye kod soyler:

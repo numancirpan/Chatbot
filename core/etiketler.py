@@ -18,9 +18,10 @@ import os
 import re
 from dataclasses import dataclass, replace
 from functools import lru_cache
-from typing import Dict, FrozenSet, List, Optional
+from typing import Dict, FrozenSet, List, Optional, Tuple
 from urllib.parse import urldefrag, urlparse
 
+from core.bolumler import in_preparation, label_units
 from core.doc_urls import document_guid
 from core.text import normalize_text
 
@@ -44,6 +45,13 @@ class DocumentLabel:
     topic: str
     reason: str
     audience: str = ""  # "uluslararasi": yalniz yabanci uyruklu / uluslararasi ogrenciler icin; bos: herkes
+    # Belge yalniz ozel bir ogrenci grubu ya da program icinse (hazirlik sinifi, TOMER, mikro yeterlilik, azami sure
+    # sonu ek sure...) o grubu adlandiran kelimeler (kucuk harf, Turkce harfsiz, kelime basi). Soru bunlardan
+    # birini anmazsa belge aramada geri plana alinir. Bos: belge herkes icin.
+    named_only: Tuple[str, ...] = ()
+    # Ayni konuyu duzenleyen daha yeni tarihli ust belgeler: (baslik, tarih). Doluysa bu belgenin metni onlardan
+    # eskidir; cevapta degerler farkliysa ust belgeninki kural sayilir (cevap isteminde kanit notu olarak gider).
+    newer_rules: Tuple[Tuple[str, str], ...] = ()
 
 
 def document_key(url: str) -> str:
@@ -79,9 +87,20 @@ class Labels:
                 topic=item["konu"],
                 reason=item["dayanak"],
                 audience=item.get("hedef", ""),
+                named_only=tuple(item.get("yalniz_anilinca", [])),
             )
             for url in [item["adres"], *item.get("kopyalar", [])]:
                 self.documents[label_key(url)] = label
+        # Ust belge basligi kendi etiketinden okunur (iki yerde yazilip ayrismasin); once butun etiketler okunmali.
+        for item in data["belgeler"]:
+            newer = tuple(
+                (self.documents[label_key(ref["adres"])].title, ref["tarih"])
+                for ref in item.get("yeni_ust_belge", [])
+                if label_key(ref["adres"]) in self.documents
+            )
+            if newer:
+                for url in [item["adres"], *item.get("kopyalar", [])]:
+                    self.documents[label_key(url)] = replace(self.documents[label_key(url)], newer_rules=newer)
 
     def label_for(self, url: str) -> Optional[DocumentLabel]:
         """Belgenin etiketi. "#bolum" icin ayri etiket yazildiysa o, yoksa belgenin kendi etiketi.
@@ -153,6 +172,18 @@ def label_errors(data: Dict) -> List[str]:
             errors += [f"{where}: taninmayan {field} '{value}'" for value in values if value not in allowed]
         if "hedef" in item and item["hedef"] not in AUDIENCES:
             errors.append(f"{where}: taninmayan hedef '{item['hedef']}'")
+        words = item.get("yalniz_anilinca", [])
+        if words is not None and not isinstance(words, list):
+            errors.append(f"{where}: yalniz_anilinca liste olmali")
+        else:
+            bad = [w for w in words or [] if not w or w != normalize_text(w).strip()]
+            if bad:
+                errors.append(f"{where}: yalniz_anilinca kelimesi normal yazilmamis {bad} (kucuk harf, Turkce harfsiz)")
+        for ref in item.get("yeni_ust_belge", []):
+            if not ref.get("tarih"):
+                errors.append(f"{where}: yeni_ust_belge tarihsiz")
+            if label_key(ref.get("adres", "")) not in {label_key(other["adres"]) for other in data["belgeler"]}:
+                errors.append(f"{where}: yeni_ust_belge etiketli degil ({ref.get('adres', '')})")
         if item.get("konu") not in topics:
             errors.append(f"{where}: taninmayan konu '{item.get('konu')}'")
         if not item.get("dayanak"):
@@ -166,8 +197,16 @@ def label_errors(data: Dict) -> List[str]:
 
 
 def read_labels_file(path: str = LABELS_FILE) -> Dict:
+    """Etiket dosyasi; birimlere kaynak listesindeki bolumler eklenir (core/bolumler.py). Dosyada elle yazilmis
+    birimin adi ve kelimeleri korunur, "hazirlik" isareti her zaman listedeki durumdan gelir."""
     with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle)
+        data = json.load(handle)
+    for unit, listed in label_units().items():
+        info = data["birimler"].setdefault(unit, listed)
+        info.pop("hazirlik", None)
+        if in_preparation(unit):
+            info["hazirlik"] = True
+    return data
 
 
 def load_labels(path: str = LABELS_FILE) -> Labels:

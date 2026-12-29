@@ -28,7 +28,12 @@ def test_canlidaki_tablolar_kayip_olmadan_guncellenir(tmp_path):
     for store in (QuestionLog(path), FeedbackStore(path), QuestionLog(path)):  # ikinci acilis da sorunsuz
         (row,) = store.recent()
         assert (row["review"], row["admin_note"]) == ("yeni", "")
-    assert QuestionLog(path).recent()[0]["query"] == "eski soru"
+    (old,) = QuestionLog(path).recent()
+    # Cevaplar kaydedilmeden onceki satirlar: cevap ve sohbet bos, panel bunu soyler.
+    assert (old["query"], old["answer"], old["conversation"], old["conversation_size"]) == ("eski soru", "", "", 1)
+    log = QuestionLog(path)
+    log.add(query="yeni soru", status="yanit", answer="yeni cevap", conversation="s1")
+    assert log.recent()[0]["answer"] == "yeni cevap"
 
 
 @pytest.fixture
@@ -71,9 +76,11 @@ def test_turkce_harfle_arama(log, text, found):
     assert [row["query"] for row in log.recent(text=text)] == found
 
 
-def test_arama_notlara_ve_geri_bildirim_cevabina_da_bakar(log, tmp_path):
+def test_arama_notlara_ve_cevaplara_da_bakar(log, tmp_path):
     log.track(log.add(query="a", status="yanit"), admin_note="yönerge eksik")
     assert len(log.recent(text="yonerge")) == 1
+    log.add(query="b", status="yanit", answer="İşyeri Eğitimi formu")
+    assert [row["query"] for row in log.recent(text="isyeri egitimi")] == ["b"]
     store = FeedbackStore(tmp_path / "kayit.db")
     store.add(rating="down", query="a", answer="Harç tutarı", note="Tarih yanlış")
     assert len(store.recent(text="harc")) == len(store.recent(text="yanlış")) == 1
@@ -155,4 +162,5 @@ def test_csv_ekrandaki_suzgeci_kullanir(client, name):
     assert response.headers["content-disposition"] == f'attachment; filename="{name}.csv"'
     (row,) = csv.DictReader(io.StringIO(response.content.decode("utf-8-sig"), newline=""), delimiter=";")
     assert row["query"] == "'=HYPERLINK(1) staj" and row["review"] == "yeni"
-    assert set(row) == set(http.get(f"/admin/{name}").json()["items"][0])  # yeni sutun CSV'de unutulmasin
+    # Yeni sutun CSV'de unutulmasin; conversation_size sutun degil, panel icin sayilan degerdir.
+    assert set(row) == set(http.get(f"/admin/{name}").json()["items"][0]) - {"conversation_size"}

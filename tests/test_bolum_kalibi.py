@@ -96,6 +96,27 @@ def test_etiketler_veriyle_birlikte_eklenir_ve_dosya_bicimi_korunur(tmp_path):
     assert set(original.splitlines()) - set(path.read_text(encoding="utf-8").splitlines()) <= {original.splitlines()[-3]}
 
 
+def test_universite_geneli_sayfa_butun_ogrencilere_gorunur(tmp_path):
+    path = tmp_path / "etiketler.json"
+    path.write_text((ROOT / "data" / "belge_etiketleri.json").read_text(encoding="utf-8"), encoding="utf-8")
+    source = {"adres": "https://duzce.edu.tr/sayfa/fff3/yurt", "baslik": "Düzce Üniversitesi - Yurt", "konu": "ogrenci_yasami"}
+    assert bolum_cek.add_labels([source], "universite", path, general=True) == 1
+    assert label_errors(read_labels_file(str(path))) == []
+    label = load_labels(str(path)).label_for(source["adres"])
+    assert label.units == {"universite"} and label.levels == {"on_lisans", "lisans", "lisansustu"}
+
+
+def test_tek_bozuk_dosya_bolumu_dusurmez():
+    class Broken(FakeCrawler):
+        def process_url(self, url, category):
+            if "bozuk" in url:
+                raise ValueError("okunamadi")
+            return super().process_url(url, category)
+
+    records, problems = bolum_cek.fetch([_source("sayfa/1/bozuk"), _source("sayfa/3/staj")], Broken())
+    assert len(records) == 1 and "okunurken hata: ValueError" in problems[0][1]
+
+
 def test_cogu_alinamazsa_veri_degismez(tmp_path, monkeypatch, capsys):
     kb = tmp_path / "kb.json"
     kb.write_text("[]", encoding="utf-8")
@@ -247,9 +268,47 @@ def test_toplu_kosu_uc_seti_dogru_bolumle_sorar():
     assert 'if [ "$SET" = "pilot_makine" ]; then PROGRAM="makine_muhendisligi"; fi' in workflow
 
 
-def test_arayuzde_olmayan_pilot_bolum_hazirlikta():
-    """Makine arayuze eklenirken (PR 3) etiket dosyasindaki "hazirlik" isareti de kalkmali; ikisi birlikte degisir."""
+@pytest.mark.parametrize("unit", sorted(DEPARTMENTS))
+def test_arayuz_secenegi_bolumun_durumuyla_ayni(unit):
+    """Testi gecmemis bolum arayuzde kapali durur ve belgeleri baska soruya gelmez; ikisi birlikte degisir."""
     site = (ROOT / "web" / "src" / "config" / "site.ts").read_text(encoding="utf-8")
-    units = load_labels().units
-    for unit in DEPARTMENTS:
-        assert bool(units[unit].get("hazirlik")) != (f'"{unit}"' in site), unit
+    line = next(line for line in site.splitlines() if f'value: "{unit}"' in line)
+    waiting = DEPARTMENTS[unit]["durum"] == "hazirlik"
+    assert ("closed: true" in line) == waiting
+    assert bool(load_labels().units[unit].get("hazirlik")) == waiting
+
+
+def test_yeni_bolum_yalniz_listeden_taninir(monkeypatch):
+    """Koda ve etiket dosyasina satir eklemeden: ad, site, fakulte, ders kodu ve hazirlik isareti listeden gelir."""
+    import importlib
+
+    from core import bolumler, etiketler, intents
+
+    new = {"ad": "Deneme Mühendisliği", "fakulte": "muhendislik", "site": "deneme.mf.duzce.edu.tr", "ders_kodlari": ["DNM"],
+           "durum": "hazirlik", "kaynaklar": []}
+    listed = {**bolumler.departments(), "deneme_muhendisligi": new}
+    try:
+        monkeypatch.setattr(bolumler, "departments", lambda: listed)
+        fresh = importlib.reload(intents)
+        assert fresh.infer_query_scope("Deneme Mühendisliği bölümünde staj kaç gün?") == "deneme_muhendisligi"
+        assert fresh.infer_course_code_scope("DNM 101 kaç AKTS?") == "deneme_muhendisligi"
+        assert fresh.PROGRAM_SCOPE_LABELS["deneme_muhendisligi"] == new["ad"]
+        assert fresh.SCOPE_FACULTIES["deneme_muhendisligi"] == "muhendislik"
+        labels = etiketler.load_labels()
+        assert labels.unit_chain("deneme_muhendisligi") == ["deneme_muhendisligi", "muhendislik_fakultesi", "universite"]
+        assert labels.units["deneme_muhendisligi"]["hazirlik"] is True
+        assert labels.units["deneme_muhendisligi"]["soruda"] == ["deneme muhendis"]
+    finally:
+        monkeypatch.undo()
+        importlib.reload(intents)
+
+
+@pytest.mark.parametrize("question,scope", [
+    ("Orman Endüstri Mühendisliği stajı kaç gün?", "orman_endustri_muhendisligi"),
+    ("Ağaç İşleri Endüstri Mühendisliği stajı", "agac_isleri_endustri_muhendisligi"),
+    ("İşletmede Mesleki Eğitim dersi ne zaman seçilir?", ""),
+    ("İşletme bölümünde İşletmede Mesleki Eğitim var mı?", "isletme"),
+    ("Makine Mühendisliğinde işletmede mesleki eğitim var mı?", MAKINE),
+])
+def test_bir_bolumun_adi_baskasininkine_karismaz(question, scope):
+    assert infer_query_scope(question) == scope

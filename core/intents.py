@@ -3,6 +3,7 @@
 import re
 from typing import Dict, List
 
+from core.bolumler import departments, hints as department_hints
 from core.etiketler import INTERNATIONAL, document_labels
 from core.text import normalize_text, tokenize
 
@@ -16,16 +17,14 @@ GENERAL_SCOPE = "genel"
 OTHER_SCOPE = "diger_birim"
 
 
-PROGRAM_SCOPE_HINTS = {
+# Burada yalniz kaynak listesi olmayan bolumler yazar. Listesi olanlar (Makine ve sonrakiler)
+# data/bolum_kaynaklari.json'dan gelir (core/bolumler.py); yeni bolum icin bu dosyaya satir eklenmez.
+_FIXED_SCOPE_HINTS = {
     "bilgisayar_muhendisligi": [
         "bm.mf.duzce.edu.tr",
         "bilgisayar muhendisligi",
         "bm399",
         "bm499",
-    ],
-    "makine_muhendisligi": [
-        "mm.mf.duzce.edu.tr",
-        "makine muhendisligi",
     ],
     "orman_muhendisligi": [
         "orman muhendisligi",
@@ -58,19 +57,48 @@ PROGRAM_SCOPE_HINTS = {
 }
 
 
+def _scope_hints() -> Dict[str, List[str]]:
+    """Butun bolumlerin sozleri. Sira onemli (ilk eslesen kazanir): Bilgisayar, listedeki bolumler, otekiler."""
+    fixed = {scope: list(words) for scope, words in _FIXED_SCOPE_HINTS.items()}
+    merged = {DEFAULT_LISTED: fixed.pop(DEFAULT_LISTED)}
+    for scope, info in departments().items():
+        merged[scope] = list(dict.fromkeys([*department_hints(info), *fixed.pop(scope, [])]))
+    return {**merged, **fixed}
+
+
+DEFAULT_LISTED = "bilgisayar_muhendisligi"
+PROGRAM_SCOPE_HINTS = _scope_hints()
+# Bir bolumun adi baskasinin icinde gecebilir ("Orman Endüstri Mühendisliği" icinde "Endüstri Mühendisliği");
+# "İşletmede Mesleki Eğitim" de bir dersin adidir, İşletme bolumu degil. Uzun soz once ayiklanir.
+_LONGER_HINTS = {
+    hint: [other for words in PROGRAM_SCOPE_HINTS.values() for other in words if hint in other and other != hint]
+    for words in PROGRAM_SCOPE_HINTS.values()
+    for hint in words
+}
+_LONGER_HINTS["isletme"] = [*_LONGER_HINTS.get("isletme", []), "isletmede mesleki egitim", "isletmede meslek egitimi"]
+
+
+def _mentions(text: str, hint: str) -> bool:
+    if hint not in text:
+        return False
+    for longer in _LONGER_HINTS.get(hint, ()):
+        text = text.replace(longer, " ")
+    return hint in text
+
+
 # Ders kodunun on eki hangi bolumun dersi oldugunu soyler: BM (Turkce) ve CE (Ingilizce) Bilgisayar'in, MM Makine'nin.
-# MAT, FIZ, US gibi ortak kodlar burada yok. Yeni bolum eklenince on eki de eklenir.
+# MAT, FIZ, US gibi ortak kodlar burada yok. Listedeki bolumlerin on ekleri data/bolum_kaynaklari.json'da.
 COURSE_CODE_SCOPES = {
     "BM": "bilgisayar_muhendisligi",
     "CE": "bilgisayar_muhendisligi",
-    "MM": "makine_muhendisligi",
+    **{prefix: scope for scope, info in departments().items() for prefix in info.get("ders_kodlari", [])},
 }
 _COURSE_CODE_PATTERN = re.compile(rf"\b({'|'.join(COURSE_CODE_SCOPES)})[ -]?(\d{{3}})\b", re.IGNORECASE)
 
 
 PROGRAM_SCOPE_LABELS = {
     "bilgisayar_muhendisligi": "Bilgisayar Mühendisliği",
-    "makine_muhendisligi": "Makine Mühendisliği",
+    **{scope: info["ad"] for scope, info in departments().items()},
     "orman_muhendisligi": "Orman Mühendisliği",
     "orman_endustri_muhendisligi": "Orman Endüstri Mühendisliği",
     "peyzaj_mimarligi": "Peyzaj Mimarlığı",
@@ -86,7 +114,7 @@ PROGRAM_SCOPE_LABELS = {
 # aramada fakulte elemesi yapilmaz; emin olunmayan bir eslesme dogru belgeyi saklayabilir.
 SCOPE_FACULTIES = {
     "bilgisayar_muhendisligi": "muhendislik",
-    "makine_muhendisligi": "muhendislik",
+    **{scope: info["fakulte"] for scope, info in departments().items()},
     "orman_muhendisligi": "orman",
     "orman_endustri_muhendisligi": "orman",
 }
@@ -513,7 +541,7 @@ def infer_chunk_scope(chunk: Dict) -> str:
     normalized_url = chunk.get("source_url", "").lower()
 
     for scope_name, hints in PROGRAM_SCOPE_HINTS.items():
-        if any(hint in normalized_content or hint in normalized_url for hint in hints):
+        if any(_mentions(normalized_content, hint) or hint in normalized_url for hint in hints):
             return scope_name
 
     if any(hint in normalized_content or hint in normalized_url for hint in OTHER_UNIT_HINTS):
@@ -616,6 +644,20 @@ def names_international(query: str) -> bool:
     return any(f" {word}" in padded for word in _INTERNATIONAL_QUERY_WORDS)
 
 
+def names_group(words, query: str) -> bool:
+    """Soru belgenin ozel grubunu (etiket "yalniz_anilinca") aniyor mu? Kelime listesi bossa belge herkes icindir.
+
+    27-28 Aralik olcumlerinde K2 yanlislarinin cogu, soranin degil baska bir grubun kuralini veriyordu:
+    "Bütünleme sınavı var mı?" sorusuna hazirlik sinifi yonergesinin kosulu, "Final tarihleri nereden
+    öğrenilir?" sorusuna azami sure sonu ek sure ogrencilerinin takvimi, "Transkript nereden alınır?" sorusuna
+    sosyal transkript. Belge elenmez, yalniz puani dusurulur: baska kaynak yoksa yine gelir.
+    """
+    if not words:
+        return True
+    padded = f" {normalize_text(query)}"
+    return any(f" {word}" in padded for word in words)
+
+
 def names_other_level(chunk: Dict, query: str) -> bool:
     """Belgenin basligi lisans disinda bir duzeyi (ön lisans, lisansüstü) ya da ayri bir programi
     (pedagojik formasyon) adlandiriyor ve soru o duzeyi anmiyor mu?
@@ -623,12 +665,15 @@ def names_other_level(chunk: Dict, query: str) -> bool:
     Iki duzeyi birlikte kapsayan belgeler ("Önlisans/Lisans Yatay Geçiş Yönetmeliği") sayilmaz.
     Belge elenmez, yalniz puani dusurulur: baska kaynak yoksa yine gelir.
     Yalniz yabanci uyruklu ogrencilere ait belge de (etiket hedefi "uluslararasi") soru bunu anmiyorsa
-    ayni sekilde geri plana alinir (bkz. names_international).
+    ayni sekilde geri plana alinir (bkz. names_international). Ozel bir grubun belgesi de (etiket
+    "yalniz_anilinca") soru o grubu anmiyorsa geri plana alinir (bkz. names_group).
     Etiketli belgede duzey basliktan degil etiketten gelir ("Yeterlilik Sınavı" lisansustudur, "Ön Lisans
     Diploması Talep Formu"nu lisans ogrencisi doldurur; basliklari ikisini de soylemez).
     """
     label = chunk.get("etiket")
     if label is not None and getattr(label, "audience", "") == INTERNATIONAL and not names_international(query):
+        return True
+    if label is not None and not names_group(getattr(label, "named_only", ()), query):
         return True
     title = normalize_text(chunk.get("source_title", ""))
     if label is None and not title:
@@ -646,7 +691,7 @@ def names_other_level(chunk: Dict, query: str) -> bool:
 def infer_query_scope(query: str) -> str:
     normalized = normalize_text(query)
     for scope_name, hints in PROGRAM_SCOPE_HINTS.items():
-        if any(hint in normalized for hint in hints):
+        if any(_mentions(normalized, hint) for hint in hints):
             return scope_name
     return ""
 

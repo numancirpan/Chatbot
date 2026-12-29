@@ -2,15 +2,20 @@
   "aciklama": [
     "Bolumlerin elle secilmis kaynak listesi. pipeline/bolum_cek.py yalniz buradaki adresleri ceker; sayfalardaki baglantilari izlemez.",
     "Neden liste: butun site taraninca eski duyurular ve ogrenci adlarini tasiyan listeler de geliyor, oteki bolumlerin verisi de yeniden cekiliyordu.",
-    "Yeni bolum: bolumler altina bir giris (birim adi data/belge_etiketleri.json'daki birimler'den), core/intents.py'de PROGRAM_SCOPE_HINTS, PROGRAM_SCOPE_LABELS ve SCOPE_FACULTIES satirlari, web/src/config/site.ts'de secenek.",
+    "Yeni bolum: bolumler altina bir giris yeter; kod degismez (core/bolumler.py okur). ad, fakulte, site, ders_kodlari ve durum alanlari orada anlatilir. Arayuz secenegi web/src/config/site.ts'de closed: true ile durur.",
+    "durum: hazirlik = testi gecmedi, belgeleri yalniz bolum secilince ya da anilinca gelir; acik = testi gecti. acik yapilinca site.ts'deki closed da kalkar (tests/test_bolum_kalibi.py ikisini birlikte denetler).",
     "baslik: ogrencinin kaynak olarak gorecegi ad; bolumun adiyla baslar. konu: belge_etiketleri.json'daki konular'dan biri. donem: yalniz o doneme ait kaynakta; donem degisince guncellenir.",
     "yan_yana: belgede iki liste yan yana duruyorsa (eski ve yeni mufredat) soldan saga adlari; her liste ayri okunur.",
     "Ogrenci listesi, not listesi gibi kisi adi tasiyan dosyalar eklenmez.",
-    "Makine'den alinmayanlar: 2024 oncesi kayitlilarin uc cift anadal plani (taranmis resim) ve 2025-2026 yaz okulu ders listesi (Excel'in icinde resim) okunamiyor; Staj Uygulama Esaslari'nin 2023 surumunun yenisi listede; yaz staji donemleri resmi data/supplemental_sources.json'a elle yazildi."
+    "Makine'den alinmayanlar: 2024 oncesi kayitlilarin uc cift anadal plani (taranmis resim) ve 2025-2026 yaz okulu ders listesi (Excel'in icinde resim) okunamiyor; Staj Uygulama Esaslari'nin 2023 surumunun yenisi listede; tarihi gecmis sinav programlari, bilgilendirme toplantisi duyurulari ve lisansustu sayfalari alinmadi (29 Aralik'ta butun sayfalar yeniden tarandi); yaz staji donemleri resmi data/supplemental_sources.json'a elle yazildi."
   ],
   "bolumler": {
     "makine_muhendisligi": {
+      "ad": "Makine Mühendisliği",
+      "fakulte": "muhendislik",
       "site": "mm.mf.duzce.edu.tr",
+      "ders_kodlari": ["MM"],
+      "durum": "hazirlik",
       "kaynaklar": [
         {"adres": "https://mm.mf.duzce.edu.tr/sayfa/559b/staj", "baslik": "Makine Mühendisliği - Staj", "konu": "staj"},
         {"adres": "https://mm.mf.duzce.edu.tr/sayfa/6e04/formlar", "baslik": "Makine Mühendisliği - Formlar Listesi", "konu": "ders_kaydi"},
@@ -25,6 +30,7 @@
         {"adres": "https://mm.mf.duzce.edu.tr/duyuru/8c23/yaz-okulu-sonrasi-staj-hk-6-donem", "baslik": "Makine Mühendisliği - 2025-2026 Yaz Okulu Sonrası Staj (6. Dönem)", "konu": "staj", "donem": "2025-2026"},
         {"adres": "https://mm.mf.duzce.edu.tr/duyuru/c14e/6-staj-donemi-hk", "baslik": "Makine Mühendisliği - 2025-2026 Yazı 6. Staj Dönemi", "konu": "staj", "donem": "2025-2026"},
         {"adres": "https://mm.mf.duzce.edu.tr/duyuru/4155/guncellendi-staj-1-uretim-staj-defteri-teslimi-hk", "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj 1 (Üretim) Staj Defteri Teslimi", "konu": "staj", "donem": "2026-2027 güz"},
+        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/21ec/staj--defter-teslimi-tarihleri-hakkinda", "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj 2 Defter Teslimi Tarihleri", "konu": "staj", "donem": "2026-2027 güz"},
         {"adres": "https://mm.mf.duzce.edu.tr/duyuru/9b55/staj-defterleri-son-teslim-tarihi-hk", "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj Defterleri Son Teslim Tarihi", "konu": "staj", "donem": "2026-2027 güz"},
         {"adres": "https://mm.mf.duzce.edu.tr/duyuru/e83b/staj-ders-notlari-girisi-hk", "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj Ders Notları ve İtiraz", "konu": "staj", "donem": "2026-2027 güz"},
         {"adres": "https://mm.mf.duzce.edu.tr/duyuru/83ff/2025-2026-yaz-okulu-dersler-hk", "baslik": "Makine Mühendisliği - 2025-2026 Yaz Okulu Dersleri Duyurusu", "konu": "yaz_okulu", "donem": "2025-2026"},
@@ -34,6 +40,8 @@
         {"adres": "https://mm.mf.duzce.edu.tr/duyuru/5328/bitirme-tezi-sunumlari-hakkinda", "baslik": "Makine Mühendisliği - 2025-2026 Bahar Bitirme Tezi Sunumları", "konu": "mezuniyet", "donem": "2025-2026 bahar"},
         {"adres": "https://mm.mf.duzce.edu.tr/duyuru/a717/guncellendi-2026-2027-egtm-ogretm-yl-guz-donem-ders-program-08092026", "baslik": "Makine Mühendisliği - 2026-2027 Güz Ders Programı Duyurusu", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
         {"adres": "https://mm.mf.duzce.edu.tr/duyuru/11a3/2026-2027-guz-donemi-final-sinav-programi", "baslik": "Makine Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://mm.mf.duzce.edu.tr/sayfa/8869/sinavlarda-uyulmasi-gereken-kurallar", "baslik": "Makine Mühendisliği - Sınavlarda Uyulması Gereken Kurallar", "konu": "sinavlar"},
+        {"adres": "https://content.duzce.edu.tr/file/ac6c3dd9-4ce6-4c59-80aa-0418b83196ae", "baslik": "Makine Mühendisliği - 2026-2027 Güz Yabancı Dil Muafiyet Sınavı", "konu": "yabanci_dil", "donem": "2026-2027 güz"},
         {"adres": "https://content.duzce.edu.tr/file/2d6a9f7a-eed3-42ad-96ea-42dd53ed256d", "baslik": "Makine Mühendisliği - Staj Uygulama Esasları", "konu": "staj"},
         {"adres": "https://content.duzce.edu.tr/file/6a1dbdd5-3c9d-4fde-a698-4d69aaf9cacf", "baslik": "Makine Mühendisliği - Staj Raporu Hazırlama Kılavuzu", "konu": "staj"},
         {"adres": "https://content.duzce.edu.tr/file/111f7d8d-c73b-4751-a10a-d5a099780122", "baslik": "Makine Mühendisliği - Staj Defteri Biçimi", "konu": "staj"},

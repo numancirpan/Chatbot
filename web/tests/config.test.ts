@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { site, type Palette } from "@/config/site";
+import { openPrograms, site, type Palette } from "@/config/site";
 import { STRINGS } from "@/i18n/strings";
 
 function luminance(hex: string): number {
@@ -59,6 +59,12 @@ describe("ayar dosyası", () => {
     const values = site.programs.map((program) => program.value);
     expect(values).toContain(site.defaultProgram);
     expect(new Set(values).size).toBe(values.length);
+  });
+
+  it("testi geçmemiş bölüm öğrenciye gösterilmez, varsayılan bölüm açıktır", () => {
+    expect(openPrograms.every((program) => !program.closed)).toBe(true);
+    expect(openPrograms.map((program) => program.value)).toContain(site.defaultProgram);
+    expect(openPrograms.length).toBe(site.programs.filter((program) => !program.closed).length);
   });
 
   it("Türkçe ve İngilizce metinlerde aynı yer tutucular var", () => {
