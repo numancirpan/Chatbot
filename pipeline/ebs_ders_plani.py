@@ -91,22 +91,27 @@ class _Page(HTMLParser):
 
 
 def read_page(html: str) -> Dict:
-    """{"year": "2026-2027", "semesters": [{"columns", "courses", "electives", "group", "total"}]}"""
+    """{"year": "2026-2027", "semesters": [{"columns", "courses", "electives", "group", "pools", "total"}]}
+
+    electives bütün seçmeliler, pools aynı satırların grup grup hali: [(grup adı, satırlar)]."""
     page = _Page()
     page.feed(html)
     plan = _DEFAULT_PLAN.search(" ".join(page.text.split()))
     semesters = []
     for table in page.tables:
-        semester = {"columns": table[0], "courses": [], "electives": [], "group": "", "total": None}
+        semester = {"columns": table[0], "courses": [], "electives": [], "group": "", "pools": [], "total": None}
         target = semester["courses"]
         for row in table[1:]:
             if len(row) == 1:  # "BM 3. YY Üniversite Seçmelisi (SECSOS3YY) 3. Yarıyıl ↑": altındakiler seçmeli havuzu
-                semester["group"] = row[0].split(" (")[0]
+                semester["group"] = re.split(r" \(| \d+\. Yarıyıl", row[0])[0]
+                semester["pools"].append((semester["group"], []))
                 target = semester["electives"]
             elif row[0].rstrip(":") in {"Toplam", "Total"}:
                 semester["total"] = (int(row[1]), int(row[2]))
             else:
                 target.append(row)
+                if semester["pools"]:
+                    semester["pools"][-1][1].append(row)
         semesters.append(semester)
     return {"year": f"{plan[2]}-{plan[3]}" if plan else "", "name": plan[1].strip(" ,") if plan else "", "semesters": semesters}
 
@@ -115,8 +120,11 @@ def problems(page: Dict) -> List[str]:
     """Toplamı tutmayan yarıyıllar ve bozuk satırlar (kodu, adı ya da sayısı eksik)."""
     found = [] if page["year"] else ["varsayılan müfredatın yılı bulunamadı"]
     for number, semester in enumerate(page["semesters"], 1):
+        groups = {name for name, _ in semester["pools"]}
         for row in semester["courses"] + semester["electives"]:
-            if len(row) != 7 or not _CODE.fullmatch(row[0]) or len(row[1].strip(". ")) < 3 or not (row[5] + row[6]).isdigit():
+            # Seçmeli grubun satırında ders kodu olmayabilir ("SecÜni", "INS5.YY (3-1)"); o adla bir grup varsa geçerlidir.
+            code_ok = len(row) == 7 and (_CODE.fullmatch(row[0]) or (row[2] == "Hayır" and row[1] in groups))
+            if not code_ok or len(row[1].strip(". ")) < 3 or not (row[5] + row[6]).isdigit():
                 found.append(f"{number}. yarıyıl, bozuk satır: {' | '.join(row)}")
                 continue
         counted = tuple(sum(int(row[i]) for row in semester["courses"] if len(row) == 7 and row[i].isdigit()) for i in (5, 6))
@@ -165,6 +173,24 @@ def _block(title: str, columns: Sequence[str], rows: List[Course]) -> str:
     return "\n".join([f"{TABLE_START} {title}", *lines, TABLE_END])
 
 
+def _pool_blocks(head: str, semesters: List[Dict]) -> List[str]:
+    """Bir yarıyılda birden çok seçmeli grup varsa her grup kendi adıyla yazılır; aynı listeyi taşıyan gruplar bir kez."""
+    pools: Dict[Tuple, Dict[int, List[str]]] = {}
+    for number, semester in enumerate(semesters, 1):
+        for name, rows in semester["pools"]:
+            # "Zorunlu mu" hep "Hayır"dır. "Ortalama" da hep "Evet" ise yazılmaz, değilse kalır.
+            drop = {2} | ({3} if all(row[3] == "Evet" for row in rows) else set())
+            slim = tuple(tuple(v for i, v in enumerate(row) if i not in drop) for row in [semester["columns"], *rows])
+            names = pools.setdefault(slim, {}).setdefault(number, [])
+            if name not in names:
+                names.append(name)
+    blocks = []
+    for (columns, *rows), where in pools.items():
+        title = "; ".join(f"{number}. YARIYIL {', '.join(names)}" for number, names in where.items())
+        blocks.append(_block(f"{head}, SEÇMELİ GRUBUN DERSLERİ: {title}", columns, [list(row) for row in rows]))
+    return blocks
+
+
 def plan_text(page: Dict, program: str = "", department: str = "Bilgisayar Mühendisliği") -> str:
     """Yarıyıl yarıyıl ders planı ve seçmeli havuzları; her satır müfredat yılı ve programla başlar."""
     owner = f"{department} ({program} program)" if program else department
@@ -176,10 +202,13 @@ def plan_text(page: Dict, program: str = "", department: str = "Bilgisayar Mühe
         + (f"; {other} programın planı ayrı sayfadadır." if program else ".")
     ]
     semesters = page["semesters"]
+    several = any(len(semester["pools"]) > 1 for semester in semesters)
     for number, semester in enumerate(semesters, 1):
         credit, ects = semester["total"]
         title = f"{head}, {number}. YARIYIL DERS PLANI (yarıyıl toplamı {credit} kredi, {ects} AKTS)"
         blocks.append(_block(title, semester["columns"], semester["courses"]))
+    if several:
+        return "\n".join(blocks + _pool_blocks(head, semesters))
     # Güz ve bahar havuzları neredeyse aynıdır; ortak dersler bir kez yazılır, aynı olmayanlar yarıyılıyla ayrılır.
     for number in range(1, len(semesters), 2):
         pair = {number: semesters[number - 1], number + 1: semesters[number]}

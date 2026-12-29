@@ -56,6 +56,34 @@ def test_iki_yariyilin_ortak_secmelileri_bir_kez_yazilir():
     assert re.search(r"2\. YARIYIL SEÇMELİ DERSLERİ .*BM472 Ağ \(.*AKTS: 4\)", text)
 
 
+def test_ayri_secmeli_gruplar_karismaz():
+    """Çevre ve İnşaat sayfaları: bir yarıyılda birkaç grup var, grubun satırında ders kodu olmayabilir."""
+    def group(name, ects="4"):
+        return [name.split()[0] + ".Seç", name, "Hayır", "Evet", "3 + 0", "3", ects]
+
+    def elective(code, name, ects="4"):
+        return [code, name, "Hayır", "Evet", "3 + 0", "3", ects]
+
+    social, technical = [elective("CEV361", "Kentleşme ve Çevre")], [elective("CEV331", "Çevre Hidrolojisi")]
+    rows = [group("Sosyal Seçmeli"), group("Teknik Seçmeli"), ["Toplam:", "6", "8"]]
+    page = read_page(_html(
+        [*rows, ["Sosyal Seçmeli (Sos.Seç) 1. Yarıyıl ↑"], *social, ["Teknik Seçmeli 1. Yarıyıl ↑"], *technical],
+        [*rows, ["Sosyal Seçmeli (Sos.Seç) 2. Yarıyıl ↑"], *social, ["Teknik Seçmeli 2. Yarıyıl ↑"], *technical, elective("CEV332", "Arıtma")],
+    ))
+    assert problems(page) == []
+    text = plan_text(page, "", "Çevre Mühendisliği")
+    lines = [line for line in text.splitlines() if "SEÇMELİ GRUBUN DERSLERİ" in line and not line.startswith("[TABLO]")]
+    assert len(lines) == 3  # iki yarıyılda aynı olan sosyal liste bir kez, farklı teknik listeler ayrı
+    assert "1. YARIYIL Sosyal Seçmeli; 2. YARIYIL Sosyal Seçmeli" in lines[0] and "CEV331" not in lines[0]
+    assert "CEV332" not in lines[1] and "CEV332" in lines[2]
+    assert "Sosyal.Seç Sosyal Seçmeli" in text
+
+
+def test_grubu_olmayan_kodsuz_satir_hata_sayilir():
+    row = ["", "Bilinmeyen Seçmeli", "Hayır", "Evet", "3 + 0", "3", "4"]
+    assert any("bozuk satır" in p for p in problems(read_page(_html([row, ["Toplam:", "3", "4"]]))))
+
+
 def _department_page(name, *semesters):
     return _html(*semesters).replace("Bilgisayar Mühendisliği", f"Mühendislik Fakültesi {name} Normal Öğretim")
 
@@ -105,11 +133,20 @@ def test_verideki_plan_programi_ve_yiliyla_yazar(chunks, program, course, ects):
     assert re.search(re.escape(course) + rf" \([^)]*AKTS: {ects}\)", found[0])
 
 
-def test_ders_planlari_yalniz_bilgisayarin(chunks):
+def test_bilgisayarin_ders_planlari_kendi_bolumunde(chunks):
     labels = load_labels()
     for program, url in URLS.items():
         assert labels.label_for(url).units == {"bilgisayar_muhendisligi"}
         assert len({m for text in chunks[program] for m in re.findall(r"(\d)\. YARIYIL DERS PLANI", text)}) == 8
+
+
+@pytest.mark.parametrize("unit", sorted(ebs_ders_plani.DEPARTMENTS))
+def test_bolumun_ders_plani_yalniz_kendi_etiketiyle(unit):
+    url = ebs_ders_plani.DEPARTMENTS[unit]
+    assert load_labels().label_for(url).units == {unit}
+    data = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    found = {m for c in data if c["source_url"] == url for m in re.findall(r"(\d)\. YARIYIL DERS PLANI", c["content"])}
+    assert len(found) == 8
 
 
 def test_egitim_bilgi_sistemi_otomatik_okunmaz():
