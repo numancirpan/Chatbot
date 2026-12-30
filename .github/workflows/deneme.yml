@@ -1,0 +1,23 @@
+name: deneme-degisim
+on:
+  push:
+    branches: [deneme/degisim]
+permissions:
+  contents: write
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: grep -E '^(requests|urllib3|beautifulsoup4)==' requirements.txt | xargs pip install -q
+      - run: |
+          mkdir s
+          python pipeline/degisim_bildir.py deneme-duyurular.json s/d1.json --cikti s/ilk > s/log1.txt 2>&1 || echo "KOD $?" >> s/log1.txt
+          python pipeline/degisim_bildir.py deneme-duyurular.json s/d2.json --onceki s/d1.json --cikti s/ikinci > s/log2.txt 2>&1 || echo "KOD $?" >> s/log2.txt
+          cat s/log1.txt s/log2.txt
+          git config user.name "Numan Çırpan"; git config user.email "196259149+numancirpan@users.noreply.github.com"
+          git checkout -q --orphan sonuc; git rm -rqf --cached . ; git add -f s; git commit -qm "Deneme sonucu"
+          git push -q origin HEAD:refs/heads/deneme/degisim-sonuc
