@@ -16,6 +16,19 @@ jobs:
       - run: |
           git config --global user.name "Numan Çırpan"; git config --global user.email "196259149+numancirpan@users.noreply.github.com"
           time python pipeline/kaynak_karsilastir.py sayfa sayfa.json
+          python - <<'P'
+          import requests, urllib3, re
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          urllib3.disable_warnings()
+          for u in ("https://duzce.edu.tr/","https://ogrenciisleri.duzce.edu.tr/","https://duzce.edu.tr/ogrenci","https://duzce.edu.tr/mevzuat"):
+              try:
+                  r=requests.get(u,verify=False,timeout=20,headers={"User-Agent":"Mozilla/5.0"}); r.encoding="utf-8"
+                  print("@@",u,r.status_code,r.url)
+                  for x in sorted({(" ".join(a.get_text(" ").split())[:60],urljoin(r.url,a["href"])) for a in BeautifulSoup(r.text,"html.parser").find_all("a",href=True)}):
+                      if re.search("renci|evzuat|akvim|orulan|hatsapp|yönerge",x[0]+x[1],re.I): print("@@  ",*x)
+              except Exception as e: print("@@",u,e)
+          P
           python pipeline/kaynak_bildir.py bildir sayfa.json --dosyalar dosyalar --onceki yok.json --durum yeni.json --ozet ozet.md --cikti bildirim --acik "" | tail -2
           cat ozet.md >> "$GITHUB_STEP_SUMMARY"
           git diff --stat -- data tests
