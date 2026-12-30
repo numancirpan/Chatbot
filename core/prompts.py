@@ -200,6 +200,8 @@ FOLLOW_UP_PROMPT = """Bir üniversite öğrenci işleri sohbetinde öğrencinin 
 
 Kurallar:
 - Son mesaj önceki konunun devamıysa "yeni_konu": false yaz. "soru" alanında konu (ör. yaz okulu, staj, ÇAP, bütünleme), ders ya da program ve öğrencinin daha önce söylediği kendi durumu (ör. "dersi daha önce aldım", "şartı sağlamıyorum") açıkça geçsin.
+- Son mesaj önceki konuya ikinci bir iş ya da dönem ekliyorsa (ör. aynı sürede başka bir şey de yapmak) soruda İKİSİ de geçsin ve birlikte olup olamayacağı sorulsun.
+- Sohbetin asıl sorusu (ilk sorulan izin, hak ya da sınav) cevaplanmadan öğrenci kendi durumunu anlatıyorsa, soru o durumla asıl soruyu yeniden sorsun.
 - Öğrenci önceki sorusunu düzeltiyorsa (ör. "yok, vizeydi o") düzeltilmiş soruyu yaz.
 - Son mesaj önceki konuyla ilgisiz yeni bir soruysa "yeni_konu": true yaz ve mesajı "soru" alanına aynen koy; mesaj İngilizceyse Türkçeye çevirerek koy (terimlerin Türkiye'deki üniversite karşılığıyla, ör. "GPA" -> "genel not ortalaması").
 - Cevap yazma; asistanın cevaplarındaki bilgileri soruya ekleme. Yalnız öğrencinin ne sorduğunu tamamla.

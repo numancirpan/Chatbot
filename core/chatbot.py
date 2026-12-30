@@ -1192,6 +1192,22 @@ class RAGChatbot:
     # Son cevapta kanit numarasi -> dayanilan maddeler ve dogrulanmis alintilar (core/quotes.py)
     last_passages: Dict[int, List[Dict]] = {}
 
+    @staticmethod
+    def _full_question_line(full_question: str) -> str:
+        """Takip mesajinin tam hali, sorunun hemen ustunde.
+
+        Aramaya tam soru, modele yalniz ogrencinin cumlesi gidiyordu: "yaz okulunda kaç AKTS" sorusundan sonraki
+        "birini bıraksam" mesajinda yaz okulunun kurali 1. kanittayken cevap normal donemin kuralindan yazildi
+        (30 Ara testi, 5 yanlis takip cevabinin 3'u boyle). Ogrencinin cumlesi yine son satirda kalir.
+        """
+        if not full_question:
+            return ""
+        return (
+            f"Son mesajın sohbetle birlikte tam hâli: {full_question}\n"
+            "Cevabı bu tam hâle göre yaz: içinde geçen konunun (ör. yaz okulu, tek ders sınavı, ara sınav) kendi kuralı "
+            "kanıtlarda varken başka bir dönemin ya da işlemin kuralını yazma. Önceki soruyu yeniden cevaplama.\n\n"
+        )
+
     def _follow_up_rule(self, memory_text: str) -> str:
         """Sohbet surerken istemin kurallarina eklenen satir; ilk soruda bos (istem ve K2 degismez).
 
@@ -1228,8 +1244,10 @@ class RAGChatbot:
         context: List[Dict],
         on_event: Optional[EventCallback] = None,
         asked: Optional[str] = None,
+        full_question: str = "",
     ) -> str:
-        """query: aramada kullanilan soru (takip sorusunda onceki soru eklenmis). asked: modele gosterilecek soru."""
+        """query: aramada kullanilan soru (takip sorusunda onceki soru eklenmis). asked: modele gosterilecek soru.
+        full_question: takip mesajinin sohbetle tamamlanmis hali; modele soruyla birlikte gosterilir."""
         self.last_answer_context = []
         self.last_cited_indexes = []
         self.last_passages = {}
@@ -1300,7 +1318,7 @@ Sohbet Geçmişi:
 KANITLAR:
 {context_text}
 
-Öğrenci Sorusu: {asked or query}"""
+{self._full_question_line(full_question)}Öğrenci Sorusu: {asked or query}"""
 
         options = {
             "temperature": ANSWER_TEMPERATURE,
@@ -1438,7 +1456,8 @@ KANITLAR:
         sentence = self._new_feeling_sentence(query)
         answer = self._finalize_answer(
             self.generate_response(
-                search_query, results, self._with_first_token(on_event, sentence), asked=query if own_words else None
+                search_query, results, self._with_first_token(on_event, sentence), asked=query if own_words else None,
+                full_question=standalone if standalone and standalone != query and self.answer_language == "tr" else "",
             )
         )
         if self.last_status == "yanit" and not self._answer_should_show_sources(answer):
