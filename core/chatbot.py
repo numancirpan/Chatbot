@@ -16,7 +16,7 @@ from core.duyuru_arama import AnnouncementSearch
 from core.etiketler import document_key
 from core.program_satirlari import split_rows
 from core.intents import drop_excluded_terms, expand_search_terms
-from core.sinav_programi import exam_page_index, exam_program_index, promote_exam_program
+from core.sinav_programi import exam_page_index, exam_program_index, exam_row_index, live_table_note, promote_exam_program
 from core.takvim import newest_calendar_indexes, promote_calendar_rows
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider, strip_code_fence, wait_notice
@@ -593,6 +593,8 @@ class RAGChatbot:
         )
         # Sinav gunu sorusunda bolumun kendi programi takvimden once gelir (core/sinav_programi.py).
         ranked = promote_exam_program(ranked, self._exam_program_index(query))
+        # Dersin adi ya da koduyla soruldugunda programin o dersi tasiyan parcasi one gelir.
+        ranked = promote_exam_program(ranked, exam_row_index(query, self._selected_scope(query) or infer_query_scope(query), self.chunks))
         candidates = unique_chunks((self.chunks[index] for index in ranked), pool_size)
         if not self.enable_reranker or len(candidates) <= 1:
             return self._with_announcements(candidates[:k], scores, queries, query, k, pool, rrf_c)
@@ -604,10 +606,13 @@ class RAGChatbot:
         self, results: List[Dict], scores: Dict[int, float], queries: List[str], query: str, k: int, pool: int, rrf_c: int
     ) -> List[Dict]:
         """Ogrencinin bolumunun guncel duyurularini sonuca katar. Bolum belli degilse duyuru girmez."""
-        scope = self._selected_scope(query) or infer_query_scope(query)
-        if self.announcement_search is None or not scope:
+        if self.announcement_search is None:
             return results
+        scope = self._selected_scope(query) or infer_query_scope(query)
         try:
+            results = self.announcement_search.mark_replaced(results)
+            if not scope:
+                return results
             merged = self.announcement_search.merge(
                 results,
                 {self.chunks[index]["chunk_id"]: score for index, score in scores.items()},
@@ -1198,7 +1203,8 @@ class RAGChatbot:
             # Bolunmus maddenin devam parcasinda hangi madde ve fikra oldugu (smart_chunker "baglam").
             context = item.get("baglam", "")
             where = f"Bölüm: {context}\n" if context and context.lower() not in content[:200].lower() else ""
-            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{RAGChatbot._newer_rule_note(item)}{split_rows(content)}")
+            warning = f"{item['uyari']}\n" if item.get("uyari") else ""  # bolum bu programi yenilemis (duyuru_arama.py)
+            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{warning}{live_table_note(item)}{RAGChatbot._newer_rule_note(item)}{split_rows(content)}")
         return "\n\n---\n\n".join(parts)
 
     def _select_whole_documents(self, query: str, context: List[Dict]) -> List[Dict]:

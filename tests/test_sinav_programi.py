@@ -61,7 +61,7 @@ def test_gercek_veride_makine_programi_ve_takvim_birlikte_gelir(bot):
     assert "bölümün sınav programından" in session._scope_rule("Finaller ne zaman başlıyor?")
 
 
-@pytest.mark.parametrize("scope", ["bilgisayar_muhendisligi", ""])
+@pytest.mark.parametrize("scope", ["elektrik_elektronik_muhendisligi", ""])
 def test_programi_okunamayan_ya_da_secilmeyen_bolumde_degismez(bot, scope):
     session = bot.new_session(scope)
     assert session._exam_program_index("Finaller ne zaman başlıyor?") is None
@@ -69,35 +69,38 @@ def test_programi_okunamayan_ya_da_secilmeyen_bolumde_degismez(bot, scope):
 
 
 @pytest.mark.parametrize("query, expected", [
-    ("Veritabanı Yönetim Sistemleri final sınavı ne zaman?", True),
+    ("Devre Teorisi final sınavı ne zaman?", True),
     ("Final sınav programı nerede?", True),
     ("Final notları ne zaman açıklanır?", False),
     ("Final mazeret sınavı ne zaman?", False),
     ("Staj ne zaman başlar?", False),
 ])
 def test_tablosu_olmayan_bolumde_programin_sayfasi_kanita_girer(bot, query, expected):
-    """30 Ara: Bilgisayar'in programi Google tablosunda; "Veritabanı finali ne zaman?" sorusunda bolumun sayfasi hic gelmiyordu."""
-    session = bot.new_session("bilgisayar_muhendisligi")
+    """30 Ara: programi Google tablosunda olan bolumde "Devre Teorisi finali ne zaman?" sorusunda bolumun sayfasi hic gelmiyordu."""
+    session = bot.new_session("elektrik_elektronik_muhendisligi")
     index = session._exam_page_index(query)
     assert (index is not None) == expected
     if expected:
-        assert session.chunks[index]["source_title"] == "2026-27 Güz Final Sınav Programı"  # gecen yilinki degil
+        assert session.chunks[index]["source_title"] == "Elektrik-Elektronik Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu"  # gecen yilinki degil
         assert session.chunks[index]["chunk_id"] in [chunk["chunk_id"] for chunk in session.hybrid_search(query, k=20)[:5]]
 
 
 def test_program_sayfasinin_bu_sabahki_duyurusu_da_basta_kalir(bot):
     """Duyuru aramasi eski kopyanin yerine yenisini koyar; yeni kopya kendi puaniyla 15. siraya dusuyordu."""
-    session = bot.new_session("bilgisayar_muhendisligi")
-    query = "Veritabanı Yönetim Sistemleri final sınavı ne zaman?"
+    session = bot.new_session("elektrik_elektronik_muhendisligi")
+    query = "Devre Teorisi final sınavı ne zaman?"
     page = session.chunks[session._exam_page_index(query)]
     fresh = dict(page, chunk_id="duyuru:bm/1", duyuru={})
-    session.announcement_search = SimpleNamespace(merge=lambda results, *_: [r for r in results if r["chunk_id"] != page["chunk_id"]] + [fresh])
+    session.announcement_search = SimpleNamespace(
+        mark_replaced=lambda results: results,
+        merge=lambda results, *_: [r for r in results if r["chunk_id"] != page["chunk_id"]] + [fresh],
+    )
     found = session.hybrid_search(query, k=20)
     assert found[0]["chunk_id"] == "duyuru:bm/1" and len({chunk["chunk_id"] for chunk in found}) == len(found)
 
 
 def test_tablosu_olmayan_bolumde_istem_sayfaya_yonlendirir(bot):
-    rule = bot.new_session("bilgisayar_muhendisligi")._scope_rule("Veritabanı finali ne zaman?")
+    rule = bot.new_session("elektrik_elektronik_muhendisligi")._scope_rule("Devre Teorisi finali ne zaman?")
     assert "sayfadaki programa yönlendir" in rule and "Haftalık ders gününü" in rule
     assert "yönlendir" not in bot.new_session("makine_muhendisligi")._scope_rule("Mukavemet I finali ne zaman?")
 

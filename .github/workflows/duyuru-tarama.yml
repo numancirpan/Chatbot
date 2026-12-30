@@ -14,7 +14,7 @@ on:
     - cron: "17 5 * * *"
   push:  # birlestirilince ilk tarama sabahi beklemeden baslasin
     branches: [main]
-    paths: [pipeline/duyuru_tara.py, data/duyuru_siteleri.json]
+    paths: [pipeline/duyuru_tara.py, pipeline/degisim_bildir.py, core/program_degisimi.py, data/duyuru_siteleri.json, .github/workflows/duyuru-tarama.yml]
   workflow_dispatch:
 
 concurrency:
@@ -22,7 +22,8 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write  # yalniz duyuru-verisi dalina yazmak icin
+  contents: write  # duyuru-verisi ve veri-istek/duyuru-* dallari; main'e yazilmaz
+  issues: write  # degisen sinav programi ya da mevzuat icin onay sorusu
 
 jobs:
   tara:
@@ -41,8 +42,9 @@ jobs:
         run: |
           git config --global user.name "Numan Çırpan"
           git config --global user.email "196259149+numancirpan@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin "$DAL" >/dev/null; then
-            git fetch -q --depth 1 origin "$DAL"
+          # Tam ad: yalniz "duyuru-verisi" yazilinca "deneme/duyuru-verisi" de esleniyor (30 Aralik, ilk tarama durdu).
+          if git ls-remote --exit-code origin "refs/heads/$DAL" >/dev/null; then
+            git fetch -q --depth 1 origin "refs/heads/$DAL"
             git worktree add -q -B "$DAL" sonuc FETCH_HEAD
           else
             git worktree add -q --orphan -b "$DAL" sonuc
@@ -54,10 +56,36 @@ jobs:
           python pipeline/duyuru_tara.py sonuc/duyurular.json --ozet "$GITHUB_STEP_SUMMARY" || kod=$?
           [ "$kod" -le 1 ] || exit "$kod"
           echo "kod=$kod" >> "$GITHUB_OUTPUT"
+      # Sinav tablosu ve mevzuat kendiliginden degismez: burada yalniz sorulur (pipeline/degisim_bildir.py).
+      # Bu adim bozulursa duyurular yine yayimlanir; durum kaydedilmedigi icin sonraki taramada yeniden denenir.
+      - name: Degisen program ve mevzuati sor
+        id: sor
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python pipeline/degisim_bildir.py sonuc/duyurular.json yeni-durum.json --cikti bildirim \
+            --onceki sonuc/degisimler.json
+          if [ -f bildirim/dal.txt ]; then
+            dal=$(cat bildirim/dal.txt)
+            if ! git ls-remote --exit-code origin "refs/heads/$dal" >/dev/null; then
+              git worktree add -q --detach istek HEAD
+              cp bildirim/istek/data/*.json istek/data/
+              git -C istek add data/veri_istegi.json data/bolum_kaynaklari.json
+              git -C istek commit -q -m "Veri istegi: yenilenen sinav programlari"
+              git -C istek push -q origin "HEAD:refs/heads/$dal"
+            fi
+          fi
+          if [ -f bildirim/konu.md ]; then
+            cat bildirim/konu.md >> "$GITHUB_STEP_SUMMARY"
+            gh issue create --title "$(cat bildirim/baslik.txt)" --body-file bildirim/konu.md --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
+          cp yeni-durum.json sonuc/degisimler.json
       - name: Sonucu dala yaz
         working-directory: sonuc
         run: |
           git add duyurular.json
+          [ ! -f degisimler.json ] || git add degisimler.json
           git diff --cached --quiet || git commit -q -m "Duyurular: $(TZ=Europe/Istanbul date '+%d.%m.%Y %H.%M')"
           git push -q origin "$DAL"
       - name: Son denemede de okunamayan site varsa haber ver
