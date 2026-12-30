@@ -166,6 +166,15 @@ class NumpyVectorStore:
         if len(self.ids) != len(self.vectors):
             raise ValueError(f"vektor sayisi ({len(self.vectors)}) ile kimlik sayisi ({len(self.ids)}) farkli")
         self.encoder = encoder or OnnxE5Encoder(model_dir)
+        self._last_query: tuple = ("", None)
+
+    def query_vector(self, query: str) -> np.ndarray:
+        """Sorunun vektoru; duyuru aramasi ayni soruyu hemen ardindan sordugu icin sonuncusu saklanir."""
+        text, vector = self._last_query
+        if vector is None or text != query:
+            vector = self.encoder.encode_query(query).astype(np.float32)
+            self._last_query = (query, vector)
+        return vector
 
     def __len__(self) -> int:
         return len(self.ids)
@@ -180,4 +189,4 @@ class NumpyVectorStore:
         return [_Doc(self.ids[i], float(scores[i])) for i in top]
 
     def similarity_search(self, query: str, k: int = 4) -> List[_Doc]:
-        return self.search_vector(self.encoder.encode_query(query), k)
+        return self.search_vector(self.query_vector(query), k)

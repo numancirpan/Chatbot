@@ -12,6 +12,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from core import settings
 from core.doc_urls import current_document_url, source_key
+from core.duyuru_arama import AnnouncementSearch
 from core.program_satirlari import split_rows
 from core.intents import drop_excluded_terms, expand_search_terms
 from core.takvim import newest_calendar_indexes, promote_calendar_rows
@@ -274,6 +275,8 @@ class RAGChatbot:
     # Arama butun sohbetlerde ayni anda bir kez calisir: tek cekirdekli, 1 GB'lik sunucuda ust uste binen aramalar
     # birbirini yavaslatir ve bellegi buyutur. Dil modeli cagrilari bu kilidin DISINDADIR; onlar bekleyerek gecer.
     search_lock = Lock()
+    # Sabah taranan duyurular (core/duyuru_arama.py); api.py baglar. None: arama yalniz belgelerde.
+    announcement_search: Optional[AnnouncementSearch] = None
 
     def __init__(self, program_scope: str = DEFAULT_PROGRAM_SCOPE):
         self.program_scope = program_scope
@@ -578,10 +581,35 @@ class RAGChatbot:
         )
         candidates = unique_chunks((self.chunks[index] for index in ranked), pool_size)
         if not self.enable_reranker or len(candidates) <= 1:
-            return candidates[:k]
+            return self._with_announcements(candidates[:k], scores, queries, query, k, pool, rrf_c)
         rerank_scores = self._get_reranker().predict([[query, index_text(chunk)] for chunk in candidates], batch_size=16)
         order = sorted(range(len(candidates)), key=lambda i: rerank_scores[i], reverse=True)
-        return [candidates[i] for i in order[:k]]
+        return self._with_announcements([candidates[i] for i in order[:k]], scores, queries, query, k, pool, rrf_c)
+
+    def _with_announcements(
+        self, results: List[Dict], scores: Dict[int, float], queries: List[str], query: str, k: int, pool: int, rrf_c: int
+    ) -> List[Dict]:
+        """Ogrencinin bolumunun guncel duyurularini sonuca katar. Bolum belli degilse duyuru girmez."""
+        scope = self._selected_scope(query) or infer_query_scope(query)
+        if self.announcement_search is None or not scope:
+            return results
+        try:
+            return self.announcement_search.merge(
+                results,
+                {self.chunks[index]["chunk_id"]: score for index, score in scores.items()},
+                queries,
+                query,
+                scope,
+                k,
+                self.bm25_search,
+                self._get_vector_store() if self.vector_backend == "light" else None,
+                lambda chunk_id: hidden_for_scope(self.chunks[self.chunk_index_by_id[chunk_id]], scope, query),
+                rrf_c,
+                pool,
+            )
+        except Exception as exc:  # duyuru aramasi bozulsa da soru belgelerden cevaplansin
+            print(f"UYARI: duyurular aramaya katilamadi: {type(exc).__name__}: {exc}")
+            return results
 
 
     def _calendar_indexes(self) -> List[int]:
@@ -1131,7 +1159,13 @@ class RAGChatbot:
 
     def _select_whole_documents(self, query: str, context: List[Dict]) -> List[Dict]:
         """Ayni parcalari belge belge toplar, ilk belgeleri butun verir (core/whole_documents.py)."""
-        hits = [self.chunk_index_by_id[chunk["chunk_id"]] for chunk in context[: settings.ANSWER_CHUNKS] if chunk.get("content", "").strip()]
+        used = context[: settings.ANSWER_CHUNKS]
+        hits = [
+            self.chunk_index_by_id[chunk["chunk_id"]]
+            for chunk in used
+            if chunk["chunk_id"] in self.chunk_index_by_id and chunk.get("content", "").strip()
+        ]
+        announcements = [dict(chunk) for chunk in used if "duyuru" in chunk]  # belge dizininde yok; zaten butun
         scope = self._selected_scope(query)
         documents = build_documents(
             self._documents,
@@ -1141,7 +1175,9 @@ class RAGChatbot:
             total_chars=settings.WHOLE_TOTAL_CHARS,
             hidden=lambda chunk: hidden_for_scope(chunk, scope, query),
         )
-        return [dict(item, source_title=item.get("source_title") or infer_source_title(item)) for item in documents]
+        return announcements + [
+            dict(item, source_title=item.get("source_title") or infer_source_title(item)) for item in documents
+        ]
 
     # Son cevabin turu (API'de "durum"). Arayuz cevap metnine bakarak tahmin etmesin diye kod soyler:
     #   yanit         belgeye dayanan cevap
