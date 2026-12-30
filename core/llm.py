@@ -422,6 +422,8 @@ class OpenAICompatibleProvider(LLMProvider):
         payload = {**self._payload(model, prompt, schema, options), "stream": True}
         # Sikistirilmis akista parcalar tamponda bekleyebilir; duz metin istenir.
         headers = {**self._headers(), "Accept-Encoding": "identity"}
+        # Akista okuma siniri iki veri arasindaki sessizliktir, cevabin toplam suresi degil.
+        connect, read = self._timeout(timeout)
         attempts = max(self._attempts(quota=True), self._attempts(quota=False))
         last_error = "bilinmeyen hata"
         quota = False
@@ -432,12 +434,13 @@ class OpenAICompatibleProvider(LLMProvider):
             started = False
             status = None
             waited = self._take_slot(waited)
+            sent = time.monotonic()
             try:
                 with requests.post(
                     f"{self.base_url}/chat/completions",
                     json=payload,
                     headers=headers,
-                    timeout=self._timeout(timeout),
+                    timeout=(connect, min(read, settings.LLM_STREAM_SILENCE_SECONDS)),
                     stream=True,
                 ) as response:
                     status = response.status_code
@@ -480,6 +483,7 @@ class OpenAICompatibleProvider(LLMProvider):
                 quota = False
             except (requests.RequestException, KeyError, IndexError, TypeError, AttributeError) as exc:
                 raise LLMError(f"LLM servisi akis istegi basarisiz ({self.base_url}): {exc}") from exc
+            waited += time.monotonic() - sent  # sessiz kalan istek de ogrenciyi bekletti
             wait = self._wait_seconds(attempt, response, status)
             if attempt + 1 >= self._attempts(quota) or waited + wait > settings.LLM_MAX_WAIT_SECONDS:
                 raise LLMError(
