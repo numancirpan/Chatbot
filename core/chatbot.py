@@ -590,10 +590,13 @@ class RAGChatbot:
         self, results: List[Dict], scores: Dict[int, float], queries: List[str], query: str, k: int, pool: int, rrf_c: int
     ) -> List[Dict]:
         """Ogrencinin bolumunun guncel duyurularini sonuca katar. Bolum belli degilse duyuru girmez."""
-        scope = self._selected_scope(query) or infer_query_scope(query)
-        if self.announcement_search is None or not scope:
+        if self.announcement_search is None:
             return results
+        scope = self._selected_scope(query) or infer_query_scope(query)
         try:
+            results = self.announcement_search.mark_replaced(results)
+            if not scope:
+                return results
             return self.announcement_search.merge(
                 results,
                 {self.chunks[index]["chunk_id"]: score for index, score in scores.items()},
@@ -1154,7 +1157,8 @@ class RAGChatbot:
             # Bolunmus maddenin devam parcasinda hangi madde ve fikra oldugu (smart_chunker "baglam").
             context = item.get("baglam", "")
             where = f"Bölüm: {context}\n" if context and context.lower() not in content[:200].lower() else ""
-            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{RAGChatbot._newer_rule_note(item)}{split_rows(content)}")
+            warning = f"{item['uyari']}\n" if item.get("uyari") else ""  # bolum bu programi yenilemis (duyuru_arama.py)
+            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{warning}{RAGChatbot._newer_rule_note(item)}{split_rows(content)}")
         return "\n\n---\n\n".join(parts)
 
     def _select_whole_documents(self, query: str, context: List[Dict]) -> List[Dict]:

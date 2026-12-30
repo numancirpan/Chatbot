@@ -20,9 +20,11 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 from core.duyurular import Announcements
-from core.etiketler import INTERNATIONAL, DocumentLabel, document_key
+from core.doc_urls import document_guid
+from core.etiketler import INTERNATIONAL, DocumentLabel, document_key, document_labels
 from core.intents import GENERAL_SCOPE, names_other_level
 from core.light_search import PASSAGE_PREFIX
+from core.program_degisimi import GRADUATE, Change, program_changes
 from core.retrieval import index_text, query_search_tokens, search_tokens
 from core.text import normalize_text
 
@@ -33,8 +35,7 @@ MAX_ANNOUNCEMENTS = 3
 ISTANBUL = ZoneInfo("Europe/Istanbul")
 
 ALL_LEVELS = frozenset({"on_lisans", "lisans", "lisansustu"})
-# "Çevre Mühendisliği ABD Final Sınav Programı": anabilim dalinin duyurusu lisansustu ogrencileri icindir.
-_GRADUATE = re.compile(r"\b(?:lisansustu\w*|yuksek lisans\w*|yl|doktora\w*|abd|anabilim dali\w*)\b")
+# "Çevre Mühendisliği ABD Final Sınav Programı": anabilim dalinin duyurusu lisansustu ogrencileri icindir (GRADUATE).
 _INTERNATIONAL = re.compile(r"\b(?:uluslararasi|yabanci uyruklu) ogrenci")
 _NAMELESS = re.compile(r"\W*(?:t[ıi]klay[ıi]n[ıi]z|https?:|\W*$)", re.IGNORECASE)
 _PERSONAL = re.compile(r"\b(?:vefat|taziye\w*|bassagligi|bas sagligi)\b")
@@ -76,7 +77,7 @@ def build_chunk(site: Dict[str, Any], item: Dict[str, Any]) -> Dict[str, Any] | 
         "duyuru": {"birim": site["ad"], "yayin": item["yayin"], "guncelleme": item["guncelleme"]},
         "etiket": DocumentLabel(
             title=item["baslik"],
-            levels=frozenset({"lisansustu"}) if _GRADUATE.search(title) else ALL_LEVELS,
+            levels=frozenset({"lisansustu"}) if GRADUATE.search(title) else ALL_LEVELS,
             units=frozenset(units),
             topic="duyuru",
             reason="sabah taramasi",
@@ -95,6 +96,14 @@ def dated(chunk: Dict[str, Any], today: date) -> Dict[str, Any]:
     return dict(chunk, content=f"{head} (bugün {_turkish_day(today.isoformat())}).\n{chunk['content']}")
 
 
+def _replaced_note(change: Change) -> str:
+    return (
+        f"Uyarı: Bölüm bu programı {_turkish_day(change.day)} tarihinde başka bir dosyayla yeniden yayımladı; bu tablo eski "
+        f"olabilir. Bu tablodan gün, saat ya da yer yazarsan aynı cümlede tablonun eski olabileceğini ve kesin "
+        f"bilginin bölümün duyuru sayfasında olduğunu söyle: {change.url}"
+    )
+
+
 class AnnouncementSearch:
     """Butun sohbetler ayni nesneyi paylasir; entries tek seferde degistigi icin okuyan yarim dizin gormez."""
 
@@ -102,6 +111,7 @@ class AnnouncementSearch:
         self.source, self.encoder = source, encoder
         self.today = today or (lambda: datetime.now(ISTANBUL).date())
         self.entries: List[_Entry] = []
+        self.replaced: Dict[str, Change] = {}  # bizdeki eski program dosyasinin kimligi -> bolumun yenisi
         self._built_from: Any = None
         self._lock = Lock()
 
@@ -129,7 +139,17 @@ class AnnouncementSearch:
                     for token in tokens:
                         counts[token] = counts.get(token, 0) + 1
                     entries.append(_Entry(chunk, day, counts, len(tokens), vector))
+            changes = [change for change in program_changes(data, document_labels(), self.today()) if not change.same_file]
+            self.replaced = {guid: change for change in changes for guid in change.old}
             self.entries, self._built_from = entries, data
+
+    def mark_replaced(self, results: List[Dict]) -> List[Dict]:
+        """Bolumun yeniledigi programin bizdeki eski tablosuna uyari ekler ("uyari", kanit metninin basina yazilir)."""
+        marked = []
+        for result in results:
+            change = self.replaced.get(document_guid(result.get("source_url", ""))) if self.replaced else None
+            marked.append(dict(result, uyari=_replaced_note(change)) if change else result)
+        return marked
 
     def merge(
         self,
