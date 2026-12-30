@@ -52,6 +52,9 @@ def ranks(engine, search):
 
 def test_duyurular_bulunur_ve_belge_aramasi_bozulmaz():
     engine = RAGChatbot()
+    if engine.enable_reranker:
+        # Sunucuda reranker kapali. Acikken bu olcum ~25 dakika suruyor ve main'deki isin 45 dakikalik sinirini asiyordu.
+        pytest.skip("reranker acik")
     store = engine._get_vector_store() if engine.vector_backend == "light" else None
     started = time.perf_counter()
     search = load_search(getattr(store, "encoder", None))
