@@ -1,13 +1,16 @@
 # Hakem durumu
 
-**Veri çekiliyor: biyomedikal-final**
+**Veri geldi: biyomedikal-final**
 
-Son haber: 30.12.2026 15:56
+Son haber: 30.12.2026 15:57
+
+biyomedikal_muhendisligi: 2 kaynak
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
 ## Son olaylar
 
+- 30.12 15:57 Veri geldi: biyomedikal-final
 - 30.12 15:56 Veri çekiliyor: biyomedikal-final
 - 30.12 15:56 Bitti: koşu 34 (olcum/2026-12-30, 285caf0)
 - 30.12 12:50 Puanlama başladı: koşu 34 (olcum/2026-12-30, 285caf0)
