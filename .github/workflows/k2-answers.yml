@@ -196,9 +196,11 @@ jobs:
           CHATBOT_EVAL_PACE_SECONDS: ${{ env.BUTUN_BELGE == '1' && '7' || '4' }}
         run: |
           SETS="$CASES"
-          if [ "$SETS" = "toplu" ]; then SETS="golden heldout pilot_makine"; fi
-          if [ "$INGILIZCE_EKLE" = "1" ]; then SETS="$SETS english"; fi
+          if [ "$SETS" = "toplu" ]; then SETS="golden heldout"; fi
+          # Kota biterse once en onemlisi cevaplanmis olsun: K2, K3, takip, bolumler, en son Ingilizce.
           if [ "$TAKIP_EKLE" = "1" ]; then SETS="$SETS takip"; fi
+          SETS="$SETS pilot_makine pilot_isletme pilot_mimarlik pilot_orman"
+          if [ "$INGILIZCE_EKLE" = "1" ]; then SETS="$SETS english"; fi
           for SET in $SETS; do
             if [ "$SET" = "takip" ]; then
               # Zincirler tek sohbette sorulur; cikti takip_answers.json (hakem ayni komutla okur).
@@ -212,6 +214,9 @@ jobs:
             if [ "$SET" != "golden" ]; then CASES_ARG="--cases data/${SET}_questions.json"; fi
             PROGRAM="$PROGRAM_SECIMI"
             if [ "$SET" = "pilot_makine" ]; then PROGRAM="makine_muhendisligi"; fi
+            if [ "$SET" = "pilot_isletme" ]; then PROGRAM="isletme"; fi
+            if [ "$SET" = "pilot_mimarlik" ]; then PROGRAM="mimarlik"; fi
+            if [ "$SET" = "pilot_orman" ]; then PROGRAM="orman_muhendisligi"; fi
             PROGRAM_ARG=""
             if [ "$PROGRAM" != "yok" ]; then PROGRAM_ARG="--program $PROGRAM"; fi
             # Ingilizce soruda iki istek gider (arama icin ceviri + cevap): sorular arasi bekleme uzar.
