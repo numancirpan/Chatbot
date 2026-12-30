@@ -13,6 +13,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from core import settings
 from core.doc_urls import current_document_url, source_key
 from core.intents import drop_excluded_terms, expand_search_terms
+from core.sinav_programi import exam_program_index, promote_exam_program
 from core.takvim import newest_calendar_indexes, promote_calendar_rows
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider, strip_code_fence, wait_notice
@@ -573,6 +574,8 @@ class RAGChatbot:
         ranked = promote_calendar_rows(
             ranked, self.chunks, query, getattr(self.bm25_search, "bm25", None), k, self._calendar_indexes()
         )
+        # Sinav gunu sorusunda bolumun kendi programi takvimden once gelir (core/sinav_programi.py).
+        ranked = promote_exam_program(ranked, self._exam_program_index(query))
         candidates = unique_chunks((self.chunks[index] for index in ranked), pool_size)
         if not self.enable_reranker or len(candidates) <= 1:
             return candidates[:k]
@@ -586,6 +589,10 @@ class RAGChatbot:
         if getattr(self, "_calendar_cache", None) is None:
             self._calendar_cache = newest_calendar_indexes(self.chunks)
         return self._calendar_cache
+
+    def _exam_program_index(self, query: str) -> Optional[int]:
+        scope = self._selected_scope(query) or infer_query_scope(query)
+        return exam_program_index(query, scope, self.chunks, self._calendar_indexes())
 
     def _chunks_of_source(self, source_url: str) -> List[int]:
         return self._source_chunk_indexes.get(source_url, [])
@@ -973,13 +980,22 @@ class RAGChatbot:
             return self._other_scope_rule(query)
         label = self._scope_label(scope)
         return (
-            f"- Öğrencinin bölümü: {label} (arayüzde seçti). Bölümünü sorma. Sohbette başka bir bölüm konuşulmuyorsa "
+            f"- Öğrencinin bölümü: {label}. Bölümünü sorma, bölümünü nereden bildiğini de yazma. Sohbette başka bir bölüm konuşulmuyorsa "
             f"cevabı {label} için yaz. Başka bir fakülteye ya da bölüme ait değeri {label} kuralı gibi yazma. Kanıtlarda "
             f"{label} için bilgi yoksa bunu açıkça söyle, tüm üniversite için geçerli kural varsa onu yaz. {label} "
             f"belgesi ile fakülte ya da üniversite belgesi aynı konuda farklı süre, tarih ya da sayı veriyorsa {label} "
             f"belgesindekini kural olarak yaz, ötekini de hangi belgede geçtiğini söyleyerek belirt. Fakülte ya da "
             f"üniversite belgesinden aldığın süreyi, belgenin adını aynı cümlede söylemeden kesin kural gibi yazma: "
             f"cümleye belgenin adıyla başla (\"... Yönergesi'ne göre ...\").\n"
+        ) + self._exam_rule(query)
+
+    def _exam_rule(self, query: str) -> str:
+        """Bolumun sinav programi kanittaysa sinavin gunu ondan yazilir; akademik takvim yalniz genel araliktir."""
+        if self._exam_program_index(query) is None:
+            return ""
+        return (
+            "- Sınavların gününü bölümün sınav programından yaz: programdaki en erken gün ilk sınav günüdür. Akademik "
+            "takvimdeki aralık bütün üniversite içindir; farklıysa bölümün günü esastır, takvimdeki aralığı ayrıca belirt.\n"
         )
 
     def _other_scope_rule(self, query: str) -> str:
@@ -1002,10 +1018,11 @@ class RAGChatbot:
             else ""
         )
         return code_rule + (
-            f"- Öğrenci arayüzde {own} bölümünü seçti, ama sorusu {other} ile ilgili bir bölüm, ders kodu ya da belge "
+            f"- Öğrenci {own} öğrencisi, ama sorusu {other} ile ilgili bir bölüm, ders kodu ya da belge "
             f"anıyor. İlk cümlede bunun {other} için olduğunu söyle, kuralı {other} kuralı olarak yaz ve {own} "
-            f"öğrencisi için geçerli olduğunu ima etme. Kanıtlarda {own} için bilgi yoksa bunu da belirt.\n"
-        )
+            f"öğrencisi için geçerli olduğunu ima etme. Kanıtlarda {own} için bilgi yoksa bunu da belirt. Öğrencinin "
+            f"bölümünü nereden bildiğini yazma.\n"
+        ) + self._exam_rule(query)
 
 
     def _select_evidence_context(self, query: str, context: List[Dict], limit: Optional[int] = None) -> List[Dict]:
