@@ -12,10 +12,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        hal: [once, sonra]
+        hal: [ek]
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
+        with: {fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q -r requirements-api.txt onnx==1.24.0 huggingface_hub==1.33.0
@@ -23,7 +23,7 @@ jobs:
         run: |
           cp deneme/metinler.json /tmp/
           if [ "${{ matrix.hal }}" = once ]; then git checkout -q --detach e4c450f; fi
-          python pipeline/build_vectors.py
+          python -c "import sys; sys.path.insert(0,'pipeline'); import build_vectors as b; b.prepare_model(b.ONNX_DIR, quantize=True)"
           python - <<'PY'
           import json, os, sys
           import numpy as np
@@ -33,8 +33,6 @@ jobs:
           e = OnnxE5Encoder()
           os.makedirs("/tmp/cikti/vektor")
           np.save("/tmp/cikti/sorgu.npy", np.stack([e.encode_query(t) for t in texts]).astype(np.float32))
-          np.save("/tmp/cikti/vektor/vectors.npy", np.load("db/vectors/vectors.npy").astype(np.float16))
-          json.dump(json.load(open("db/vectors/ids.json")), open("/tmp/cikti/vektor/ids.json", "w"))
           json.dump(texts, open("/tmp/cikti/metinler.json", "w"), ensure_ascii=False)
           PY
       - name: Sonucu ayri dala yaz
