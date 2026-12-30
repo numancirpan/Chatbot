@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { App } from "@/App";
 import { groupByAge } from "@/components/History";
-import { site } from "@/config/site";
+import { sampleQuestionsFor, site } from "@/config/site";
 import { I18nProvider } from "@/i18n";
 import { ThemeProvider } from "@/lib/theme";
 import { answerEvents, BUSY, event, hanging, limited, mockApi, NO_ANSWER, SOURCE, streamOf } from "./helpers";
@@ -26,12 +26,41 @@ describe("karşılama", () => {
   it("örnek soruya basınca soru gider, cevap kaynağıyla gelir", async () => {
     const calls = mockApi();
     open();
-    const question = site.sampleQuestions[2]!.question.tr;
+    const question = sampleQuestionsFor(site.defaultProgram)[2]!.question.tr;
     await userEvent.click(screen.getByRole("button", { name: new RegExp(question.replace("?", "\\?")) }));
     const link = await screen.findByRole("link", { name: /Yaz Okulu Yönergesi/ });
     expect(link).toHaveAttribute("href", SOURCE.url);
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(calls.find((call) => call.path === "/chat/stream")!.body.query).toBe(question);
+  });
+
+  it("örnek sorular seçilen bölüme göre değişir", async () => {
+    mockApi();
+    open();
+    expect(screen.getByRole("button", { name: "Zorunlu staj kaç iş günü?" })).toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByLabelText("Bölüm"), "Makine Mühendisliği");
+    expect(screen.queryByRole("button", { name: "Zorunlu staj kaç iş günü?" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Dönem içinde staj yapabilir miyim?" })).toBeInTheDocument();
+  });
+
+  it("yazdıkça binanın pencereleri yanar", async () => {
+    mockApi();
+    const { container } = open();
+    const lit = () => container.querySelectorAll('[data-house] [data-lit="true"]').length;
+    expect(lit()).toBe(0);
+    await userEvent.type(screen.getByLabelText("Sorunuz"), "Staj");
+    expect(lit()).toBe(1);
+    await userEvent.type(screen.getByLabelText("Sorunuz"), " kaç iş günü sürüyor");
+    expect(lit()).toBe(6);
+  });
+
+  it("Shift+Enter alt satıra geçer, tek harf gönderilmez", async () => {
+    const calls = mockApi();
+    open();
+    await ask("a");
+    expect(calls.some((call) => call.path === "/chat/stream")).toBe(false);
+    await userEvent.type(screen.getByLabelText("Sorunuz"), "{Shift>}{Enter}{/Shift}b");
+    expect(screen.getByLabelText("Sorunuz")).toHaveValue("a\nb");
   });
 
   it("soruların kaydedildiğini söyler; ?deneme=1 ile açılınca kaydettirmez ve bunu yazar", async () => {
@@ -161,7 +190,7 @@ describe("cevap durumları", () => {
     expect(await screen.findByText("Şu anda çok yoğunuz")).toBeInTheDocument();
     expect(screen.getByText(/bir dakika sonra yeniden deneyin/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Yaz Okulu Yönergesi/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Yeniden dene" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Tekrar dene" })).toBeInTheDocument();
   });
 
   it("günlük kota dolduysa ne zaman denemesini söyler, yeniden dene göstermez", async () => {
@@ -171,22 +200,22 @@ describe("cevap durumları", () => {
     expect(await screen.findByText("Bugünlük hizmet veremiyoruz")).toBeInTheDocument();
     expect(screen.getByText(/Türkiye saatiyle 1[01]\.00 sonrasında/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Yaz Okulu Yönergesi/ })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Yeniden dene" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Tekrar dene" })).not.toBeInTheDocument();
   });
 
-  it("soru sınırında nedeni ve kalan süreyi söyler; süre bitince yeniden dene çıkar", async () => {
+  it("soru sınırında nedeni ve kalan süreyi söyler; süre bitince tekrar dene çıkar", async () => {
     let attempts = 0;
     mockApi(() => (++attempts === 1 ? limited("tarayici", "dakika", 28) : respond("Evet. [Kaynak 1]", [SOURCE])()));
     open();
     await ask("Sınav ne zaman?");
     expect(await screen.findByRole("alert")).toHaveTextContent("Kısa sürede çok soru sordunuz");
     expect(screen.getByText("28 saniye sonra yeniden sorabilirsiniz.")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Yeniden dene" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Tekrar dene" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Beğendim" })).not.toBeInTheDocument();
 
     const later = Date.now() + 29_000;
     const clock = vi.spyOn(Date, "now").mockImplementation(() => later);
-    const retry = await screen.findByRole("button", { name: "Yeniden dene" }, { timeout: 3000 });
+    const retry = await screen.findByRole("button", { name: "Tekrar dene" }, { timeout: 3000 });
     clock.mockRestore();
     expect(screen.getByText("Artık yeniden sorabilirsiniz.")).toBeInTheDocument();
     await userEvent.click(retry);
@@ -210,7 +239,7 @@ describe("cevap durumları", () => {
     fireEvent.change(input, { target: { value: "a".repeat(950) } });
     expect(screen.getByText("950/1000 karakter")).toBeInTheDocument();
     fireEvent.change(input, { target: { value: "a".repeat(1000) } });
-    expect(screen.getByRole("status")).toHaveTextContent("En çok 1000 karakter yazılabilir.");
+    expect(screen.getByText("En çok 1000 karakter yazılabilir.")).toHaveAttribute("role", "status");
   });
 
   it("model kapalıysa uyarı, belgeler ve yeniden dene gösterir; beğeni istemez", async () => {
@@ -219,11 +248,11 @@ describe("cevap durumları", () => {
     await ask("Sınav ne zaman?");
     expect(await screen.findByText("Şu anda yanıt yazılamıyor")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Yaz Okulu Yönergesi/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Yeniden dene" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Tekrar dene" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Beğendim" })).not.toBeInTheDocument();
   });
 
-  it("bağlantı hatasından sonra yeniden dene aynı soruyu gönderir", async () => {
+  it("bağlantı hatasından sonra tekrar dene aynı soruyu gönderir", async () => {
     let attempts = 0;
     const chat = () => {
       if (++attempts === 1) throw new TypeError("Failed to fetch");
@@ -233,7 +262,7 @@ describe("cevap durumları", () => {
     open();
     await ask("Kaç AKTS?");
     expect(await screen.findByRole("alert")).toHaveTextContent("Sunucuya ulaşılamadı");
-    await userEvent.click(screen.getByRole("button", { name: "Yeniden dene" }));
+    await userEvent.click(screen.getByRole("button", { name: "Tekrar dene" }));
     expect(await screen.findByText("Kaynaklar")).toBeInTheDocument();
     expect(calls.filter((call) => call.path === "/chat/stream").map((call) => call.body.query)).toEqual(["Kaç AKTS?", "Kaç AKTS?"]);
   });
@@ -271,23 +300,41 @@ describe("geri bildirim ve geçmiş", () => {
     expect(screen.getByRole("button", { name: "Beğendim" })).toBeDisabled();
   });
 
-  it("sohbet onaydan sonra silinir", async () => {
+  it("silinen sohbet geri alınabilir", async () => {
     mockApi();
     open();
     await ask("Kaç AKTS?");
     await screen.findByText("Kaynaklar");
     await userEvent.click(screen.getByRole("button", { name: "Sohbeti sil: Kaç AKTS?" }));
-    const dialog = await screen.findByRole("alertdialog");
-    await userEvent.click(within(dialog).getByRole("button", { name: "Sil" }));
-    await waitFor(() => expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(site.welcome.title.tr));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(site.welcome.title.tr);
     expect(screen.queryByText("Kaç AKTS?")).not.toBeInTheDocument();
+    const undo = screen.getByRole("button", { name: "Geri al" });
+    expect(undo).toHaveFocus();
+    await userEvent.click(undo);
+    expect(await screen.findByText("Kaynaklar")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Kaç AKTS?" })).toBeInTheDocument();
+    expect(screen.queryByText("Sohbet silindi")).not.toBeInTheDocument();
+  });
+
+  it("bölüm değişince sohbette bunu söyler", async () => {
+    mockApi();
+    open();
+    await ask("Staj kaç gün?");
+    await screen.findByText("Kaynaklar");
+    expect(screen.queryByText(/Yanıtlar artık/)).not.toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByLabelText("Bölüm"), "Makine Mühendisliği");
+    expect(screen.getByText("Yanıtlar artık Makine Mühendisliği bölümüne göre.")).toBeInTheDocument();
+    await ask("Peki rapor?");
+    await waitFor(() => expect(screen.getAllByText("Kaynaklar")).toHaveLength(2));
+    expect(screen.getAllByText("Yanıtlar artık Makine Mühendisliği bölümüne göre.")).toHaveLength(1);
   });
 
   it("sohbetleri tarihe göre gruplar", () => {
     const now = new Date(2026, 11, 24, 12).getTime();
     const at = (days: number) => ({ id: String(days), title: "", messages: [], updatedAt: now - days * 86_400_000 });
-    expect(groupByAge([at(0), at(3), at(30)], now).map(([label, items]) => [label, items.length])).toEqual([
+    expect(groupByAge([at(0), at(1), at(3), at(30)], now).map(([label, items]) => [label, items.length])).toEqual([
       ["history.today", 1],
+      ["history.yesterday", 1],
       ["history.week", 1],
       ["history.older", 1],
     ]);

@@ -178,7 +178,7 @@ describe("yönetim paneli", () => {
     expect(await screen.findByText("soru 3")).toBeInTheDocument();
     await openTab("Özet");
     broken = false;
-    await userEvent.click(screen.getByRole("button", { name: "Yeniden dene" }));
+    await userEvent.click(screen.getByRole("button", { name: "Tekrar dene" }));
     expect(await screen.findByText("1 beğeni, 1 beğenmeme")).toBeInTheDocument();
   });
 

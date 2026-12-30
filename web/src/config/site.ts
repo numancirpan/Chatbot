@@ -40,8 +40,9 @@ export interface Palette {
 }
 
 export interface SampleQuestion {
-  topic: Localized;
   question: Localized;
+  /** Yalnızca bu bölümler seçiliyken gösterilir (cevabı o bölümün belgesinde). Yoksa her bölümde gösterilir. */
+  programs?: string[];
 }
 
 export interface Program {
@@ -54,7 +55,7 @@ export interface Program {
 export interface SiteConfig {
   university: Localized;
   assistantName: Localized;
-  /** Logo dosyasının adresi (ör. "/logo.svg", dosya web/public içinde). null: yer tutucu gösterilir. */
+  /** Logo dosyasının adresi (ör. "/logo.svg", dosya web/public içinde). null: karşılama ekranındaki bina simge olur. */
   logoUrl: string | null;
   /**
    * Üst çubuktaki bölüm listesi. value, sunucuya program_scope olarak gider (core/intents.py'deki adlar);
@@ -91,33 +92,39 @@ export const site: SiteConfig = {
       en: "We look for the answer in official documents and show you which one it came from.",
     },
   },
+  // Hepsinin yanıtı bugünkü belgelerde var. Yeni bölüm açılınca kendi belgelerinden soru eklenebilir;
+  // eklenmezse o bölümde bütün üniversite için geçerli olanlar gösterilir.
   sampleQuestions: [
     {
-      topic: { tr: "Staj", en: "Internship" },
+      programs: ["bilgisayar_muhendisligi"],
       question: { tr: "Zorunlu staj kaç iş günü?", en: "How many working days is the compulsory internship?" },
     },
     {
-      topic: { tr: "Staj", en: "Internship" },
+      programs: ["bilgisayar_muhendisligi"],
       question: { tr: "Staj raporunu ne zamana kadar yüklemeliyim?", en: "When do I have to upload the internship report?" },
     },
     {
-      topic: { tr: "Yaz okulu", en: "Summer school" },
+      programs: ["makine_muhendisligi"],
+      question: { tr: "Staj başvurusunu ne zamana kadar bitirmeliyim?", en: "When do I have to complete my internship application?" },
+    },
+    {
+      programs: ["makine_muhendisligi"],
+      question: { tr: "Dönem içinde staj yapabilir miyim?", en: "Can I do my internship during the semester?" },
+    },
+    {
       question: { tr: "Yaz okulunda en fazla kaç AKTS alabilirim?", en: "How many ECTS can I take in summer school?" },
     },
     {
-      topic: { tr: "Yaz okulu", en: "Summer school" },
+      question: { tr: "Çift anadala başvurmak için ortalamam kaç olmalı?", en: "What GPA do I need to apply for a double major?" },
+    },
+    {
+      question: { tr: "Ders kaydında danışman onayı gerekiyor mu?", en: "Do I need my advisor's approval for course registration?" },
+    },
+    {
       question: {
         tr: "Başka üniversiteden yaz okulu dersi alabilir miyim?",
         en: "Can I take summer school courses at another university?",
       },
-    },
-    {
-      topic: { tr: "Çift anadal", en: "Double major" },
-      question: { tr: "Çift anadala başvurmak için ortalamam kaç olmalı?", en: "What GPA do I need to apply for a double major?" },
-    },
-    {
-      topic: { tr: "Ders kaydı", en: "Registration" },
-      question: { tr: "Ders kaydında danışman onayı gerekiyor mu?", en: "Do I need my advisor's approval for course registration?" },
     },
   ],
   colors: {
@@ -188,3 +195,12 @@ export const site: SiteConfig = {
 
 /** Öğrencinin seçebildiği bölümler; testi geçmemiş olanlar yok. */
 export const openPrograms = site.programs.filter((program) => !program.closed);
+
+const SHOWN_QUESTIONS = 4;
+
+/** Karşılama ekranındaki sorular: önce seçili bölümün kendi soruları, kalan yere herkes için geçerli olanlar. */
+export function sampleQuestionsFor(program: string): SampleQuestion[] {
+  const own = site.sampleQuestions.filter((item) => item.programs?.includes(program));
+  const general = site.sampleQuestions.filter((item) => !item.programs);
+  return [...own, ...general].slice(0, SHOWN_QUESTIONS);
+}

@@ -49,7 +49,12 @@ export interface ChatState {
   /** Mesajı olan sohbetler, en yenisi başta. */
   sessions: ChatSession[];
   active: ChatSession;
+  /** Az önce silinen ve hâlâ geri alınabilen sohbet. */
+  removed: ChatSession | null;
 }
+
+/** Silinen sohbetin geri alınabildiği süre. */
+export const UNDO_MS = 8000;
 
 const STORAGE_KEY = "sohbetler";
 const MAX_SAVED = 50;
@@ -65,15 +70,16 @@ function load(): ChatSession[] {
   }
 }
 
+/** Yarım kalan cevabı durdurulmuş sayar; yoksa sayfa yenilenince ya da silme geri alınınca sonsuza dek "yazılıyor" görünürdü. */
+const settled = (session: ChatSession): ChatSession => ({
+  ...session,
+  messages: session.messages.map((message) =>
+    message.role === "assistant" && message.status === "running" ? { ...message, status: "stopped", stage: undefined } : message,
+  ),
+});
+
 function save(sessions: ChatSession[]): void {
-  const plain = sessions.slice(0, MAX_SAVED).map((session) => ({
-    ...session,
-    // Sayfa yenilenirse yarım kalan cevap sonsuza dek "yazılıyor" görünmesin.
-    messages: session.messages.map((message) =>
-      message.role === "assistant" && message.status === "running" ? { ...message, status: "stopped", stage: undefined } : message,
-    ),
-  }));
-  writeItem(STORAGE_KEY, JSON.stringify(plain));
+  writeItem(STORAGE_KEY, JSON.stringify(sessions.slice(0, MAX_SAVED).map(settled)));
 }
 
 /**
@@ -85,12 +91,13 @@ const serverSession = (sessionId: string, program: string) => `${sessionId}.${pr
 export function createChatStore() {
   let sessions = load();
   let active = emptySession();
-  let state: ChatState = { sessions, active };
+  let removed: { session: ChatSession; wasActive: boolean; timer: ReturnType<typeof setTimeout> } | null = null;
+  let state: ChatState = { sessions, active, removed: null };
   const listeners = new Set<() => void>();
   const running = new Map<string, AbortController>();
 
   function publish(persist: boolean) {
-    state = { sessions, active };
+    state = { sessions, active, removed: removed?.session ?? null };
     if (persist) save(sessions);
     listeners.forEach((listener) => listener());
   }
@@ -110,6 +117,17 @@ export function createChatStore() {
       }),
       persist,
     );
+  }
+
+  /** Geri alma süresi bitti: sunucudaki kısa hafıza da silinir; ulaşılamazsa zaten kendiliğinden düşer. */
+  function finishRemoval() {
+    if (!removed) return;
+    clearTimeout(removed.timer);
+    const { id, messages } = removed.session;
+    removed = null;
+    publish(false);
+    const programs = new Set(messages.flatMap((item) => (item.role === "assistant" ? [item.program ?? ""] : [])));
+    for (const program of programs) void resetMemory(serverSession(id, program)).catch(() => undefined);
   }
 
   /** forget: sormadan önce sunucunun bu sohbet için tuttuğu hafıza silinir. */
@@ -212,15 +230,28 @@ export function createChatStore() {
       publish(false);
     },
 
+    /** Listeden ve tarayıcıdan hemen siler; UNDO_MS süresince geri alınabilir. */
     remove(sessionId: string) {
+      const session = sessions.find((item) => item.id === sessionId);
+      if (!session) return;
+      finishRemoval(); // aynı anda yalnızca son silinen geri alınabilir
       running.get(sessionId)?.abort();
-      const messages = sessions.find((item) => item.id === sessionId)?.messages ?? [];
-      const programs = new Set(messages.flatMap((item) => (item.role === "assistant" ? [item.program ?? ""] : [])));
+      const wasActive = active.id === sessionId;
+      removed = { session: settled(session), wasActive, timer: setTimeout(finishRemoval, UNDO_MS) };
       sessions = sessions.filter((item) => item.id !== sessionId);
-      if (active.id === sessionId) active = emptySession();
+      if (wasActive) active = emptySession();
       publish(true);
-      // Sunucudaki kısa hafıza da silinsin; ulaşılamazsa zaten kendiliğinden düşer.
-      for (const program of programs) void resetMemory(serverSession(sessionId, program)).catch(() => undefined);
+    },
+
+    /** Son silinen sohbeti listedeki yerine koyar; ekranda açıkken silindiyse ve yeni soru sorulmadıysa yeniden açar. */
+    undoRemove() {
+      if (!removed) return;
+      clearTimeout(removed.timer);
+      const { session, wasActive } = removed;
+      removed = null;
+      sessions = [...sessions, session].sort((a, b) => b.updatedAt - a.updatedAt);
+      if (wasActive && !active.messages.length) active = session;
+      publish(true);
     },
 
     /** Başarısızsa hata fırlatır; düğme "gönderilemedi" der. */
