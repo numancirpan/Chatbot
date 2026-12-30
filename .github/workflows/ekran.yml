@@ -16,20 +16,28 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      # Onceki hali de gormek icin main'in arayuzu ayrica derlenir (4175).
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: eski
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Arayuzu derle
-        run: cd web && npm ci --no-audit --no-fund && npm run build
+        run: |
+          cd web && npm ci --no-audit --no-fund && npm run build && cd ..
+          cp -r web/node_modules eski/web/ && cd eski/web && npx vite build
       - name: Tarayici
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
       - name: Ekranlari gez
         run: |
           node ekran/sahte-api.mjs &
           (cd web && npx vite preview &)
+          (cd eski/web && npx vite preview --port 4175 &)
           sleep 3
           rm -rf ekran/sonuc && mkdir -p ekran/sonuc
-          node ekran/gez.mjs 2>&1 | tee ekran/sonuc/sonuc.txt || true
+          timeout 240 node ekran/ok.mjs 2>&1 | tee ekran/sonuc/sonuc.txt || true
       - name: Sonucu dala yaz
         run: |
           git config user.name "Numan Çırpan"
