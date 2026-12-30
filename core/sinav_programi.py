@@ -24,6 +24,8 @@ EXAM_KINDS = (
 _PLAIN_WORDS = ("ne", "zaman", "hangi", "gun", "tarih", "kacinda", "ilk", "son", "basl", "bit", "sona", "er", "sinav", "final",
                 "donem", "yariyil", "sonu", "vize", "ara", "guz", "bahar", "bu", "bizim", "bolum", "muhendislig", "yil", "egitim",
                 "ogretim", "yapil", "olacak", "var", "mi", "acaba", "peki", "20")
+# Bu kelimelerden biri varsa soru sinavin gunu degil, notu, mazereti ya da teslimi hakkindadir.
+_OTHER_SUBJECTS = ("not", "itiraz", "mazeret", "rapor", "proje", "odev", "teslim", "butunleme", "tek ders", "cift ders", "form", "basvur")
 _TERMS = {"guz": ("guz",), "bahar": ("bahar",)}
 _MONTHS = {name: number for number, name in enumerate(
     "ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik".split(), 1)}
@@ -107,6 +109,35 @@ def exam_program_index(query: str, scope: str, chunks: List[Dict], calendar: Lis
     # Tablosu bozuk okunan programda ilk gun kaybolabiliyor (İnşaat'ta 4 Ocak okunamadi, 5 Ocak ilk gun sanildi).
     # Bu yuzden gun, araligin ilk is gunune denk gelmiyorsa programa guvenilmez ve takvim oldugu gibi kalir.
     return index if any(start - _MARGIN <= day <= _first_weekday(start) for start, _ in windows) else None
+
+
+def exam_page_index(query: str, scope: str, chunks: List[Dict], calendar: List[int]) -> Optional[int]:
+    """Programinin tablosu veride olmayan bolumde ("Veritabanı finali ne zaman?") programin yayimlandigi sayfa.
+
+    Bilgisayar ve Elektrik-Elektronik programini Google tablosunda, İnşaat okunamayan bir PDF'te yayimliyor. Dersin gunu
+    kanitta yokken sayfa da gelmezse bot yalniz takvimdeki araligi soyluyor, ogrenci programi nerede bulacagini ogrenemiyordu.
+    Tablosu veride olan bolumde None: dersin satirini arama bulur.
+    """
+    normalized = f" {normalize_text(query)}"
+    names = next((names for words, names in EXAM_KINDS if any(f" {word}" in normalized for word in words)), ())
+    if not scope or not names or not (asks_date(query) or " program" in normalized) or any(f" {word}" in normalized for word in _OTHER_SUBJECTS):
+        return None
+    windows = exam_windows([chunks[i].get("content", "") for i in calendar], names)
+    pages: Dict[int, List[int]] = {}
+    for index, chunk in enumerate(chunks):
+        label = chunk.get("etiket")
+        if label is None or label.topic != EXAM_TOPIC or label.units != frozenset({scope}):
+            continue
+        title = normalize_text(label.title)
+        year = _YEAR.search(label.title)
+        if year and any(name in title for name in names):
+            pages.setdefault(int(year[1]), []).append(index)
+    if not pages:
+        return None
+    newest = pages[max(pages)]
+    if any("duyuru" not in normalize_text(chunks[i]["etiket"].title) and first_exam_day(chunks[i].get("content", ""), windows) for i in newest):
+        return None
+    return newest[0]
 
 
 def _first_weekday(day: date) -> date:

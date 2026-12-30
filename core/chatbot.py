@@ -14,7 +14,7 @@ from core import settings
 from core.doc_urls import current_document_url, source_key
 from core.program_satirlari import split_rows
 from core.intents import drop_excluded_terms, expand_search_terms
-from core.sinav_programi import exam_program_index, promote_exam_program
+from core.sinav_programi import exam_page_index, exam_program_index, promote_exam_program
 from core.takvim import newest_calendar_indexes, promote_calendar_rows
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider, strip_code_fence, wait_notice
@@ -581,6 +581,8 @@ class RAGChatbot:
         # Bu yuzden baska duzey parcalari lisans parcalari bittikten sonra gelir: yeterli lisans parcasi varsa hic gelmez.
         ranked = [i for i in ranked if i not in other_level] + [i for i in ranked if i in other_level]
         ranked = spread_table_chunks(ranked, self.chunks)
+        # Programinin tablosu veride olmayan bolumde programin sayfasi one gelir; takvim satirlari yine onunde kalir.
+        ranked = promote_exam_program(ranked, self._exam_page_index(query))
         # Tarih soran soruda guncel akademik takvimin ilgili satirlari ilk k'ya alinir (core/takvim.py).
         ranked = promote_calendar_rows(
             ranked, self.chunks, query, getattr(self.bm25_search, "bm25", None), k, self._calendar_indexes()
@@ -604,6 +606,10 @@ class RAGChatbot:
     def _exam_program_index(self, query: str) -> Optional[int]:
         scope = self._selected_scope(query) or infer_query_scope(query)
         return exam_program_index(query, scope, self.chunks, self._calendar_indexes())
+
+    def _exam_page_index(self, query: str) -> Optional[int]:
+        scope = self._selected_scope(query) or infer_query_scope(query)
+        return exam_page_index(query, scope, self.chunks, self._calendar_indexes())
 
     def _chunks_of_source(self, source_url: str) -> List[int]:
         return self._source_chunk_indexes.get(source_url, [])
@@ -1026,6 +1032,12 @@ class RAGChatbot:
 
     def _exam_rule(self, query: str) -> str:
         """Bolumun sinav programi kanittaysa sinavin gunu ondan yazilir; akademik takvim yalniz genel araliktir."""
+        if self._exam_page_index(query) is not None:
+            return (
+                "- Bölümün sınav programının tablosu kanıtlarda yok, yalnız yayımlandığı sayfa var. Sorulan dersin sınav günü "
+                "kanıtta açıkça yazmıyorsa bunu söyle ve öğrenciyi o sayfadaki programa yönlendir. Haftalık ders gününü ya da "
+                "takvimdeki aralığı dersin sınav günü gibi yazma; aralığı genel bilgi olarak verebilirsin.\n"
+            )
         if self._exam_program_index(query) is None:
             return ""
         return (
