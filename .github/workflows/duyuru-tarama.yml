@@ -14,7 +14,7 @@ on:
     - cron: "17 5 * * *"
   push:  # birlestirilince ilk tarama sabahi beklemeden baslasin
     branches: [main]
-    paths: [pipeline/duyuru_tara.py, pipeline/degisim_bildir.py, core/program_degisimi.py, data/duyuru_siteleri.json]
+    paths: [pipeline/duyuru_tara.py, pipeline/degisim_bildir.py, core/program_degisimi.py, data/duyuru_siteleri.json, .github/workflows/duyuru-tarama.yml]
   workflow_dispatch:
 
 concurrency:
@@ -42,8 +42,9 @@ jobs:
         run: |
           git config --global user.name "Numan Çırpan"
           git config --global user.email "196259149+numancirpan@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin "$DAL" >/dev/null; then
-            git fetch -q --depth 1 origin "$DAL"
+          # Tam ad: yalniz "duyuru-verisi" yazilinca "deneme/duyuru-verisi" de esleniyor (30 Aralik, ilk tarama durdu).
+          if git ls-remote --exit-code origin "refs/heads/$DAL" >/dev/null; then
+            git fetch -q --depth 1 origin "refs/heads/$DAL"
             git worktree add -q -B "$DAL" sonuc FETCH_HEAD
           else
             git worktree add -q --orphan -b "$DAL" sonuc
@@ -67,7 +68,7 @@ jobs:
             --onceki sonuc/degisimler.json
           if [ -f bildirim/dal.txt ]; then
             dal=$(cat bildirim/dal.txt)
-            if ! git ls-remote --exit-code --heads origin "$dal" >/dev/null; then
+            if ! git ls-remote --exit-code origin "refs/heads/$dal" >/dev/null; then
               git worktree add -q --detach istek HEAD
               cp bildirim/istek/data/*.json istek/data/
               git -C istek add data/veri_istegi.json data/bolum_kaynaklari.json

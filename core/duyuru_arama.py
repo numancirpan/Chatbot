@@ -12,7 +12,7 @@ Belgelerin kendi puani ve sirasi degismez; duyuru yoksa arama sonucu bugunkuyle 
 from __future__ import annotations
 
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from threading import Lock
 from typing import Any, Callable, Dict, List, NamedTuple, Sequence
 from zoneinfo import ZoneInfo
