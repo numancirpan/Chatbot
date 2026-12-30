@@ -1,0 +1,20 @@
+name: deneme-kaynak
+on:
+  push:
+    branches: [deneme/kaynak]
+permissions:
+  contents: write
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: grep -E '^(requests|urllib3|beautifulsoup4)==' requirements.txt | xargs pip install -q
+      - run: python deneme/cek.py
+      - run: |
+          git config user.name "Numan Çırpan"; git config user.email "196259149+numancirpan@users.noreply.github.com"
+          git checkout -q --orphan sonuc; git rm -rqf --cached .; git add -f ham.json.gz; git commit -qm "deneme: ham sayfalar"
+          git push -qf origin HEAD:refs/heads/deneme/kaynak-sonuc
