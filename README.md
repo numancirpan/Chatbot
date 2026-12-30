@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 30.12.2026 13:21
+Son haber: 30.12.2026 13:31
 
-answer (eski istem): 80/94
+answer (siki istem): 9/94
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
