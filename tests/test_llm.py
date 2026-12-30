@@ -112,6 +112,7 @@ def sequence(monkeypatch):
         monkeypatch.setattr(llm.requests, "post", fake_post)
         monkeypatch.setattr(llm.time, "sleep", waits.append)
         monkeypatch.setattr(llm.settings, "LLM_MAX_RETRIES", 2)
+        monkeypatch.setattr(llm.settings, "LLM_SERVER_RETRIES", 2)
         monkeypatch.setattr(llm.settings, "LLM_RETRY_BASE_SECONDS", 2)
         return calls, waits
 

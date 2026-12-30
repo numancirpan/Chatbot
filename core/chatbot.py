@@ -1324,22 +1324,30 @@ KANITLAR:
         Dondurulen ham metin generate_json'in dondurecegiyle aynidir; son cevap ondan uretilir.
         """
         on_event("status", self._text("status_write"))
-        reader = AnswerStreamReader()
-        parts = []
-        first = True  # ilk harf ekranda da buyuk baslar; son cevap gelince degismesin
 
         def busy(seconds: float) -> None:
             # Gemini'nin dakikalik siniri icin sira bekleniyorsa ogrenci neden beklendigini gorur.
             on_event("status", self._text("status_wait").format(seconds=max(1, round(seconds))))
 
-        with wait_notice(busy):
-            for chunk in get_provider().stream_json(self.model_name, prompt, ANSWER_SCHEMA, options=options):
-                parts.append(chunk)
-                visible = reader.feed(chunk)
-                if visible:
-                    if first:
-                        visible, first = capitalize_first(visible, self.answer_language), False
-                    on_event("token", visible)
+        for last_try in (False, True):
+            reader = AnswerStreamReader()
+            parts = []
+            first = True  # ilk harf ekranda da buyuk baslar; son cevap gelince degismesin
+            try:
+                with wait_notice(busy):
+                    for chunk in get_provider().stream_json(self.model_name, prompt, ANSWER_SCHEMA, options=options):
+                        parts.append(chunk)
+                        visible = reader.feed(chunk)
+                        if visible:
+                            if first:
+                                visible, first = capitalize_first(visible, self.answer_language), False
+                            on_event("token", visible)
+                break
+            except LLMError as exc:
+                # Akis daha alintilar yazilirken koptu: ekranda yazi yok, bir kez bastan istenir.
+                if last_try or not first or exc.quota or not exc.transient:
+                    raise
+                print(f"UYARI: cevap yarida kesildi, yeniden isteniyor: {exc}")
         return strip_code_fence("".join(parts))
 
     def chat(self, query: str, on_event: Optional[EventCallback] = None, language: Optional[str] = None) -> Dict:
