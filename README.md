@@ -1,15 +1,19 @@
 # Hakem durumu
 
-**Puanlıyor**
+**Bitti: koşu 35 (olcum/2026-12-30-gece, 9b56e9f)**
 
-Son haber: 30.12.2026 23:26
+Son haber: 30.12.2026 23:27
 
-takip (siki istem): 23/24
+Rapor dalı: `rapor/kosu-35`
+
+- takip, eski istem: 23/24
+- takip, siki istem: hatasiz 22/24, tam dogru 15, eksik 7, supheli 4
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
 ## Son olaylar
 
+- 30.12 23:27 Bitti: koşu 35 (olcum/2026-12-30-gece, 9b56e9f)
 - 30.12 23:06 Puanlama başladı: koşu 35 (olcum/2026-12-30-gece, 9b56e9f)
 - 30.12 19:08 Veri geldi: duyuru-20261230
 - 30.12 19:06 Veri çekiliyor: duyuru-20261230
