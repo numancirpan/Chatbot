@@ -21,7 +21,7 @@ from functools import lru_cache
 from typing import Dict, FrozenSet, List, Optional, Tuple
 from urllib.parse import urldefrag, urlparse
 
-from core.bolumler import in_preparation, label_units
+from core.bolumler import faculties, in_preparation, label_units
 from core.doc_urls import document_guid
 from core.text import normalize_text
 
@@ -208,6 +208,9 @@ def read_labels_file(path: str = LABELS_FILE) -> Dict:
         info["listede"] = True
         if in_preparation(unit):
             info["hazirlik"] = True
+    for unit in faculties():
+        if unit in data["birimler"] and in_preparation(unit):
+            data["birimler"][unit]["hazirlik"] = True
     return data
 
 

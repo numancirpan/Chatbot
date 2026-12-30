@@ -76,7 +76,15 @@ def test_birim_soruda_anilmis_mi(unit, query, hidden):
 
 
 def test_bolum_secilmemisse_etiket_belge_saklamaz():
-    assert hidden_for_scope(_chunk("orman_fakultesi"), "", "staj kaç gün") is False
+    assert hidden_for_scope(_chunk("ziraat_fakultesi"), "", "staj kaç gün") is False
+
+
+def test_listedeki_fakultenin_belgesi_bolum_secmeyene_gelmez():
+    """Ortak belgeleri toplanan fakulte (data/bolum_kaynaklari.json "genel"): duyurusu genel cevap olmasin."""
+    chunk = _chunk("isletme_fakultesi")
+    assert hidden_for_scope(chunk, "", "Mazeret sınavına nasıl başvururum?") is True
+    assert hidden_for_scope(chunk, "", "İşletme Fakültesinde mazeret sınavına nasıl başvururum?") is False
+    assert hidden_for_scope(chunk, "saglik_yonetimi", "Mazeret sınavına nasıl başvururum?") is False
 
 
 def test_hazirliktaki_bolum_yalniz_secilince_ya_da_anilinca_gelir(monkeypatch):

@@ -9,10 +9,12 @@ import pytest
 from core.etiketler import document_key, label_errors, load_labels, read_labels_file
 from core.intents import PROGRAM_SCOPE_HINTS, PROGRAM_SCOPE_LABELS, SCOPE_FACULTIES, infer_query_scope
 from pipeline import bolum_cek
+from pipeline.veri_guvenlik import check_departments
 
 ROOT = Path(__file__).resolve().parents[1]
 MAKINE, BM = "makine_muhendisligi", "bilgisayar_muhendisligi"
 DEPARTMENTS = bolum_cek.load_departments()
+FACULTIES = {unit: info for unit, info in bolum_cek.load_general().items() if unit != "universite"}
 SITE = "https://mm.mf.duzce.edu.tr"
 
 
@@ -27,10 +29,10 @@ def test_listedeki_bolumu_kod_taniyor(unit):
     assert unit in SCOPE_FACULTIES
 
 
-@pytest.mark.parametrize("unit", sorted(DEPARTMENTS))
+@pytest.mark.parametrize("unit", sorted({**DEPARTMENTS, **FACULTIES}))
 def test_kaynak_listesi_duzgun(unit):
     data = read_labels_file()
-    sources = DEPARTMENTS[unit]["kaynaklar"]
+    sources = {**DEPARTMENTS, **FACULTIES}[unit]["kaynaklar"]
     keys = [document_key(source["adres"]) for source in sources]
     assert len(keys) == len(set(keys))
     for source in sources:
@@ -38,6 +40,14 @@ def test_kaynak_listesi_duzgun(unit):
         assert source["baslik"].startswith(data["birimler"][unit]["ad"] + " - "), source
         # Parcalayici ancak bu sinirlardaki basligi oldugu gibi kullanir (smart_chunker.process_entry).
         assert 3 <= len(source["baslik"].split()) and len(source["baslik"]) <= 140, source
+
+
+def test_fakulte_belgesi_bolum_listesinde_tekrarlanmaz():
+    """Ortak kural bir kez alinir: ayni belge hem fakultede hem bolumunde durursa iki kez cekilir."""
+    owner = {}
+    for unit, info in {**DEPARTMENTS, **bolum_cek.load_general()}.items():
+        for source in info["kaynaklar"]:
+            assert owner.setdefault(document_key(source["adres"]), unit) == unit, source
 
 
 class FakeCrawler:
@@ -106,6 +116,34 @@ def test_universite_geneli_sayfa_butun_ogrencilere_gorunur(tmp_path):
     assert label.units == {"universite"} and label.levels == {"on_lisans", "lisans", "lisansustu"}
 
 
+@pytest.mark.parametrize("faculty", sorted(FACULTIES))
+def test_fakulte_belgesi_yalniz_kendi_bolumlerine_gorunur(tmp_path, faculty):
+    """"genel" altindaki fakulte girisi: kural bolumlere kopyalanmadan birim agaciyla hepsine gider."""
+    from core.intents import belongs_to_other_faculty
+
+    path = tmp_path / "etiketler.json"
+    path.write_text((ROOT / "data" / "belge_etiketleri.json").read_text(encoding="utf-8"), encoding="utf-8")
+    source = {"adres": "https://duzce.edu.tr/sayfa/fff4/sinav", "konu": "sinavlar",
+              "baslik": f"{load_labels().units[faculty]['ad']} - Sınav Kuralları"}
+    assert bolum_cek.add_labels([source], faculty, path, general=True) == 1
+    assert label_errors(read_labels_file(str(path))) == []
+    labels = load_labels(str(path))
+    label = labels.label_for(source["adres"])
+    assert label.units == {faculty} and label.levels == {"lisans"} and label.reason.startswith("fakültenin")
+    own = {unit for unit, info in DEPARTMENTS.items() if f"{info['fakulte']}_fakultesi" == faculty}
+    assert len(own) >= 4
+    for unit in [*DEPARTMENTS, BM]:
+        assert labels.applies_to_unit(label, unit) == (unit in own), unit
+        assert belongs_to_other_faculty({"source_title": source["baslik"]}, unit) == (unit not in own), unit
+
+
+def test_agacta_olmayan_birim_etiketlenmez(tmp_path):
+    path = tmp_path / "etiketler.json"
+    path.write_text((ROOT / "data" / "belge_etiketleri.json").read_text(encoding="utf-8"), encoding="utf-8")
+    with pytest.raises(ValueError, match="uydurma_fakultesi"):
+        bolum_cek.add_labels([_source("sayfa/fff5/x")], "uydurma_fakultesi", path, general=True)
+
+
 def test_tek_bozuk_dosya_bolumu_dusurmez():
     class Broken(FakeCrawler):
         def process_url(self, url, category):
@@ -154,6 +192,69 @@ def test_ham_yalniz_belgelerin_aslini_kaydeder_veriye_dokunmaz(tmp_path):
     assert [item["dosya"] for item in saved] == ["a1.pdf", "b2.xlsx", "c3.docx", "d4.jpg"]
     assert (tmp_path / "a1.pdf").read_bytes() == files["a1"]
     assert [source["baslik"] for source, _ in problems] == ["Makine Mühendisliği - yok"]
+
+
+def test_bekleyen_belge_veriye_girmez_asli_once_o_indirilir(tmp_path):
+    """Metni guvenle okunamayan belge (gun-saat izgarasi, taranmis resim) listede "bekliyor" diye durur."""
+    host = "https://content.duzce.edu.tr/file"
+    read = {"adres": f"{host}/a1", "baslik": "Mimarlık - Staj Yönergesi", "konu": "staj"}
+    waiting = {"adres": f"{host}/b2", "baslik": "Mimarlık - Final Programı", "konu": "ders_sinav_programi", "bekliyor": "gün ve saat ızgarası"}
+    asked = []
+
+    class Crawler:
+        fetch_errors = {}
+        is_document_url = staticmethod(lambda url: "/file/" in url)
+
+        def process_url(self, url, category):
+            asked.append(url)
+            return {"url": url, "icerik": "Staj süresi. " * 50}
+
+        def _get(self, url, timeout):
+            asked.append(url)
+            return type("Response", (), {"content": b"%PDF-1.7", "raise_for_status": lambda self: None})()
+
+    records, problems = bolum_cek.fetch([read, waiting], Crawler())
+    assert asked == [read["adres"]] and [r["url"] for r in records] == [read["adres"]]
+    assert problems == [(waiting, "bekliyor: gün ve saat ızgarası")]
+    asked.clear()
+    bolum_cek.save_raw([read, waiting], Crawler(), tmp_path)
+    assert asked == [waiting["adres"]]
+    assert not check_departments({"mimarlik": {"kaynaklar": [read, waiting]}})
+
+
+def test_bekleyen_belge_parcalarda_yok():
+    listing = json.loads((ROOT / "data" / "bolum_kaynaklari.json").read_text(encoding="utf-8"))
+    waiting = {document_key(source["adres"]) for part in ("bolumler", "genel") for info in listing[part].values()
+               for source in info["kaynaklar"] if source.get("bekliyor")}
+    chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    assert waiting and not waiting & {document_key(chunk["source_url"]) for chunk in chunks}
+
+
+def test_elle_okunan_belge_yeniden_cekilmez():
+    """Izgara tabloyu ve taranmis resmi okuyucu yanlis okur: gozle okunup veriye konan metnin ustune yazmamali."""
+    source = {"adres": "https://content.duzce.edu.tr/file/c3", "baslik": "Mimarlık - Final Programı", "konu": "ders_sinav_programi", "elle": "gün ve saat ızgarası, 30 Aralık 2026"}
+    records, problems = bolum_cek.fetch([source], crawler=type("Crawler", (), {"fetch_errors": {}})())
+    assert records == [] and problems == [(source, "yeniden çekilmedi, elle okundu: gün ve saat ızgarası, 30 Aralık 2026")]
+    assert not check_departments({"mimarlik": {"kaynaklar": [source]}})
+
+
+def test_elle_okunan_belgeler_veride():
+    listing = json.loads((ROOT / "data" / "bolum_kaynaklari.json").read_text(encoding="utf-8"))
+    by_hand = {document_key(source["adres"]) for part in ("bolumler", "genel") for info in listing[part].values()
+               for source in info["kaynaklar"] if source.get("elle")}
+    chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    assert by_hand and by_hand <= {document_key(chunk["source_url"]) for chunk in chunks}
+
+
+@pytest.mark.parametrize("name, rows, line", [
+    ("Mimarlık", 54, "Tarih: 07.01.2027 Perşembe | Saat: 13.00-16.40 | Sınıf: 4. sınıf | Ders Kodu: MMR 401 | Ders Adı: Mimari Tasarım-5 (B Grubu)"),
+    # Hucrede yazan saat, satirin saatinden once gelir.
+    ("Ağaç İşleri Endüstri Mühendisliği", 33, "Tarih: 07.01.2027 Perşembe | Saat: 14.15-16.50 | Sınıf: 3. sınıf | Ders Kodu: AEM331"),
+])
+def test_izgara_final_programi_satir_satir_veride(name, rows, line):
+    chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    text = "\n".join(c["content"] for c in chunks if (c.get("source_title") or "") == f"{name} - 2026-2027 Güz Final Sınav Programı")
+    assert text.count("| Ders Adı: ") == rows and line in text
 
 
 def test_word_tablosu_satir_satir_okunur():
@@ -270,11 +371,12 @@ def test_toplu_kosu_uc_seti_dogru_bolumle_sorar():
 
 @pytest.mark.parametrize("unit", sorted(DEPARTMENTS))
 def test_arayuz_secenegi_bolumun_durumuyla_ayni(unit):
-    """Testi gecmemis bolum arayuzde kapali durur ve belgeleri baska soruya gelmez; ikisi birlikte degisir."""
+    """Testi gecmemis bolum arayuzde kapali durur ya da hic yazmaz ve belgeleri baska soruya gelmez."""
     site = (ROOT / "web" / "src" / "config" / "site.ts").read_text(encoding="utf-8")
-    line = next(line for line in site.splitlines() if f'value: "{unit}"' in line)
+    lines = [line for line in site.splitlines() if f'value: "{unit}"' in line]
     waiting = DEPARTMENTS[unit]["durum"] == "hazirlik"
-    assert ("closed: true" in line) == waiting
+    assert len(lines) == 1 or (waiting and not lines)
+    assert all(("closed: true" in line) == waiting for line in lines)
     assert bool(load_labels().units[unit].get("hazirlik")) == waiting
 
 
@@ -309,6 +411,14 @@ def test_yeni_bolum_yalniz_listeden_taninir(monkeypatch):
     ("İşletmede Mesleki Eğitim dersi ne zaman seçilir?", ""),
     ("İşletme bölümünde İşletmede Mesleki Eğitim var mı?", "isletme"),
     ("Makine Mühendisliğinde işletmede mesleki eğitim var mı?", MAKINE),
+    ("Resim bölümünde final programı nerede?", "resim"),
+    ("Müzik öğrencisiyim, formasyon alabilir miyim?", "muzik"),
+    ("Heykel okuyorum, staj var mı?", "heykel"),
+    ("Başvuruda resim yükleyemiyorum, ne yapmalıyım?", ""),  # tek kelimelik ad gunluk kelimedir
+    ("Müzik kulübüne nasıl üye olurum?", ""),
+    ("Peyzaj Mimarlığı stajı kaç gün?", "peyzaj_mimarligi"),
+    ("YBS bölümünde çift anadal var mı?", "yonetim_bilisim_sistemleri"),
+    ("Şantiye stajı kaç gün?", ""),  # Mimarlık'ta da zorunlu; yalniz Insaat sayilinca Mimarlik ogrencisinin secimi dusuyordu
 ])
 def test_bir_bolumun_adi_baskasininkine_karismaz(question, scope):
     assert infer_query_scope(question) == scope

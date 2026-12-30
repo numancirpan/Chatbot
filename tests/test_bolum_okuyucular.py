@@ -12,7 +12,7 @@ import pytest
 from core.etiketler import load_labels
 from pipeline import bolum_cek
 from pipeline.ders_tablolari import course_table_blocks, read_course_table
-from pipeline.xlsx_tables import is_xlsx, xlsx_text
+from pipeline.xlsx_tables import fix_serial_dates, is_xlsx, xlsx_text
 
 ROOT = Path(__file__).resolve().parents[1]
 MAKINE, BM = "makine_muhendisligi", "bilgisayar_muhendisligi"
@@ -188,3 +188,28 @@ def test_powerpoint_text_follows_slide_order():
     assert is_pptx(data.getvalue())
     assert not is_pptx(_xlsx({"A1": "Ders"}))
     assert pptx_text(data.getvalue()) == "Staj öncesi\n\nStaj sonrası"
+
+
+def test_excelin_sayi_olarak_sakladigi_gun_ve_saat_yazilir():
+    """İşletme Fakültesi'nin sinav programlarinda "05.01.2027 | 11:00" yerine "46392 | 0.4583..." okunuyordu."""
+    assert fix_serial_dates("ISL117 | Matematik | 46392 | 0.4583333333333333 | Ali Kuşçu") == "ISL117 | Matematik | 05.01.2027 | 11:00 | Ali Kuşçu"
+    assert fix_serial_dates("AIB101 | 46392 | 10:00-10:45 | FEF 305") == "AIB101 | 05.01.2027 | 10:00-10:45 | FEF 305"
+    # Yaninda saat olmayan sayi (oda, ogrenci sayisi) oldugu gibi kalir.
+    assert fix_serial_dates("Derslik | 46392 | FEF 305") == "Derslik | 46392 | FEF 305"
+
+
+@pytest.mark.parametrize("rows, lines", [
+    # İşletme ve Sağlık Yönetimi: baska sutun adlari, Romen rakamli yariyil
+    ([["I. Yarıyıl", "", "", "II. Yarıyıl", "", ""], ["Dersin Kodu", "DERSİN ADI", "AKTS", "Dersin Kodu", "DERSİN ADI", "AKTS"],
+      ["ISL101", "İşletme Bilimlerine Giriş", "6", "ISL102", "Yönetim ve Organizasyon", "6"]],
+     ["I. Yarıyıl: ISL101 İşletme Bilimlerine Giriş (AKTS: 6)", "II. Yarıyıl: ISL102 Yönetim ve Organizasyon (AKTS: 6)"]),
+    # Resim, Heykel, Müzik kataloglari: dersin adi kodundan onceki sutunda; ad okunurken dusuyordu
+    ([["Ders Adı", "Kodu", "Yarıyıl", "AKTS"], ["Sanat Teknolojileri I", "RES103", "1. Yarıyıl", "3,0"]],
+     ["Ders listesi: RES103 Sanat Teknolojileri I (Yarıyıl: 1. Yarıyıl, AKTS: 3,0)"]),
+])
+def test_ders_tablosunun_baska_bicimleri(rows, lines):
+    assert [line for _, block in course_table_blocks(read_course_table(rows)) for line in block] == lines
+
+
+def test_sinav_programi_ders_plani_sayilmaz():
+    assert read_course_table([["Sıra No", "Ders Kodu", "Ders Adı", "Tarih"], ["1", "GİT101", "Psikolojiye Giriş", "6.1.2027"]]) is None

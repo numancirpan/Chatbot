@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from pipeline import smart_chunker
 from pipeline.smart_chunker import clean_text, looks_like_navigation, process_entry, should_skip_chunk, trim_to_relevant_start
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,6 +47,19 @@ def test_html_menu_before_marker_is_trimmed():
 def test_html_content_before_marker_is_kept():
     text = CONTENT + TAIL
     assert trim_to_relevant_start(text, "https://example.edu.tr/sayfa/1/staj", "html") == text
+
+
+def test_elle_secilmis_sayfanin_basi_atilmaz(monkeypatch):
+    """Tarih satirlari menuye benzer (cumle degil); secilmis sayfada bilgi olarak kalir."""
+    dates = ("İşletmede Mesleki Eğitim Başlangıç 08.02.2027\n\nİşletmede Mesleki Eğitim Bitiş 04.06.2027\n\n"
+             "Başvuru Tarihleri 02.11.2026-15.01.2027\n\n") * 6
+    entry = {"url": "https://ybs.if.duzce.edu.tr/sayfa/fff1/isletme", "icerik": dates + TAIL, "icerik_tipi": "html",
+             "baslik": "Yönetim Bilişim Sistemleri - İşletmede Mesleki Eğitim"}
+    monkeypatch.setattr(smart_chunker, "_listed_keys", frozenset)
+    first = "İşletmede Mesleki Eğitim Başlangıç 08.02.2027"
+    assert not process_entry(entry)[0]["content"].startswith(first)
+    monkeypatch.setattr(smart_chunker, "_listed_keys", lambda: {smart_chunker.document_key(entry["url"])})
+    assert process_entry(entry)[0]["content"].startswith(first)
 
 
 def test_documents_are_never_trimmed():
