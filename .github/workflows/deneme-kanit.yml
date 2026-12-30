@@ -1,0 +1,44 @@
+# Deneme: e4c450f (once) ile #162 birlesmis hali (sonra) icin canlidaki vektorleri uretir. Birlestirilmez.
+name: deneme-kanit
+on:
+  push:
+    branches: [deneme/kanit-karsilastirma]
+permissions:
+  contents: write
+jobs:
+  vektor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        hal: [once, sonra]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements-api.txt onnx==1.24.0 huggingface_hub==1.33.0
+      - name: Vektorler (Dockerfile ile ayni komut)
+        run: |
+          cp deneme/metinler.json /tmp/
+          if [ "${{ matrix.hal }}" = once ]; then git checkout -q --detach e4c450f; fi
+          python pipeline/build_vectors.py
+          python - <<'PY'
+          import json, os, sys
+          import numpy as np
+          sys.path.insert(0, ".")
+          from core.light_search import OnnxE5Encoder
+          texts = json.load(open("/tmp/metinler.json"))
+          e = OnnxE5Encoder()
+          os.makedirs("/tmp/cikti/vektor")
+          np.save("/tmp/cikti/sorgu.npy", np.stack([e.encode_query(t) for t in texts]).astype(np.float32))
+          np.save("/tmp/cikti/vektor/vectors.npy", np.load("db/vectors/vectors.npy").astype(np.float16))
+          json.dump(json.load(open("db/vectors/ids.json")), open("/tmp/cikti/vektor/ids.json", "w"))
+          json.dump(texts, open("/tmp/cikti/metinler.json", "w"), ensure_ascii=False)
+          PY
+      - name: Sonucu ayri dala yaz
+        run: |
+          git config --global user.name "Numan Çırpan"; git config --global user.email "196259149+numancirpan@users.noreply.github.com"
+          git checkout -q --orphan sonuc; git rm -rqf --cached .; rm -rf cikti; cp -r /tmp/cikti cikti; git add -f cikti; git commit -qm "deneme: vektorler (${{ matrix.hal }})"
+          git push -q origin HEAD:refs/heads/deneme/kanit-sonuc-${{ matrix.hal }}
