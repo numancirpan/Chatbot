@@ -116,7 +116,7 @@ def test_chat_stream_endpoint(no_models, fake_llm, monkeypatch):
     assert events[0] == ("status", "Resmi kaynaklarda aranıyor")
     kind, final = events[-1]
     assert kind == "done"
-    assert set(final) == {"query", "cevap", "kaynaklar", "durum", "kota_turu"}
+    assert set(final) == {"query", "cevap", "kaynaklar", "durum", "kota_turu", "oneriler", "iletisim"}
     assert final["kota_turu"] is None  # yalniz kota durumunda dolar
     assert final["kaynaklar"]
     assert any(kind == "token" for kind, _ in events)

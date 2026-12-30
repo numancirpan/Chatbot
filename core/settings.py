@@ -103,9 +103,12 @@ WHOLE_DOCUMENT_COUNT = max(1, _number("CHATBOT_WHOLE_DOCUMENT_COUNT", 6))
 WHOLE_DOCUMENT_CHARS = _number("CHATBOT_WHOLE_DOCUMENT_CHARS", 12000)
 WHOLE_TOTAL_CHARS = _number("CHATBOT_WHOLE_TOTAL_CHARS", 60000)
 LLM_TIMEOUT_SECONDS = _number("CHATBOT_LLM_TIMEOUT", 300)
-# Yalnizca LLM_PROVIDER=openai: kota (429) ya da gecici sunucu hatasinda (5xx, baglanti) kac kez
-# yeniden denenecegi ve ilk bekleme suresi (saniye; her denemede ikiye katlanir, en fazla 30 sn).
+# Yalnizca LLM_PROVIDER=openai: kota (429) hatasinda kac kez yeniden denenecegi.
 LLM_MAX_RETRIES = _number("CHATBOT_LLM_MAX_RETRIES", 2)
+# Gecici sunucu hatasinda (5xx, baglanti) kac kez yeniden denenecegi ve ilk bekleme (saniye; her denemede ikiye
+# katlanir, en fazla 30 sn): 2 + 4 + 8. Kotadan ayri: canli olcumde (30 Ara) 2 + 4 sn yetmedi, 27 sorunun 2'si
+# cevapsiz kaldi; kotada ise cok denemek yalniz istek harcar.
+LLM_SERVER_RETRIES = _number("CHATBOT_LLM_SERVER_RETRIES", 3)
 LLM_RETRY_BASE_SECONDS = _number("CHATBOT_LLM_RETRY_BASE_SECONDS", 2)
 # Kota (429) sonrasi ilk bekleme (saniye; her denemede ikiye katlanir). Gemini'nin dakikalik
 # siniri 2-4 sn'de acilmiyordu (K2, 24 Ara: 10 soru bu yuzden cevapsiz kaldi).

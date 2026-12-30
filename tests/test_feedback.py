@@ -41,7 +41,7 @@ def test_store_has_no_ip_or_session_columns(tmp_path):
     path = tmp_path / "feedback.db"
     FeedbackStore(path)
     columns = {row[1] for row in sqlite3.connect(path).execute("PRAGMA table_info(feedback)")}
-    assert columns == {"id", "created_at", "rating", "query", "answer", "note", "sources", "language", "model", "review", "admin_note", "reason"}
+    assert columns == {"id", "created_at", "rating", "query", "answer", "note", "sources", "language", "model", "review", "admin_note", "reason", "user_reason"}
 
 
 @pytest.fixture
@@ -83,9 +83,46 @@ def test_post_feedback_saves_row(client):
         {"rating": "up", "query": "", "answer": "cevap"},
         {"rating": "up", "query": "soru", "answer": "cevap", "note": "x" * 1001},
         {"rating": "up", "query": "soru", "answer": "cevap", "language": "de"},
+        {"rating": "down", "query": "soru", "answer": "cevap", "user_reason": "baska"},
     ],
 )
 def test_post_feedback_rejects_bad_input(client, payload):
     http, api = client
     assert http.post("/feedback", json=payload).status_code == 422
     assert api.get_feedback_store().summary()["total"] == 0
+
+
+def test_begenmeme_nedeni_kaydedilir_ve_suzulur(client):
+    http, api = client
+    base = {"query": "Staj kaç gün?", "answer": "40 gün."}
+    http.post("/feedback", json={**base, "rating": "down", "user_reason": "eski"})
+    http.post("/feedback", json={**base, "rating": "down"})  # neden secmek zorunlu degil; eski arayuz de boyle gonderir
+    http.post("/feedback", json={**base, "rating": "up", "user_reason": "yanlis"})  # begenide nedenin anlami yok
+
+    store = api.get_feedback_store()
+    assert [row["user_reason"] for row in store.recent()] == ["", "", "eski"]
+    assert [row["id"] for row in store.recent(user_reason="eski")] == [1]
+    assert [row["id"] for row in store.recent(rating="down", user_reason="")] == [2]
+    assert store.recent(user_reason="eski")[0]["reason"] == ""  # yoneticinin teshisi ayri sutun
+    with pytest.raises(ValueError):
+        store.add(rating="down", query="soru", answer="cevap", user_reason="baska")
+
+
+def test_nedensiz_eski_dosya_kayitlari_korunur(tmp_path):
+    """Canlidaki tablo: user_reason yok. Acilista sutun eklenir, kayit ve yonetici isaretleri kalir."""
+    path = tmp_path / "canli.db"
+    now = FeedbackStore(tmp_path / "saat.db")._timestamp()
+    with sqlite3.connect(path) as conn:
+        conn.execute(FeedbackStore.SCHEMA)
+        for column in ("review TEXT NOT NULL DEFAULT 'yeni'", "admin_note TEXT NOT NULL DEFAULT ''", "reason TEXT NOT NULL DEFAULT ''"):
+            conn.execute(f"ALTER TABLE feedback ADD COLUMN {column}")
+        conn.execute(
+            "INSERT INTO feedback (created_at, rating, query, answer, review, reason) VALUES (?, 'down', 'eski soru', 'cevap', 'incelendi', 'belge_yok')",
+            (now,),
+        )
+        conn.execute("PRAGMA user_version = 1")
+    store = FeedbackStore(path)
+    store.add(rating="down", query="yeni soru", answer="cevap", user_reason="eksik")
+    new, old = FeedbackStore(path).recent()  # ikinci acilis sutunu yeniden eklemeye calismaz
+    assert (new["query"], new["user_reason"]) == ("yeni soru", "eksik")
+    assert (old["query"], old["user_reason"], old["review"], old["reason"]) == ("eski soru", "", "incelendi", "belge_yok")
