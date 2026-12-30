@@ -1,5 +1,6 @@
 """Sinav gunu sorusunda bolumun kendi programi akademik takvimden once gelir (core/sinav_programi.py)."""
 from datetime import date
+from types import SimpleNamespace
 
 import pytest
 
@@ -82,6 +83,17 @@ def test_tablosu_olmayan_bolumde_programin_sayfasi_kanita_girer(bot, query, expe
     if expected:
         assert session.chunks[index]["source_title"] == "2026-27 Güz Final Sınav Programı"  # gecen yilinki degil
         assert session.chunks[index]["chunk_id"] in [chunk["chunk_id"] for chunk in session.hybrid_search(query, k=20)[:5]]
+
+
+def test_program_sayfasinin_bu_sabahki_duyurusu_da_basta_kalir(bot):
+    """Duyuru aramasi eski kopyanin yerine yenisini koyar; yeni kopya kendi puaniyla 15. siraya dusuyordu."""
+    session = bot.new_session("bilgisayar_muhendisligi")
+    query = "Veritabanı Yönetim Sistemleri final sınavı ne zaman?"
+    page = session.chunks[session._exam_page_index(query)]
+    fresh = dict(page, chunk_id="duyuru:bm/1", duyuru={})
+    session.announcement_search = SimpleNamespace(merge=lambda results, *_: [r for r in results if r["chunk_id"] != page["chunk_id"]] + [fresh])
+    found = session.hybrid_search(query, k=20)
+    assert found[0]["chunk_id"] == "duyuru:bm/1" and len({chunk["chunk_id"] for chunk in found}) == len(found)
 
 
 def test_tablosu_olmayan_bolumde_istem_sayfaya_yonlendirir(bot):

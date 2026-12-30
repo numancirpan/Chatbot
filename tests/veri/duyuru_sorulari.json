@@ -1,0 +1,177 @@
+{
+ "aciklama": [
+  "Duyuru aramasinin olcumu (tests/test_duyuru_aramasi_olcum.py). Sorular 30 Aralik 2026 taramasina bakilarak, arama sonucu gorulmeden yazildi. duyuru: beklenen duyurunun kodu; birden fazlaysa biri yeter."
+ ],
+ "sorular": [
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Final programı açıklandı mı?",
+   "duyuru": [
+    "7c69"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Final sınavlarım hangi gün?",
+   "duyuru": [
+    "7c69"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Yüksek lisans final sınav takvimi belli oldu mu?",
+   "duyuru": [
+    "a1fb"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "CE203 laboratuvar oryantasyonu ne zaman?",
+   "duyuru": [
+    "a436"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Betik Dilleri dersi ikinci öğretimde açıldı mı?",
+   "duyuru": [
+    "0e1e"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Özdemir Bayraktar bursuna son başvuru ne zaman?",
+   "duyuru": [
+    "ad3b"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Ara sınavlar için mazeret sınavı başvurusu ne zamana kadardı?",
+   "duyuru": [
+    "06e5",
+    "595d"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Kan bağışı etkinliği ne zaman?",
+   "duyuru": [
+    "0e86"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Satranç turnuvasına nasıl katılırım?",
+   "duyuru": [
+    "ecae",
+    "2ed1"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Yemek bursu sonuçları açıklandı mı?",
+   "duyuru": [
+    "51d6"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Mazeret sınavları hangi tarihlerde yapılacak?",
+   "duyuru": [
+    "595d"
+   ]
+  },
+  {
+   "bolum": "bilgisayar_muhendisligi",
+   "soru": "Af başvurum kabul edildi mi, sonuçlar açıklandı mı?",
+   "duyuru": [
+    "8071"
+   ]
+  },
+  {
+   "bolum": "makine_muhendisligi",
+   "soru": "Staj notlarına itiraz için son gün ne zaman?",
+   "duyuru": [
+    "e83b"
+   ]
+  },
+  {
+   "bolum": "makine_muhendisligi",
+   "soru": "Staj defterinin son teslim tarihi ne zaman?",
+   "duyuru": [
+    "9b55"
+   ]
+  },
+  {
+   "bolum": "makine_muhendisligi",
+   "soru": "Makine bölümünün WhatsApp kanalı var mı?",
+   "duyuru": [
+    "ebf4"
+   ]
+  },
+  {
+   "bolum": "makine_muhendisligi",
+   "soru": "Final programı yayınlandı mı?",
+   "duyuru": [
+    "11a3"
+   ]
+  },
+  {
+   "bolum": "makine_muhendisligi",
+   "soru": "Mazeret sınavı kar yüzünden ertelendi mi?",
+   "duyuru": [
+    "bc42"
+   ]
+  },
+  {
+   "bolum": "makine_muhendisligi",
+   "soru": "İkinci öğretimde kapanan dersler hangileri?",
+   "duyuru": [
+    "62ee"
+   ]
+  },
+  {
+   "bolum": "makine_muhendisligi",
+   "soru": "Staj 2 defterlerini kime teslim edeceğiz?",
+   "duyuru": [
+    "21ec"
+   ]
+  },
+  {
+   "bolum": "makine_muhendisligi",
+   "soru": "Dönem ücretimi iade almak için son başvuru ne zaman?",
+   "duyuru": [
+    "9802"
+   ]
+  },
+  {
+   "bolum": "insaat_muhendisligi",
+   "soru": "Final programında değişiklik oldu mu?",
+   "duyuru": [
+    "a1e9"
+   ]
+  },
+  {
+   "bolum": "insaat_muhendisligi",
+   "soru": "EDUVENTURE programına başvurabilir miyim?",
+   "duyuru": [
+    "e9a1"
+   ]
+  },
+  {
+   "bolum": "insaat_muhendisligi",
+   "soru": "Zemin Mekaniği telafi sınavı ne zaman?",
+   "duyuru": [
+    "4375"
+   ]
+  },
+  {
+   "bolum": "insaat_muhendisligi",
+   "soru": "Kimya laboratuvarı grupları belli oldu mu?",
+   "duyuru": [
+    "bd7d"
+   ]
+  }
+ ]
+}

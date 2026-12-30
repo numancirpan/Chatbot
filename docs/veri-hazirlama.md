@@ -23,6 +23,12 @@ Kaynak kurallari `source_rules.json` dosyasindan yonetilir.
 Bu dosyada yalnizca acikca gurultulu veya alakasiz URL oruntulerini dislayin;
 veriyi gereksiz yere daraltmayin.
 
+## Bölüm duyuruları (her sabah, kendiliğinden)
+
+`duyuru-tarama` işi 06.17'de sekiz bölümün ve fakültenin duyuru sayfasını okur, sonucu `duyuru-verisi` dalındaki `duyurular.json` dosyasına yazar. Sunucu dosyayı 15 dakikada bir sorar; yeni duyuru yayın gerekmeden **Duyurular** sekmesine düşer. Açılmayan site için 07.17 ve 08.17'de yeniden denenir, sonuncuda da açılmazsa iş kırmızı olur. Hemen taramak için: **Actions > duyuru-tarama > Run workflow**. Ne değiştiği işin özet sayfasında yazar.
+
+Yeni site eklemek için `data/duyuru_siteleri.json` dosyasına bir satır yeter. Ekteki dosyaların içi okunmaz, yalnız bağlantısı gelir (belge sunucusu GitHub'dan açılmıyor).
+
 ## Chunk kalitesini puanlamak
 
 ```bash

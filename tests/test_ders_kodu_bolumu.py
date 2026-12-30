@@ -66,8 +66,10 @@ def test_baska_bolumun_kodunda_o_bolumun_belgeleri_gelir(engine):
 def test_kod_on_ekleri_verideki_ders_planlariyla_ayni():
     """Baska bir bolumun ders planinda bu on ekler gorunurse esleme yanlis demektir."""
     chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    # Bolumler planini farkli adla yayimliyor; cift anadal planlari iki bolumun kodunu birlikte tasir
+    plans = [c for c in chunks if re.search("Ders Planı|Eğitim Planı|Öğretim Planı|Müfredat", c["source_title"]) and "Çift Anadal" not in c["source_title"]]
     for prefix, scope in COURSE_CODE_SCOPES.items():
-        titles = {c["source_title"] for c in chunks if "Lisans Ders Planı" in c["source_title"] and re.search(rf"\b{prefix}\d{{3}}\b", c["content"])}
+        titles = {c["source_title"] for c in plans if re.search(rf"\b{prefix}\d{{3}}\b", c["content"])}
         assert all(title.startswith(PROGRAM_SCOPE_LABELS[scope]) for title in titles), (prefix, titles)
         assert titles or in_preparation(scope), prefix  # plani henuz cekilmemis bolum
 

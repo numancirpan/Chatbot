@@ -8,7 +8,7 @@ from collections import OrderedDict
 from contextlib import asynccontextmanager, suppress
 from datetime import datetime
 from functools import wraps
-from threading import Lock, Thread
+from threading import Lock, RLock, Thread
 from typing import Any, AsyncIterator, Callable, Dict, List, Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
@@ -21,6 +21,8 @@ from core.admin import TOKEN_SECONDS, AdminAuth, TooManyAttempts
 from core.chatbot import RAGChatbot
 from core.csv_export import csv_lines
 from core.doc_urls import current_document_url
+from core.duyuru_arama import AnnouncementSearch
+from core.duyurular import Announcements
 from core.feedback import FeedbackStore
 from core.limits import Allowance, LimitExceeded, QuestionLimiter
 from core.question_groups import group_similar, summarize
@@ -39,6 +41,9 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         get_candidate_store()
     except Exception as exc:  # kayit calismasa da sohbet calissin
         print(f"UYARI: kayit deposu acilamadi: {exc}")
+    if settings.ANNOUNCEMENTS_URL:
+        get_announcements().start()
+    Thread(target=_warm_up, name="isinma", daemon=True).start()
     yield
 
 
@@ -68,7 +73,7 @@ app.add_middleware(
 MAX_SESSIONS = 200
 DEFAULT_SESSION_ID = "_default"
 
-_engine_lock = Lock()
+_engine_lock = RLock()  # get_engine icinden get_announcements da ister
 _engine: RAGChatbot | None = None
 _sessions: "OrderedDict[str, RAGChatbot]" = OrderedDict()
 _feedback_store: FeedbackStore | None = None
@@ -76,6 +81,7 @@ _question_log: QuestionLog | None = None
 _candidate_store: CandidateStore | None = None
 _admin_auth: AdminAuth | None = None
 _question_limiter: QuestionLimiter | None = None
+_announcements: Announcements | None = None
 
 
 AnswerStatus = Literal["yanit", "kaynak_yok", "bolum_gerekli", "kota", "kesinti", "sohbet"]
@@ -201,8 +207,36 @@ def get_engine() -> RAGChatbot:
     global _engine
     with _engine_lock:
         if _engine is None:
-            _engine = RAGChatbot()
+            engine = RAGChatbot()
+            if settings.ANNOUNCEMENTS_URL:
+                _attach_announcements(engine)
+            _engine = engine
         return _engine
+
+
+def _warm_up() -> None:
+    """Aramayi bir kez calistirir: model ve dizin bellege gelsin, bunu yayindan sonra ilk soran ogrenci beklemesin.
+
+    Dil modeli cagrilmaz. Arka planda calisir; o sirada soru gelirse arama kilidinde sirasini bekler.
+    """
+    try:
+        engine = get_engine()
+        with _engine_lock:  # get_session ile ayni anda modeli iki kez yuklemesin
+            bot = engine.new_session(program_scope="bilgisayar_muhendisligi")
+        with bot.search_lock:
+            bot.hybrid_search("Zorunlu staj kaç iş günü?")
+    except Exception as exc:  # isinma olmasa da ilk soru calisir, yalniz yavas olur
+        print(f"UYARI: isinma aramasi yapilamadi: {exc}")
+
+
+def _attach_announcements(engine: RAGChatbot) -> None:
+    """Sabah duyurularini aramaya baglar. Vektorler arka planda hesaplanir; o sirada arama yalniz belgelerle calisir."""
+    source = get_announcements()
+    store = engine._get_vector_store() if engine.vector_backend == "light" else None
+    search = AnnouncementSearch(source, getattr(store, "encoder", None))
+    engine.announcement_search = search  # oturumlar motorun kopyasidir, hepsi ayni nesneyi gorur
+    source.after_refresh = search.update
+    Thread(target=source.notify, name="duyuru-dizini", daemon=True).start()
 
 
 def get_feedback_store() -> FeedbackStore:
@@ -227,6 +261,14 @@ def get_candidate_store() -> CandidateStore:
         if _candidate_store is None:
             _candidate_store = CandidateStore(settings.FEEDBACK_DB_PATH)
         return _candidate_store
+
+
+def get_announcements() -> Announcements:
+    global _announcements
+    with _engine_lock:
+        if _announcements is None:
+            _announcements = Announcements(settings.ANNOUNCEMENTS_URL, settings.ANNOUNCEMENTS_PATH)
+        return _announcements
 
 
 def get_session(session_id: str | None = None, program_scope: str | None = None) -> RAGChatbot:
@@ -263,6 +305,12 @@ def health() -> Dict[str, Any]:
         "chunk_count": len(engine.chunks),
         "session_count": len(_sessions),
     }
+
+
+@app.get("/announcements")
+def announcements(program: str = Query(default="", max_length=60)) -> Dict[str, Any]:
+    """Secili bolumun ve fakultesinin duyurulari (sabah taramasi, core/duyurular.py). Dil modeli cagirmaz."""
+    return get_announcements().for_program(program)
 
 
 def _document_urls(bot: RAGChatbot, result: Dict[str, Any]) -> List[str]:
