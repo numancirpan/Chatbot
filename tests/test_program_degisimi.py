@@ -9,7 +9,7 @@ import pytest
 
 from core.chatbot import RAGChatbot
 from core.duyuru_arama import AnnouncementSearch
-from core.etiketler import DocumentLabel
+from core.etiketler import DocumentLabel, document_key
 from core.program_degisimi import Program, program_changes, program_of
 from pipeline import degisim_bildir
 from pipeline.veri_istegi import read_request
@@ -164,3 +164,23 @@ def test_bot_eski_tabloyu_uyariyla_verir(no_models):
     same = AnnouncementSearch(SimpleNamespace(data=data(item(files=[chunk["source_url"].rsplit("/", 1)[1]]))), today=lambda: TODAY)
     same.update()
     assert same.mark_replaced([chunk]) == [chunk]
+
+
+@pytest.mark.parametrize("unit, name, question, page_first", [
+    # Tablosu veride olan bolum: tablo basta, uyarisiyla
+    ("endustri_muhendisligi", "Endüstri Mühendisliği", "Finaller ne zaman başlıyor?", False),
+    # Tablosu veride olmayan bolum: programin sayfasi (ya da bu sabahki duyurusu) basta kalir
+    ("bilgisayar_muhendisligi", "Bilgisayar Mühendisliği", "Veritabanı finali ne zaman?", True),
+])
+def test_one_alinan_program_ve_uyari_birlikte_calisir(no_models, unit, name, question, page_first):
+    bot = RAGChatbot().new_session(unit)
+    first = bot.hybrid_search(question, k=20)[0]
+    assert first["etiket"].topic == "ders_sinav_programi" and first["etiket"].units == frozenset({unit})
+    news = {"siteler": [{"site": "x.mf.duzce.edu.tr", "ad": name, "bolumler": [unit], "duyurular": [
+        dict(item(), adres=first["source_url"] if page_first else "https://x.mf.duzce.edu.tr/duyuru/11a3/x")]}]}
+    bot.announcement_search = AnnouncementSearch(SimpleNamespace(data=news), today=lambda: TODAY)
+    bot.announcement_search.update()
+    results = bot.hybrid_search(question, k=20)
+    assert document_key(results[0]["source_url"]) == document_key(first["source_url"])
+    assert any("duyuru" in result for result in results)
+    assert ("uyari" in results[0]) is not page_first

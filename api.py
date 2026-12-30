@@ -43,6 +43,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         print(f"UYARI: kayit deposu acilamadi: {exc}")
     if settings.ANNOUNCEMENTS_URL:
         get_announcements().start()
+    Thread(target=_warm_up, name="isinma", daemon=True).start()
     yield
 
 
@@ -211,6 +212,21 @@ def get_engine() -> RAGChatbot:
                 _attach_announcements(engine)
             _engine = engine
         return _engine
+
+
+def _warm_up() -> None:
+    """Aramayi bir kez calistirir: model ve dizin bellege gelsin, bunu yayindan sonra ilk soran ogrenci beklemesin.
+
+    Dil modeli cagrilmaz. Arka planda calisir; o sirada soru gelirse arama kilidinde sirasini bekler.
+    """
+    try:
+        engine = get_engine()
+        with _engine_lock:  # get_session ile ayni anda modeli iki kez yuklemesin
+            bot = engine.new_session(program_scope="bilgisayar_muhendisligi")
+        with bot.search_lock:
+            bot.hybrid_search("Zorunlu staj kaç iş günü?")
+    except Exception as exc:  # isinma olmasa da ilk soru calisir, yalniz yavas olur
+        print(f"UYARI: isinma aramasi yapilamadi: {exc}")
 
 
 def _attach_announcements(engine: RAGChatbot) -> None:
