@@ -23,7 +23,8 @@ EXTRA = ["https://im.mf.duzce.edu.tr/duyuru/bd7d/x", "https://mf.duzce.edu.tr/du
          "https://cevre.mf.duzce.edu.tr/duyuru/bea3/x", "https://cevre.mf.duzce.edu.tr/duyuru/0000/yok"]
 NAME = re.compile(r"\b[A-ZÇĞİÖŞÜ][a-zçğıöşü]+(?: [A-ZÇĞİÖŞÜ][a-zçğıöşü]+)? [A-ZÇĞİÖŞÜ]{2,}\b|\b[A-ZÇĞİÖŞÜ]{3,} [A-ZÇĞİÖŞÜ*]{3,}\b")
 session = UniversitySession()
-session.headers.update({"Accept-Language": "tr-TR,tr;q=0.9"})
+# pipeline/crawler.py'nin gonderdigi ad; ikinci denemede unutulunca (python-requests) hicbir site acilmadi
+session.headers.update({"User-Agent": "Mozilla/5.0", "Accept-Language": "tr-TR,tr;q=0.9"})
 rows = []
 
 
@@ -31,7 +32,7 @@ def fetch(url):
     try:
         return session.get(url, timeout=(10, 20), verify=False)
     except Exception as exc:
-        rows.append({"adres": url, "hata": type(exc).__name__})
+        rows.append({"adres": url, "hata": f"{type(exc).__name__}: {str(exc)[:160]}"})
 
 
 def look(url, title="", listed=""):
@@ -65,4 +66,10 @@ for site in SITES:
         look(base + href, title, listed)
 for url in EXTRA:
     look(url)
+import requests  # noqa: E402
+try:  # tani: ayni makineden, adini belirtmeyen istekle robots.txt
+    r = requests.get("https://cevre.mf.duzce.edu.tr/robots.txt", timeout=15, verify=False)
+    rows.append({"adres": "tani: varsayilan ad", "kod": r.status_code, "uzunluk": len(r.text)})
+except Exception as exc:
+    rows.append({"adres": "tani: varsayilan ad", "hata": f"{type(exc).__name__}: {str(exc)[:160]}"})
 (OUT / "ozet.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
