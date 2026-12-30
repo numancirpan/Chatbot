@@ -144,6 +144,15 @@ def test_degisiklik_sorulur_istek_birakilir_ve_ikinci_kez_sorulmaz(run):
     assert not again.exists()
 
 
+def test_istekte_yalniz_yeni_dosyanin_satiri_degisir(run):
+    """Ilk istek butun listeyi yeniden bicimlendirmisti: 1700 satir fark, listeye dokunan her PR ile cakisma."""
+    source = degisim_bildir.SOURCES_FILE
+    compact = json.dumps(json.loads(source.read_text(encoding="utf-8")), ensure_ascii=False).replace('"kaynaklar": [', '"kaynaklar": [\n  ')
+    source.write_text(compact + "\n", encoding="utf-8")
+    folder, _ = run("satir", data(item()))
+    assert (folder / "istek/data/bolum_kaynaklari.json").read_text(encoding="utf-8") == source.read_text(encoding="utf-8").replace(OLD, NEW)
+
+
 def test_hangi_dosya_oldugu_belirsizse_istek_birakilmaz(run):
     folder, _ = run("belirsiz", data(item(files=[NEW, OTHER])))
     assert not (folder / "istek").exists() and not (folder / "dal.txt").exists()

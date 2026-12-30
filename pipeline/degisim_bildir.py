@@ -72,8 +72,11 @@ def legislation_changes(before: Dict[str, str], now: Dict[str, str]) -> List[Tup
     return changes + [("listeden çıktı", guid, text) for guid, text in before.items() if guid not in now]
 
 
-def request_listing(changes: List[Change], listing: Dict[str, Any]) -> Tuple[List[str], Dict[str, Any], List[Change]]:
-    """Istegin bolumleri, yeni adresli kaynak listesi ve istege girebilen degisiklikler. listing degistirilir."""
+def request_listing(changes: List[Change], text: str) -> Tuple[List[str], str, List[Change]]:
+    """Istegin bolumleri, yeni adresli kaynak listesinin metni ve istege girebilen degisiklikler.
+
+    Metinde yalniz eski adres degisir. Dosya yeniden yazilsa bicimi degisir, listeye dokunan her PR ile cakisirdi."""
+    listing: Dict[str, Any] = json.loads(text)
     units, included = [], []
     for change in changes:
         sources = listing.get("bolumler", {}).get(change.unit, {}).get("kaynaklar", [])
@@ -81,10 +84,10 @@ def request_listing(changes: List[Change], listing: Dict[str, Any]) -> Tuple[Lis
         # Hangi dosyanin hangisinin yerine gectigi belli degilse karar verilmez.
         if len(old) != 1 or len(change.new) != 1:
             continue
-        old[0]["adres"] = file_url(change.new[0])
+        text = text.replace(json.dumps(old[0]["adres"], ensure_ascii=False), json.dumps(file_url(change.new[0])))
         included.append(change)
         units.append(change.unit)
-    return list(dict.fromkeys(units)), listing, included
+    return list(dict.fromkeys(units)), text, included
 
 
 def _program_line(change: Change, requested: bool) -> str:
@@ -167,14 +170,13 @@ def write(folder: Path, programs: List[Change], legislation: List[Tuple[str, str
     if not count:
         return
     folder.mkdir(parents=True, exist_ok=True)
-    listing = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
-    units, listing, requested = request_listing(programs, listing)
+    units, listing, requested = request_listing(programs, SOURCES_FILE.read_text(encoding="utf-8"))
     branch = f"veri-istek/duyuru-{today:%Y%m%d}"
     if units:
         request = folder / "istek" / "data"
         request.mkdir(parents=True, exist_ok=True)
         (request / "veri_istegi.json").write_text(json.dumps({"bolumler": units}, ensure_ascii=False) + "\n", encoding="utf-8")
-        (request / SOURCES_FILE.name).write_text(json.dumps(listing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (request / SOURCES_FILE.name).write_text(listing, encoding="utf-8", newline="\n")
         (folder / "dal.txt").write_text(branch, encoding="utf-8")
     (folder / "baslik.txt").write_text(f"{count} değişiklik onayını bekliyor ({today:%d.%m.%Y})", encoding="utf-8")
     (folder / "konu.md").write_text(issue_body(programs, requested, legislation, branch, repo), encoding="utf-8")
