@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 30.12.2026 23:16
+Son haber: 30.12.2026 23:26
 
-takip (siki istem): 2/24
+takip (siki istem): 23/24
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
