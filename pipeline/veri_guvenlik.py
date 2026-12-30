@@ -26,7 +26,7 @@ MAX_SOURCES = 200
 _UNIT = re.compile(r"^[a-z][a-z_]{2,60}$")
 _PLAIN = re.compile(r"^[^\x00-\x1f<>`|]{1,200}$")
 _DEPARTMENT_FIELDS = {"ad", "fakulte", "site", "ders_kodlari", "soruda", "durum", "kaynaklar"}
-_SOURCE_FIELDS = {"adres", "baslik", "konu", "donem", "yan_yana", "bekliyor"}
+_SOURCE_FIELDS = {"adres", "baslik", "konu", "donem", "yan_yana", "bekliyor", "elle"}
 
 
 def allowed_url(url: str) -> bool:

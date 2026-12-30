@@ -89,6 +89,9 @@ def fetch(sources: List[Dict], crawler, category: str = CATEGORY) -> Tuple[List[
         if source.get("bekliyor"):  # metni guvenle okunamiyor; asli --ham ile alinana kadar veriye girmez
             problems.append((source, f"bekliyor: {source['bekliyor']}"))
             continue
+        if source.get("elle"):  # metni gozle okunup veriye kondu; okuyucu ayni dosyayi yanlis okur, ustune yazmasin
+            problems.append((source, f"yeniden çekilmedi, elle okundu: {source['elle']}"))
+            continue
         url = source["adres"]
         crawler.side_names = tuple(source.get("yan_yana", ()))
         try:
@@ -308,7 +311,7 @@ def fetch_department(unit: str, sources: List[Dict], crawler, category: str = CA
         print("Okunamayan ya da az metin veren kaynaklar (elle indirip bakabilirsin):")
         for source, reason in problems:
             print(f"  - {source['baslik']}\n    {source['adres']}\n    neden: {reason[:200]}")
-    readable = sum(1 for source in sources if not source.get("bekliyor"))
+    readable = sum(1 for source in sources if not (source.get("bekliyor") or source.get("elle")))
     if not records or len(records) < readable * MIN_FETCHED_RATIO:
         print("Kaynaklarin yarisindan azi alindi, bu bolumun verisi degismeyecek.")
         return None

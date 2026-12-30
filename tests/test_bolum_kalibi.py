@@ -230,6 +230,33 @@ def test_bekleyen_belge_parcalarda_yok():
     assert waiting and not waiting & {document_key(chunk["source_url"]) for chunk in chunks}
 
 
+def test_elle_okunan_belge_yeniden_cekilmez():
+    """Izgara tabloyu ve taranmis resmi okuyucu yanlis okur: gozle okunup veriye konan metnin ustune yazmamali."""
+    source = {"adres": "https://content.duzce.edu.tr/file/c3", "baslik": "Mimarlık - Final Programı", "konu": "ders_sinav_programi", "elle": "gün ve saat ızgarası, 30 Aralık 2026"}
+    records, problems = bolum_cek.fetch([source], crawler=type("Crawler", (), {"fetch_errors": {}})())
+    assert records == [] and problems == [(source, "yeniden çekilmedi, elle okundu: gün ve saat ızgarası, 30 Aralık 2026")]
+    assert not check_departments({"mimarlik": {"kaynaklar": [source]}})
+
+
+def test_elle_okunan_belgeler_veride():
+    listing = json.loads((ROOT / "data" / "bolum_kaynaklari.json").read_text(encoding="utf-8"))
+    by_hand = {document_key(source["adres"]) for part in ("bolumler", "genel") for info in listing[part].values()
+               for source in info["kaynaklar"] if source.get("elle")}
+    chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    assert by_hand and by_hand <= {document_key(chunk["source_url"]) for chunk in chunks}
+
+
+@pytest.mark.parametrize("name, rows, line", [
+    ("Mimarlık", 54, "Tarih: 07.01.2027 Perşembe | Saat: 13.00-16.40 | Sınıf: 4. sınıf | Ders Kodu: MMR 401 | Ders Adı: Mimari Tasarım-5 (B Grubu)"),
+    # Hucrede yazan saat, satirin saatinden once gelir.
+    ("Ağaç İşleri Endüstri Mühendisliği", 33, "Tarih: 07.01.2027 Perşembe | Saat: 14.15-16.50 | Sınıf: 3. sınıf | Ders Kodu: AEM331"),
+])
+def test_izgara_final_programi_satir_satir_veride(name, rows, line):
+    chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    text = "\n".join(c["content"] for c in chunks if (c.get("source_title") or "") == f"{name} - 2026-2027 Güz Final Sınav Programı")
+    assert text.count("| Ders Adı: ") == rows and line in text
+
+
 def test_word_tablosu_satir_satir_okunur():
     docx = pytest.importorskip("docx")
     from pipeline.crawler import docx_text
