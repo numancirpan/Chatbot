@@ -10,6 +10,7 @@ const STEP = 10;
 const SHOWN_ATTACHMENTS = 3;
 // Sitelerde bağlantıların çoğunun adı yalnızca "TIKLAYINIZ."; tek başına bir şey anlatmaz, yerine genel ad yazılır.
 const EMPTY_NAME = /^(buraya |buradan )?(tıklayınız|tıklayın|ulaşabilirsiniz|link|bağlantı)[.: ]*$/;
+const CLICK_HERE = /\s+(için )?tıklayınız\.?$/;
 
 type Load = { state: "loading" } | { state: "failed" } | { state: "ready"; page: AnnouncementPage };
 
@@ -67,7 +68,8 @@ function Card({ item, own }: { item: Announcement; own: boolean }) {
       <h3 lang="tr" className="mt-1 text-[1.0625rem] leading-snug font-bold wrap-anywhere">
         <OutLink href={item.url} className="text-link hover:underline">
           {item.title}
-          <ExternalLinkIcon className="ml-1.5 inline size-4 align-[-0.125em]" aria-hidden />
+          {"\u00a0"}
+          <ExternalLinkIcon className="ml-0.5 inline size-4 align-[-0.125em]" aria-hidden />
         </OutLink>
       </h3>
       {item.text ? (
@@ -82,7 +84,7 @@ function Card({ item, own }: { item: Announcement; own: boolean }) {
               <OutLink href={file.url} className="flex min-h-11 items-center gap-2 text-[0.9375rem] text-link hover:underline">
                 <PaperclipIcon className="size-4 shrink-0" aria-hidden />
                 <span className="line-clamp-2 wrap-anywhere">
-                  {EMPTY_NAME.test(file.name.toLocaleLowerCase("tr")) ? t("news.file") : file.name}
+                  {EMPTY_NAME.test(file.name.toLocaleLowerCase("tr")) ? t("news.file") : file.name.replace(CLICK_HERE, "")}
                 </span>
               </OutLink>
             </li>

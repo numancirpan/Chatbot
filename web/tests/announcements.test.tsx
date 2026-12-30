@@ -60,7 +60,7 @@ describe("duyurular sekmesi", () => {
   it("seçili bölümün duyurularını tarihi, güncellemesi ve bağlantılarıyla gösterir", async () => {
     const programs = mockNews(
       page([
-        item(1, { guncelleme: "2026-12-29", ekler: [{ ad: "TIKLAYINIZ.", adres: "https://content.duzce.edu.tr/file/1" }, { ad: "Sınav Kuralları", adres: "https://mf.duzce.edu.tr/sayfa/1" }] }),
+        item(1, { guncelleme: "2026-12-29", ekler: [{ ad: "TIKLAYINIZ.", adres: "https://content.duzce.edu.tr/file/1" }, { ad: "Sınav Kuralları için tıklayınız.", adres: "https://mf.duzce.edu.tr/sayfa/1" }] }),
         item(2, { birim: "Mühendislik Fakültesi" }),
       ]),
     );
@@ -72,7 +72,7 @@ describe("duyurular sekmesi", () => {
     expect(within(first!).getByText("22 Aralık 2026")).toBeInTheDocument();
     expect(within(first!).getByText("29 Aralık 2026 tarihinde güncellendi")).toBeInTheDocument();
     expect(within(first!).getByRole("link", { name: /Duyurudaki dosya ya da bağlantı/ })).toHaveAttribute("href", "https://content.duzce.edu.tr/file/1");
-    expect(within(first!).getByRole("link", { name: /Sınav Kuralları/ })).toBeInTheDocument();
+    expect(within(first!).getByRole("link", { name: "Sınav Kuralları (yeni sekmede açılır)" })).toBeInTheDocument();
     expect(within(first!).queryByText("Bilgisayar Mühendisliği")).not.toBeInTheDocument();
     expect(within(second!).getByText("Mühendislik Fakültesi")).toBeInTheDocument();
     expect(screen.getByText(/Son kontrol: 30 Aralık/)).toHaveTextContent("06:20");
