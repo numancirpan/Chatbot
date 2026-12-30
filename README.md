@@ -1,10 +1,8 @@
 # Hakem durumu
 
-**Veri geldi: duyuru-20261230**
+**Bekliyor, yeni koşu yok**
 
-Son haber: 30.12.2026 19:08
-
-biyomedikal_muhendisligi: 37 kaynak
+Son haber: 30.12.2026 20:08
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
