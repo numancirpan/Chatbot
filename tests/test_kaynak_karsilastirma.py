@@ -49,6 +49,24 @@ def test_eklenen_ve_kalkan_blok_ayri_yazilir():
     assert judge(ESKI + "\n\nSunumlar çevrim içi yapılacaktır.", ESKI)[1] == [("Sunumlar çevrim içi yapılacaktır.", "")]
 
 
+def test_blogun_ucuna_eklenen_ya_da_silinen_yazi_eskisiyle_yan_yana_gelir():
+    short = "Raporun ciltli hali bölüm sekreterliğine teslim edilir."
+    longer = short + " Geç gelen rapor alınmaz."
+    assert judge(short, longer)[1] == [(short, longer)] and judge(longer, short)[1] == [(longer, short)]
+    assert "**Geç gelen rapor alınmaz.**" in kaynak_bildir.side_by_side(short, longer)[1]
+
+
+def test_okuyucunun_tekrari_fark_sayilmaz():
+    """Tablo satiri ve icindeki paragraflar iki kez okunabilir; kayitta hangisi varsa o kalir."""
+    row = "Akademik başarı düzeyi %50 (toplam 100 puan üzerinden)"
+    parts = "Akademik başarı düzeyi\n\n%50 (toplam 100 puan üzerinden)"
+    clean = kaynak_karsilastir.without_repeats
+    assert clean(row, f"{row}\n\n{parts}") == row and clean(parts, f"{row}\n\n{parts}") == parts
+    changed = clean(parts, f"{row}\n\n{parts}".replace("%50", "%60"))
+    assert changed == parts.replace("%50", "%60") and judge(parts, changed)[0] == CHANGED
+    assert clean(ESKI, ESKI + "\n\nSunumlar çevrim içi.") == ESKI + "\n\nSunumlar çevrim içi."
+
+
 class _Response:
     is_redirect = False
 

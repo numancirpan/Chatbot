@@ -167,7 +167,10 @@ def _finding_lines(finding: Finding) -> List[str]:
     lines = [f"- **{plain(finding.source.title)}** ([{kind}]({finding.source.url}))" + (f": {finding.note}" if finding.note else "")]
     for old, new in finding.changes[:MAX_CHANGES]:
         before, after = side_by_side(old, new)
-        lines += [f"  - Bizde: {before or '(yok)'}", f"  - Şimdi: {after or '(kaldırılmış)'}"]
+        if before and after:
+            lines += [f"  - Bizde: {before}", f"  - Şimdi: {after}"]
+        else:
+            lines.append(f"  - Sayfadan kalkmış, bizde duruyor: {before}" if before else f"  - Yeni eklenmiş, bizde yok: {after}")
     if len(finding.changes) > MAX_CHANGES:
         lines.append(f"  - ve {len(finding.changes) - MAX_CHANGES} fark daha")
     return lines
