@@ -342,10 +342,10 @@
         {"adres": "https://isletme.if.duzce.edu.tr/duyuru/6344/sletme-bolumu-ile-uluslararasi-ticaret-ve-finansman-bolumu-arasinda-yandal-protokolu-mzalandi", "baslik": "İşletme - Uluslararası Ticaret ve Finansman ile Çift Anadal ve Yandal Protokolü", "konu": "cap_yandal", "donem": "2026-2027"},
         {"adres": "https://isletme.if.duzce.edu.tr/duyuru/f819/sletmede-mesleki-egitim-uygulamalari-oryantasyon-programi", "baslik": "İşletme - İşletmede Mesleki Eğitim Oryantasyon Programı Duyurusu", "konu": "isletmede_mesleki_egitim", "donem": "2026-2027"},
         {"adres": "https://isletme.if.duzce.edu.tr/duyuru/35d6/tubtak-2209-a-ve-2209-b-ogrenci-arastirma-projeleri-basvurulari-basladi", "baslik": "İşletme - TÜBİTAK 2209-A ve 2209-B Başvuruları", "konu": "ogrenci_yasami", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/4887ea02-09b7-4d91-b463-8417003aca1e", "baslik": "İşletme - İşletmede Mesleki Eğitim İş Akışı", "konu": "isletmede_mesleki_egitim"},
-        {"adres": "https://content.duzce.edu.tr/file/01fcc645-27e6-49e7-9048-9d6476072d76", "baslik": "İşletme - İşletmede Mesleki Eğitim Oryantasyon Sunumu", "konu": "isletmede_mesleki_egitim"},
+        {"adres": "https://content.duzce.edu.tr/file/4887ea02-09b7-4d91-b463-8417003aca1e", "baslik": "İşletme - İşletmede Mesleki Eğitim İş Akışı", "konu": "isletmede_mesleki_egitim", "bekliyor": "taranmış resim, metni yok"},
+        {"adres": "https://content.duzce.edu.tr/file/01fcc645-27e6-49e7-9048-9d6476072d76", "baslik": "İşletme - İşletmede Mesleki Eğitim Oryantasyon Sunumu", "konu": "isletmede_mesleki_egitim", "bekliyor": "sunum okunamadı"},
         {"adres": "https://content.duzce.edu.tr/file/b9fec9ad-2b9d-4788-adf7-5d75cc559a25", "baslik": "İşletme - Öğretim Planı", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/13e45914-d22f-4789-9b63-7df173c23d9e", "baslik": "İşletme - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/13e45914-d22f-4789-9b63-7df173c23d9e", "baslik": "İşletme - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/a8952951-ee03-438d-8a6c-be053fcb3031", "baslik": "İşletme - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -360,9 +360,8 @@
         {"adres": "https://syb.if.duzce.edu.tr/sayfa/a677/sletmede-mesleki-egitim", "baslik": "Sağlık Yönetimi - İşletmede Mesleki Eğitim Başvuru Belgeleri", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://syb.if.duzce.edu.tr/sayfa/9673/ogretim-plani", "baslik": "Sağlık Yönetimi - Öğretim Planı Sayfası", "konu": "ders_kaydi"},
         {"adres": "https://syb.if.duzce.edu.tr/duyuru/0545/sletmede-mesleki-egitim-mulakati-hakkinda", "baslik": "Sağlık Yönetimi - 2025-2026 Bahar İşletmede Mesleki Eğitim Mülakatı", "konu": "isletmede_mesleki_egitim", "donem": "2025-2026 bahar"},
-        {"adres": "https://content.duzce.edu.tr/file/f9bab300-37f0-457a-87d0-ecf27c7449e7", "baslik": "Sağlık Yönetimi - Ders Planı 2021-2022 Öncesi Girişliler", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/1bec5b8b-e0c6-4a7c-9ec4-9f5954a53d9f", "baslik": "Sağlık Yönetimi - Ders Planı 2021-2022 ve Sonrası Girişliler", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/794fb662-e9e2-44e9-831f-0f1edf4c57ab", "baslik": "Sağlık Yönetimi - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/794fb662-e9e2-44e9-831f-0f1edf4c57ab", "baslik": "Sağlık Yönetimi - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/e0b6c0ef-6dba-465a-a3b2-6cd53ef9a964", "baslik": "Sağlık Yönetimi - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -377,10 +376,9 @@
         {"adres": "https://ssg.if.duzce.edu.tr/sayfa/0162/bolum-hakkinda", "baslik": "Sigortacılık ve Sosyal Güvenlik - Bölüm Hakkında", "konu": "ogrenci_yasami"},
         {"adres": "https://ssg.if.duzce.edu.tr/sayfa/bb25/kabul-ve-kayit-kosullari", "baslik": "Sigortacılık ve Sosyal Güvenlik - Kabul ve Kayıt Koşulları", "konu": "ogrenci_kabulu"},
         {"adres": "https://ssg.if.duzce.edu.tr/sayfa/a6b2/ogretim-plani", "baslik": "Sigortacılık ve Sosyal Güvenlik - Öğretim Planı Sayfası", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/72f46ec0-40e9-4982-b6bd-2a8aecdb776d", "baslik": "Sigortacılık ve Sosyal Güvenlik - Öğretim Planı 2021-2022 Öncesi Girişliler", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/d44f04a7-67b1-4916-bb20-353f0448abdf", "baslik": "Sigortacılık ve Sosyal Güvenlik - Öğretim Planı 2021-2022 ve Sonrası Girişliler", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/35293202-beb1-4762-9deb-f346e21b070d", "baslik": "Sigortacılık ve Sosyal Güvenlik - Öğretim Planı 2025-2026 ve Sonrası Girişliler", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/a40094e8-5764-464d-8059-6283d7053834", "baslik": "Sigortacılık ve Sosyal Güvenlik - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/a40094e8-5764-464d-8059-6283d7053834", "baslik": "Sigortacılık ve Sosyal Güvenlik - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/fcb692d6-173b-47b3-b768-c32de549dd89", "baslik": "Sigortacılık ve Sosyal Güvenlik - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -396,7 +394,7 @@
         {"adres": "https://ut.if.duzce.edu.tr/sayfa/216b/sletmelerde-mesleki-egitim", "baslik": "Uluslararası Ticaret ve Finansman - İşletmelerde Mesleki Eğitim Sayfası", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://ut.if.duzce.edu.tr/sayfa/1a5d/mezunlarin-s-olanaklari", "baslik": "Uluslararası Ticaret ve Finansman - Mezunların İş Olanakları", "konu": "mezuniyet"},
         {"adres": "https://content.duzce.edu.tr/file/9a04e3cf-eaa1-4f07-b18d-1c5e1463b0ad", "baslik": "Uluslararası Ticaret ve Finansman - Öğretim Planı", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/38ed543d-1e06-41d6-98f4-e52f6f6eb5cb", "baslik": "Uluslararası Ticaret ve Finansman - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/38ed543d-1e06-41d6-98f4-e52f6f6eb5cb", "baslik": "Uluslararası Ticaret ve Finansman - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/b09aa97a-f811-438f-912c-c2b082abffc0", "baslik": "Uluslararası Ticaret ve Finansman - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -415,7 +413,6 @@
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/07df/ogrenci-bilgilendirme-kilavuzu", "baslik": "Yönetim Bilişim Sistemleri - Öğrenci Bilgilendirme Kılavuzu", "konu": "ders_kaydi"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/fdb1/sletme-fakultes---yonetm-blsm-sstemler-bolumu-ders-plan", "baslik": "Yönetim Bilişim Sistemleri - Ders Planı Eylül 2022 ve Sonrası Girişliler", "konu": "ders_kaydi"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/8569/lisans-ders-cerikleri-eylul-2022-ve-sonrasinda-kayit-yaptiranlar-icin", "baslik": "Yönetim Bilişim Sistemleri - Ders İçerikleri Eylül 2022 ve Sonrası Girişliler", "konu": "ders_kaydi"},
-        {"adres": "https://ybs.if.duzce.edu.tr/sayfa/6dc9/lisans-ders-cerikleri-eylul-2022-oncesinde-kayit-yaptiranlar-cin", "baslik": "Yönetim Bilişim Sistemleri - Ders İçerikleri Eylül 2022 Öncesi Girişliler", "konu": "ders_kaydi"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/b6a1/erasmus-degisim-programi", "baslik": "Yönetim Bilişim Sistemleri - Erasmus Değişim Programı", "konu": "degisim"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/270c/farabi-degisim-programi", "baslik": "Yönetim Bilişim Sistemleri - Farabi Değişim Programı", "konu": "degisim"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/6214/mevlana-degisim-programi", "baslik": "Yönetim Bilişim Sistemleri - Mevlana Değişim Programı", "konu": "degisim"},
@@ -423,13 +420,13 @@
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/858a/kariyer-danismanligi", "baslik": "Yönetim Bilişim Sistemleri - Kariyer Danışmanlığı", "konu": "ogrenci_yasami"},
         {"adres": "https://ybs.if.duzce.edu.tr/duyuru/8fa3/sletmede-mesleki-egitim-bilgilendirme-toplantisi", "baslik": "Yönetim Bilişim Sistemleri - İşletmede Mesleki Eğitim Bilgilendirme Toplantısı", "konu": "isletmede_mesleki_egitim", "donem": "2026-2027"},
         {"adres": "https://ybs.if.duzce.edu.tr/duyuru/16a3/yabanci-dil-muafiyet-sinavi-basvurusu", "baslik": "Yönetim Bilişim Sistemleri - 2026-2027 Yabancı Dil Muafiyet Sınavı Başvurusu", "konu": "yabanci_dil", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/15b9cbd0-bdb8-48fb-9e4a-404e2f8268f1", "baslik": "Yönetim Bilişim Sistemleri - Bilgisayar Mühendisliği Yandal Dersleri", "konu": "cap_yandal"},
-        {"adres": "https://content.duzce.edu.tr/file/81140385-9634-4e49-a73c-36bae492a747", "baslik": "Yönetim Bilişim Sistemleri - Endüstri Mühendisliği Yandal Dersleri", "konu": "cap_yandal"},
-        {"adres": "https://content.duzce.edu.tr/file/8f58d05c-e5aa-4e11-be55-0a785e24f387", "baslik": "Yönetim Bilişim Sistemleri - Görsel İletişim Tasarımı Yandal Dersleri", "konu": "cap_yandal"},
-        {"adres": "https://content.duzce.edu.tr/file/054ce751-2cd2-4897-9a7f-5091f52cee17", "baslik": "Yönetim Bilişim Sistemleri - Uluslararası Ticaret ve Finansman Yandal Dersleri", "konu": "cap_yandal"},
+        {"adres": "https://content.duzce.edu.tr/file/15b9cbd0-bdb8-48fb-9e4a-404e2f8268f1", "baslik": "Yönetim Bilişim Sistemleri - Bilgisayar Mühendisliği Yandal Dersleri", "konu": "cap_yandal", "bekliyor": "taranmış resim, metni yok"},
+        {"adres": "https://content.duzce.edu.tr/file/81140385-9634-4e49-a73c-36bae492a747", "baslik": "Yönetim Bilişim Sistemleri - Endüstri Mühendisliği Yandal Dersleri", "konu": "cap_yandal", "bekliyor": "taranmış resim, metni yok"},
+        {"adres": "https://content.duzce.edu.tr/file/8f58d05c-e5aa-4e11-be55-0a785e24f387", "baslik": "Yönetim Bilişim Sistemleri - Görsel İletişim Tasarımı Yandal Dersleri", "konu": "cap_yandal", "bekliyor": "taranmış resim, metni yok"},
+        {"adres": "https://content.duzce.edu.tr/file/054ce751-2cd2-4897-9a7f-5091f52cee17", "baslik": "Yönetim Bilişim Sistemleri - Uluslararası Ticaret ve Finansman Yandal Dersleri", "konu": "cap_yandal", "bekliyor": "taranmış resim, metni yok"},
         {"adres": "https://content.duzce.edu.tr/file/07375cec-9b96-4f96-aa4e-d7a82b6cb067", "baslik": "Yönetim Bilişim Sistemleri - Tanıtım ve Bilgilendirme Kitapçığı", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/e2a7981e-6fe4-40a3-9a51-410fa80a6272", "baslik": "Yönetim Bilişim Sistemleri - İşletmede Mesleki Eğitim Takvimi", "konu": "isletmede_mesleki_egitim", "donem": "2026-2027"},
-        {"adres": "https://content.duzce.edu.tr/file/2b93e9ab-b233-4d3d-9425-1df7d69876fa", "baslik": "Yönetim Bilişim Sistemleri - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/2b93e9ab-b233-4d3d-9425-1df7d69876fa", "baslik": "Yönetim Bilişim Sistemleri - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/72ead644-6396-4a2b-bb4a-3ce54b48ba0a", "baslik": "Yönetim Bilişim Sistemleri - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -442,8 +439,8 @@
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/742f/mimarlik", "baslik": "Mimarlık - Bölüm Sayfası", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/ce6901a2-2178-4545-b6ae-e86f365fbfc2", "baslik": "Mimarlık - Ders İçerikleri", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/2282acd9-9d95-4f61-a040-cd9b8b93d6b2", "baslik": "Mimarlık - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/75c489c6-f3d4-4dd8-b465-a404d6b9c87b", "baslik": "Mimarlık - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
+        {"adres": "https://content.duzce.edu.tr/file/2282acd9-9d95-4f61-a040-cd9b8b93d6b2", "baslik": "Mimarlık - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
+        {"adres": "https://content.duzce.edu.tr/file/75c489c6-f3d4-4dd8-b465-a404d6b9c87b", "baslik": "Mimarlık - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"}
       ]
     },
     "gorsel_iletisim_tasarimi": {
@@ -455,7 +452,7 @@
       "durum": "hazirlik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/6b23/gorsel-letisim-tasarimi", "baslik": "Görsel İletişim Tasarımı - Bölüm Sayfası", "konu": "ogrenci_yasami"},
-        {"adres": "https://content.duzce.edu.tr/file/b0d78f05-f7c9-4fe1-b4b4-9cc34adc9811", "baslik": "Görsel İletişim Tasarımı - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/b0d78f05-f7c9-4fe1-b4b4-9cc34adc9811", "baslik": "Görsel İletişim Tasarımı - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/37689024-6924-42fb-989d-2f1279c5647e", "baslik": "Görsel İletişim Tasarımı - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -468,8 +465,8 @@
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/0a92/resim", "baslik": "Resim - Resim Bölümü Sayfası", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/838dde38-fe04-4656-a400-47df5767c3b9", "baslik": "Resim - Resim Bölümü Ders İçerikleri", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/5d1104ce-62ef-44af-9ecc-4d38cb9bdc0b", "baslik": "Resim - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/281cbfe9-bca7-4444-9cc5-1e4c0545c5ed", "baslik": "Resim - 2026-2027 Güz UGS Kodlu Dersler Haftalık Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/5d1104ce-62ef-44af-9ecc-4d38cb9bdc0b", "baslik": "Resim - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
+        {"adres": "https://content.duzce.edu.tr/file/281cbfe9-bca7-4444-9cc5-1e4c0545c5ed", "baslik": "Resim - 2026-2027 Güz UGS Kodlu Dersler Haftalık Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/7447b3a3-5786-486d-8032-bb6079a0c9cb", "baslik": "Resim - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
         {"adres": "https://content.duzce.edu.tr/file/134d8b64-0284-4a66-823d-5505d3713293", "baslik": "Resim - 2026-2027 Güz UGS Kodlu Dersler Final Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
@@ -483,7 +480,7 @@
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/9d74/heykel", "baslik": "Heykel - Heykel Bölümü Sayfası", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/839bc556-c455-489b-9d3e-6a5b312ad59a", "baslik": "Heykel - Heykel Bölümü Ders İçerikleri", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/4c736c64-4172-4d0d-abe8-cbe66be26087", "baslik": "Heykel - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/4c736c64-4172-4d0d-abe8-cbe66be26087", "baslik": "Heykel - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/04281f7b-eb3e-4919-a178-9c5801c3e5ce", "baslik": "Heykel - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -508,7 +505,7 @@
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/434d/sahne-sanatlari", "baslik": "Sahne Sanatları - Bölüm Sayfası", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/dd40df6d-4568-4d67-a3f8-b877f9009d6b", "baslik": "Sahne Sanatları - Ders İçerikleri", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/af3f08b6-e6e0-4592-8b0c-4bb0803e1f6b", "baslik": "Sahne Sanatları - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/af3f08b6-e6e0-4592-8b0c-4bb0803e1f6b", "baslik": "Sahne Sanatları - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/e3836a9e-377b-4022-849a-57c76a405e7a", "baslik": "Sahne Sanatları - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -521,7 +518,7 @@
       "durum": "hazirlik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/75d1/radyo-televizyon-ve-sinema", "baslik": "Radyo, Televizyon ve Sinema - Bölüm Sayfası", "konu": "ogrenci_yasami"},
-        {"adres": "https://content.duzce.edu.tr/file/8b97e8cd-ea87-4586-a24d-2742834e2970", "baslik": "Radyo, Televizyon ve Sinema - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/8b97e8cd-ea87-4586-a24d-2742834e2970", "baslik": "Radyo, Televizyon ve Sinema - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/5aea7973-7fc2-4f5e-89ac-e1126821c7cd", "baslik": "Radyo, Televizyon ve Sinema - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -540,7 +537,7 @@
         {"adres": "https://om.of.duzce.edu.tr/sayfa/8541/teknik-gezi-ve-yonergesi", "baslik": "Orman Mühendisliği - Teknik Gezi", "konu": "mezuniyet"},
         {"adres": "https://om.of.duzce.edu.tr/sayfa/4563/letisim", "baslik": "Orman Mühendisliği - İletişim", "konu": "ogrenci_yasami"},
         {"adres": "https://of.duzce.edu.tr/duyuru/5d5e/staj-sinavi-hk", "baslik": "Orman Mühendisliği - 2026-2027 Güz Staj Sınavı", "konu": "staj", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/2d8629c9-11b7-410c-8a89-4b00f7207e45", "baslik": "Orman Mühendisliği - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/2d8629c9-11b7-410c-8a89-4b00f7207e45", "baslik": "Orman Mühendisliği - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/537245a6-70dd-42ea-bf09-10bb2f1acea4", "baslik": "Orman Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -558,7 +555,7 @@
         {"adres": "https://oem.of.duzce.edu.tr/sayfa/162f/bitirme-tezi-yonergesi", "baslik": "Orman Endüstri Mühendisliği - Bitirme Tezi", "konu": "mezuniyet"},
         {"adres": "https://oem.of.duzce.edu.tr/sayfa/54a6/teknik-gezi-ve-yonergesi", "baslik": "Orman Endüstri Mühendisliği - Teknik Gezi", "konu": "mezuniyet"},
         {"adres": "https://oem.of.duzce.edu.tr/sayfa/63e8/letisim", "baslik": "Orman Endüstri Mühendisliği - İletişim", "konu": "ogrenci_yasami"},
-        {"adres": "https://content.duzce.edu.tr/file/fd87b5e4-78f5-421a-bcd2-f8e695e3c58c", "baslik": "Orman Endüstri Mühendisliği - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
+        {"adres": "https://content.duzce.edu.tr/file/fd87b5e4-78f5-421a-bcd2-f8e695e3c58c", "baslik": "Orman Endüstri Mühendisliği - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/4fc04f42-009d-4e25-a8b7-031e2cf14216", "baslik": "Orman Endüstri Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -577,17 +574,14 @@
         {"adres": "https://content.duzce.edu.tr/file/959af21a-efe2-4c64-ae76-cb4011a0c19a", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Güncel Ders Listesi", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/d69d33f8-afd9-42f7-a5dd-09536871460b", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Güncel Ders İçerikleri", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/0864d2c3-e61f-4c56-a712-2e396ae5ebe6", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Ön Koşullu Ders Listesi", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/a85304ae-2758-4d8e-9cf1-8f7f98fbef62", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Yaz Stajı Yönergesi", "konu": "staj"},
         {"adres": "https://content.duzce.edu.tr/file/e35a9937-91b3-4d7c-b243-3d61825bbe6f", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Yaz Stajı Dosyası", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/e02f58e3-acb7-4902-aa6d-edd39518c8d2", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Yaz Stajı Akış Şeması", "konu": "staj"},
+        {"adres": "https://content.duzce.edu.tr/file/e02f58e3-acb7-4902-aa6d-edd39518c8d2", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Yaz Stajı Akış Şeması", "konu": "staj", "bekliyor": "taranmış resim, metni yok"},
         {"adres": "https://content.duzce.edu.tr/file/6effac50-05f7-4ff0-a092-7b61461561af", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Staj Kabul ve Sözleşme Formu", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/792876f5-880b-45bc-a718-b7d66607a29e", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Bitirme Çalışması Yönergesi", "konu": "mezuniyet"},
         {"adres": "https://content.duzce.edu.tr/file/b32be436-de7e-4ad6-a0d0-dc74638d905c", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Bitirme Çalışması Yazım Kılavuzu", "konu": "mezuniyet"},
-        {"adres": "https://content.duzce.edu.tr/file/79d1d16e-33b2-492c-93b1-876d61c4bbc5", "baslik": "Ağaç İşleri Endüstri Mühendisliği - İşletmede Mesleki Eğitim Yönergesi", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://content.duzce.edu.tr/file/b8e70226-d857-4e5a-8009-76442f1b4a61", "baslik": "Ağaç İşleri Endüstri Mühendisliği - İşyeri Yöneticisi Değerlendirme Formu", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://content.duzce.edu.tr/file/5fddd607-dcb1-43bd-94ae-d517ab1dfceb", "baslik": "Ağaç İşleri Endüstri Mühendisliği - İşletmede Mesleki Eğitim Öğrenci Dosyası", "konu": "isletmede_mesleki_egitim"},
-        {"adres": "https://content.duzce.edu.tr/file/6caf244d-0ace-4079-a930-99cc75908021", "baslik": "Ağaç İşleri Endüstri Mühendisliği - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/fa3ee924-f7ab-429b-9d02-252037361b72", "baslik": "Ağaç İşleri Endüstri Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
+        {"adres": "https://content.duzce.edu.tr/file/6caf244d-0ace-4079-a930-99cc75908021", "baslik": "Ağaç İşleri Endüstri Mühendisliği - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
+        {"adres": "https://content.duzce.edu.tr/file/fa3ee924-f7ab-429b-9d02-252037361b72", "baslik": "Ağaç İşleri Endüstri Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"}
       ]
     },
     "peyzaj_mimarligi": {
@@ -601,15 +595,15 @@
         {"adres": "https://pm.of.duzce.edu.tr/sayfa/d080/bolum-hakkinda", "baslik": "Peyzaj Mimarlığı - Bölüm Hakkında", "konu": "ogrenci_yasami"},
         {"adres": "https://pm.of.duzce.edu.tr/sayfa/13dd/formlar", "baslik": "Peyzaj Mimarlığı - Formlar Sayfası", "konu": "ders_kaydi"},
         {"adres": "https://pm.of.duzce.edu.tr/sayfa/9d88/letisim-adresleri", "baslik": "Peyzaj Mimarlığı - İletişim", "konu": "ogrenci_yasami"},
-        {"adres": "https://content.duzce.edu.tr/file/1a8249fd-f308-4859-b5aa-e70b9e74bbb9", "baslik": "Peyzaj Mimarlığı - Lisans İçin Bilmeniz Gerekenler", "konu": "ders_kaydi"},
+        {"adres": "https://content.duzce.edu.tr/file/1a8249fd-f308-4859-b5aa-e70b9e74bbb9", "baslik": "Peyzaj Mimarlığı - Lisans İçin Bilmeniz Gerekenler", "konu": "ders_kaydi", "bekliyor": "sunum okunamadı"},
         {"adres": "https://content.duzce.edu.tr/file/3d125769-b511-483b-8c8e-2e5124d7aee8", "baslik": "Peyzaj Mimarlığı - Öğretim Planı 2023 ve Sonrası", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/6f455291-73b3-44bc-a5f3-dd788246096b", "baslik": "Peyzaj Mimarlığı - Öğretim Planı 2021-2022 Girişliler", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/959a00c6-1ea7-4fad-a201-74a27df79895", "baslik": "Peyzaj Mimarlığı - Lisans Seçmeli Dersleri", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/2e93cfaf-8f4c-4c2b-994a-1ea7f1db9385", "baslik": "Peyzaj Mimarlığı - Stüdyo Dersleri Uygulama İlkeleri", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/ebe9305b-2b94-4796-b458-e127b7ec456a", "baslik": "Peyzaj Mimarlığı - Fidanlık Stajı Başvuru Formu", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/04fe53e2-227f-439c-a72f-a6733c404495", "baslik": "Peyzaj Mimarlığı - Ofis Stajı Başvuru Formu", "konu": "staj"},
+        {"adres": "https://content.duzce.edu.tr/file/ebe9305b-2b94-4796-b458-e127b7ec456a", "baslik": "Peyzaj Mimarlığı - Fidanlık Stajı Başvuru Formu", "konu": "staj", "bekliyor": "eski Word dosyası (.doc), okuyucu yok"},
+        {"adres": "https://content.duzce.edu.tr/file/04fe53e2-227f-439c-a72f-a6733c404495", "baslik": "Peyzaj Mimarlığı - Ofis Stajı Başvuru Formu", "konu": "staj", "bekliyor": "eski Word dosyası (.doc), okuyucu yok"},
         {"adres": "https://content.duzce.edu.tr/file/445570fd-8244-472f-9387-832b3523af01", "baslik": "Peyzaj Mimarlığı - Bitirme Projesi Başvuru ve Değerlendirme Formu", "konu": "mezuniyet"},
-        {"adres": "https://content.duzce.edu.tr/file/11568f43-b0b4-441f-a8fe-8f68d29e9c88", "baslik": "Peyzaj Mimarlığı - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
+        {"adres": "https://content.duzce.edu.tr/file/11568f43-b0b4-441f-a8fe-8f68d29e9c88", "baslik": "Peyzaj Mimarlığı - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"}
       ]
     }
   },
@@ -641,6 +635,8 @@
     "isletme_fakultesi": {
       "durum": "hazirlik",
       "kaynaklar": [
+        {"adres": "https://if.duzce.edu.tr/sayfa/8214/ders-programlari", "baslik": "İşletme Fakültesi - 2026-2027 Güz Haftalık Ders Programları Sayfası", "konu": "ders_sinav_programi"},
+        {"adres": "https://if.duzce.edu.tr/sayfa/1a2e/sinav-programlari", "baslik": "İşletme Fakültesi - 2026-2027 Güz Final Sınav Programları Sayfası", "konu": "ders_sinav_programi"},
         {"adres": "https://if.duzce.edu.tr/sayfa/aaff/stege-bagli-yaz-staji", "baslik": "İşletme Fakültesi - İsteğe Bağlı Yaz Stajı Sayfası", "konu": "staj"},
         {"adres": "https://if.duzce.edu.tr/sayfa/5fd2/sletmelerde-mesleki-egitim", "baslik": "İşletme Fakültesi - İşletmelerde Mesleki Eğitim Sayfası", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://if.duzce.edu.tr/duyuru/1435/yaz-okulu", "baslik": "İşletme Fakültesi - 2025-2026 Yaz Okulu Dersleri Duyurusu", "konu": "yaz_okulu", "donem": "2025-2026 yaz okulu"},
@@ -657,18 +653,16 @@
         {"adres": "https://if.duzce.edu.tr/duyuru/915e/yaz-okulu-final-mazeret-sinavi", "baslik": "İşletme Fakültesi - 2025-2026 Yaz Okulu Final Mazeret Sınavı", "konu": "sinavlar", "donem": "2025-2026 yaz okulu"},
         {"adres": "https://if.duzce.edu.tr/duyuru/1e07/mazeret-sinavi", "baslik": "İşletme Fakültesi - 2025-2026 Bahar Final Mazeret Sınavı", "konu": "sinavlar", "donem": "2025-2026 bahar"},
         {"adres": "https://if.duzce.edu.tr/duyuru/d1b8/7592-sayl-af-kanunu-kesn-kayt", "baslik": "İşletme Fakültesi - 7592 Sayılı Af Kanunu ile Kesin Kayıt", "konu": "ders_kaydi", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/bbe12363-9a79-426c-b43a-5bb2e96ce497", "baslik": "İşletme Fakültesi - Sınav Kuralları", "konu": "sinavlar"},
-        {"adres": "https://content.duzce.edu.tr/file/3ed57a5d-4678-420d-8449-32e1e77fee0f", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Yönergesi", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://content.duzce.edu.tr/file/0e100126-a138-4de9-9659-c6c4278a98d4", "baslik": "İşletme Fakültesi - 2026-2027 Uygulamalı Eğitim Takvimi", "konu": "isletmede_mesleki_egitim", "donem": "2026-2027"},
-        {"adres": "https://content.duzce.edu.tr/file/c3fcb534-d862-4120-bddc-1d92aa9f515f", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Öğrenci Başvuru Dilekçesi", "konu": "isletmede_mesleki_egitim"},
-        {"adres": "https://content.duzce.edu.tr/file/11046b60-06d7-4453-a65a-f0175fd47a87", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Taahhütnamesi", "konu": "isletmede_mesleki_egitim"},
-        {"adres": "https://content.duzce.edu.tr/file/c9c3f595-564e-40fd-851a-9f807409586e", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Kabul Formu", "konu": "isletmede_mesleki_egitim"},
-        {"adres": "https://content.duzce.edu.tr/file/5d16234f-c41f-4ac0-99e0-ae61a6da03b2", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Yeri Değerlendirme Formu", "konu": "isletmede_mesleki_egitim"},
-        {"adres": "https://content.duzce.edu.tr/file/f0fa2f04-1f12-4661-9110-49fbdabf5023", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Raporu Şablonu", "konu": "isletmede_mesleki_egitim"},
-        {"adres": "https://content.duzce.edu.tr/file/f4fee678-088a-42dd-9ee0-d54ce1d84da2", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Mülakat Değerlendirme Formu", "konu": "isletmede_mesleki_egitim"},
+        {"adres": "https://content.duzce.edu.tr/file/c3fcb534-d862-4120-bddc-1d92aa9f515f", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Öğrenci Başvuru Dilekçesi", "konu": "isletmede_mesleki_egitim", "bekliyor": "taranmış resim, metni yok"},
+        {"adres": "https://content.duzce.edu.tr/file/11046b60-06d7-4453-a65a-f0175fd47a87", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Taahhütnamesi", "konu": "isletmede_mesleki_egitim", "bekliyor": "taranmış resim, metni yok"},
+        {"adres": "https://content.duzce.edu.tr/file/c9c3f595-564e-40fd-851a-9f807409586e", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Kabul Formu", "konu": "isletmede_mesleki_egitim", "bekliyor": "taranmış resim, metni yok"},
+        {"adres": "https://content.duzce.edu.tr/file/5d16234f-c41f-4ac0-99e0-ae61a6da03b2", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Yeri Değerlendirme Formu", "konu": "isletmede_mesleki_egitim", "bekliyor": "taranmış resim, metni yok"},
+        {"adres": "https://content.duzce.edu.tr/file/f0fa2f04-1f12-4661-9110-49fbdabf5023", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Raporu Şablonu", "konu": "isletmede_mesleki_egitim", "bekliyor": "taranmış resim, metni yok"},
+        {"adres": "https://content.duzce.edu.tr/file/f4fee678-088a-42dd-9ee0-d54ce1d84da2", "baslik": "İşletme Fakültesi - Uygulamalı Eğitim Mülakat Değerlendirme Formu", "konu": "isletmede_mesleki_egitim", "bekliyor": "taranmış resim, metni yok"},
         {"adres": "https://content.duzce.edu.tr/file/4d2e1fa8-086c-41f9-97e4-48a80d86113e", "baslik": "İşletme Fakültesi - Ulusal Staj Programı Öğrenci Başvuru Dilekçesi", "konu": "staj"},
         {"adres": "https://content.duzce.edu.tr/file/7980dbef-8a65-4b00-8fb7-330c89ffbf22", "baslik": "İşletme Fakültesi - Ulusal Staj Programı Taahhütnamesi", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/05965c8c-3d94-4373-ae5d-69753a8bd8e7", "baslik": "İşletme Fakültesi - Ulusal Staj Programı Uygulamalı Eğitim Raporu", "konu": "staj"},
+        {"adres": "https://content.duzce.edu.tr/file/05965c8c-3d94-4373-ae5d-69753a8bd8e7", "baslik": "İşletme Fakültesi - Ulusal Staj Programı Uygulamalı Eğitim Raporu", "konu": "staj", "bekliyor": "taranmış resim, metni yok"},
         {"adres": "https://content.duzce.edu.tr/file/a1b28d9b-744c-4df4-9ca5-6e01c3aa34c0", "baslik": "İşletme Fakültesi - Ulusal Staj Programı Uygulamalı Staj Sözleşmesi", "konu": "staj"},
         {"adres": "https://content.duzce.edu.tr/file/783a4f20-02ca-4acf-a22e-df24e6dcab62", "baslik": "İşletme Fakültesi - Ders Seçme ve Kayıt Süreci İş Akışı", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/01fa5f0b-8068-4180-9c52-4f19fee360a9", "baslik": "İşletme Fakültesi - Ders Kayıt Hazırlık İş Akışı", "konu": "ders_kaydi"},
@@ -677,7 +671,7 @@
         {"adres": "https://content.duzce.edu.tr/file/bf82af7e-ead3-4921-873e-dfef06bfa3f7", "baslik": "İşletme Fakültesi - İlişik Kesme İş Akışı", "konu": "mezuniyet"},
         {"adres": "https://content.duzce.edu.tr/file/8018fb11-42eb-4a61-a09a-1a310b0bc430", "baslik": "İşletme Fakültesi - Hatalı Not Düzeltme İş Akışı", "konu": "sinavlar"},
         {"adres": "https://content.duzce.edu.tr/file/ffbbf56a-12f0-4039-850f-c5dfbff2a923", "baslik": "İşletme Fakültesi - Özel Öğrenci Başvuru İş Akışı", "konu": "ogrenci_kabulu"},
-        {"adres": "https://content.duzce.edu.tr/file/d7933f0e-84eb-4239-a137-a05c9065398d", "baslik": "İşletme Fakültesi - Mazeret Sınavı Başvuru Formu", "konu": "sinavlar"},
+        {"adres": "https://content.duzce.edu.tr/file/d7933f0e-84eb-4239-a137-a05c9065398d", "baslik": "İşletme Fakültesi - Mazeret Sınavı Başvuru Formu", "konu": "sinavlar", "bekliyor": "eski Word dosyası (.doc), okuyucu yok"},
         {"adres": "https://content.duzce.edu.tr/file/1cf8a3a0-b0f1-4247-9402-c6a68b74ae4f", "baslik": "İşletme Fakültesi - Harç İadesi Başvuru Formu", "konu": "harc_ucret"},
         {"adres": "https://content.duzce.edu.tr/file/6425ef66-5e0b-45f1-b97c-69efedfbef67", "baslik": "İşletme Fakültesi - Tek-Çift Ders Sınavı Başvuru Formu", "konu": "sinavlar"},
         {"adres": "https://content.duzce.edu.tr/file/5b5865ee-c290-4b15-9253-7ce8e207e8e0", "baslik": "İşletme Fakültesi - Azami Süre Sonu Sınavı Başvuru Dilekçesi", "konu": "sinavlar"},
@@ -687,6 +681,8 @@
     "sanat_tasarim_mimarlik_fakultesi": {
       "durum": "hazirlik",
       "kaynaklar": [
+        {"adres": "https://stf.duzce.edu.tr/sayfa/1d75/ders-programlari", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - 2026-2027 Güz Haftalık Ders Programları Sayfası", "konu": "ders_sinav_programi"},
+        {"adres": "https://stf.duzce.edu.tr/duyuru/b2b5/2026-2027-guz-final-programlari", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - 2026-2027 Güz Final Programları Duyurusu", "konu": "ders_sinav_programi"},
         {"adres": "https://stf.duzce.edu.tr/sayfa/5d16/genel-bilgilerhakkimizda", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - Genel Bilgiler", "konu": "ogrenci_yasami"},
         {"adres": "https://stf.duzce.edu.tr/sayfa/3a91/letisimulasim", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - İletişim ve Ulaşım", "konu": "ogrenci_yasami"},
         {"adres": "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi", "konu": "ders_kaydi"},
@@ -726,6 +722,7 @@
     "orman_fakultesi": {
       "durum": "hazirlik",
       "kaynaklar": [
+        {"adres": "https://of.duzce.edu.tr/sayfa/1d6e/ders-programi-2026-2027-guz", "baslik": "Orman Fakültesi - 2026-2027 Güz Haftalık Ders Programları Sayfası", "konu": "ders_sinav_programi"},
         {"adres": "https://of.duzce.edu.tr/sayfa/2e4c/genel-bilgiler-hakkimizda", "baslik": "Orman Fakültesi - Genel Bilgiler", "konu": "ogrenci_yasami"},
         {"adres": "https://of.duzce.edu.tr/sayfa/3b5d/sinav-kurallari", "baslik": "Orman Fakültesi - Sınav Kuralları", "konu": "sinavlar"},
         {"adres": "https://of.duzce.edu.tr/sayfa/56e0/cift-ana-dal---yan-dal", "baslik": "Orman Fakültesi - Çift Ana Dal ve Yan Dal", "konu": "cap_yandal"},

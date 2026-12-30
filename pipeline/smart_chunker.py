@@ -28,6 +28,7 @@ if ROOT_DIR not in sys.path:
 from core.bolumler import listed_sources  # noqa: E402
 from core.etiketler import document_key  # noqa: E402
 from core.text import looks_binary  # noqa: E402
+from pipeline.ders_katalogu import trim_course_catalog  # noqa: E402
 from pipeline.pdf_tables import TABLE_START, split_tables  # noqa: E402
 
 DATA_DIR = os.path.join(ROOT_DIR, "data")
@@ -1345,7 +1346,7 @@ def table_chunks(tables, meta: Dict) -> List[Dict]:
 
 
 def process_entry(entry: Dict) -> List[Dict]:
-    raw_full = entry.get("icerik", "").strip()
+    raw_full = trim_course_catalog(entry.get("icerik", "").strip())
     # Tablolari satir satir okunmus PDF (crawler, pipeline/pdf_tables.py): tablo bloklari ayri parcalanir,
     # gerisi eskisi gibi. Eski kayitlarda blok yoktur, davranis degismez.
     raw, tables = split_tables(raw_full) if TABLE_START in raw_full else (raw_full, [])

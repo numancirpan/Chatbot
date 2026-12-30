@@ -86,6 +86,9 @@ def fetch(sources: List[Dict], crawler, category: str = CATEGORY) -> Tuple[List[
     crawler.full_tables = True
     records, problems = [], []
     for source in sources:
+        if source.get("bekliyor"):  # metni guvenle okunamiyor; asli --ham ile alinana kadar veriye girmez
+            problems.append((source, f"bekliyor: {source['bekliyor']}"))
+            continue
         url = source["adres"]
         crawler.side_names = tuple(source.get("yan_yana", ()))
         try:
@@ -181,6 +184,8 @@ def save_raw(sources: List[Dict], crawler, folder: Path) -> Tuple[List[Dict], Li
     """Listedeki belgelerin (sayfalar haric) aslini kaydeder; liste.json hangi dosyanin hangi kaynak oldugunu yazar."""
     folder.mkdir(parents=True, exist_ok=True)
     saved, problems = [], []
+    # Okunmayi bekleyen belge varsa yalniz onlar indirilir: gerisinin metni zaten veride.
+    sources = [source for source in sources if source.get("bekliyor")] or sources
     for source in sources:
         url = source["adres"]
         if not crawler.is_document_url(url):
@@ -303,7 +308,8 @@ def fetch_department(unit: str, sources: List[Dict], crawler, category: str = CA
         print("Okunamayan ya da az metin veren kaynaklar (elle indirip bakabilirsin):")
         for source, reason in problems:
             print(f"  - {source['baslik']}\n    {source['adres']}\n    neden: {reason[:200]}")
-    if not records or len(records) < len(sources) * MIN_FETCHED_RATIO:
+    readable = sum(1 for source in sources if not source.get("bekliyor"))
+    if not records or len(records) < readable * MIN_FETCHED_RATIO:
         print("Kaynaklarin yarisindan azi alindi, bu bolumun verisi degismeyecek.")
         return None
     return records, problems

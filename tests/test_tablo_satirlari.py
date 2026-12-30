@@ -289,3 +289,29 @@ def test_bolumsuz_tablo_aynen_kalir():
         "MÜHENDİSLİK FAKÜLTESİ | Makine Mühendisliği | Kontenjan Kurum içi: 2 | Kontenjan Kurumlar arası: 2",
     ]
     assert regroup_table("Kontenjanlar", lines) == [("Kontenjanlar", lines)]
+
+
+def test_iki_satirlik_baslik_ve_gunlu_tarih():
+    """Radyo, Televizyon ve Sinema'nin final programi: ikinci baslik satiri her sutun adina yapisiyordu."""
+    result = table_rows_text([
+        ["RADYO, TELEVİZYON VE SİNEMA BÖLÜMÜ", None, None],
+        ["2026-2027 GÜZ DÖNEMİ - FİNAL TAKVİMİ (03-10 OCAK 2027)", None, None],
+        ["SıraNo", "Ders Kodu", "Tarih"],
+        ["1", "RTS 115", "4.01.2027 Pazartesi"],
+        ["2", "", ""],
+    ])
+    assert result["header"] == "Sütunlar: SıraNo | Ders Kodu | Tarih"
+    assert result["lines"] == [
+        "RADYO, TELEVİZYON VE SİNEMA BÖLÜMÜ 2026-2027 GÜZ DÖNEMİ - FİNAL TAKVİMİ (03-10 OCAK 2027)"
+        " | SıraNo: 1 | Ders Kodu: RTS 115 | Tarih: 4.01.2027 Pazartesi"]
+
+
+def test_ilk_satir_sutun_adina_karismaz():
+    """İşletme Fakültesi takvimi: "05.11.2026 (Perşembe)" deger sayilmayinca ilk satir basliga giriyordu."""
+    result = table_rows_text([
+        ["FAALİYET", "TARİH"],
+        ["Oryantasyon Programı", "05.11.2026 (Perşembe)"],
+        ["Başvuru Başlangıcı", "02.11.2026"],
+    ])
+    assert result["lines"] == ["FAALİYET: Oryantasyon Programı | TARİH: 05.11.2026 (Perşembe)",
+                               "FAALİYET: Başvuru Başlangıcı | TARİH: 02.11.2026"]

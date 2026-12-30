@@ -31,12 +31,16 @@ _LEVEL = "\u241f"  # baslik katmanlari arasi (yazida gecmeyen ayirac)
 _VALUE = re.compile(r"^\s*(\d{1,2}[./]\d{1,2}[./]\d{2,4}|\d+(?:[.,]\d+)*)\s*(?:TL|₺)?\s*$")
 
 
+# "05.11.2026 (Perşembe)", "4.01.2027 Pazartesi", "18.01.2027 – 01.02.2027": gunu tasiyan hucre de deger satiridir.
+_DATED = re.compile(r"^\s*\d{1,2}[./]\d{1,2}[./]\d{4}(?!\d).{0,30}$")
+
+
 def _clean(cell: Optional[str]) -> str:
     return " ".join(str(cell or "").split())
 
 
 def _is_value(text: str) -> bool:
-    return bool(_VALUE.match(text))
+    return bool(_VALUE.match(text) or _DATED.match(text))
 
 
 def _row_has_value(row: Sequence[str]) -> bool:
@@ -68,8 +72,9 @@ def table_rows_text(rows: List[List[Optional[str]]], previous: Optional[dict] = 
 
     title = ""
     # Tablo basligi: yalniz ilk hucresi dolu satir. Ortadaki tek hucre birlesik sutun basligidir ("Başvuru Tarihi").
-    if grid[0][0] and sum(1 for cell in grid[0] if cell) == 1 and not _row_has_value(grid[0]):
-        title = next(cell for cell in grid[0] if cell)
+    # Iki satirlik baslik ("... BÖLÜMÜ" / "... FİNAL TAKVİMİ") birlestirilir; yoksa ikincisi her sutun adina yapisir.
+    while grid and grid[0][0] and sum(1 for cell in grid[0] if cell) == 1 and not _row_has_value(grid[0]):
+        title = f"{title} {grid[0][0]}".strip()
         grid = grid[1:]
 
     header_rows: List[List[str]] = []
@@ -113,6 +118,11 @@ def table_rows_text(rows: List[List[Optional[str]]], previous: Optional[dict] = 
                     data[-1][col] = f"{data[-1][col]} {cell}".strip()
             continue
         data.append(list(row))
+    if not data:
+        return None
+
+    # Sablonda bos kalan satir ("Sıra No: 7", gerisi bos) bilgi tasimaz.
+    data = [row for row in data if not (width > 2 and sum(map(bool, row)) == 1 and names[0] and row[0].isdigit())]
     if not data:
         return None
 
