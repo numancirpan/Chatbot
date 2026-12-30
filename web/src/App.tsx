@@ -35,7 +35,7 @@ function Shell() {
   };
 
   return (
-    <div className="flex h-dvh overflow-hidden">
+    <div className="flex h-dvh overflow-clip">
       <a
         href="#soru"
         onClick={showChat}
