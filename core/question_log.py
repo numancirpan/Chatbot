@@ -1,8 +1,8 @@
 """Soru kaydi: sorulan her soru ve botun cevabi (yonetim paneli, Sorular sekmesi).
 
 Demoyu deneyenlerden ekran goruntusu istemeden ne sorduklari ve ne cevap aldiklari buradan okunur.
-Saklananlar: maskelenmis soru ve cevap, cevabin durumu, bolum, dil, sure, belge adresleri, tarih ve
-sohbetin ozeti (conversation_key). IP adresi, oturum kimliginin kendisi ve tarayici bilgisi saklanmaz.
+Saklananlar: maskelenmis soru ve cevap, cevabin durumu, bolum, dil, ilk kelimeye kadar gecen ve toplam
+sure, belge adresleri, tarih ve sohbetin ozeti (conversation_key). IP adresi, oturum kimliginin kendisi ve tarayici bilgisi saklanmaz.
 Kayitlar 90 gun sonra silinir. Geri bildirimle ayni dosyada, ayri tabloda durur.
 """
 
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from datetime import datetime, timezone
 from typing import Any, Sequence
 
@@ -50,11 +51,13 @@ class QuestionLog(SqliteStore):
         sources TEXT NOT NULL DEFAULT '[]'
     )
     """
-    # Canlidaki tabloya sonradan eklendi; eski kayitlarda ikisi de bos kalir.
+    # Canlidaki tabloya sonradan eklendi; eski kayitlarda bos kalir. first_token_ms: ogrencinin ilk kelimeyi
+    # gordugu ana kadar gecen sure. Akissiz /chat'te ve modele gitmeyen sabit cevaplarda NULL'dir (0 degil).
     EXTRA_COLUMNS = {
         **SqliteStore.EXTRA_COLUMNS,
         "answer": "TEXT NOT NULL DEFAULT ''",
         "conversation": "TEXT NOT NULL DEFAULT ''",
+        "first_token_ms": "INTEGER",
     }
     BUSY_SECONDS = 2.0  # ogrencinin cevabi kayit icin uzun beklemesin
 
@@ -68,6 +71,7 @@ class QuestionLog(SqliteStore):
         program: str = "",
         language: str = "tr",
         duration_ms: int = 0,
+        first_token_ms: int | None = None,
         sources: Sequence[str] = (),
     ) -> int:
         self._purge_daily()
@@ -80,12 +84,13 @@ class QuestionLog(SqliteStore):
             mask(program)[:100],
             language,
             int(duration_ms),
+            first_token_ms,
             json.dumps(list(dict.fromkeys(url for url in sources if url)), ensure_ascii=False),
         )
         with self._lock, self._connect() as conn:
             cursor = conn.execute(
-                "INSERT INTO questions (created_at, query, status, answer, conversation, program, language, duration_ms, sources)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO questions (created_at, query, status, answer, conversation, program, language, duration_ms,"
+                " first_token_ms, sources) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 row,
             )
             return int(cursor.lastrowid)
@@ -96,6 +101,8 @@ class QuestionLog(SqliteStore):
         Oran = yanit / (yanit + kaynak_yok + bolum_gerekli); ROADMAP'teki G1b ile ayni payda. Sohbet
         (selamlama) soru degildir; kota, kesinti ve hata ise botun bilgisini degil hizmeti olcer.
         Oran cevabin dogrulugunu gostermez.
+
+        first_token_p90_ms: ilk kelime 10 sorudan 9'unda en gec bu surede geldi (ROADMAP G6); olcum yoksa None.
         """
         self.purge()
         with self._connect() as conn:
@@ -105,6 +112,14 @@ class QuestionLog(SqliteStore):
                     (self._timestamp(days),),
                 ).fetchall()
             )
+            waits = [
+                row[0]
+                for row in conn.execute(
+                    "SELECT first_token_ms FROM questions WHERE created_at >= ? AND first_token_ms IS NOT NULL"
+                    " ORDER BY first_token_ms",
+                    (self._timestamp(days),),
+                )
+            ]
         answered = counts.get("yanit", 0)
         unanswered = sum(counts.get(status, 0) for status in UNANSWERED)
         rated = answered + unanswered
@@ -114,6 +129,7 @@ class QuestionLog(SqliteStore):
             "answered": answered,
             "unanswered": unanswered,
             "answer_rate": answered / rated if rated else None,
+            "first_token_p90_ms": waits[math.ceil(len(waits) * 0.9) - 1] if waits else None,
         }
 
     def recent(

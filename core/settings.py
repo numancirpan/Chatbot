@@ -74,6 +74,8 @@ load_env_file(ENV_FILE)
 # --- LLM ---
 # ollama (varsayilan, yerel) | openai (OpenAI uyumlu servis) | stub (sahte, testler icin)
 LLM_PROVIDER = _text("LLM_PROVIDER", "ollama").lower()
+# Yalnizca LLM_PROVIDER=stub icin: sahte model cevabi bu kadar saniye bekletir (CI'daki yuk olcumu)
+STUB_SECONDS = _number("CHATBOT_STUB_SECONDS", 0)
 # Yalnizca LLM_PROVIDER=openai icin: servisin adresi (or. https://.../v1) ve anahtari
 LLM_API_BASE_URL = _text("LLM_API_BASE_URL", "")
 LLM_API_KEY = _text("LLM_API_KEY", "")

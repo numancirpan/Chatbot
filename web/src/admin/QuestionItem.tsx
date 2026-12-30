@@ -2,6 +2,7 @@ import { AnswerText } from "@/admin/AnswerText";
 import type { QuestionItem as Item } from "@/admin/api";
 import { Conversation } from "@/admin/Conversation";
 import { UNANSWERED } from "@/admin/question-filters";
+import { formatSeconds } from "@/admin/seconds";
 import { SourceLinks } from "@/admin/SourceLinks";
 import { STATUS_LABELS } from "@/admin/status-labels";
 import { site } from "@/config/site";
@@ -13,7 +14,7 @@ export function QuestionItem({ item, onExpired }: { item: Item; onExpired: () =>
   const { t, pick, language } = useI18n();
   const program = site.programs.find(({ value }) => value === item.program);
   const unanswered = UNANSWERED.includes(item.status);
-  const seconds = (item.duration_ms / 1000).toLocaleString(language, { maximumFractionDigits: 1 });
+  const total = formatSeconds(item.duration_ms, language);
   return (
     <>
       <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
@@ -23,7 +24,11 @@ export function QuestionItem({ item, onExpired }: { item: Item; onExpired: () =>
         </time>
         <span>{program ? pick(program.label) : item.program}</span>
         <span className="uppercase">{item.language}</span>
-        <span>{t("admin.seconds", { n: seconds })}</span>
+        <span>
+          {item.first_token_ms == null
+            ? t("admin.seconds", { n: total })
+            : t("admin.firstWordAndTotal", { first: formatSeconds(item.first_token_ms, language), n: total })}
+        </span>
       </p>
       <p className="font-semibold break-words whitespace-pre-wrap">{item.query}</p>
       <AnswerText item={item} />

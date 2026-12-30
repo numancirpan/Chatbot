@@ -31,7 +31,7 @@ class Clock:
 def test_kayitta_ip_oturum_ve_tarayici_alani_yok(tmp_path):
     log = QuestionLog(tmp_path / "kayit.db")
     columns = {row[1] for row in sqlite3.connect(log.path).execute("PRAGMA table_info(questions)")}
-    assert columns == {"id", "created_at", "query", "status", "program", "language", "duration_ms", "sources", "review", "admin_note", "reason", "answer", "conversation"}
+    assert columns == {"id", "created_at", "query", "status", "program", "language", "duration_ms", "sources", "review", "admin_note", "reason", "answer", "conversation", "first_token_ms"}
 
 
 def test_yazmadan_once_maskeler_ve_uzun_soruyu_keser(tmp_path):
