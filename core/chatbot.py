@@ -44,6 +44,7 @@ from core.intents import (  # noqa: F401
     OTHER_UNIT_HINTS,
     PROGRAM_SCOPE_HINTS,
     PROGRAM_SCOPE_LABELS,
+    SCOPE_FACULTIES,
     TOPIC_HINTS,
     TOPIC_LABELS,
     asks_butunleme_grade_effect,
@@ -414,6 +415,10 @@ class RAGChatbot:
         named = infer_query_scope(query)
         # "Staj yaptigim isletme" is yeridir; Isletme bolumu ancak acikca yazildiysa sayilir.
         if named == "isletme" and not re.search(r"isletme (?:bolum|fakulte)", normalize_text(query)):
+            named = ""
+        # "İşletme Fakültesinde sınav kuralları" fakultedir: o fakultenin baska bolumunu secen kendi bolumunde kalir.
+        same_faculty = SCOPE_FACULTIES.get(named) == SCOPE_FACULTIES.get(self.program_scope)
+        if named and same_faculty and re.search(rf"\b{named} fakulte", normalize_text(query)):
             named = ""
         named = named or infer_course_code_scope(query)
         return self.program_scope if named in {"", self.program_scope} else ""

@@ -18,8 +18,9 @@ erisilemedigi icin kendi bilgisayarinda calistirilir. Proje klasorunde, sanal or
 - Alinamayan ya da metni okunamayan dosyalar adi ve adresiyle ekrana ve
   data/reports/bolum_<bolum>.md dosyasina yazilir; elle indirilip bakilabilir.
 - Kaynaklarin yarisindan azi alinirsa hicbir dosya degismeden durur (ag ya da site sorunu).
-- Listedeki "genel" girisi bolum degildir: universitenin butun ogrencileri icin gecerli sayfalar (burs, yurt,
-  kutuphane). Belgeleri birim adiyla ("universite") ve butun duzeyler icin etiketlenir.
+- Listedeki "genel" girisi bolum degildir: birden cok bolumun ortak belgeleri. "universite" butun ogrenciler icindir
+  (burs, yurt, kutuphane) ve butun duzeyler icin etiketlenir; "isletme_fakultesi" gibi bir fakulte yalniz kendi
+  bolumlerinin ogrencisine gorunur. Ortak kural boylece bir kez alinir, bolumlere tek tek kopyalanmaz.
 - Yalniz duzce.edu.tr altindaki acik adresler cekilir, robots.txt'ye uyulur (pipeline/veri_guvenlik.py).
 - --ham: tablo, Excel ve sema gibi zor dosyalarin okuyucusu gercek dosyayla denenebilsin diye PDF, Word ve
   Excel dosyalarinin asli data/ham/<bolum>/ altinda ayri bir dala konur. O dal main'e birlesmez; bilgi
@@ -56,6 +57,7 @@ MIN_FETCHED_RATIO = 0.5
 MAX_RAW_BYTES = 15_000_000
 CATEGORY, GENERAL_CATEGORY = "fakulte_bolum", "merkezi_mevzuat"
 ALL_LEVELS = ["on_lisans", "lisans", "lisansustu"]
+UNIVERSITY = "universite"
 
 NOT_CHUNKED = 3  # cikis kodu: belgeler alindi ve kaydedildi, parcalar yenilenemedi
 
@@ -67,7 +69,8 @@ def load_departments() -> Dict[str, Dict]:
 
 
 def load_general() -> Dict[str, Dict]:
-    """Universite geneli kaynaklar: birim -> kaynaklar. Bolum listesinden ayri durur, bot bunlari bolum sanmaz."""
+    """Universitenin ve fakultelerin ortak kaynaklari: birim -> kaynaklar. Bolum listesinden ayri durur, bot bunlari
+    bolum sanmaz."""
     return json.loads(SOURCES.read_text(encoding="utf-8")).get("genel", {})
 
 
@@ -86,6 +89,12 @@ def fetch(sources: List[Dict], crawler, category: str = CATEGORY) -> Tuple[List[
     crawler.full_tables = True
     records, problems = [], []
     for source in sources:
+        if source.get("bekliyor"):  # metni guvenle okunamiyor; asli --ham ile alinana kadar veriye girmez
+            problems.append((source, f"bekliyor: {source['bekliyor']}"))
+            continue
+        if source.get("elle"):  # metni gozle okunup veriye kondu; okuyucu ayni dosyayi yanlis okur, ustune yazmasin
+            problems.append((source, f"yeniden çekilmedi, elle okundu: {source['elle']}"))
+            continue
         url = source["adres"]
         crawler.side_names = tuple(source.get("yan_yana", ()))
         try:
@@ -113,11 +122,16 @@ def merge_records(existing: List[Dict], fetched: List[Dict]) -> List[Dict]:
 
 
 def add_labels(sources: List[Dict], unit: str, path: Path = LABELS, general: bool = False, reason: str = "") -> int:
-    """Etiketi olmayan kaynaklari dosyanin sonuna, var olan satir bicimiyle ekler. Donus: eklenen sayisi."""
+    """Etiketi olmayan kaynaklari dosyanin sonuna, var olan satir bicimiyle ekler. Donus: eklenen sayisi.
+
+    general: "genel" listesinden gelen birim; universite butun duzeyler, fakulte yalniz lisans icindir."""
     data = read_labels_file(str(path))
     known = {document_key(url) for item in data["belgeler"] for url in [item["adres"], *item.get("kopyalar", [])]}
-    levels = ALL_LEVELS if general else ["lisans"]
-    reason = reason or f"{'üniversitenin' if general else 'bölümün'} kendi sitesi (data/bolum_kaynaklari.json)"
+    if unit not in data["birimler"]:
+        raise ValueError(f"{unit}: {path.name} birimleri arasinda yok; once birim eklenir")
+    owner = "bölümün" if not general else "üniversitenin" if unit == UNIVERSITY else "fakültenin"
+    levels = ALL_LEVELS if general and unit == UNIVERSITY else ["lisans"]
+    reason = reason or f"{owner} kendi sitesi (data/bolum_kaynaklari.json)"
     lines = []
     for source in sources:
         if document_key(source["adres"]) in known:
@@ -231,6 +245,8 @@ def save_raw(sources: List[Dict], crawler, folder: Path) -> Tuple[List[Dict], Li
     """Listedeki belgelerin (sayfalar haric) aslini kaydeder; liste.json hangi dosyanin hangi kaynak oldugunu yazar."""
     folder.mkdir(parents=True, exist_ok=True)
     saved, problems = [], []
+    # Okunmayi bekleyen belge varsa yalniz onlar indirilir: gerisinin metni zaten veride.
+    sources = [source for source in sources if source.get("bekliyor")] or sources
     for source in sources:
         url = source["adres"]
         if not crawler.is_document_url(url):
@@ -300,7 +316,7 @@ def main(argv: List[str] | None = None) -> int:
     crawler, taken, skipped = make_crawler(), {}, []
     for unit in units:
         records = fetch_department(unit, departments[unit]["kaynaklar"], crawler,
-                                   GENERAL_CATEGORY if unit in general else CATEGORY)
+                                   GENERAL_CATEGORY if unit == UNIVERSITY else CATEGORY)
         if records is None:
             skipped.append(unit)
         else:
@@ -356,7 +372,8 @@ def fetch_department(unit: str, sources: List[Dict], crawler, category: str = CA
         print("Okunamayan ya da az metin veren kaynaklar (elle indirip bakabilirsin):")
         for source, reason in problems:
             print(f"  - {source['baslik']}\n    {source['adres']}\n    neden: {reason[:200]}")
-    if not records or len(records) < len(sources) * MIN_FETCHED_RATIO:
+    readable = sum(1 for source in sources if not (source.get("bekliyor") or source.get("elle")))
+    if not records or len(records) < readable * MIN_FETCHED_RATIO:
         print("Kaynaklarin yarisindan azi alindi, bu bolumun verisi degismeyecek.")
         return None
     return records, problems

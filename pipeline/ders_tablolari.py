@@ -16,9 +16,13 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from core.text import normalize_text
+
 MAX_LINE = 900  # parca siniri 1200; baslik her satirda yinelenir
 _HUGE = 300  # PyMuPDF butun sayfayi tek birlesik hucre sayabiliyor; o hucrenin metni zaten obur hucrelerde
-_SEMESTER = re.compile(r"\d\s*\.\s*YARIYIL", re.I)
+_SEMESTER = re.compile(r"(?:\d|\b[IVX]+)\s*\.\s*YARIYIL", re.I)  # "1. YARIYIL" ya da "I. Yarıyıl"
+# Baska bolumlerin sutun adlari; yalniz AKTS sutunu olan tabloda cevrilir (sinav programinda da "Ders Kodu" var).
+_SAME_NAMES = {"dersin kodu": "Kodu", "ders kodu": "Kodu", "dersin adi": "Ders Adı"}
 _NO_CHANGE = re.compile(r"(değişiklik (yok|yapılmamıştır)|eski müfredat dile aynı)\.?", re.I)
 _NOTE = "Açıklama"
 
@@ -32,9 +36,21 @@ def _is_names(row: Row) -> bool:
         re.search(r"\d", cell) for cell in cells)
 
 
+def _usual_names(row: Row) -> Row:
+    """"Dersin Kodu | DERSİN ADI | ... | AKTS" -> "Kodu | Ders Adı | ... | AKTS"."""
+    keys = [_SAME_NAMES.get(normalize_text(cell).strip()) for cell in row]
+    if "AKTS" not in row or not {"Kodu", "Ders Adı"} <= set(keys):
+        return row
+    return [key or cell for key, cell in zip(keys, row)]
+
+
 def _blocks(names: Row, labels: List[Tuple[int, str]]) -> List[Dict]:
     """Yan yana listeler: [{"columns": {sutun: ad}, "label": ust baslik}]."""
-    starts = [col for col, name in enumerate(names) if name == "Kodu"]
+    # "Ders Adı | Kodu | ..." (Resim, Heykel, Müzik kataloglari): ad koddan once geliyorsa liste addan baslar.
+    kinds = [(col, "ad" if name in {"Ders Adı", "Dersin Adı"} else "kod") for col, name in enumerate(names)
+             if name in {"Kodu", "Ders Adı", "Dersin Adı"}]
+    first = kinds[0][1]
+    starts = [col for col, kind in kinds if kind == first]
     columns = {col: name for col, name in enumerate(names) if name}
     if labels and labels[0][0] < starts[0] and len(labels) == len(starts) + 1:
         # Soldaki listenin sutun adlari bos birakilmis: sagdakinin duzeni gecerlidir.
@@ -76,7 +92,7 @@ def read_course_table(rows: Sequence[Sequence[Optional[str]]], previous: Optiona
     if not grid:
         return None
     width = max(len(row) for row in grid)
-    grid = [row + [""] * (width - len(row)) for row in grid]
+    grid = [_usual_names(row + [""] * (width - len(row))) for row in grid]
     blocks: List[Dict] = []
     if not any(_is_names(row) for row in grid):
         if not previous or not re.search(r"\d", grid[0][0]):
