@@ -49,6 +49,13 @@ def test_eklenen_ve_kalkan_blok_ayri_yazilir():
     assert judge(ESKI + "\n\nSunumlar çevrim içi yapılacaktır.", ESKI)[1] == [("Sunumlar çevrim içi yapılacaktır.", "")]
 
 
+def test_blogun_ucuna_eklenen_ya_da_silinen_yazi_eskisiyle_yan_yana_gelir():
+    short = "Raporun ciltli hali bölüm sekreterliğine teslim edilir."
+    longer = short + " Geç gelen rapor alınmaz."
+    assert judge(short, longer)[1] == [(short, longer)] and judge(longer, short)[1] == [(longer, short)]
+    assert "**Geç gelen rapor alınmaz.**" in kaynak_bildir.side_by_side(short, longer)[1]
+
+
 def test_okuyucunun_tekrari_fark_sayilmaz():
     """Tablo satiri ve icindeki paragraflar iki kez okunabilir; kayitta hangisi varsa o kalir."""
     row = "Akademik başarı düzeyi %50 (toplam 100 puan üzerinden)"

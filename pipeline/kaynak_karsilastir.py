@@ -126,15 +126,30 @@ def text_changes(old: str, new: str) -> List[Change]:
     """Anlamli farklar. Yalniz yeri, satiri ya da bosluklari degisen metin fark sayilmaz."""
     before, after = _blocks(old), _blocks(new)
     old_all, new_all = (f" {' '.join(normalize_text(block) for block in blocks)} " for blocks in (before, after))
-    removed = [block for block in before if f" {normalize_text(block)} " not in new_all]
-    added = [block for block in after if f" {normalize_text(block)} " not in old_all]
+    old_set, new_set = ({normalize_text(block) for block in blocks} for blocks in (before, after))
+    # Birebir karsiligi olmayan bloklar; bunlardan yazisi oteki metinde hic gecmeyenler gercek farktir.
+    old_open = [block for block in before if normalize_text(block) not in new_set]
+    new_open = [block for block in after if normalize_text(block) not in old_set]
     changes: List[Change] = []
-    for block in removed:
-        words = normalize_text(block).split()
-        ratios = [difflib.SequenceMatcher(None, words, normalize_text(other).split(), autojunk=False).ratio() for other in added]
-        best = max(range(len(added)), key=ratios.__getitem__, default=None)
-        changes.append((block, added.pop(best)) if best is not None and ratios[best] >= PAIR_RATIO else (block, ""))
-    return changes + [("", block) for block in added]
+    for block in [block for block in old_open if f" {normalize_text(block)} " not in new_all]:
+        match = _closest(block, new_open)
+        changes.append((block, match))
+        old_open.remove(block)
+        if match:
+            new_open.remove(match)
+    for block in [block for block in new_open if f" {normalize_text(block)} " not in old_all]:
+        match = _closest(block, old_open)  # basina ya da sonuna yazi eklenmis blok
+        changes.append((match, block))
+        if match:
+            old_open.remove(match)
+    return changes
+
+
+def _closest(block: str, others: List[str]) -> str:
+    words = normalize_text(block).split()
+    ratios = [difflib.SequenceMatcher(None, words, normalize_text(other).split(), autojunk=False).ratio() for other in others]
+    best = max(ratios, default=0.0)
+    return others[ratios.index(best)] if best >= PAIR_RATIO else ""
 
 
 def without_repeats(old: str, new: str) -> str:
