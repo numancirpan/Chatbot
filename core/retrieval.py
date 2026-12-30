@@ -1,11 +1,14 @@
 """Arama bilesenleri: e5 embedding fonksiyonu, BM25 arama ve ChromaDB/model sabitleri."""
 
+import math
 import os
 import re
+from collections import Counter
 from typing import Dict, List, Optional, Set
 
 from rank_bm25 import BM25Okapi
 
+from core.etiketler import document_labels
 from core.text import tokenize
 
 
@@ -102,10 +105,30 @@ def query_search_tokens(text: str) -> List[str]:
     return [word if word.isdigit() else word[:BM25_PREFIX] for word in kept]
 
 
+def use_shared_statistics(bm25: BM25Okapi, shared: List[int]) -> None:
+    """Kelime agirligi (IDF) ve ortalama uzunluk, bolum secmeyen ogrencinin de gordugu ortak belgelerden hesaplanir.
+
+    Bir bolumun belgeleri baskasinin aramasina girmiyor ama kelimeleri sayiliyordu: uc fakulte eklenince "staj",
+    "ders" gibi kelimelerin agirligi dusuyor, Bilgisayar ogrencisinin gordugu sira degisiyordu (30 Ara, K1 yalniz
+    BM25: 86,2 -> 84,0; bu hesapla 87,2). Yeni bolum eklemek artik obur bolumlerin aramasini degistirmez.
+    Ortak belgelerde hic gecmeyen kelime (bolume ozgu ad, ders kodu) butun belgelerdeki agirligini korur.
+    """
+    counts = Counter(word for i in shared for word in bm25.doc_freqs[i])
+    size = len(shared)
+    idf = {word: math.log(size - n + 0.5) - math.log(n + 0.5) for word, n in counts.items()}
+    floor = bm25.epsilon * sum(idf.values()) / len(idf)  # rank_bm25: belgelerin yarisindan cogunda gecen kelime
+    bm25.idf.update({word: value if value >= 0 else floor for word, value in idf.items()})
+    bm25.avgdl = sum(bm25.doc_len[i] for i in shared) / size
+
+
 class BM25Search:
     def __init__(self, chunks: List[Dict]):
         self.chunks = chunks
         self.bm25 = BM25Okapi([search_tokens(index_text(chunk)) for chunk in chunks])
+        labels = document_labels()
+        shared = [i for i, chunk in enumerate(chunks) if not (chunk.get("etiket") and labels.only_when_chosen(chunk["etiket"]))]
+        if 0 < len(shared) < len(chunks):
+            use_shared_statistics(self.bm25, shared)
 
     def search(self, query: str, k: int = 5, allowed_indexes: Optional[Set[int]] = None) -> List[Dict]:
         query_tokens = query_search_tokens(query)
