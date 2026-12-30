@@ -79,7 +79,7 @@
       "fakulte": "muhendislik",
       "site": "endustri.mf.duzce.edu.tr",
       "ders_kodlari": ["ENM"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://endustri.mf.duzce.edu.tr/sayfa/8a64/sletmede-mesleki-egitim-hakkinda", "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://endustri.mf.duzce.edu.tr/sayfa/e7fb/bitirme-projesi-hakkinda", "baslik": "Endüstri Mühendisliği - Bitirme Projesi", "konu": "mezuniyet"},
@@ -142,7 +142,7 @@
       "site": "eem.mf.duzce.edu.tr",
       "ders_kodlari": ["EEM"],
       "soruda": ["elektrik elektronik"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://eem.mf.duzce.edu.tr/sayfa/8FB5/staj-bilgi-sayfasi", "baslik": "Elektrik-Elektronik Mühendisliği - Staj", "konu": "staj"},
         {"adres": "https://eem.mf.duzce.edu.tr/sayfa/d048/mezuniyet-slemleri", "baslik": "Elektrik-Elektronik Mühendisliği - Mezuniyet İşlemleri", "konu": "mezuniyet"},
@@ -188,7 +188,7 @@
       "site": "mekatronik.mf.duzce.edu.tr",
       "ders_kodlari": ["MEM"],
       "soruda": ["mekatronik"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/9afd/sletmede-mesleki-egitim", "baslik": "Mekatronik Mühendisliği - İşletmede Mesleki Eğitim (Staj)", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/9833/ders-kayitlari-hakkinda-bilgiler-ve-ders-ekleme-silme-slemleri", "baslik": "Mekatronik Mühendisliği - Ders Kayıtları ve Ders Ekleme-Silme", "konu": "ders_kaydi"},
@@ -269,7 +269,7 @@
       "site": "biyomedikal.mf.duzce.edu.tr",
       "ders_kodlari": ["BMM"],
       "soruda": ["biyomedikal"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://biyomedikal.mf.duzce.edu.tr/sayfa/ec11/staj-sureci-hakkinda-bilgilendirme", "baslik": "Biyomedikal Mühendisliği - Staj Süreci", "konu": "staj"},
         {"adres": "https://biyomedikal.mf.duzce.edu.tr/sayfa/98a4/sikca-sorulan-sorular", "baslik": "Biyomedikal Mühendisliği - Staj Sıkça Sorulan Sorular", "konu": "staj"},
@@ -315,7 +315,7 @@
       "fakulte": "muhendislik",
       "site": "cevre.mf.duzce.edu.tr",
       "ders_kodlari": ["CEV"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj", "baslik": "Çevre Mühendisliği - Staj", "konu": "staj"},
         {"adres": "https://cevre.mf.duzce.edu.tr/sayfa/81fb/s-yeri-egitimi", "baslik": "Çevre Mühendisliği - İş Yeri Eğitimi", "konu": "isletmede_mesleki_egitim"},

@@ -92,6 +92,17 @@ def test_hazirliktaki_bolum_yalniz_secilince_ya_da_anilinca_gelir(monkeypatch):
     assert hidden_for_scope(chunk, "orman_muhendisligi", "staj kaç gün") is False
 
 
+def test_acilan_bolumun_belgesi_de_bolum_secilmeden_genel_soruya_gelmez():
+    """30 Ara: bes bolum acilinca bolum secmeyen ogrencinin aramasi %90,4'ten %81,9'a dusuyordu."""
+    chunk = _chunk("makine_muhendisligi")
+    assert hidden_for_scope(chunk, "", "staj kaç gün") is True
+    for query in ("Makine Mühendisliği stajı kaç gün", "MM301 dersinin ön koşulu var mı?", "MM301 ile BM309 aynı gün mü?"):
+        assert hidden_for_scope(chunk, "", query) is False, query
+    assert hidden_for_scope(chunk, "makine_muhendisligi", "staj kaç gün") is False
+    assert hidden_for_scope(_chunk(BM), "", "staj kaç gün") is False
+    assert hidden_for_scope(_chunk("muhendislik_fakultesi"), "", "staj kaç gün") is False
+
+
 def test_etiketsiz_belge_saklanmaz_yalniz_geri_kalir(engine):
     """Yeni taranan belge etiketlenene kadar kaybolmaz: basligi baska fakulteyi adlandirsa bile aranir."""
     index = next(i for i, c in enumerate(engine.chunks) if "Orman Fakültesi Staj Uygulama" in c["source_title"])
