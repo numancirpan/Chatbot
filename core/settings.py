@@ -103,6 +103,9 @@ WHOLE_DOCUMENT_COUNT = max(1, _number("CHATBOT_WHOLE_DOCUMENT_COUNT", 6))
 WHOLE_DOCUMENT_CHARS = _number("CHATBOT_WHOLE_DOCUMENT_CHARS", 12000)
 WHOLE_TOTAL_CHARS = _number("CHATBOT_WHOLE_TOTAL_CHARS", 60000)
 LLM_TIMEOUT_SECONDS = _number("CHATBOT_LLM_TIMEOUT", 300)
+# Yalnizca LLM_PROVIDER=openai, akan cevap: servisten bu kadar saniye hic veri gelmezse istek birakilip yeniden
+# denenir. Olagan ilk parca 1-6 sn'de gelir; canli olcumde (30 Ara) sessiz kalan bir istek ogrenciyi 66 sn bekletti.
+LLM_STREAM_SILENCE_SECONDS = _number("CHATBOT_LLM_STREAM_SILENCE", 15)
 # Yalnizca LLM_PROVIDER=openai: kota (429) hatasinda kac kez yeniden denenecegi.
 LLM_MAX_RETRIES = _number("CHATBOT_LLM_MAX_RETRIES", 2)
 # Gecici sunucu hatasinda (5xx, baglanti) kac kez yeniden denenecegi ve ilk bekleme (saniye; her denemede ikiye
