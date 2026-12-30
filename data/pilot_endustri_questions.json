@@ -1,0 +1,285 @@
+{
+  "description": "Endustri Muhendisligi pilot testi: bolum seciliyken sorulur. Gecme siniri 25 soruda 20 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "endustri_muhendisligi",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "cases": [
+    {
+      "id": "en01",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitim başvurusunu ders başlamadan ne kadar önce yapmam lazım?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8a64",
+      "beklenen": "Derslerin başlama tarihinden en az 1 ay önce, Staj Bilgi Sistemi üzerinden.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en02",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "2026-2027 bahar dönemi işletmede mesleki eğitim başvurusunun son günü ne zaman?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/duyuru/4e80",
+      "beklenen": "20.12.2026; Staj Bilgi Sistemi üzerinden.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en03",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitim yaparken alttan ders alabilir miyim?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8a64",
+      "beklenen": "Devam zorunluluğu olmayan alt sınıf dersleri, toplam 10 AKTS'yi geçmemek şartıyla; aynı dönem seçmeli ders bloğundan ders alınamaz.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en04",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "ENM490 dersinin notu nasıl hesaplanıyor?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8a64",
+      "beklenen": "%25 iş yeri yetkilisi, %25 akademik danışman, %50 komisyon mülakatı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en05",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşyeri değerlendirme formunu bölüme nasıl ulaştıracağız?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8a64",
+      "beklenen": "Kapalı zarfta, iadeli taahhütlü posta ile ya da öğrenci eliyle bölüm sekreterliğine.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en06",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitim dosyasını ne sıklıkla dolduruyoruz, ne zaman teslim ediyoruz?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8a64",
+      "beklenen": "Haftalık doldurulur; dönem sonu sınavlarının ilk haftasında teslim edilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en07",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitim raporumu bu dönem en geç ne zaman göndermeliyim?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/duyuru/92dd",
+      "beklenen": "İmzalı PDF rapor ve Turnitin raporu 04.01.2027 saat 17.00'ye kadar komisyonun e-posta adresine ve danışmanın açtığı sekmeye; danışman imzalı asıl rapor 11.01.2027 mesai bitimine kadar.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en08",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Bölümün işletmelerdeki bahar kontenjanlarına kimler başvuramıyor?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/duyuru/6a12",
+      "beklenen": "15 AKTS'den fazla alttan dersi olan ve bu derslere devam zorunluluğu bulunan öğrenciler.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en09",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Yaz okulunda en fazla kaç AKTS alabilirim?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8ab6",
+      "beklenen": "24 AKTS.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en10",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Ortalamam 2.10, yaz okulunda üst dönemden ders alabilir miyim?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8ab6",
+      "beklenen": "Hayır; 2,25'in altındaysa yalnız bulunduğu dönem ve öncesinin dersleri.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en11",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Yazın başka bir üniversiteden ders almak istiyorum, önce ne yapmalıyım?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8ab6",
+      "beklenen": "Bölüm Başkanlığından eşdeğerlik onayı: Form 18 iki nüsha, bölüm sekreterliğine. Onaysız alınan ders başarılsa da sayılmaz.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en12",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Bir dersin eşdeğer sayılması için ne kadar uyuşması gerekiyor?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/8ab6",
+      "beklenen": "AKTS değeri ve ders içeriği %80 uyumlu olmalı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en13",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Kaç AKTS ile mezun oluyorum?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/caf9",
+      "beklenen": "En az 240 AKTS; Kariyer Planlama dersini alanlar 242 AKTS.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en14",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olunca okul bana haber veriyor mu?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/caf9",
+      "beklenen": "Hayır, ayrıca bildirim yapılmaz; OBS'den anlaşılır (mezun edilen sisteme giremez).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en15",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "İş yerim ıslak imzalı geçici mezuniyet belgesi istiyor, nasıl alırım?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/caf9",
+      "beklenen": "Danışman ve bölüm başkanından randevu, bölüm sekreterliğinden ilişik kesme formu, birimlere imzalatma, sonra belge.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en16",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Çift anadal için ortalamam en az kaç olmalı?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/93e3",
+      "beklenen": "Yönerge: 2,72 (esas alınan). Bölüm sayfasındaki 3,00 da söylenebilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en17",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Çift anadal ve yandalda hangi bölümleri seçebiliyorum?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/93e3",
+      "beklenen": "Çift anadal: Bilgisayar ve Makine Mühendisliği. Yandal: Bilgisayar, Biyomedikal, Elektrik-Elektronik, Makine, Mekatronik, Ağaç İşleri Endüstri ve Orman Endüstri Mühendisliği, İşletme, Yönetim Bilişim Sistemleri.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en18",
+      "category": "degisim",
+      "behavior": "answer",
+      "turns": [
+        "Erasmus'ta dönemde kaç AKTS almam gerekiyor?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/7ccf",
+      "beklenen": "30 AKTS zorunlu.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en19",
+      "category": "degisim",
+      "behavior": "answer",
+      "turns": [
+        "Erasmus'ta alacağım dersin AKTS'si bizdekinden farklı olabilir mi?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/sayfa/7ccf",
+      "beklenen": "En fazla 2 AKTS fark olabilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en20",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme projesi raporunu bu dönem ne zaman ve nereye göndereceğim?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/duyuru/b8e5",
+      "beklenen": "Word ve PDF olarak 03.01.2027 saat 17.00'ye kadar komisyonun e-posta adresine, danışmana ve danışmanın açacağı sekmeye.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en21",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme projesinin basılı halini de verecek miyim?"
+      ],
+      "source_url": "https://endustri.mf.duzce.edu.tr/duyuru/b8e5",
+      "beklenen": "Evet; spiral ciltli final raporu ve basılı ara rapor 04.01.2027 saat 16.00'ya kadar danışmana ya da bölüm sekreterine.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en22",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "2025 girişliyim, birinci sınıf güz döneminde toplam kaç AKTS ders var?"
+      ],
+      "source_url": "file/d26eb0c7",
+      "beklenen": "30 AKTS (2024-2025 ve sonrası girişlilerin planı, 1. yarıyıl).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en23",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme projesinde danışmanı nasıl seçiyoruz?"
+      ],
+      "source_url": "file/ff4cdaca",
+      "beklenen": "Proje konusu öğretim elemanıyla önceden görüşülür, Bitirme Projesi Danışman Tercih Formu doldurulup ilan edilen tarihlerde Bitirme Projesi Komisyonuna iletilir; atamayı tercihleri dikkate alarak komisyon yapar. TÜBİTAK gibi projesi süren öğrenci istediği danışmanla çalışabilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en24",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Güz dönemi ilk final sınavı hangi gün?"
+      ],
+      "source_url": "file/c43a74ac",
+      "beklenen": "4 Ocak 2027 Pazartesi (ilk sınavlar 10.30'da).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "en25",
+      "category": "yabanci_dil",
+      "behavior": "answer",
+      "turns": [
+        "İngilizce I-II muafiyet sınavına nasıl başvuruyorum?"
+      ],
+      "source_url": "file/bb5826f8",
+      "beklenen": "Bölümün Formlar sayfasındaki başvuru dilekçesi doldurulup çıktısı imzalanır; bölüm sekreterliğine elden götürülür, il dışındaysa e-postayla gönderilir. Uygun bulunursa öğrencinin adı sitedeki listeye eklenir.",
+      "durum": "metinle karsilastirildi"
+    }
+  ]
+}

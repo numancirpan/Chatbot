@@ -1,0 +1,285 @@
+{
+  "description": "Elektrik-Elektronik Muhendisligi pilot testi: bolum seciliyken sorulur. Gecme siniri 25 soruda 20 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "elektrik_elektronik_muhendisligi",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "cases": [
+    {
+      "id": "ee01",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Toplam kaç gün staj yapmam gerekiyor?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Staj I ve Staj II'nin her biri 25 iş günü (toplam 50), ikisi de başarılmalı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee02",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj dersini hangi dönem seçeceğim?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Staj dersi yalnız güzde açılır; yazın yapılan stajın dersi izleyen güz döneminde alınır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee03",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj başvurumu en geç ne zaman tamamlamalıyım?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Başlangıç tarihinden en geç 10 gün önce; fakülte yönergesindeki 6 gün de belirtilebilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee04",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "İki stajımı da aynı şirkette yapabilir miyim?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Evet; farklı birimlerde, mümkünse farklı iş yerlerinde yapılması önerilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee05",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Resmi tatilde staja gidersem sayılır mı?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Hayır, resmi tatilde staj yapılamaz, sayılmaz.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee06",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "İş yerim cumartesi de çalışıyor, o gün stajdan sayılır mı?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Evet, iş yeri cumartesi çalışıyorsa staj yapılabilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee07",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Dönem içinde staj yapabilir miyim?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Yalnız mezuniyetine staj dersi dahil en fazla 4 dersi kalanlar, staj komisyonunun onayıyla güz ve bahar döneminde; dönem arasında yapılmaz.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee08",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Yaz okulunda ders alırken staj yapabilir miyim?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Hayır; yalnız staj dersi/dersleri kalan öğrenci staj dersini yaz okulunda alıp o dönemde yapabilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee09",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj yapacağım yerde elektrik elektronik mühendisi olması şart mı?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Evet, alanda en az 1 mühendis çalışmalı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee10",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajımı yaptım ama dersi seçmemiştim, notum girilir mi?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Hayır, ders kayıt döneminde alınmış olmalı; alınmazsa not girilemez.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee11",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Firma staj zorunluluk belgesi istiyor, hangisini vereceğim?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "E-imzalı belge herkes için geçerli; firma isterse kişiye özel belge imzalatılır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee12",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj notunu nasıl veriyorlar?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/8FB5",
+      "beklenen": "Bölüm staj komisyonu, defterin düzeni ve içeriği ile staj sonrası mülakata göre.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee13",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezuniyet için nereye başvuruyorum?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/d048",
+      "beklenen": "Mezuniyet dilekçesi transkriptle doldurulup danışmana e-postayla gönderilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee14",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olup olmadığımı nasıl anlarım?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/d048",
+      "beklenen": "OBS'ye giriş yapılamıyorsa mezun olmuştur; e-Devlet'ten belge alınabilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee15",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Sınava akıllı saatle girersem ne olur?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/15b1",
+      "beklenen": "Yasak, sınavdan önce toplanır; teslim etmeden girip yakalanana kopya işlemi yapılır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee16",
+      "category": "sinavlar",
+      "behavior": "correct_premise",
+      "turns": [
+        "Final sınavına raporluydum, mazeret sınavına nasıl girerim?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/15b1",
+      "beklenen": "Finalin ayrı mazeret sınavı yapılmaz; güncel yönetmeliğe göre mazeret 3 iş günü içinde bildirilip kabul edilirse bütünlemeye girilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee17",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Tek dersim ve stajım kaldı, tek çift sınavına girebilir miyim?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/duyuru/d88e",
+      "beklenen": "Staj dersi daha önce seçilmişse evet; iki dersi ve stajı kalan yararlanamaz.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee18",
+      "category": "muafiyet_intibak",
+      "behavior": "answer",
+      "turns": [
+        "Özel öğrenci olarak başka üniversiteye gitmek istiyorum, ne yapmalıyım?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/6b21",
+      "beklenen": "Özel öğrenci formu yönergeye göre doldurulur, gerekçe belgeleriyle bölüm başkanlığına verilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee19",
+      "category": "muafiyet_intibak",
+      "behavior": "answer",
+      "turns": [
+        "Teknoloji Fakültesi'nden aldığım dersi saydırma dilekçesi ne zaman işleme alınıyor?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/6b21",
+      "beklenen": "Her ayın ilk pazartesi günü; form komisyondaki bir öğretim üyesine kontrol ettirilip imzalatılır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee20",
+      "category": "yabanci_dil",
+      "behavior": "answer",
+      "turns": [
+        "Bölümde İngilizce hazırlık zorunlu mu?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/ceca",
+      "beklenen": "Hayır, isteyenlere kontenjan dahilinde bir yıl; öğretim süresine dahil değil.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee21",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Başka üniversiteden yaz okulu dersi almak için hangi ek formu dolduruyorum?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/c733",
+      "beklenen": "EK 4.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee22",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Bölüm sekreterliği nerede?"
+      ],
+      "source_url": "https://eem.mf.duzce.edu.tr/sayfa/1848",
+      "beklenen": "M2 Blok, oda 402.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee23",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj defterini nasıl ciltleteceğim?"
+      ],
+      "source_url": "GetFile/e19d6b8e",
+      "beklenen": "Spiral cilt; üst kapak şeffaf plastik. İlk stajda beyaz, ikinci stajda siyah spiral.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee24",
+      "category": "muafiyet_intibak",
+      "behavior": "answer",
+      "turns": [
+        "Özel öğrenci olarak en fazla kaç dönem okuyabilirim?"
+      ],
+      "source_url": "universite/06f2f463",
+      "beklenen": "En fazla iki dönem; süre ancak belirli şartlarla Yükseköğretim Kurulu kararıyla uzatılabilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ee25",
+      "category": "ogrenci_kabulu",
+      "behavior": "answer",
+      "turns": [
+        "Mühendislik tamamlama programına kimler başvurabiliyor?"
+      ],
+      "source_url": "file/84fafbf2",
+      "beklenen": "Bölümün belgesi yalnız ders planı ve Elektronik ve Haberleşme Öğretmenliği Programı mezunları için diyor; başvuru şartı verilmiyor. Bot bunu söyleyip şart uydurmamalı.",
+      "durum": "metinle karsilastirildi"
+    }
+  ]
+}

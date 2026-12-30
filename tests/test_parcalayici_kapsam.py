@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from pipeline.smart_chunker import clean_text, looks_like_navigation, process_entry, trim_to_relevant_start
+from pipeline.smart_chunker import clean_text, looks_like_navigation, process_entry, should_skip_chunk, trim_to_relevant_start
 
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE_BASE = ROOT / "data" / "knowledge_base.json"
@@ -71,3 +71,10 @@ def test_every_document_keeps_its_text():
         if kept / total < MIN_DOCUMENT_COVERAGE:
             short.append((round(kept / total, 2), entry.get("baslik") or entry["url"]))
     assert not short, f"metni kesilen belgeler: {sorted(short)[:10]}"
+
+
+def test_word_table_with_the_word_personel_is_not_menu_noise():
+    """Menude "Akademik Personel | Idari Personel" gurultudur; Word tablosunda ayni kelime ogrencinin isidir."""
+    text = "ONAY | Kayıt Görevlisi Personeli | Adı Soyadı\n" + "Öğrenci ders ücretini yatırdıktan sonra form onaylanır. " * 4
+    assert not should_skip_chunk(text, {"icerik_tipi": "docx"})
+    assert should_skip_chunk(text, {"icerik_tipi": "html"})
