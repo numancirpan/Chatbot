@@ -40,7 +40,8 @@ class _Label:
 
 @pytest.mark.parametrize("text, found", [("4 OCAK PAZARTESİ | Fizik", 1), ("5 OCAK SALI | Fizik", None), ("okunamadı", None)])
 def test_ilk_gunu_okunamayan_programa_guvenilmez(text, found):
-    chunks = [{"content": TAKVIM}, {"content": text, "etiket": _Label()}]
+    bahar = "\nBAHAR | Başlangıç: 7.06.2027 | Bitiş: 18.06.2027 | Açıklama: Dönem Sonu Sınavları"
+    chunks = [{"content": TAKVIM + bahar}, {"content": text, "etiket": _Label()}]
     assert exam_program_index("Finaller ne zaman?", "makine_muhendisligi", chunks, [0]) == found
     assert exam_program_index("Finaller ne zaman?", "cevre_muhendisligi", chunks, [0]) is None
 
