@@ -67,6 +67,8 @@ class Announcements:
         self.url, self.path, self._get = url, Path(path), get
         self._etag = ""
         self.data: Dict[str, Any] = {}
+        # Duyuru aramasi (core/duyuru_arama.py); her yenilemeden sonra cagrilir.
+        self.after_refresh: Callable[[], None] | None = None
         try:
             self.data = check(json.loads(self.path.read_text(encoding="utf-8")))
         except FileNotFoundError:
@@ -109,9 +111,18 @@ class Announcements:
         def loop() -> None:
             while True:
                 self.refresh()
+                self.notify()
                 threading.Event().wait(REFRESH_SECONDS)
 
         threading.Thread(target=loop, name="duyurular", daemon=True).start()
+
+    def notify(self) -> None:
+        if self.after_refresh is None:
+            return
+        try:
+            self.after_refresh()
+        except Exception as exc:  # yenileme dongusu durmasin
+            print(f"UYARI: duyurular aramaya eklenemedi: {type(exc).__name__}: {exc}")
 
     def for_program(self, program: str, now: datetime | None = None) -> Dict[str, Any]:
         """Secili bolumun ve fakultesinin duyurulari, en yeniden eskiye (guncellenen one gecer)."""

@@ -27,7 +27,7 @@ permissions:
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     env:
       DAL: duyuru-verisi
     steps:

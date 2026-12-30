@@ -8,7 +8,7 @@ from collections import OrderedDict
 from contextlib import asynccontextmanager, suppress
 from datetime import datetime
 from functools import wraps
-from threading import Lock, Thread
+from threading import Lock, RLock, Thread
 from typing import Any, AsyncIterator, Callable, Dict, List, Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
@@ -21,6 +21,7 @@ from core.admin import TOKEN_SECONDS, AdminAuth, TooManyAttempts
 from core.chatbot import RAGChatbot
 from core.csv_export import csv_lines
 from core.doc_urls import current_document_url
+from core.duyuru_arama import AnnouncementSearch
 from core.duyurular import Announcements
 from core.feedback import FeedbackStore
 from core.limits import Allowance, LimitExceeded, QuestionLimiter
@@ -71,7 +72,7 @@ app.add_middleware(
 MAX_SESSIONS = 200
 DEFAULT_SESSION_ID = "_default"
 
-_engine_lock = Lock()
+_engine_lock = RLock()  # get_engine icinden get_announcements da ister
 _engine: RAGChatbot | None = None
 _sessions: "OrderedDict[str, RAGChatbot]" = OrderedDict()
 _feedback_store: FeedbackStore | None = None
@@ -205,8 +206,21 @@ def get_engine() -> RAGChatbot:
     global _engine
     with _engine_lock:
         if _engine is None:
-            _engine = RAGChatbot()
+            engine = RAGChatbot()
+            if settings.ANNOUNCEMENTS_URL:
+                _attach_announcements(engine)
+            _engine = engine
         return _engine
+
+
+def _attach_announcements(engine: RAGChatbot) -> None:
+    """Sabah duyurularini aramaya baglar. Vektorler arka planda hesaplanir; o sirada arama yalniz belgelerle calisir."""
+    source = get_announcements()
+    store = engine._get_vector_store() if engine.vector_backend == "light" else None
+    search = AnnouncementSearch(source, getattr(store, "encoder", None))
+    engine.announcement_search = search  # oturumlar motorun kopyasidir, hepsi ayni nesneyi gorur
+    source.after_refresh = search.update
+    Thread(target=source.notify, name="duyuru-dizini", daemon=True).start()
 
 
 def get_feedback_store() -> FeedbackStore:
