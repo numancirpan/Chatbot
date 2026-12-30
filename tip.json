@@ -1,0 +1,2480 @@
+{
+ "fakulte": "tip.duzce.edu.tr",
+ "siteler": [
+  {
+   "site": "tip.duzce.edu.tr",
+   "baslik": "Tıp Fakültesi — Düzce Üniversitesi",
+   "menu": [
+    [
+     "Ana içeriğe geç",
+     "https://tip.duzce.edu.tr/"
+    ],
+    [
+     "TR — Türkçe",
+     "https://tip.duzce.edu.tr/dil-degis/tr"
+    ],
+    [
+     "ENG — English",
+     "https://tip.duzce.edu.tr/dil-degis/en"
+    ],
+    [
+     "Genel Bilgi",
+     "https://tip.duzce.edu.tr/sayfa/26ce/genel-bilgi"
+    ],
+    [
+     "Fakülte Yönetimi",
+     "https://tip.duzce.edu.tr/sayfa/f13b/fakulte-yonetimi"
+    ],
+    [
+     "Fakülte Kurulu",
+     "https://tip.duzce.edu.tr/sayfa/e9d8/fakulte-kurulu"
+    ],
+    [
+     "Yönetim Kurulu",
+     "https://tip.duzce.edu.tr/sayfa/160a/fakulte-yonetim-kurulu"
+    ],
+    [
+     "Misyon-Vizyon-Temel Değerler",
+     "https://tip.duzce.edu.tr/sayfa/d24c/misyon-vizyon-temel-degerler"
+    ],
+    [
+     "Organizasyon Şeması",
+     "https://content.duzce.edu.tr/file/25bfce4f-af80-4ff5-a9d4-cbc790c6171c"
+    ],
+    [
+     "Kurullar-Komisyonlar",
+     "https://tip.duzce.edu.tr/sayfa/7c59/kurullar-komisyonlar"
+    ],
+    [
+     "Ulaşım",
+     "https://tip.duzce.edu.tr/sayfa/b630/ulasim"
+    ],
+    [
+     "Kurumsal Kimlik Klavuzu",
+     "https://www.duzce.edu.tr/sayfa/84cf/kurumsal-kimlik-kilavuzu"
+    ],
+    [
+     "Görev Tanımları",
+     "https://tip.duzce.edu.tr/sayfa/a2e7/gorev-tanimlari"
+    ],
+    [
+     "İş Akış Şemaları",
+     "https://tip.duzce.edu.tr/sayfa/8eb2/s-akis-semalari"
+    ],
+    [
+     "Formlar",
+     "https://tip.duzce.edu.tr/sayfa/5e12/formlar"
+    ],
+    [
+     "Sürdürülebilirlik Raporu",
+     "https://surdurulebilirlik.duzce.edu.tr/"
+    ],
+    [
+     "Akademik",
+     "https://tip.duzce.edu.tr/personel/akademik"
+    ],
+    [
+     "İdari",
+     "https://tip.duzce.edu.tr/personel/idari"
+    ],
+    [
+     "Personel Daire Başkanlığı",
+     "https://personel.duzce.edu.tr/"
+    ],
+    [
+     "Akademik Personel Bilgi Bankası",
+     "https://akademik.duzce.edu.tr/"
+    ],
+    [
+     "Personel Bilgi Sistemi",
+     "https://pbs.duzce.edu.tr/"
+    ],
+    [
+     "Ek Ders Otomasyonu",
+     "https://ekders.duzce.edu.tr/"
+    ],
+    [
+     "Bilgi İşlem Talep Bildirim Sistemi",
+     "https://bidbtalep.duzce.edu.tr/"
+    ],
+    [
+     "Öğrenci Bilgi Sistemi",
+     "https://obstip.duzce.edu.tr/T%C4%B1pFak%C3%BCltesiOgrenciBilgiSistemi/Giris"
+    ],
+    [
+     "Ders Programları",
+     "https://tip.duzce.edu.tr/sayfa/bdd2/ders-programlari"
+    ],
+    [
+     "Yönetmelikler-Yönergeler",
+     "https://tip.duzce.edu.tr/sayfa/8552/yonetmelikler-yonergeler"
+    ],
+    [
+     "Aday Öğrenciler İçin Bilgi Sayfası",
+     "https://tip.duzce.edu.tr/sayfa/600a/aday-ogrenciler-cin-bilgi-sayfasi"
+    ],
+    [
+     "Değişim Programları",
+     "https://uluslararasiofis.duzce.edu.tr/"
+    ],
+    [
+     "Özel Gereksinimi Olan Öğrenci Danışmanlığı",
+     "https://tip.duzce.edu.tr/sayfa/8c0d/ozel-gereksinimi-olan-ogrenci-danismanligi"
+    ],
+    [
+     "Öğrenci Formları",
+     "https://tip.duzce.edu.tr/sayfa/105a/ogrenci-formlari"
+    ],
+    [
+     "Diploma Takip Sistemi",
+     "https://diploma.ogrenciisleri.duzce.edu.tr/"
+    ],
+    [
+     "Mezun Memnuniyet Anketi",
+     "https://tr.surveymonkey.com/r/mezunmemnuniyet"
+    ],
+    [
+     "Duyurular",
+     "https://tip.duzce.edu.tr/duyurular"
+    ],
+    [
+     "Anesteziyoloji ve Reanimasyon Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/adbb/anesteziyoloji-ve-reanimasyon-anabilim-dali"
+    ],
+    [
+     "Beyin ve Sinir Cerrahisi Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/f384/beyin-ve-sinir-cerrahisi-anabilim-dali"
+    ],
+    [
+     "Çocuk Cerrahi Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/8522/cocuk-cerrahi-anabilim-dali"
+    ],
+    [
+     "Genel Cerrahi Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/4e91/genel-cerrahi-anabilim-dali"
+    ],
+    [
+     "Göğüs Cerrahisi Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/0570/gogus-cerrahisi-anabilim-dali"
+    ],
+    [
+     "Göz Hastalıkları Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/bb69/goz-hastaliklari-anabilim-dali"
+    ],
+    [
+     "Kadın Hastalıkları ve Doğum Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/1ae1/kadin-hastaliklari-ve-dogum-anabilim-dali"
+    ],
+    [
+     "Kalp ve Damar Cerrahisi Aanbilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/0b56/kalp-ve-damar-cerrahisi-aanbilim-dali"
+    ],
+    [
+     "Kulak Burun Boğaz Hastalıkları Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/35af/kulak-burun-bogaz-hastaliklari-anabilim-dali"
+    ],
+    [
+     "Ortopedi ve Travmatoloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/723e/ortopedi-ve-travmatoloji-anabilim-dali"
+    ],
+    [
+     "Plastik, Rekonstrüktif ve Estetik Cerrahi Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/26d4/plastik-rekonstruktif-ve-estetik-cerrahi-anabilim-dali"
+    ],
+    [
+     "Tıbbi Patoloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/788d/tibbi-patoloji-anabilim-dali"
+    ],
+    [
+     "Üroloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/b45a/uroloji-anabilim-dali"
+    ],
+    [
+     "Yoğun Bakım Bilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/276c/yogun-bakim-bilim-dali"
+    ],
+    [
+     "Acil Tıp Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/af83/acil-tip-anabilim-dali"
+    ],
+    [
+     "Adli Tıp Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/c4e0/adli-tip-anabilim-dali"
+    ],
+    [
+     "Aile Hekimliği Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/f803/aile-hekimligi-anabilim-dali"
+    ],
+    [
+     "Çocuk Sağlığı ve Hastalıkları Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/1980/cocuk-sagligi-ve-hastaliklari-anabilim-dali"
+    ],
+    [
+     "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/f81b/cocuk-ve-ergen-ruh-sagligi-ve-hastaliklari-anabilim-dali"
+    ],
+    [
+     "Enfeksiyon Hastalıkları Ve Klinik Mikrobiyoloji A. D.",
+     "https://tip.duzce.edu.tr/sayfa/80a0/enfeksiyon-hastaliklari-ve-klinik-mikrobiyoloji-a-d"
+    ],
+    [
+     "Göğüs Hastalıkları Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/403e/gogus-hastaliklari-anabilim-dali"
+    ],
+    [
+     "Deri ve Zührevi Hastalıkları Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/559b/deri-ve-zuhrevi-hastaliklari-anabilim-dali"
+    ],
+    [
+     "Fiziksel Tıp ve Rehabilitasyon Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/d1fa/fiziksel-tip-ve-rehabilitasyon-anabilim-dali"
+    ],
+    [
+     "Halk Sağlığı Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/a0b6/halk-sagligi-anabilim-dali"
+    ],
+    [
+     "İç Hastalıkları Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/a969/c-hastaliklari-anabilim-dali"
+    ],
+    [
+     "Kardiyoloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/cc58/kardiyoloji-anabilim-dali"
+    ],
+    [
+     "Nöroloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/4748/noroloji-anabilim-dali"
+    ],
+    [
+     "Ruh Sağlığı ve Hastalıkları Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/f53b/ruh-sagligi-ve-hastaliklari-anabilim-dali"
+    ],
+    [
+     "Radyoloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/107a/radyoloji-anabilim-dali"
+    ],
+    [
+     "Tıbbi Genetik Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/dfac/tibbi-genetik-anabilim-dali"
+    ],
+    [
+     "Tıbbi Farmakoloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/6566/tibbi-farmakoloji-anabilim-dali"
+    ],
+    [
+     "Anatomi Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/20f6/anatomi-anabilim-dali"
+    ],
+    [
+     "Biyofizik Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/d9d4/biyofizik-anabilim-dali"
+    ],
+    [
+     "Biyoistatistik Ve Tıbbi Bilişim Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/c341/biyoistatistik-ve-tibbi-bilisim-anabilim-dali"
+    ],
+    [
+     "Fizyoloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/0733/fizyoloji-anabilim-dali"
+    ],
+    [
+     "Histoloji ve Embriyoloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/afd7/histoloji-ve-embriyoloji-anabilim-dali"
+    ],
+    [
+     "Tıbbi Biyokimya Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/4711/tibbi-biyokimya-anabilim-dali"
+    ],
+    [
+     "Tıbbi Mikrobiyoloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/7c51/tibbi-mikrobiyoloji-anabilim-dali"
+    ],
+    [
+     "Tıbbi Biyoloji Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/7792/tibbi-biyoloji-anabilim-dali"
+    ],
+    [
+     "Tıp Eğitimi ve Bilişimi Anabilim Dalı",
+     "https://tip.duzce.edu.tr/sayfa/cb93/tip-egitimi-ve-bilisimi-anabilim-dali"
+    ],
+    [
+     "Stratejik Plan (2025-2029)",
+     "https://strateji.duzce.edu.tr/sayfa/b483/stratejik-plan"
+    ],
+    [
+     "Üniversite Kalite Politikaları",
+     "https://www.duzce.edu.tr/sayfa/11a0/kalite-politikamiz"
+    ],
+    [
+     "Kalite İyileştirme Eylem Planı",
+     "https://content.duzce.edu.tr/file/123e604c-e12e-44ed-897b-ac15f082cd5f"
+    ],
+    [
+     "Kalite Yönetim Sistemi",
+     "https://kaliteyonetim.duzce.edu.tr/auth"
+    ],
+    [
+     "Klinik Araştırmalar Etik Kurulu",
+     "https://duzceetik.duzce.edu.tr"
+    ],
+    [
+     "Hizmet Envanteri",
+     "https://tip.duzce.edu.tr/sayfa/9291/hizmet-envanteri"
+    ],
+    [
+     "Hizmet Standardı",
+     "https://tip.duzce.edu.tr/sayfa/296b/hizmet-standardi"
+    ],
+    [
+     "Etkinlikler",
+     "https://tip.duzce.edu.tr/sayfa/a663/etkinlikler"
+    ],
+    [
+     "Duzce Medical Journal",
+     "https://dergipark.org.tr/en/pub/dtfd"
+    ],
+    [
+     "Birim İç Değerlendirme Raporu(BİDR)",
+     "https://tip.duzce.edu.tr/sayfa/49b7/birim-c-degerlendirme-raporubdr"
+    ],
+    [
+     "Faaliyet Raporları",
+     "https://tip.duzce.edu.tr/sayfa/eb1b/faaliyet-raporlari"
+    ],
+    [
+     "Toplumsal Katkı",
+     "https://dutok.duzce.edu.tr/"
+    ],
+    [
+     "",
+     "https://tip.duzce.edu.tr/duyuru/52f9/ogrencilerimizden-beyaz-onlukleriyle-mesleki-yolculuklarina-anlamli-adim"
+    ],
+    [
+     "Seminer",
+     "https://tip.duzce.edu.tr/duyuru/0049/seminer"
+    ],
+    [
+     "Dönem 2 Mikrobiyoloji Pratik Sınavı Yeni Tarih Duyurusu",
+     "https://tip.duzce.edu.tr/duyuru/804c/donem-2-mikrobiyoloji-pratik-sinavi-yeni-tarih-duyurusu"
+    ],
+    [
+     "İngilizce I Final Sınavı Hakkında",
+     "https://tip.duzce.edu.tr/duyuru/848f/ngilizce-final-sinavi-hakkinda"
+    ],
+    [
+     "Türk Dili I ve Atatürk İlk. ve İnkılap Tarihi I (Ortak)…",
+     "https://tip.duzce.edu.tr/duyuru/21f7/turk-dili-ve-ataturk-lk-ve-nkilap-tarihi-ortak-fnal-snav"
+    ],
+    [
+     "İngilizce I Ara Sınavı Hk.",
+     "https://tip.duzce.edu.tr/duyuru/68fa/ngilizce-ara-sinavi-hk"
+    ],
+    [
+     "AKADEMİK TAKVİM",
+     "https://duzce.edu.tr/sayfa/2bd9/akademik-takvim"
+    ],
+    [
+     "Tıp Öğrenci Bilgi Sistemi",
+     "https://obstip.duzce.edu.tr/"
+    ],
+    [
+     "E-POSTA",
+     "https://duzce.edu.tr/eposta"
+    ],
+    [
+     "EBYS Elektronik Belge Yönetim Sistemi",
+     "https://ebys.duzce.edu.tr/enVision/Login.aspx"
+    ],
+    [
+     "Mezun Bilgi sistemi",
+     "https://mbs.duzce.edu.tr/"
+    ],
+    [
+     "Üniversite Yayınları",
+     "https://bidek.duzce.edu.tr/sayfa/6b39/dergiler"
+    ],
+    [
+     "Yemek Menüsü",
+     "https://www.duzce.edu.tr/sayfa/1B29/yemek-menusu"
+    ],
+    [
+     "RİMER",
+     "https://rimer.duzce.edu.tr/basvuru"
+    ],
+    [
+     "Kütüphane",
+     "https://kutuphane.duzce.edu.tr/"
+    ],
+    [
+     "Rehber",
+     "https://rehber.duzce.edu.tr/"
+    ],
+    [
+     "Hastane",
+     "https://hastane.duzce.edu.tr/"
+    ],
+    [
+     "UZEM",
+     "https://uzem.duzce.edu.tr/"
+    ],
+    [
+     "Üniversite Ana Sayfa",
+     "https://www.duzce.edu.tr/"
+    ],
+    [
+     "Sosyal Transkript Sistemi",
+     "https://sosyaltranskript.duzce.edu.tr/"
+    ],
+    [
+     "Eğitim Bilgi Sistemi(İçerik-ECTS)",
+     "https://ebs.duzce.edu.tr/"
+    ]
+   ],
+   "sayfalar": [
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/26ce/genel-bilgi",
+     "baslik": "Genel Bilgi",
+     "guncelleme": "2024-10-04",
+     "metin": "Tıp Fakültesi 1992 yılında Abant İzzet Baysal Üniversitesi’ne bağlı olarak kurulmuş ve 1996 yılında Eğitim-Öğretim faaliyetlerine başlamıştır. Tıp Fakültemiz 2006 yılında çıkan 5467 sayılı kanunla yeni kurulan Düzce Üniversitesi’ne bağlanmıştır.\n\nTıp Fakültemizin Dahili, Temel ve Cerrahi Bilimler Bölümlerine bağlı 38 Anabilim Dalında, 44 profesör, 34 doçent, 57 Dr. Öğretim Üyesi, 328 araştırma görevlisi (tıpta uzmanlık eğitimi öğrencisi), toplam 463 akademik kadro ve 875 öğrencisiyle ile eğitim – öğretim ve sağlık hizmeti verilmektedir.\n\nTıp Fakültemiz ilk mezunlarını 2001–2002 eğitim öğretim yılında vermiştir.\n\nTıp Fakültesi bünyesinde yılda 3 sayı olarak “Düzce Tıp Fakültesi Dergisi” ile “Konuralp Tıp Dergisi” adında 2 ayrı bilimsel dergi çıkarılmaktadır. Tıp Fakültesi Dergisi 1999 yılından günümüze 23. cilt olarak yayınlanmış ve elektronik ortamda yayınlarını okuyucuları ile paylaşmaya başlamıştır. Her iki dergide İndex Copernicus Doaj, Ulakbim Türk Tıp Dizini, Pleksus Türk Medline ve Ebsco indexleri tarafından taranmakta olup, Uluslararası hakemli dergi statüsündedir.\n\nNitelikli bir tıp eğitimi için; kaliteli öğrenci, iyi bir fiziki alt yapı ve olağanüstü sıcak, etkin öğrenci-öğretim üyesi iletişimi amaçlanmaktadır. Tıp, doğruluğu ve başarıları her kesimden insanı ilgilendiren uygulamalı bir bilimdir. Tıp Fakülteleri, eğitim ve araştırmaların yanı sıra, sağlık hizmeti de vermektedir. Yalnız tedavi edici hekimlik değil koruyucu hekimlik uygulamaları da verilen hizmetin bir parçasıdır. Hizmetin niteliği yönünden bölgenin sağlık alanına yönelik beklentileri de cevaplamaya çalışılmaktadır. Hastane, morfoloji binası ve merkezi dersliklerde yürütülen hizmetlerde modern laboratuvarlar, projeksiyonlu- mikrofonlu amfilerde modern cihazlarla uygulamalı ve teorik eğitim-öğretim uygulanmaktadır.\n\nFakültemizde Entegre Eğitim Sistemi içinde Ulusal Çekirdek Eğitim Proğramı uygulanmaktadır. Bu eğitim sisteminin başlıca özelliği Dönem I, II, III derslerinin anabilim dallarına göre değil, konulara göre verilmesidir. Eğitim sisteminde belirli bir konu örneğin solunum sistemi ele alınarak, bu sisteme ait anatomi, histoloji, fizyoloji, biyokimya gibi temel tıp bilimleri veya klinik bilimleri birbirleri ile ilgili ve belirli bir düzen içerisinde verilmektedir. Entegre sistemle tıp öğrencisine basit ve küçük fonksiyonel ve yapısal üniteler sunulmakta, giderek daha karmaşık insan organizması sistemlerine geçilmektedir. Bütün dersler ve laboratuar çalışmaları da konular açısından birbiri ile ilgili bağlantılıdır. Öğrencilere tıp eğitiminin birinci döneminde temel bilimler, ikinci döneminde normal insan biyolojisi ve mikrobiyolojinin temel esasları verilmektedir. Üçüncü dönemde ise, kliniğe hazırlık olmak üzere sistemlerin patoloji, farmakoloji ve fizyopatolojisi ele alınmaktadır. Tıp eğitiminin dördüncü ve beşinci dönemleri klinik stajlara ayrılmıştır. Servislerde hastalar üzerindeki çalışmalar ve klinik eğitimine ek olarak Dönem IV’ de radyoloji konusunda da eğitim görmektedirler. Altıncı yıl mezuniyet öncesi internlik (Aile Hekimliği) dönemidir. Bu dönemde öğretim üyeleri ve uzmanların denetiminde sorumluluk alarak kendilerini hekimliğe hazırlarlar.\n\nAnatomi Laboratuvarı\n\nFakültemiz Temel Tıp Bilimleri Bölümüne Bağlı Anatomi Anabilim Dalı bünyesinde bulunan Anatomi Labaratuvarında ve dersliğinde İnsan Anatomisi üzerinde dersler verilmektedir. Anatomi Labaratuvarında 336 adet maket ve 3 adet kadavra bulunmaktadır.\n\nMultidisiplin Laboratuvarı\n\nMultidisiplin Labaratuvarında Histoloji ve Embriyoloji A.D Patoloji A.D. Mikrobiyoloji A.D. Fizyoloji A.D. Biyokimya A.D. Pratik uygulama dersleri yapılmakta olup 144 adet Mikroskop ve aparatları mevcuttur.\n\nFarmakoloji Laboratuvarı\n\nFarmakoloji Laboratuvarında Farmakoloji A.D. Pratik uygulama dersleri yapılmakta ayrıca\n\n1- Uyuşturucu tarama testi,\n\n2- İzole organ çalışmaları\n\n5- Bitkilerden ve mantarlardan biyoaktif kimyasalların ayrıştırılması ve etkilerinin incelenmesi konusunda araştırmalar yürütülmektedir.\n\nHistoloji ve Embriyoloji Laboratuvarı\n\nHistoloji ve Emriyoloji Laboratuvarında Pratik uygulama dersleri yapılmakta olup aynı zamanda da Spermiyogram Analizleri Işık Mikroskobi Teknikleri ve Histolojik İnceleme, İmmunohistokimyasal Boyama yapılmaktadır.\n\nTıbbi Genetik –Sitogenetik Laboratuvarı\n\nTıbbi Genetik-Sitogenetik Laboratuvarında Pratik uygulama dersleri ile Kromozom analizleri, hastalıkların mutasyon taramaları, moleküler genetik tahlilleri\n\nMesleki Beceri Laboratuvarı\n\nİyi bir hekim yetiştirmek amacıyla 1. sınıftan itibaren tıp öğrencilerinin hekimlik ile ilgili temel becerileri, davranış ve tutumları kazanması için projeler üretmek amacıyla Tıp Fakültemizde Mesleki Beceri Laboratuvarı kurulmuş olup hekimlik ile ilgili uygulamalı becerilerin maketler üzerinde öğrenilmesi amaçlanmaktadır\n\nMesleki Beceri Laboratuvarında Öğrencilerin Hastabaşı uygulamasına geçmeden önce Dahili ve Cerrahi Bölümlere bağlı Anabilim Dallarında staj yapan öğrencilerimiz Mesleki Beceri Laboratuvarında pratik uygulamaları yapmaktadırlar. Laboratuvarımızda 336 adet maket bulunmaktadır.\n\nBilgisayar Laboratuvarı\n\nBilgisayar Laboratuvarında Biyoistatistik ve Tıbbi Bilişim Anabilim Dalı tarafından öğrencilere biyoistatistik dersi uygulamalarını yaptırmak amacıyla kullanılmaktadır. Ayrıca mezuniyet sonrası eğitim programı çerçevesinde fakültemiz araştırma görevlilerine biyoistatistik kursu/semineri verilmektedir ve ayrıca talep durumunda, kurs/seminer/konferans gibi uygulamalı etkinliklerde de kullanılmaktadır. Laboratuvarda 58 adet PC 1 adet Barkovizyon bulunmaktadır.\n\nKonferans Salonu Derslikler\n\nFakültemizde 500 kişilik 1 adet konferans salonu, 200 kişilik 3 adet anfi sınıf olmak üzere 20 adet dersliği ve 16 adet labaratuvarı ve 3 adet etüt salonu bulunmaktadır.\n\nDüzce Üniversitesi Tıp Fakültesi Avrupa standartlarına uygun mezuniyet öncesi ve mezuniyet sonrası Üstün nitelikte hekim yetiştirmeyi, kaliteli tedavi hizmeti sunmayı ve koruyucu sağlık hizmetlerini desteklemeyi, tıp araştırmaları alanında yüksek kaliteli araştırmalar üretmeyi, ilgili kuruluşlar ve enstitülerle aktif işbirliği yapmayı Düzce ilinde ve Türkiye’de hekimlik eğitimi ve uygulamasının gelişimine katkıda bulunmayı ve ürettiklerini toplumla paylaşmayı görev edinmiştir.\n\nUlusal ve uluslararası düzeyde tıp eğitiminin yanı sıra sağlık hizmetlerinde ve bilimsel araştırmalarda önde gelen tıp fakültelerinden biri olmak.\n\nSon güncelleme: 04 Ekim 2024",
+     "ekler": [],
+     "menu_adi": "Genel Bilgi"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/f13b/fakulte-yonetimi",
+     "baslik": "Fakülte Yönetimi",
+     "guncelleme": "2025-09-09",
+     "metin": "Prof. Dr. Muhammet Ali KAYIKÇI Dekan\n\nProf. Dr. Muhammet Ali KAYIKÇI\n\nProf. Dr. Onur EŞBAH Dekan Yardımcısı Dr. Öğr. Üyesi Bekir TUNCA Dekan Yardımcısı\n\nProf. Dr. Onur EŞBAH\n\nDr. Öğr. Üyesi Bekir TUNCA\n\nProf. Dr. Serdar ÇOLAKOĞLU Fakülte Sekreteri\n\nProf. Dr. Serdar ÇOLAKOĞLU\n\nSon güncelleme: 09 Eylül 2025",
+     "ekler": [],
+     "tablolar": [
+      [
+       [
+        "Prof. Dr. Muhammet Ali KAYIKÇI Dekan"
+       ]
+      ],
+      [
+       [
+        "Prof. Dr. Onur EŞBAH Dekan Yardımcısı",
+        "Dr. Öğr. Üyesi Bekir TUNCA Dekan Yardımcısı"
+       ]
+      ],
+      [
+       [
+        "Prof. Dr. Serdar ÇOLAKOĞLU Fakülte Sekreteri"
+       ]
+      ]
+     ],
+     "menu_adi": "Fakülte Yönetimi"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/b630/ulasim",
+     "baslik": "Ulaşım",
+     "guncelleme": "2026-04-09",
+     "metin": "Adres Düzce Üniversitesi Konuralp Yerleşkesi Merkez/Düzce 81620\n\nTelefon 0380 542 1416\n\nHastane İletişim 0380 542 1390\n\nE-Posta tip@duzce.edu.tr\n\nÖğrenci İşleri E-Posta : ogrenciisleri.tip@duzce.edu.tr (Öğrencilerle ilgili Başvuru Formları ve diğer talepler ıslak imzalı olarak bu mail adresine, pdf formatında gönderilmelidir.)\n\nSon güncelleme: 09 Nisan 2026",
+     "ekler": [],
+     "tablolar": [
+      [
+       [
+        "Adres",
+        "Düzce Üniversitesi Konuralp Yerleşkesi Merkez/Düzce 81620"
+       ],
+       [
+        "Telefon",
+        "0380 542 1416"
+       ],
+       [
+        "Faks",
+        "0380 542 1302"
+       ],
+       [
+        "Hastane İletişim",
+        "0380 542 1390"
+       ],
+       [
+        "E-Posta",
+        "tip@duzce.edu.tr"
+       ]
+      ]
+     ],
+     "menu_adi": "Ulaşım"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/8eb2/s-akis-semalari",
+     "baslik": "İş Akış Şemaları",
+     "guncelleme": "2025-06-03",
+     "metin": "Tıpta Uzmanlık Eğitimi Kanaat Raporu iş akışı\n\nTıpta Uzmanlık Eğitimi Rotasyon iş akışı\n\nTıpta Uzmanlık Eğitimi Süre Uzatımı iş akışı\n\nTez Teslimi, Uzmanlık Sınavı\n\nFakülte Kurulu oluşumu iş akışı\n\nFakülte Yönetim Kurulu oluşumu iş akışı\n\nGörevlendirme İşlemleri İş akışı\n\nGörev Süresi Uzatma İş Akışı\n\nİdari Personel Atama İşlemleri İş Akışı\n\nAraştırma Görevlisi Atama İşlemleri İş Akışı\n\nDr. Öğr. Üyesi Atama İşlemleri İş Akışı\n\nİzin İşlemleri İş Akışı\n\nPersonel Maaşları İş Akışı\n\nAçıktan ve Yeniden Atanma Maaş iş akışı\n\nEk Ders Ücreti İş Akışı\n\nBütçe Yapılış İş Akışı\n\nFiili Hizmet Tazminatı İş Akışı\n\nGeçici Görev Yolluğu (Yurtdışı) İş Akışı\n\nGeçici Görev Yolluğu (Yurtiçi) İş Akışı\n\nİstifa-Askerlik-Ücretsiz İzin Yersiz Ödeme geri alma İş Akışı\n\nKısıtlı Maaş Ödemesi iş Akışı\n\nNaklen Ayrılan Personel İş Akışı\n\nNaklen Başlayan Personel İş Akışı\n\nÖlüm Yardımı Ödeme İş Akışı\n\nSürekli Görev Yolluğu İş Akışı\n\nÜcretsiz İzin ve Askerlik Dönüşü İş Akışı\n\nTaşınır İşlem Yetkilis i\n\nDevir Yolu İle Malzeme Girişi İş Akışı\n\nDevir Yolu İle Malzeme Çıkışı İş Akışı\n\nHibe Yolu İle Malzeme Girişi İş Akışı\n\nHurda Yolu İle Malzeme Çıkışı İş Akışı\n\nZimmete Verme İş Akışı\n\nZimmetten Düşme İş Akışı\n\nTaşınır Yönetim Hesabı İş Akışı\n\nDoğrudan Temin İş Akışı\n\nGiyim Yardımı İş Akışı\n\nSatınalma Ön Ödeme (Avans) İşlemleri İş Akışı\n\nSatınalma Taşınır Alımları\n\nÖğrenci Danışman Atama İşlemleri İş Akışı\n\nSınav Programı İş Akışı\n\nBütünleme Sınavı İs Akışı\n\nDers Muafiyeti İş Akışı\n\nKayıt Dondurma İş Akışı\n\nÖğrenci Askerlik İşlemleri İş Akısı\n\nÖğrenci Bursları İş Akışı\n\nÖğrenci Disiplin İşlemleri İş Akışı\n\nÖğrenci Temsilciliği Seçimi iş Akışı\n\nYatay Geçiş İşlemleri İş Akışı\n\nYazı İşleri İş Akışı\n\nHukuk-Disiplin İşleri\n\nSABİM-CİMER İşlemleri İş Akışı\n\nEtik Kurullar Sekreterliği\n\nFarmakoloji Labaratuvar Teknisyenliği\n\nYasadışı Madde Kullanımı Labaratuvar İşleyiş İş Akışı\n\nDeneysel Hayvan Labaratuvar Teknisyenliği\n\nDeney Hayvanları İş Akışı\n\nTeknik Servis İş Akışı\n\nSon güncelleme: 03 Haziran 2025",
+     "ekler": [
+      [
+       "Tıpta Uzmanlık Eğitimi Kanaat Raporu iş akışı",
+       "https://content.duzce.edu.tr/file/6f547350-3bf8-4d83-843c-38313391ccc3"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/01acaa42-f47e-46bb-b676-5498a2db7b57"
+      ],
+      [
+       "Tıpta Uzmanlık Eğitimi Süre Uzatımı iş akışı",
+       "https://content.duzce.edu.tr/file/14f2ee30-5c13-4186-8abe-21cd9de4556f"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/c1fb3968-4cb8-452e-a1d0-c0d749adcbd0"
+      ],
+      [
+       "Tez Teslimi, Uzmanlık Sınavı",
+       "https://content.duzce.edu.tr/file/fa9ff3f5-6246-4d89-9d48-c57c83675044"
+      ],
+      [
+       "Fakülte Kurulu oluşumu iş akışı",
+       "https://content.duzce.edu.tr/file/8c06bfbd-8cc7-4726-8434-61f131ab3741"
+      ],
+      [
+       "Fakülte Yönetim Kurulu oluşumu iş akışı",
+       "https://content.duzce.edu.tr/file/836acfd8-7140-421c-bdae-b3b6e6dc600a"
+      ],
+      [
+       "Görevlendirme İşlemleri İş akışı",
+       "https://content.duzce.edu.tr/file/0b2b5f1e-3b7f-4cd7-99dd-72642f6862ef"
+      ],
+      [
+       "Görev Süresi Uzatma İş Akışı",
+       "https://content.duzce.edu.tr/file/d158d2f6-0cbe-4c80-95fa-8c9908af91b6"
+      ],
+      [
+       "İdari Personel Atama İşlemleri İş Akışı",
+       "https://content.duzce.edu.tr/file/df0702ce-4174-4efd-9542-193dbafaac4b"
+      ],
+      [
+       "Araştırma Görevlisi Atama İşlemleri İş Akışı",
+       "https://content.duzce.edu.tr/file/3f2ce2e1-e394-4eed-8f96-9c14cebc9e3e"
+      ],
+      [
+       "Dr. Öğr. Üyesi Atama İşlemleri İş Akışı",
+       "https://content.duzce.edu.tr/file/f62caa6f-29b5-47ad-a354-d40f64cb341f"
+      ],
+      [
+       "İzin İşlemleri İş Akışı",
+       "https://content.duzce.edu.tr/file/e91332f8-71b2-4eb3-b784-391ad3da8914"
+      ],
+      [
+       "Personel Maaşları İş Akışı",
+       "https://content.duzce.edu.tr/file/f77ea00a-9159-4451-8436-0433e378be68"
+      ],
+      [
+       "Açıktan ve Yeniden Atanma Maaş iş akışı",
+       "https://content.duzce.edu.tr/file/712cf456-2ec3-4ebb-8ee9-8c08973fc928"
+      ],
+      [
+       "Ek Ders Ücreti İş Akışı",
+       "https://content.duzce.edu.tr/file/9c51d2b4-69e9-4539-8912-079883bf7b0a"
+      ],
+      [
+       "Bütçe Yapılış İş Akışı",
+       "https://content.duzce.edu.tr/file/db780234-e5fa-4391-816f-c74e7cf28186"
+      ],
+      [
+       "Emeklilik İş Akışı",
+       "https://content.duzce.edu.tr/file/fbb093ab-e5c6-480d-84f1-71636f95ecc6"
+      ],
+      [
+       "Fiili Hizmet Tazminatı İş Akışı",
+       "https://content.duzce.edu.tr/file/6f7da6bd-d70b-488b-bb97-a0e2163a4cc4"
+      ],
+      [
+       "Geçici Görev Yolluğu (Yurtdışı) İş Akışı",
+       "https://content.duzce.edu.tr/file/88ba46a7-6862-4655-9384-de3664f2f4b5"
+      ],
+      [
+       "Geçici Görev Yolluğu (Yurtiçi) İş Akışı",
+       "https://content.duzce.edu.tr/file/a7355094-f910-4d31-b370-97abcd83d2ea"
+      ],
+      [
+       "İstifa-Askerlik-Ücretsiz İzin Yersiz Ödeme geri alma İş Akışı",
+       "https://content.duzce.edu.tr/file/a40b8b79-3786-4724-9f1f-668a0435e441"
+      ],
+      [
+       "Juri Ücret Ödemesi",
+       "https://content.duzce.edu.tr/file/fc7adf7d-e64d-49b6-87ca-6ed5b0fccace"
+      ],
+      [
+       "Kısıtlı Maaş Ödemesi iş Akışı",
+       "https://content.duzce.edu.tr/file/5767f431-52a9-43d7-8d3d-d1b5f0c00032"
+      ],
+      [
+       "Naklen Ayrılan Personel İş Akışı",
+       "https://content.duzce.edu.tr/file/10c19e2a-711f-4530-90df-f6f011790d33"
+      ],
+      [
+       "Naklen Başlayan Personel İş Akışı",
+       "https://content.duzce.edu.tr/file/9ce0d272-8075-45e5-89a2-2b5e763ec84b"
+      ],
+      [
+       "Ölüm Yardımı Ödeme İş Akışı",
+       "https://content.duzce.edu.tr/file/1c1f70aa-b961-4e65-8d41-017f5edb83fd"
+      ],
+      [
+       "Sürekli Görev Yolluğu İş Akışı",
+       "https://content.duzce.edu.tr/file/2364b834-3c30-4472-b131-5dcef162ee9e"
+      ],
+      [
+       "Ücretsiz İzin ve Askerlik Dönüşü İş Akışı",
+       "https://content.duzce.edu.tr/file/5c7ba0a0-ab88-4394-866f-581cc196316a"
+      ],
+      [
+       "",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/581cb801-1fd4-49b6-bbe2-71eaaaacdbc8"
+      ],
+      [
+       "Devir Yolu İle Malzeme Girişi İş Akışı",
+       "https://content.duzce.edu.tr/file/06738b5b-b96b-4bb3-b869-b385ccc9a299"
+      ],
+      [
+       "Devir Yolu İle Malzeme Çıkışı İş Akışı",
+       "https://content.duzce.edu.tr/file/25257aa0-c384-40f9-8eca-64a82d168c50"
+      ],
+      [
+       "Hibe Yolu İle Malzeme Girişi İş Akışı",
+       "https://content.duzce.edu.tr/file/35c9a48c-d742-4078-9d49-6c91e7740927"
+      ],
+      [
+       "Hurda Yolu İle Malzeme Çıkışı İş Akışı",
+       "https://content.duzce.edu.tr/file/3b0f1322-07d8-4cb9-8131-d6725a8ea392"
+      ],
+      [
+       "Zimmete Verme İş Akışı",
+       "https://content.duzce.edu.tr/file/5cff66cf-5619-458e-96e4-6b67d7f1d21c"
+      ],
+      [
+       "Zimmetten Düşme İş Akışı",
+       "https://content.duzce.edu.tr/file/9fce2def-a176-4b72-9e1c-7dc98f49badf"
+      ],
+      [
+       "Taşınır Yönetim Hesabı İş Akışı",
+       "https://content.duzce.edu.tr/file/5196c786-5559-4174-8ee3-dd884c0e8bdb"
+      ],
+      [
+       "Tüketim İş Akışı",
+       "https://content.duzce.edu.tr/file/1591ff4d-c81d-4d45-a5d9-083a7d1121e1"
+      ],
+      [
+       "",
+       "https://tip.duzce.edu.tr/Dokumanlar/tip/SATINALMA-BİRİMİ-DOĞRUDAN-TEMİN-İŞ-AKIŞ-SÜRECİ.pdf"
+      ],
+      [
+       "Doğrudan Temin İş Akışı",
+       "https://content.duzce.edu.tr/file/7cfda1a6-fa31-41e8-aa91-83dff4c46f99"
+      ],
+      [
+       "Giyim Yardımı İş Akışı",
+       "https://content.duzce.edu.tr/file/a3e66fb9-fab8-4abf-8df0-402c92566caa"
+      ],
+      [
+       "Satınalma Ön Ödeme (Avans) İşlemleri İş Akışı",
+       "https://content.duzce.edu.tr/file/1db159f5-e166-47b1-b106-a16c24da5cda"
+      ],
+      [
+       "Satınalma Taşınır Alımları",
+       "https://content.duzce.edu.tr/file/41bf875c-f5dd-4516-b84a-e2c6262dc8f1"
+      ],
+      [
+       "Öğrenci Danışman Atama İşlemleri İş Akışı",
+       "https://content.duzce.edu.tr/file/f002b6c2-d904-42cd-ad3d-a587796b7783"
+      ],
+      [
+       "Sınav Programı İş Akışı",
+       "https://content.duzce.edu.tr/file/b9665273-2cae-4053-aaec-95c3215f34b4"
+      ],
+      [
+       "",
+       "https://tip.duzce.edu.tr/Dokumanlar/tip/BÜTÜNLEME-SINAV-PROGRAMI-İŞ-AKIŞ-SÜRECİ.pdf"
+      ],
+      [
+       "Bütünleme Sınavı İs Akışı",
+       "https://content.duzce.edu.tr/file/02ec3176-c8b4-4d23-be54-e9e08ae46a7d"
+      ],
+      [
+       "Ders Muafiyeti İş Akışı",
+       "https://content.duzce.edu.tr/file/a27be3b3-afdb-408e-a27e-123d47ab2ece"
+      ],
+      [
+       "Kayıt Dondurma İş Akışı",
+       "https://content.duzce.edu.tr/file/8a14d03b-5050-4235-979e-7aeb96c3f4ad"
+      ],
+      [
+       "Öğrenci Askerlik İşlemleri İş Akısı",
+       "https://content.duzce.edu.tr/file/d2b7e783-885c-4ba6-af57-6282359ea178"
+      ],
+      [
+       "Öğrenci Bursları İş Akışı",
+       "https://content.duzce.edu.tr/file/432e299f-579d-4577-a4b2-94d0bfbcc01d"
+      ],
+      [
+       "Öğrenci Disiplin İşlemleri İş Akışı",
+       "https://content.duzce.edu.tr/file/dc816b38-f300-4e33-8926-35832408be14"
+      ],
+      [
+       "Öğrenci Temsilciliği Seçimi iş Akışı",
+       "https://content.duzce.edu.tr/file/983ec528-aa21-46bd-9351-4e24322689d4"
+      ],
+      [
+       "Yatay Geçiş İşlemleri İş Akışı",
+       "https://content.duzce.edu.tr/file/031ea938-279c-4c09-b503-093692c65fe3"
+      ],
+      [
+       "Mezuniyet İs Akışı",
+       "https://content.duzce.edu.tr/file/4324e0c4-860c-4ff8-82f3-0bdd2d1299eb"
+      ],
+      [
+       "Yazı İşleri İş Akışı",
+       "https://content.duzce.edu.tr/file/454577dd-734f-412d-afbd-51a55366316f"
+      ],
+      [
+       "SABİM-CİMER İşlemleri İş Akışı",
+       "https://content.duzce.edu.tr/file/f34b0378-8da0-49e1-a4b8-374bfda40002"
+      ],
+      [
+       "Soruşturma İş Akışı",
+       "https://content.duzce.edu.tr/file/6f2fd302-0959-4473-a803-70ea30e582ba"
+      ],
+      [
+       "",
+       "https://tip.duzce.edu.tr/Dokumanlar/tip/ETİK KURUL İŞ AKIŞ ŞEMASI.pdf"
+      ],
+      [
+       "Etik Kurul İş Akışı",
+       "https://content.duzce.edu.tr/file/ef8f14ae-ea4d-431c-9143-5f92f3eb52cf"
+      ],
+      [
+       "Yasadışı Madde Kullanımı Labaratuvar İşleyiş İş Akışı",
+       "https://content.duzce.edu.tr/file/7149ff22-2c64-4a71-b5be-7b57b077ff68"
+      ],
+      [
+       "Deney Hayvanları İş Akışı",
+       "https://content.duzce.edu.tr/file/37a1bdf2-7a99-4c19-8582-ce10a1f00191"
+      ],
+      [
+       "Teknik Servis İş Akışı",
+       "https://content.duzce.edu.tr/file/32049697-c377-4b67-8c39-afb095944656"
+      ]
+     ],
+     "menu_adi": "İş Akış Şemaları"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/5e12/formlar",
+     "baslik": "Formlar",
+     "guncelleme": "2026-10-14",
+     "metin": "Ek Ders Ücreti Dilekçesi\n\nMal Bildirim Formu Aile Durumu Bildirimi Formu Aylık ders yükü formu\n\nAraştırma Görevlisi Rotasyon Belgesi\n\nTez Değerlendirme Formu (3 aylık)\n\nAraştırma Görevlisi Tez Savunma Tutanağı Asistan Değerlendirme Formu (Birim Sorumlu Program Yöneticisi Kanaati Formu) Güncel hali\n\nToplantı Tutanağı Formu\n\nDüzce Üniversitesi Tıp Fakültesi PowerPoint Sunumu(TR)\n\nDüzce Üniversitesi Tıp Fakültesi PowerPoint Sunumu(ENG)\n\nUzmanlık Eğitimin Bitirme Sınav Tutanağı\n\nDers Programı Değişiklik Formu\n\nSınav Salonları Birleştirilmiş Tutanak Formu\n\nSoru İtiraz ve Değerlendirme Formu\n\nSınav Salonu Tutanak Formu\n\nKurul/Ders Devam Durumu İtiraz Formu\n\nSon güncelleme: 14 Ekim 2026",
+     "ekler": [
+      [
+       "Ek Ders Ücreti Dilekçesi",
+       "https://content.duzce.edu.tr/file/11f91913-e08a-49b9-8887-70b4b1ea6549"
+      ],
+      [
+       "Görevlendirme Formu",
+       "https://content.duzce.edu.tr/file/4342f41c-67cd-4921-b7d6-36a090c3a9cf"
+      ],
+      [
+       "İzin Dönüş Formu",
+       "https://content.duzce.edu.tr/file/e730b0f5-79e6-4e9f-92b0-ee606fdafda6"
+      ],
+      [
+       "Mal Bildirim Formu",
+       "https://content.duzce.edu.tr/file/b2772038-5ac3-4b62-b6a6-5cdd02691210"
+      ],
+      [
+       "Aile Durumu Bildirimi Formu",
+       "https://content.duzce.edu.tr/file/a02ea602-a7b4-4f7b-8459-ffbfe73adadc"
+      ],
+      [
+       "Aylık ders yükü formu",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/9170f22a-192a-473a-87b0-bcde3bf73a36"
+      ],
+      [
+       "Araştırma Görevlisi Rotasyon Belgesi",
+       "https://content.duzce.edu.tr/file/16f7e3f2-7f79-4d9f-9c39-b99ce4849274"
+      ],
+      [
+       "Tez Değerlendirme Formu (3 aylık)",
+       "https://content.duzce.edu.tr/file/48a7e3d3-cd09-4291-937c-ff044967fc9f"
+      ],
+      [
+       "Araştırma Görevlisi Tez Savunma Tutanağı",
+       "https://content.duzce.edu.tr/file/d913bbf5-8772-4ee7-a71e-1592667de373"
+      ],
+      [
+       "Asistan Değerlendirme Formu (Birim Sorumlu Program Yöneticisi Kanaati Formu)",
+       "https://content.duzce.edu.tr/file/7e4b225e-5bb8-46ac-9ccd-e66b6ae60ee9"
+      ],
+      [
+       "Toplantı Tutanağı Formu",
+       "https://content.duzce.edu.tr/file/d29e8a30-149b-46ed-9c6b-c32208d90dbf"
+      ],
+      [
+       "Düzce Üniversitesi Tıp Fakültesi PowerPoint Sunumu(TR)",
+       "https://content.duzce.edu.tr/file/5e1c03df-f172-4059-8c2e-676b058f9f43"
+      ],
+      [
+       "Düzce Üniversitesi Tıp Fakültesi PowerPoint Sunumu(ENG)",
+       "https://content.duzce.edu.tr/file/bdcce744-8eb4-4c7c-8b97-0e3ee43b67d4"
+      ],
+      [
+       "Uzmanlık Eğitimin Bitirme Sınav Tutanağı",
+       "https://content.duzce.edu.tr/file/7f313efc-493f-46d2-92ea-04919bf1a58e"
+      ],
+      [
+       "Ders Programı Değişiklik Formu",
+       "https://content.duzce.edu.tr/file/e9737ecd-129a-47d4-a84d-6d4042f20759"
+      ],
+      [
+       "Sınav Salonları Birleştirilmiş Tutanak Formu",
+       "https://content.duzce.edu.tr/file/7e7ac8a4-1ec5-4de4-8545-ba6a815238ac"
+      ],
+      [
+       "Soru İtiraz ve Değerlendirme Formu",
+       "https://content.duzce.edu.tr/file/85319fc6-8ed6-432d-b9dd-59fc649c4f97"
+      ],
+      [
+       "Sınav Salonu Tutanak Formu",
+       "https://content.duzce.edu.tr/file/7082781a-e476-4e9e-a1c5-d7f27f580dea"
+      ],
+      [
+       "Kurul/Ders Devam Durumu İtiraz Formu",
+       "https://content.duzce.edu.tr/file/c7802eda-c988-4b17-ad4a-0c877aea0471"
+      ]
+     ],
+     "menu_adi": "Formlar"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/bdd2/ders-programlari",
+     "baslik": "Ders Programları",
+     "guncelleme": "2026-12-25",
+     "metin": "2026-2027 Akademik Takvim * Güncellendi: 23.11.2026\n\n2025-2026 Akademik Takvim Güncelleme: 05.02.2026 (Azami süre sonu sınav tarihleri)\n\n2024-2025 Akademik Takvim\n\nDönem 4 Amaç ve Hedefleri\n\nDönem 5 Amaç ve Hedefleri\n\nOnaylanmış Ders Programları\n\nEğitim Programları Arşivi\n\nÖğrenci Temsilcileri\n\nÖğrenci Toplulukları\n\nSon güncelleme: 25 Aralık 2026",
+     "ekler": [
+      [
+       "📅 Akademik Takvim Güz-bahar tarihleri, sınavlar",
+       "https://tip.duzce.edu.tr/sayfa/bdd2/ders-programlari"
+      ],
+      [
+       "2026-2027 Akademik Takvim * Güncellendi: 23.11.2026",
+       "https://content.duzce.edu.tr/file/8204e7df-e259-4d28-b580-96be7b45a6ec"
+      ],
+      [
+       "2025-2026 Akademik Takvim Güncelleme: 05.02.2026 (Azami süre sonu sınav tarihleri)",
+       "https://content.duzce.edu.tr/file/4e106270-4568-419a-a5f2-538295c19a61"
+      ],
+      [
+       "2024-2025 Akademik Takvim",
+       "https://content.duzce.edu.tr/file/98300428-7220-41f0-84b6-48b46eb49426"
+      ],
+      [
+       "Ders Programı",
+       "https://content.duzce.edu.tr/file/b6ce9b0c-9c9d-4fb7-9e73-146fde4380ac"
+      ],
+      [
+       "Ders Programı",
+       "https://content.duzce.edu.tr/file/698083b0-9299-487e-85d9-607c73345990"
+      ],
+      [
+       "Ders Programı",
+       "https://content.duzce.edu.tr/file/26b19922-26bd-4087-9358-f0fd4a73b6e5"
+      ],
+      [
+       "Ders Programı",
+       "https://content.duzce.edu.tr/file/722242f3-7d0c-4c15-8175-ec014b92ef75"
+      ],
+      [
+       "Staj Takvimi",
+       "https://content.duzce.edu.tr/file/9ac1592e-eda1-4e4b-8bce-bc5a3df5cd49"
+      ],
+      [
+       "Dönem 4 Amaç ve Hedefleri",
+       "https://content.duzce.edu.tr/file/5b104076-de16-4168-b6db-9349e3659198"
+      ],
+      [
+       "Ders Programı",
+       "https://content.duzce.edu.tr/file/2f94c804-1b25-426c-a564-f137ef84c14a"
+      ],
+      [
+       "Staj Takvimi",
+       "https://content.duzce.edu.tr/file/63ebff13-0f7b-44d6-9691-03cd4fd98591"
+      ],
+      [
+       "Dönem 5 Amaç ve Hedefleri",
+       "https://content.duzce.edu.tr/file/69f068a2-39fc-4e7e-ae37-beb537842a07"
+      ],
+      [
+       "Staj Programı",
+       "https://content.duzce.edu.tr/file/7a023be8-39f0-4b93-a12c-cc994d52f334"
+      ],
+      [
+       "Onaylanmış Ders Programları",
+       "https://tip.duzce.edu.tr/sayfa/7B39/onaylanmis-ders-programlari"
+      ],
+      [
+       "Eğitim Programları Arşivi",
+       "https://tip.duzce.edu.tr/sayfa/56EA/egitim-programlari-arsiv"
+      ],
+      [
+       "5583 Sayılı Kanun",
+       "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=200915169&MevzuatTur=3&MevzuatTertip=5"
+      ],
+      [
+       "Öğrenim Ücretleri",
+       "https://tip.duzce.edu.tr/sayfa/86b0/ogrenim-ucretleri"
+      ],
+      [
+       "OBS Şifre İşlemleri",
+       "https://tip.duzce.edu.tr/sayfa/7df3/obs-sfre-alma-degstrme"
+      ],
+      [
+       "Öğrenci Temsilcileri",
+       "https://tip.duzce.edu.tr/sayfa/30D8/ogrenci-temsilcileri"
+      ],
+      [
+       "Öğrenci Toplulukları",
+       "https://tip.duzce.edu.tr/sayfa/35A1/ogrenci-topluluklari"
+      ]
+     ],
+     "menu_adi": "Ders Programları"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/8552/yonetmelikler-yonergeler",
+     "baslik": "Yönetmelikler-Yönergeler",
+     "guncelleme": "2026-04-09",
+     "metin": "Mezuniyet Öncesi Tıp Eğitimi Ulusal Çekirdek Eğitim Programı 2020\n\nTIP Denklik ( Seviye ve Yeterlik Belirleme Sistemi İşlemlerine İlişkin Usul ve Esaslar)\n\nSon güncelleme: 09 Nisan 2026",
+     "ekler": [
+      [
+       "Kanunlar",
+       "https://tip.duzce.edu.tr/sayfa/D402/kanunlar"
+      ],
+      [
+       "Tüzükler",
+       "https://tip.duzce.edu.tr/sayfa/BD35/tuzukler"
+      ],
+      [
+       "Yönetmelikler",
+       "https://tip.duzce.edu.tr/sayfa/1003/yonetmelikler"
+      ],
+      [
+       "Yönergeler",
+       "https://tip.duzce.edu.tr/sayfa/357E/yonergeler"
+      ],
+      [
+       "Mezuniyet Öncesi Tıp Eğitimi Ulusal Çekirdek Eğitim Programı 2020",
+       "https://content.duzce.edu.tr/file/da105b6a-d2c5-4b86-9541-d8b9689221a5"
+      ],
+      [
+       "TIP Denklik ( Seviye ve Yeterlik Belirleme Sistemi İşlemlerine İlişkin Usul ve Esaslar)",
+       "https://content.duzce.edu.tr/file/d43b0782-b6f1-4697-9597-0051e6da05a8"
+      ]
+     ],
+     "menu_adi": "Yönetmelikler-Yönergeler"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/600a/aday-ogrenciler-cin-bilgi-sayfasi",
+     "baslik": "Aday Öğrenciler İçin Bilgi Sayfası",
+     "guncelleme": "2025-07-25",
+     "metin": "2025 Fakültemiz Tanıtım Videosu\n\nTarayıcınız video etiketini desteklemiyor.\n\nSon güncelleme: 25 Temmuz 2025",
+     "ekler": [],
+     "menu_adi": "Aday Öğrenciler İçin Bilgi Sayfası"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/8c0d/ozel-gereksinimi-olan-ogrenci-danismanligi",
+     "baslik": "Özel Gereksinimi Olan Öğrenci Danışmanlığı",
+     "guncelleme": "2026-04-09",
+     "metin": "Engelsiz Öğrenci Danışman Bilgileri:\n\nDr. Öğr. Üyesi İlker KILIÇCIOĞLU\n\nMail: ilkerkiliccioglu[@]duzce.edu.tr\n\nDüzce Üniversitesi Engelsiz Üniversite Koordinatörlüğü\n\nSon güncelleme: 09 Nisan 2026",
+     "ekler": [
+      [
+       "Düzce Üniversitesi Engelsiz Üniversite Koordinatörlüğü",
+       "https://engelsiz.duzce.edu.tr/"
+      ]
+     ],
+     "menu_adi": "Özel Gereksinimi Olan Öğrenci Danışmanlığı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/105a/ogrenci-formlari",
+     "baslik": "Öğrenci Formları",
+     "guncelleme": "2026-10-14",
+     "metin": "📧 İletişim: ogrenciisleri.tip@duzce.edu.tr\n\nNot: Öğrencilerle ilgili Başvuru Formları ve diğer talepler \" ıslak imzalı\" olarak bu mail adresine, \" pdf formatında\" gönderilmelidir.*\n\nKayıt Dondurma Formu\n\nKayıt Sildirme Formu\n\nÖzel Gereksinimli/Engelli Öğrenci Formları\n\nKurul/Ders Devam Durumu İtiraz Formu\n\nSınav Salonu Tutanak Formu\n\nÖğrenci Kimlik Kartı Talep Formu\n\nYatay Geçişi Uygundur Formu\n\nGenel Amaçlı Talep Formu\n\nDers Programı Değişiklik Formu\n\nSoru İtiraz ve Değerlendirme Formu\n\nSınav Salonları Birleştirilmiş Tutanak Formu\n\nSon güncelleme: 14 Ekim 2026",
+     "ekler": [
+      [
+       "Belge Talebi Formu",
+       "https://content.duzce.edu.tr/file/43b94a73-bda1-40ca-97c0-56dc64b54410"
+      ],
+      [
+       "Danışmanlık Formu",
+       "https://content.duzce.edu.tr/file/9d2a74d9-4d5f-4580-ba2d-62dc97554447"
+      ],
+      [
+       "İlişik Kesme Formu",
+       "https://content.duzce.edu.tr/file/a44c2791-ac84-446e-be77-7609e2114368"
+      ],
+      [
+       "Kayıt Dondurma Formu",
+       "https://content.duzce.edu.tr/file/024e9614-7c11-4da8-8c06-2704cec91189"
+      ],
+      [
+       "Kayıt Sildirme Formu",
+       "https://content.duzce.edu.tr/file/1a019c22-a5eb-4bc2-9f64-a818bca30886"
+      ],
+      [
+       "Özel Gereksinimli/Engelli Öğrenci Formları",
+       "https://engelsiz.duzce.edu.tr/sayfa/8e34/formlar"
+      ],
+      [
+       "Kurul/Ders Devam Durumu İtiraz Formu",
+       "https://content.duzce.edu.tr/file/c7802eda-c988-4b17-ad4a-0c877aea0471"
+      ],
+      [
+       "Sınav Salonu Tutanak Formu",
+       "https://content.duzce.edu.tr/file/7082781a-e476-4e9e-a1c5-d7f27f580dea"
+      ],
+      [
+       "Öğrenci Kimlik Kartı Talep Formu",
+       "https://content.duzce.edu.tr/file/d13bc949-40f9-45e2-bfb9-1b4413c23ea0"
+      ],
+      [
+       "Sağlık Raporu Formu",
+       "https://content.duzce.edu.tr/file/c631015e-c43b-4983-88d6-eeb9192b5c3c"
+      ],
+      [
+       "Sınav İtiraz Formu",
+       "https://content.duzce.edu.tr/file/a95e3b18-89ab-4c8a-ac05-e357a390679a"
+      ],
+      [
+       "Yatay Geçişi Uygundur Formu",
+       "https://content.duzce.edu.tr/file/162ecfc8-1b41-4f8e-9fec-90e320d854cf"
+      ],
+      [
+       "Genel Amaçlı Talep Formu",
+       "https://content.duzce.edu.tr/file/d59a9720-8d6d-43a1-95bf-b27f18525d5b"
+      ],
+      [
+       "Ders Programı Değişiklik Formu",
+       "https://content.duzce.edu.tr/file/e9737ecd-129a-47d4-a84d-6d4042f20759"
+      ],
+      [
+       "Soru İtiraz ve Değerlendirme Formu",
+       "https://content.duzce.edu.tr/file/85319fc6-8ed6-432d-b9dd-59fc649c4f97"
+      ],
+      [
+       "Sınav Salonları Birleştirilmiş Tutanak Formu",
+       "https://content.duzce.edu.tr/file/7e7ac8a4-1ec5-4de4-8545-ba6a815238ac"
+      ]
+     ],
+     "menu_adi": "Öğrenci Formları"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/adbb/anesteziyoloji-ve-reanimasyon-anabilim-dali",
+     "baslik": "Anesteziyoloji ve Reanimasyon Anabilim Dalı",
+     "guncelleme": "2026-12-21",
+     "metin": "Prof.Dr. Yavuz DEMİRARAN (Başkan) (Yoğun Bakım)\n\nProf.Dr. Gülbin SEZEN\n\nDoç.Dr. İlknur Suidiye YORULMAZ\n\nDr.Öğr.Üyesi Ertay BORAN - (İnme Merkezi)\n\nDr.Öğr.Üyesi Özlem ERSOY KARKA\n\nDr.Öğr.Üyesi Gizem DEMİR ŞENOĞLU\n\nDr.Öğr.Üyesi Ali Ümit EŞBAH - (İç Hastalıkları)\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Tuğçe ALTIKARDEŞLER\n\nArş.Gör.Dr. Nisa Nur KARA\n\nArş.Gör.Dr. Zennur GÜVEN (SBA)\n\nArş.Gör.Dr. Gizem Merve ÖZDEMİR ÖNEMLİ (SBA)\n\nArş.Gör.Dr. İbrahim Kaan ÖNEMLİ (SBA)\n\nArş.Gör.Dr. Sultan Baran ERKUL (SBA)\n\nArş.Gör.Dr. Bilge BAYTAR (SBA)\n\nArş.Gör.Dr. Oğuz UÇAR (SBA)\n\nArş.Gör.Dr. Abdurrahman Furkan DEMİRKAYA (SBA)\n\nArş.Gör.Dr. Mustafa KIŞOĞLU (SBA)\n\nArş.Gör.Dr. Mehmet Serhat BAKICI (SBA)\n\nArş.Gör.Dr. Özgür YAZICI (SBA)\n\nArş.Gör.Dr. Yusuf ÖKSÜZ (SBA)\n\nArş.Gör.Dr. Lale TAŞDEMİR (SBA)\n\nArş.Gör.Dr. Ece FURUNCU (SBA)\n\nArş.Gör.Dr. Melike Nur DAL (SBA)\n\nArş.Gör.Dr. Atakan KOCA\n\nArş.Gör.Dr. Özge Tuba YAVUZ\n\nArş.Gör.Dr. Şeyma Nur AKSOY ŞAHAN\n\nArş.Gör.Dr. Münise Nur ERKOÇ\n\nArş.Gör.Dr. Sümeyra GÜNEŞ\n\nArş.Gör.Dr. Furkan USTA\n\nArş.Gör.Dr. Osman KOYUNCU\n\nArş.Gör.Dr. Halit Selim ARIKAN\n\nSon güncelleme: 21 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Anesteziyoloji ve Reanimasyon Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/f384/beyin-ve-sinir-cerrahisi-anabilim-dali",
+     "baslik": "Beyin ve Sinir Cerrahisi Anabilim Dalı",
+     "guncelleme": "2026-12-15",
+     "metin": "Prof.Dr. Cengiz TUNCER\n\nDoç.Dr. Güven KILIÇ (Başkan)\n\nDr.Öğr.Üyesi Ahmet TAŞKESEN\n\nDr.Öğr.Üyesi Seda AKYILDIZ ALTUN\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Mithat Can ATASOY (SBA)\n\nArş.Gör.Dr. Berk Enes ENGİN (SBA)\n\nArş.Gör.Dr. Amir HALABİ (SBA)\n\nArş.Gör.Dr. Selin AKKAYALI (SBA)\n\nArş.Gör.Dr. Asım ABDULHAFIZ\n\nArş.Gör.Dr. Ahmet DURNA\n\nSon güncelleme: 15 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Beyin ve Sinir Cerrahisi Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/8522/cocuk-cerrahi-anabilim-dali",
+     "baslik": "Çocuk Cerrahi Anabilim Dalı",
+     "guncelleme": "2026-03-09",
+     "metin": "Doç.Dr. Murat KAYA (Başkan)\n\nSon güncelleme: 09 Mart 2026",
+     "ekler": [],
+     "menu_adi": "Çocuk Cerrahi Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/4e91/genel-cerrahi-anabilim-dali",
+     "baslik": "Genel Cerrahi Anabilim Dalı",
+     "guncelleme": "2026-12-22",
+     "metin": "Prof.Dr. Mevlüt PEHLİVAN (Başkan)\n\nProf.Dr. Ertuğrul ERTAŞ\n\nProf.Dr. Emin Sami GÜRLEYİK\n\nProf.Dr. Mehmet YAŞAR\n\nProf.Dr. İsmet ÖZAYDIN\n\nProf.Dr. Fahri GÖKÇAL\n\nDr .Öğr.Üyesi Mehmet Fuat ÇETİN\n\nDr. Öğr.Üyesi Eray KURNAZ\n\nDr. Öğr. Üyesi Erman YEKENKURUL\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Şaban ALHATTAB\n\nArş.Gör.Dr. Nebi Evren KÜÇÜKOĞLU (SBA)\n\nArş.Gör.Dr. Mutasem MiLHEM (SBA)\n\nArş.Gör.Dr. Gülderen GÜLSEREN FİDAN (SBA)\n\nArş.Gör.Dr. Gamze TAN (SBA)\n\nArş.Gör.Dr. Alattin ABBAS (SBA)\n\nArş.Gör.Dr. Amjad ALKHALAF (SBA)\n\nArş.Gör.Dr. Mahmut YILDIRIM\n\nSon güncelleme: 22 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Genel Cerrahi Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/0570/gogus-cerrahisi-anabilim-dali",
+     "baslik": "Göğüs Cerrahisi Anabilim Dalı",
+     "guncelleme": "2024-12-02",
+     "metin": "Dr.Öğr.Üyesi Mertay BORAN (Başkan)\n\nSon güncelleme: 02 Aralık 2024",
+     "ekler": [],
+     "menu_adi": "Göğüs Cerrahisi Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/bb69/goz-hastaliklari-anabilim-dali",
+     "baslik": "Göz Hastalıkları Anabilim Dalı",
+     "guncelleme": "2026-09-11",
+     "metin": "Prof.Dr. Kuddusi TEBERİK (Görevlendirme)\n\nProf.Dr. Murat Atabey ÖZER\n\nDr.Öğr.Üyesi Taha SEZER\n\nDr.Öğr.Üyesi Güvenç TOPRAK - (Başkan)\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Ömer Salih DAŞTAN (SBA)\n\nArş.Gör.Dr. Fatih ÇETİN (SBA)\n\nArş.Gör.Dr. Çağla KÜLAHLI (SBA)\n\nArş.Gör.Dr. Merve AYDIN (SBA)\n\nArş.Gör.Dr. Sedanur SUNGUR (SBA)\n\nArş.Gör.Dr. Deniz ÖTER (SBA)\n\nArş.Gör.Dr. Zeynep Yüksel AYGÜN (SBA)\n\nArş.Gör.Dr. Mustafa Numan HALLAÇ (SBA)\n\nArş.Gör.Dr. Canan GÖRGEL\n\nArş.Gör.Dr. Gürkan KORKMAZ\n\nArş.Gör.Dr. Yusuf Ahmet YILMAZ (SBA)\n\nSon güncelleme: 11 Eylül 2026",
+     "ekler": [],
+     "menu_adi": "Göz Hastalıkları Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/1ae1/kadin-hastaliklari-ve-dogum-anabilim-dali",
+     "baslik": "Kadın Hastalıkları ve Doğum Anabilim Dalı",
+     "guncelleme": "2026-12-22",
+     "metin": "Prof.Dr. Fikret Gökhan GÖYNÜMER (Başkan)\n\nDr.Öğr.Üyesi Elmin EMİNOV\n\nDr.Öğr.Üyesi Bekir GÜLAÇ\n\nDr.Öğr.Üyesi Ayşegül ÇAKMAK\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Ayşe ÖZEV\n\nArş.Gör.Dr. Serap TOSUN\n\nArş.Gör.Dr. Hanadı ABDOULBASSET AHMED (YBU)\n\nArş.Gör.Dr. Sahra Merve GÜLTEKİN (SBA)\n\nArş.Gör.Dr. Emine ŞENGÜR DİL (SBA)\n\nArş.Gör.Dr. Fatma Dilara ALGÜL (SBA)\n\nArş.Gör.Dr. Nalin AYAN (SBA)\n\nArş.Gör.Dr. Rümeysa MÜRSELAY (SBA)\n\nArş.Gör.Dr. Şerife BULUT (SBA)\n\nArş.Gör.Dr. Maha Mahmoud Shehata Mahmoud MAHASEN (YBU)\n\nArş.Gör.Dr. Tuba GÖZÜKARA\n\nSon güncelleme: 22 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Kadın Hastalıkları ve Doğum Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/0b56/kalp-ve-damar-cerrahisi-aanbilim-dali",
+     "baslik": "Kalp ve Damar Cerrahisi Aanbilim Dalı",
+     "guncelleme": "2024-11-25",
+     "metin": "Dr.Öğr.Üyesi Gökhan Yiğit TANRISEVER (Başkan)\n\nSon güncelleme: 25 Kasım 2024",
+     "ekler": [],
+     "menu_adi": "Kalp ve Damar Cerrahisi Aanbilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/35af/kulak-burun-bogaz-hastaliklari-anabilim-dali",
+     "baslik": "Kulak Burun Boğaz Hastalıkları Anabilim Dalı",
+     "guncelleme": "2026-09-28",
+     "metin": "Prof.Dr. Ender GÜÇLÜ\n\nProf.Dr. İlhan ÜNLÜ (Başkan)\n\nDoç.Dr. Buğra SUBAŞI\n\nDoç.Dr. Abdullah BELADA\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Yusuf AKSEL\n\nArş.Gör.Dr. Serkan DEMİR\n\nArş.Gör.Dr.Emre TAŞ (SBA)\n\nArş.Gör.Dr. Semih KABAOĞLU (SBA)\n\nArş.Gör.Dr. Metehan ALAN (SBA)\n\nArş.Gör.Dr. Gülbahar KUŞÇU (SBA)\n\nArş.Gör.Dr. Alptekin Cihat GÜBEŞ (SBA)\n\nArş.Gör.Dr. Muhammed BAŞAK (SBA)\n\nArş.Gör.Dr. Burak ÇAMLI (SBA)\n\nArş.Gör.Dr. Mustafa Gökhan İŞLER (SBA)\n\nArş.Gör.Dr. Murat KILIÇ (SBA)\n\nArş.Gör.Dr. Zişan BARBAROS (SBA)\n\nArş.Gör.Dr. Alper YAZAR (SBA)\n\nArş.Gör.Dr. Fatih AKTAŞ (SBA)\n\nArş.Gör.Dr. Yusuf GÜLER (SBA)\n\nArş.Gör.Dr. Oğuzhan ALTINIŞIK (SBA)\n\nArş.Gör.Dr. İbrahim KURU (SBA)\n\nArş.Gör.Dr. İsmail Sefa KESKİN (SBA)\n\nSon güncelleme: 28 Eylül 2026",
+     "ekler": [],
+     "menu_adi": "Kulak Burun Boğaz Hastalıkları Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/723e/ortopedi-ve-travmatoloji-anabilim-dali",
+     "baslik": "Ortopedi ve Travmatoloji Anabilim Dalı",
+     "guncelleme": "2026-12-08",
+     "metin": "Prof.Dr. Mehmet ARICAN (Başkan)\n\nProf.Dr. Zekeriya Okan KARADUMAN\n\nDoç.Dr. Sönmez SAĞLAM\n\nDoç.Dr. Mücahid Osman YÜCEL\n\nDr.Öğr.Üyesi Raşit Emin DALASLAN\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Mehmet Emin TEK (SBA)\n\nArş.Gör.Dr. Muhammed ZEYDAN (SBA)\n\nArş.Gör.Dr. Burgaç Yakup ÜNAL (SBA)\n\nArş.Gör.Dr. Uğur AKALTUN (SBA)\n\nArş.Gör.Dr. Ersin YILMAZ (SBA)\n\nArş.Gör.Dr. Özgür AYDIN (SBA)\n\nArş.Gör.Dr. Hüseyin ZOBU\n\nArş.Gör.Dr. Mustafa BÜYÜKKIZMAZ\n\nArş.Gör.Dr. İbrahim Berkay KÜLHAŞ\n\nArş.Gör.Dr. Mehmet Hamdi ÇETİN (SBA)\n\nArş.Gör.Dr. Yakup Kadri KENGER\n\nArş.Gör.Dr. Abdil Yetkin KESKİN\n\nArş.Gör.Dr. Levent AKTUNA\n\nSon güncelleme: 08 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Ortopedi ve Travmatoloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/26d4/plastik-rekonstruktif-ve-estetik-cerrahi-anabilim-dali",
+     "baslik": "Plastik, Rekonstrüktif ve Estetik Cerrahi Anabilim Dalı",
+     "guncelleme": "2026-10-15",
+     "metin": "Dr.Öğr.Üyesi Fethiye Berna GÖKTAŞ DEMİRCAN\n\nSon güncelleme: 15 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Plastik, Rekonstrüktif ve Estetik Cerrahi Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/788d/tibbi-patoloji-anabilim-dali",
+     "baslik": "Tıbbi Patoloji Anabilim Dalı",
+     "guncelleme": "2026-11-27",
+     "metin": "Prof.Dr. Mehmet GAMSIZKAN (Başkan)\n\nDoç.Dr. Asuman KİLİTÇİ\n\nDr.Öğr.Üyesi Derya ERDOĞAN\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Çağla Nur ÇELİK (SBA)\n\nArş.Gör.Dr. Barış IŞIK (SBA)\n\nArş.Gör.Dr. Esra DURMAZ (SBA)\n\nArş.Gör.Dr. Fidan DOĞAN (SBA)\n\nArş.Gör.Dr. Betül Şevval KUTLU\n\nArş.Gör.Dr. Sudenur TENK KONAK\n\nArş.Gör.Dr. Eda KEPENEK\n\nSon güncelleme: 27 Kasım 2026",
+     "ekler": [],
+     "menu_adi": "Tıbbi Patoloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/b45a/uroloji-anabilim-dali",
+     "baslik": "Üroloji Anabilim Dalı",
+     "guncelleme": "2026-12-28",
+     "metin": "Prof. Dr. Muhammet Ali KAYIKÇI (Başkan)\n\nDoç. Dr. Dursun BABA\n\nDoç. Dr. Ekrem BAŞARAN\n\nDr. Öğr. Üyesi Arda Taşkın TAŞKIRAN\n\nDr. Öğr. Üyesi Ahmet Yıldırım BALIK\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Burak AYVACIK (SBA)\n\nArş.Gör.Dr. Burak Mehmet GÜRPINARLI (SBA)\n\nArş.Gör.Dr. Melih BALÇIN (SBA)\n\nArş.Gör.Dr. Alı Ibrahım IZULA (SBA)\n\nArş.Gör.Dr. Yusuf Salih KÜÇÜK (SBA)\n\nArş.Gör.Dr. Nasuh YALÇIN (SBA)\n\nArş.Gör.Dr. Sefa ÖZTÜRK\n\nArş.Gör.Dr. Mete ŞAHAN\n\nArş.Gör.Dr. Asım Talha EKİNCİ\n\nArş.Gör.Dr. Emre ELAMAN\n\nArş.Gör.Dr. Berke ERER\n\nSon güncelleme: 28 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Üroloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/276c/yogun-bakim-bilim-dali",
+     "baslik": "Yoğun Bakım Bilim Dalı",
+     "guncelleme": "2026-09-01",
+     "metin": "Prof. Dr. Yavuz DEMİRARAN\n\nProf. Dr. Öner Abidin BALBAY\n\nProf. Dr. Türkay AKBAŞ\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Abdullah ERDEM (SBA)\n\nArş.Gör.Dr. Duygu ARSLAN\n\nSon güncelleme: 01 Eylül 2026",
+     "ekler": [],
+     "menu_adi": "Yoğun Bakım Bilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/af83/acil-tip-anabilim-dali",
+     "baslik": "Acil Tıp Anabilim Dalı",
+     "guncelleme": "2026-11-20",
+     "metin": "Acil Tıp Anabilim Dalı\n\nDoç. Dr. Mustafa BOĞAN\n\nDoç. Dr. Mehmet Cihat DEMİR\n\nDoç. Dr. Hasan SULTANOĞLU\n\nDoç. Dr. Erdinç ŞENGÜLDÜR (Başkan)\n\nDr. Öğr. Üyesi Salih KARAKOYUN\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Emre ERDEM (SBA)\n\nArş.Gör.Dr. Sertuğ ÖZTAŞ (SBA)\n\nArş.Gör.Dr. Meltem YILMAZ (SBA)\n\nArş.Gör.Dr. Süleyman AZİZ (SBA)\n\nArş.Gör.Dr. Şakir BAHADIR (SBA)\n\nArş.Gör.Dr. Mehmet AKMAN (SBA)\n\nArş.Gör.Dr. Furkan Burak KARA (SBA)\n\nArş.Gör.Dr. Bünyamin BAYTEMUR (SBA)\n\nArş.Gör.Dr. Enes Malik BİRLİK (SBA)\n\nArş.Gör.Dr. İlknur Sümeyye YILMAZ (SBA)\n\nArş.Gör.Dr. Talha Tunahan YILMAZ (SBA)\n\nArş.Gör.Dr. Muhammed Furkan UÇAK (SBA)\n\nArş.Gör.Dr. Muhammed Enes KÖSESOY (SBA)\n\nArş.Gör.Dr. Yakup BİRLİK (SBA)\n\nArş.Gör.Dr. Akın GIROĞLAN (SBA)\n\nArş.Gör.Dr. Çağrı KÖK (SBA)\n\nArş.Gör.Dr. İbrahim MUYANOĞLU (SBA)\n\nArş.Gör.Dr. Nurullah YARICI (SBA)\n\nArş.Gör.Dr. Hatice ÇİFTCİOĞLU ÖZTAŞ (SBA)\n\nArş.Gör.Dr. Muhammed Beşir TEKEN (SBA)\n\nArş.Gör.Dr. Onur Ömer ÇAKAR\n\nSon güncelleme: 20 Kasım 2026",
+     "ekler": [],
+     "menu_adi": "Acil Tıp Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/c4e0/adli-tip-anabilim-dali",
+     "baslik": "Adli Tıp Anabilim Dalı",
+     "guncelleme": "2025-10-06",
+     "metin": "Prof.Dr. Bora BÜKEN (Başkan)\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Habibe EREN (SBA)\n\nSon güncelleme: 06 Ekim 2025",
+     "ekler": [],
+     "menu_adi": "Adli Tıp Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/f803/aile-hekimligi-anabilim-dali",
+     "baslik": "Aile Hekimliği Anabilim Dalı",
+     "guncelleme": "2026-12-28",
+     "metin": "Prof.Dr. Tijen ACAR (Başkan)\n\nDoç.Dr. Zerrin GAMSIZKAN\n\nDoç.Dr. Abdulkadir KAYA\n\nDr.Öğr. Üyesi Hüseyin Nejat KÜÇÜKDAĞ\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Esra KÜKMEN (SAHU)\n\nArş.Gör.Dr. Hakan GENÇER (SAHU)\n\nArş.Gör.Dr. İlker YILDIRIM (SAHU)\n\nArş.Gör.Dr. Ümit AKIN (SAHU)\n\nArş.Gör.Dr. Ilgın SAKALLI (SAHU)\n\nArş.Gör.Dr. Ayşegül ŞİMŞEK (SAHU)\n\nArş.Gör.Dr. İbrahim Hakan KARAGÜZEL (SAHU)\n\nArş.Gör.Dr. Melih Onur YILMAZ (SAHU)\n\nArş.Gör.Dr. Hakan SOĞANCI (SAHU)\n\nArş.Gör.Dr. Serhat Tunç GÖKMEN (SAHU)\n\nArş.Gör.Dr. Süleyman ARIKAN (SAHU)\n\nArş.Gör.Dr. Zehra İLKBAHAR (SAHU)\n\nArş.Gör.Dr. Melike GÖKMEN ATASOY (SAHU)\n\nArş.Gör.Dr. Yasin YEŞİLYURT (SAHU)\n\nArş.Gör.Dr. Abdurrahim BOZKURT (SAHU)\n\nArş.Gör.Dr. Sevda Gül ŞAHİNOL (SBA)\n\nArş.Gör.Dr. Burak KOCA (SBA)\n\nArş.Gör.Dr. Berat BAYRAM (SBA)\n\nArş.Gör.Dr. Ömer KAÇAR (SBA)\n\nArş.Gör.Dr. Beyza ALAN (SBA)\n\nArş.Gör.Dr. Funda YANIKÖREN ÜNNÜ (SAHU)\n\nArş.Gör.Dr. Merve KÖSE (SAHU)\n\nArş.Gör.Dr. Merve GÜBEŞ (SAHU)\n\nArş.Gör.Dr. Ömer SAHAR (SAHU)\n\nArş.Gör.Dr. Mehmet Nida PEKER (SBA)\n\nArş.Gör.Dr. Rabia Rümeysa YARTAŞI (SBA)\n\nArş.Gör.Dr. Fazıl Ahmet AKIN (SBA)\n\nArş.Gör.Dr. Yaşar NURULLAHZADE (SAHU)\n\nArş.Gör.Dr. Ersin ERGÜN (SAHU)\n\nArş.Gör.Dr. Muammer YUCA (SAHU)\n\nArş.Gör.Dr. Arzu YILMAZ (SAHU)\n\nArş.Gör.Dr. Seda TÜRE ARABACIOĞLU (SAHU)\n\nArş.Gör.Dr. Anıl Koray ÜNLÜ (SAHU)\n\nArş.Gör.Dr. Ömer Faruk USANMAZ (SAHU)\n\nArş.Gör.Dr. Celil ERDOĞAN (SAHU)\n\nArş.Gör.Dr. Hümeyra ALTUN FINDIK (SAHU)\n\nArş.Gör.Dr. Nisa BİLGİN (SBA)\n\nArş.Gör.Dr. Betül ÇİMEN GÖK (SBA)\n\nArş.Gör.Dr. Aslıhan TOPALOĞLU (SBA)\n\nArş.Gör.Dr. Osman Talha MAVİ (SBA)\n\nArş.Gör.Dr. İbrahim AYDIN (SBA)\n\nArş.Gör.Dr. Melek AYDIN (SBA)\n\nArş.Gör.Dr. Merve ŞİMŞEK (SBA)\n\nArş.Gör.Dr. Güzide HAVUTCU (SBA)\n\nArş.Gör.Dr. Merve Sefa GÖKTEPE (SBA)\n\nArş.Gör.Dr. Diyar BAZ (SAHU)\n\nArş.Gör.Dr. Hüseyin ESMER (SAHU)\n\nArş.Gör.Dr. Fatma ÖZER (SAHU)\n\nArş.Gör.Dr. Emre YILDIRIM (SAHU)\n\nArş.Gör.Dr. Semiha Deniz YILDIRIM (SAHU)\n\nArş.Gör.Dr. Melih Onur YILMAZ (SAHU)\n\nArş.Gör.Dr. Abdussamet ALTUNIŞIK (SAHU)\n\nArş.Gör.Dr. Serhat Furkan YAVUZ (SAHU)\n\nArş.Gör.Dr. Zafer KOÇAK (SAHU)\n\nArş.Gör.Dr. Hasan YÜKSEL (SAHU)\n\nArş.Gör.Dr. Asyanur ÇORUHLU (SBA)\n\nArş.Gör.Dr. Muhammed DURSUN (SBA)\n\nArş.Gör.Dr. Feyza Nur ORHAN (SBA)\n\nArş.Gör.Dr. Ayşenur ERBEY BAYRAM (SBA)\n\nArş.Gör.Dr. Ahmet ESİN (SBA)\n\nArş.Gör.Dr. Elif ÇERGEL (SBA)\n\nArş.Gör.Dr. Melike BUDAK VARDAR (SBA)\n\nArş.Gör.Dr. Sümeyye AÇALI (SBA)\n\nArş.Gör.Dr. Ceyda DOLAPCIOĞLU (SBA)\n\nArş.Gör.Dr. Sevcan KAHRİMAN (SBA)\n\nArş.Gör.Dr. Altay YILDIRIM (SBA)\n\nArş.Gör.Dr. Oğuzhan KURUCU (SBA)\n\nArş.Gör.Dr. Firdevs ÇINAR (SBA)\n\nArş.Gör.Dr. Duygu İLDEŞ (SBA)\n\nArş.Gör.Dr. Emrah ŞEFLEK (SBA)\n\nArş.Gör.Dr. Oktay MERTTÜRK\n\nArş.Gör.Dr. Taha Yasin KILIÇ\n\nArş.Gör.Dr. Havva Nur SİNAN AKIN\n\nArş.Gör.Dr. Fatma KIZILOĞLU KÖK\n\nArş.Gör.Dr. Ünal SARI (SAHU)\n\nArş.Gör.Dr. Olgu Ulaş ALACALI (SAHU)\n\nArş.Gör.Dr. Melike KALAY (SAHU)\n\nArş.Gör.Dr. Mehtap ADIYAMAN ŞAŞMAZ (SAHU)\n\nArş.Gör.Dr. Abidin SERHOŞ\n\nArş.Gör.Dr. Elif Sena BENLİ\n\nArş.Gör.Dr. Gizemnur DABAZ\n\nArş.Gör.Dr. Duygu YÜKSEK\n\nArş.Gör.Dr. Aslı YELGİN ÖZCAN\n\nArş.Gör.Dr. Aynur ASANA\n\nArş.Gör.Dr. Kübra TEKŞAN\n\nArş.Gör.Dr. Mustaf Necati AKCAN\n\nArş.Gör.Dr. Buşra AKCAN\n\nSon güncelleme: 28 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Aile Hekimliği Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/1980/cocuk-sagligi-ve-hastaliklari-anabilim-dali",
+     "baslik": "Çocuk Sağlığı ve Hastalıkları Anabilim Dalı",
+     "guncelleme": "2026-11-09",
+     "metin": "Prof.Dr. İlknur ARSLANOĞLU - Çocuk Endokrinolojisi\n\nProf.Dr. Müferet ERGÜVEN - Çocuk Romatolojisi\n\nProf.Dr. Selmin KARADEMİR - Çocuk Kardiyolojisi\n\nDoç.Dr. Sevim TÜRAY - (Başkan) - Çocuk Nörolojisi\n\nDoç.Dr. Nadide Melike SAV - Çocuk Nefrolojisi\n\nDoç.Dr. Hatice Mine ÇAKMAK -Çocuk Hematoloji\n\nDoç.Dr. Mukaddes KILIÇ SAĞLAM\n\nDoç.Dr. Şükriye ÖZDE\n\nDr.Öğr.Üyesi Ramazan Cahit TEMİZKAN - Çocuk Acil\n\nDr.Öğr.Üyesi Emine YANAŞOĞLU\n\nDr.Öğr.Üyesi Fatih KARAGÖZLÜ - Çocuk Kardiyolojisi\n\nDr.Öğr.Üyesi Belkıs İPEKÇİ - Çocuk Gastroenterolojisi\n\nDr.Öğr.Üyesi Tuğba Nur KUTLU BEŞEREN\n\nDr.Öğr.Üyesi Nefise ARIBAŞ ÖZ - Çocuk Nörolojisi\n\nDr.Öğr.Üyesi Enes ÇELİK - Çocuk İmmünoloji ve Alerjisi\n\nDr.Öğr.Üyesi Nurcan ÜÇÜNCÜ ERGUN - Çocuk Metabolizma\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr.Çağatay ZAMUR\n\nArş.Gör.Dr. Necibe BOZ (SBA)\n\nArş.Gör.Dr. Büşra TORUN ÇEBER (SBA)\n\nArş.Gör.Dr. Ahmet Berk GÖKMEN (SBA)\n\nArş.Gör.Dr. Yelena TARAKÇI (YBU)\n\nArş.Gör.Dr. Emine BOZKURT KÖSESOY (SBA)\n\nArş.Gör.Dr. Rama HASANAGA (SBA)\n\nArş.Gör.Dr. Abdullah Bahadır KAYA (SBA)\n\nArş.Gör.Dr. Zübeyde DİNÇER (Çocuk Endokrin SBA) Yan Dal\n\nArş.Gör.Dr. İrem NERGİZ (SBA)\n\nArş.Gör.Dr. Zeynep Hanne ENGİN (SBA)\n\nArş.Gör.Dr. Halis KARACA (SBA)\n\nArş.Gör.Dr. Elif ŞEKER EKİCİ (Çocuk Romatolojisi) Yan Dal\n\nArş.Gör.Dr. Mehmet Fatih PAKSOY\n\nArş.Gör.Dr. Elif Meliha SÖZBİR (Çocuk Nörolojisi) Yan Dal\n\nArş.Gör.Dr. Yeşim TUTUŞ\n\nArş.Gör.Dr. Elif BİRİCİKCAN\n\nArş.Gör.Dr. Perihan BEYSEL (Çocuk Endokrin) Yan Dal\n\nArş.Gör.Dr. Kübra KOÇAKLI (Çocuk Romatolojisi) Yan Dal\n\nArş.Gör.Dr. Fatih ERDOĞAN\n\nArş.Gör.Dr. Mümine MERİÇ\n\nSon güncelleme: 09 Kasım 2026",
+     "ekler": [],
+     "menu_adi": "Çocuk Sağlığı ve Hastalıkları Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/f81b/cocuk-ve-ergen-ruh-sagligi-ve-hastaliklari-anabilim-dali",
+     "baslik": "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları Anabilim Dalı",
+     "guncelleme": "2026-12-04",
+     "metin": "Dr.Öğr.Üyesi Meltem KÜÇÜKDAĞ (Başkan)\n\nDr.Öğr.Üyesi Meryem SEÇEN YAZICI\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Bilge POYRAZ IŞIK (SBA)\n\nArş.Gör.Dr. Yağmur ÇAKAN SUSAR (SBA)\n\nArş.Gör.Dr. Furkan Batuhan FİDAN (SBA)\n\nArş.Gör.Dr. Fatıma Zehra ÇEVİK (SBA)\n\nArş.Gör.Dr. Hüdanur AYDIN (SBA)\n\nArş.Gör.Dr. Esra AKGÖL IŞIKMAN (YBU)\n\nArş.Gör.Dr. Kemal ŞAHİN\n\nArş.Gör.Dr. Baturalp KAYA\n\nSon güncelleme: 04 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/80a0/enfeksiyon-hastaliklari-ve-klinik-mikrobiyoloji-a-d",
+     "baslik": "Enfeksiyon Hastalıkları Ve Klinik Mikrobiyoloji A. D.",
+     "guncelleme": "2026-12-01",
+     "metin": "Doç.Dr. Nevin İNCE (Başkan)\n\nDr.Öğr.Üyesi Dilek AKINCI\n\nDr.Öğr.Üyesi Bekir TUNCA\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. İsmail Arif GÖK\n\nArş.Gör.Dr. Fatma İrem KIRNAPCI (SBA)\n\nArş.Gör.Dr. Rumeysa AKSOY (SBA)\n\nArş.Gör.Dr. Ayşe Melek ÖNDER (SBA)\n\nArş.Gör.Dr. Elif İNAN (SBA)\n\nArş.Gör.Dr. Hilal KARADAĞ (SBA)\n\nArş.Gör.Dr. Ensar Çağrı BAKIRTAŞ\n\nArş.Gör.Dr. Güneş ŞENGÜLDÜR (SBA)\n\nArş.Gör.Dr. Dila KAPUCU (SBA)\n\nArş.Gör.Dr. Nazife IŞIK (SBA)\n\nArş.GÖr.Dr. Ümran KAYA (SBA)\n\nArş.Gör.Dr. Ayşenur DENİZ ÖZBULAT (SBA)\n\nArş.Gör.Dr. Oğuzhan KÖK\n\nArş.Gör.Dr. Gülsüm Rana KOÇ\n\nArş.Gör.Dr. Merve UĞUR KESKİN\n\nArş.Gör.Dr. Edanur ÖZTÜRK\n\nSon güncelleme: 01 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Enfeksiyon Hastalıkları Ve Klinik Mikrobiyoloji A. D."
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/403e/gogus-hastaliklari-anabilim-dali",
+     "baslik": "Göğüs Hastalıkları Anabilim Dalı",
+     "guncelleme": "2026-12-14",
+     "metin": "Prof.Dr. Öner Abidin BALBAY - Yoğun Bakım\n\nProf.Dr. Peri Meram ARBAK\n\nProf.Dr. Ali Nihat ANNAKKAYA\n\nProf.Dr. Ege Güleç BALBAY\n\nProf.Dr. Pınar Yıldız (Başkan)\n\nDr.Öğr.Üyesi Özlem ATAOĞLU\n\nDr.Öğr.Üyesi Uğur YÜREGİR\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Hüseyin COŞKUNER\n\nArş.Gör.Dr. Ecem ERİŞEN (SBA)\n\nArş.Gör.Dr. Gamze ZENGİN (SBA)\n\nArş.Gör.Dr. Ömer Faruk AKDEMİR (SBA)\n\nArş.Gör.Dr. Zehra KAPLAN (SBA)\n\nArş.Gör.Dr. Gökçesu Çılga KÖKEN (SBA)\n\nArş.Gör.Dr. Cennet KARADERE (SBA)\n\nArş.Gör.Dr. Büşranur ÇELİK (SBA)\n\nArş.Gör.Dr. Emine Meltem AKSU (SBA)\n\nArş.Gör.Dr. Muhsin BAL (SBA)\n\nArş.Gör.Dr. Ayşe AKAGÜNDÜZ (SBA)\n\nArş.Gör.Dr.Yasir HAŞİM (SBA)\n\nArş.Gör.Dr. Burak BUZ (SBA)\n\nArş.Gör.Dr. Emel YAVUZ\n\nArş.Gör.Dr. Ümran DAŞDEMİR\n\nSon güncelleme: 14 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Göğüs Hastalıkları Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/559b/deri-ve-zuhrevi-hastaliklari-anabilim-dali",
+     "baslik": "Deri ve Zührevi Hastalıkları Anabilim Dalı",
+     "guncelleme": "2026-12-02",
+     "metin": "Prof.Dr. Belkız UYAR (Başkan)\n\nDr.Öğr.Üyesi Zuhal METİN\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Feyza İŞİKAN EFE (SBA)\n\nArş.Gör.Dr. Beyzagül EMANET (SBA)\n\nArş.Gör.Dr. Şebnem DEMİRAL (SBA)\n\nArş.Gör.Dr. Nilüfer KILIÇ (SBA)\n\nArş.Gör.Dr. Emine Dilan DEMİRKIRDI (SBA)\n\nArş.Gör.Dr. Kadriye Sevgi İLÇİN (SBA)\n\nArş.Gör.Dr. Melek ESEN KARAKUŞ (SBA)\n\nArş.Gör.Dr. Mustafa Onur BÜYÜKYAVUZ (SBA)\n\nArş.Gör.Dr. Furkan KAYA (SBA)\n\nArş.Gör.Dr. Yusuf ÖZCAN (SBA)\n\nArş.Gör.Dr. Tolga OKUMUŞ (SBA)\n\nArş.Gör.Dr. OZAN ÇINAR (SBA)\n\nArş.Gör.Dr. Betül CİNGÖZ (SBA)\n\nArş.Gör.Dr. Ruken YİĞİT (SBA)\n\nArş.Gör.Dr. Ayfer URGAN\n\nArş.Gör.Dr. Mevlüt HALİTOĞULLARI\n\nArş.Gör.Dr. Meryem Meltem ÇETİNKAYA ÇETİN\n\nArş.Gör.Dr. Gökçe POYRAZOĞLU (SBA)\n\nArş.Gör.Dr. Nilsu KOÇANALI (SBA)\n\nSon güncelleme: 02 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Deri ve Zührevi Hastalıkları Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/d1fa/fiziksel-tip-ve-rehabilitasyon-anabilim-dali",
+     "baslik": "Fiziksel Tıp ve Rehabilitasyon Anabilim Dalı",
+     "guncelleme": "2026-12-03",
+     "metin": "Prof.Dr. Safinaz ATAOĞLU (Başkan)\n\nDoç.Dr. Tuba ERDEM SULTANOĞLU\n\nDr.Öğr.Üyesi Rumeysa SAMANCİ\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr.Tuğba EFE CEYLAN (SBA)\n\nArş.Gör.Dr. Gökçe Gizem YALIM (SBA)\n\nArş.Gör.Dr. Sümeyye UÇAR (SBA)\n\nArş.Gör.Dr. Büşra ÇAYLI (SBA)\n\nArş.Gör.Dr. Ömer YATKIN (SBA)\n\nArş.Gör.Dr. Mustafa Anıl KARAKUŞ (SBA)\n\nArş.Gör.Dr. Burcu ÖÇAL\n\nSon güncelleme: 03 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Fiziksel Tıp ve Rehabilitasyon Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/a0b6/halk-sagligi-anabilim-dali",
+     "baslik": "Halk Sağlığı Anabilim Dalı",
+     "guncelleme": "2026-12-02",
+     "metin": "Prof.Dr. Binali ÇATAK (Başkan V.)\n\nDr. Öğr. Üyesi Ahmet Furkan SÜNER\n\nTıpta Uzmanlık Öğrencileri\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Melike İrem KORKMAZ\n\nArş.Gör.Dr. Hülya BAKAY\n\nArş.Gör.Dr. Reyhan BOZKURT\n\nSon güncelleme: 02 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Halk Sağlığı Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/a969/c-hastaliklari-anabilim-dali",
+     "baslik": "İç Hastalıkları Anabilim Dalı",
+     "guncelleme": "2026-10-23",
+     "metin": "Prof.Dr. Onur EŞBAH - Tıbbi Onkoloji\n\nProf.Dr. Tansu SAV - Nefroloji\n\nProf.Dr. Serkan TORUN - Gastroenteroloji\n\nProf.Dr. Birgül ÖNEÇ - Hematoloji\n\nProf.Dr. Türkay AKBAŞ - Yoğun Bakım\n\nDoç.Dr. Filiz MERCANTEPE - Endokrinoloji ve Metabolizma\n\nDoç.Dr. Kürşad ÖNEÇ (Başkan) - Nefroloji\n\nDr.Öğr.Üyesi Alper KOÇ - Hematoloji\n\nDr.Öğr.Üyesi Bilge Nur SERİN\n\nDr.Öğr.Üyesi Mediha Nur KARAKÖSE\n\nDr.Öğr.Üyesi Emre DÖNMEZ - Gastroenteroloji\n\nDr.Öğr.Üyesi Emrah GÜLŞEN - Gastroenteroloji\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Züleyha İŞKUR (SBA)\n\nArş.Gör.Dr. Elif AYDIN (SBA)\n\nArş.Gör.Dr. Duygu ÜNAL (SBA)\n\nArş.Gör.Dr. Burak AFŞAR (SBA)\n\nArş.Gör.Dr. Ayşenur SANDALCI (SBA)\n\nArş.Gör.Dr. Ömer Faruk UNAN (SBA)\n\nArş.Gör.Dr. Elif Banu ASLAN ÇOBAN (SBA)\n\nArş.Gör.Dr. Muhammet KARADAĞ (SBA)\n\nArş.Gör.Dr. Abdullah MEMİŞ (SBA)\n\nArş.Gör.Dr. Sevcan KAHRİMAN (SBA)\n\nArş.Gör.Dr. Fatih Can YARDİM (SBA)\n\nArş.Gör.Dr. Derya KILIÇ ÖZYILMAZ (SBA)\n\nArş.Gör.Dr. Ahter YİĞENOLU KESER (Endokrin) Yan Dal\n\nArş.Gör.Dr. Ayşe AKPINAR (Endokrin) Yan Dal\n\nSon güncelleme: 23 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "İç Hastalıkları Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/cc58/kardiyoloji-anabilim-dali",
+     "baslik": "Kardiyoloji Anabilim Dalı",
+     "guncelleme": "2026-12-21",
+     "metin": "Prof.Dr. Osman KAYAPINAR\n\nProf.Dr. Cem ÖZDE (Başkan)\n\nDoç.Dr. İbrahim Halil DAMAR - (Fizyoloji)\n\nDr.Öğr.Üyesi Gülşah AKTÜRE\n\nDr.Öğr.Üyesi Ahmet Egemen SAYIN\n\nDr.Öğr.Üyesi Gökhan COŞKUN\n\nDr.Öğr.Üyesi Muhammet Fatih BAYRAKTAR\n\nDr.Öğr.Üyesi Ensar EKŞİ\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Hamdullah GÜZEL (SBA)\n\nArş.Gör.Dr. Mustafa Furkan DİLEK (SBA)\n\nArş.Gör.Dr. Merve GÜLER (SBA)\n\nArş.Gör.Dr. Mustafa Orhan KÖSE (SBA)\n\nArş.Gör.Dr. Asena Zeynep AĞSU (SBA)\n\nArş.Gör.Dr. Gizem Nur DURAN (SBA)\n\nArş.Gör.Dr. Tarık UZUNAL (SBA)\n\nArş.Gör.Dr. Emirhan ERDEM (SBA)\n\nArş.Gör.Dr. Ömer Alper KAYA (SBA)\n\nArş.Gör.Dr. Mehmet Ataman KOCA\n\nArş.Gör.Dr. Deniz ÇANKAYA\n\nArş.Gör.Dr. Şengül Yaren SELÇUK\n\nArş.Gör.Dr. Ömer Sinan ÖZTÜRK\n\nSon güncelleme: 21 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Kardiyoloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/4748/noroloji-anabilim-dali",
+     "baslik": "Nöroloji Anabilim Dalı",
+     "guncelleme": "2026-12-17",
+     "metin": "Doç.Dr. Ahmet YABALAK (Başkan)\n\nDoç.Dr. Mehmet HAMAMCI\n\nDr.Öğr.Üyesi Ayşegül ÖZYILMAZ\n\nDr.Öğr.Üyesi Hilmiye TOKMAK\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Mine AKSEL\n\nArş.Gör.Dr. Gizem ERKARACA KABAOĞLU (SBA)\n\nArş.Gör.Dr. Hakan Ekmel GÜNERİ (SBA)\n\nArş.Gör.Dr. Emre Kağan ILGAZ (SBA)\n\nArş.Gör.Dr. Ferhat GELMEZ (SBA)\n\nArş.Gör.Dr. Sinem ÖĞÜTCEN (SBA)\n\nArş.Gör.Dr. Alp Eren ÖZTÜRK (SBA)\n\nArş.Gör.Dr. Alperen BELAT (SBA)\n\nArş.Gör.Dr. Yağmur ÖZDEN ÖNDER (SBA)\n\nArş.Gör.Dr. Umut ARKAN (SBA)\n\nArş.Gör.Dr. Rabia DÜZGÜN KARAKAYA\n\nArş.Gör.Dr. Elmas Şule Lara ARAS\n\nSon güncelleme: 17 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Nöroloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/f53b/ruh-sagligi-ve-hastaliklari-anabilim-dali",
+     "baslik": "Ruh Sağlığı ve Hastalıkları Anabilim Dalı",
+     "guncelleme": "2026-12-07",
+     "metin": "Prof.Dr. Adnan ÖZÇETİN (Başkan)\n\nDr.Öğr.Üyesi Çisem YÜCEL\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Elif ÖZALTINDAĞ (SBA)\n\nArş.Gör.Dr. Eda Nur KUL (SBA)\n\nArş.Gör.Dr. Erkut YILDIZ (SBA)\n\nArş.Gör.Dr. Merve İŞLER (SBA)\n\nArş.Gör.Dr. Gülçin KARACAKURT (SBA)\n\nArş.Gör.Dr. Ayşe IŞILDAK (SBA)\n\nArş.Gör.Dr. Başak ÜSTEM (SBA)\n\nArş.Gör.Dr. Elif ÜNER (SBA)\n\nArş.Gör.Dr. Mertcan TAĞI (SBA)\n\nArş.Gör.Dr. Osman Gazi YAHŞİ (SBA)\n\nArş.Gör.Dr. Nuray ÇİFTKAYA (SBA)\n\nArş.Gör.Dr. Okan AKDENİZ\n\nArş.Gör.Dr. Zeynep GEZİCİ\n\nArş.Gör.Dr. Betül ÖZCAN\n\nArş.Gör.Dr. Osman Nuri BURUCU\n\nArş.Gör.Dr. Murathan Turan AKYILDIZ\n\nArş.Gör.Dr. Handan EKSİK\n\nSon güncelleme: 07 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Ruh Sağlığı ve Hastalıkları Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/107a/radyoloji-anabilim-dali",
+     "baslik": "Radyoloji Anabilim Dalı",
+     "guncelleme": "2026-12-08",
+     "metin": "Prof.Dr. Ömer ÖNBAŞ - Çocuk Radyolojisi\n\nProf.Dr. Elif Nisa ÜNLÜ\n\nDr.Öğr.Üyesi Mehmet Ali ÖZEL\n\nDr.Öğr.Üyesi İbrahim Feyyaz NALDEMİR (Başkan)\n\nDr.Öğr.Üyesi Büşra HAS\n\nDr.Öğr.Üyesi Ahmet Kerem İMREK\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Hasan BULGURCU\n\nArş.Gör.Dr.Cansu ŞENGÜL (SBA)\n\nArş.Gör.Dr. Gülceren GÖÇER (SBA)\n\nArş.Gör.Dr. Ahmet Emin SARI (SBA)\n\nArş.Gör.Dr. Şeyma AYDIN BULGURCU (SBA)\n\nArş.Gör.Dr. Mustafa DAĞLI (SBA)\n\nArş.Gör.Dr. Rümeysa KEKEÇ (SBA)\n\nArş.Gör.Dr. Buse SARI (SBA)\n\nArş.Gör.Dr. Aslıhan ÜNAL (SBA)\n\nArş.Gör.Dr. Fatma Nihan AYDEMİR (SBA)\n\nArş.Gör.Dr. Yavuz Selim ZENGİNBAL (SBA)\n\nArş.Gör.Dr. Zeynep ALKAŞ (SBA)\n\nArş.Gör.Dr. Halit MUHİTTİN (SBA)\n\nArş.Gör.Dr. Ayşenur MALKOÇ (SBA)\n\nArş.Gör.Dr. Mehmet KARAKAŞ (SBA)\n\nArş.Gör.Dr. Abdullah GÖKÇE (SBA)\n\nArş.Gör.Dr. Elif Özge BELAT\n\nArş.Gör.Dr. Emir Sefa ALTAN\n\nArş.Gör.Dr. Atay İZCİ\n\nArş.Gör.Dr. Ayşe Kübra ARSLAN\n\nArş.Gör.Dr. Neslinur DURMUŞ\n\nArş.Gör.Dr. Mahmut Sami SARAÇOĞLU\n\nArş.Gör.Dr. Fatih Mükremin TEK\n\nSon güncelleme: 08 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Radyoloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/dfac/tibbi-genetik-anabilim-dali",
+     "baslik": "Tıbbi Genetik Anabilim Dalı",
+     "guncelleme": "2026-11-12",
+     "metin": "Prof.Dr. Hüseyin YÜCE (Başkan)\n\nÖğr. Gör. Dr. Tuğce TORUN (Görevlendirme)\n\nSon güncelleme: 12 Kasım 2026",
+     "ekler": [],
+     "menu_adi": "Tıbbi Genetik Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/6566/tibbi-farmakoloji-anabilim-dali",
+     "baslik": "Tıbbi Farmakoloji Anabilim Dalı",
+     "guncelleme": "2026-06-30",
+     "metin": "Farmakoloji Anabilim Dalı\n\nSon güncelleme: 30 Haziran 2026",
+     "ekler": [
+      [
+       "Farmakoloji Anabilim Dalı",
+       "https://tip.duzce.edu.tr/sayfa/6566/farmakoloji-anabilim-dali"
+      ]
+     ],
+     "menu_adi": "Tıbbi Farmakoloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/20f6/anatomi-anabilim-dali",
+     "baslik": "Anatomi Anabilim Dalı",
+     "guncelleme": "2025-11-04",
+     "metin": "Prof.Dr. İsmail MALKOÇ\n\nProf.Dr. Serdar ÇOLAKOĞLU (Başkan)\n\nAraştırma Görevlileri\n\nAraş.Gör. Sıdıka KORKMAZ\n\nSon güncelleme: 04 Kasım 2025",
+     "ekler": [],
+     "menu_adi": "Anatomi Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/d9d4/biyofizik-anabilim-dali",
+     "baslik": "Biyofizik Anabilim Dalı",
+     "guncelleme": "2024-12-09",
+     "metin": "Prof.Dr. Anzel BAHADIR (Başkan)\n\nDoç.Dr. Fatih ŞENTÜRK\n\nDoç.Dr. Gülgün ÇAKMAK ARSLAN\n\nAraştırma Görevlileri\n\nSon güncelleme: 09 Aralık 2024",
+     "ekler": [],
+     "menu_adi": "Biyofizik Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/c341/biyoistatistik-ve-tibbi-bilisim-anabilim-dali",
+     "baslik": "Biyoistatistik Ve Tıbbi Bilişim Anabilim Dalı",
+     "guncelleme": "2024-05-10",
+     "metin": "Prof.Dr. Şengül CANGÜR (Başkan)\n\nDoç.Dr. Mehmet Ali SUNGUR\n\nSon güncelleme: 10 Mayıs 2024",
+     "ekler": [],
+     "menu_adi": "Biyoistatistik Ve Tıbbi Bilişim Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/0733/fizyoloji-anabilim-dali",
+     "baslik": "Fizyoloji Anabilim Dalı",
+     "guncelleme": "2025-07-29",
+     "metin": "Prof.Dr. Şerif DEMİR (Başkan)\n\nDoç.Dr. Ersin BEYAZÇİÇEK\n\nDoç.Dr. Özge BEYAZÇİÇEK\n\nAraştırma Görevlileri\n\nArş.Gör. Melis GÜLTEKİN\n\nSon güncelleme: 29 Temmuz 2025",
+     "ekler": [],
+     "menu_adi": "Fizyoloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/afd7/histoloji-ve-embriyoloji-anabilim-dali",
+     "baslik": "Histoloji ve Embriyoloji Anabilim Dalı",
+     "guncelleme": "2025-06-24",
+     "metin": "Dr.Öğr.Üyesi Kayıhan KARAÇOR (Başkan)\n\nSon güncelleme: 24 Haziran 2025",
+     "ekler": [],
+     "menu_adi": "Histoloji ve Embriyoloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/4711/tibbi-biyokimya-anabilim-dali",
+     "baslik": "Tıbbi Biyokimya Anabilim Dalı",
+     "guncelleme": "2025-09-24",
+     "metin": "Prof.Dr. Merve ALPAY (Başkan)\n\nDoç.Dr. Ceyhan HACIOĞLU\n\nDr.Öğr.Üyesi Ayşe Beyza BEKGÖZ\n\nAraştırma Görevlileri,\n\nArş. Gör. Dr. Sare UYURCA\n\nSon güncelleme: 24 Eylül 2025",
+     "ekler": [],
+     "menu_adi": "Tıbbi Biyokimya Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/7c51/tibbi-mikrobiyoloji-anabilim-dali",
+     "baslik": "Tıbbi Mikrobiyoloji Anabilim Dalı",
+     "guncelleme": "2026-12-03",
+     "metin": "Prof.Dr. İdris ŞAHİN\n\nProf.Dr. Şükrü ÖKSÜZ (Başkan)\n\nProf.Dr. Emel ÇALIŞKAN\n\nDr.Öğr.Üyesi Banu Hümeyra KESKİN\n\nDr.Öğr.Üyesi Emel AKBAŞ\n\nTıpta Uzmanlık Öğrencileri\n\nArş.Gör.Dr. Şermin BAYKOCA (SBA)\n\nArş.Gör.Dr. Elif Nur DALKIRAN EKŞİ (SBA)\n\nArş.Gör.Dr. Hüseyin DEMİR (SBA)\n\nArş.Gör.Dr. Selma İNCE (SBA)\n\nArş.Gör.Dr. Halil İbrahim ŞİMŞEK (SBA)\n\nArş.Gör.Dr. Semih BAŞARAN (SBA)\n\nArş.Gör.Dr. Hevin Diyar ESEN\n\nArş.Gör.Dr. İrem KAPLAN ALIN\n\nSon güncelleme: 03 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Tıbbi Mikrobiyoloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/7792/tibbi-biyoloji-anabilim-dali",
+     "baslik": "Tıbbi Biyoloji Anabilim Dalı",
+     "guncelleme": "2026-06-23",
+     "metin": "Prof.Dr. Görkem DÜLGER (Başkan)\n\nDoç.Dr. İlker KILIÇCIOĞLU\n\nAraştırma Görevlileri\n\nArş.Gör.Dr. Yener KURMAN\n\nSon güncelleme: 23 Haziran 2026",
+     "ekler": [],
+     "menu_adi": "Tıbbi Biyoloji Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/cb93/tip-egitimi-ve-bilisimi-anabilim-dali",
+     "baslik": "Tıp Eğitimi ve Bilişimi Anabilim Dalı",
+     "guncelleme": "2026-03-09",
+     "metin": "Dr.Öğr. Üyesi Ayten YILMAZ (Başkan)\n\nSon güncelleme: 09 Mart 2026",
+     "ekler": [],
+     "menu_adi": "Tıp Eğitimi ve Bilişimi Anabilim Dalı"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/a663/etkinlikler",
+     "baslik": "Etkinlikler",
+     "guncelleme": "2026-03-30",
+     "metin": "FAKÜLTEMİZDE 14 MART TIP BAYRAMI KUTLANDI\n\n25.11.2025 tarihinde Tıp Fakültesi 1. Sınıf Öğrencilerimiz Beyaz Önlüklerini Giydi\n\n2024-2025 Akademik Yılı Tıp Fakültesi Mezuniyet Töreni Gerçekleştirildi\n\nÜniversitemizde 14 Mart Tıp Bayramı Kutlandı\n\n01 Temmuz 2024 tarihinde 2023-2024 Akademik Yılı Tıp Fakültesi Mezuniyet Töreni Gerçekleştirildi\n\n22.11.2022 Tarihinde Üniversitemiz Tıp Fakültesi Öğrencilerimizin Beyaz Önlük Giyme Onuru\n\n16.11.2022 Tarihinde Üniversitemiz Tıp Fakültesi Kasım Ayı Konferans serisi kapsamında “Kalp Hastalarının Yaşam Tarzı Nasıl Olmalı?” başlıklı konferans düzenlendi.\n\n11.11.2022 Tarihinde Düzce 15 Temmuz Şehitler Anadolu Lisesi Öğrencileri Üniversitemizi Ziyaret Etti\n\n09.11.2022 Tarihinde Üniversitemiz Tıp Fakültesi Kasım Ayı Konferans serisi kapsamında “İlaç ve Akıl” başlıklı konferans düzenlendi.\n\n02.11.2022 Tarihinde Üniversitemiz Tıp Fakültesi Kasım Ayı Konferans serisi kapsamında “Neolotik’ten Bizans’a İstanbul Arkeolojisi: Yeni Kazılar, Yeni Keşifleri” başlıklı konferans düzenlendi.\n\n28.10.2022 Tarihinde Düzce Mevlana Mesleki ve Teknik Anadolu Lisesi’nden Üniversitemize Ziyaret\n\n28.10.2022 Tarihinde Üniversitemiz Tıp Fakültesi Ekim Ayı Konferans serisi kapsamında “Taş Oluşumu ve Tedavi Yöntemleri” başlıklı konferans düzenlendi.\n\n24.10.2022 Tarihinde Üniversitemiz Tıp Fakültesi Ekim Ayı Konferans serisi kapsamında “Laboratuvarda Numune Kabul ve Ret Kriterleri: Hata Nerede?” başlıklı konferans düzenlendi.\n\n18.10.2022 Tarihinde Türk Yoğun Bakım Derneği Bölge Toplantısı’nı Üniversitemizde Gerçekleştirdi.\n\n17.10.2022 Tarihinde Üniversitemiz I. Batı Karadeniz Metabolik Sendrom Sempozyumu’na Ev Sahipliği Yaptı.\n\n01.09.2022 Tarihinde Klinik Araştırmalar ve İyi Klinik Uygulamaları Eğitimi Kursu Gerçekleştirildi.\n\n01.07.2022 Tarihinde Ülkemizin Yeni Sağlık Neferleri Mezuniyet Gururu Yaşadı\n\n07.06.2022 Tarihinde Üniversitemiz Hastanesi’nde Dünya Tütünsüz Günü dolayısıyla Tıp Fakültesi Konferans Salonu’nda farkındalık eğitimi düzenlendi.\n\n17.05.2022 Tarihinde Üniversitemizde Nörofibromatosis Farkındalık Paneli Düzenlendi .\n\n06.05.2022 Tarihinde Ülkemizin Çeşitli İllerinden Gelen Fen Lisesi Öğrencilerinden Üniversitemize Ziyaret .\n\n29.04.2022 Tarihinde Düzce Turgut Özal Anadolu Lisesi Üniversitemiz Tıp Fakültesi’ni Ziyaret Etti .\n\n06.04.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Ali YAVUZCAN Tarafından \"Biz Çocuk İstiyoruz. Nelere Dikkat Etmeliyiz?\" Konulu Konferans Verildi.\n\n30.03.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Zerrin GAMSIZKAN Tarafından \"Aralıklı mı Beslenelim, Acıkmadan Yiyelim mi? Beslenmede Trend Yaklaşımlar\" Konulu Konferans Verildi.\n\n23.03.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Mustafa KOÇ Tarafından \"Ruh Sağlığını Anlama, Koruma ve Sürdürme\" Konulu Konferans Verildi.\n\n09.03.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Sinem KANTARCIOĞLU COŞKUN Tarafından \"Gluten Hassasiyeti Olmayan Bireylerde Glutensiz Beslenme; Madalyonun İki Yüzü\" Konulu Konferans Verildi.\n\n02.03.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Resul KARA Tarafından \"Bilgi Güvenliği Farkındalığı\" Konulu Konferans Verildi.\n\n23.02.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Zekeriya Okan KARADUMAN Tarafından \"Spor Yaralanmalarında Güncel Yaklaşımlar\" Konulu Konferans Verildi.\n\n16.02.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Abdulkadir KAYA Tarafından \"Sigara Pandemisi\" Konulu Konferans Verildi.\n\n29.12.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Murat KAYA Tarafından \"Nihavend Şarkılardan Bir Esinti\" Konulu Konferans Verildi.\n\n22.12.2021 T arihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Gülbin SEZEN Tarafından \"Çocukta Genel Anestezi Nörotoksisitesi Masal mı Gerçek mi?\" Konulu Konferans Verildi.\n\n15.12.2021 T arihinde Tıp Fakültemiz Konferans Salonunda Dr.Ögr. Üyesi Yusuf ŞENOĞLU Tarafından \"Ürogenital Kanserden Korkmayın\" Konulu Konferans Verildi.\n\n08.12.2021 T arihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr E. Yıldız DOYRAN, Doç.Dr. Tunç YILDIRIM, Doç.Dr. Burcu GÜNAY, Doç.Dr. Haluk YÜCEL ve Araş.Gör. T. Altan DOYRAN Tarafından \"Sanatın Evreni Üzerine Konuşmalar 2\" Konulu Konferans Verildi.\n\n01.12.2021 T arihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Murat KAYA Tarafından \"Behçet Hastalığı, Göz tutulumu ve Tarihçe\" Konulu Konferans Verildi. YouTube Linki\n\n25.11.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda 2021-2022 Yılında Kayıt olan Öğrencilerimize Beyaz Önlük Giydirme Töreni Yapıldı\n\n24.11.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Necmi AKSOY Tarafından \"Biyolojik Çeşitliliğin (Cennet Bahçesi'nin) Sonu mu? Yeni Bir Çağın Başlangıcı mı? Antroposen Cağ 1\" Konulu Konferans Verildi. YouTube Linki\n\n18.11.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda 2020-2021 Yılında kayıt Olan öğrencilerimize Beyaz Önlük Giydirme Töreni Yapıldı.\n\n10.11.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr. Öğr. Üyesi Cahit TEMİZKAN Tarafından \"Çocuk Acilde Ajitasyon\" Konulu Konferans Verildi. YouTube Linki\n\n03.11.2021.Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Atilla ÖNMEZ Tarafından \"Metabolik Sendrom: Mahşerin Dört Atlısı\" Konulu Konferans Verildi.\n\n27.10.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. E. Yıldız DOYRAN, Doç.Dr. Burhan YILMAZ, Dr.Öğr.Üyesi Süleyman İNCEEFE, Dr.Öğr.Üyesi Mehmet ÖRS ve Öğr.Gör. Hüseyin BARAN Tarafından \"Sanatın Evreni Üzerine Konuşmalar 1\" Konulu Konferans Verildi. YouTube Linki\n\n20.10.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Meral KEÇEOĞLU Tarafından \"Modern Tıpta Arı Ürünlerinin Yeri ve Önemi\" Konulu Konferans Verildi. YouTube Linki\n\n13.10.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Birgül ÖNEÇ Tarafından \"Kraliyet Hastalığı Hemofilide Mutlu Sona Doğru\" Konulu Konferans Verildi.\n\n06.10.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Yıldız DEĞİRMENCİ Tarafından \"Parkinson Son Mudur\" Konulu Konferans Verildi.\n\n2020-2021 Tıp Fakültesi Öğrencilerimiz Mezun Olmanın Gururunu Yaşadı.\n\n07.04.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Nihal YURTERİ ÇETİN Tarafından \"Otizm Spektrum Bozukluğu İyileşir mi?\" Konulu Konferans Verildi. YouTube Linki\n\n31.03.2021 T arihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Pınar YILDIZ Tarafından \"Tüberküloz hala bir Halk Sağlığı Sorunu mu\" Konulu Konferans Verildi. YouTube Linki\n\n17.03.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Tansu SAV Tarafından \"Sağlıklı Yaşam İçin Böbrek Sağlığı\" Konulu Konferans Verildi.\n\n10.03.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Hasan SULTANOĞLU Tarafından \"Afetlerde Acil Yönetimi\" Konulu Konferans Verildi.\n\n03.03.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Onur EŞBAH Tarafından \"Kanser ve Yeni Ufuklar\" Konulu Konferans Verildi.\n\n24.02.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Aysel KARACA Tarafından \"Mindfulness Kavramı ve Sağlıkla İlişkisi\" Konulu Konferans Verildi. YouTube Linki\n\n20.01.2021. Tarihinde Tıp fakültemiz Konferans Salonunda Doç.Dr. Emin ÖZLÜ Tarafından \"Ameliyatsız Estetik Uygulamalar ve Cilt Gençleştirme Yöntemleri\" Konulu Konferans Verildi.\n\n13.01.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Öğr.Gör. Berat KARAKUÇ ve Arş.Gör. Nurcan BAHADIR Tarafından \"Müzik Terapi ve Uygulamaları\" Konulu Konferans Veridi. YouTube Linki\n\n06.01.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Fikret Gökhan GÖYNÜMER Tarafından \"İdeal Gebelik Takibi\" Konulu Konferans Verildi. YouTube Linki\n\n23.12.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Alpaslan YÜKSEL Tarafından \"Yaşlanan Erkeğin Korkulu Rüyası; Benign Prostat Hiperplazisi\" Konulu Konferans Verildi. YouTube Linki\n\n16.12.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Mevlüt PEHLİVAN Tarafından \"Obezite Pandemisi\" Konulu Konferans Verildi. YouTube Linki\n\n02.12.2020 T arihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Nevin İNCE Tarafından \"HIV'i Tanıyor muyuz?\" Konulu Konferans Verildi. YouTube Linki\n\n25.11.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Ender GÜÇLÜ Tarafından \"Ses Sağlığı ve Koruması\" Konulu Konferans Verildi. YouTube Linki\n\n18.11.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Murat KABAKLIOĞLU Tarafından \"Sünnetin Yaşı Var mı?\" Konulu Konferans Verildi. YouTube Linki\n\n11.11.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Öğr.Gör Dilek DEMİREZEN Tarafından \"Bağımlılık mı Bağlılık mı?\" Konulu Konferans Verildi. YouTube Linki\n\n04.11.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Kemal PEKER tarafından \"Transplantasyon\" Konulu Konferans Verildi.\n\nSon güncelleme: 30 Mart 2026",
+     "ekler": [
+      [
+       "FAKÜLTEMİZDE 14 MART TIP BAYRAMI KUTLANDI",
+       "https://tip.duzce.edu.tr/sayfa/f84c/fakultemizde-14-mart-tip-bayrami-kutlandi"
+      ],
+      [
+       "25.11.2025 tarihinde Tıp Fakültesi 1. Sınıf Öğrencilerimiz Beyaz Önlüklerini Giydi",
+       "https://tip.duzce.edu.tr/duyuru/c7da/ogrencilerimiz-beyaz-onluklerini-giydi"
+      ],
+      [
+       "2024-2025 Akademik Yılı Tıp Fakültesi Mezuniyet Töreni Gerçekleştirildi",
+       "https://tip.duzce.edu.tr/duyuru/afb6/2024-2025-akademik-yili-tip-fakultesi-mezuniyet-toreni"
+      ],
+      [
+       "Üniversitemizde 14 Mart Tıp Bayramı Kutlandı",
+       "https://tip.duzce.edu.tr/duyuru/b8c8/14-mart-tip-bayrami-kutlamasi"
+      ],
+      [
+       "01 Temmuz 2024 tarihinde 2023-2024 Akademik Yılı Tıp Fakültesi Mezuniyet Töreni Gerçekleştirildi",
+       "https://tip.duzce.edu.tr/duyuru/e94b/fakultemiz-2023-2024-egitim-ogretim-yili-mezuniyet-torenimiz-1-temmuz-2024-tarihinde-gerceklestirildi"
+      ],
+      [
+       "22.11.2022 Tarihinde Üniversitemiz Tıp Fakültesi Öğrencilerimizin Beyaz Önlük Giyme Onuru",
+       "https://duzce.edu.tr/duyuru/af7a/tip-fakultesi-ogrencilerimizin-beyaz-onluk-giyme-onuru?fbclid=IwAR3eHXPqsjDEMVAviKre1c8THFhscAeoswvE3FAtIATibHylVaa0pzz8am8"
+      ],
+      [
+       "16.11.2022 Tarihinde Üniversitemiz Tıp Fakültesi Kasım Ayı Konferans serisi kapsamında “Kalp Hastalarının Yaşam Tarzı Nasıl Olmalı?” başlıklı konferans düzenlendi.",
+       "https://duzce.edu.tr/duyuru/e448/kalp-hastalarinin-yasam-tarzi-nasil-olmali?fbclid=IwAR3VPYuW2SDNI18HlgM2TjcxdfPaVU5UDbrbcXnlA3zLeV0WP3WdZe_N4D0"
+      ],
+      [
+       "11.11.2022 Tarihinde Düzce 15 Temmuz Şehitler Anadolu Lisesi Öğrencileri Üniversitemizi Ziyaret Etti",
+       "https://duzce.edu.tr/duyuru/a2d3/duzce-15-temmuz-sehitler-anadolu-lisesi-ogrencileri-universitemizi-ziyaret-etti?fbclid=IwAR3-G8PS9xMcOfWk6palzz_hoHtw0r_H2DLmzhEzSdp7MTZfbd_h-_juJGw"
+      ],
+      [
+       "09.11.2022 Tarihinde Üniversitemiz Tıp Fakültesi Kasım Ayı Konferans serisi kapsamında “İlaç ve Akıl” başlıklı konferans düzenlendi.",
+       "https://duzce.edu.tr/duyuru/917a/nanoteknoloji-lac-sektorunde-buyuk-umutlar-dogurdu?fbclid=IwAR1zBPmwqz_fsgdok6Q82FwVRVemz6pPjQqkwzXH4fZ3AXO25ZD0srZ7FCs"
+      ],
+      [
+       "02.11.2022 Tarihinde Üniversitemiz Tıp Fakültesi Kasım Ayı Konferans serisi kapsamında “Neolotik’ten Bizans’a İstanbul Arkeolojisi: Yeni Kazılar, Yeni Keşifleri” başlıklı konferans düzenlendi.",
+       "https://l.facebook.com/l.php?u=https%3A%2F%2Fduzce.edu.tr%2Fduyuru%2Ff46e%2Fkazilar-kadim-sehir-stanbulun-her-donemde-onemli-bir-yerlesim-yeri-oldugunu-gosteriyor%3Ffbclid%3DIwAR1dTByfXoM8jd8b6r4ErAVIohRb5VLXJ3zWIUKYj9F29RIYv0eHZ6Acucs&h=AT02Ypuy901hdXR_MyKQB0E-x4GxU2gyDlLJkK5GI7aV4HLkNYH3W5Vcm6vUSuvgWRGCsV6JlUhNkXaerAiAgWgJlPEVecYG4Vv3IRWBiezZqU7VKpebeoAK72WFIH8-D4Fr&__tn__=-UK-R&c[0]=AT0tABQXD7NNzPFPMPp1AQX4sLXKv5EHHhcNO-qHE0r9oBwsXYCX3Q7dZscsblZH_aoavzC8viVefyGvSr71F1OXptijDFeWna8qx5jB0D4n6Ewg5e4SfOPgHKR_wXKnSCCZNdNyEAyyPPLxAw1M_y-aAapHlMcdLHztolrb5ttI06WUP9IRnBYJkyErIlVTf0ZV70O05ZEW"
+      ],
+      [
+       "28.10.2022 Tarihinde Düzce Mevlana Mesleki ve Teknik Anadolu Lisesi’nden Üniversitemize Ziyaret",
+       "https://duzce.edu.tr/duyuru/fd63/duzce-mevlana-mesleki-ve-teknik-anadolu-lisesinden-universitemize-ziyaret?fbclid=IwAR2Qg5JXaf5w-gbzEe3foaWKUh-nXa6X5-jpMQJg2VBxFp7G2EAMxlykAaI"
+      ],
+      [
+       "28.10.2022 Tarihinde Üniversitemiz Tıp Fakültesi Ekim Ayı Konferans serisi kapsamında “Taş Oluşumu ve Tedavi Yöntemleri” başlıklı konferans düzenlendi.",
+       "https://l.facebook.com/l.php?u=https%3A%2F%2Fduzce.edu.tr%2Fduyuru%2Ff0e5%2Ftas-olusumu-ve-tedavi-yontemleri-anlatildi%3Ffbclid%3DIwAR1Om3rHP2SAcY9FJ3vJp-62N4RTju-hHo2NcuiOY_viFOyhXgdswdEXQ9c&h=AT1ew59aHiGjMXJb4WFz59BWSQDysDNTEx6ZTM3x9CjbRp6keJjyXSFIzjdiV35c7rNbNWT5fcMYya3pgNpmn2OxMjNYLLZ_Yigfhy-OjVP7aA7-S1_EMVWy6_TAAUHh0dus&__tn__=-UK-R&c[0]=AT1e-YzNJSCz7rqd0W2l3a_Nni6W5KYGHONi_Y9Nt-FKREzBLsGXxZSuK8VcMecvyVE-hnKnUPpHHvsLmTE4BQMgl79JPb5XlEsr1o1K9Q0gUBmpflGvZ-LXGSWGfeEBqy5eLRSTgfcr7oGOPRKq2gzPVEefs74LSApBK_BUfbgCUoQ4VCwgPA1rc9y4cNbBXmRJ4A-OUeaG"
+      ],
+      [
+       "24.10.2022 Tarihinde Üniversitemiz Tıp Fakültesi Ekim Ayı Konferans serisi kapsamında “Laboratuvarda Numune Kabul ve Ret Kriterleri: Hata Nerede?” başlıklı konferans düzenlendi.",
+       "https://duzce.edu.tr/duyuru/accf/laboratuvarda-numune-kabul-ve-ret-kriterleri-anlatildi?fbclid=IwAR0S1lgzR5sJSc8MrAastdEDSLu3JAIBFDn2-L3Cnd5mMU4k5AAwhGXeTs8"
+      ],
+      [
+       "18.10.2022 Tarihinde Türk Yoğun Bakım Derneği Bölge Toplantısı’nı Üniversitemizde Gerçekleştirdi.",
+       "https://duzce.edu.tr/duyuru/d270/turk-yogun-bakim-dernegi-bolge-toplantisini-universitemizde-gerceklestirdi"
+      ],
+      [
+       "17.10.2022 Tarihinde Üniversitemiz I. Batı Karadeniz Metabolik Sendrom Sempozyumu’na Ev Sahipliği Yaptı.",
+       "https://duzce.edu.tr/duyuru/e6b9/universitemiz-bati-karadeniz-metabolik-sendrom-sempozyumuna-ev-sahipligi-yapti"
+      ],
+      [
+       "01.09.2022 Tarihinde Klinik Araştırmalar ve İyi Klinik Uygulamaları Eğitimi Kursu Gerçekleştirildi.",
+       "https://duzce.edu.tr/duyuru/3359/duzce-getatda-ulkemizi-dunyaya-acabilir"
+      ],
+      [
+       "01.07.2022 Tarihinde Ülkemizin Yeni Sağlık Neferleri Mezuniyet Gururu Yaşadı",
+       "https://duzce.edu.tr/duyuru/93b7/ulkemizin-yeni-saglik-neferleri-mezuniyet-gururu-yasadi?fbclid=IwAR1TEcO75nFlUP5GX_g36I4yLMULhN5H33UryyIKKWKvQn6wOEIcsOcRShE"
+      ],
+      [
+       "07.06.2022 Tarihinde Üniversitemiz Hastanesi’nde Dünya Tütünsüz Günü dolayısıyla Tıp Fakültesi Konferans Salonu’nda farkındalık eğitimi düzenlendi.",
+       "https://duzce.edu.tr/duyuru/8de6/her-yil-dunyada-8-milyon-nsanin-olumune-yol-aciyor?fbclid=IwAR396OmCNgpVc7yOZ8lMAhQfRT86TDDYf8Di6N07LIBOQQY9TSBTAQPXBUc"
+      ],
+      [
+       "17.05.2022 Tarihinde Üniversitemizde Nörofibromatosis Farkındalık Paneli Düzenlendi",
+       "https://duzce.edu.tr/duyuru/1f98/universitemizde-norofibromatosis-farkindalik-paneli-duzenlendi?fbclid=IwAR2xph3H8yLpBpId8JlaTZJ4J1gdl5WnJUe6wVUMoOkiz8CnOuiA1XTSPug"
+      ],
+      [
+       "06.05.2022 Tarihinde Ülkemizin Çeşitli İllerinden Gelen Fen Lisesi Öğrencilerinden Üniversitemize Ziyaret",
+       "https://l.facebook.com/l.php?u=https%3A%2F%2Fduzce.edu.tr%2Fduyuru%2F12f4%2Fulkemizin-cesitli-llerinden-gelen-fen-lisesi-ogrencilerinden-universitemize-ziyaret%3Ffbclid%3DIwAR2yAggwxvkP6YWNq-Ed_ToK_it8rn4ZTqcu06ElfTAdm5MTV168Gwhe6Gw&h=AT0tcOQegNMzohE6c6Mp7iVayu7r8nBEgC-IXlmz-PoGIsvNzMRWpJ6CJI2LKFoM_d5EXR7XVuKTezORYTJp1feK5UdxQzF0q4vJnVocmpmbO2mMxlQcVuHrJBnPN9BC-AkO&__tn__=-UK-R&c[0]=AT0C2kBro8knvOJrYsbBjRyOotwbR8v0enZaDEr_BoyztNqzBAAlhBqbtMqLs5Wu36ISchPxZU_nlkc9FuSyQD44SLXMci7ZIN3tg71ds5ff2S5OxLT_v4kTrZiu9IziMZJaAqGXrcs0yhisqcQRboFxDspCssUQ_yzyio4kXm_SmxYt2pobIreg3_8okOp5Wc2ZzFDv4NHZx2Y"
+      ],
+      [
+       "29.04.2022 Tarihinde Düzce Turgut Özal Anadolu Lisesi Üniversitemiz Tıp Fakültesi’ni Ziyaret Etti",
+       "https://duzce.edu.tr/duyuru/d70c/duzce-turgut-ozal-anadolu-lisesi-universitemiz-tip-fakultesini-ziyaret-etti?fbclid=IwAR0fiiX-XQN5WVsdvpwmmnRUvatNZ-H171VRMPrFJXnEXsUkixM84RwMQWM"
+      ],
+      [
+       "06.04.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Ali YAVUZCAN Tarafından \"Biz Çocuk İstiyoruz. Nelere Dikkat Etmeliyiz?\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/c2b4/cocuk-sahibi-olmak-steyen-ciftlere-oneriler?fbclid=IwAR0XryuXrgxf7MJhRoy5XhRvowSKW5eKyCvMql_jtIUYUxZ_Qf2OtePNVm8"
+      ],
+      [
+       "30.03.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Zerrin GAMSIZKAN Tarafından \"Aralıklı mı Beslenelim, Acıkmadan Yiyelim mi? Beslenmede Trend Yaklaşımlar\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/9735/en-sagliklisi-surdurulebilir-deal-kilo?fbclid=IwAR2jDZ2ghxbv_oU4S4xrB5cdRKKXxHkxnG3ijWOocSOep1jmqVHaY0oaQ5Y"
+      ],
+      [
+       "23.03.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Mustafa KOÇ Tarafından \"Ruh Sağlığını Anlama, Koruma ve Sürdürme\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/0809/duygulari-yasama-sekli-ruh-sagligi-hakkinda-bilgi-veriyor?fbclid=IwAR2akeGDG2yyPQSAb-8BKQk4lZgYlWssB1O4uix8y0c5FCka03ZE92CbjzE"
+      ],
+      [
+       "09.03.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Sinem KANTARCIOĞLU COŞKUN Tarafından \"Gluten Hassasiyeti Olmayan Bireylerde Glutensiz Beslenme; Madalyonun İki Yüzü\" Konulu Konfera",
+       "https://duzce.edu.tr/duyuru/b020/glutensiz-beslenme-le-lgili-dogru-bilinen-yanlislara-dikkat-cekildi?fbclid=IwAR0d_EMRwl1OWRkx2vPFpafTUv-38QC3eFI9IA2UwZ1CggOtt8t5YhG8tIw"
+      ],
+      [
+       "02.03.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Resul KARA Tarafından \"Bilgi Güvenliği Farkındalığı\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/7f8a/bilgi-guvenligi-farkindaliktir?fbclid=IwAR04nxI-bz8wKDyNw_F1Zns0kNtvVtqmkN1tGURr8BjLGgK3mQJ_kVlkBFA"
+      ],
+      [
+       "23.02.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Zekeriya Okan KARADUMAN Tarafından \"Spor Yaralanmalarında Güncel Yaklaşımlar\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/04c5/egzersizlerde-asiri-zorlamalar-kazalara-ve-sakatliklara-yol-acabilir?fbclid=IwAR2WXq3I-ufR25SeOLvgC6_Wq1pzSaY65Yx2UJj3QhXQTUMKy7lhorO-ulc"
+      ],
+      [
+       "16.02.2022 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Abdulkadir KAYA Tarafından \"Sigara Pandemisi\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/a13a/turkiyede-her-yil-100-bin-kisi-sigara-nedeniyle-yasamini-yitiriyor?fbclid=IwAR3qADjPYp24vc48AMDhj3MTN0lnnelORycFPkS62PBbo9K2XkHm0-M_qSs"
+      ],
+      [
+       "29.12.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Murat KAYA Tarafından \"Nihavend Şarkılardan Bir Esinti\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/6dc9/tip-fakultesi-korusundan-muzik-ziyafeti?fbclid=IwAR0JP8XgTPQgDfZ6_p2K02UmA-Jfb6RPf2Fkd6PBgA_r4y69dyQE55gNswo"
+      ],
+      [
+       "22.12.2021 T arihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Gülbin SEZEN Tarafından \"Çocukta Genel Anestezi Nörotoksisitesi Masal mı Gerçek mi?\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/905c/cocukta-genel-anestezi-norotoksisitesi-masal-mi-gercek-mi?fbclid=IwAR3i_g-wiNCY6uL9UCyXbV75DuptO0HCuA0nWCtBFU1X917Nf20Isan5-PY"
+      ],
+      [
+       "15.12.2021 T arihinde Tıp Fakültemiz Konferans Salonunda Dr.Ögr. Üyesi Yusuf ŞENOĞLU Tarafından \"Ürogenital Kanserden Korkmayın\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/d7a6/urogenital-kanserden-korkmayin?fbclid=IwAR3mIDazgiQqFPEoQiI25qSkDk2C45At0V47LIdsFwuszftR4CtGG-ZUwVE"
+      ],
+      [
+       "08.12.2021 T arihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr E. Yıldız DOYRAN, Doç.Dr. Tunç YILDIRIM, Doç.Dr. Burcu GÜNAY, Doç.Dr. Haluk YÜCEL ve Araş.Gör. T. Altan DOYRAN Tarafından \"Sanatın Evre",
+       "https://duzce.edu.tr/duyuru/61ff/aralik-ayi-konferanslarinda-sanatin-evreni-ele-alindi?fbclid=IwAR3Wk-nMGXVMAFTX1a-VtN6lvJWsL6oqbmhGvoH3JOgKuZceI4nEM59v0dk"
+      ],
+      [
+       "01.12.2021 T arihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Murat KAYA Tarafından \"Behçet Hastalığı, Göz tutulumu ve Tarihçe\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/c46d/nadir-gorulen-kronik-bir-hastalik-behcet-hastaligi?fbclid=IwAR13Yg6cMm0LTElzz-LzjNkqR13SE4x0GrVcehnc_v-jsk3PcGGX44mNpjg"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=BiLZ1mG0q70"
+      ],
+      [
+       "25.11.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda 2021-2022 Yılında Kayıt olan Öğrencilerimize Beyaz Önlük Giydirme Töreni Yapıldı",
+       "https://duzce.edu.tr/duyuru/6b09/beyaz-onlukleriyle-hayatlarini-nsan-sagligina-adayacaklar?fbclid=IwAR2Oj6fHtEk_ziwZL5KNK0JmX8HikV5g-L54zHQZNtwwJ_hyM1QI1vJoCdQ"
+      ],
+      [
+       "24.11.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Necmi AKSOY Tarafından \"Biyolojik Çeşitliliğin (Cennet Bahçesi'nin) Sonu mu? Yeni Bir Çağın Başlangıcı mı? Antroposen Cağ 1\" Konulu Kon",
+       "https://duzce.edu.tr/duyuru/995f/yasam-tarzi-degisiklikleri-ile-diyabet-kontrol-altina-alinabilir?fbclid=IwAR2cFEKQBFbByvKiVPVzffqQT6Gt6_G1jamcBlPe3BYdOa86gRp_3l1NSk8"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=0FPXhKGJ0r0&t=20s"
+      ],
+      [
+       "18.11.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda 2020-2021 Yılında kayıt Olan öğrencilerimize Beyaz Önlük Giydirme Töreni Yapıldı.",
+       "https://duzce.edu.tr/duyuru/c1ac/ogrencilerimiz-beyaz-onlukleriyle-hekimlik-meslegine-lk-adimlarini-atti?fbclid=IwAR0DcEOgUss_hNdDEdTqKEDAEbxuHNx_bFMHSKS0h7kcowZCnqZXIJkM48A"
+      ],
+      [
+       "10.11.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr. Öğr. Üyesi Cahit TEMİZKAN Tarafından \"Çocuk Acilde Ajitasyon\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/c48b/saglik-calisanlarinin-siddete-ugrama-riski-16-kat-daha-fazla?fbclid=IwAR3h0xSCOQ8ZwzL7V8y8UtGhDGzmQe6hrr_AKUAsReixB20v80-bmiP2WNc"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=LWSZsURmOOk"
+      ],
+      [
+       "03.11.2021.Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Atilla ÖNMEZ Tarafından \"Metabolik Sendrom: Mahşerin Dört Atlısı\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/a6a5/hicbir-lac-yasam-tarzi-degisikliginden-daha-etkin-degil?fbclid=IwAR3zREdb-7RNE0FzEaexmA8oj2NML9Sycm5Vsh_EPnn52V6sLw0S53GxQUk"
+      ],
+      [
+       "27.10.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. E. Yıldız DOYRAN, Doç.Dr. Burhan YILMAZ, Dr.Öğr.Üyesi Süleyman İNCEEFE, Dr.Öğr.Üyesi Mehmet ÖRS ve Öğr.Gör. Hüseyin BARAN Tarafından \"S",
+       "https://duzce.edu.tr/duyuru/0790/ekim-ayi-konferanslarinda-sanatin-evreni-konusuldu?fbclid=IwAR11mKABO_a5DfFrwJuOPBdg8-3CX85ipK6rxxmcAcBqCHHBl84dfSZ8aCc"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=1--YTC1OCj4"
+      ],
+      [
+       "20.10.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Meral KEÇEOĞLU Tarafından \"Modern Tıpta Arı Ürünlerinin Yeri ve Önemi\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/bbe5/modern-tipta-ari-urunleri-anlatildi?fbclid=IwAR3yH5NVLpmVIEzyUFAsRBggTV7KeEf4WGQaS4RpOcE5d8l0Wh09_jmB_rM"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=C14jP_R_aGQ"
+      ],
+      [
+       "13.10.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Birgül ÖNEÇ Tarafından \"Kraliyet Hastalığı Hemofilide Mutlu Sona Doğru\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/ff91/hemofili-tedavisinde-son-10-yilda-devrimsel-nitelikte-gelismeler-yasandi?fbclid=IwAR1ry6ukJShyUbyDM3oqkCw34S3VzEpoa7jYBPYnsA94PLSOzyK5WVRFFmM"
+      ],
+      [
+       "06.10.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Yıldız DEĞİRMENCİ Tarafından \"Parkinson Son Mudur\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/4461/parkinson-son-degildir?fbclid=IwAR0vrnkdQyKy0OTbbK2kFLitaX32SPc1iT5XaQh65R0Ue5Op2nfmpFvpg2U"
+      ],
+      [
+       "2020-2021 Tıp Fakültesi Öğrencilerimiz Mezun Olmanın Gururunu Yaşadı.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/4c14/mezuniyet-toreni"
+      ],
+      [
+       "07.04.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Nihal YURTERİ ÇETİN Tarafından \"Otizm Spektrum Bozukluğu İyileşir mi?\" Konulu Konferans Verildi.",
+       "https://duzce.edu.tr/duyuru/4168/otizmde-erken-tani-onemli?fbclid=IwAR0DZyFVj2t8cTwC0BpaQ-Ow4rQ3ME895znhaWE7FsGK8pUKQkoadC5wJo4"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=Q7VPrzsa4ig"
+      ],
+      [
+       "31.03.2021 T arihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Pınar YILDIZ Tarafından \"Tüberküloz hala bir Halk Sağlığı Sorunu mu\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/e514/tuberkiloz-hala-bir-halk-sagligi-sorunu-mu"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=CiLmTDAdnjs"
+      ],
+      [
+       "17.03.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Tansu SAV Tarafından \"Sağlıklı Yaşam İçin Böbrek Sağlığı\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/cee1/saglikli-yasam-cin-bobrek-sagligi"
+      ],
+      [
+       "10.03.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Hasan SULTANOĞLU Tarafından \"Afetlerde Acil Yönetimi\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/605a/afetlerde-acil-yonetimi"
+      ],
+      [
+       "03.03.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Onur EŞBAH Tarafından \"Kanser ve Yeni Ufuklar\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/7038/kanser-ve-yeni-ufuklar"
+      ],
+      [
+       "24.02.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Aysel KARACA Tarafından \"Mindfulness Kavramı ve Sağlıkla İlişkisi\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/e0be/mindfulness-kavrami-ve-saglikla-liskisi"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=g2A14rtX_GY"
+      ],
+      [
+       "20.01.2021. Tarihinde Tıp fakültemiz Konferans Salonunda Doç.Dr. Emin ÖZLÜ Tarafından \"Ameliyatsız Estetik Uygulamalar ve Cilt Gençleştirme Yöntemleri\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/f737/ameliyatsiz-estetik-uygulamalar-ve-cilt-genclestirme-yontemleri"
+      ],
+      [
+       "13.01.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Öğr.Gör. Berat KARAKUÇ ve Arş.Gör. Nurcan BAHADIR Tarafından \"Müzik Terapi ve Uygulamaları\" Konulu Konferans Veridi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/fd58/muzik-terapi-ve-uygulamalari"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=J6hxWbdRaII"
+      ],
+      [
+       "06.01.2021 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Fikret Gökhan GÖYNÜMER Tarafından \"İdeal Gebelik Takibi\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/59bd/deal-gebelik-takibi"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=niigtbP_ZTs"
+      ],
+      [
+       "23.12.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Alpaslan YÜKSEL Tarafından \"Yaşlanan Erkeğin Korkulu Rüyası; Benign Prostat Hiperplazisi\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/639a/yaslanan-erkegin-korkulu-ruyasi-benign-prostat-hiperplazisi"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=JgGF_-Y2bCk"
+      ],
+      [
+       "16.12.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Mevlüt PEHLİVAN Tarafından \"Obezite Pandemisi\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/ea17/obezite-pandemisi"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=v-cPcOoH6JY"
+      ],
+      [
+       "02.12.2020 T arihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Nevin İNCE Tarafından \"HIV'i Tanıyor muyuz?\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/71f5/hvi-taniyor-muyuz"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=RaB1MDwDKTc"
+      ],
+      [
+       "25.11.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Prof.Dr. Ender GÜÇLÜ Tarafından \"Ses Sağlığı ve Koruması\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/3568/ses-sagligi-ve-korumasi"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=J5ky0M7zE-M"
+      ],
+      [
+       "18.11.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Dr.Öğr.Üyesi Murat KABAKLIOĞLU Tarafından \"Sünnetin Yaşı Var mı?\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/b9b9/sunnetin-yasi-var-mi"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=7_D8LKQ9W08"
+      ],
+      [
+       "11.11.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Öğr.Gör Dilek DEMİREZEN Tarafından \"Bağımlılık mı Bağlılık mı?\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/6385/bagimlilik-mi-baglilik-mi"
+      ],
+      [
+       "YouTube Linki",
+       "https://www.youtube.com/watch?v=dmgsZbMH1FA"
+      ],
+      [
+       "04.11.2020 Tarihinde Tıp Fakültemiz Konferans Salonunda Doç.Dr. Kemal PEKER tarafından \"Transplantasyon\" Konulu Konferans Verildi.",
+       "https://tip.duzce.edu.tr/akademik/fakulte/tip/7b6c/transplantasyon"
+      ]
+     ],
+     "menu_adi": "Etkinlikler"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/7B39/onaylanmis-ders-programlari",
+     "baslik": "Onaylanmış Ders Programları",
+     "guncelleme": "2026-08-10",
+     "metin": "Dönem ve Staj Programları Arşivi\n\nSon güncelleme: 10 Ağustos 2026",
+     "ekler": [
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/28c9bbf2-1d9d-41a6-91da-2e8368823419"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/4df7330b-7711-4f5c-8e1b-8072d93a2571"
+      ],
+      [
+       "Dönem 2",
+       "https://tip.duzce.edu.tr/Dokumanlar/tip/Dosyalar/Donem/2017-2018-Dönem-2.pdf"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/f277fd98-c5ca-4de3-96e0-334ed3568517"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/8c1673e2-c323-44e0-b158-1aa0a80cced4"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/76f119f7-60f1-4593-83bd-b5373c70ca4a"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/c854bf56-9c7b-443b-9ea0-dcbb3f1bf408"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/5cd29e77-66db-44ce-82e5-1c8c650e6d12"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/67fc4b4c-e8c4-4b95-98ca-cf43982f94c8"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/0e308b77-5113-41bb-b41c-8cc1bae8e9f3"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/bc48f72f-c548-40ff-8d53-70ecd021f951"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/595f0f07-989f-47cd-9e8f-3e6e906d635e"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/ef464b60-8839-495d-9ce2-fa59a8fe1277"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/eb5878c0-5403-41a5-ab6a-cc747f116484"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/ecbaff08-468e-496f-90ad-420dc07158e0"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/dbee9ec6-651a-4774-a621-548d35ba4ff7"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/5766cfa3-59c6-4e38-a9dd-6b774d17c288"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/02e44f1b-2a39-443c-8201-e4a351343687"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/9abee186-d9fb-4a6f-b70a-14af4a7c644c"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/1f6a7ad4-a0fa-4088-a5e8-de71259b6c2b"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/aecba512-f008-4414-b255-7c1c13e6c5b2"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/ac40b80d-8741-4460-b37d-0dd68d962ac0"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/ed1943c3-7ce7-4e10-851f-3f70ecc68f27"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/c3e14b5a-1162-4611-a672-f3e732ee8a8c"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/5285170f-2a20-41fd-b85e-4dfe3a5e3a30"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/d87aa744-306c-4d8f-854b-5f670f2c5257"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/76d8ef5a-6f98-45b9-ad8b-6b13a45c7361"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/d97bca3c-fcef-4269-9a92-d9b618e21b09"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/d667f409-f021-42a7-af26-5ac64a9ac515"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/6156682d-506f-4153-8285-3789cc5847de"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/1467b89a-4dae-403b-a9aa-bfd16ee10566"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/b28de078-6270-4f08-bdff-2c79cccfc4a3"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/b136b631-c773-4e10-ba1b-69ac19874ce9"
+      ],
+      [
+       "Dönem 4 (Staj dahil)",
+       "https://content.duzce.edu.tr/file/5a5313f5-3b86-40ed-888a-e6391363ba94"
+      ],
+      [
+       "Dönem 5 (Staj dahil)",
+       "https://content.duzce.edu.tr/file/7e0b32b9-3095-4a3f-bdf9-92712d95c0cb"
+      ],
+      [
+       "Dönem 6 Staj Programı",
+       "https://content.duzce.edu.tr/file/f3db59f3-e830-4345-b12a-a2b12f5e37f7"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/135f806d-62a3-4c7a-a73c-0d763c9a2281"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/8fb5dc0b-ae5a-493e-9671-0bc007ecd74a"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/3cdfecab-b9f1-49cf-9b4f-a0d1c62e1fb6"
+      ],
+      [
+       "Dönem 4 (Staj dahil)",
+       "https://content.duzce.edu.tr/file/16b97a5f-81e0-4995-a72e-90f95d8689b9"
+      ],
+      [
+       "Dönem 5 (Staj dahil)",
+       "https://content.duzce.edu.tr/file/315855a7-b27f-402e-b43f-b25f5397cec6"
+      ],
+      [
+       "Dönem 6 Staj Programı",
+       "https://content.duzce.edu.tr/file/aeae28e4-acb5-4f3e-9594-7436c4df6448"
+      ]
+     ],
+     "menu_adi": "Onaylanmış Ders Programları"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/56EA/egitim-programlari-arsiv",
+     "baslik": "Eğitim Programları Arşiv",
+     "guncelleme": "2025-03-05",
+     "metin": "Not: Bazı dosyalar sıkıştırılmış dosya formatındadır. İndirdikten sonra WinZip ya da WinRar gibi programlarla açabilirsiniz.\n\n2002-2003 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2003-2004 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2004-2005 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2005-2006 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2006-2007 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2007-2008 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2008-2009 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2009-2010 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2010-2011 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2011-2012 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2012-2013 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2013-2014 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2014-2015 Eğitim Öğretim Yılı Ders Programları: Dönem 1 Dönem 2 Dönem 3 Dönem 4 Dönem 5\n\n2015-2016 Eğitim Öğretim Yılı Ders Programları: Dönem 1 Dönem 2 Dönem 3 Dönem 4 Dönem 5\n\n2016-2017 Eğitim Öğretim Yılı Ders Programları: Dönem 1 Dönem 2 Dönem 3 Dönem 4 Dönem 5\n\n2017-2018 Eğitim Öğretim Yılı Ders Programları: Dönem 1 Dönem 2 Dönem 3 Dönem 4 Dönem 5\n\n2018-2019 Eğitim Öğretim Yılı Ders Programları: Dönem 1 Dönem 2 Dönem 3 Dönem 4 Dönem 5\n\n2019-2020 Eğitim Öğretim Yılı Ders Programları: Dönem 1 Dönem 2 Dönem 3 Dönem 4 Dönem 5\n\n2020-2021 Eğitim Öğretim Yılı Ders Programları: Dönem 1 Dönem 2 Dönem 3 Dönem 4 Dönem 5\n\n2021-2022 Eğitim Öğretim Yılı Ders Programları: Dönem 1 Dönem 2 Dönem 3 Dönem 4 Dönem 5\n\n2022-2023 Eğitim Öğretim Yılı Ders Programları: Tümü\n\n2023-2024 Eğitim Öğretim Yılı Ders Programları: Tümü\n\nSon güncelleme: 05 Mart 2025",
+     "ekler": [
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/1445c8bf-c077-4dd5-aa15-cf392a15f63c"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/170dc801-411b-4e1b-825e-05900e36b60d"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/35be5272-7aa7-46b9-a3aa-d9a808d4fe84"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/5dadf032-4925-4a0c-93e2-8e28335ff888"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/20cb3148-7bf1-4de9-b6c9-87a18c240cab"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/ca0bcc5f-e4dd-4b3e-9f5b-a3e5c212bcdf"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/797ca81c-866a-4c6f-b5c6-0f0f513cce82"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/09797659-c295-43b3-9426-60d91f7d1996"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/da9c93cb-37da-43a9-8333-cc4746cb4e2d"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/278b3eea-14a4-4c79-a571-e5807ac6dd4d"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/4fda595e-3410-407f-9fc0-850bb6a33c1d"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/e90f53de-1b19-48be-91aa-103865006143"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/eaf0ee04-ecd6-4e5a-aef0-fc02a7e901c4"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/68134907-e85f-4d51-b325-64b9375e6035"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/f1895c96-468b-4afd-af39-f4885dd4e952"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/7c19ffa4-ddb2-4d7f-9a42-ac8108e0ce6e"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/38dd98c2-7a13-4c0c-a594-a8bcc6269ab5"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/50a8a52a-9adf-4a80-a061-14c7e6662fc3"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/28c9625c-19d0-4bcb-9ea4-117b3a3fc461"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/ec69af60-e8ba-406c-8a75-bc36a7ea8d7d"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/69c3673f-ab80-462f-a6e8-fd6eca4c2b36"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/557ef938-111c-4096-a9ec-17f518e907e6"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/c04db9cc-f1f0-446e-9619-8e26d70329c0"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/100d8bfc-1d82-4946-9f47-b4cbe44a58de"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/56ff545c-0736-42e1-b16f-a057a249e54e"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/0c9de792-9c14-42c7-99d1-7a4b6336a8cf"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/6151cec7-51bb-4bf8-87a5-9a8f1c6a8a2d"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/ab625508-b858-4dae-9548-03111ad57ff0"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/82b0ca44-acd7-4e8f-b7b8-6262669b5339"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/2de79c83-7684-4758-befe-58e2c13e5056"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/d29dee0d-4d52-423f-ad7a-1679e09bc5c6"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/316a9cca-1a62-40ea-8b51-8cfca927f01c"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/3446c164-1f42-4601-b0da-4d0be198def4"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/8a9dce74-a043-48c9-868f-fb7773a04175"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/f4a94607-4670-4427-8efc-e5905e5b32ed"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/1443e389-09b7-4001-b357-3afb4fad7470"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/7bce53ce-d654-44d0-ada0-4f8758d9e4a0"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/9b6877ee-80a5-4410-be9f-4edf704363d1"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/d94abc2c-6697-4033-aa92-6a4b3df123af"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/390a6551-1bca-4c53-8b7f-df4de8c19296"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/223204b3-1a3e-46d2-a52b-5e81dd40b6cb"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/bb2bbacf-7a9d-4d00-86db-5eaaccc66aec"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/290ae149-772a-466a-8565-6d267dbf5a97"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/b5dd709d-3dfb-4111-94a2-f0c3943a7e3b"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/9dc8c25c-3403-4680-8e6f-26850de22dcd"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/c50a6893-548d-4d5b-b196-14eb62249452"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/1f20847b-c799-4b3a-ae9b-394cb3f88c1f"
+      ],
+      [
+       "Dönem 1",
+       "https://content.duzce.edu.tr/file/9d0cd8c3-e948-4705-ba3e-642f657a80af"
+      ],
+      [
+       "Dönem 2",
+       "https://content.duzce.edu.tr/file/dfdc9aa8-28f9-48b4-bb08-6bc0ded509be"
+      ],
+      [
+       "Dönem 3",
+       "https://content.duzce.edu.tr/file/bc8c5f2d-6802-4af1-a0bb-ce8180f05ae7"
+      ],
+      [
+       "Dönem 4",
+       "https://content.duzce.edu.tr/file/c8ded5d5-5aad-421c-9434-2ec28256f9d3"
+      ],
+      [
+       "Dönem 5",
+       "https://content.duzce.edu.tr/file/d2787c7c-c878-43fa-83b4-f7cd50c14f4a"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/a987e6eb-127a-408d-b0d6-3043ff6d5541"
+      ],
+      [
+       "Tümü",
+       "https://content.duzce.edu.tr/file/69bdc8a6-58e4-401b-99ee-4748fa17ca9a"
+      ]
+     ],
+     "menu_adi": "Eğitim Programları Arşivi"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/86b0/ogrenim-ucretleri",
+     "baslik": "Öğrenim Ücretleri",
+     "guncelleme": "2026-09-11",
+     "metin": "2026-2027 Eğitim-Öğretim Yılı Öğrenim Ücretleri\n\nSon güncelleme: 11 Eylül 2026",
+     "ekler": [
+      [
+       "2026-2027 Eğitim-Öğretim Yılı Öğrenim Ücretleri",
+       "https://ogrenciisleri.duzce.edu.tr/sayfa/9bab/harc-ucretleri"
+      ]
+     ],
+     "menu_adi": "Öğrenim Ücretleri"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/7df3/obs-sfre-alma-degstrme",
+     "baslik": "OBS ŞİFRE ALMA-DEĞİŞTİRME",
+     "guncelleme": "2021-09-29",
+     "metin": "Öğrenci e-posta bilgileri nasıl öğrenilir?\n\nÖğrenci Bilgi Sistemine (OBS) nasıl giriş yapılır?\n\nÖğrenci Bilgi Sistemi (OBS) şifre mi unuttum, nasıl alabilirim?\n\nSon güncelleme: 29 Eylül 2021",
+     "ekler": [
+      [
+       "Öğrenci e-posta bilgileri nasıl öğrenilir?",
+       "https://content.duzce.edu.tr/file/1d0d5e5e-896f-44af-986e-55fb9612f35f"
+      ],
+      [
+       "Öğrenci Bilgi Sistemine (OBS) nasıl giriş yapılır?",
+       "https://content.duzce.edu.tr/file/a7f46a2b-9b34-4fc9-9767-5c2498428163"
+      ],
+      [
+       "Öğrenci Bilgi Sistemi (OBS) şifre mi unuttum, nasıl alabilirim?",
+       "https://content.duzce.edu.tr/file/6b81e297-225e-4159-8155-445f9623a422"
+      ]
+     ],
+     "menu_adi": "OBS Şifre İşlemleri"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/30D8/ogrenci-temsilcileri",
+     "baslik": "Öğrenci Temsilcileri",
+     "guncelleme": "2026-06-26",
+     "metin": "2026-2027 Akademik Yılı\n\nDönem 1 Temsilcisi : ..............\n\nDönem 2 Temsilcisi : Es*** UĞ***\n\nDönem 3 Temsilcisi : Ni*** Na*** EM***\n\nDönem 4 Temsilcisi : On*** KA***\n\nDönem 5 Temsilcisi : Bi*** AY***\n\nDönem 6 Temsilcisi : Ek*** Em*** ŞA***\n\nFakülte Temsilcisi : Ek*** Em*** ŞA***\n\nÖğrenci Senatosu Temsilcisi: Ni*** Na*** EM***\n\nSon güncelleme: 26 Haziran 2026",
+     "ekler": [],
+     "menu_adi": "Öğrenci Temsilcileri"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/35A1/ogrenci-topluluklari",
+     "baslik": "Öğrenci Toplulukları",
+     "guncelleme": "2026-11-26",
+     "metin": "Topluluk Adı Topluluk Danışmanı\n\nCansağlığı Topluluğu Prof. Dr. Şerif DEMİR\n\nEntelektüel Tıp Topluluğu Doç. Dr. Mustafa BOĞAN\n\nGeleneksel Tamamlayıcı Tıp Topluluğu Dr. Öğr. Üyesi Ayten YILMAZ\n\nGenç Yeryüzü Doktorları Topluluğu Prof. Dr. Şükrü ÖKSÜZ\n\nGenç Yeşilay Topluluğu Prof. Dr. Tijen ACAR\n\nTıp Öğrencileri Birliği Topluluğu Prof. Dr. İdris ŞAHİN\n\nBilimsel Araştırma Topluluğu Prof. Dr. Merve ALPAY\n\nTıp Fakültesi Müzik ve Sanat Topluluğu Dr. Öğr. Üyesi Bekir TUNCA\n\nSon güncelleme: 26 Kasım 2026",
+     "ekler": [],
+     "tablolar": [
+      [
+       [
+        "Topluluk Adı",
+        "Topluluk Danışmanı"
+       ],
+       [
+        "Cansağlığı Topluluğu",
+        "Prof. Dr. Şerif DEMİR"
+       ],
+       [
+        "Entelektüel Tıp Topluluğu",
+        "Doç. Dr. Mustafa BOĞAN"
+       ],
+       [
+        "Geleneksel Tamamlayıcı Tıp Topluluğu",
+        "Dr. Öğr. Üyesi Ayten YILMAZ"
+       ],
+       [
+        "Genç Yeryüzü Doktorları Topluluğu",
+        "Prof. Dr. Şükrü ÖKSÜZ"
+       ],
+       [
+        "Genç Yeşilay Topluluğu",
+        "Prof. Dr. Tijen ACAR"
+       ],
+       [
+        "Tıp Öğrencileri Birliği Topluluğu",
+        "Prof. Dr. İdris ŞAHİN"
+       ],
+       [
+        "Bilimsel Araştırma Topluluğu",
+        "Prof. Dr. Merve ALPAY"
+       ],
+       [
+        "Tıp Fakültesi Müzik ve Sanat Topluluğu",
+        "Dr. Öğr. Üyesi Bekir TUNCA"
+       ]
+      ]
+     ],
+     "menu_adi": "Öğrenci Toplulukları"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/D402/kanunlar",
+     "baslik": "Kanunlar",
+     "guncelleme": "2025-02-28",
+     "metin": "2547 Yükseköğretim Kanunu\n\n2914 Yükseköğretim Personel Kanunu\n\n657 Devlet Memurları Kanunu\n\n4734 Kamu İhale Kanunu\n\n5018 Kamu Mali Yönetim ve Kontrol Kanunu\n\nSon güncelleme: 28 Şubat 2025",
+     "ekler": [
+      [
+       "",
+       "https://tip.duzce.edu.tr/Dokumanlar/tip/ae443a39-39c9-4c3a-aa77-35068f15e909_2547.pdf"
+      ]
+     ],
+     "menu_adi": "Kanunlar"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/BD35/tuzukler",
+     "baslik": "Tüzükler",
+     "guncelleme": "2025-02-28",
+     "metin": "Tıpta Uzmanlık Tüzüğü (mülga)\n\nSon güncelleme: 28 Şubat 2025",
+     "ekler": [
+      [
+       "Tıpta Uzmanlık Tüzüğü",
+       "https://tip.duzce.edu.tr/Dokumanlar/tip/8ef841ac-335f-45c2-b4f8-3ed2a8aae861_tiptauzmanlik.pdf"
+      ]
+     ],
+     "menu_adi": "Tüzükler"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/1003/yonetmelikler",
+     "baslik": "Yönetmelik",
+     "guncelleme": "2026-04-09",
+     "metin": "Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği (01.02.2026)\n\nYükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği\n\nDoktorluk,Hemşirelik vs Programlarının Asgari Eğitim Koşullarının Belirlenmesine Dair Yönetmelik\n\nAraştırma ve Uygulama Hastanesi Yönetmeliği\n\nİlac Ve Biyolojik Ürünlerin Klinik Araştırmaları Hakkında Yönetmelik\n\nTıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği\n\nSon güncelleme: 09 Nisan 2026",
+     "ekler": [
+      [
+       "Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönetmeliği (01.02.2026)",
+       "https://content.duzce.edu.tr/file/b132d3a1-4bc4-476b-80f8-381ea5ee231b"
+      ],
+      [
+       "Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği",
+       "https://content.duzce.edu.tr/file/77861562-627f-458b-807d-4b82b4b7a5d6"
+      ],
+      [
+       "Doktorluk,Hemşirelik vs Programlarının Asgari Eğitim Koşullarının Belirlenmesine Dair Yönetmelik",
+       "https://content.duzce.edu.tr/file/10e05afa-bb77-420c-a9a4-6de878a17d67"
+      ],
+      [
+       "Araştırma ve Uygulama Hastanesi Yönetmeliği",
+       "https://www.duzce.edu.tr/dosya/yonetmelik/011_saumy.pdf"
+      ],
+      [
+       "Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği",
+       "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=39700&MevzuatTur=7&MevzuatTertip=5"
+      ]
+     ],
+     "menu_adi": "Yönetmelikler"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/357E/yonergeler",
+     "baslik": "Yönergeler",
+     "guncelleme": "2026-07-31",
+     "metin": "Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönergesi (Güncel)\n\nTıp Fakültesi Eğitim-Öğretim ve Sınav Yönergesi (Eski)\n\nTıp Fakültesi Akademik Öğrenci Danışmanlığı Yönergesi\n\nTıp Fakültesi Eğitim Öğretim Üst Kurulu Yönergesi\n\nTıp Fakültesi Eğitim Programı Yapısı ve İçeriğini Geliştirme Alt Komisyonu Kuruluş ve Çalışma Yönergesi\n\nTıp Fakültesi Lisans Eğitim- Öğretim Koordinatörler Kurulu Çalışma Yönergesi\n\nTıp Fakültesi İntörn Öğrencilerin Eğitim ve Çalışma Yönergesi\n\nTıp Fakültesi Mezuniyet Öncesi Program Değerlendirme Alt Komisyonu Yönergesi (2020)\n\nTıp Fakültesi Ölçme ve Değerlendirme Yönergesi\n\nTıp Fakültesi Sürekli Mesleki Gelişim Kurulu Yönergesi\n\nTıp Fakültesi Tıpta Uzmanlık Tez Hazırlama ve Değerlendirme Yönergesi\n\nTıp Fakültesi Tez Yazım Klavuzu Tez Değerlendirme Formu\n\nD.Ü. Azami Öğrenim Süresi Sonunda Yapılacak İşlemlere İlişkin Yönerge (06.08.2025 Tarihli 2025/133 Nolu Senato Kararı)\n\nDÜ Bilimsel Araştırma Projeleri Destekleme Yönergesi ( 18.05.2017 tarih ve 2017/113 sayılı Senato Kararı )\n\nDÜ Diploma, Diploma Defteri, Geçici Mezuniyet Belgesi ve Diğer Belgelerin Düzenlenmesine İlişkin Yönerge\n\nDÜ Girişimsel Olmayan Sağlık Araştırmaları Etik Kurulu İşleyiş Yönergesi\n\nDÜ Hayvan Deneyleri Yerel Etik Kurulu Kuruluş ve İşleyiş Yönergesi\n\nDÜ Öğrenci Konseyi Yönergesi\n\nDÜ Öğrenci Toplulukları Yönergesi( 08.10.2025 tarih ve 2025/185)\n\nDÜ Özel Gereksinimli Öğrenciler için Eğitimde Fırsat Eşitliği Yönergesi\n\nSon güncelleme: 31 Temmuz 2026",
+     "ekler": [
+      [
+       "Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönergesi (Güncel)",
+       "https://content.duzce.edu.tr/file/39fa6ead-52cc-4765-96bd-33d65b797e77"
+      ],
+      [
+       "Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönergesi (Eski)",
+       "https://content.duzce.edu.tr/file/40ac4b08-6612-4827-b012-9d108a58c8f9"
+      ],
+      [
+       "Tıp Fakültesi Akademik Öğrenci Danışmanlığı Yönergesi",
+       "https://content.duzce.edu.tr/file/24a223d6-06a3-4bed-8650-353bde7b0b89"
+      ],
+      [
+       "Tıp Fakültesi Eğitim Öğretim Üst Kurulu Yönergesi",
+       "https://content.duzce.edu.tr/file/41fe46ae-2ec7-4087-a30e-664fa70899c7"
+      ],
+      [
+       "Tıp Fakültesi Eğitim Programı Yapısı ve İçeriğini Geliştirme Alt Komisyonu Kuruluş ve Çalışma Yönergesi",
+       "https://content.duzce.edu.tr/file/f6860f45-118d-4e12-9d3c-20696d224ba9"
+      ],
+      [
+       "Tıp Fakültesi Lisans Eğitim- Öğretim Koordinatörler Kurulu Çalışma Yönergesi",
+       "https://content.duzce.edu.tr/file/1cd628ee-61e9-48fe-9c55-3bbcea4efd7c"
+      ],
+      [
+       "Tıp Fakültesi İntörn Öğrencilerin Eğitim ve Çalışma Yönergesi",
+       "https://content.duzce.edu.tr/file/8d9b1f02-a6ce-40f4-b9a5-e2d3bb05f3b6"
+      ],
+      [
+       "Tıp Fakültesi Mezuniyet Öncesi Program Değerlendirme Alt Komisyonu",
+       "https://content.duzce.edu.tr/file/78ef80a4-17ed-4a3c-bbaf-5be1ab4f60c0"
+      ],
+      [
+       "Tıp Fakültesi Ölçme ve Değerlendirme Yönergesi",
+       "https://content.duzce.edu.tr/file/8189a6f6-884f-40de-93ae-ede2f041aeba"
+      ],
+      [
+       "Tıp Fakültesi Sürekli Mesleki Gelişim Kurulu Yönergesi",
+       "https://content.duzce.edu.tr/file/a97b9065-07c1-478c-98e7-ca020f8bd81c"
+      ],
+      [
+       "Tıp Fakültesi Tıpta Uzmanlık Tez Hazırlama ve Değerlendirme Yönergesi",
+       "https://content.duzce.edu.tr/file/eefb2a86-4768-4fb4-989d-898a4ebd09b2"
+      ],
+      [
+       "Tıp Fakültesi Tez Yazım Klavuzu",
+       "https://content.duzce.edu.tr/file/5f30b8c9-c451-4a74-ae26-94c73949bbbb"
+      ],
+      [
+       "Tez Değerlendirme Formu",
+       "https://tip.duzce.edu.tr/Dokumanlar/tip/f0e88e7c-3f4e-4935-9fb9-0eb83c92fa51_tezdegform.pdf"
+      ],
+      [
+       "D.Ü. Azami Öğrenim Süresi Sonunda Yapılacak İşlemlere İlişkin Yönerge",
+       "https://content.duzce.edu.tr/file/fd0a81a4-fb71-4dc8-b1a9-aa0dc2ac3c7b"
+      ],
+      [
+       "DÜ Bilimsel Araştırma Projeleri Destekleme Yönergesi",
+       "https://www.bap.duzce.edu.tr/yonetmelik.aspx?idd=3"
+      ],
+      [
+       "(",
+       "https://www.bap.duzce.edu.tr/haber_goster.aspx?id=44"
+      ],
+      [
+       "DÜ Diploma, Diploma Defteri, Geçici Mezuniyet Belgesi ve Diğer Belgelerin Düzenlenmesine İlişkin Yönerge",
+       "https://content.duzce.edu.tr/file/ad235054-bc2c-4dc5-af9d-4667b8e12c3b"
+      ],
+      [
+       "DÜ Girişimsel Olmayan Sağlık Araştırmaları Etik Kurulu İşleyiş Yönergesi",
+       "https://content.duzce.edu.tr/file/9f373e86-f456-4020-a82e-28e753f63c95"
+      ],
+      [
+       "DÜ Hayvan Deneyleri Yerel Etik Kurulu Kuruluş ve İşleyiş Yönergesi",
+       "https://tip.duzce.edu.tr/Dokumanlar/tip/ccb35664-5784-4be5-8309-228fa98202df_deneyhayvanlarietikkurulyonerge.pdf"
+      ],
+      [
+       "DÜ Öğrenci Konseyi Yönergesi",
+       "https://content.duzce.edu.tr/file/1a2fceba-a6af-426c-abc5-ee3f6bf5ac41"
+      ],
+      [
+       "DÜ Öğrenci Toplulukları Yönergesi( 08.10.2025 tarih ve 2025/185)",
+       "https://content.duzce.edu.tr/file/58d7e511-f29a-483c-9829-8310f993c06f"
+      ],
+      [
+       "DÜ Özel Gereksinimli Öğrenciler için Eğitimde Fırsat Eşitliği Yönergesi",
+       "https://engelsiz.duzce.edu.tr/sayfa/d52e/duzce-unverstes-ozel-gereksnml-ogrencler-cn-egtmde-frsat-estlg-yonerges"
+      ]
+     ],
+     "menu_adi": "Yönergeler"
+    },
+    {
+     "url": "https://tip.duzce.edu.tr/sayfa/f84c/fakultemizde-14-mart-tip-bayrami-kutlandi",
+     "baslik": "Fakültemizde 14 Mart Tıp Bayramı Kutlandı",
+     "guncelleme": "2026-03-30",
+     "metin": "Fakültemiz tarafından düzenlenen “14 Mart Tıp Bayramı” Tıp Fakültesi Konferans Salonu’nda gerçekleştirildi.\n\nPrograma; Rektörümüz Prof. Dr. Nedim Sözbir, Rektör Yardımcımız Prof. Dr. Ali Öztürk, Üniversitemiz Tıp Fakültesi Dekanı Prof. Dr. Muhammet Ali Kayıkçı, Sa ğlık Bilimleri Fakültesi Dekanı Prof. Dr. Şerif Demir, Sanat Tasarım ve Mimarlık Fakültesi Dekanı Prof. Dr. Kazım Özkan Ertürk, Üniversitemiz sa ğlık çalışanları, akademik ve idari personelimiz ile öğrencilerimiz katıldı.\n\nProgramın açılış konuşmasını gerçekleştiren Fakültemiz Dekanı Prof. Dr. Muhammet Ali Kayıkçı, Türk tıbbının gelişmesine emek veren tüm hekimleri saygıyla anmak ve onurlandırmak amacıyla bir araya geldiklerini ifade etti.\n\n14 Mart’ın sadece bayram olmadığını, bu kutsal mesleğin temellerinin atıldığı önemli bir dönüm noktası olduğuna dikkat çeken Prof. Dr. Muhammet Ali Kayıkçı, ülkemizdeki tıp eğitiminin tarihsel süreci hakkında bilgiler paylaştı. Her gün özveriyle çalışan; doktorlar, hemşireler, teknisyenler, temizlik görevlileri ve hasta bakıcılar olmak üzere tüm sağlık çalışanlarının yaşadığı zorlukları hatırlamak ve onlara duyulan saygıyı pekiştirmek için bugün ün önemli bir fırsat olduğunu söyleyen Prof. Dr. Kayıkçı, daha sa ğlıklı bir toplum oluşturmak için inançlarının tam olduğuna işaret ederek 14 Mart Tıp Bayramı’nı kutladı.\n\nKonuşmasını yapmak üzere kürsüye davet edilen Rektörümüz Prof. Dr. Nedim Sözbir, 14 Mart Tıp Bayramı’nın, 14 Mart 1827’de, II. Mahmut döneminde ilk modern tıp okulu Tıbhane-i Amire ve Cerrahhane-i Amire’nin kurulmasıyla başladığını belirtti. Bayramın bugünkü anlamını kazanmasının, 1919 yılında İstanbul’un işgali sırasında tıp öğrencilerinin işgale karşı direniş ve protesto eylemi olarak bugün ü kutlamasıyla başladığını dile getiren Rektörümüz, Tıp Bayramı’nın Türkiye’de sadece mesleki bir kutlama değil, vatanseverlik sembolü olarak görüldüğünü de vurguladı.\n\nÜniversiteleri; bilginin üretildiği, bilimsel araştırmaların yürütüldüğü ve geleceğin hekimlerinin yetiştirildiği önemli kurumlar olarak nitelendiren Rektörümüz, Üniversitemiz Tıp Fakültesi’nin de eğitim, araştırma ve sa ğlık hizmetlerini bir arada yürüterek bölgemize ve ülkemize önemli katkılar sunduğunun altını çizdi.\n\nAçılış konuşmalarının ardından Üniversitemiz Sanat Tasarım ve Mimarlık Fakültesi tarafından 14 Mart Tıp Bayramına özel düzenlenen Müzik Dinletisi icra edildi. Müzik Bölümü Başkanı Prof. Dr. Haluk Yücel tarafından hazırlanan ve öğrencilerimizin birbirinden değerli eserleri başarıyla seslendirdiği müzik dinletisi katılımcılar tarafından ilgi ve beğeniyle takip edildi. 14 Mart Tıp Bayramı etkinliği, teşekkür belgesi takdiminin ardından sona erdi.\n\nSon güncelleme: 30 Mart 2026",
+     "ekler": [],
+     "menu_adi": "FAKÜLTEMİZDE 14 MART TIP BAYRAMI KUTLANDI"
+    }
+   ],
+   "duyurular": [
+    {
+     "kod": "0049",
+     "adres": "https://tip.duzce.edu.tr/duyuru/0049/seminer",
+     "baslik": "Seminer",
+     "yayin": "2026-12-23",
+     "alindi": false
+    },
+    {
+     "kod": "804c",
+     "adres": "https://tip.duzce.edu.tr/duyuru/804c/donem-2-mikrobiyoloji-pratik-sinavi-yeni-tarih-duyurusu",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-09",
+     "alindi": true,
+     "guncelleme": "2026-12-09",
+     "metin": "Dönem 2 Mikrobiyoloji Pratik Sınavı Yeni Tarih Duyurusu\n\nOlumsuz hava koşulları nedeniyle 8 Aralık 2026 tarihinde eğitime ara verilmesi sebebiyle yapılamayan Dönem 2 Kan Dolaşımı ve Solunum Sistemi Ders Kurulu Mikrobiyoloji Pratik Sınavı , 9 Aralık 2026 tarihli Fakülte Kurulu kararı doğrultusunda ertelenmiştir.\n\nSöz konusu pratik sınav, 10 Aralık 2026 Perşembe günü saat 13.30 'da yapılacaktır.\n\nÖğrencilerimize önemle duyurulur.",
+     "ekler": []
+    },
+    {
+     "kod": "848f",
+     "adres": "https://tip.duzce.edu.tr/duyuru/848f/ngilizce-final-sinavi-hakkinda",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-07",
+     "alindi": true,
+     "guncelleme": "2026-12-07",
+     "metin": "İngilizce I Final Sınavı Hakkında\n\nFinal Sınavı Yer ve Tarihi\n\nTarih : 07 Ocak 2027 Perşembe Saat : 17:00 Bina : Atatürk Eğitim ve Kültür Merkezi",
+     "ekler": []
+    },
+    {
+     "kod": "21f7",
+     "adres": "https://tip.duzce.edu.tr/duyuru/21f7/turk-dili-ve-ataturk-lk-ve-nkilap-tarihi-ortak-fnal-snav",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-07",
+     "alindi": true,
+     "guncelleme": "2026-12-07",
+     "metin": "Türk Dili I ve Atatürk İlk. ve İnkılap Tarihi I (Ortak) FİNAL SINAVI\n\nTürk Dili I ve Atatürk İlk. ve İnkılap Tarihi I\n\nOrtak Final Sınavı Yer ve Tarihi:\n\nTarih : 05 Ocak 2027 Salı Saat : 10:00 - 10:45 Bina-Kat : Sağlık Bilimleri Fakültesi - 1. Kat Salon No : 4 , 5, 6\n\nYabancı Uyruklu Öğrenciler: Bina-Kat : Sağlık Bilimleri Fakültesi - 2. Kat Salon No : 3",
+     "ekler": []
+    },
+    {
+     "kod": "52f9",
+     "adres": "https://tip.duzce.edu.tr/duyuru/52f9/ogrencilerimizden-beyaz-onlukleriyle-mesleki-yolculuklarina-anlamli-adim",
+     "baslik": "Duyuru",
+     "yayin": "2026-11-30",
+     "alindi": true,
+     "guncelleme": "2026-12-01",
+     "metin": "Öğrencilerimizden Beyaz Önlükleriyle Mesleki Yolculuklarına Anlamlı Adım\n\nFakültemiz 1.sınıf öğrencilerine yönelik düzenlenen “2026 Akademik Yılı Önlük Giydirme Töreni”, akademisyenlerimiz, öğrencilerimiz ve ailelerin katılımıyla Tıp Fakültesi Konferans Salonu’nda gerçekleştirildi.\n\nYoğun ilginin olduğu programa; Rektörümüz Prof. Dr. Nedim Sözbir, Rektör Yardımcımız Prof. Dr. Ali Öztürk, Tıp Fakültesi Dekanımız Prof. Dr. Muhammet Ali Kayıkçı, Tıp Fakültesi Hastanesi Başhekimimiz Prof. Dr. Cengiz Tuncer, Tıp Fakültesi öğretim üyelerimiz ve öğrencilerimiz ile aileleri katıldı.\n\n“Beyaz Önlük Sorumluluğun, Vicdanın, Merhametin, Bilginin ve Etik Değerlerin de Bir Sembolüdür”\n\nProgramın açılış konuşmasını gerçekleştiren Fakültemiz Dekanı Prof. Dr. Muhammet Ali Kayıkçı, “Sevgili öğrencilerimiz, Düzce Üniversitesi Tıp Fakültesi ailesine katılımınızdan dolayı sizleri tebrik ediyorum. Bugün uzun bir eğitim hayatı sonrası çok çalışarak hayal ettiğiniz hedeflerinize ulaşmış bulunuyorsunuz. Geleceğin hekimleri olarak mesleğin simgelerinden biri olan bu beyaz önlüğü giyeceksiniz. Fakat beyaz önlük sadece bir simge değildir. Aynı zamanda sorumluluğun, vicdanın, merhametin, bilginin ve etik değerlerin de bir sembolüdür. Bunu asla unutmayın.” ifadelerini kullandı.\n\nTıp eğitiminin bir bütün olarak değerlendirildiğinde, mesleğin; disiplin, sabır, sorgulama ve yeniliklere açık olma gibi büyük sorumluluklar gerektirdiğine dikkat çeken Prof. Dr. Muhammet Ali Kayıkçı, Tıp Fakültesi öğrencilerimizin Üniversitemizdeki eğitim hayatlarında hekimlik mesleğinin ne kadar değerli olduğunu anlayacaklarını vurguladı. Bu süreçte en büyük tebriği ve takdiri ailelerin hak ettiğini dile getiren Prof. Dr. Kayıkçı, çocuklarının başarılarındaki bu fedakarlıkların ve katkıların ömür boyunca unutulmayacağını belirterek sözlerini sonlandırdı.\n\nKonuşmasını yapmak üzere kürsüye davet edilen Rektörümüz Prof. Dr. Nedim Sözbir, beyaz önlüğün mesleğin başlangıcı olmasından dolayı oldukça anlamlı olduğunu ifade ederek Tıp Fakültesi öğrencilerimizi ve ailelerini tebrik etti. Hekimlik mesleğinin meşakkatli ve güzel bir yol, aynı zamanda sevilen ve tercih edilen bir meslek olduğunun altını çizen Rektörümüz, Tıp Fakültesi’nin de Üniversitemizin amiral gemisi olduğunu, gerek nitelikli eğitimi gerekse yayınlarıyla başarılı şekilde eğitim hayatına devam ettiğini sözlerine ekledi.\n\n“İyi Öğrenci Olmak İyi Doktor Olmak Demektir”\n\nEğitimde ciddiyetin ve devamlılığın esas olduğunu dile getiren Rektörümüz, öğrencilerimizin ailelerinin emek ve gayretlerini düşünerek hareket etmesinin önemine değindi. İyi bir öğrenci olmanın iyi bir doktor olma anlamına geldiğine işaret eden Rektörümüz, beyaz önlüğün saflığın, temizliğin, dürüstlüğün bir sembolü olduğunu ifade etti. Öğrencilerimizin hekimlik mesleğine başladıklarında hastalara samimi duygularla ve tebessümle yaklaşmaları tavsiyesinde bulunan Rektörümüz Prof. Dr. Nedim Sözbir, programın hayırlı olmasını temenni ederek konuşmasını noktaladı.\n\nAçılış konuşmalarının sonrasında; Rektörümüz Prof. Dr. Nedim Sözbir, Rektör Yardımcımız Prof. Dr. Ali Öztürk, Dekanımız Prof. Dr. Muhammet Ali Kayıkçı, Tıp Fakültesi Hastanesi Başhekimimiz Prof. Dr. Cengiz Tuncer ile Tıp Fakültesi öğretim üyelerimizin elinden beyaz önlüklerini giyen öğrencilerimiz, mesleki yolculuklarının başlangıcını kutladı.\n\nAilelerin gurur dolu anlar yaşadığı “Düzce Üniversitesi 2026 Akademik Yılı Önlük Giydirme Töreni” günün anısına hatıra fotoğrafı çekimiyle sona erdi.",
+     "ekler": []
+    },
+    {
+     "kod": "68fa",
+     "adres": "https://tip.duzce.edu.tr/duyuru/68fa/ngilizce-ara-sinavi-hk",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-23",
+     "alindi": true,
+     "guncelleme": "2026-10-23",
+     "metin": "İngilizce I Ara Sınavı Hk.\n\nİngilizce I dersinin ara sınav tarih ve yer bilgileri aşağıdaki gibidir.\n\nYer: Atatürk Eğitim ve Kültür Merkezi (Salon bilgisi sınav binasındaki panolarda ilan edilecektir) Tarih-Saat: 12 Kasım 2026 Perşembe - 18:00 Ders Sorumlusu: Öğr. Gör. Şule GÖKSEL",
+     "ekler": []
+    },
+    {
+     "kod": "bed0",
+     "adres": "https://tip.duzce.edu.tr/duyuru/bed0/turk-dili-ve-ataturk-lk-ve-nkilap-tarihi-ara-sinavlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-23",
+     "alindi": true,
+     "guncelleme": "2026-10-23",
+     "metin": "Türk Dili I ve Atatürk İlk. ve İnkılap Tarihi I Ara Sınavları\n\nTürk Dili I ve Atatürk İlk. ve İnkılap Tarihi I\n\nAra Sınavı Yer ve Tarihi\n\nTarih : 11 Kasım 2026 Çarşamba Saat : 10:00 - 10:45 Bina-Kat : Sağlık Bilimleri Fakültesi - 2. Kat Salon No : 4 , 5 ve 6 Yabancı Öğrenciler Salon No: 3",
+     "ekler": []
+    },
+    {
+     "kod": "4fd2",
+     "adres": "https://tip.duzce.edu.tr/duyuru/4fd2/yabanci-uyruklu-kontenjanindan-2026tus-2-donem-yerlestirme-sonuclarina-gore-hak-kazanan-adaylar-cin-duyuru",
+     "baslik": "Yabancı Uyruklu Kontenjanından 2026/TUS 2. Dönem Yerleştirme Sonuçlarına Göre Hak Kazanan Adaylar İçin Duyuru",
+     "yayin": "2026-10-19",
+     "alindi": false
+    },
+    {
+     "kod": "11c4",
+     "adres": "https://tip.duzce.edu.tr/duyuru/11c4/soz-sende-fikirleriniz-bizim-cin-onemli",
+     "baslik": "Söz Sende Fikirleriniz Bizim İçin Önemli",
+     "yayin": "2026-09-03",
+     "alindi": false
+    },
+    {
+     "kod": "21f3",
+     "adres": "https://tip.duzce.edu.tr/duyuru/21f3/kariyer-yolculuguna-hosgeldin",
+     "baslik": "Kariyer Yolculuğuna Hoşgeldin",
+     "yayin": "2026-09-03",
+     "alindi": false
+    },
+    {
+     "kod": "263f",
+     "adres": "https://tip.duzce.edu.tr/duyuru/263f/7592-sayili-kanun-kapsaminda-ogrenci-affi",
+     "baslik": "7592 Sayılı Kanun Kapsamında Öğrenci Affı",
+     "yayin": "2026-08-26",
+     "alindi": false
+    },
+    {
+     "kod": "7995",
+     "adres": "https://tip.duzce.edu.tr/duyuru/7995/yabanci-uyruklu-kontenjanindan-2026tus-1-donem-yerlestirme-sonuclarina-gore-hak-kazanan-adaylar-cin-duyuru",
+     "baslik": "Yabancı Uyruklu Kontenjanından 2026/TUS 1. Dönem Yerleştirme Sonuçlarına Göre Hak Kazanan Adaylar İçin Duyuru",
+     "yayin": "2026-06-01",
+     "alindi": false
+    },
+    {
+     "kod": "cd54",
+     "adres": "https://tip.duzce.edu.tr/duyuru/cd54/ulusal-staj-programi",
+     "baslik": "Ulusal Staj Programı",
+     "yayin": "2026-03-19",
+     "alindi": false
+    },
+    {
+     "kod": "50a1",
+     "adres": "https://tip.duzce.edu.tr/duyuru/50a1/kariyer-360-gelisim-serisi",
+     "baslik": "Kariyer 360° Gelişim Serisi",
+     "yayin": "2026-03-12",
+     "alindi": false
+    },
+    {
+     "kod": "4a64",
+     "adres": "https://tip.duzce.edu.tr/duyuru/4a64/14-mart-tip-bayrami-kutlamasi",
+     "baslik": "14 Mart Tıp Bayramı Kutlaması",
+     "yayin": "2026-03-09",
+     "alindi": false
+    }
+   ]
+  }
+ ]
+}
