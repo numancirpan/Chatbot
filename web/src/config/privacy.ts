@@ -57,8 +57,8 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
           en: "For every question: the question, the answer, the type of answer (found, not found and so on), the selected department, the language, how long the answer took, the documents used and the date. A code that links the questions of the same chat is also stored; it does not identify you.",
         },
         {
-          tr: "Beğendim ya da beğenmedim derseniz: puanınız, notunuz, ilgili soru ve yanıt, belgeler, dil ve yanıtı yazan modelin adı.",
-          en: "If you rate an answer: your rating, your note, the question and answer, the documents, the language and the name of the model that wrote the answer.",
+          tr: "Beğendim ya da beğenmedim derseniz: puanınız, beğenmeme nedeniniz, notunuz, ilgili soru ve yanıt, belgeler, dil ve yanıtı yazan modelin adı.",
+          en: "If you rate an answer: your rating, the reason you chose if you did not like it, your note, the question and answer, the documents, the language and the name of the model that wrote the answer.",
         },
       ],
       {

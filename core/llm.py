@@ -562,6 +562,7 @@ class StubProvider(LLMProvider):
 
     def generate_json(self, model, prompt, schema, *, options=None, timeout=None, chat=False) -> str:
         self.calls.append({"model": model, "prompt": prompt, "options": options or {}, "chat": chat})
+        time.sleep(settings.STUB_SECONDS)
         return json.dumps(_stub_value(schema), ensure_ascii=False)
 
     def list_models(self) -> List[str]:

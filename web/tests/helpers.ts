@@ -14,12 +14,19 @@ export const BUSY =
 
 export const event = (name: string, data: unknown) => `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`;
 
-export const answerEvents = (cevap = ANSWER, kaynaklar: unknown[] = [SOURCE], durum?: string, kota_turu?: string) => [
+/** extra: done olayına eklenen alanlar (öneriler, iletişim). */
+export const answerEvents = (
+  cevap = ANSWER,
+  kaynaklar: unknown[] = [SOURCE],
+  durum?: string,
+  kota_turu?: string,
+  extra: Record<string, unknown> = {},
+) => [
   event("status", "Resmi kaynaklarda aranıyor"),
   event("evidence", ["D.Ü. Yaz Okulu Yönergesi"]),
   event("status", "Cevap yazılıyor"),
   event("token", cevap),
-  event("done", { query: "s", cevap, kaynaklar, durum, kota_turu }),
+  event("done", { query: "s", cevap, kaynaklar, durum, kota_turu, ...extra }),
 ];
 
 /** Metni verilen boyda baytlara bölen akış; Türkçe harflerin ortasından da böler. */
@@ -38,6 +45,7 @@ export function streamOf(text: string, size = 1_000_000): ReadableStream<Uint8Ar
 export interface Call {
   path: string;
   body: Record<string, unknown>;
+  headers: Headers;
   signal: AbortSignal | null;
 }
 
@@ -50,6 +58,7 @@ export function mockApi(chat: (call: Call) => Response | Promise<Response> = () 
       const call: Call = {
         path: url.replace("/api", ""),
         body: init?.body ? JSON.parse(init.body as string) : {},
+        headers: new Headers(init?.headers),
         signal: init?.signal ?? null,
       };
       calls.push(call);
@@ -71,3 +80,7 @@ export function hanging(events: string[]) {
       }),
     );
 }
+
+/** Soru sınırı dolduğunda sunucunun cevabı (api.py limit_questions). */
+export const limited = (kapsam: "tarayici" | "ag", pencere: "dakika" | "gun", bekleme_sn: number) =>
+  Response.json({ detail: { kod: "soru_siniri", kapsam, pencere, bekleme_sn } }, { status: 429 });

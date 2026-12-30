@@ -3,10 +3,12 @@ import type { FeedbackItem as Item } from "@/admin/api";
 import { SourceLinks } from "@/admin/SourceLinks";
 import { useI18n } from "@/i18n";
 import { displayText } from "@/lib/answer";
+import { USER_REASONS } from "@/lib/user-reasons";
 import { cn } from "@/lib/utils";
 
 export function FeedbackItem({ item }: { item: Item }) {
   const { t, language } = useI18n();
+  const reason = USER_REASONS.find(([value]) => value === item.user_reason);
   const Icon = item.rating === "up" ? ThumbsUpIcon : ThumbsDownIcon;
   return (
     <>
@@ -22,6 +24,12 @@ export function FeedbackItem({ item }: { item: Item }) {
         <span>{item.model}</span>
       </p>
       <p className="font-semibold break-words">{item.query}</p>
+      {reason ? (
+        <p>
+          <span className="text-muted-foreground">{t("admin.userReason")}: </span>
+          {t(reason[1])}
+        </p>
+      ) : null}
       {item.note ? (
         <p className="break-words whitespace-pre-wrap">
           <span className="text-muted-foreground">{t("admin.note")}: </span>
