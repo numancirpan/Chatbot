@@ -1,13 +1,14 @@
 # Hakem durumu
 
-**Bekliyor, yeni koşu yok**
+**Veri çekiliyor: duyuru-20261230**
 
-Son haber: 30.12.2026 18:20
+Son haber: 30.12.2026 19:06
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
 ## Son olaylar
 
+- 30.12 19:06 Veri çekiliyor: duyuru-20261230
 - 30.12 16:19 Veri geldi: uc-fakulte
 - 30.12 15:57 Veri çekiliyor: uc-fakulte
 - 30.12 15:57 Veri geldi: biyomedikal-final
