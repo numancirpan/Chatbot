@@ -12,6 +12,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from core import settings
 from core.doc_urls import current_document_url, source_key
+from core.program_satirlari import split_rows
 from core.intents import drop_excluded_terms, expand_search_terms
 from core.takvim import newest_calendar_indexes, promote_calendar_rows
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
@@ -1099,7 +1100,7 @@ class RAGChatbot:
             # Bolunmus maddenin devam parcasinda hangi madde ve fikra oldugu (smart_chunker "baglam").
             context = item.get("baglam", "")
             where = f"Bölüm: {context}\n" if context and context.lower() not in content[:200].lower() else ""
-            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{RAGChatbot._newer_rule_note(item)}{content}")
+            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{RAGChatbot._newer_rule_note(item)}{split_rows(content)}")
         return "\n\n---\n\n".join(parts)
 
     def _select_whole_documents(self, query: str, context: List[Dict]) -> List[Dict]:
