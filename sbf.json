@@ -1,0 +1,2484 @@
+{
+ "fakulte": "sbf.duzce.edu.tr",
+ "siteler": [
+  {
+   "site": "sbf.duzce.edu.tr",
+   "baslik": "Spor Bilimleri Fakültesi — Düzce Üniversitesi",
+   "menu": [
+    [
+     "Ana içeriğe geç",
+     "https://sbf.duzce.edu.tr/"
+    ],
+    [
+     "TR — Türkçe",
+     "https://sbf.duzce.edu.tr/dil-degis/tr"
+    ],
+    [
+     "ENG — English",
+     "https://sbf.duzce.edu.tr/dil-degis/en"
+    ],
+    [
+     "Kuruluş",
+     "https://sbf.duzce.edu.tr/sayfa/3dde/kurulus"
+    ],
+    [
+     "Dekan Mesajı",
+     "https://sbf.duzce.edu.tr/sayfa/6b7e/dekan-mesaji"
+    ],
+    [
+     "Dekan",
+     "https://sbf.duzce.edu.tr/sayfa/9330/dekan"
+    ],
+    [
+     "Dekan Yardımcıları",
+     "https://sbf.duzce.edu.tr/sayfa/3237/dekan-yardimcilari"
+    ],
+    [
+     "Fakülte Kurulu",
+     "https://sbf.duzce.edu.tr/sayfa/17c9/fakulte-kurulu"
+    ],
+    [
+     "Fakülte Yönetim Kurulu",
+     "https://sbf.duzce.edu.tr/sayfa/c2e2/fakulte-yonetim-kurulu"
+    ],
+    [
+     "Dış Paydaş Danışma Kurulu",
+     "https://sbf.duzce.edu.tr/sayfa/4514/dis-paydas-danisma-kurulu"
+    ],
+    [
+     "Misyon,Vizyon ve Temel Değerler",
+     "https://sbf.duzce.edu.tr/sayfa/33b7/misyonvizyon-ve-temel-degerler"
+    ],
+    [
+     "Organizasyon Şeması",
+     "https://sbf.duzce.edu.tr/sayfa/0c06/organizasyon-semasi"
+    ],
+    [
+     "Akademik Teşvik Başvuru İnceleme Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/101c/akademik-tesvik-basvuru-nceleme-komisyonu"
+    ],
+    [
+     "Akreditasyon Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/6452/akreditasyon-komisyonu"
+    ],
+    [
+     "Burs Değerlendirme Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/1947/burs-degerlendirme-komisyonu"
+    ],
+    [
+     "Eğitim Öğretim ve Bologna Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/2c09/egitim-ogretim-ve-bologna-komisyonu"
+    ],
+    [
+     "Engelli Öğrenci Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/aa65/engelli-ogrenci-komisyonu"
+    ],
+    [
+     "İletişim ve Tanıtım Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/33f6/letisim-ve-tanitim-komisyonu"
+    ],
+    [
+     "İntibak Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/6799/ntibak-komisyonu"
+    ],
+    [
+     "Kariyer Danışmanlık Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/4685/kariyer-danismanlik-komisyonu"
+    ],
+    [
+     "Rehberlik ve Psikososyal Destek Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/5eaa/rehberlik-ve-psikososyal-destek-komisyonu"
+    ],
+    [
+     "Sosyal Transkript Değerlendirme Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/15ae/sosyal-transkript-degerlendirme-komisyonu"
+    ],
+    [
+     "Spor Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/6355/spor-komisyonu"
+    ],
+    [
+     "Staj Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/6222/staj-komisyonu"
+    ],
+    [
+     "Stratejik Plan Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/2813/stratejik-plan-komisyonu"
+    ],
+    [
+     "Uluslararası İlişkiler Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/6da4/uluslararasi-liskiler-komisyonu"
+    ],
+    [
+     "Yatay Geçiş Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/f9a0/yatay-gecis-komisyonu"
+    ],
+    [
+     "Ulaşım",
+     "https://sbf.duzce.edu.tr/sayfa/6d67/ulasim"
+    ],
+    [
+     "Kurumsal Kimlik Kılavuzu",
+     "https://sbf.duzce.edu.tr/sayfa/e807/kurumsal-kimlik-kilavuzu"
+    ],
+    [
+     "Görev Tanımları",
+     "https://sbf.duzce.edu.tr/sayfa/cf9a/gorev-tanimlari"
+    ],
+    [
+     "İş Akış Şemaları",
+     "https://sbf.duzce.edu.tr/sayfa/9380/s-akis-semalari"
+    ],
+    [
+     "Formlar",
+     "https://sbf.duzce.edu.tr/sayfa/de50/formlar"
+    ],
+    [
+     "Değişim Yönetim Modeli",
+     "https://sbf.duzce.edu.tr/sayfa/440e/degisim-yonetim-modeli"
+    ],
+    [
+     "Sürdürülebilirlik Raporu (2025)",
+     "https://sbf.duzce.edu.tr/sayfa/f7b5/surdurulebilirlik-raporu-2025"
+    ],
+    [
+     "Sürdürülebilirlik Raporu (2024)",
+     "https://sbf.duzce.edu.tr/sayfa/f867/surdurulebilirlik-raporu-2024"
+    ],
+    [
+     "Sürdürülebilirlik Raporu (2023)",
+     "https://sbf.duzce.edu.tr/sayfa/5176/surdurulebilirlik-raporu-2023"
+    ],
+    [
+     "Sürdürülebilirlik Raporu (2021-2022)",
+     "https://sbf.duzce.edu.tr/sayfa/7c68/surdurulebilirlik-raporu-2021-2022"
+    ],
+    [
+     "Şablon Yazılar Kılavuzu",
+     "https://sbf.duzce.edu.tr/sayfa/ea5b/sablon-yazilar-kilavuzu"
+    ],
+    [
+     "2547 Sayılı Yükseköğretim Kanununun 37. Maddesi Uyarınca Görevlendirilmeler",
+     "https://sbf.duzce.edu.tr/sayfa/c141/2547-sayili-yuksekogretim-kanununun-37-maddesi-uyarinca-gorevlendirilmeler"
+    ],
+    [
+     "İşbirlikleri",
+     "https://sbf.duzce.edu.tr/sayfa/c61a/sbirlikleri"
+    ],
+    [
+     "Erasmus- Mevlana- Farabi",
+     "https://sbf.duzce.edu.tr/sayfa/46c0/erasmus--mevlana--farabi"
+    ],
+    [
+     "Akademik",
+     "https://sbf.duzce.edu.tr/personel/akademik"
+    ],
+    [
+     "İdari",
+     "https://sbf.duzce.edu.tr/personel/idari"
+    ],
+    [
+     "Bölüm Başkanları",
+     "https://sbf.duzce.edu.tr/sayfa/2cf7/bolum-baskanlari"
+    ],
+    [
+     "Personel Daire Başkanlığı",
+     "https://personel.duzce.edu.tr/"
+    ],
+    [
+     "Akademik Personel Bilgi Bankası",
+     "https://akademik.duzce.edu.tr/"
+    ],
+    [
+     "Personel Bilgi Sistemi (PBS)",
+     "https://pbs.duzce.edu.tr/"
+    ],
+    [
+     "Ek Ders Otomasyonu",
+     "https://ekders.duzce.edu.tr/"
+    ],
+    [
+     "Bilgi İşlem Talep Bildirim Sistemi",
+     "https://bidbtalep.duzce.edu.tr/"
+    ],
+    [
+     "İşletmede Mesleki Eğitim (İŞME)",
+     "https://sbf.duzce.edu.tr/sayfa/e37b/sletmede-mesleki-egitim-sme"
+    ],
+    [
+     "Öğrenci Bilgi Sistemi",
+     "https://obs.duzce.edu.tr/Account/Login"
+    ],
+    [
+     "Akademik Danışmanlık",
+     "https://sbf.duzce.edu.tr/sayfa/f2aa/akademik-danismanlik"
+    ],
+    [
+     "Ders Programları",
+     "https://sbf.duzce.edu.tr/sayfa/13d5/ders-programlari"
+    ],
+    [
+     "Sınav Programları",
+     "https://sbf.duzce.edu.tr/duyuru/ac3b/2025-2026-bahar-vize-programi"
+    ],
+    [
+     "Sınav Kuralları",
+     "https://sbf.duzce.edu.tr/sayfa/ba86/sinav-kurallari"
+    ],
+    [
+     "Öğrenci Değişim Programları",
+     "https://uluslararasiofis.duzce.edu.tr/"
+    ],
+    [
+     "Özel Gereksinimi Olan Öğrenci Danışmanlığı",
+     "https://content.duzce.edu.tr/file/27982913-df83-4835-b6b3-e3a5b70c7552"
+    ],
+    [
+     "Öğrenci Formları",
+     "https://sbf.duzce.edu.tr/sayfa/6fbe/ogrenci-formlari"
+    ],
+    [
+     "Diploma Takip Sistemi",
+     "https://diploma.ogrenciisleri.duzce.edu.tr/"
+    ],
+    [
+     "Yönetmelikler ve Yönergeler",
+     "https://sbf.duzce.edu.tr/sayfa/885c/yonetmelikler-ve-yonergeler"
+    ],
+    [
+     "Antrenörlük Eğitimi Bölümü",
+     "https://ae.sbf.duzce.edu.tr/"
+    ],
+    [
+     "Beden Eğitimi ve Spor Öğretmenliği Bölümü",
+     "https://beso.sbf.duzce.edu.tr"
+    ],
+    [
+     "Spor Yöneticiliği Bölümü",
+     "https://sy.sbf.duzce.edu.tr"
+    ],
+    [
+     "Rekreasyon Anabilim Dalı",
+     "https://sbf.duzce.edu.tr/sayfa/0c5c/rekreasyon-anabilim-dali"
+    ],
+    [
+     "Stratejik Plan (2025-2029)",
+     "https://sbf.duzce.edu.tr/sayfa/7354/stratejik-plan-2025-2029"
+    ],
+    [
+     "Kalite Politikalarımız",
+     "https://www.duzce.edu.tr/sayfa/11a0/kalite-politikamiz"
+    ],
+    [
+     "Kalite İyileştirme Eylem Planı",
+     "https://content.duzce.edu.tr/file/dd659491-3a0d-4c23-9bd8-4416fcd72900"
+    ],
+    [
+     "Kalite Yönetim Sistemi",
+     "https://kaliteyonetim.duzce.edu.tr/auth"
+    ],
+    [
+     "Kalite Hedefleri",
+     "https://sbf.duzce.edu.tr/sayfa/7e04/kalite-hedefleri"
+    ],
+    [
+     "Birim Kalite Komisyonu",
+     "https://sbf.duzce.edu.tr/sayfa/abc4/birim-kalite-komisyonu"
+    ],
+    [
+     "Birim İç Değerlendirme Raporu (BİDR)",
+     "https://sbf.duzce.edu.tr/sayfa/5cc3/birim-c-degerlendirme-raporu-bdr"
+    ],
+    [
+     "Birim Faaliyet Raporları",
+     "https://sbf.duzce.edu.tr/sayfa/c85b/birim-faaliyet-raporlari"
+    ],
+    [
+     "Anketler",
+     "https://sbf.duzce.edu.tr/sayfa/a54c/anketler"
+    ],
+    [
+     "Akreditasyon",
+     "https://sbf.duzce.edu.tr/sayfa/1542/akreditasyon"
+    ],
+    [
+     "Çevre",
+     "https://sbf.duzce.edu.tr/sayfa/cf4d/cevre"
+    ],
+    [
+     "Eğitim",
+     "https://sbf.duzce.edu.tr/sayfa/5eaa/egitim"
+    ],
+    [
+     "Kültür-Sanat-Spor",
+     "https://sbf.duzce.edu.tr/sayfa/59dc/kultur-sanat-spor"
+    ],
+    [
+     "Sağlık",
+     "https://sbf.duzce.edu.tr/sayfa/2976/saglik"
+    ],
+    [
+     "Sosyal-Toplumsal Hizmetler",
+     "https://sbf.duzce.edu.tr/sayfa/9ac6/sosyal-toplumsal-hizmetler"
+    ],
+    [
+     "Tarih ve Kültürel Miras",
+     "https://sbf.duzce.edu.tr/sayfa/e559/tarih-ve-kulturel-miras"
+    ],
+    [
+     "Toplumsal Katkı Formları",
+     "https://sbf.duzce.edu.tr/sayfa/53b1/toplumsal-katki-formlari"
+    ],
+    [
+     "\"Katkı\"m Var",
+     "https://sbf.duzce.edu.tr/sayfa/e1c8/katkim-var"
+    ],
+    [
+     "Hizmet Standartları Ve Envanteri",
+     "https://sbf.duzce.edu.tr/sayfa/2216/hizmet-standartlari-ve-envanteri"
+    ],
+    [
+     "Hassas Görevler",
+     "https://sbf.duzce.edu.tr/sayfa/3a3c/hassas-gorevler"
+    ],
+    [
+     "",
+     "https://sbf.duzce.edu.tr/duyuru/dc9d/spor-girisimcileri-ogrencilerimizle-bulustu"
+    ],
+    [
+     "",
+     "https://sbf.duzce.edu.tr/duyuru/7ed1/2024-2025-egitim-ogretim-donemi-oryantasyon-programimiz-gerceklestirilmistir"
+    ],
+    [
+     "TÜM DUYURULAR",
+     "https://sbf.duzce.edu.tr/duyurular"
+    ],
+    [
+     "Final Sınavları",
+     "https://sbf.duzce.edu.tr/duyuru/8f0f/final-sinavlari"
+    ],
+    [
+     "Formasyon Dersleri Final Sınav Takvimi",
+     "https://sbf.duzce.edu.tr/duyuru/c3cc/formasyon-dersleri-final-sinav-takvimi"
+    ],
+    [
+     "7592 SAYILI AF KANUNU KESİN KAYIT HK. (5. Sonuç Listesi)",
+     "https://sbf.duzce.edu.tr/duyuru/2696/7592-sayl-af-kanunu-kesn-kayt-hk-5-sonuc-listesi"
+    ],
+    [
+     "7592 SAYILI AF KANUNU KESİN KAYIT HK. (4. Sonuç Listesi)",
+     "https://sbf.duzce.edu.tr/duyuru/7843/7592-sayl-af-kanunu-kesn-kayt-hk-4-sonuc-listesi"
+    ],
+    [
+     "2026-2027 Güz Vize Mazeret Sınavları",
+     "https://sbf.duzce.edu.tr/duyuru/f6b6/2026-2027-guz-vize-mazeret-sinavlari"
+    ],
+    [
+     "Spor Bilimleri Oryantasyon Programı",
+     "https://sbf.duzce.edu.tr/duyuru/23d5/spor-bilimleri-oryantasyon-programi"
+    ],
+    [
+     "AKADEMİK TAKVİM",
+     "https://duzce.edu.tr/sayfa/2bd9/akademik-takvim"
+    ],
+    [
+     "OBS",
+     "https://obs.duzce.edu.tr/"
+    ],
+    [
+     "E-POSTA",
+     "https://duzce.edu.tr/eposta"
+    ],
+    [
+     "EBYS",
+     "https://ebys.duzce.edu.tr/"
+    ],
+    [
+     "MEZUN BİLGİ SİSTEMİ",
+     "https://mbs.duzce.edu.tr/"
+    ],
+    [
+     "ÜNİVERSİTE YAYINLARI",
+     "https://bidek.duzce.edu.tr/sayfa/6b39/dergiler"
+    ],
+    [
+     "KÜTÜPHANE",
+     "https://kutuphane.duzce.edu.tr/"
+    ],
+    [
+     "YEMEK MENÜSÜ",
+     "https://www.duzce.edu.tr/sayfa/1B29/yemek-menusu"
+    ],
+    [
+     "REHBER",
+     "https://rehber.duzce.edu.tr/"
+    ],
+    [
+     "ÖNERİ-İSTEK ŞİKAYET SİSTEMİ (RİMER)",
+     "https://rimer.duzce.edu.tr/basvuru"
+    ],
+    [
+     "YÖKSİS",
+     "https://yoksis.yok.gov.tr/"
+    ],
+    [
+     "SINAV TAKVİMİ",
+     "https://sbf.duzce.edu.tr/sayfa/575a/sinav-takvimi"
+    ],
+    [
+     "EĞİTİM BİLGİ SİSTEMİ",
+     "https://ebs.duzce.edu.tr/"
+    ],
+    [
+     "UZEM",
+     "https://uzem.duzce.edu.tr/"
+    ],
+    [
+     "",
+     "https://sbf.duzce.edu.tr/duyuru/e4d7/down-sendromlu-cocuklar-renkli-dunyalar-geleneksel-oyunlar-senliginde-bulustu"
+    ],
+    [
+     "",
+     "https://sbf.duzce.edu.tr/duyuru/e791/spor-bilimleri-fakultemiz-dufest-senligi-voleybol-turnuvasi-sampiyonu-oldu"
+    ]
+   ],
+   "sayfalar": [
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/6d67/ulasim",
+     "baslik": "Ulaşım",
+     "guncelleme": "2026-04-03",
+     "metin": "1- Özel Araçla Ulaşım:\n\nİstanbul istikametinden gelenler: TEM Düzce (Düzce Otogar) gişelerinden çıkınız. Bağlantı yolundan kalıcı konutlar istikametine devam ediniz. Yaklaşık 10 km sonra kuzey çevre yolu kavşağına geleceksiniz. Kavşaktan Akçakoca-Ereğli-Zonguldak yönünde ilerleyiniz. Çevre yolunun bitişinde D655 karayoluna bağlanacaksınız. Küçük Melen Çayı köprüsünü geçtikten sonra ilk ışıklardan sağa dönünüz. Yaklaşık 2 km sonra kampüstesiniz.\n\nAnkara İstikametinden gelenler: TEM Kaynaşlı gişelerinden çıkınız. Bağlantı yolundan D 100 karayoluna katılarak batı istikametine devam ediniz. Yaklaşık 2 km sonra kuzey çevre yolu kavşağına geleceksiniz. Kavşaktan Akçakoca-Ereğli-Zonguldak yönünde ilerleyiniz. Çevre yolunun bitişinde D655 karayoluna bağlanacaksınız. Küçük Melen Çayı köprüsünü geçtikten sonra ilk ışıklardan sağa dönünüz. Yaklaşık 2 km sonra kampüstesiniz.\n\n2- Toplu Taşıma Araçlarıyla Ulaşım:\n\nDüzce konum olarak Ankara-İstanbul'un tam ortasında bulunduğundan ulaşımı kolay bir il olma avantajına sahiptir.\n\nAnkara, İstanbul ve İzmir başta olmak üzere, diğer illerden de çeşitli firmalara ait her gün düzenli otobüs seferleri bulunmaktadır. Ayrıca Ereğli-Zonguldak- istikametine giden tüm otobüsler kampüs yolu üzerinden geçmektedir.\n\nHerhangi bir firmayla Düzce otogarında indiğinizde, geldiğiniz firmaya ait servisler veya belediye otobüsleriyle kampüse ulaşabilirsiniz.\n\nDüzce Belediyesi denetimli şehir içinden geçen yeşil otobüslerin tamamı kampüs hattında yolcu taşımaktadır.\n\nDüzce Üniversitesine Hoşgeldiniz...\n\nSon güncelleme: 03 Nisan 2026",
+     "ekler": [],
+     "menu_adi": "Ulaşım"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/9380/s-akis-semalari",
+     "baslik": "İş Akış Şemaları",
+     "guncelleme": "2026-04-03",
+     "metin": "Belgelerin Aslı Gibidir Onay İşlemleri\n\nBurs Başvuru İşlemleri\n\nDers Açma ve Danışman Atama İşlemleri\n\nDers Görevlendirme İşlemleri (40 A)\n\nDers Görevlendirme İşlemleri (Fakülte İçi)\n\nDers Muafiyeti ve İntibak İşlemleri (İlk Kayıt)\n\nDers Muafiyeti ve İntibak İşlemleri (Yatay Geçiş/Yaz Okulu)\n\nGeçici Mezuniyet Hazırlama İşlemleri\n\nHatalı Not Düzeltme İşlemleri\n\nİlişik Kesme İşlemleri\n\nKayıt Dondurma İşlemleri\n\nKısmi Zamanlı Çalışacak Öğrenci Belirleme İşlemleri\n\nMazeret Sınavı İşlemleri\n\nÖğrenci Belgeleri (Öğrenci Belgesi, Disiplin Cezası Durum Belgesi, Transkript, Ek-C2 Askerlik Belgesi)\n\nÖğrenci Kimliği ve Bandrol Dağıtım İşlemleri\n\nÖğrenci Kimliği Yenileme İşlemleri\n\nÖğrenci Temsilcisi Seçimi İşlemleri\n\nTek Çift Ders Sınavı İşlemleri\n\nYatay Dikey Geçiş İşlemleri\n\nBaşka Üniversiteden Yaz Okulundan Ders Alma İşlemleri\n\nBaşka Üniversite Öğrencilerinin Fakültemizden Ders Alma İşlemleri\n\nGöreve Başlama İşlemleri\n\nGörevden Ayrılma İşlemleri\n\nDoktor Öğretim Üyesi Alım İşlemleri\n\nDoktor Öğretim Üyesi Görev Uzatma İşlemleri\n\nYıllık İzin İşlemleri (Akademik Personel)\n\nYıllık İzin İşlemleri (İdari Personel)\n\nSağlık İzni İşlemleri\n\n39. Madde Görevlendirmeleri-1\n\n39. Madde Görevlendirmeleri -2\n\n39. Madde Görevlendirmeleri -3\n\n39. Madde Görevlendirmeleri -4\n\nEBYS Üzerinden Dekanlığa Gelen Evrak Kayıt İşlemleri\n\nDekanlığa Gelen Evrak Kayıt İşlemleri\n\nDekanlıktan Giden Evrak Kayıt İşlemleri\n\nEBYS Üzerinden Dekanlığa Gelen Evrak İşlemleri\n\nBölüm Başkanlığına Gelen Evrak Kayıt İşlemleri\n\nDemirbaş Eşya Zimmet Düşme İşlemleri\n\nDemirbaş Eşya Zimmetleme İşlemleri\n\nEk Ders Ödeme İşlemleri\n\nYolluk Ödeme İşlemleri\n\nGiyim Yardımı Ödeme İşlemleri\n\nYersiz ve Fazla Yapılan Ödemelerin İade İşlemleri\n\nSon güncelleme: 03 Nisan 2026",
+     "ekler": [
+      [
+       "Belgelerin Aslı Gibidir Onay İşlemleri",
+       "https://content.duzce.edu.tr/file/638519b9-5caf-466a-9c6b-136038fadf6d"
+      ],
+      [
+       "Burs Başvuru İşlemleri",
+       "https://content.duzce.edu.tr/file/40fa0fdd-117c-4144-854b-0d808ffb824c"
+      ],
+      [
+       "Ders Açma ve Danışman Atama İşlemleri",
+       "https://content.duzce.edu.tr/file/8b554922-f55f-4193-b704-682b3f28e51e"
+      ],
+      [
+       "Ders Görevlendirme İşlemleri (40 A)",
+       "https://content.duzce.edu.tr/file/b70a35d8-f694-4019-a1df-3568cab14ffd"
+      ],
+      [
+       "Ders Görevlendirme İşlemleri (Fakülte İçi)",
+       "https://content.duzce.edu.tr/file/c1bda08b-1b70-47c6-a9a3-370fe1a45d4d"
+      ],
+      [
+       "Ders Muafiyeti ve İntibak İşlemleri",
+       "https://content.duzce.edu.tr/file/17490968-7f95-4469-8522-82a55ecdfd7a"
+      ],
+      [
+       "Ders Muafiyeti ve İntibak İşlemleri (Yatay Geçiş/Yaz Okulu)",
+       "https://content.duzce.edu.tr/file/25c28c84-915b-4c01-a841-b6fbd6a069ce"
+      ],
+      [
+       "Disiplin İşlemleri",
+       "https://content.duzce.edu.tr/file/ba1021bf-545e-4b2d-9a8d-e8339d218136"
+      ],
+      [
+       "Geçici Mezuniyet Hazırlama İşlemleri",
+       "https://content.duzce.edu.tr/file/0eec1379-c5ef-4061-b5c0-3ba3d39c1fa6"
+      ],
+      [
+       "Hatalı Not Düzeltme İşlemleri",
+       "https://content.duzce.edu.tr/file/99884497-717c-42a5-926f-b39f92966084"
+      ],
+      [
+       "Harç İade İşlemleri",
+       "https://content.duzce.edu.tr/file/12d2b9f7-5dc6-4dfb-8ab5-ce4a4ff9976d"
+      ],
+      [
+       "İlişik Kesme İşlemleri",
+       "https://content.duzce.edu.tr/file/fa8bf888-9870-403a-b04f-373df3411339"
+      ],
+      [
+       "Kayıt Dondurma İşlemleri",
+       "https://content.duzce.edu.tr/file/1ee51a8e-8846-4ad5-8dbc-bd6861c61142"
+      ],
+      [
+       "Kayıt İşlemleri",
+       "https://content.duzce.edu.tr/file/772002bc-9025-4229-996c-735d518b6023"
+      ],
+      [
+       "Kısmi Zamanlı Çalışacak Öğrenci Belirleme İşlemleri",
+       "https://content.duzce.edu.tr/file/879fe176-580c-44d4-9dd5-77bead322c3f"
+      ],
+      [
+       "Mazeret Sınavı İşlemleri",
+       "https://content.duzce.edu.tr/file/22b6b097-144f-44f7-afa9-f02384f90c74"
+      ],
+      [
+       "Mezuniyet İşlemleri",
+       "https://content.duzce.edu.tr/file/f8edaf64-6d9b-45e1-8e9f-71fec8b019b4"
+      ],
+      [
+       "Öğrenci Belgeleri (Öğrenci Belgesi, Disiplin Cezası Durum Belgesi, Transkript, Ek-C2 Askerlik Belgesi)",
+       "https://content.duzce.edu.tr/file/b78aecd6-b650-4163-9856-e63a9e05401a"
+      ],
+      [
+       "Öğrenci Kimliği ve Bandrol Dağıtım İşlemleri",
+       "https://content.duzce.edu.tr/file/f93ae19d-16d6-4f6d-a985-f9760eba033e"
+      ],
+      [
+       "Öğrenci Kimliği Yenileme İşlemleri",
+       "https://content.duzce.edu.tr/file/8d443373-4442-4aec-a3e1-ec34e4fdb4e0"
+      ],
+      [
+       "Öğrenci Temsilcisi Seçimi İşlemleri",
+       "https://content.duzce.edu.tr/file/a51efefe-993e-4ac7-bd31-425e58ab25ef"
+      ],
+      [
+       "Tek Çift Ders Sınavı İşlemleri",
+       "https://content.duzce.edu.tr/file/c026b1d4-bd4b-4f67-8a35-a10bbd327865"
+      ],
+      [
+       "Yatay Dikey Geçiş İşlemleri",
+       "https://content.duzce.edu.tr/file/5f7155dd-3bb6-4c8d-bad3-3d69c54d9dea"
+      ],
+      [
+       "Yaz Okulu İşlemleri",
+       "https://content.duzce.edu.tr/file/8f12f176-d193-42da-88b6-aa8eded052e8"
+      ],
+      [
+       "Başka Üniversiteden Yaz Okulundan Ders Alma İşlemleri",
+       "https://content.duzce.edu.tr/file/f92d0bc8-0304-4efa-9be1-87ed55f2b40f"
+      ],
+      [
+       "Başka Üniversite Öğrencilerinin Fakültemizden Ders Alma İşlemleri",
+       "https://content.duzce.edu.tr/file/4b24c539-a9cc-4979-ac5d-3a0ca9eff1cc"
+      ],
+      [
+       "Göreve Başlama İşlemleri",
+       "https://content.duzce.edu.tr/file/d49d4505-9846-40e4-9167-5d77045196dd"
+      ],
+      [
+       "Görevden Ayrılma İşlemleri",
+       "https://content.duzce.edu.tr/file/261b81c1-bf6e-4502-be10-e14f4298f687"
+      ],
+      [
+       "Doktor Öğretim Üyesi Alım İşlemleri",
+       "https://content.duzce.edu.tr/file/bc350bc7-ba01-4888-aee6-d83ba8b2625f"
+      ],
+      [
+       "Doktor Öğretim Üyesi Görev Uzatma İşlemleri",
+       "https://content.duzce.edu.tr/file/f13d5c42-2864-4312-ab4d-59c323095c76"
+      ],
+      [
+       "Yıllık İzin İşlemleri",
+       "https://content.duzce.edu.tr/file/37e01835-f007-4489-80a9-9363e389fcdb"
+      ],
+      [
+       "(Akademik Personel)",
+       "https://content.duzce.edu.tr/file/d3c7023a-7b71-4b7d-a3fc-76841426c85d"
+      ],
+      [
+       "(İdari Personel)",
+       "https://content.duzce.edu.tr/file/41211ede-e84e-4f72-929f-c5a86ec1060d"
+      ],
+      [
+       "Sağlık İzni İşlemleri",
+       "https://content.duzce.edu.tr/file/ead3b1e4-8297-4d61-b4e5-afd2e7466ead"
+      ],
+      [
+       "39. Madde Görevlendirmeleri-1",
+       "https://content.duzce.edu.tr/file/9938bd1d-7988-414b-b019-867935f9bdfd"
+      ],
+      [
+       "-2",
+       "https://content.duzce.edu.tr/file/016860cc-ce4e-4add-9eb2-741eff297324"
+      ],
+      [
+       "-3",
+       "https://content.duzce.edu.tr/file/626e625d-76d9-4793-a11e-426054eb8022"
+      ],
+      [
+       "-4",
+       "https://content.duzce.edu.tr/file/271ffb49-259d-4d77-b397-3eb3eb861abe"
+      ],
+      [
+       "EBYS Üzerinden Dekanlığa Gelen Evrak Kayıt İşlemleri",
+       "https://content.duzce.edu.tr/file/e8695367-f51a-4d5d-862e-5a996a01a824"
+      ],
+      [
+       "Dekanlığa Gelen Evrak Kayıt İşlemleri",
+       "https://content.duzce.edu.tr/file/0e663cf3-7415-4834-9c40-204e1b74fdff"
+      ],
+      [
+       "Dekanlıktan Giden Evrak Kayıt İşlemleri",
+       "https://content.duzce.edu.tr/file/4020d573-6ea3-4d74-b0c4-6318e6246609"
+      ],
+      [
+       "Yazışmalar",
+       "https://content.duzce.edu.tr/file/ffe400cb-c206-41d3-9c1a-05b01de11725"
+      ],
+      [
+       "EBYS Üzerinden Dekanlığa Gelen Evrak İşlemleri",
+       "https://content.duzce.edu.tr/file/df3387af-67ff-4778-99f4-d03cf737007c"
+      ],
+      [
+       "Bölüm Başkanlığına Gelen Evrak Kayıt İşlemleri",
+       "https://content.duzce.edu.tr/file/bead4ef9-35ba-4cb1-be6f-7dee93c41b0b"
+      ],
+      [
+       "Demirbaş Eşya Zimmet Düşme İşlemleri",
+       "https://content.duzce.edu.tr/file/ccdebfae-e3d5-4b0e-9081-afa0b240549e"
+      ],
+      [
+       "Demirbaş Eşya Zimmetleme İşlemleri",
+       "https://content.duzce.edu.tr/file/2de35a5d-9659-468a-ba9f-f71419192acf"
+      ],
+      [
+       "Ek Ders Ödeme İşlemleri",
+       "https://content.duzce.edu.tr/file/3f80eca8-e09b-48f1-a7d4-efd973452f5d"
+      ],
+      [
+       "Yolluk Ödeme İşlemleri",
+       "https://content.duzce.edu.tr/file/d471ee5c-de88-45b6-8f2d-905fff8b6d68"
+      ],
+      [
+       "Giyim Yardımı Ödeme İşlemleri",
+       "https://content.duzce.edu.tr/file/790eb41e-a953-41af-8f27-71dcbfcb115e"
+      ],
+      [
+       "Yersiz ve Fazla Yapılan Ödemelerin İade İşlemleri",
+       "https://content.duzce.edu.tr/file/f82b4302-8717-4fb0-ac98-c50e0152b4d3"
+      ]
+     ],
+     "menu_adi": "İş Akış Şemaları"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/de50/formlar",
+     "baslik": "Formlar",
+     "guncelleme": "2026-11-09",
+     "metin": "Birim Oryantasyon Takip Formu\n\nÇalışma Belgesi Talep Dilekçesi\n\nDers Telafi Matbu Formu\n\nDoğum Yardımı Başvuru Dilekçesi\n\nHizmet (Gri) Pasaport Başvuru Formu\n\nHizmet Belgesi Talep Formu\n\nHizmet Birleştirme Formu\n\nHususi (Yeşil) Pasaport Başvuru Formu\n\nPersonel Bilgi Sistemi\n\nSon güncelleme: 09 Kasım 2026",
+     "ekler": [
+      [
+       "Aile Bildirim Formu",
+       "https://content.duzce.edu.tr/file/e7fbdfc1-31ac-4482-8c06-d2612eda1243"
+      ],
+      [
+       "Birim Oryantasyon Takip Formu",
+       "https://content.duzce.edu.tr/file/85c0a876-c073-4371-9e66-10c478703f8c"
+      ],
+      [
+       "Çalışma Belgesi Talep Dilekçesi",
+       "https://content.duzce.edu.tr/file/d7113c00-ed90-4f17-8db4-dbf291bdbae4"
+      ],
+      [
+       "Ders Telafi Matbu Formu",
+       "https://content.duzce.edu.tr/file/50ba23a0-3527-4fa0-9933-df2cd6c40ae1"
+      ],
+      [
+       "Doğum Yardımı Başvuru Dilekçesi",
+       "https://content.duzce.edu.tr/file/aedfbcd3-ec37-4428-8f27-86ceb2203d74"
+      ],
+      [
+       "DÜ Kart Talep Formu",
+       "https://content.duzce.edu.tr/file/8752a04a-5301-4b47-bc36-97028f1a8d7d"
+      ],
+      [
+       "Hizmet (Gri) Pasaport Başvuru Formu",
+       "https://content.duzce.edu.tr/file/45f4fd39-15f2-41eb-bcb9-2785564a737d"
+      ],
+      [
+       "Hizmet Belgesi Talep Formu",
+       "https://content.duzce.edu.tr/file/4b9e78d9-88a7-4216-b08f-0f91625c68d8"
+      ],
+      [
+       "Hizmet Birleştirme Formu",
+       "https://content.duzce.edu.tr/file/47197cd5-a49f-4254-bc24-bfa590eb2140"
+      ],
+      [
+       "Hususi (Yeşil) Pasaport Başvuru Formu",
+       "https://content.duzce.edu.tr/file/2a7ba65f-7e6d-451f-abd6-10bb53431454"
+      ],
+      [
+       "Personel Bilgi Sistemi",
+       "https://pbs.duzce.edu.tr/"
+      ]
+     ],
+     "menu_adi": "Formlar"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/ea5b/sablon-yazilar-kilavuzu",
+     "baslik": "Şablon Yazılar Kılavuzu",
+     "guncelleme": "2026-04-07",
+     "metin": "SBF-FR-001 Spor Bilimleri Fakültesi Program Başarı Analiz Formu\n\nSBF-FR-002 Öğrenci İzleme ve Değerlendirme Formu\n\nSBF-FR-003 Öğrenci Oryantasyon Formu\n\nSBF-FR-004 Sınav Evrakı Teslim Tutanağı\n\nSBF-FR-005 Komisyon Faaliyet Raporu Formu\n\nSBF-FR-006 Örnek Sınav Kağıdı\n\nSon güncelleme: 07 Nisan 2026",
+     "ekler": [
+      [
+       "SBF-FR-001 Spor Bilimleri Fakültesi Program Başarı Analiz Formu",
+       "https://content.duzce.edu.tr/file/6948bbc4-ede0-4aa8-8ada-0b8c35598dcb"
+      ],
+      [
+       "SBF-FR-002 Öğrenci İzleme ve Değerlendirme Formu",
+       "https://content.duzce.edu.tr/file/210964fd-b4cd-411c-816a-e01cbe179c62"
+      ],
+      [
+       "SBF-FR-003 Öğrenci Oryantasyon Formu",
+       "https://content.duzce.edu.tr/file/c5101078-6750-4cf6-b78d-9f83339fe5cb"
+      ],
+      [
+       "SBF-FR-004 Sınav Evrakı Teslim Tutanağı",
+       "https://content.duzce.edu.tr/file/5bcfccc7-9355-4716-a8b8-db5187ef8ccb"
+      ],
+      [
+       "SBF-FR-005 Komisyon Faaliyet Raporu Formu",
+       "https://content.duzce.edu.tr/file/6ad5d186-5afe-441b-9cd8-039e5e46af81"
+      ],
+      [
+       "SBF-FR-006 Örnek Sınav Kağıdı",
+       "https://content.duzce.edu.tr/file/fb697c58-8154-4203-a6cf-a65a4135957a"
+      ]
+     ],
+     "menu_adi": "Şablon Yazılar Kılavuzu"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/46c0/erasmus--mevlana--farabi",
+     "baslik": "Erasmus- Mevlana- Farabi",
+     "guncelleme": "2026-12-15",
+     "metin": "Bölüm Erasmus- Mevlana- Farabi Koordinatörü\n\nErasmus- Mevlana- Farabi Koordinatörü\n\nBeden Eğitimi ve Spor Öğretmenliği Bölümü Doç. Dr. Pelin USTAOĞLU HOŞVER\n\nBeden Eğitimi ve Spor Öğretmenliği Bölümü\n\nDoç. Dr. Pelin USTAOĞLU HOŞVER\n\nSpor Yöneticiliği Bölümü Dr. Öğr. Üyesi Mensur PEHLİVAN\n\nSpor Yöneticiliği Bölümü\n\nDr. Öğr. Üyesi Mensur PEHLİVAN\n\nAntrenörlük Eğitimi Bölümü Dr. Öğr. Üyesi Önder ŞEMŞEK\n\nAntrenörlük Eğitimi Bölümü\n\nDr. Öğr. Üyesi Önder ŞEMŞEK\n\nSon güncelleme: 15 Aralık 2026",
+     "ekler": [],
+     "tablolar": [
+      [
+       [
+        "Bölüm",
+        "Erasmus- Mevlana- Farabi Koordinatörü"
+       ],
+       [
+        "Beden Eğitimi ve Spor Öğretmenliği Bölümü",
+        "Doç. Dr. Pelin USTAOĞLU HOŞVER"
+       ],
+       [
+        "Spor Yöneticiliği Bölümü",
+        "Dr. Öğr. Üyesi Mensur PEHLİVAN"
+       ],
+       [
+        "Antrenörlük Eğitimi Bölümü",
+        "Dr. Öğr. Üyesi Önder ŞEMŞEK"
+       ]
+      ]
+     ],
+     "menu_adi": "Erasmus- Mevlana- Farabi"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/e37b/sletmede-mesleki-egitim-sme",
+     "baslik": "İşletmede Mesleki Eğitim (İŞME)",
+     "guncelleme": "2026-09-10",
+     "metin": "İşletmede Mesleki Eğitim Yönergesi\n\nİşletmede Mesleki Eğitim Kabul ve Sözleşme Formu\n\nSon güncelleme: 10 Eylül 2026",
+     "ekler": [
+      [
+       "İşletmede Mesleki Eğitim Yönergesi",
+       "https://content.duzce.edu.tr/file/a51a9f9a-b2dd-410e-98ed-bc2e9bc209a6"
+      ],
+      [
+       "İşletmede Mesleki Eğitim Kabul ve Sözleşme Formu",
+       "https://content.duzce.edu.tr/file/672775fc-492d-4a5b-a7fc-5f0259923d4a"
+      ]
+     ],
+     "menu_adi": "İşletmede Mesleki Eğitim (İŞME)"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/f2aa/akademik-danismanlik",
+     "baslik": "Akademik Danışmanlık",
+     "guncelleme": "2026-04-03",
+     "metin": "Son güncelleme: 03 Nisan 2026",
+     "ekler": [],
+     "menu_adi": "Akademik Danışmanlık"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/13d5/ders-programlari",
+     "baslik": "Ders Programları",
+     "guncelleme": "2026-04-03",
+     "metin": "Son güncelleme: 03 Nisan 2026",
+     "ekler": [],
+     "menu_adi": "Ders Programları"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/ba86/sinav-kurallari",
+     "baslik": "Sınav Kuralları",
+     "guncelleme": "2026-04-03",
+     "metin": "Son güncelleme: 03 Nisan 2026",
+     "ekler": [],
+     "menu_adi": "Sınav Kuralları"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/6fbe/ogrenci-formlari",
+     "baslik": "Öğrenci Formları",
+     "guncelleme": "2026-04-03",
+     "metin": "01 Belge Talep Formu\n\n02 Mazeret Sınav Başvuru Formu\n\n03 İlişki Kesme Formu\n\n04 Ders Ekle Sil Formu\n\n05 Ders Muafiyet Dilekçesi\n\n06 Kimlik Talep Formu\n\n07 Yaz Okulu Başka Üniversiteden Ders Alma Onay Formu\n\n08 Yaz Okulu Ücreti İadesi Başvuru Formu\n\n09 Kayıt Dondurma Formu\n\n10 Sınav İtiraz (Maddi Hata) Formu\n\n11 Tek-Çift Sınavı Başvuru Dilekçesi\n\n12 Özel Öğrenci Başvuru Dilekçe Örneği\n\n13 Ders Eşleştirme Tablosu (Özel Öğrenci Başvrusu Dilekçe Eki İçin)\n\nSon güncelleme: 03 Nisan 2026",
+     "ekler": [
+      [
+       "01 Belge Talep Formu",
+       "https://content.duzce.edu.tr/file/b1235ac9-b95f-4dc4-9b2e-51f81d87a384"
+      ],
+      [
+       "02 Mazeret Sınav Başvuru Formu",
+       "https://content.duzce.edu.tr/file/173fd1e5-b284-4a6f-bb16-cfe228cde246"
+      ],
+      [
+       "03 İlişki Kesme Formu",
+       "https://content.duzce.edu.tr/file/ce8d7bf0-c27b-4f78-bc9b-bf849fc6825c"
+      ],
+      [
+       "04 Ders Ekle Sil Formu",
+       "https://content.duzce.edu.tr/file/e181bcb0-6316-4cd9-a5ae-5c9da3bce038"
+      ],
+      [
+       "05 Ders Muafiyet Dilekçesi",
+       "https://content.duzce.edu.tr/file/832eb916-ce30-4c34-9dac-68a5206021b1"
+      ],
+      [
+       "06 Kimlik Talep Formu",
+       "https://content.duzce.edu.tr/file/b0532c51-25b3-416a-b758-67a89afcf3b7"
+      ],
+      [
+       "07 Yaz Okulu Başka Üniversiteden Ders Alma Onay Formu",
+       "https://content.duzce.edu.tr/file/15be57fb-a7ed-42a9-8c4e-265ddd031e1f"
+      ],
+      [
+       "08 Yaz Okulu Ücreti İadesi Başvuru Formu",
+       "https://content.duzce.edu.tr/file/58cce9f0-9755-480b-9593-b4b77216ab74"
+      ],
+      [
+       "09 Kayıt Dondurma Formu",
+       "https://content.duzce.edu.tr/file/7a250cb9-519b-4f68-83d5-022f302baae7"
+      ],
+      [
+       "10 Sınav İtiraz (Maddi Hata) Formu",
+       "https://content.duzce.edu.tr/file/26aa91db-a58b-4673-8bb2-e301c80bb6f1"
+      ],
+      [
+       "11 Tek-Çift Sınavı Başvuru Dilekçesi",
+       "https://content.duzce.edu.tr/file/923e5410-a3d1-4b3a-ad5a-c84fac8b1803"
+      ],
+      [
+       "12 Özel Öğrenci Başvuru Dilekçe Örneği",
+       "https://content.duzce.edu.tr/file/c51a310c-722b-46ef-9008-265275a830cb"
+      ],
+      [
+       "13 Ders Eşleştirme Tablosu (Özel Öğrenci Başvrusu Dilekçe Eki İçin)",
+       "https://content.duzce.edu.tr/file/f3407d2e-975c-4aec-b9c8-d79c5276b171"
+      ]
+     ],
+     "menu_adi": "Öğrenci Formları"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/885c/yonetmelikler-ve-yonergeler",
+     "baslik": "Yönetmelikler ve Yönergeler",
+     "guncelleme": "2026-04-03",
+     "metin": "D.Ü. Ön Lisans Eğitim Öğretim ve Sınav Yönetmeliği (11.05.2025 Tarihli 32897 Nolu Resmi Gazete / 09.01.2025 Tarihli 2025/3 Sayılı Senato Kararı)\n\nD.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği (11.05.2025 Tarihli 32897 Nolu Resmi Gazete / 09.01.2025 Tarihli 2025/4 Sayılı Senato Kararı)\n\nD.Ü. Tıp Fakültesi Eğitim Öğretim ve Sınav Yönetmeliği\n\nD.Ü. Lisansüstü Eğitim Öğretim Yönetmeliği\n\nD.Ü. Ön Lisans Uygulamalı Eğitimler Yönergesi (01.08.2024 Tarihli 2024/83 Nolu Senato Kararı)\n\nD.Ü. Özel Öğrenci Yönergesi (01.08.2024 Tarihli 2024/82 Nolu Senato Kararı)\n\nD.Ü. Kurum İçi ve Kurumlar Arası Yatay Geçiş Esaslarına İlişkin Yönerge (27.08.2024 Tarihli 2024/97 Nolu Senato Kararı)\n\nD.Ü. Azami Öğrenim Süresi Sonunda Yapılacak İşlemlere İlişkin Yönerge (13.09.2024 Tarihli 2024/107 Nolu Senato Kararı)\n\nD.Ü. Yaz Okulu Yönergesi\n\nD.Ü. Önlisans/Lisans Eğitimi-Öğretimi Öğrenci Danışmanlığı Yönergesi\n\nD.Ü. Zorunlu Yabancı Dil Dersleri Eğitim Öğretim ve Sınav Yönergesi\n\nD.Ü. Yabancı Dil Hazırlık Sınıfı Eğitim Öğretim Yönergesi\n\nD.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi\n\nD.Ü. Özel Gereksinimli Öğrenciler İçin Eğitimde Fırsat Eşitliği Yönergesi\n\nD.Ü. Diploma, Diploma Defteri, Geçici Mezuniyet Belgesi ve Diğer Belgelerin Düzenlenmesine İlişkin Yönerge\n\nD.Ü. Yandal Program Yönergesi (01.08.2024 Tarihli 2024/85 Nolu Senato Kararı)\n\nD.Ü. Çift Anadal Programı Yönergesi (01.08.2024 Tarihli 2024/84 Nolu Senato Kararı)\n\nD.Ü. Eğitim Koordinatörlüğü Yönergesi\n\nD.Ü. Engelsiz Öğrenci Koordinatörlüğü Yönergesi\n\nD.Ü. Meslek Yüksekokulları Koordinatörlüğü (MEYOK) Yönerges i\n\nD.Ü. Teknoloji Fakültesi Bilimsel Hazırlık Programı Yönergesi\n\nD.Ü. Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönergesi\n\nD.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi\n\nD.Ü. Akçakoca Turizm İşletmeciliği ve Otelcilik Uygulama Birimi Yönergesi (26.10.2023 Tarihli 2023/195 sayılı Senato Kararı)\n\nSanat Tasarım ve Mimarlık Fakültesi Göresel İletişim Tasarımı Bölümü Staj Yönergesi (29.04.2025 Tarihli 2025/61 sayılı Senato Kararı)\n\nDüzce Üniversitesi Sosyal Transkript Yönergesi\n\nDüzce Üniversitesi Sosyal Transkript Yönergesi\n\nYabancı Öğrenciler ve Sınavları İle İlgili Yönergeler\n\nDüzce Üniversite Yurtdışından Öğrenci Kabulü Yönergesi\n\nDüzce Üniversitesi Yabancı Uyruklu Öğrenci Adaylarının Lisansüstü Programlara Kabul Yönergesi\n\nDüzce Üniversitesi Uluslararası Ofis Yönergesi\n\nD.Ü. Avrupa Birliği Eğitim ve Gençlik Programları LLP/ERASMUS Programı ve Uluslararası Antlaşmalar İle Gelen Yabancı Öğrenciler Yönergesi\n\nStaj/İşyeri Eğitimi İle İlgili Yönergeler\n\nD.Ü. Önlisans Uygulamalı Eğitimler Yönergesi\n\nD.Ü. Akçakoca Bey Siyasal Bilgiler Fakültesi İsteğe Bağlı Staj Yönergesi\n\nD.Ü. Akçakoca Turizm İşletmeciliği ve Otelcilik Yüksekokulu Staj Yönergesi\n\nD.Ü. Fen-Edebiyat Fakültesi Staj Yönergesi\n\nD.Ü. İşletme Fakültesi Uygulamalı Eğitimler Yönergesi\n\nD.Ü. Orman Fakültesi Staj Uygulama Yönergesi\n\nD.Ü. Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği İşletmede Mesleki Eğitim Yönergesi\n\nD.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi\n\nD.Ü. Teknik Eğitim Fakültesi Endüstri Stajı Yönergesi\n\nD.Ü. Ziraat Fakültesi Staj Yönergesi\n\nD.Ü. Mühendislik Fakültesi İşyeri Eğitimi Yönergesi\n\nD.Ü. Teknoloji Fakültesi İşyeri Eğitimi Yönergesi\n\nD.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi\n\nD.Ü. Sanat Tasarım ve Mimarlık Fakültesi Görsel İletişim Tasarımı Bölümü Staj Yönergesi\n\nUSUL ESASLAR/UYGULAMA ESASLARI\n\nDüzce Üniversitesi Ders Görevlendirmelerine İlişkin Usul ve Esaslar 2022-202 3\n\nD.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları (27.08.2024 tarihli 2024/100 nolu Senato Kararı)\n\nD.Ü. İkinci Öğretimde İlk Yüzde Ona Giren Öğrencilerin Belir. İlişkin Değ. ve Uygulama Esasları (27.08.2024 tarihli 2024/98 nolu Senato Kararı)\n\nPedagojik Formasyon Eğitimi Sertifika Programına İlişkin Usul ve Esasları (Mezun Öğrenciler İçin)\n\nDÜ Lisans Öğrencilerine Yönelik Öğrenimleri Sırasında Alınacak Pedagojik Formasyon Eğitimi Programı Uygulama Usul ve Esasları (Güncel Senato Kararı Eklenecektir- Öğrenim Gören Öğrenciler İçin )\n\nYÖK YÖNETMELİK/USUL VE ESASLAR\n\nYükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği\n\nYükseköğretim Kurumlarında Yabancı Dil Öğretimi Ve Yabancı Dille Öğretim Yapılmasında Uyulacak Esaslara İlişkin Yönetmelik\n\nYükseköğretim Kurumlarının Yurtdışındaki Kapsama Dahil Yükseköğretim Kurumlarıyla Ortak Eğitim Ve Öğretim Programları Tesisi Hakkında Yönetmelik\n\nYükseköğretim Kurumlarının Yurtiçindeki Yükseköğretim Kurumlarıyla Ortak Lisansüstü Eğitim Ve Öğretim Programları Tesisi Hakkında Yönetmelik\n\nMeslek Yüksekokulları ve Açıköğretim Ön Lisans Programları Mezunlarının Lisans Öğrenimine Devamları Hakkında Yönetmelik\n\nYÖK Öğrenci Konseyleri ve Yükseköğretim Kurumları Ulusal Öğrenci Konseyi Yönetmeliği\n\nYükseköğretim Önlisans/Lisans Yatay Geçiş Yönetmeliği\n\nYükseöğretim Kurumlarında Uzaktan Öğretime İlişkin Usul ve Esaslar\n\nÖğrenci Katkı Paylarının Devletçe Karşılanmasına İlişkin Uygulama Usul ve Esasları\n\nYurtdışındaki Yükseköğretim Kurumları, Programları ve Derecelerinin Tanınmasına İlişkin Usul ve Esaslar\n\nSeviye ve Yeterlik Belirleme Sistemi İşlemlerine İlişkin Usul ve Esaslar (Denklik İşlemleri)\n\nMilli Eğitim Bakanlığı Talim ve Terbiye Kurulu Başkanlığı Denklik İşlemleri\n\nDERS DIŞI ETKİNLİK DERSİ (DED100) HAKKINDA\n\nDed100 Dersine nasıl katılabilirim?\n\nDed100 Ders Saatleri ve Notları\n\nDers Dışı Etkinliklerin Tanımına Dair Usul ve Esaslar\n\nDers Dışı Etkinliklerin Ders Yerine Sayılmasına İlişkin Bilişim Uygulama Esasları\n\nÖĞRENCİ DİSİPLİN İŞLEMLERİNE İLİŞKİN MEVZUAT VE BELGELER\n\n2547 Sayılı Yükseköğretim Kanunun 54.maddesi (Yürürlükte Bulunan Öğrencilerin Disiplin İşleri Hükümleri)\n\nÖğrenci Disiplin Suç ve Cezalarına İlişkin Bilgilendirme Dokümanı\n\nSon güncelleme: 03 Nisan 2026",
+     "ekler": [
+      [
+       "D.Ü. Ön Lisans Eğitim Öğretim ve Sınav Yönetmeliği",
+       "https://content.duzce.edu.tr/file/5c5910a2-7cf3-475c-86ff-83539c7b73da"
+      ],
+      [
+       "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
+       "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943"
+      ],
+      [
+       "D.Ü. Tıp Fakültesi Eğitim Öğretim ve Sınav Yönetmeliği",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/356ccef9-cad7-4e08-a9f6-2b710e036593"
+      ],
+      [
+       "D.Ü. Lisansüstü Eğitim Öğretim Yönetmeliği",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/0bf859f9-969c-4171-b6ae-356555f8dd99"
+      ],
+      [
+       "D.Ü. Ön Lisans Uygulamalı Eğitimler Yönergesi",
+       "https://content.duzce.edu.tr/file/1ad96a10-a6de-4ff5-afcb-0ede34b5d19a"
+      ],
+      [
+       "D.Ü. Özel Öğrenci Yönergesi",
+       "https://content.duzce.edu.tr/file/06f2f463-8316-44a2-9593-a1f9fe1b0739"
+      ],
+      [
+       "D.Ü. Kurum İçi ve Kurumlar Arası Yatay Geçiş Esaslarına İlişkin Yönerge",
+       "https://content.duzce.edu.tr/file/37fc8603-951b-4f97-aff9-4965ebcd4429"
+      ],
+      [
+       "D.Ü. Azami Öğrenim Süresi Sonunda Yapılacak İşlemlere İlişkin Yönerge",
+       "https://content.duzce.edu.tr/file/919be3ba-0bb5-494c-a985-7ff4eac8b43c"
+      ],
+      [
+       "D.Ü. Yaz Okulu Yönergesi",
+       "https://content.duzce.edu.tr/file/f7c7cd19-c347-4c08-92fb-526223cfd566"
+      ],
+      [
+       "D.Ü. Önlisans/Lisans Eğitimi-Öğretimi Öğrenci Danışmanlığı Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/6eb0375f-7d9d-4263-a7b7-1a37bf9c6b2c"
+      ],
+      [
+       "D.Ü. Zorunlu Yabancı Dil Dersleri Eğitim Öğretim ve Sınav Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/b6b6c5c0-511c-41a7-84f7-92f9d415ebdc"
+      ],
+      [
+       "D.Ü. Yabancı Dil Hazırlık Sınıfı Eğitim Öğretim Yönergesi",
+       "https://content.duzce.edu.tr/file/a40f9bfd-0852-44d9-ade0-1c543f4fee6b"
+      ],
+      [
+       "D.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/e1c7dca7-41ba-42df-9eee-0c6ca8c4ef72"
+      ],
+      [
+       "D.Ü. Özel Gereksinimli Öğrenciler İçin Eğitimde Fırsat Eşitliği Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/024ef66a-d5d2-472f-86df-443989aaf1d1"
+      ],
+      [
+       "D.Ü. Diploma, Diploma Defteri, Geçici Mezuniyet Belgesi ve Diğer Belgelerin Düzenlenmesine İlişkin Yönerge",
+       "https://content.duzce.edu.tr/file/2b51265c-b4f6-4ba4-b61d-7a8f4c6dd0ff"
+      ],
+      [
+       "D.Ü. Yandal Program Yönergesi",
+       "https://content.duzce.edu.tr/file/427bce9c-8d49-4a1b-82c1-193e392e1f1b"
+      ],
+      [
+       "D.Ü. Çift Anadal Programı Yönergesi",
+       "https://content.duzce.edu.tr/file/0cbab535-65f1-4dcb-8f93-84e9d7e57634"
+      ],
+      [
+       "D.Ü. Eğitim Koordinatörlüğü Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/2139cc8a-abdb-48f6-9135-50a60dc2957c"
+      ],
+      [
+       "D.Ü. Meslek Yüksekokulları Koordinatörlüğü (MEYOK) Yönerges",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/bbe96e2e-2a7a-4eb0-a344-16a987ea73e8"
+      ],
+      [
+       "D.Ü. Teknoloji Fakültesi Bilimsel Hazırlık Programı Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/f8f894c3-b779-466b-9054-c0bd90c74b05"
+      ],
+      [
+       "D.Ü. Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/0070ab4a-559e-41a3-b1c7-1c28b68f0514"
+      ],
+      [
+       "D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi",
+       "https://content.duzce.edu.tr/file/4a2f99cf-bc06-4a37-9746-f847178d0117"
+      ],
+      [
+       "D.Ü. Akçakoca Turizm İşletmeciliği ve Otelcilik Uygulama Birimi Yönergesi",
+       "https://content.duzce.edu.tr/file/859d9615-b5fb-4790-b275-7d523dac6cc2"
+      ],
+      [
+       "Sanat Tasarım ve Mimarlık Fakültesi Göresel İletişim Tasarımı Bölümü Staj Yönergesi",
+       "https://content.duzce.edu.tr/file/8baa2513-ea98-4920-b5e8-d7ac77145b43"
+      ],
+      [
+       "Düzce Üniversitesi Sosyal Transkript Yönergesi",
+       "https://content.duzce.edu.tr/file/4d6e19db-eee8-4d37-87e6-92d2a37c06d0"
+      ],
+      [
+       "Düzce Üniversite Yurtdışından Öğrenci Kabulü Yönergesi",
+       "https://content.duzce.edu.tr/file/e4365282-de02-44e2-90e0-88d8df092889"
+      ],
+      [
+       "Düzce Üniversitesi Yabancı Uyruklu Öğrenci Adaylarının Lisansüstü Programlara Kabul Yönergesi",
+       "https://content.duzce.edu.tr/file/6ed94076-f5da-44ae-aa4a-244b58ad825e"
+      ],
+      [
+       "Düzce Üniversitesi Uluslararası Ofis Yönergesi",
+       "https://content.duzce.edu.tr/file/5d784293-4abb-4bc9-8a53-f15dddaee6e9"
+      ],
+      [
+       "D.Ü. Avrupa Birliği Eğitim ve Gençlik Programları LLP/ERASMUS Programı ve Uluslararası Antlaşmalar İle Gelen Yabancı Öğrenciler Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/0b7deaf1-6e3f-4ebc-af12-450365775926"
+      ],
+      [
+       "D.Ü. Önlisans Uygulamalı Eğitimler Yönergesi",
+       "https://content.duzce.edu.tr/file/714408dc-d14d-4237-9dc4-52937a2aac5b"
+      ],
+      [
+       "D.Ü. Akçakoca Bey Siyasal Bilgiler Fakültesi İsteğe Bağlı Staj Yönergesi",
+       "https://content.duzce.edu.tr/file/84fbadae-2f37-478f-a5e6-7f1a155d0c7b"
+      ],
+      [
+       "D.Ü. Akçakoca Turizm İşletmeciliği ve Otelcilik Yüksekokulu Staj Yönergesi",
+       "https://content.duzce.edu.tr/file/8f721ea5-cbfb-41e7-91f8-78cf3bedeae5"
+      ],
+      [
+       "D.Ü. Fen-Edebiyat Fakültesi Staj Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/6d432759-f8c4-4746-b089-8fd755716e9f"
+      ],
+      [
+       "D.Ü. İşletme Fakültesi Uygulamalı Eğitimler Yönergesi",
+       "https://content.duzce.edu.tr/file/8300f768-ca8f-41d4-82e7-2aa1b98b7130"
+      ],
+      [
+       "D.Ü. Orman Fakültesi Staj Uygulama Yönergesi",
+       "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33"
+      ],
+      [
+       "D.Ü. Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği İşletmede Mesleki Eğitim Yönergesi",
+       "https://content.duzce.edu.tr/file/e8e91159-6912-4613-a66c-0b1761c70840"
+      ],
+      [
+       "D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20"
+      ],
+      [
+       "D.Ü. Teknik Eğitim Fakültesi Endüstri Stajı Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/fe6ec879-f28d-46d0-9d46-6b9013c448bb"
+      ],
+      [
+       "D.Ü. Ziraat Fakültesi Staj Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/6fdae2eb-1002-47c2-a4d9-45f6ee63c8b9"
+      ],
+      [
+       "D.Ü. Mühendislik Fakültesi İşyeri Eğitimi Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/d1618f0a-1e79-4d1b-9995-3c9dc779a864"
+      ],
+      [
+       "D.Ü. Teknoloji Fakültesi İşyeri Eğitimi Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/9ee3f7a1-9046-4384-8562-209a701cd98c"
+      ],
+      [
+       "D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi",
+       "https://content.duzce.edu.tr/file/0060a4d6-6dad-424e-baf6-0bed4c103d1b"
+      ],
+      [
+       "D.Ü. Sanat Tasarım ve Mimarlık Fakültesi Görsel İletişim Tasarımı Bölümü Staj Yönergesi",
+       "https://content.duzce.edu.tr/file/3c1b9388-37bc-4995-b6df-abfe97dfa42a"
+      ],
+      [
+       "Düzce Üniversitesi Ders Görevlendirmelerine İlişkin Usul ve Esaslar 2022-202",
+       "https://content.duzce.edu.tr/file/ad214adb-90c6-471b-b3d4-b9eb360c5fed"
+      ],
+      [
+       "3",
+       "https://content.duzce.edu.tr/file/e1973bed-32a1-46af-ac83-0b823843dca2"
+      ],
+      [
+       "D.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları",
+       "https://content.duzce.edu.tr/file/ccebee84-ca28-4179-b60f-36b7527edaf2"
+      ],
+      [
+       "D.Ü. İkinci Öğretimde İlk Yüzde Ona Giren Öğrencilerin Belir. İlişkin Değ. ve Uygulama Esasları",
+       "https://content.duzce.edu.tr/file/c4035fe1-0ea7-42b8-a7dc-8929456f9745"
+      ],
+      [
+       "Pedagojik Formasyon Eğitimi Sertifika Programına İlişkin Usul ve Esasları",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/3d303694-adc7-4872-b09f-aa9b2fbb8458"
+      ],
+      [
+       "DÜ Lisans Öğrencilerine Yönelik Öğrenimleri Sırasında Alınacak Pedagojik Formasyon Eğitimi Programı Uygulama Usul ve Esasları",
+       "https://content.duzce.edu.tr/file/7772123f-c7c5-4552-b300-7147262a5377"
+      ],
+      [
+       "Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği",
+       "https://content.duzce.edu.tr/file/7aa0f18d-5d69-46f8-a518-3ea6a49203d9"
+      ],
+      [
+       "Yükseköğretim Kurumlarında Yabancı Dil Öğretimi Ve Yabancı Dille Öğretim Yapılmasında Uyulacak Esaslara İlişkin Yönetmelik",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/76025064-632e-4193-8c56-9e82fbbd4587"
+      ],
+      [
+       "Yükseköğretim Kurumlarının Yurtdışındaki Kapsama Dahil Yükseköğretim Kurumlarıyla Ortak Eğitim Ve Öğretim Programları Tesisi Hakkında Yönetmelik",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/22a1f570-c7f7-4dd8-8598-616f2ae00e21"
+      ],
+      [
+       "Yükseköğretim Kurumlarının Yurtiçindeki Yükseköğretim Kurumlarıyla Ortak Lisansüstü Eğitim Ve Öğretim Programları Tesisi Hakkında Yönetmelik",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/4bc21a10-997e-4474-8bbc-955b3b51db78"
+      ],
+      [
+       "Meslek Yüksekokulları ve Açıköğretim Ön Lisans Programları Mezunlarının Lisans Öğrenimine Devamları Hakkında Yönetmelik",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/476cb2d7-5847-4c3c-8c6d-2b48cc126705"
+      ],
+      [
+       "YÖK Öğrenci Konseyleri ve Yükseköğretim Kurumları Ulusal Öğrenci Konseyi Yönetmeliği",
+       "https://content.duzce.edu.tr/file/0e367049-d3e0-4b95-9a17-7a417d928fe0"
+      ],
+      [
+       "Yükseköğretim Önlisans/Lisans Yatay Geçiş Yönetmeliği",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/e6ac6d2e-d9b1-4be9-9eff-98b7b04dcbb7"
+      ],
+      [
+       "Yükseöğretim Kurumlarında Uzaktan Öğretime İlişkin Usul ve Esaslar",
+       "https://content.duzce.edu.tr/file/325c88cc-9289-418d-bae2-523ac88ed506"
+      ],
+      [
+       "Öğrenci Katkı Paylarının Devletçe Karşılanmasına İlişkin Uygulama Usul ve Esasları",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/8c6780e0-c53b-4440-a090-4e9d0b5ee340"
+      ],
+      [
+       "Yurtdışındaki Yükseköğretim Kurumları, Programları ve Derecelerinin Tanınmasına İlişkin Usul ve Esaslar",
+       "https://denklik.yok.gov.tr/Documents/Mevzuat/yurt-disindaki-yuksekogretim-kurumlari-programlari-ve-derecelerinin-taninmasina-iliskin-usul-ve-esaslar.pdf"
+      ],
+      [
+       "Seviye ve Yeterlik Belirleme Sistemi İşlemlerine İlişkin Usul ve Esaslar",
+       "https://denklik.yok.gov.tr/Documents/Mevzuat/seviye-ve-yeterlilik-belirleme-sistemi-islemlerine-iliskin-usul-ve-esaslar.pdf"
+      ],
+      [
+       "Milli Eğitim Bakanlığı Talim ve Terbiye Kurulu Başkanlığı Denklik İşlemleri",
+       "https://ttkb.meb.gov.tr/www/denklik-islemleri/icerik/317"
+      ],
+      [
+       "Ded100 Dersine nasıl katılabilirim?",
+       "https://content.duzce.edu.tr/file/178be7c3-16c4-41c0-b3cc-4c9e6322e356"
+      ],
+      [
+       "Ded100 Ders Saatleri ve Notları",
+       "https://content.duzce.edu.tr/file/c2ed9f58-6184-409e-b60e-9b8281891a9e"
+      ],
+      [
+       "Ders Dışı Etkinliklerin Tanımına Dair Usul ve Esaslar",
+       "https://content.duzce.edu.tr/file/e7c9afbc-453c-48f1-a18e-0b291424f954"
+      ],
+      [
+       "Ders Dışı Etkinliklerin Ders Yerine Sayılmasına İlişkin Bilişim Uygulama Esasları",
+       "https://content.duzce.edu.tr/file/a0b545d4-a9a2-43a8-ab6e-eb60c7fa1311"
+      ],
+      [
+       "2547 Sayılı Yükseköğretim Kanunun 54.maddesi (Yürürlükte Bulunan Öğrencilerin Disiplin İşleri Hükümleri)",
+       "https://content.duzce.edu.tr/file/a3dc4e5a-a9d6-45f0-8ec8-0b6d8293987c"
+      ],
+      [
+       "Öğrenci Disiplin Suç ve Cezalarına İlişkin Bilgilendirme Dokümanı",
+       "https://content.duzce.edu.tr/file/393d1bfd-1e64-4f0f-8c91-9f040cbbf0fa"
+      ]
+     ],
+     "menu_adi": "Yönetmelikler ve Yönergeler"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/0c5c/rekreasyon-anabilim-dali",
+     "baslik": "Rekreasyon Anabilim Dalı",
+     "guncelleme": "2018-05-25",
+     "metin": "Rekreasyon biliminin akademik ve sosyal hayattaki öneminin ve ülkemizde kavratılmasına ve ülkemizdeki bu alandaki eksikliklerin giderilmesine katkı sağlamak, yetişmiş eleman gereksinimi konusunda farkındalık yaratmak, evrensel değerler ışığında Atatürk ilke ve devrimlerine bağlı, insan haklarına saygılı, temel rekreasyon alanlarında bilgi ve tecrübeye sahip, araştırmacı bireyler yetiştirmek, rekreasyonun temel alanlarında toplumsal, ticari, tedaviye yardımcı veya kollektif uygulama ortamlarını artırarak ve geliştirerek istihdam yaratmaktır.\n\nSon güncelleme: 25 Mayıs 2018",
+     "ekler": [],
+     "menu_adi": "Rekreasyon Anabilim Dalı"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/e1c8/katkim-var",
+     "baslik": "\"Katkı\"m Var",
+     "guncelleme": "2026-04-07",
+     "metin": "Gönüllü Katkı Başvuru Formu için Tıklayınız!\n\nFormu doldurmak için: https://tr.surveymonkey.com/r/dutokkatkimvar\n\nSon güncelleme: 07 Nisan 2026",
+     "ekler": [
+      [
+       "Tıklayınız!",
+       "https://content.duzce.edu.tr/file/908258ef-ec12-4cbd-a83b-fcfd51a53d44"
+      ],
+      [
+       "https://tr.surveymonkey.com/r/dutokkatkimvar",
+       "https://tr.surveymonkey.com/r/dutokkatkimvar"
+      ]
+     ],
+     "menu_adi": "\"Katkı\"m Var"
+    },
+    {
+     "url": "https://sbf.duzce.edu.tr/sayfa/575a/sinav-takvimi",
+     "baslik": "Sınav Takvimi",
+     "guncelleme": "2026-12-24",
+     "metin": "Antrenörlük Eğitimi Sınav Programı\n\nBeden Eğitimi ve Spor Öğretmenliği Sınav Programı\n\nSpor Yöneticiliği Sınav Programı\n\nSon güncelleme: 24 Aralık 2026",
+     "ekler": [
+      [
+       "Antrenörlük Eğitimi Sınav Programı",
+       "https://content.duzce.edu.tr/file/ac189f1a-2e2f-4e11-a933-4753d6b26f1a"
+      ],
+      [
+       "Beden Eğitimi ve Spor Öğretmenliği Sınav Programı",
+       "https://content.duzce.edu.tr/file/bcf53a88-47b6-4400-b1c8-784cf8ea7fb6"
+      ],
+      [
+       "Spor Yöneticiliği Sınav Programı",
+       "https://content.duzce.edu.tr/file/23292cd0-27ea-4d9b-8d43-ea5582f6befd"
+      ]
+     ],
+     "menu_adi": "SINAV TAKVİMİ"
+    }
+   ],
+   "duyurular": [
+    {
+     "kod": "8f0f",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/8f0f/final-sinavlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-22",
+     "alindi": true,
+     "guncelleme": "2026-12-24",
+     "metin": "Final programları, Fakültemiz web sayfasında yer alan Hızlı Bağlantılar (Spor Bilimleri Fakültesi Anasayfasında Bulunan Arayüzde) bölümünde \"Sınav Takvimi\" başlığı ile yayımlanmıştır.\n\nBaşarılar diler, öğrencilerimize önemle duyurulur.",
+     "ekler": []
+    },
+    {
+     "kod": "c3cc",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/c3cc/formasyon-dersleri-final-sinav-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-21",
+     "alindi": true,
+     "guncelleme": "2026-12-21",
+     "metin": "Formasyon Dersleri Final Sınav Takvimi\n\nFormasyon Dersleri Final Sınav Takvimi İçin Tıklayınız",
+     "ekler": [
+      [
+       "Formasyon Dersleri Final Sınav Takvimi İçin Tıklayınız",
+       "https://content.duzce.edu.tr/file/3a8924fa-ca86-4f7d-ae89-b78571243229"
+      ]
+     ]
+    },
+    {
+     "kod": "2696",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/2696/7592-sayl-af-kanunu-kesn-kayt-hk-5-sonuc-listesi",
+     "baslik": "7592 SAYILI AF KANUNU KESİN KAYIT HK. (5. Sonuç Listesi)",
+     "yayin": "2026-12-07",
+     "alindi": false
+    },
+    {
+     "kod": "7843",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/7843/7592-sayl-af-kanunu-kesn-kayt-hk-4-sonuc-listesi",
+     "baslik": "7592 SAYILI AF KANUNU KESİN KAYIT HK. (4. Sonuç Listesi)",
+     "yayin": "2026-11-25",
+     "alindi": false
+    },
+    {
+     "kod": "f6b6",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/f6b6/2026-2027-guz-vize-mazeret-sinavlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-11-23",
+     "alindi": true,
+     "guncelleme": "2026-11-23",
+     "metin": "2026-2027 Güz Vize Mazeret Sınavları\n\n2026-2027 Güz Vize Mazeret Sınavları için tıklayınız.",
+     "ekler": [
+      [
+       "2026-2027 Güz Vize Mazeret Sınavları için tıklayınız.",
+       "https://content.duzce.edu.tr/file/3c47c4fb-407d-4cb6-94c0-4a2c5edce37f"
+      ]
+     ]
+    },
+    {
+     "kod": "23d5",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/23d5/spor-bilimleri-oryantasyon-programi",
+     "baslik": "Spor Bilimleri Oryantasyon Programı",
+     "yayin": "2026-11-17",
+     "alindi": false
+    },
+    {
+     "kod": "43c6",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/43c6/2026-2027-egitim-ogretim-yili-ozel-yetenek-sinavi-ozyes-ek-yerlestirme-le-fakultemizi-kazanan-adaylarin-dikkatine",
+     "baslik": "Duyuru",
+     "yayin": "2026-11-13",
+     "alindi": true,
+     "guncelleme": "2026-11-13",
+     "metin": "2026-2027 Eğitim Öğretim Yılı Özel Yetenek Sınavı (ÖZYES Ek Yerleştirme) İle Fakültemizi Kazanan Adayların Dikkatine\n\nDÜZCE SPOR BİLİMLERİ FAKÜLTESİ\n\nKESİN KAYITTA İSTENEN BELGELER (Ek Yerleştirme)\n\nEk Yerleştirme sonuçlarına göre bir programa kayıt hakkı kazanan adayların kayıt işlemleri 16 –20 Kasım 2026 tarihleri arasında yapılacaktır.\n\n2026 - 2027 eğitim öğretim yılında Fakültemizi kazanan adayların, 16 – 20 Kasım 2026 tarihleri arasında mesai saatleri içerisinde (hafta sonu dahil değildir) aşağıda kesin kayıt için istenilen gerekli belgeler ile birlikte Fakültemiz öğrenci işleri bürosuna şahsen (noter onaylı vekalet ile başvuru kabul edilecektir) başvurmaları gerekmektedir.\n\n1. ÖZYES SONUÇ BELGESİ (kazandı belgesi)\n\n2. LİSE DİPLOMASI FOTOKOPİSİ (Aslı, kayıtta ibraz edilmek şartıyla, e-devlet üzerinden kare kodlu belge kabul edilir)\n\n3. T.C. KİMLİK FOTOKOPİSİ\n\n4. İKAMETGÂH BELGESİ (e-devlet üzerinden kare kodlu belge kabul edilir)\n\n5. FOTOĞRAF (4,5x6 cm boyutunda 6 adet, son altı ay içinde çekilmiş olan)\n\n6. ASKERLİK TECİL BELGESİ ( 2006 ve öncesinde doğanlar için, e-devlet üzerinden kare kodlu belge kabul edilir)\n\n7. Özel veya resmi tam teşekküllü hastanelerden son 6 (altı) ay içerisinde alınmış (En az 3 doktor tarafından düzenlenecek) \"Spor Bilimleri Fakültesi'nde öğrenim görmesinde sağlık açısından sakınca yoktur\" ibaresi yazılı heyet raporu.\n\n8. Sporcu Belgesi: Millilik veya diğer sporcu belgeleri (Varsa).\n\n9. Sporcu Özgeçmiş Belgesi: (Varsa).\n\n1- ŞAHSEN veya NOTER ONAYLI VEKÂLET ile yapılacak başvurularda eksik evrakla kayıt kabul edilmeyecektir.\n\n2- E-Devlet üzerinden alınmış kare kodlu belgeler kesin kayıt esnasında kabul edilmektedir.\n\n3- Mezun Aşamasında Olan / Henüz Mezun Olamayan Adayların Durumu (Geçici Kayıt)\n\nFakültemize kayıt hakkı kazanan ancak lisede bütünleme veya tek ders sınavına gireceği için henüz mezun olamayan adaylar için süreç şu şekilde işletilecektir:\n\nGeçici Kayıt İşlemi: Adayların 16 - 20 Kasım 2026 tarihleri arasında Fakültemize şahsen başvurarak geçici kayıt yaptırmaları gerekmektedir.\n\nMezuniyet Belgesi Son Teslim Tarihleri:\n\nDiğer Tüm Liseler ve Yükseköğretim Kurumları: 31 Aralık 2026\n\nAçık Öğretim Lisesi (AÖL) Öğrencileri: 29 Ocak 2027\n\nUYARI: Belirtilen son teslim tarihlerine kadar mezuniyet belgesini Fakültemize teslim etmeyen adayların geçici kayıtları iptal edilecektir.",
+     "ekler": []
+    },
+    {
+     "kod": "97a4",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/97a4/2026-2027-vize-sinavlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-11-04",
+     "alindi": true,
+     "guncelleme": "2026-11-06",
+     "metin": "2026-2027 Vize Sınavları\n\nAntrenörlük Eğitimi Bölümü İçin Tıklayınız\n\nBeden Eğitimi ve Spor Öğretmenliği Bölümü İçin Tıklayınız\n\nSpor Yöneticiliği Bölümü İçin Tıklayınız",
+     "ekler": [
+      [
+       "Antrenörlük Eğitimi Bölümü İçin Tıklayınız",
+       "https://content.duzce.edu.tr/file/eae8506c-bc6c-46bd-904a-c78d4bd7bd84"
+      ],
+      [
+       "Beden Eğitimi ve Spor Öğretmenliği Bölümü İçin Tıklayınız",
+       "https://content.duzce.edu.tr/file/bf080957-f4db-42d1-b5ba-c8a31e859005"
+      ],
+      [
+       "Spor Yöneticiliği Bölümü İçin Tıklayınız",
+       "https://content.duzce.edu.tr/file/deeec134-0674-4f7b-a322-f1362dec8515"
+      ]
+     ]
+    },
+    {
+     "kod": "30ac",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/30ac/skur-genclik-programi-basvulari-basladi",
+     "baslik": "İşkur Gençlik Programı Başvuları Başladı",
+     "yayin": "2026-10-27",
+     "alindi": false
+    },
+    {
+     "kod": "e591",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/e591/yemek-bursu",
+     "baslik": "Yemek Bursu",
+     "yayin": "2026-10-26",
+     "alindi": false
+    },
+    {
+     "kod": "9975",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/9975/saygili-yasam-ve-guvenli-liskiler-egitimi",
+     "baslik": "Saygılı Yaşam ve Güvenli İlişkiler Eğitimi",
+     "yayin": "2026-10-20",
+     "alindi": false
+    },
+    {
+     "kod": "8db5",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/8db5/yabanci-dil---ngilizce---muafiyet-sinavi",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-12",
+     "alindi": true,
+     "guncelleme": "2026-10-12",
+     "metin": "Yabancı Dil I-II (İngilizce I-II) Muafiyet Sınavı\n\n2026-2027 Eğitim-Öğretim Yılında, Üniversitemiz fakülte ve meslek yüksekokullarına Yükseköğretim Kurumları Sınavı (YKS) ek yerleştirme sonuçlarına göre yerleşerek 23 Eylül 2026 tarihinden sonra kayıt yaptıran öğrenciler ile özel yetenek sınavı sonucunda yerleştirilen öğrencilere yönelik gerçekleştirilecek Yabancı Dil (İngilizce) ve Yabancı Dil I-II (İngilizce I-II) Muafiyet Sınavı, Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'nden İbn-i Sina, Mimar Sinan, Fûzuli, Aşık Veysel, Lokman Hekim (Sırasıyla 1. Kat-1-2-3-5-6) Amfileri 21 Ekim 2026 Çarşamba günü 17.00-19.00 saatleri arasında yapılacaktır. İlgili öğrencilerimize önemle duyurulur.",
+     "ekler": []
+    },
+    {
+     "kod": "cb8e",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/cb8e/ozel-yetenek-sinavi-ozyes-le-fakultemizi-kazanan-adaylarin-dikkatine",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-08",
+     "alindi": true,
+     "guncelleme": "2026-10-08",
+     "metin": "Özel Yetenek Sınavı (ÖZYES) İle Fakültemizi Kazanan Adayların Dikkatine\n\n2026-2027 Eğitim Öğretim Yılı Özel Yetenek Sınavı (ÖZYES) İle Fakültemizi Kazanan Adayların Dikkatine\n\nDÜZCE SPOR BİLİMLERİ FAKÜLTESİ\n\nKESİN KAYITTA İSTENEN BELGELER\n\nYerleştirme sonuçlarına göre bir programa kayıt hakkı kazanan adayların kayıt işlemleri 12 – 16 Ekim 2026 tarihleri arasında yapılacaktır.\n\n2026 - 2027 eğitim öğretim yılında Fakültemizi kazanan adayların, 12 – 16 Ekim 2026 tarihleri arasında mesai saatleri içerisinde (hafta sonu dahil değildir) aşağıda kesin kayıt için istenilen gerekli belgeler ile birlikte Fakültemiz öğrenci işleri bürosuna şahsen (noter onaylı vekalet ile başvuru kabul edilecektir) başvurmaları gerekmektedir.\n\n1. ÖZYES SONUÇ BELGESİ (kazandı belgesi)\n\n2. LİSE DİPLOMASI FOTOKOPİSİ (Aslı, kayıtta ibraz edilmek şartıyla, e-devlet üzerinden kare kodlu belge kabul edilir)\n\n3. T.C. KİMLİK FOTOKOPİSİ\n\n4. İKAMETGÂH BELGESİ (e-devlet üzerinden kare kodlu belge kabul edilir)\n\n5. FOTOĞRAF (4,5x6 cm boyutunda 6 adet, son altı ay içinde çekilmiş olan)\n\n6. ASKERLİK TECİL BELGESİ ( 2006 ve öncesinde doğanlar için, e-devlet üzerinden kare kodlu belge kabul edilir)\n\n7. Özel veya resmi tam teşekküllü hastanelerden son 6 (altı) ay içerisinde alınmış (En az 3 doktor tarafından düzenlenecek) \"Spor Bilimleri Fakültesi'nde öğrenim görmesinde sağlık açısından sakınca yoktur\" ibaresi yazılı heyet raporu. Heyet Raporu son teslim tarihi 16 Kasım 2026.\n\n8. Sporcu Belgesi: Millilik veya diğer sporcu belgeleri (Varsa).\n\n9. Sporcu Özgeçmiş Belgesi: (Varsa).\n\n1- ŞAHSEN veya NOTER ONAYLI VEKÂLET ile yapılacak başvurularda eksik evrakla kayıt kabul edilmeyecektir.\n\n2- E-Devlet üzerinden alınmış kare kodlu belgeler kesin kayıt esnasında kabul edilmektedir.\n\n3- Mezun Aşamasında Olan / Henüz Mezun Olamayan Adayların Durumu (Geçici Kayıt)\n\nFakültemize kayıt hakkı kazanan ancak lisede bütünleme veya tek ders sınavına gireceği için henüz mezun olamayan adaylar için süreç şu şekilde işletilecektir:\n\nGeçici Kayıt İşlemi: Adayların 12 - 16 Ekim 2026 tarihleri arasında Fakültemize şahsen başvurarak geçici kayıt yaptırmaları gerekmektedir.\n\nMezuniyet Belgesi Son Teslim Tarihleri:\n\nDiğer Tüm Liseler ve Yükseköğretim Kurumları: 31 Aralık 2026\n\nAçık Öğretim Lisesi (AÖL) Öğrencileri: 29 Ocak 2027\n\nUYARI: Belirtilen son teslim tarihlerine kadar mezuniyet belgesini Fakültemize teslim etmeyen adayların geçici kayıtları iptal edilecektir.",
+     "ekler": []
+    },
+    {
+     "kod": "bf83",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/bf83/yabanci-dil-muafiyet-sinavi-hk",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-01",
+     "alindi": true,
+     "guncelleme": "2026-10-01",
+     "metin": "Yabancı Dil Muafiyet Sınavı Hk.\n\n2026-2027 Eğitim-Öğretim Yılı Yabancı Dil I-II (İngilizce I-II) Dersleri Muafiyet Sınavına ilişkin sınav yeri, saati ve takvim bilgilerini gösterir tablo için tıklayınız.",
+     "ekler": [
+      [
+       "2026-2027 Eğitim-Öğretim Yılı Yabancı Dil I-II (İngilizce I-II) Dersleri Muafiyet Sınavına ilişkin sınav yeri, saati ve takvim bilgilerini gösterir tablo için tıklayınız.",
+       "https://content.duzce.edu.tr/file/759859dd-4583-45ba-b0cb-a11a82709268"
+      ]
+     ]
+    },
+    {
+     "kod": "5633",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/5633/7592-sayl-af-kanunu-kesn-kayt-hk-3-sonuc-listesi",
+     "baslik": "7592 SAYILI AF KANUNU KESİN KAYIT HK. (3. Sonuç Listesi)",
+     "yayin": "2026-09-29",
+     "alindi": false
+    },
+    {
+     "kod": "1fc7",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/1fc7/yemek-bursu-basvurular-baslad",
+     "baslik": "YEMEK BURSU BAŞVURULARI BAŞLADI",
+     "yayin": "2026-09-28",
+     "alindi": false
+    },
+    {
+     "kod": "4556",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/4556/unlg-universiteler-arasi-spor-ligi-basvurulari",
+     "baslik": "ÜNİLİG Üniversiteler Arası Spor Ligi Başvuruları",
+     "yayin": "2026-09-25",
+     "alindi": false
+    },
+    {
+     "kod": "cc94",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/cc94/7592-sayl-af-kanunu-kesn-kayt-hk-2-sonuc-listesi",
+     "baslik": "7592 SAYILI AF KANUNU KESİN KAYIT HK. (2. Sonuç Listesi)",
+     "yayin": "2026-09-23",
+     "alindi": false
+    },
+    {
+     "kod": "0779",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/0779/2026-2027-egitim-ogretim-yili-pedagojik-formasyon-basvuru-sonuclari",
+     "baslik": "2026-2027 Eğitim-Öğretim Yılı Pedagojik Formasyon Başvuru Sonuçları",
+     "yayin": "2026-09-22",
+     "alindi": false
+    },
+    {
+     "kod": "509b",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/509b/ders-programlari-2026-2027-guz-donem",
+     "baslik": "Duyuru",
+     "yayin": "2026-09-21",
+     "alindi": true,
+     "guncelleme": "2026-09-24",
+     "metin": "Ders Programları 2026-2027 GÜZ DÖNEMİ\n\nSPOR BİLİMLERİ FAKÜLTESİ\n\n2026-2027 Güz Dönemi Yarıyılı Beden Eğitimi ve Spor Eğitimi Bölümü Ders Programı İçin Tıklayınız.\n\n2026-2027 Güz Dönemi Yarıyılı Spor Yöneticiliği Bölümü Ders Programı İçin Tıklayınız.\n\n2026-2027 Güz Dönemi Yarıyılı Antrenörlük Eğitimi Bölümü Ders Programı için Tıklayınız.",
+     "ekler": [
+      [
+       "2026-2027 Güz Dönemi Yarıyılı Beden Eğitimi ve Spor Eğitimi Bölümü Ders Programı İçin Tıklayınız.",
+       "https://content.duzce.edu.tr/file/c6e6f349-7546-4c38-92ee-7e9797db7b63"
+      ],
+      [
+       "2026-2027",
+       "https://content.duzce.edu.tr/file/c9d6c8f1-c6b3-4f17-8dde-99d1f362144d"
+      ],
+      [
+       "Güz Dönemi Yarıyılı Spor Yöneticiliği Bölümü Ders Programı İçin Tıklayınız.",
+       "https://content.duzce.edu.tr/file/854476fa-ed10-4c3d-81f9-8acb32941ddc"
+      ],
+      [
+       "Güz Dönemi Yarıyılı Antrenörlük Eğitimi Bölümü Ders Programı için Tıklayınız.",
+       "https://content.duzce.edu.tr/file/26684a8b-f859-4842-975b-dd7d2e3140bb"
+      ]
+     ]
+    },
+    {
+     "kod": "c0fb",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/c0fb/7592-sayl-af-kanunu-kesn-kayt-hk-1-sonuc-listesi",
+     "baslik": "7592 SAYILI AF KANUNU KESİN KAYIT HK. (1. Sonuç Listesi)",
+     "yayin": "2026-09-16",
+     "alindi": false
+    },
+    {
+     "kod": "6336",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/6336/2025-2026-yaz-donemi-sonu-tekcift-sinavlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-09-11",
+     "alindi": true,
+     "guncelleme": "2026-09-11",
+     "metin": "2025-2026 Yaz Dönemi Sonu Tek/Çift Sınavları\n\n2025-2026 Yaz Dönemi Sonu Tek/Çift Sınavları için tıklayınız.",
+     "ekler": [
+      [
+       "2025-2026 Yaz Dönemi Sonu Tek/Çift Sınavları için tıklayınız.",
+       "https://content.duzce.edu.tr/file/53d5c904-0054-43c5-b42a-dd351a3d78f9"
+      ]
+     ]
+    },
+    {
+     "kod": "a4f3",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/a4f3/azami-sure-sonu-sinavlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-09-11",
+     "alindi": true,
+     "guncelleme": "2026-09-11",
+     "metin": "Azami Süre Sonu Sınavları\n\nAzami Süre Sonu Sınav Takvimi için tıklayınız.",
+     "ekler": [
+      [
+       "Azami Süre Sonu Sınav Takvimi için tıklayınız.",
+       "https://content.duzce.edu.tr/file/77a93e8e-17c9-4020-a364-3a851abed2ec"
+      ]
+     ]
+    },
+    {
+     "kod": "a37f",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/a37f/stege-bagli-pedagojik-formasyon-egitimi-basvurulari-2026-2027-egitim-ogretim-yili",
+     "baslik": "Duyuru",
+     "yayin": "2026-09-10",
+     "alindi": true,
+     "guncelleme": "2026-09-10",
+     "metin": "İsteğe Bağlı Pedagojik Formasyon Eğitimi Başvuruları (2026-2027 Eğitim Öğretim Yılı)\n\nİsteğe bağlı formasyon başvurusu bölümlere tanımlanan kontenjanlar dahilinde yürütülecektir. Kontenjanlar Düzce Milli Eğitim Müdürlüğü’ne bağlı rehber öğretmenler, fiziki alt yapı, öğrenci sayısı, akademik personelin ders yükleri göz önünde bulundurularak Eğitim Fakültesi’nin yapmış olduğu çalışmalar sonucu tespit edilmiştir. İsteğe bağlı formasyon 2., 3. ve 4.sınıf öğrenciler için geçerli olup alttan dersi olmayan ve not ortalaması (AGNO) 4 üzerinden 3.00 ve üzeri olanlar başvurabileceklerdir.\n\nBölümlere göre belirlenen kontenjan sayıları ve başvuru dilekçe örneği aşağıdaki bağlantılarda yer almaktadır. Öğrencilerimizin başvuru dilekçelerini doldurmaları ve başvuru dilekçelerini öğrenci bilgi sistemi üzerinden sisteme yüklemeleri gerekmektedir.\n\nBaşvurular öğrenci bilgi sistemi (OBS) üzerinden yapılacaktır.\n\nBaşvuru Tarihi: 08 Eylül 2026 - 11 Eylül 2026\n\nFormasyon Eğitimi Almaya Hak Kazananların İlanı: 18 Eylül 2026\n\nİsteğe Bağlı Pedagojik Formasyon süreciyle ilgili takvime ulaşmak için tıklayınız.\n\nBölümlere göre tanımlanan kontenjan sayılarına ulaşmak için tıklayınız .\n\nBaşvuru dilekçe formuna ulaşmak için tıklayınız . (Başvuru dilekçesi doldurulduktan sonra öğrenci bilgi sistemine yüklenecektir. Öğrenci Bilgi Sistemi başvuru ekranı menüleri sırasıyla: Ders İşlemleri-Ders Seçme İşlemi-İsteğe Bağlı Formasyon Başvuru Formu)\n\nÖğrenci Bilgi Sisteminden yapılacak başvurular için hazırlanan rehbere ulaşmak için tıklayınız.\n\nDÜ Lisans Öğrencilerine Yönelik Öğrenimleri Sırasında Alınacak Pedagojik Formasyon Eğitimi Programı Uygulama Usul ve Esasları için tıklayınız .\n\n1- İsteğe bağlı pedagojik formasyondan Üniversitemiz akademik birimlerinde öğrenimine devam eden öğrenciler faydalanmaktadır. Üniversitemizden ya da farklı bir yükseköğretim kurumundan mezun olan öğrenciler Eğitim Fakültesi Formasyon biriminin yürütmüş olduğu işlemlere göre formasyon eğtimi alabilirler.\n\n2- Yukarıdaki kontenjanlar ve başvuru usul esasları İsteğe Bağlı Pedagojik Formasyon Eğitimine yeni katılacak öğrenciler için geçerlidir. Daha önce formasyon eğitimine katılan ve öğrenimleri devam eden öğrencilerimiz 2026-2027 eğitim öğretim yılında formasyon eğitimi programında yer alan dersleri almaya devam edeceklerdir.",
+     "ekler": [
+      [
+       "tıklayınız.",
+       "https://content.duzce.edu.tr/file/382d6299-67af-4c89-90a4-231513f39400"
+      ],
+      [
+       "tıklayınız",
+       "https://content.duzce.edu.tr/file/a857acb9-5e18-4848-a8b3-f8c501f10c03"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/475a2adf-57e1-45c8-ab15-7dc16b931e05"
+      ],
+      [
+       "tıklayınız.",
+       "https://content.duzce.edu.tr/file/75a17a26-8bfd-4478-8d72-5220375ced1d"
+      ],
+      [
+       "tıklayınız",
+       "https://content.duzce.edu.tr/file/b3c0df02-01aa-4a23-901f-aac192cb9a72"
+      ]
+     ]
+    },
+    {
+     "kod": "34ae",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/34ae/2026-2027-guz-yariyili-ders-kayitlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-09-08",
+     "alindi": true,
+     "guncelleme": "2026-09-08",
+     "metin": "2026-2027 Güz Yarıyılı Ders Kayıtları\n\n2026-2027 Eğitim-Öğretim Yılı Güz Yarıyılı Ders Kayıtları işlemlerine ilişkin bilgilendirme için tıklayınız.\n\nDers Kayıtları 08 Eylül 2026 tarihinden itibaren Öğrenci Bilgi Sistemi üzerinden yapılabilecektir.",
+     "ekler": [
+      [
+       "2026-2027 Eğitim-Öğretim Yılı Güz Yarıyılı Ders Kayıtları işlemlerine ilişkin bilgilendirme için tıklayınız.",
+       "https://content.duzce.edu.tr/file/165476b0-def3-49a1-9f31-76b399aff4c0"
+      ]
+     ]
+    },
+    {
+     "kod": "9dd4",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/9dd4/yabanc-dl-nglzce-yabanc-dl---nglzce---dersler-muafyet-snav-basvurusu-hakknda",
+     "baslik": "Duyuru",
+     "yayin": "2026-09-01",
+     "alindi": true,
+     "guncelleme": "2026-09-01",
+     "metin": "YABANCI DİL (İNGİLİZCE), YABANCI DİL I-II (İNGİLİZCE I-II) DERSLERİ MUAFİYET SINAVI BAŞVURUSU HAKKINDA\n\n2026 – 2027 Eğitim-Öğretim Yılında bir yükseköğretim programına ilk kez kayıt yaptırmış ya da 2025 – 2026 Eğitim-Öğretim Yılında kayıt yaptırmış olmakla birlikte Hazırlık Sınıfı okumuş (İngilizce Hazırlık Sınıfını başarılı olarak tamamlamış olup Akademik İngilizce I-II Derslerini alacak olanlar hariç ) öğrencilerden isteyenlerin 01.10.2026 Perşembe günü saat 17.00’de başlamak ve ayrı ayrı oturumlara ayrılmak üzere Üniversitemiz Atatürk Eğitim ve Kültür Merkezinde yapılacak olan Fakülteler / Meslek Yüksekokulları Yabancı Dil (İngilizce), Yabancı Dil I-II (İngilizce I-II) Muafiyet Sınavına girmek için 27 Eylül 2026 tarihi 23:59’a kadar aşağıdaki linkten başvurmaları gerekmektedir.\n\n* Bu sınava başvurabilmek için temel şart daha önce Yabancı Dil (İngilizce), Yabancı Dil I-II (İngilizce I-II) Derslerini almamış olmaktır.\n\n* Yabancı Dil (İngilizce), Yabancı Dil I-II (İngilizce I-II) Derslerini almış olup bu derslerden başarılı ya da başarısız olanlar bu sınava başvuramaz.\n\n* 2025-2026 Eğitim-Öğretim Yılı için kayıt dondurmuş olup, 2026-2027 Eğitim-Öğretim Yılında öğrenimlerine devam edecek öğrencilerden Yabancı Dil (İngilizce), Yabancı Dil I-II (İngilizce I-II) Derslerini henüz almamış olanlar bu sınava başvurabilir.\n\n* Yatay ya da Dikey Geçiş ile Üniversiteye kayıt yaptıran öğrenciler bu sınava başvuramaz. ( Ancak geldiği Üniversitede 2025-2026 Eğitim-Öğretim Yılında Hazırlık okuyanlar, Yabancı Dil (İngilizce), Yabancı Dil I-II (İngilizce I-II) Derslerini henüz almamış olanlar bu sınava başvurabilir ).\n\n* Meslek Yüksekokullarının 3+1 modeli uygulanan programlarında öğrenim gören ve Yabancı Dil (İngilizce), Yabancı Dil I-II (İngilizce I-II) Derslerini daha önce almamış 2. Sınıf öğrencileri bu sınava başvurabilir.\n\n* Yukarıda belirtilen kapsam dışındaki Hazırlık Sınıfı, 2.-3.-4. Sınıf öğrencileri bu sınava başvuramaz. (Ancak program müfredatında Yabancı Dil (İngilizce), Yabancı Dil I-II (İngilizce I-II) Dersleri 1. Sınıfta değil de devam eden sınıf ve dönemlerde yer alanlar bu sınava başvurabilir.)\n\n* Şartları uygun olmadığı halde başvuruda bulunup sınava girenlerin sınav sonuçları geçersiz sayılacaktır.\n\nhttps://basvuru.duzce.edu.tr",
+     "ekler": [
+      [
+       "https://basvuru.duzce.edu.tr",
+       "https://basvuru.duzce.edu.tr/"
+      ]
+     ]
+    },
+    {
+     "kod": "745b",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/745b/uzmanlik-dali-tenis-yuzme-dersleri-hk",
+     "baslik": "Duyuru",
+     "yayin": "2026-08-26",
+     "alindi": true,
+     "guncelleme": "2026-09-16",
+     "metin": "Uzmanlık Dalı Tenis-Yüzme Dersleri Hk.\n\n2026-27 Eğitim - Öğretim yılı GÜZ dönemi Uzmanlık Alan Dalı TENİS ders seçimi için uygulamalı sınav, 18.09.2026 cuma günü saat 10.00’da D.Ü. tenis kortunda yapılacaktır. Aday öğrenciler, kendi tenis raketleri ile birlikte kortda 15 dakika önce hazır olmalıdır. Yapılacak uygulamalı sınava (Tenis temel teknikler) girmeyenler, bu dersi seçemeyecektir. Sınava girip başarılı olamayan veya kontenjana giremeyenler, başka uzmanlık dersi seçeceklerdir. Sınavdan başarısız olan öğrencilerin, ders ekle sil günlerinde diğer uzmanlık branşlarına geçmeleri gerekmektedir. Başarılı olan öğrenciler, ders ekle sil günleri bitene kadar Uzmanlık Alan Dalı Tenis dersini seçmelidir.\n\nÜniversite havuzumuz bakımda olduğundan Çilimli 2 Nolu Yüzme Havuzu nda 2026-27 Eğitim - Öğretim yılı GÜZ dönemi Uzmanlık Alan Dalı YÜZME dersini seçecek 2. sınıf öğrencilerinin bu dersi seçebilmek için yüzme bilmeleri şarttır. Ders seçimi için uygulamalı sınav, 21.09.2026 pazartesi günü saat 13.00’da olacaktır. Aday öğrenciler, havuz malzemeleri (mayo veya tayt, gözlük, bone, terlik, havlu) ile birlikte Çilimli Havuzunda 15 dakika önce hazır olmalıdır. Yapılacak uygulamalı sınav (Depar çıkış- 25m serbest stil yüzme- dönüş- suda durma) sonucunda kontenjan dahilinde seçilenler ancak YÜZME uzmanlık dersini alabileceklerdir. Uygulamalı sınava girmeyenler, bu dersi seçemeyecektir. Sınava girip başarılı olamayan veya kontenjana giremeyenler, başka uzmanlık dersi seçeceklerdir. Sınavdan başarısız olan öğrencilerin ders ekle sil günlerinde diğer uzmanlık branşlarına geçmeleri gerekmektedir. Başarılı olan öğrenciler, ders seçim tarihi bitene kadar Uzmanlık Alan Dalı Yüzme dersini seçmelidirler.\n\nSınav Yeri: Çilimli 2 Nolu Yüzme Havuzu\n\nSınav Konumu Linki : https://maps.google.com/?q=40.851105,31.041212",
+     "ekler": [
+      [
+       "https://maps.google.com/?q=40.851105,31.041212",
+       "https://maps.google.com/?q=40.851105,31.041212"
+      ]
+     ]
+    },
+    {
+     "kod": "469c",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/469c/ek-madde-1-ile-yatay-gecis-sonuclari",
+     "baslik": "Ek Madde 1 ile Yatay Geçiş Sonuçları",
+     "yayin": "2026-08-21",
+     "alindi": false
+    },
+    {
+     "kod": "1585",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/1585/7592-sayili-kanun-kapsaminda-ogrenci-affi",
+     "baslik": "7592 Sayılı Kanun Kapsamında Öğrenci Affı",
+     "yayin": "2026-08-20",
+     "alindi": false
+    },
+    {
+     "kod": "af3d",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/af3d/yaz-okulu-sinav-programi",
+     "baslik": "Duyuru",
+     "yayin": "2026-08-12",
+     "alindi": true,
+     "guncelleme": "2026-08-17",
+     "metin": "Yaz Okulu Sınav Programı\n\nYaz Okulu Sınav Programı için tıklayınız.",
+     "ekler": [
+      [
+       "Yaz Okulu Sınav Programı için tıklayınız.",
+       "https://content.duzce.edu.tr/file/6d9b964a-d75f-4e1d-a123-1451cc361d0a"
+      ]
+     ]
+    },
+    {
+     "kod": "d1ad",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/d1ad/yatay-gecis-not-ortalamasina-gore-yedek-lan",
+     "baslik": "Yatay Geçiş (Not Ortalamasına Göre) Yedek İlan",
+     "yayin": "2026-08-10",
+     "alindi": false
+    },
+    {
+     "kod": "db5c",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/db5c/2026-2027-ogretm-yl-guz-donem-kurumlararas-yatay-gecs-sonuclar",
+     "baslik": "2026-2027 ÖĞRETİM YILI GÜZ DÖNEMİ KURUMLARARASI YATAY GEÇİŞ SONUÇLARI",
+     "yayin": "2026-07-31",
+     "alindi": false
+    },
+    {
+     "kod": "41ef",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/41ef/yaz-okulu-vize-sinavi-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-07-29",
+     "alindi": true,
+     "guncelleme": "2026-07-29",
+     "metin": "Yaz Okulu Vize Sınavı Takvimi\n\nYaz Okulu Vize Sınavı Takvimi İçin Tıklayınız.",
+     "ekler": [
+      [
+       "Yaz Okulu Vize Sınavı Takvimi İçin Tıklayınız.",
+       "https://content.duzce.edu.tr/file/b0601d45-903c-49e7-b3ac-89ff3c5756c6"
+      ]
+     ]
+    },
+    {
+     "kod": "83a6",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/83a6/2025-2026-bahar-tek-cift-sinav-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-07-03",
+     "alindi": true,
+     "guncelleme": "2026-07-03",
+     "metin": "2025-2026 Bahar Tek-Çift Sınav Takvimi\n\n2025-2026 Bahar Tek-Çift Sınav Takvimi için tıklayınız.",
+     "ekler": [
+      [
+       "2025-2026 Bahar Tek-Çift Sınav Takvimi için tıklayınız.",
+       "https://content.duzce.edu.tr/file/a47be11d-d471-48b1-9e13-62f9c9f98d23"
+      ]
+     ]
+    },
+    {
+     "kod": "eefb",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/eefb/yaz-okulu-2025-2026",
+     "baslik": "Duyuru",
+     "yayin": "2026-07-02",
+     "alindi": true,
+     "guncelleme": "2026-07-02",
+     "metin": "Üniversitemiz 2025-2026 Eğitim-Öğretim Yılı Yaz Okulu başvuru/kayıt işlemleri 06-10 Temmuz 2026 tarihleri arasında yapılacaktır.\n\nDiğer Üniversitelerden gelen öğrenciler başvurularını https://ebasvuru.duzce.edu.tr/Profil/Giris adresinden online olarak yapabileceklerdir. ( 06.07.2026 tarihinden itibaren başvuru yapılabilecektir. )\n\nYaz Okulu 13 Temmuz 2026 tarihinde başlayacak olup, yaz okuluna ilişkin gerekli bilgilendirmeler aşağıdaki dosyalarda yer almaktadır;\n\n1-Yaz Okulu Başvuruları Genel Bilgilendirme\n\n2-Yaz Okulu Ücretleri\n\n3-Yaz Okulu Ücret Hesaplamaya İlişkin Örnekler\n\n4-Yaz Okulunda Farklı Birimden Ders Seçme Kılavuzu\n\n5-Yaz Okulunda Diğer Üniversitelerden Gelen Öğrenci Başvuruları Kılavuzu ( https://ebasvuru.duzce.edu.tr/Profil/Giris )\n\n6-Yaz Okulu Yönergesi\n\n7-Yaz Okulu ile ilgili Sıkça Sorulan Sorular\n\n8-Yaz Okulunda Açılması Planlanan Derslerin Listesi için tıklayınız.",
+     "ekler": [
+      [
+       "https://ebasvuru.duzce.edu.tr/Profil/Giris",
+       "https://ebasvuru.duzce.edu.tr/Profil/Giris"
+      ],
+      [
+       "1-Yaz Okulu Başvuruları Genel Bilgilendirme",
+       "https://content.duzce.edu.tr/file/cf332804-6a28-4c50-a15f-04d119530ed1"
+      ],
+      [
+       "2-Yaz Okulu Ücretleri",
+       "https://content.duzce.edu.tr/file/086a4255-ee42-4905-96bb-295ce9e2c034"
+      ],
+      [
+       "3-Yaz Okulu Ücret Hesaplamaya İlişkin Örnekler",
+       "https://content.duzce.edu.tr/file/113ac36f-525a-4186-a28b-13d750af89d9"
+      ],
+      [
+       "4-Yaz Okulunda Farklı Birimden Ders Seçme Kılavuzu",
+       "https://content.duzce.edu.tr/file/8fb4cc45-3c88-48eb-8a14-565c32d711ba"
+      ],
+      [
+       "5-Yaz Okulunda Diğer Üniversitelerden Gelen Öğrenci Başvuruları Kılavuzu",
+       "https://content.duzce.edu.tr/file/41f7ffb1-3346-42d8-9f39-3ea1b61dd2af"
+      ],
+      [
+       "6-Yaz Okulu Yönergesi",
+       "https://content.duzce.edu.tr/file/0a10d86d-7915-4164-b60b-2e4d3ac59f19"
+      ],
+      [
+       "7-Yaz Okulu ile ilgili Sıkça Sorulan Sorular",
+       "https://content.duzce.edu.tr/file/1a1a65a7-21d7-4a3d-9917-f8084b7be458"
+      ],
+      [
+       "8-Yaz Okulunda Açılması Planlanan Derslerin Listesi için tıklayınız.",
+       "https://content.duzce.edu.tr/file/88a853a4-a73e-48aa-a23d-a0cd88900b16"
+      ]
+     ]
+    },
+    {
+     "kod": "27cd",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/27cd/azami-sure-ve-tekcift-sinavlari-hk",
+     "baslik": "Duyuru",
+     "yayin": "2026-07-01",
+     "alindi": true,
+     "guncelleme": "2026-07-01",
+     "metin": "Azami Süre ve Tek/Çift Sınavları Hk.\n\nFakültemiz öğrencilerinden azami süresini dolduranlar (eğitime başlama yılından itibaren kayıt dondurma yılları ve hazırlık sınıfı hariç DGS ile yerleşenler için 5 yıl, YKS ile yerleşenler için 7 yıl öğrenim görenler) başvurmaları halinde \"Azami Süre Sonu Sınavlarına\" katılabilirler. Ayrıca 2025-2026 Bahar dönemi sonu itibarıyla Tek/Çift Sınavına katılım sağlamak isteyen öğrencilerimiz dilekçelerini şahsen Fakültemize teslim edebilecekleri gibi imzaladıkları dilekçeleri sbf@duzce.edu.tr adresine e-posta ile gönderebilirler.\n\nTek-Çift Sınavı Başvuru Formu için tıklayınız.",
+     "ekler": [
+      [
+       "Tek-Çift Sınavı Başvuru Formu için tıklayınız.",
+       "https://content.duzce.edu.tr/file/6ca73c43-6516-491f-a486-e9d6af7a02c4"
+      ]
+     ]
+    },
+    {
+     "kod": "3907",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/3907/pedagojik-formasyon-dersleri-butunleme-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-06-24",
+     "alindi": true,
+     "guncelleme": "2026-06-24",
+     "metin": "Pedagojik Formasyon Dersleri Bütünleme Takvimi\n\nTakvim için tıklayınız.",
+     "ekler": [
+      [
+       "Takvim için tıklayınız.",
+       "https://content.duzce.edu.tr/file/d2ee35bf-6fde-48a3-a52e-42db4e236c66"
+      ]
+     ]
+    },
+    {
+     "kod": "4107",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/4107/butunleme-ve-mazeret-sinavlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-06-18",
+     "alindi": true,
+     "guncelleme": "2026-06-23",
+     "metin": "Bütünleme ve Mazeret Sınavları\n\nBütünleme ve Mazeret Sınav Takvimi İçin Tıklayınız.\n\nMazereti Kabul Edilen Öğrenci Listesi .",
+     "ekler": [
+      [
+       "Bütünleme ve Mazeret Sınav Takvimi İçin Tıklayınız.",
+       "https://content.duzce.edu.tr/file/2de1eebf-bbf2-4310-819e-7e9bbbf767ac"
+      ],
+      [
+       "Mazereti Kabul Edilen Öğrenci Listesi",
+       "https://content.duzce.edu.tr/file/476fb443-3469-451b-aa81-a116f074bc79"
+      ]
+     ]
+    },
+    {
+     "kod": "36c7",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/36c7/mezunyet-toren",
+     "baslik": "MEZUNİYET TÖRENİ",
+     "yayin": "2026-06-18",
+     "alindi": false
+    },
+    {
+     "kod": "cfe5",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/cfe5/ogrencimiz-zerda-demir-dunya-kincisi-oldu",
+     "baslik": "Öğrencimiz Zerda Demir Dünya İkincisi Oldu",
+     "yayin": "2026-06-17",
+     "alindi": false
+    },
+    {
+     "kod": "2b4c",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/2b4c/3-pek-yolu-trail-kosusu",
+     "baslik": "3. İpek Yolu Trail Koşusu",
+     "yayin": "2026-06-10",
+     "alindi": false
+    },
+    {
+     "kod": "9005",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/9005/2025-2026-bahar-final-sinav-programlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-05-25",
+     "alindi": true,
+     "guncelleme": "2026-05-31",
+     "metin": "2025-2026 Bahar Final Sınav Programları\n\nAntrenörlük Eğitimi Sınav Programı İçin Tıklayınız\n\nBeden Eğitimi ve Spor Öğretmenliği Sınav Programı İçin Tıklayınız\n\nSpor Yöneticiliği Sınav Programı İçin Tıklayınız (Güncel)",
+     "ekler": [
+      [
+       "Antrenörlük Eğitimi Sınav Programı İçin Tıklayınız",
+       "https://content.duzce.edu.tr/file/678d1183-5e7b-488b-8ca2-1108f1968fa9"
+      ],
+      [
+       "Beden Eğitimi ve Spor Öğretmenliği Sınav Programı İçin Tıklayınız",
+       "https://content.duzce.edu.tr/file/2e616ffb-76fe-4931-ab43-78caff0b72ff"
+      ],
+      [
+       "Spor Yöneticiliği Sınav Programı İçin Tıklayınız",
+       "https://content.duzce.edu.tr/file/96940627-2f66-48dc-bc5a-514c37d63195"
+      ]
+     ]
+    },
+    {
+     "kod": "c6e2",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/c6e2/stege-bagli-formasyon-final-sinavi-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-05-22",
+     "alindi": true,
+     "guncelleme": "2026-05-22",
+     "metin": "İsteğe Bağlı Formasyon Final Sınavı Takvimi\n\nSınav takvimi için tıklayınız.",
+     "ekler": [
+      [
+       "Sınav takvimi için tıklayınız.",
+       "https://content.duzce.edu.tr/file/210e73d0-78d5-4ad2-84cc-17155d0af7c8"
+      ]
+     ]
+    },
+    {
+     "kod": "2667",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/2667/yuzme-yaris-sonuclari",
+     "baslik": "Yüzme Yarış Sonuçları",
+     "yayin": "2026-05-14",
+     "alindi": false
+    },
+    {
+     "kod": "1a5c",
+     "adres": "https://sbf.duzce.edu.tr/duyuru/1a5c/du-sporfest-yuzme-yarisi-listeleri-14-mayis-2026",
+     "baslik": "DÜ Sporfest Yüzme Yarışı Listeleri (14 Mayıs 2026)",
+     "yayin": "2026-05-13",
+     "alindi": false
+    }
+   ]
+  },
+  {
+   "site": "ae.sbf.duzce.edu.tr",
+   "baslik": "Antrenörlük Eğitimi — Spor Bilimleri Fakültesi",
+   "menu": [
+    [
+     "Ana içeriğe geç",
+     "https://ae.sbf.duzce.edu.tr/"
+    ],
+    [
+     "Spor Bilimleri Fakültesi",
+     "https://sbf.duzce.edu.tr"
+    ],
+    [
+     "Genel Bilgiler",
+     "https://ae.sbf.duzce.edu.tr/sayfa/c44d/genel-bilgiler"
+    ],
+    [
+     "Ders Bilgileri",
+     "https://ae.sbf.duzce.edu.tr/sayfa/749b/ders-bilgileri"
+    ],
+    [
+     "2025-2029 Stratejik Plan Amaç ve Hedefler",
+     "https://ae.sbf.duzce.edu.tr/sayfa/954a/2025-2029-stratejik-plan-amac-ve-hedefler"
+    ],
+    [
+     "Personel",
+     "https://ae.sbf.duzce.edu.tr/personel/akademik"
+    ],
+    [
+     "İntibak Komisyonu",
+     "https://ae.sbf.duzce.edu.tr/sayfa/20a0/ntibak-komisyonu"
+    ],
+    [
+     "Mevzuat",
+     "https://ae.sbf.duzce.edu.tr/sayfa/a56b/mevzuat"
+    ],
+    [
+     "İşletmede Mesleki Eğitim (İŞME)",
+     "https://content.duzce.edu.tr/file/9d260989-b7cd-4b2a-874c-f3a1560d6b08"
+    ],
+    [
+     "Düzce Üniversitesi Çift Anadal Programı Yönergesi",
+     "https://content.duzce.edu.tr/file/00fe64d0-8de8-4cd4-be02-35ca9eaa1196"
+    ],
+    [
+     "Formlar",
+     "https://ae.sbf.duzce.edu.tr/sayfa/8509/formlar"
+    ],
+    [
+     "",
+     "https://ae.sbf.duzce.edu.tr/duyuru/7797/2024-2025-bahar-donemi-ders-programi-antrenorluk-egitimi"
+    ],
+    [
+     "TÜM DUYURULAR",
+     "https://ae.sbf.duzce.edu.tr/duyurular"
+    ],
+    [
+     "Televizyon, İnternet ve Dijital Oyunların Şiddetle İlişkisi…",
+     "https://ae.sbf.duzce.edu.tr/duyuru/ed8c/televizyon-nternet-ve-dijital-oyunlarin-siddetle-liskisi-uzerine-calistay-nihai-raporu"
+    ],
+    [
+     "2026-2027 Güz Dönemi Ders Programı",
+     "https://ae.sbf.duzce.edu.tr/duyuru/9512/2026-2027-guz-donemi-ders-programi"
+    ],
+    [
+     "Öğrencimiz Zerda Demir Dünya İkincisi Oldu",
+     "https://ae.sbf.duzce.edu.tr/duyuru/d201/ogrencimiz-zerda-demir-dunya-kincisi-oldu"
+    ],
+    [
+     "Ders İçerikleri",
+     "https://ebs.duzce.edu.tr/tr-TR/Bolum/OgretimProgrami/278?bot=328"
+    ],
+    [
+     "Akademik Takvim",
+     "https://duzce.edu.tr/sayfa/2bd9/akademik-takvim"
+    ],
+    [
+     "Kütüphane",
+     "https://yordam.duzce.edu.tr/yordam/"
+    ],
+    [
+     "Öğrenci Formları",
+     "https://sbf.duzce.edu.tr/sayfa/6fbe/ogrenci-formlari"
+    ],
+    [
+     "Diploma Takip",
+     "https://diploma.ogrenciisleri.duzce.edu.tr/"
+    ]
+   ],
+   "sayfalar": [
+    {
+     "url": "https://ae.sbf.duzce.edu.tr/sayfa/c44d/genel-bilgiler",
+     "baslik": "Genel Bilgiler",
+     "guncelleme": "2025-01-30",
+     "metin": "Antrenörlük Eğitimi Bölümü; Hızla gelişen ve giderek büyüyen bir öneme sahip olan spor bilimi alanında gereksinim duyduğu nitelikli elemanları ve yöneticileri yetiştirme amacıyla yola çıkan bölümümüz, bu amaca yönelik eğitim-öğretim plan ve programı uygulamaktadır.\n\nSpor Bilimlerinde meydana gelen gelişmeler dünyada olduğu gibi Türkiye'de de sporda uzmanlaşmayı beraberinde getirmiştir. Bu yüzden antrenörlük eğitimi alanında ihtiyaç duyulan kalifiye insan gücünün sistemli olarak üniversitelerde yetiştirilmesi bir zorunluluk haline gelmiştir.\n\nOkulumuz sektörün İhtiyaçlarına göre ders programlarını belirleyip, programda hareket ve antrenman bilgisi, spor fizyolojisi, spor biyomekaniği, sporcu beslenmesi, sporda yetenek seçimi, anatomi ve kinesiyoloji, sporda beceri öğrenimi, spor psikolojisi, spor sosyolojisi gibi teorik ve bireysel sporlar takım sporları gibi uygulamalı dersler öğretilerek geleceğin antrenörlerini tam donanımlı olarak yetiştirmeyi amaçlamaktadır.\n\nAntrenörlük Eğitimi Bölümü Programında çağdaş felsefeye sahip ders programlarını teknolojik eğitim araç ve gereçlerinin yardımıyla yürüterek, derslerin ve uygulamaların öğrencilerimiz için çok daha verimli ve etkili olması hedeflenmektedir.\n\nAntrenörlük Eğitimi Bölümü mezunları, üniversitelerde, yerel yönetimlerde,amatör ve profesyonel spor kulüplerinde, Gençlik ve Spor Bakanlığı, Spor Genel Müdürlüğü merkez ve taşra teşkilatlarında,milli olanlar milli piyango ve spor toto kurumlarında spor uzmanı olarak Milli Eğitim Bakanlığı’na bağlı okullarda antrenör ve yardımcı antrenör olarak çalışırlar. Ayrıca özel spor salonlarında ve turizm sektörü gibi sportif aktivitelerin öğretilmesi ve organizasyonlarda görev alabilirler.\n\nÖğrenim süresi 4 yıl olup, öğrenim dili Türkçe'dir.\n\nSon güncelleme: 30 Ocak 2025",
+     "ekler": [],
+     "menu_adi": "Genel Bilgiler"
+    },
+    {
+     "url": "https://ae.sbf.duzce.edu.tr/sayfa/749b/ders-bilgileri",
+     "baslik": "Ders Bilgileri",
+     "guncelleme": "2026-10-05",
+     "metin": "Antrenörlük Eğitimi 2018-2019-2020-2021 Müfredat\n\nAntrenörlük Eğitimi 2022 Müfredat\n\nAntrenörlük Eğitimi 2023-2024 ve Sonrası Müfredat\n\nSon güncelleme: 05 Ekim 2026",
+     "ekler": [
+      [
+       "Antrenörlük Eğitimi 2018-2019-2020-2021 Müfredat",
+       "https://content.duzce.edu.tr/file/53a4d7f2-6271-4b61-b246-b07099c43f13"
+      ],
+      [
+       "Antrenörlük Eğitimi 2022 Müfredat",
+       "https://content.duzce.edu.tr/file/425600a0-7437-4305-80b4-5fb9530068b5"
+      ],
+      [
+       "Antrenörlük Eğitimi 2023-2024 ve Sonrası Müfredat",
+       "https://content.duzce.edu.tr/file/ac0493a0-eea4-4e50-a522-45d25106ef01"
+      ]
+     ],
+     "menu_adi": "Ders Bilgileri"
+    },
+    {
+     "url": "https://ae.sbf.duzce.edu.tr/sayfa/a56b/mevzuat",
+     "baslik": "Mevzuat",
+     "guncelleme": "2025-05-14",
+     "metin": "Mevzuatlara Ulaşmak İçin Tıklayınız.\n\nSon güncelleme: 14 Mayıs 2025",
+     "ekler": [
+      [
+       "Mevzuatlara Ulaşmak İçin Tıklayınız.",
+       "https://ogrenciisleri.duzce.edu.tr/sayfa/b149/mevzuat"
+      ]
+     ],
+     "menu_adi": "Mevzuat"
+    },
+    {
+     "url": "https://ae.sbf.duzce.edu.tr/sayfa/8509/formlar",
+     "baslik": "Formlar",
+     "guncelleme": "2026-10-14",
+     "metin": "Antrenörlük Uygulama Formları (4. sınıf Dersi)\n\nAntrenörlük Uygulama Gözlem Formları (3. Sınıf Dersi)\n\nSon güncelleme: 14 Ekim 2026",
+     "ekler": [
+      [
+       "Antrenörlük Uygulama Formları (4. sınıf Dersi)",
+       "https://content.duzce.edu.tr/file/4825c376-8b95-4aaa-9c3e-3abb0cd42941"
+      ],
+      [
+       "Antrenörlük Uygulama Gözlem Formları (3. Sınıf Dersi)",
+       "https://content.duzce.edu.tr/file/e076746b-ab3a-4157-b649-bdbfc73bee1e"
+      ]
+     ],
+     "menu_adi": "Formlar"
+    }
+   ],
+   "duyurular": [
+    {
+     "kod": "ed8c",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/ed8c/televizyon-nternet-ve-dijital-oyunlarin-siddetle-liskisi-uzerine-calistay-nihai-raporu",
+     "baslik": "Televizyon, İnternet ve Dijital Oyunların Şiddetle İlişkisi Üzerine Çalıştay Nihai Raporu",
+     "yayin": "2026-10-16",
+     "alindi": false
+    },
+    {
+     "kod": "9512",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/9512/2026-2027-guz-donemi-ders-programi",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-14",
+     "alindi": true,
+     "guncelleme": "2026-10-14",
+     "metin": "2026-2027 Güz Dönemi Ders Programı\n\n2026-2027 Güz Dönemi Ders Programı",
+     "ekler": [
+      [
+       "2026-2027 Güz Dönemi Ders Programı",
+       "https://content.duzce.edu.tr/file/fc6ca301-aa2e-4936-b744-cfaecbb1ec91"
+      ]
+     ]
+    },
+    {
+     "kod": "d201",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/d201/ogrencimiz-zerda-demir-dunya-kincisi-oldu",
+     "baslik": "Öğrencimiz Zerda Demir Dünya İkincisi Oldu",
+     "yayin": "2026-06-17",
+     "alindi": false
+    },
+    {
+     "kod": "e74d",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/e74d/genclik-bilgilendirme-servisi",
+     "baslik": "Gençlik Bilgilendirme Servisi",
+     "yayin": "2026-05-15",
+     "alindi": false
+    },
+    {
+     "kod": "6bd2",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/6bd2/e-rehberlik-sistemi",
+     "baslik": "E-Rehberlik Sistemi",
+     "yayin": "2026-05-13",
+     "alindi": false
+    },
+    {
+     "kod": "8030",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/8030/du-sporfest-2026-bilgilendirme",
+     "baslik": "DÜ SPORFEST 2026-Bilgilendirme",
+     "yayin": "2026-04-17",
+     "alindi": false
+    },
+    {
+     "kod": "1ef6",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/1ef6/duzce-universitesi-ogrenci-dekanligi-yonergesi",
+     "baslik": "Düzce Üniversitesi Öğrenci Dekanlığı Yönergesi",
+     "yayin": "2026-04-07",
+     "alindi": false
+    },
+    {
+     "kod": "4e45",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/4e45/du-sporfest-2026",
+     "baslik": "DÜ Sporfest 2026",
+     "yayin": "2026-03-23",
+     "alindi": false
+    },
+    {
+     "kod": "b8ef",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/b8ef/kariyer-360-gelisim-serisi-egitimi",
+     "baslik": "Kariyer 360° Gelişim Serisi Eğitimi",
+     "yayin": "2026-03-23",
+     "alindi": false
+    },
+    {
+     "kod": "27b2",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/27b2/turkiye-s-kurumu--ulusal-staj-programi",
+     "baslik": "Türkiye İş Kurumu- Ulusal Staj Programı",
+     "yayin": "2026-02-20",
+     "alindi": false
+    },
+    {
+     "kod": "2ca9",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/2ca9/ders-programi-2025-2026-bahar",
+     "baslik": "Ders Programı 2025-2026 Bahar",
+     "yayin": "2026-02-13",
+     "alindi": false
+    },
+    {
+     "kod": "53fe",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/53fe/bolgesel-kariyer-fuarlari",
+     "baslik": "Bölgesel Kariyer Fuarları",
+     "yayin": "2026-02-12",
+     "alindi": false
+    },
+    {
+     "kod": "adc5",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/adc5/kurs-duyurusu",
+     "baslik": "Kurs Duyurusu",
+     "yayin": "2026-01-23",
+     "alindi": false
+    },
+    {
+     "kod": "aa0a",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/aa0a/osym-sinav-tarihleri-hk",
+     "baslik": "ÖSYM Sınav Tarihleri Hk.",
+     "yayin": "2026-01-23",
+     "alindi": false
+    },
+    {
+     "kod": "401a",
+     "adres": "https://ae.sbf.duzce.edu.tr/duyuru/401a/2025-2026-guz-yariyili-final-sinav-programi",
+     "baslik": "2025-2026 Güz Yarıyılı Final Sınav Programı",
+     "yayin": "2025-12-26",
+     "alindi": false
+    }
+   ]
+  },
+  {
+   "site": "beso.sbf.duzce.edu.tr",
+   "baslik": "Beden Eğitimi ve Spor Öğretmenliği — Spor Bilimleri Fakültesi",
+   "menu": [
+    [
+     "Ana içeriğe geç",
+     "https://beso.sbf.duzce.edu.tr/"
+    ],
+    [
+     "Spor Bilimleri Fakültesi",
+     "https://sbf.duzce.edu.tr"
+    ],
+    [
+     "Genel Bilgiler",
+     "https://beso.sbf.duzce.edu.tr/sayfa/8b37/genel-bilgiler"
+    ],
+    [
+     "Ders Bilgileri",
+     "https://beso.sbf.duzce.edu.tr/sayfa/8094/ders-bilgileri"
+    ],
+    [
+     "PERSONEL",
+     "https://beso.sbf.duzce.edu.tr/sayfa/3072/personel"
+    ],
+    [
+     "TÜM DUYURULAR",
+     "https://beso.sbf.duzce.edu.tr/duyurular"
+    ],
+    [
+     "2025-2026 Bahar Dönemi Ders Programı",
+     "https://beso.sbf.duzce.edu.tr/duyuru/6b92/2025-2026-bahar-donemi-ders-programi"
+    ],
+    [
+     "2025-2026 Güz Yarıyılı Final Sınav Programı",
+     "https://beso.sbf.duzce.edu.tr/duyuru/7a87/2025-2026-guz-yariyili-final-sinav-programi"
+    ],
+    [
+     "2025-2026 Güz Yarıyılı Vize Sınav Programı",
+     "https://beso.sbf.duzce.edu.tr/duyuru/f5e6/2025-2026-guz-yariyili-vize-sinav-programi"
+    ],
+    [
+     "Sınav Takvimi",
+     "https://beso.sbf.duzce.edu.tr/duyuru/9e39/beden-egitimi-ve-spor-ogretmenligi-2024-2025-bahar-yariyili-vize-programi"
+    ],
+    [
+     "Ders İçerikleri",
+     "https://ebs.duzce.edu.tr/tr-TR/Bolum/OgretimProgrami/277?bot=327"
+    ],
+    [
+     "Akademik Takvim",
+     "https://content.duzce.edu.tr/file/31da6f57-b201-4af8-a9c7-f648c05ad866"
+    ],
+    [
+     "Kütüphane",
+     "https://yordam.duzce.edu.tr/yordam/"
+    ],
+    [
+     "Öğrenci Formları",
+     "https://sbf.duzce.edu.tr/sayfa/6fbe/formlar"
+    ],
+    [
+     "Mezuniyet",
+     "https://diploma.ogrenciisleri.duzce.edu.tr/"
+    ]
+   ],
+   "sayfalar": [
+    {
+     "url": "https://beso.sbf.duzce.edu.tr/sayfa/8b37/genel-bilgiler",
+     "baslik": "Genel Bilgiler",
+     "guncelleme": "2025-02-12",
+     "metin": "Beden Eğitimi Öğretmenliği Bölümü eğitim-öğretim programının amacı; öğretmen adayını Milli Eğitim Bakanlığına bağlı kurumlarda uygulanan Beden Eğitimi ve Spor Bilimleri ile ilgili dersleri uygulayabilecek, genel kültür, alan bilgisi ve öğretmenlik meslek bilgisi açısından toplumun, alanın ve bireyin ihtiyaçlarını karşılayabilecek nitelikte öğretmen yetiştirmektir.\n\nBeden Eğitimi ve Spor Öğretmenliği Bölümü, okullarda Beden Eğitimi ve Spor derslerini yürütecek pedagojik formasyon sahibi beden eğitimi öğretmenleri yetiştirmenin yanında; hayatın her döneminden, farklı özelliklere sahip bireylere çeşitli hareket becerilerini, spor dallarını, spora özgü öğretim yöntemleriyle öğreterek, onların bilişsel, duyuşsal ve psikomotor özelliklerine katkı sağlayacak yetkinlikte insanı ve insan sevgisini temel almış spor eğitimcileri yetiştirmeyi hedeflemektedir.\n\nDüzce Üniversitesi Beden Eğitimi ve Spor Yüksekokulu, Beden Eğitimi ve Spor Öğretmenliği Bölümü’nde öğrenciler, Atatürk’ün göstermiş olduğu çağdaş medeniyetler seviyesini yakalama amaçları ile çağdaş eğitim yaklaşımlarıyla hazırlanan programla eğitim-öğrenim görmeleri hedeflenmektedir.\n\nDört yıllık programda öğrenciler, genel eğitime yönelik, spora özgü öğretim yöntemlerini, eğitim-öğretim sürecinde malzeme ve materyal geliştirip kullanabilmeyi, eğitim plan ve programlarını geliştirmeyi ve ders içeriklerini nasıl oluşturacaklarını öğrenirler. Bununla birlikte, farklı yaş gruplarına ve farklı özelliklere sahip bireylerin özelliklerine göre spor eğitimi verebilecek yeterlikte bilgi ve beceri düzeyine sahip olurlar.\n\nÖğrenim süresi 4 yıl olup, öğrenim dili Türkçe'dir.\n\nSon güncelleme: 12 Şubat 2025",
+     "ekler": [],
+     "menu_adi": "Genel Bilgiler"
+    },
+    {
+     "url": "https://beso.sbf.duzce.edu.tr/sayfa/8094/ders-bilgileri",
+     "baslik": "Ders Bilgileri",
+     "guncelleme": "2026-12-07",
+     "metin": "2014-2018 Yılları Arası Müfredat\n\n2018-2026 Yılları Arası Müfredat\n\n2026 Yılı ve Sonrası Müfredat\n\nSon güncelleme: 07 Aralık 2026",
+     "ekler": [
+      [
+       "2014-2018 Yılları Arası Müfredat",
+       "https://content.duzce.edu.tr/file/145af8cc-5782-461a-a64f-f2e8825fb68a"
+      ],
+      [
+       "2018-2026 Yılları Arası Müfredat",
+       "https://content.duzce.edu.tr/file/a192371d-224c-4e2f-bf1c-0e494c7b781b"
+      ],
+      [
+       "2026 Yılı ve Sonrası Müfredat",
+       "https://content.duzce.edu.tr/file/2e71d28a-f182-4770-bb33-662c39db1f2e"
+      ]
+     ],
+     "menu_adi": "Ders Bilgileri"
+    }
+   ],
+   "duyurular": [
+    {
+     "kod": "6b92",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/6b92/2025-2026-bahar-donemi-ders-programi",
+     "baslik": "2025-2026 Bahar Dönemi Ders Programı",
+     "yayin": "2026-02-13",
+     "alindi": false
+    },
+    {
+     "kod": "7a87",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/7a87/2025-2026-guz-yariyili-final-sinav-programi",
+     "baslik": "2025-2026 Güz Yarıyılı Final Sınav Programı",
+     "yayin": "2025-12-26",
+     "alindi": false
+    },
+    {
+     "kod": "f5e6",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/f5e6/2025-2026-guz-yariyili-vize-sinav-programi",
+     "baslik": "2025-2026 Güz Yarıyılı Vize Sınav Programı",
+     "yayin": "2025-11-10",
+     "alindi": false
+    },
+    {
+     "kod": "a7fa",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/a7fa/beden-egitimi-ve-spor-ogretmenligi-2025-2026-guz-donemi-ders-programi",
+     "baslik": "Beden Eğitimi ve Spor Öğretmenliği 2025-2026 Güz Dönemi Ders Programı",
+     "yayin": "2025-09-18",
+     "alindi": false
+    },
+    {
+     "kod": "6553",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/6553/cybershield-nnovators-dijital-guvenligin-gelecegini-nsa-etmek-proje-basvurusu",
+     "baslik": "\"CyberShield Innovators: Dijital Güvenliğin Geleceğini İnşa Etmek\" Proje Başvurusu",
+     "yayin": "2025-05-15",
+     "alindi": false
+    },
+    {
+     "kod": "187e",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/187e/final-sinav-programi-2024-2025-bahar-donemi",
+     "baslik": "Final Sınav Programı 2024-2025 Bahar Dönemi",
+     "yayin": "2025-05-15",
+     "alindi": false
+    },
+    {
+     "kod": "b2ec",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/b2ec/tuseb-aziz-sancar-bilim-tuseb-hizmet-ve-tuseb-tesvik-odulleri",
+     "baslik": "TÜSEB Aziz Sancar Bilim, TÜSEB Hizmet ve TÜSEB Teşvik Ödülleri",
+     "yayin": "2025-05-08",
+     "alindi": false
+    },
+    {
+     "kod": "3ddf",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/3ddf/2024-2025-vize-mazeret-sinavi",
+     "baslik": "2024-2025 Vize Mazeret Sınavı",
+     "yayin": "2025-04-24",
+     "alindi": false
+    },
+    {
+     "kod": "f9b4",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/f9b4/mezunlar-gunu-etkinligi",
+     "baslik": "Mezunlar Günü Etkinliği",
+     "yayin": "2025-04-18",
+     "alindi": false
+    },
+    {
+     "kod": "8b07",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/8b07/2024-2025-egitim-ogretim-yili-bahar-yariyili-vize-mazeret-sinavi-takvimi",
+     "baslik": "2024-2025 Eğitim Öğretim Yılı Bahar Yarıyılı Vize Mazeret Sınavı Takvimi",
+     "yayin": "2025-04-11",
+     "alindi": false
+    },
+    {
+     "kod": "03eb",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/03eb/dufest-2025-spor-musabakalar",
+     "baslik": "DÜFEST 2025 SPOR MÜSABAKALARI",
+     "yayin": "2025-04-09",
+     "alindi": false
+    },
+    {
+     "kod": "9e39",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/9e39/beden-egitimi-ve-spor-ogretmenligi-2024-2025-bahar-yariyili-vize-programi",
+     "baslik": "Beden Eğitimi ve Spor Öğretmenliği 2024-2025 Bahar Yarıyılı Vize Programı",
+     "yayin": "2025-03-25",
+     "alindi": false
+    },
+    {
+     "kod": "6cd4",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/6cd4/2-uluslararas-kutuphane-ve-teknoloj-festval",
+     "baslik": "2. ULUSLARARASI KÜTÜPHANE VE TEKNOLOJİ FESTİVALİ",
+     "yayin": "2025-03-18",
+     "alindi": false
+    },
+    {
+     "kod": "f4ac",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/f4ac/dufest-etkinlikleri",
+     "baslik": "DÜFEST Etkinlikleri",
+     "yayin": "2025-03-18",
+     "alindi": false
+    },
+    {
+     "kod": "4249",
+     "adres": "https://beso.sbf.duzce.edu.tr/duyuru/4249/bahar-ara-sinavlari-hk-yabanci-dil-ngilizce",
+     "baslik": "Bahar Ara Sınavları Hk. Yabancı Dil II (İngilizce II)",
+     "yayin": "2025-03-18",
+     "alindi": false
+    }
+   ]
+  },
+  {
+   "site": "sy.sbf.duzce.edu.tr",
+   "baslik": "Spor Yöneticiliği — Spor Bilimleri Fakültesi",
+   "menu": [
+    [
+     "Ana içeriğe geç",
+     "https://sy.sbf.duzce.edu.tr/"
+    ],
+    [
+     "Spor Bilimleri Fakültesi",
+     "https://sbf.duzce.edu.tr"
+    ],
+    [
+     "GENEL BİLGİLER",
+     "https://sy.sbf.duzce.edu.tr/sayfa/38f3/genel-blgler"
+    ],
+    [
+     "PERSONEL",
+     "https://sy.sbf.duzce.edu.tr/sayfa/ab0b/personel"
+    ],
+    [
+     "• DERS BİLGİLERİ",
+     "https://sy.sbf.duzce.edu.tr/sayfa/1f0e/ders-blgler"
+    ],
+    [
+     "Staj Başvuru Formu",
+     "https://sy.sbf.duzce.edu.tr/sayfa/f5c4/staj-basvuru-formu"
+    ],
+    [
+     "Ders Programı",
+     "https://sy.sbf.duzce.edu.tr/sayfa/6fb4/ders-programi"
+    ],
+    [
+     "TÜM DUYURULAR",
+     "https://sy.sbf.duzce.edu.tr/duyurular"
+    ],
+    [
+     "2025-2026 Bahar Dönemi Ders Programı",
+     "https://sy.sbf.duzce.edu.tr/duyuru/f8d9/2025-2026-bahar-donemi-ders-programi"
+    ],
+    [
+     "2025-2026 GÜZ DÖNEMİ FİNAL SINAV PROGRAMI",
+     "https://sy.sbf.duzce.edu.tr/duyuru/a7bf/2025-2026-guz-donem-fnal-snav-program"
+    ],
+    [
+     "Staj Dersi Uygulaması Hk.",
+     "https://sy.sbf.duzce.edu.tr/duyuru/8363/staj-dersi-uygulamasi-hk"
+    ],
+    [
+     "Ders İçerikleri",
+     "https://ebs.duzce.edu.tr/tr-TR/Bolum/OgretimProgrami/279?bot=330"
+    ],
+    [
+     "Akademik Takvim",
+     "https://duzce.edu.tr/sayfa/2bd9/akademik-takvim"
+    ],
+    [
+     "Kütüphane",
+     "https://yordam.duzce.edu.tr/yordam/"
+    ],
+    [
+     "Öğrenci Formları",
+     "https://sbf.duzce.edu.tr/sayfa/6fbe/ogrenci-formlari"
+    ],
+    [
+     "Diploma Takip Sistemi",
+     "https://diploma.ogrenciisleri.duzce.edu.tr/"
+    ],
+    [
+     "UZEM",
+     "https://uzem.duzce.edu.tr/"
+    ],
+    [
+     "HABER PORTALI",
+     "https://haber.duzce.edu.tr/"
+    ]
+   ],
+   "sayfalar": [
+    {
+     "url": "https://sy.sbf.duzce.edu.tr/sayfa/38f3/genel-blgler",
+     "baslik": "GENEL BİLGİLER",
+     "guncelleme": "2025-02-07",
+     "metin": "Spor Yöneticiliği Programı; spor organizasyonları, spor endüstrisi, rekreasyon, spor tesisleri, spor pazarlaması, spor ekonomisi gibi birçok alanda hizmet verebilecek entelektüel düşünebilen, girişimci, karar verme yetkinliğine sahip, yaratıcı, transformasyonel ve problem çözme kabiliyeti yüksek Spor Yöneticileri yetiştirmeyi amaçlamaktadır.\n\nSpor Yöneticiliği Programı; öğrencilere yukarıda bahsedilmiş alanlarda teorik ve uygulamalı spor dersleri ile donatılmış çağdaş ve kapsamlı bir eğitim müfredatıyla, öğrencilerin spor ile doğrudan veya dolaylı ilişkisi bulunan birçok alanda bilgi sahibi olmasını, sporun sosyolojik etkisini ve yerini tanımasını sağlayacak niteliktedir.\n\nSpor Yöneticiliği Programı mezunları, Gençlik ve Spor Bakanlığı, Spor Genel Müdürlüğü il ve ilçe teşkilatları, amatör ve profesyonel spor kulüpleri, özel ve kamu kuruluşları, spor organizasyonları, turistik beldelerde bulunan otellerin ve çeşitli tesislerin animasyon ve spor departmanları, rekreasyon tesisleri gibi birçok alanda iş bulma imkanına sahiptirler.\n\nÖğrenim süresi 4 yıl olan Spor Yöneticiliği Programı’nın öğrenim dili Türkçe’dir.\n\nSon güncelleme: 07 Şubat 2025",
+     "ekler": [],
+     "menu_adi": "GENEL BİLGİLER"
+    },
+    {
+     "url": "https://sy.sbf.duzce.edu.tr/sayfa/1f0e/ders-blgler",
+     "baslik": "• DERS BİLGİLERİ",
+     "guncelleme": "2025-09-22",
+     "metin": "Ders Adları ve Kodları için Tıklayınız.\n\n2023-2024 Ders Adları ve Kodları için Tıklayınız.\n\nSon güncelleme: 22 Eylül 2025",
+     "ekler": [
+      [
+       "Tıklayınız.",
+       "https://content.duzce.edu.tr/file/efe5a208-25da-4ed2-ae32-02cde61c2d46"
+      ],
+      [
+       "2023-2024 Ders Adları ve Kodları için Tıklayınız.",
+       "https://content.duzce.edu.tr/file/81128de1-2e3e-4ade-bb8c-0108906016f4"
+      ]
+     ],
+     "menu_adi": "• DERS BİLGİLERİ"
+    },
+    {
+     "url": "https://sy.sbf.duzce.edu.tr/sayfa/f5c4/staj-basvuru-formu",
+     "baslik": "Staj Başvuru Formu",
+     "guncelleme": "2025-12-30",
+     "metin": "Dilekçe Spor Yöneticiliği Staj\n\nDüzce Üniversitesi Staj Uygulaması Yönergesi\n\nSon güncelleme: 30 Aralık 2025",
+     "ekler": [
+      [
+       "Staj Başvuru Formu",
+       "https://content.duzce.edu.tr/file/8706358e-201a-45f1-b170-d7ec337b1c1e"
+      ],
+      [
+       "Dilekçe Spor Yöneticiliği Staj",
+       "https://content.duzce.edu.tr/file/3b5e1dec-0f70-48db-b016-7dee6a0262f1"
+      ],
+      [
+       "Düzce Üniversitesi Staj Uygulaması Yönergesi",
+       "https://content.duzce.edu.tr/file/df550f7d-95ce-4408-ad5a-8b8f00ad30a4"
+      ],
+      [
+       "Staj Defteri DÜ",
+       "https://content.duzce.edu.tr/file/1b6366d0-997b-4441-a6fe-4d73715465ad"
+      ]
+     ],
+     "menu_adi": "Staj Başvuru Formu"
+    },
+    {
+     "url": "https://sy.sbf.duzce.edu.tr/sayfa/6fb4/ders-programi",
+     "baslik": "Ders Programı",
+     "guncelleme": "2026-02-20",
+     "metin": "2025-2026 Bahar Dönemi Ders Programı İçin Tıklayınız\n\n2025-2026 Bahar Dönemi Ders Programı İçin Tıklayınız\n\nDers Programı 2025-2026 Güz Dönemi için tıklayınız.\n\nSon güncelleme: 20 Şubat 2026",
+     "ekler": [
+      [
+       "2025-2026 Bahar Dönemi Ders Programı İçin Tıklayınız",
+       "https://content.duzce.edu.tr/file/2f873d38-0dac-4fee-8c26-ccbbb58aa307"
+      ],
+      [
+       "Ders Programı 2025-2026 Güz Dönemi için tıklayınız.",
+       "https://content.duzce.edu.tr/file/12dee91d-20ed-45f7-8a8e-8685e68051f3"
+      ]
+     ],
+     "menu_adi": "Ders Programı"
+    }
+   ],
+   "duyurular": [
+    {
+     "kod": "f8d9",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/f8d9/2025-2026-bahar-donemi-ders-programi",
+     "baslik": "2025-2026 Bahar Dönemi Ders Programı",
+     "yayin": "2026-02-13",
+     "alindi": false
+    },
+    {
+     "kod": "a7bf",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/a7bf/2025-2026-guz-donem-fnal-snav-program",
+     "baslik": "2025-2026 GÜZ DÖNEMİ FİNAL SINAV PROGRAMI",
+     "yayin": "2025-12-26",
+     "alindi": false
+    },
+    {
+     "kod": "8363",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/8363/staj-dersi-uygulamasi-hk",
+     "baslik": "Staj Dersi Uygulaması Hk.",
+     "yayin": "2025-12-25",
+     "alindi": false
+    },
+    {
+     "kod": "8240",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/8240/2025-2026-guz-yariyili-vize-sinav-programi",
+     "baslik": "2025-2026 Güz Yarıyılı Vize Sınav Programı",
+     "yayin": "2025-11-10",
+     "alindi": false
+    },
+    {
+     "kod": "ef6e",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/ef6e/ders-programi-2025-2026-guz-donemi",
+     "baslik": "Ders Programı 2025-2026 Güz Dönemi",
+     "yayin": "2025-09-18",
+     "alindi": false
+    },
+    {
+     "kod": "cfa3",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/cfa3/2024-2025-bahar-donemi-tek-cift-sinav-programi",
+     "baslik": "2024-2025 Bahar Dönemi Tek-Çift Sınav Programı",
+     "yayin": "2025-06-27",
+     "alindi": false
+    },
+    {
+     "kod": "3a14",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/3a14/2024-2025-bahar-yariyili-butunleme-sinav-tarihleri",
+     "baslik": "2024-2025 Bahar Yarıyılı Bütünleme Sınav Tarihleri",
+     "yayin": "2025-06-12",
+     "alindi": false
+    },
+    {
+     "kod": "d2f0",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/d2f0/cybershield-nnovators-dijital-guvenligin-gelecegini-nsa-etmek-proje-basvurusu",
+     "baslik": "\"CyberShield Innovators: Dijital Güvenliğin Geleceğini İnşa Etmek\" Proje Başvurusu",
+     "yayin": "2025-05-15",
+     "alindi": false
+    },
+    {
+     "kod": "aa3c",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/aa3c/final-sinav-programi-2024-2025-bahar-donemi",
+     "baslik": "Final Sınav Programı 2024-2025 Bahar Dönemi",
+     "yayin": "2025-05-15",
+     "alindi": false
+    },
+    {
+     "kod": "3b34",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/3b34/2024-2025-egitim-ogretim-yili-bahar-yariyili-vize-mazeret-sinavi-takvimi",
+     "baslik": "2024-2025 Eğitim Öğretim Yılı Bahar Yarıyılı Vize Mazeret Sınavı Takvimi",
+     "yayin": "2025-04-24",
+     "alindi": false
+    },
+    {
+     "kod": "9422",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/9422/spor-yoneticiligi-bolumu-2024-2025-bahar-yariyili-vize-programi",
+     "baslik": "Spor Yöneticiliği Bölümü 2024-2025 Bahar Yarıyılı Vize Programı",
+     "yayin": "2025-03-25",
+     "alindi": false
+    },
+    {
+     "kod": "302e",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/302e/dufest-etkinlikleri",
+     "baslik": "DÜFEST Etkinlikleri",
+     "yayin": "2025-03-18",
+     "alindi": false
+    },
+    {
+     "kod": "369f",
+     "adres": "https://sy.sbf.duzce.edu.tr/duyuru/369f/ders-programi-2024-2025-bahar-donemi",
+     "baslik": "Ders Programı 2024-2025 Bahar Dönemi",
+     "yayin": "2025-02-07",
+     "alindi": false
+    }
+   ]
+  }
+ ]
+}
