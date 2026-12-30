@@ -124,6 +124,16 @@ jobs:
             echo '### Bellek (sunucudaki ayarlarla, ayni anda 10 ve 4 tekli sorudan sonra)'; echo '```'; cat mem.txt; echo '```'
             echo '### api imaj boyutu'; echo '```'; cat image-size.txt; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      # Sitede "IP adresiniz kaydedilmez" yaziyor. Ziyaretci adresini tasiyan istek once calisan siteye, sonra
+      # api kapaliyken (Caddy hata yazar) gonderilir; hicbir konteynerin gunlugunde iz kalmamali.
+      - name: Ziyaretcinin IP adresi gunluklere yazilmiyor
+        run: |
+          curl -fsS -o /dev/null -A iz-tarayici http://localhost/
+          docker compose -f docker-compose.prod.yml stop api
+          test "$(curl -s -o /dev/null -w '%{http_code}' -A iz-tarayici http://localhost/api/health)" = 502
+          docker compose -f docker-compose.prod.yml logs caddy web | tee gunluk.txt
+          grep -q '"status":502' gunluk.txt
+          ! grep -E 'iz-tarayici|remote_ip|client_ip|GET / HTTP' gunluk.txt
       - name: Loglar (hata olursa)
         if: failure()
         run: docker compose -f docker-compose.prod.yml logs --tail=200

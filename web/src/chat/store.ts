@@ -1,6 +1,7 @@
 import type { Language } from "@/config/site";
 import type { AnswerKind } from "@/lib/answer";
 import { ApiError, resetMemory, sendFeedback, streamChat, type Source } from "@/lib/api";
+import type { QuestionLimit } from "@/lib/question-limit";
 import { readItem, writeItem } from "@/lib/storage";
 import { createId } from "@/lib/utils";
 
@@ -25,10 +26,13 @@ export interface AssistantMessage {
   language: Language;
   /** Soru sorulurken seçili olan bölüm. */
   program: string;
-  status: "running" | "done" | "stopped" | "error";
+  /** limited: soru sınırı doldu, soru sunucuya alınmadı. */
+  status: "running" | "done" | "stopped" | "error" | "limited";
   /** Beklerken gösterilen adım; yalnızca status "running" iken anlamlı. */
   stage?: { step: "search" } | { step: "read"; titles: string[] } | { step: "write" };
   error?: ApiError["kind"];
+  /** Yalnızca status "limited" iken. */
+  limit?: QuestionLimit;
   feedback?: "up" | "down";
 }
 
@@ -150,6 +154,7 @@ export function createChatStore() {
       patchAnswer(sessionId, id, { text: result.text, sources: result.sources, kind: result.kind, status: "done", stage: undefined });
     } catch (error) {
       if (controller.signal.aborted) patchAnswer(sessionId, id, { status: "stopped", stage: undefined });
+      else if (error instanceof ApiError && error.limit) patchAnswer(sessionId, id, { status: "limited", stage: undefined, limit: error.limit });
       else patchAnswer(sessionId, id, { status: "error", stage: undefined, error: error instanceof ApiError ? error.kind : "server" });
     } finally {
       if (running.get(sessionId) === controller) running.delete(sessionId);

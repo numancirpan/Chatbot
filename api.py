@@ -3,9 +3,11 @@ from __future__ import annotations
 import asyncio
 import json
 import time
+import traceback
 from collections import OrderedDict
 from contextlib import asynccontextmanager, suppress
 from datetime import datetime
+from functools import wraps
 from threading import Lock, Thread
 from typing import Any, AsyncIterator, Callable, Dict, List, Literal
 
@@ -20,6 +22,7 @@ from core.chatbot import RAGChatbot
 from core.csv_export import csv_lines
 from core.doc_urls import current_document_url
 from core.feedback import FeedbackStore
+from core.limits import Allowance, LimitExceeded, QuestionLimiter
 from core.question_groups import group_similar, summarize
 from core.question_log import ERROR, UNANSWERED, QuestionLog, conversation_key
 from core.sohbet import is_crisis
@@ -72,6 +75,7 @@ _feedback_store: FeedbackStore | None = None
 _question_log: QuestionLog | None = None
 _candidate_store: CandidateStore | None = None
 _admin_auth: AdminAuth | None = None
+_question_limiter: QuestionLimiter | None = None
 
 
 AnswerStatus = Literal["yanit", "kaynak_yok", "bolum_gerekli", "kota", "kesinti", "sohbet"]
@@ -80,8 +84,12 @@ Review = Literal["yeni", "incelendi", "duzeltildi"]
 Reason = Literal["", "belge_yok", "arama_bulamadi", "model_kacindi", "cevap_yanlis", "kapsam_disi"]
 
 
+# Uzun metin istemi buyutur ve dakikalik token sinirini yer. Arayuzdeki siniri: web/src/config/limits.ts
+MAX_QUESTION_CHARS = 1000
+
+
 class ChatRequest(BaseModel):
-    query: str = Field(..., min_length=2, description="Ogrencinin sorusu")
+    query: str = Field(..., min_length=2, max_length=MAX_QUESTION_CHARS, description="Ogrencinin sorusu")
     program_scope: str | None = Field(default=None, description="Opsiyonel program/birim kapsami")
     session_id: str | None = Field(default=None, description="Opsiyonel sohbet oturumu kimligi")
     language: Literal["tr", "en"] | None = Field(
@@ -244,6 +252,40 @@ def _document_urls(bot: RAGChatbot, result: Dict[str, Any]) -> List[str]:
     return cited or [current_document_url(item.get("source_url") or "") for item in bot.last_answer_context]
 
 
+ANSWER_FAILED = "Cevap hazirlanirken bir hata olustu"
+
+
+class AnswerFailed(Exception):
+    """Beklenmeyen hatanin disariya giden hali: ic ayrinti tasimaz."""
+
+    def __init__(self) -> None:
+        super().__init__(ANSWER_FAILED)
+
+
+def _print_failure(exc: Exception) -> None:
+    """Hatanin turunu ve kodda nerede ciktigini sunucu gunlugune yazar.
+
+    Hata metni yazilmaz: icinde ogrencinin sorusu gecebilir ve gunluk ne maskelenir ne de 90 gunde silinir.
+    """
+    steps = [f"{frame.filename.rsplit('/', 1)[-1]}:{frame.lineno} {frame.name}" for frame in traceback.extract_tb(exc.__traceback__)]
+    print(f"HATA: soru cevaplanamadi: {type(exc).__name__} ({' > '.join(steps)})")
+
+
+def _without_details(ask: Callable[..., Dict[str, Any]]) -> Callable[..., Dict[str, Any]]:
+    """Cevabi API bicimine getirir; hatanin ayrintisini gunlukte birakir, cagirana AnswerFailed verir."""
+
+    @wraps(ask)
+    def wrapped(*args: Any, **kwargs: Any) -> Dict[str, Any]:
+        try:
+            return ChatResponse(**ask(*args, **kwargs)).model_dump()
+        except Exception as exc:
+            _print_failure(exc)
+            raise AnswerFailed() from None
+
+    return wrapped
+
+
+@_without_details
 def _ask(bot: RAGChatbot, payload: ChatRequest, on_event: Callable[[str, Any], None] | None = None) -> Dict[str, Any]:
     """Soruyu sorar, cevabiyla birlikte kaydeder; /chat ve /chat/stream ayni yoldan gecer.
 
@@ -311,15 +353,47 @@ def _log_question(
         print(f"UYARI: soru kaydedilemedi: {exc}")
 
 
-@app.post("/chat", response_model=ChatResponse)
+def _client_address(request: Request) -> str:
+    # Sunucuda istek Caddy'den gelir. Caddy gercek adresi X-Forwarded-For'un SONUNA yazar;
+    # bastaki degerleri istemci uydurabilir, o yuzden okunmaz.
+    forwarded = request.headers.get("x-forwarded-for", "").split(",")[-1].strip()
+    return forwarded or (request.client.host if request.client else "")
+
+
+def get_question_limiter() -> QuestionLimiter:
+    global _question_limiter
+    with _engine_lock:
+        if _question_limiter is None:
+            _question_limiter = QuestionLimiter(
+                browser=Allowance(settings.BROWSER_QUESTIONS_PER_MINUTE, settings.BROWSER_QUESTIONS_PER_DAY),
+                network=Allowance(settings.NETWORK_QUESTIONS_PER_MINUTE, settings.NETWORK_QUESTIONS_PER_DAY),
+            )
+        return _question_limiter
+
+
+def limit_questions(payload: ChatRequest, request: Request, x_tarayici: str = Header(default="")) -> None:
+    """Soru oturum acilmadan ve akis baslamadan once sayilir; sinirda 429 ve kalan sure doner."""
+    if is_crisis(payload.query):
+        return  # destek bilgisi hicbir sinira takilmaz; sabit metindir, modele gitmez
+    try:
+        get_question_limiter().take(browser=x_tarayici.strip()[:64], address=_client_address(request))
+    except LimitExceeded as exc:
+        raise HTTPException(
+            status_code=429,
+            detail={"kod": "soru_siniri", "kapsam": exc.scope, "pencere": exc.window, "bekleme_sn": exc.retry_after},
+            headers={"Retry-After": str(exc.retry_after)},
+        ) from exc
+
+
+@app.post("/chat", response_model=ChatResponse, dependencies=[Depends(limit_questions)])
 def chat(payload: ChatRequest) -> ChatResponse:
     try:
         bot = get_session(payload.session_id, payload.program_scope)
         return ChatResponse(**_ask(bot, payload))
     except HTTPException:
         raise
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    except AnswerFailed as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from None
 
 
 @app.post("/reset-memory")
@@ -368,13 +442,6 @@ def require_admin(
         raise HTTPException(status_code=401, detail="Giris gerekli", headers={"WWW-Authenticate": "Bearer"})
     response.headers["Cache-Control"] = "no-store"
     return token.strip()
-
-
-def _client_address(request: Request) -> str:
-    # Sunucuda istek Caddy'den gelir. Caddy gercek adresi X-Forwarded-For'un SONUNA yazar;
-    # bastaki degerleri istemci uydurabilir, o yuzden okunmaz.
-    forwarded = request.headers.get("x-forwarded-for", "").split(",")[-1].strip()
-    return forwarded or (request.client.host if request.client else "")
 
 
 @app.post("/admin/login")
@@ -568,7 +635,7 @@ def _sse(event: str, data: Any) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
-@app.post("/chat/stream")
+@app.post("/chat/stream", dependencies=[Depends(limit_questions)])
 def chat_stream(payload: ChatRequest) -> StreamingResponse:
     """/chat ile ayni cevap, ama Server-Sent Events olarak adim adim.
 
