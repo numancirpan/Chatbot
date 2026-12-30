@@ -16,6 +16,7 @@ import json
 import os
 import re
 from collections import Counter
+from functools import lru_cache
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import unquote, urlparse
 
@@ -24,6 +25,8 @@ import sys  # noqa: E402
 
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
+from core.bolumler import listed_sources  # noqa: E402
+from core.etiketler import document_key  # noqa: E402
 from core.text import looks_binary  # noqa: E402
 from pipeline.pdf_tables import TABLE_START, split_tables  # noqa: E402
 
@@ -225,6 +228,18 @@ def looks_like_navigation(text: str) -> bool:
         return True
     sentences = [s for s in _SENTENCE_END.findall(text) if not _LINK_SENTENCE.search(s.strip())]
     return 100 * len(sentences) / words < NAV_SENTENCE_DENSITY
+
+
+@lru_cache(maxsize=1)
+def _listed_keys() -> frozenset:
+    return frozenset(document_key(url) for url in listed_sources())
+
+
+def page_text(text: str, url: str, content_type: str) -> str:
+    """Sayfanin parcalanacak metni. Elle secilmis kaynagin (data/bolum_kaynaklari.json) basi atilmaz: sayfa cekilirken
+    menusu zaten ayiklanir, geriye kalan kisa satirlar menu degil bilgidir. Yonetim Bilisim Sistemleri'nin Isletmede
+    Mesleki Egitim sayfasinda basvuru, baslangic ve bitis tarihleri boyle siliniyordu."""
+    return text if document_key(url) in _listed_keys() else trim_to_relevant_start(text, url, content_type)
 
 
 def trim_to_relevant_start(text: str, url: str, content_type: str = "html") -> str:
@@ -1350,13 +1365,13 @@ def process_entry(entry: Dict) -> List[Dict]:
     if looks_binary(raw):
         return []  # ikili dosyanin baytlari (eski .doc/.xls, zip) ya da bozuk PDF metni
 
-    cleaned = trim_to_relevant_start(clean_text(raw), url, content_type)
+    cleaned = page_text(clean_text(raw), url, content_type)
     if not tables and (not cleaned or len(cleaned) < MIN_CHUNK):
         return []
     # Baslik ve kategori ozgun metinden bulunur; takvimde yalniz parcalarin metni satir satir
     # yeniden kurulur (calendar_rows). Yoksa baslik bir takvim satiri olup eski takvim filtresini atlatiyordu.
     calendar = looks_like_academic_calendar(raw)
-    body = trim_to_relevant_start(clean_text(calendar_rows(raw)), url, content_type) if calendar else cleaned
+    body = page_text(clean_text(calendar_rows(raw)), url, content_type) if calendar else cleaned
 
     # Crawler sayfa basligini (h1/title) ya da belgeye giden baglantinin metnini kaydettiyse o
     # kullanilir; yoksa baslik icerikten cikarilir.

@@ -20,7 +20,7 @@ UNIVERSITY_HOST = "duzce.edu.tr"
 CLOSED_HOSTS = {f"{name}.{UNIVERSITY_HOST}" for name in ("ebs", "bbs", "obs", "ebys", "uzem", "eposta", "mail")}
 ROBOT_NAME = "Mozilla/5.0"  # pipeline/crawler.py'nin gonderdigi ad
 DELAY = 1.0  # iki istek arasi en az saniye
-MAX_DEPARTMENTS = 20
+MAX_DEPARTMENTS = 100  # 14 fakultenin bolumleri ve fakultelerin ortak belgeleri; sinir bozuk listeye karsidir
 MAX_SOURCES = 200
 
 _UNIT = re.compile(r"^[a-z][a-z_]{2,60}$")

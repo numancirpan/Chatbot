@@ -17,8 +17,8 @@ GENERAL_SCOPE = "genel"
 OTHER_SCOPE = "diger_birim"
 
 
-# Burada yalniz kaynak listesi olmayan bolumler yazar. Listesi olanlar (Makine ve sonrakiler)
-# data/bolum_kaynaklari.json'dan gelir (core/bolumler.py); yeni bolum icin bu dosyaya satir eklenmez.
+# Burada yalniz kaynak listesi olmayan bolumler ve listedekilerin ek sozleri yazar ("mimarlik" tek basina da
+# bolumdur). Listesi olanlar data/bolum_kaynaklari.json'dan gelir (core/bolumler.py); yeni bolum icin satir eklenmez.
 _FIXED_SCOPE_HINTS = {
     "bilgisayar_muhendisligi": [
         "bm.mf.duzce.edu.tr",
@@ -26,22 +26,8 @@ _FIXED_SCOPE_HINTS = {
         "bm399",
         "bm499",
     ],
-    "orman_muhendisligi": [
-        "orman muhendisligi",
-    ],
-    "orman_endustri_muhendisligi": [
-        "orman endustri muhendisligi",
-    ],
-    "peyzaj_mimarligi": [
-        "peyzaj mimarligi",
-    ],
-    "agac_isleri_endustri_muhendisligi": [
-        "agac isleri endustri muhendisligi",
-    ],
     "insaat_muhendisligi": [
         "insaat muhendisligi",
-        "santiye staji",
-        "buro staji",
     ],
     "mimarlik": [
         "mimarlik",
@@ -99,24 +85,15 @@ _COURSE_CODE_PATTERN = re.compile(rf"\b({'|'.join(COURSE_CODE_SCOPES)})[ -]?(\d{
 PROGRAM_SCOPE_LABELS = {
     "bilgisayar_muhendisligi": "Bilgisayar Mühendisliği",
     **{scope: info["ad"] for scope, info in departments().items()},
-    "orman_muhendisligi": "Orman Mühendisliği",
-    "orman_endustri_muhendisligi": "Orman Endüstri Mühendisliği",
-    "peyzaj_mimarligi": "Peyzaj Mimarlığı",
-    "agac_isleri_endustri_muhendisligi": "Ağaç İşleri Endüstri Mühendisliği",
-    "insaat_muhendisligi": "İnşaat Mühendisliği",
-    "mimarlik": "Mimarlık",
-    "isletme": "İşletme",
     "meslek_yuksekokulu": "Meslek Yüksekokulu",
 }
 
 
-# Secilen bolumun bagli oldugu fakulte (normalize edilmis tek kelime). Bolum burada yoksa
+# Secilen bolumun bagli oldugu fakulte (normalize edilmis; cok kelimeliyse "sanat_tasarim_mimarlik"). Bolum burada yoksa
 # aramada fakulte elemesi yapilmaz; emin olunmayan bir eslesme dogru belgeyi saklayabilir.
 SCOPE_FACULTIES = {
     "bilgisayar_muhendisligi": "muhendislik",
     **{scope: info["fakulte"] for scope, info in departments().items()},
-    "orman_muhendisligi": "orman",
-    "orman_endustri_muhendisligi": "orman",
 }
 
 
@@ -570,7 +547,8 @@ def belongs_to_other_faculty(chunk: Dict, scope: str, query: str = "") -> bool:
     if not match:
         return False
     words = set(match.group(1).split()) - _TITLE_UNIT_FILLERS
-    if not words or own in words or words & _SHARED_UNITS:
+    # "Sanat, Tasarım ve Mimarlık Fakültesi" basligindan yalniz son kelimeler okunur ("mimarlik")
+    if not words or own in words or words <= set(own.split("_")) or words & _SHARED_UNITS:
         return False
     return not words & set(normalize_text(query).split())
 
