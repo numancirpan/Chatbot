@@ -15,7 +15,8 @@ def test_final_gunu_sorusu_taninir(query):
 
 
 @pytest.mark.parametrize("query", ["Final notları ne zaman açıklanır?", "Finalde mazeret sınavı ne zaman?", "Bütünleme ne zaman?",
-                                   "Final kaç almam lazım?", "Final haftasında staj dosyası ne zaman teslim edilir?"])
+                                   "Final kaç almam lazım?", "Final haftasında staj dosyası ne zaman teslim edilir?",
+                                   "Mukavemet I final sınavı ne zaman?", "MM301 finali hangi gün?"])
 def test_baska_konu_sinav_gunu_sayilmaz(query):
     assert exam_kind(query) == ()
 

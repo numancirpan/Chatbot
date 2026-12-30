@@ -19,9 +19,11 @@ EXAM_KINDS = (
     (("final", "donem sonu sinav", "yariyil sonu sinav"), ("final", "donem sonu sinav")),
     (("vize", "ara sinav"), ("ara sinav",)),
 )
-# Bu kelimeler geciyorsa soru sinav gununu degil baska bir isi soruyor (kelime basi).
-_OTHER_SUBJECT = ("butunleme", "mazeret", "tek ders", "cift ders", "tek cift", "azami", "ek sure", "muafiyet", "itiraz",
-                  "not", "sonuc", "proje", "staj", "rapor", "dosya", "teslim", "yaz okulu", "basvur")
+# Soruda bunlardan ve bolum adindan baska kelime varsa (ders adi, not, mazeret, teslim...) soru donemin sinav gununu
+# degil baska bir seyi soruyor sayilir ve hicbir sey degismez. Kelime basi eslesir.
+_PLAIN_WORDS = ("ne", "zaman", "hangi", "gun", "tarih", "kacinda", "ilk", "son", "basla", "bit", "sona", "er", "sinav", "final",
+                "donem", "yariyil", "sonu", "vize", "ara", "guz", "bahar", "bu", "bizim", "bolum", "muhendislig", "yil", "egitim",
+                "ogretim", "yapil", "olacak", "var", "mi", "acaba", "peki", "20")
 _TERMS = {"guz": ("guz",), "bahar": ("bahar",)}
 _MONTHS = {name: number for number, name in enumerate(
     "ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik".split(), 1)}
@@ -33,10 +35,12 @@ _YEAR = re.compile(r"(20\d\d)\s*-\s*(?:20)?\d\d")
 _MARGIN = timedelta(days=7)
 
 
-def exam_kind(query: str) -> Tuple[str, ...]:
+def exam_kind(query: str, scope: str = "") -> Tuple[str, ...]:
     """Soru bir sinav doneminin gununu soruyorsa belge basligindaki adlari, sormuyorsa bos."""
-    padded = f" {normalize_text(query)}"
-    if not asks_date(query) or any(f" {word}" in padded for word in _OTHER_SUBJECT):
+    normalized = re.sub(r"[^a-z0-9 ]", " ", normalize_text(query))
+    padded = f" {normalized}"
+    plain = _PLAIN_WORDS + tuple(scope.split("_"))
+    if not asks_date(query) or not all(word.startswith(plain) for word in normalized.split()):
         return ()
     return next((names for words, names in EXAM_KINDS if any(f" {word}" in padded for word in words)), ())
 
@@ -79,7 +83,7 @@ def first_exam_day(text: str, windows: List[Tuple[date, date]]) -> Optional[date
 
 def exam_program_index(query: str, scope: str, chunks: List[Dict], calendar: List[int]) -> Optional[int]:
     """Bolumun en yeni sinav programinda en erken sinavi tasiyan parcanin sirasi; yoksa None."""
-    names = exam_kind(query)
+    names = exam_kind(query, scope)
     if not scope or not names:
         return None
     windows = exam_windows([chunks[i].get("content", "") for i in calendar], names)
@@ -91,7 +95,8 @@ def exam_program_index(query: str, scope: str, chunks: List[Dict], calendar: Lis
             continue
         title = normalize_text(label.title)
         year = _YEAR.search(label.title)
-        if not year or not any(name in title for name in names) or any(term not in title for term in asked):
+        # "... Programı Duyurusu" sayfasi yalniz degisen sinavlari yazabiliyor; ilk gun ondan okunmaz.
+        if not year or "duyuru" in title or not any(name in title for name in names) or any(t not in title for t in asked):
             continue
         day = first_exam_day(chunk.get("content", ""), windows)
         if day:
