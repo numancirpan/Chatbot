@@ -1,8 +1,10 @@
 # Hakem durumu
 
-**Puanlama başladı: koşu 34 (olcum/2026-12-30, 285caf0)**
+**Puanlıyor**
 
-Son haber: 30.12.2026 12:50
+Son haber: 30.12.2026 13:00
+
+answer (eski istem): 25/94
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
