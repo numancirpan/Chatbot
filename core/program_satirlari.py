@@ -14,24 +14,26 @@ _DATE = rf"\d{{1,2}} {_MONTH}(?: \d{{4}})? {_DAY}"
 _CODE = r"[A-ZÇĞİÖŞÜ]{2,4} ?\d{3}"
 _CLOCK = r"\d{1,2}[:.]\d{2}"
 
-# Satirin basladigi yer, tablonun dizilisine gore. Sirayla denenir, tabloya uyan ilk dizilis kullanilir:
-_ROW_STARTS = (
+# Satirin baslangici, tablonun dizilisine gore, ve tablo saymak icin en az kac satir gerektigi. Sirayla denenir, uyan ilk
+# dizilis kullanilir. Dikey cizgili dizilis duz cumlede gecmez, tek satir yeter; otekilerde bir iki tarih cumle icinde de
+# gecebilecegi icin uc satir aranir.
+_LAYOUTS = tuple((re.compile(rf"(?:^|(?<=\s))(?={row})"), minimum) for row, minimum in (
     # "5 OCAK SALI | 12:30-14:00 | 2.SINIF | MM 207 ..."
-    re.compile(rf"(?<=\S) (?=(?i:{_DATE}) \| {_CLOCK})"),
+    (rf"(?i:{_DATE}) \| {_CLOCK}", 1),
     # haftalik programda "PAZARTESİ | 13:50-16:10 | 4. SINIF | ..."
-    re.compile(rf"(?<=\S) (?=(?i:{_DAY}) \| {_CLOCK})"),
+    (rf"(?i:{_DAY}) \| {_CLOCK}", 1),
     # "5 Ocak Salı BMM411 Polimer Mühendisliği ... 11:30-13:00 M2-106"
-    re.compile(rf"(?<=\S) (?=(?i:{_DATE}) {_CODE})"),
+    (rf"(?i:{_DATE}) {_CODE}", 3),
     # "ENM215 Olasılık 5 Ocak 2027 Salı 15:30 75dk Z1-Z2 ...": ders kodundan sonra, baska kod gelmeden tarih ve saat
-    re.compile(rf"(?<=\S) (?={_CODE}(?:/{_CODE})*(?:(?!{_CODE}|\n).){{1,90}}?(?i:{_DATE}) {_CLOCK})"),
-)
-# Bir iki tarih cumle icinde de gecebilir; tablo saymak icin en az bu kadar satir aranir.
-_MIN_ROWS = 3
+    (rf"{_CODE}(?:/{_CODE})*(?:(?!{_CODE}|\n).){{1,90}}?(?i:{_DATE}) {_CLOCK}", 3),
+))
 
 
 def split_rows(text: str) -> str:
-    """Metinde en az uc tablo satiri arka arkaya diziliyse her birini kendi satirina alir; yoksa metni aynen dondurur."""
-    for pattern in _ROW_STARTS:
-        if len(pattern.findall(text)) >= _MIN_ROWS:
-            return pattern.sub("\n", text)
+    """Program tablosunun satirlarini alt alta dizer; tablo yoksa metni aynen dondurur."""
+    for layout, minimum in _LAYOUTS:
+        starts = [match.start() for match in layout.finditer(text)]
+        if len(starts) >= minimum:
+            edges = [0, *(start for start in starts if start), len(text)]
+            return "\n".join(text[a:b].rstrip() for a, b in zip(edges, edges[1:]))
     return text

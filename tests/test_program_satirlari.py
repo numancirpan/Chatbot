@@ -30,6 +30,9 @@ CODE_THEN_DAY = (
 
 @pytest.mark.parametrize("text, starts", [
     (DATED, ["GÜZ", "4 OCAK PAZARTESİ | 17:30", "5 OCAK SALI | 10:00", "5 OCAK SALI | 14:00"]),
+    # Parcanin ilk satiri tarihle baslayabilir; son parcada yalniz iki uc satir kalabiliyor
+    ("8 OCAK CUMA | 17:00-17:30 | 4.SINIF | US 201 Bilim Tarihi (Ödev) 8 OCAK CUMA | 17:30-18:00 | 4.SINIF | US227 Girişimcilik II",
+     ["8 OCAK CUMA | 17:00", "8 OCAK CUMA | 17:30"]),
     (WEEKLY, ["DERS", "PAZARTESİ | 13:50", "SALI | 14:40", "ÇARŞAMBA | 08:30"]),
     (DAY_THEN_CODE, ["Final", "4 Ocak Pazartesi BMM341", "5 Ocak Salı BMM411", "6 Ocak Çarşamba FIZ101/111"]),
     (CODE_THEN_DAY, ["Sınav", "MAT111 Matematik I 4 Ocak", "ENM219/ENM211", "ENM215 Olasılık 5 Ocak"]),
@@ -63,3 +66,17 @@ def test_modele_giden_kanitta_dersin_gunu_kendi_satirinda():
     row = next(line for line in text.splitlines() if "MM 303" in line)
     assert row.startswith("5 OCAK SALI | 14:00-15:30")
     assert "4 OCAK" not in row
+
+
+def test_makine_programinin_her_satiri_belgedeki_gibi():
+    """Belgenin ham satirlari (bilgi tabani) ile modele giden satirlar bire bir ayni: gun, saat ve ders birbirinden kopmaz."""
+    title = "Makine Mühendisliği - 2026-2027 Güz Final Sınav Programı"
+    parts = [c for c in json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8")) if c["source_title"] == title]
+    records = json.loads((ROOT / "data" / "knowledge_base.json").read_text(encoding="utf-8"))
+    raw = next(r["icerik"] for r in records if r["url"] == parts[0]["source_url"])
+    expected = [" ".join(line.split()) for line in raw.splitlines() if "OCAK" in line and " | " in line]
+    # Parca siniri satirin ortasina gelebiliyor; parcalar bosluklarla birlestirilip oyle satirlanir.
+    rows = split_rows(" ".join(c["content"] for c in parts)).splitlines()
+    assert len(expected) == 54
+    # Son satirin ardindan salon aciklamasi (*AEKM ...) geldigi icin satirin basi karsilastirilir.
+    assert [line for line in expected if not any(row.startswith(line) for row in rows)] == []
