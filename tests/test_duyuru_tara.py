@@ -158,6 +158,14 @@ def test_eski_duyuru_yeniden_acilmaz_cok_eski_alinmaz():
     assert session.asked == ["/duyurular", "/duyuru/y1/x"]
 
 
+def test_ekran_okuyucu_yazisi_metne_ve_ek_adina_karismaz():
+    hidden = '<span class="sr-only">(yeni sekmede açılır)</span>'
+    body = f'<p>Bilgi: <a href="mailto:a@b.c">a@b.c{hidden}</a> yazın. <a href="https://x.duzce.edu.tr/f">Form (yeni sekmede açılır)</a></p>'
+    detail = tara.parse_detail(f'<article><h2>Başlık</h2><time datetime="2026-12-28"></time>{body}</article>', "https://bm.mf.duzce.edu.tr/duyuru/1/x")
+    assert detail["metin"] == "Bilgi: a@b.c yazın. Form"
+    assert detail["ekler"] == [{"ad": "Form", "adres": "https://x.duzce.edu.tr/f"}]
+
+
 def test_yalniz_https_baglantilar_alinir():
     body = '<a href="javascript:alert(1)">a</a><a href="http://eski.site">b</a><a href="/sayfa/1/x">Kurallar</a><a href="/sayfa/1/x">yine</a>'
     assert tara.parse_detail(detail(body=body), f"{BASE}/duyuru/a1/x")["ekler"] == [{"ad": "Kurallar", "adres": f"{BASE}/sayfa/1/x"}]
