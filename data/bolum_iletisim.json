@@ -1,0 +1,24 @@
+{
+  "aciklama": [
+    "Yanit bulunamayinca gosterilen iletisim bilgileri. Hepsi universitenin resmi sayfalarindan okundu; hicbiri tahmin degildir. kaynak: bilginin yazdigi sayfa, kontrol: o sayfanin okundugu gun.",
+    "Kisi adi ve kisisel e-posta yazilmaz: gorevli degisir, birimin adresi kalir. Oda numarasi da yok; bolum sayfasi ile fakulte sayfasi farkli yaziyor.",
+    "Muhendislik bolumleri: Muhendislik Fakultesi 'Ogrenci Isleri Hakk.' sayfasindaki tablo (sayfanin kendi guncelleme tarihi 7 Aralik 2023; dahililer fakultenin personel listesiyle ayni).",
+    "Isletme, Orman Muhendisligi ve Mimarlik icin bolum sekreterligi telefonu resmi sayfalarda bulunamadi; fakultenin telefonu ve e-postasi yazildi.",
+    "varsayilan: bolum secilmediyse ya da listede yoksa. Baskanligin sayfasinda telefon yok, yalniz e-posta var."
+  ],
+  "kontrol": "2026-12-30",
+  "varsayilan": {"tr": "Öğrenci İşleri Daire Başkanlığı", "en": "Student Affairs Office", "eposta": "ogrenciisleri@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+  "birimler": {
+    "bilgisayar_muhendisligi": {"tr": "Bilgisayar Mühendisliği Bölüm Sekreterliği", "en": "Computer Engineering Department Office", "telefon": "0380 542 10 36", "dahili": "4672", "eposta": "mf@duzce.edu.tr", "kaynak": "https://mf.duzce.edu.tr/sayfa/0213/ogrenci-sleri-hakk"},
+    "makine_muhendisligi": {"tr": "Makine Mühendisliği Bölüm Sekreterliği", "en": "Mechanical Engineering Department Office", "telefon": "0380 542 10 36", "dahili": "2170", "eposta": "mf@duzce.edu.tr", "kaynak": "https://mf.duzce.edu.tr/sayfa/0213/ogrenci-sleri-hakk"},
+    "insaat_muhendisligi": {"tr": "İnşaat Mühendisliği Bölüm Sekreterliği", "en": "Civil Engineering Department Office", "telefon": "0380 542 10 36", "dahili": "2170", "eposta": "mf@duzce.edu.tr", "kaynak": "https://mf.duzce.edu.tr/sayfa/0213/ogrenci-sleri-hakk"},
+    "elektrik_elektronik_muhendisligi": {"tr": "Elektrik-Elektronik Mühendisliği Bölüm Sekreterliği", "en": "Electrical and Electronics Engineering Department Office", "telefon": "0380 542 10 36", "dahili": "4652", "eposta": "mf@duzce.edu.tr", "kaynak": "https://mf.duzce.edu.tr/sayfa/0213/ogrenci-sleri-hakk"},
+    "endustri_muhendisligi": {"tr": "Endüstri Mühendisliği Bölüm Sekreterliği", "en": "Industrial Engineering Department Office", "telefon": "0380 542 10 36", "dahili": "4570", "eposta": "mf@duzce.edu.tr", "kaynak": "https://mf.duzce.edu.tr/sayfa/0213/ogrenci-sleri-hakk"},
+    "mekatronik_muhendisligi": {"tr": "Mekatronik Mühendisliği Bölüm Sekreterliği", "en": "Mechatronics Engineering Department Office", "telefon": "0380 542 10 36", "dahili": "4570", "eposta": "mf@duzce.edu.tr", "kaynak": "https://mf.duzce.edu.tr/sayfa/0213/ogrenci-sleri-hakk"},
+    "biyomedikal_muhendisligi": {"tr": "Biyomedikal Mühendisliği Bölüm Sekreterliği", "en": "Biomedical Engineering Department Office", "telefon": "0380 542 10 36", "dahili": "4570", "eposta": "mf@duzce.edu.tr", "kaynak": "https://mf.duzce.edu.tr/sayfa/0213/ogrenci-sleri-hakk"},
+    "cevre_muhendisligi": {"tr": "Çevre Mühendisliği Bölüm Sekreterliği", "en": "Environmental Engineering Department Office", "telefon": "0380 542 10 36", "dahili": "4570", "eposta": "mf@duzce.edu.tr", "kaynak": "https://mf.duzce.edu.tr/sayfa/0213/ogrenci-sleri-hakk"},
+    "isletme": {"tr": "İşletme Fakültesi", "en": "Faculty of Business Administration", "telefon": "0380 542 13 70", "eposta": "if@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "orman_muhendisligi": {"tr": "Orman Fakültesi", "en": "Faculty of Forestry", "telefon": "0380 542 11 37", "eposta": "of@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "mimarlik": {"tr": "Sanat, Tasarım ve Mimarlık Fakültesi", "en": "Faculty of Art, Design and Architecture", "telefon": "0380 542 12 64", "eposta": "stf@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"}
+  }
+}

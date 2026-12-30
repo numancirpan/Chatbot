@@ -2,11 +2,11 @@ import { useAuiState } from "@assistant-ui/react";
 import { MarkdownTextPrimitive } from "@assistant-ui/react-markdown";
 import type { ComponentProps } from "react";
 import remarkGfm from "remark-gfm";
-import { SourceNumber, sourceId } from "@/components/Sources";
+import { showSource, SourceNumber } from "@/components/Sources";
 import { useI18n } from "@/i18n";
 import { linkCitations } from "@/lib/answer";
 
-/** Cevaptaki [1] etiketi, altındaki kaynağa gider ve odağı oraya taşır. */
+/** Cevaptaki [1] etiketi, altındaki kaynağa gider, odağı oraya taşır ve alıntısı varsa açar. */
 function Link({ href = "", children }: ComponentProps<"a">) {
   const { t } = useI18n();
   const messageId = useAuiState((state) => state.message.id);
@@ -22,7 +22,7 @@ function Link({ href = "", children }: ComponentProps<"a">) {
     <button
       type="button"
       aria-label={t("sources.go", { n: number })}
-      onClick={() => document.getElementById(sourceId(messageId, Number(number)))?.focus()}
+      onClick={() => showSource(messageId, Number(number))}
       className="ml-1 inline-flex rounded-md align-[1px]"
     >
       <SourceNumber number={Number(number)} />

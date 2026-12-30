@@ -7,18 +7,44 @@ import { isTrial } from "@/lib/trial";
 // Canlıda arayüz ve API aynı adreste (/api). Başka adres gerekirse derlerken VITE_API_BASE_URL verilir.
 const BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "/api";
 
+/** Belgenin cevapta dayanılan bir yeri. */
+export interface Passage {
+  /** Cevaptaki [Kaynak n] etiketinin numarası; aynı belgenin iki maddesi iki ayrı numara taşıyabilir. */
+  number: number;
+  /** Madde numarası; belge maddelere ayrılmıyorsa null. */
+  article: string | null;
+  /** Belgede birebir geçen cümle; sunucu doğrulayamadıysa null. */
+  quote: string | null;
+}
+
 /** Sunucunun kaynaklar listesindeki bir belge. */
 export interface Source {
   title: string;
   url: string;
   /** Cevaptaki [Kaynak n] etiketinin numarası. */
   number: number;
+  /** Eski kayıtlı sohbetlerde yoktur. */
+  passages?: Passage[];
+}
+
+/** Yanıt bulunamayınca başvurulacak birim. Resmî sayfada yazmayan alan null gelir. */
+export interface Contact {
+  unit: string;
+  phone: string | null;
+  extension: string | null;
+  email: string | null;
+  /** Bilginin yazdığı resmî sayfa ve o sayfaya bakılan gün (YYYY-AA-GG). */
+  url: string;
+  checked: string;
 }
 
 export interface Answer {
   text: string;
   sources: Source[];
   kind: AnswerKind;
+  /** Hazır listeden devam soruları; yanıt bulunamadıysa yakın sorular. */
+  suggestions: string[];
+  contact: Contact | null;
 }
 
 /** network: sunucuya hiç ulaşılamadı. server: sunucu hata döndürdü ya da akış yarıda kesildi (status: HTTP kodu). */
@@ -77,7 +103,15 @@ interface RawAnswer {
   cevap?: unknown;
   durum?: string;
   kota_turu?: string | null;
-  kaynaklar?: { baslik?: string; kategori?: string; url?: string; kaynak_no?: number | null }[];
+  kaynaklar?: {
+    baslik?: string;
+    kategori?: string;
+    url?: string;
+    kaynak_no?: number | null;
+    dayanaklar?: { kaynak_no: number; madde: string | null; alinti: string | null }[];
+  }[];
+  oneriler?: string[];
+  iletisim?: { birim: string; telefon: string | null; dahili: string | null; eposta: string | null; kaynak: string; kontrol: string } | null;
 }
 
 function toAnswer(raw: RawAnswer): Answer {
@@ -86,8 +120,18 @@ function toAnswer(raw: RawAnswer): Answer {
     title: item.baslik || item.kategori || item.url || "",
     url: item.url ?? "",
     number: item.kaynak_no ?? index + 1,
+    passages: (item.dayanaklar ?? []).map(({ kaynak_no, madde, alinti }) => ({ number: kaynak_no, article: madde, quote: alinti })),
   }));
-  return { text: raw.cevap, sources, kind: answerKind(raw.cevap, sources, raw.durum, raw.kota_turu) };
+  const unit = raw.iletisim;
+  return {
+    text: raw.cevap,
+    sources,
+    kind: answerKind(raw.cevap, sources, raw.durum, raw.kota_turu),
+    suggestions: raw.oneriler ?? [],
+    contact: unit
+      ? { unit: unit.birim, phone: unit.telefon, extension: unit.dahili, email: unit.eposta, url: unit.kaynak, checked: unit.kontrol }
+      : null,
+  };
 }
 
 /**
@@ -144,8 +188,12 @@ export async function streamChat(params: ChatParams, handlers: StreamHandlers = 
   throw new ApiError("server"); // "done" gelmeden bitti
 }
 
+/** Beğenmeme nedeni; "" seçilmedi demektir. */
+export type UserReason = "" | "yanlis" | "eksik" | "eski";
+
 export interface FeedbackParams {
   rating: "up" | "down";
+  user_reason: UserReason;
   query: string;
   answer: string;
   note: string;

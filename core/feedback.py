@@ -2,7 +2,7 @@
 
 Kayitlar tek bir SQLite dosyasinda durur (varsayilan: var/feedback.db, CHATBOT_FEEDBACK_DB ile
 degisir). KVKK geregi en az veri: IP adresi, tarayici bilgisi ya da oturum kimligi saklanmaz;
-yalnizca soru, cevap, puan, not, cevaptaki kaynak adresleri, arayuz dili ve cevabi ureten model.
+yalnizca soru, cevap, puan, begenmeme nedeni, not, cevaptaki kaynak adresleri, arayuz dili ve cevabi ureten model.
 Soru, cevap ve not maskelenir (core/privacy.py); kayitlar 90 gun sonra silinir (core/sqlite_store.py).
 """
 
@@ -17,6 +17,8 @@ from core.privacy import mask
 from core.sqlite_store import SqliteStore
 
 RATINGS = ("up", "down")
+# Ogrencinin begenmeme nedeni ("" = secmedi). "reason" sutunu bundan ayridir: o, yoneticinin teshisi.
+USER_REASONS = ("", "yanlis", "eksik", "eski")
 
 # Dosyanin PRAGMA user_version degeri: 1 = maskelemeden onceki kayitlar da maskelendi.
 MASKED_VERSION = 1
@@ -25,6 +27,8 @@ MASKED_VERSION = 1
 class FeedbackStore(SqliteStore):
     TABLE = "feedback"
     SEARCH_COLUMNS = ("query", "answer", "note", "admin_note")
+    # Canlidaki tabloya acilista eklenir (core/sqlite_store.py); eski kayitlar kalir, nedenleri bostur.
+    EXTRA_COLUMNS = {**SqliteStore.EXTRA_COLUMNS, "user_reason": "TEXT NOT NULL DEFAULT ''"}
     SCHEMA = """
     CREATE TABLE IF NOT EXISTS feedback (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -62,12 +66,15 @@ class FeedbackStore(SqliteStore):
         query: str,
         answer: str,
         note: str = "",
+        user_reason: str = "",
         sources: list[str] | None = None,
         language: str = "tr",
         model: str = "",
     ) -> int:
         if rating not in RATINGS:
             raise ValueError(f"rating 'up' ya da 'down' olmali: {rating!r}")
+        if user_reason not in USER_REASONS:
+            raise ValueError(f"user_reason {USER_REASONS} icinden olmali: {user_reason!r}")
         self._purge_daily()
         row = (
             self._timestamp(),
@@ -75,14 +82,15 @@ class FeedbackStore(SqliteStore):
             mask(query.strip()),
             mask(answer.strip()),
             mask(note.strip()),
+            user_reason if rating == "down" else "",
             json.dumps(sources or [], ensure_ascii=False),
             language,
             model,
         )
         with self._lock, self._connect() as conn:
             cursor = conn.execute(
-                "INSERT INTO feedback (created_at, rating, query, answer, note, sources, language, model)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO feedback (created_at, rating, query, answer, note, user_reason, sources, language, model)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 row,
             )
             return int(cursor.lastrowid)
@@ -115,8 +123,9 @@ class FeedbackStore(SqliteStore):
         before_id: int | None = None,
         *,
         review: str | None = None,
+        user_reason: str | None = None,
         text: str = "",
     ) -> list[dict[str, Any]]:
-        """En yeniden eskiye. before_id: bu numaradan onceki kayitlar (sonraki sayfa)."""
-        where = [("rating = ?", rating), ("id < ?", before_id)]
-        return self._select([(sql, value) for sql, value in where if value], review=review, text=text, limit=limit)
+        """En yeniden eskiye. before_id: bu numaradan onceki kayitlar (sonraki sayfa). user_reason "": nedensizler."""
+        where = [("rating = ?", rating), ("id < ?", before_id), ("user_reason = ?", user_reason)]
+        return self._select([(sql, value) for sql, value in where if value is not None], review=review, text=text, limit=limit)
