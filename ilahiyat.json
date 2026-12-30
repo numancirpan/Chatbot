@@ -1,0 +1,1468 @@
+{
+ "fakulte": "ilahiyat.duzce.edu.tr",
+ "siteler": [
+  {
+   "site": "ilahiyat.duzce.edu.tr",
+   "baslik": "İlahiyat Fakültesi — Düzce Üniversitesi",
+   "menu": [
+    [
+     "Ana içeriğe geç",
+     "https://ilahiyat.duzce.edu.tr/"
+    ],
+    [
+     "TR — Türkçe",
+     "https://ilahiyat.duzce.edu.tr/dil-degis/tr"
+    ],
+    [
+     "ENG — English",
+     "https://ilahiyat.duzce.edu.tr/dil-degis/en"
+    ],
+    [
+     "Genel Bilgiler/Hakkımızda",
+     "https://ilahiyat.duzce.edu.tr/sayfa/c2a1/genel-bilgilerhakkimizda"
+    ],
+    [
+     "Dekanlık",
+     "https://ilahiyat.duzce.edu.tr/dekanlik"
+    ],
+    [
+     "Fakülte Kurulu",
+     "https://ilahiyat.duzce.edu.tr/sayfa/1196/fakulte-kurulu"
+    ],
+    [
+     "Fakülte Yönetim Kurulu",
+     "https://ilahiyat.duzce.edu.tr/sayfa/7820/fakulte-yonetim-kurulu"
+    ],
+    [
+     "Misyon-Vizyon-Temel Değerler",
+     "https://ilahiyat.duzce.edu.tr/sayfa/d472/misyon-vizyon-temel-degerler"
+    ],
+    [
+     "İdari Şema",
+     "https://ilahiyat.duzce.edu.tr/sayfa/4dd5/dari-sema"
+    ],
+    [
+     "Bölümler Şeması",
+     "https://ilahiyat.duzce.edu.tr/sayfa/5a5a/bolumler-semasi"
+    ],
+    [
+     "Kurullar - Komisyonlar",
+     "https://ilahiyat.duzce.edu.tr/sayfa/8125/kurullar---komisyonlar"
+    ],
+    [
+     "Ulaşım",
+     "https://ilahiyat.duzce.edu.tr/sayfa/ebcb/ulasim"
+    ],
+    [
+     "İletişim",
+     "https://ilahiyat.duzce.edu.tr/sayfa/6caa/letisim"
+    ],
+    [
+     "Kurumsal Kimlik Kılavuzu",
+     "https://www.duzce.edu.tr/sayfa/84cf/kurumsal-kimlik-kilavuzu"
+    ],
+    [
+     "Kişisel Görev Tanımları",
+     "https://ilahiyat.duzce.edu.tr/sayfa/36d1/kisisel-gorev-tanimlari"
+    ],
+    [
+     "İş Akış Şemaları",
+     "https://ilahiyat.duzce.edu.tr/sayfa/eca5/s-akis-semalari"
+    ],
+    [
+     "Formlar",
+     "https://ilahiyat.duzce.edu.tr/sayfa/50e8/formlar"
+    ],
+    [
+     "Değişim Yönetim Modeli",
+     "https://content.duzce.edu.tr/file/7d4fa754-666a-46fb-8a45-97f53181c02f"
+    ],
+    [
+     "Sürdürülebilirlik Raporu",
+     "https://surdurulebilirlik.duzce.edu.tr"
+    ],
+    [
+     "2547 Sayılı Kanunun 37. Maddesi Görevlendirmeleri",
+     "https://ilahiyat.duzce.edu.tr/sayfa/65f6/2547-sayili-kanunun-37-maddesi-gorevlendirmeleri"
+    ],
+    [
+     "İşbirlikleri",
+     "https://ilahiyat.duzce.edu.tr/sayfa/57f0/sbirlikleri"
+    ],
+    [
+     "Fakülte Dergisi",
+     "https://dergipark.org.tr/tr/pub/duifad"
+    ],
+    [
+     "Kurum İçi Mevzuat",
+     "https://personel.duzce.edu.tr/sayfa/5a39/yonetmelikler"
+    ],
+    [
+     "Kurum Dışı Mevzuat",
+     "https://ilahiyat.duzce.edu.tr/sayfa/0911/kurum-disi-mevzuat"
+    ],
+    [
+     "Akademik",
+     "https://ilahiyat.duzce.edu.tr/personel/akademik"
+    ],
+    [
+     "İdari",
+     "https://ilahiyat.duzce.edu.tr/personel/idari"
+    ],
+    [
+     "Bölüm Başkanları",
+     "https://ilahiyat.duzce.edu.tr/sayfa/f10e/bolum-baskanlari"
+    ],
+    [
+     "Personel Daire Başkanlığı",
+     "https://personel.duzce.edu.tr"
+    ],
+    [
+     "Akademik Personel Bilgi Bankası",
+     "https://akademik.duzce.edu.tr"
+    ],
+    [
+     "Personel Bilgi Sistemi (PBS)",
+     "https://pbs.duzce.edu.tr"
+    ],
+    [
+     "Ek Ders Otomasyonu",
+     "https://ekders.duzce.edu.tr"
+    ],
+    [
+     "Bilgi İşlem Talep Bildirim Sistemi",
+     "https://bidbtalep.duzce.edu.tr"
+    ],
+    [
+     "Öğrenci Bilgi Sistemi",
+     "https://obs.duzce.edu.tr"
+    ],
+    [
+     "Akademik Takvim",
+     "https://www.duzce.edu.tr/sayfa/2bd9/akademik-takvim"
+    ],
+    [
+     "Akademik Danışmanlık",
+     "https://ilahiyat.duzce.edu.tr/sayfa/0276/akademik-danismanlik"
+    ],
+    [
+     "Ders Programları",
+     "https://ilahiyat.duzce.edu.tr/sayfa/66e6/ders-programlari"
+    ],
+    [
+     "Sınav Programı",
+     "https://ilahiyat.duzce.edu.tr/sayfa/ac5f/sinav-programi"
+    ],
+    [
+     "Sınav Kuralları",
+     "https://content.duzce.edu.tr/file/cf7218e8-6a68-445a-8f47-e64d92dca3ff"
+    ],
+    [
+     "Çift Anadal / Yandal Programları",
+     "https://ilahiyat.duzce.edu.tr/sayfa/4230/cift-anadal-yandal-programlari"
+    ],
+    [
+     "Öğrenci Değişim Programları",
+     "https://ilahiyat.duzce.edu.tr/sayfa/e061/ogrenci-degisim-programlari"
+    ],
+    [
+     "Özel Gereksinimi Olan Öğrenci Danışmanlığı",
+     "https://ilahiyat.duzce.edu.tr/sayfa/7ab7/ozel-gereksinimi-olan-ogrenci-danismanligi"
+    ],
+    [
+     "Staj / Öğretmenlik Uygulaması",
+     "https://ilahiyat.duzce.edu.tr/sayfa/6554/staj-ogretmenlik-uygulamasi"
+    ],
+    [
+     "Ulusal Staj Programı",
+     "https://ulusalstajprogrami.iskur.gov.tr"
+    ],
+    [
+     "Öğrenci Formları",
+     "https://ilahiyat.duzce.edu.tr/sayfa/1a98/ogrenci-formlari"
+    ],
+    [
+     "Diploma Takip Sistemi",
+     "https://diploma.ogrenciisleri.duzce.edu.tr"
+    ],
+    [
+     "Yönetmelikler ve Yönergeler",
+     "https://www.duzce.edu.tr/sayfa/df48/yonetmelik-ve-yonergeler"
+    ],
+    [
+     "Öğrenci Bilgi Sayfası",
+     "https://www.duzce.edu.tr/sayfa/05a6/ogrenci-bilgi-sayfasi"
+    ],
+    [
+     "Ders İçerikleri",
+     "https://ilahiyat.duzce.edu.tr/sayfa/6e27/ders-cerikleri"
+    ],
+    [
+     "Temel İslam Bilimleri Bölümü",
+     "https://ilahiyat.duzce.edu.tr/sayfa/8a00/temel-slam-bilimleri-bolumu"
+    ],
+    [
+     "Felsefe ve Din Bilimleri Bölümü",
+     "https://ilahiyat.duzce.edu.tr/sayfa/e8fb/felsefe-ve-din-bilimleri-bolumu"
+    ],
+    [
+     "İslam Tarihi ve Sanatları Bölümü",
+     "https://ilahiyat.duzce.edu.tr/sayfa/ad1c/slam-tarihi-ve-sanatlari-bolumu"
+    ],
+    [
+     "Lisans",
+     "https://ilahiyat.duzce.edu.tr/sayfa/0133/lisans"
+    ],
+    [
+     "Yüksek Lisans",
+     "https://ilahiyat.duzce.edu.tr/sayfa/76ed/yuksek-lisans"
+    ],
+    [
+     "Doktora",
+     "https://ebs.duzce.edu.tr/tr-TR/Bolum/Index/292?bot=346"
+    ],
+    [
+     "Stratejik Plan (2025-2029)",
+     "https://ilahiyat.duzce.edu.tr/sayfa/d1b3/stratejik-plan-2025-2029"
+    ],
+    [
+     "Üniversitenin Kalite Politikaları",
+     "https://www.duzce.edu.tr/sayfa/11a0/kalite-politikamiz"
+    ],
+    [
+     "Kalite İyileştirme Eylem Planı",
+     "https://ilahiyat.duzce.edu.tr/sayfa/059a/kalite-yilestirme-eylem-plani"
+    ],
+    [
+     "Kalite Yönetim Sistemi",
+     "https://kaliteyonetim.duzce.edu.tr/auth"
+    ],
+    [
+     "Kalite Hedefleri",
+     "https://ilahiyat.duzce.edu.tr/sayfa/848f/kalite-hedefleri"
+    ],
+    [
+     "Birim Kalite Komisyonu",
+     "https://ilahiyat.duzce.edu.tr/sayfa/5bad/birim-kalite-komisyonu"
+    ],
+    [
+     "Kurum İç Değerlendirme Raporu (KİDR)",
+     "https://aadek.duzce.edu.tr/sayfa/47bf/kurum-c-degerlendirme-raporlari"
+    ],
+    [
+     "Birim İç Değerlendirme Raporu (BİDR)",
+     "https://ilahiyat.duzce.edu.tr/sayfa/e1b3/birim-c-degerlendirme-raporu-bdr"
+    ],
+    [
+     "Birim Faaliyet Raporları",
+     "https://ilahiyat.duzce.edu.tr/sayfa/c3ff/birim-faaliyet-raporlari"
+    ],
+    [
+     "Anket Raporları",
+     "https://aadek.duzce.edu.tr/sayfa/40f4/anket-raporlari"
+    ],
+    [
+     "Öğrenci Memnuniyet Anketi",
+     "https://content.duzce.edu.tr/file/a939f27f-fd45-4b1f-835e-afc333f8c160"
+    ],
+    [
+     "Akademik Personel Memnuniyet Anketi",
+     "https://content.duzce.edu.tr/file/761d85e4-6efc-42e2-b4f1-19eccdc27aac"
+    ],
+    [
+     "İdari Personel Memnuniyet Anketi",
+     "https://content.duzce.edu.tr/file/89388597-be7a-4fc9-939e-f1a62408e2bd"
+    ],
+    [
+     "Dış Paydaş Memnuniyet Anketi",
+     "https://content.duzce.edu.tr/file/5ff12b34-83b2-40ce-a5e8-3ee6cdb07f31"
+    ],
+    [
+     "Tercih Nedenleri Değerlendirme Anketi",
+     "https://content.duzce.edu.tr/file/dbe24b62-b8b8-4422-ae03-90c1382a29ea"
+    ],
+    [
+     "Mezun Anketi",
+     "https://kariyer.duzce.edu.tr/sayfa/3b23/mezun-memnuniyet-anketi"
+    ],
+    [
+     "Akreditasyon",
+     "https://ilahiyat.duzce.edu.tr/sayfa/5e6f/akreditasyon"
+    ],
+    [
+     "Çevre",
+     "https://ilahiyat.duzce.edu.tr/sayfa/e98d/cevre"
+    ],
+    [
+     "Eğitim",
+     "https://ilahiyat.duzce.edu.tr/sayfa/8ebb/egitim"
+    ],
+    [
+     "Kültür - Sanat - Spor",
+     "https://ilahiyat.duzce.edu.tr/sayfa/5021/kultur---sanat---spor"
+    ],
+    [
+     "Sağlık",
+     "https://ilahiyat.duzce.edu.tr/sayfa/9a28/saglik"
+    ],
+    [
+     "Sosyal Toplumsal Hizmetler",
+     "https://ilahiyat.duzce.edu.tr/sayfa/6618/sosyal-toplumsal-hizmetler"
+    ],
+    [
+     "Tarih ve Kültürel Miras",
+     "https://ilahiyat.duzce.edu.tr/sayfa/798e/tarih-ve-kulturel-miras"
+    ],
+    [
+     "Hassas Görevler",
+     "https://ilahiyat.duzce.edu.tr/sayfa/7f86/hassas-gorevler"
+    ],
+    [
+     "Hizmet Standartları ve Envanteri",
+     "https://ilahiyat.duzce.edu.tr/sayfa/003b/hizmet-standartlari-ve-envanteri"
+    ],
+    [
+     "Duyurular",
+     "https://ilahiyat.duzce.edu.tr/duyurular"
+    ],
+    [
+     "",
+     "https://haber.duzce.edu.tr/duyuru/2cca/ogretim-uyelerimizin-editorlugunu-ustlendigi-duzceli-alimler-kitabi-yayimlandi"
+    ],
+    [
+     "Fakültemizde “Mûsikî Meşkleri” Programı Gerçekleştirildi",
+     "https://ilahiyat.duzce.edu.tr/duyuru/9366/fakultemizde-musiki-meskleri-programi-gerceklestirildi"
+    ],
+    [
+     "2026 Yılı Akademik Yükseltme ve Ödül Töreni'nde Öğretim…",
+     "https://ilahiyat.duzce.edu.tr/duyuru/2224/2026-yili-akademik-yukseltme-ve-odul-toreninde-ogretim-uyelerimiz-cubbelerini-giydi"
+    ],
+    [
+     "Fakültemizde “Dinî Materyaller Sergisi” Gerçekleştirildi",
+     "https://ilahiyat.duzce.edu.tr/duyuru/a86c/fakultemizde-dini-materyaller-sergisi-gerceklestirildi"
+    ],
+    [
+     "Fakültemiz Dinî Musikî Topluluğu Tarafından \"Musikî…",
+     "https://ilahiyat.duzce.edu.tr/duyuru/d015/fakultemiz-dini-musiki-toplulugu-tarafindan-musiki-mesleri-programi-duzenlenecek"
+    ],
+    [
+     "Fakültemizde Dünya Arapça Günü Programı Düzenlendi",
+     "https://ilahiyat.duzce.edu.tr/duyuru/e2b8/fakultemizde-dunya-arapca-gunu-programi-duzenlendi"
+    ],
+    [
+     "Genç Ofis’te Mevlana Haftası Etkinliği",
+     "https://ilahiyat.duzce.edu.tr/duyuru/ae8a/genc-ofiste-mevlana-haftasi-etkinligi"
+    ],
+    [
+     "AKADEMİK TAKVİM",
+     "https://duzce.edu.tr/sayfa/2bd9/akademik-takvim"
+    ],
+    [
+     "OBS",
+     "https://obs.duzce.edu.tr/"
+    ],
+    [
+     "E-POSTA",
+     "https://duzce.edu.tr/eposta"
+    ],
+    [
+     "EBYS",
+     "https://ebys.duzce.edu.tr/"
+    ],
+    [
+     "UZEM",
+     "https://uzem.duzce.edu.tr/"
+    ],
+    [
+     "EĞİTİM BİLGİ SİSTEMİ",
+     "https://ebs.duzce.edu.tr/"
+    ],
+    [
+     "AKADEMİK BİLGİ BANK.",
+     "https://akademik.duzce.edu.tr/"
+    ],
+    [
+     "ULUSLARARASI OFİS",
+     "https://uluslararasiofis.duzce.edu.tr/"
+    ],
+    [
+     "BAĞLANTILAR",
+     "https://ilahiyat.duzce.edu.tr/sayfa/e24a/baglantilar"
+    ],
+    [
+     "SINAV TAKVİMİ",
+     "https://ilahiyat.duzce.edu.tr/sayfa/AC5F/sinav-programi"
+    ],
+    [
+     "ÖĞRENCİ TOPLULUKLARI",
+     "https://sks.duzce.edu.tr"
+    ],
+    [
+     "HABER PORTALI",
+     "https://haber.duzce.edu.tr/"
+    ],
+    [
+     "ARAŞTIRMA PROJELERİ",
+     "https://bap.duzce.edu.tr"
+    ],
+    [
+     "KURUMSAL KİMLİK DOSYASI",
+     "https://duzce.edu.tr/sayfa/84cf/kurumsal-kimlik-kilavuzu"
+    ],
+    [
+     "ÖNERİ-İSTEK ŞİKAYET",
+     "https://rimer.duzce.edu.tr/basvuru"
+    ],
+    [
+     "MEZUN BİLGİ SİSTEMİ",
+     "https://mbs.duzce.edu.tr"
+    ],
+    [
+     "ÜNİVERSİTE YAYINLARI",
+     "https://bidek.duzce.edu.tr/sayfa/6b39/dergiler"
+    ],
+    [
+     "KÜTÜPHANE",
+     "https://kutuphane.duzce.edu.tr"
+    ],
+    [
+     "YEMEK MENÜSÜ",
+     "https://www.duzce.edu.tr/sayfa/1B29/yemek-menusu"
+    ],
+    [
+     "ANKETLER",
+     "https://aadek.duzce.edu.tr/sayfa/d195/anket-formlari"
+    ],
+    [
+     "REHBER",
+     "https://rehber.duzce.edu.tr"
+    ],
+    [
+     "YÖKSİS",
+     "https://yoksis.yok.gov.tr"
+    ],
+    [
+     "",
+     "https://ilahiyat.duzce.edu.tr/duyuru/156e/ogrencilerle-ftar-bulusmasi-gerceklesti"
+    ],
+    [
+     "",
+     "https://ilahiyat.duzce.edu.tr/duyuru/aefc/lahiyat-fakultesinde-mezuniyet-coslusu"
+    ],
+    [
+     "",
+     "https://ilahiyat.duzce.edu.tr/duyuru/72b7/fakultemizden-mezuniyet-piknigi"
+    ],
+    [
+     "",
+     "https://www.instagram.com/duzceilahiyatfakultesi/"
+    ],
+    [
+     "",
+     "https://x.com/duzceilahiyatf"
+    ]
+   ],
+   "sayfalar": [
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/c2a1/genel-bilgilerhakkimizda",
+     "baslik": "Genel Bilgiler/Hakkımızda",
+     "guncelleme": "2026-12-11",
+     "metin": "Düzce Üniversitesi bünyesinde “İlahiyat Fakültesi” açılması Üniversitemiz Senatosunun 12.12.2012 tarih ve 17 nolu toplantısında 2012/148 sayılı Kararı ile uygun görülmüş olup, söz konusu karar Üniversitemiz tarafından 17.12.2012 tarih ve 00.00/101.102-4041-9984 sayılı yazı ile Yükseköğretim Kurulu Başkanlığına gönderilmiştir. Fakültemizin açılması ile ilgili dosya Yükseköğretim Kurulu Başkanlığı tarafından kabul edilmiş ve Yükseköğretim Kurumlarına bağlı olarak kurulması; Milli Eğitim Bakanlığı’na sunulmuş ve Yükseköğretim Kurumlarına bağlı olarak kurulması; Milli Eğitim Bakanlığı’nın teklif yazıları üzerine, 28.03.1983 tarih ve 2809 sayılı Kanunun ek 30.uncu maddesine göre, Bakanlar Kurulu’nca 29.04.2013 tarih ve 2013/4716 Karar Sayılı Kararıyla Düzce Üniversitesi İlahiyat Fakültesi’nin açılması kararlaştırılmış, bu Karar 31 Mayıs 2013 Cuma günü 28663 saylı Resmi Gazetede yayımlanarak yürürlüğe girmiştir.\n\nDüzce Üniversitesi’ne bağlı açılan İlahiyat Fakültesi bünyesinde bölüm açılması, Bakanlar Kurulu’nca 29.04.2013 tarih ve 2013/4716 Karar Sayılı Kararıyla Düzce Üniversitesi’ne bağlı İlahiyat Fakültesi açılması kararı gereğince, 31 Mayıs 2013 Cuma günü 28663 saylı Resmi Gazetede yayımlanarak yürürlüğe girmesi sonucu Üniversitemiz Senatosu tarafından 2547 Sayılı Yükseköğretim Kurulu Akademik Teşkilat Yönetmeliği’nin 13 maddesi gereğince Düzce Üniversitesi’ne bağlı İlahiyat Fakültesi bünyesinde açılması planlanan “Temel İslam Bilimleri Bölümü”, “Felsefe ve Din Bilimleri Bölümü” ve İslam Tarihi ve Sanatları Bölümü” bölümlerinin açılması 06.06.2013 tarih ve 09 nolu toplantısında 2013/74 sayılı Kararında uygun görülerek Karar verilmiştir. Bu Karar Düzce Üniversitesi Rektörlüğü tarafından 21.06.2013 tarih ve 104.01-1515-6047 sayılı yazısıyla Yükseköğretim Kurulu Başkanlığına gönderilmiş ve Yükseköğretim Kurulu Başkanlığı Düzce Üniversitesi Rektörlüğü’nün İlahiyat Fakültesi bünyesinde Bölümler açılması konusundaki teklifini 10.07.2013 tarihli toplantısında incelemiş ve 2547 sayılı kanun’un 2880 Sayılı Kanun’la değişik 7/d-2 maddesi uyarınca Fakültemiz bünyesinde “Temel İslam Bilimleri Bölümü”, “Felsefe ve Din Bilimleri Bölümü” ve İslam Tarihi ve Sanatları Bölümü” bölümlerinin açılması uygun görmüştür. Bölümler açılmasıyla ilgili bu Karar Yükseköğretim Kurulu Başkanlığı tarafından 16.07.2013 tarih ve 101.03.01-5126 sayılı yazısıyla Üniversitemiz Rektörlüğüne bildirilmiş ve aynı zamanda yürürlüğe girmiştir. Fakültemiz 2015-2016 Eğitim Öğretim döneminde ilk öğrencileriyle eğitime başlamıştır.\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Genel Bilgiler/Hakkımızda"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/4dd5/dari-sema",
+     "baslik": "İdari Şema",
+     "guncelleme": "2026-12-11",
+     "metin": "Görseli büyük boyutta açmak için üzerine tıklayınız.\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "",
+       "https://content.duzce.edu.tr/file/48cbfc87-945d-4ace-ae70-11c8cbdbd1fe"
+      ]
+     ],
+     "menu_adi": "İdari Şema"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/5a5a/bolumler-semasi",
+     "baslik": "Bölümler Şeması",
+     "guncelleme": "2026-12-11",
+     "metin": "Temel İslam Bilimleri Bölümü\n\nFelsefe ve Din Bilimleri Bölümü\n\nİslam Tarihi ve Sanatları Bölümü\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "",
+       "https://content.duzce.edu.tr/file/e7d858b3-feb0-433d-b5c9-77af60ce71c3"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/45d6c0d9-5f04-459e-b1f3-fef970dbdfdf"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/62b16614-8aa9-4a47-b50c-71f47f031083"
+      ]
+     ],
+     "menu_adi": "Bölümler Şeması"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/ebcb/ulasim",
+     "baslik": "Ulaşım",
+     "guncelleme": "2021-10-06",
+     "metin": "İstanbul istikametinden gelenler: TEM Düzce (Batı) gişelerinden çıkınız. Bağlantı yolundan D 100 karayoluna katılarak doğu istikametine devam ediniz. Yaklaşık 9 km sonra Düzce merkezdeki Çoban Kavşağına geleceksiniz. Kavşaktan Akçakoca-Ereğli yönüne dönünüz. D 655 karayolunu yaklaşık 8 km takip ediniz.\n\nAnkara İstikametinden gelenler: TEM Düzce (Doğu) gişelerinden çıkınız. Bağlantı yolundan D 100 karayola katılarak batı istikametine devam ediniz. Yaklaşık 10 km sonra Düzce merkezdeki Çoban Kavşağına geleceksiniz. Kavşaktan Akçakoca-Ereğli yönüne dönünüz. D655 karayolunu yaklaşık 8 km takip ediniz.\n\nToplu Taşımayla Ulaşım\n\nDüzce konum olarak Ankara-İstanbul'un tam ortasında bulunduğundan ulaşımı kolay bir il olma avantajına sahiptir. Ankara, İstanbul ve İzmir başta olmak üzere, diğer illerden de çeşitli firmalara ait her gün düzenli otobüs seferleri bulunmaktadır. Ayrıca Ereğli-Zonguldak- istikametine giden tüm otobüsler kampüs yolu üzerinden geçmektedir. Herhangi bir firmayla Düzce otogarında indiğinizde, geldiğiniz firmaya ait servisler veya belediye otobüsleriyle kampüse ulaşabilirsiniz.\n\nSon güncelleme: 06 Ekim 2021",
+     "ekler": [],
+     "menu_adi": "Ulaşım"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/6caa/letisim",
+     "baslik": "İletişim",
+     "guncelleme": "2021-10-06",
+     "metin": "Adres: Konuralp Yerleşkesi, Beçi Yörükler Kampüsü, Merkez/DÜZCE, 81620.\n\nE-posta: ilahiyat@duzce.edu.tr\n\nİstanbul istikametinden gelenler: TEM Düzce (Batı) gişelerinden çıkınız. Bağlantı yolundan D 100 karayoluna katılarak doğu istikametine devam ediniz. Yaklaşık 9 km sonra Düzce merkezdeki Çoban Kavşağına geleceksiniz. Kavşaktan Akçakoca-Ereğli yönüne dönünüz. D 655 karayolunu yaklaşık 8 km takip ediniz.\n\nAnkara İstikametinden gelenler: TEM Düzce (Doğu) gişelerinden çıkınız. Bağlantı yolundan D 100 karayola katılarak batı istikametine devam ediniz. Yaklaşık 10 km sonra Düzce merkezdeki Çoban Kavşağına geleceksiniz. Kavşaktan Akçakoca-Ereğli yönüne dönünüz. D655 karayolunu yaklaşık 8 km takip ediniz.\n\nToplu Taşımayla Ulaşım\n\nDüzce konum olarak Ankara-İstanbul'un tam ortasında bulunduğundan ulaşımı kolay bir il olma avantajına sahiptir. Ankara, İstanbul ve İzmir başta olmak üzere, diğer illerden de çeşitli firmalara ait her gün düzenli otobüs seferleri bulunmaktadır. Ayrıca Ereğli-Zonguldak- istikametine giden tüm otobüsler kampüs yolu üzerinden geçmektedir. Herhangi bir firmayla Düzce otogarında indiğinizde, geldiğiniz firmaya ait servisler veya belediye otobüsleriyle kampüse ulaşabilirsiniz.\n\nSon güncelleme: 06 Ekim 2021",
+     "ekler": [],
+     "menu_adi": "İletişim"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/eca5/s-akis-semalari",
+     "baslik": "İş Akış Şemaları",
+     "guncelleme": "2026-12-12",
+     "metin": "Muhasebe işlemleri için tıklayınız.\n\nÖğrenci işlemleri için tıklayınız.\n\nPersonel işlemleri için tıklayınız.\n\nTaşınır işlemleri için tıklayınız.\n\nSon güncelleme: 12 Aralık 2026",
+     "ekler": [
+      [
+       "tıklayınız.",
+       "https://content.duzce.edu.tr/file/0f24d06a-df6a-4df2-9940-977463242327"
+      ],
+      [
+       "tıklayınız.",
+       "https://content.duzce.edu.tr/file/61753ff9-02a6-4b7c-a075-39a870da37d9"
+      ],
+      [
+       "tıklayınız.",
+       "https://content.duzce.edu.tr/file/55496cd1-730d-4a46-9df9-8d6811213efc"
+      ],
+      [
+       "tıklayınız.",
+       "https://content.duzce.edu.tr/file/bff26ef7-4c11-4074-ad35-d58615a97dcf"
+      ]
+     ],
+     "menu_adi": "İş Akış Şemaları"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/50e8/formlar",
+     "baslik": "Formlar",
+     "guncelleme": "2026-12-11",
+     "metin": "Akademik ve İdari Personel Formları (Personel Daire Başkanlığı)\n\nAkademik Birim Formları\n\nAkademik Birim Formları (Öğrenci İşleri Daire Başkanlığı)\n\nÖğretim Programı Değişikliği Formları\n\nAnket Formları (AADEK)\n\nÖğrenci form ve dilekçeleri için Öğrenci menüsündeki Öğrenci Formları sayfasına bakınız.\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Akademik ve İdari Personel Formları (Personel Daire Başkanlığı)",
+       "https://personel.duzce.edu.tr/sayfa/2df5/belgeler-formlar"
+      ],
+      [
+       "Akademik Birim Formları (Öğrenci İşleri Daire Başkanlığı)",
+       "https://ogrenciisleri.duzce.edu.tr/sayfa/6abc/akademik-birim-formlari"
+      ],
+      [
+       "Öğretim Programı Değişikliği Formları",
+       "https://ogrenciisleri.duzce.edu.tr/sayfa/a13c/ogretim-programi-degisikligi-formlari"
+      ],
+      [
+       "Anket Formları (AADEK)",
+       "https://aadek.duzce.edu.tr/sayfa/d195/anket-formlari"
+      ],
+      [
+       "Öğrenci Formları",
+       "https://ilahiyat.duzce.edu.tr/sayfa/1a98/ogrenci-formlari"
+      ]
+     ],
+     "menu_adi": "Formlar"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/0911/kurum-disi-mevzuat",
+     "baslik": "Kurum Dışı Mevzuat",
+     "guncelleme": "2026-12-11",
+     "metin": "Son güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "KANUN",
+       "https://ilahiyat.duzce.edu.tr/sayfa/0911/kurum-disi-mevzuat"
+      ],
+      [
+       "Kamu Görevlileri Sendikaları Kanunu (4688)",
+       "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4688.pdf"
+      ],
+      [
+       "Kamu İhale Kanunu (4734)",
+       "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4734.pdf"
+      ],
+      [
+       "Kamu İhale Sözleşmeleri Kanunu (4735)",
+       "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4735.pdf"
+      ],
+      [
+       "İş Kanunu (4857)",
+       "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4857.pdf"
+      ],
+      [
+       "Kamu Mali Yönetimi ve Kontrol Kanunu (5018)",
+       "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5018.pdf"
+      ]
+     ],
+     "menu_adi": "Kurum Dışı Mevzuat"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/0276/akademik-danismanlik",
+     "baslik": "Akademik Danışmanlık",
+     "guncelleme": "2026-12-11",
+     "metin": "Fakültemizde her öğrenciye kayıt yaptırdığı dönemden itibaren bir akademik danışman atanır. Danışmanlar ders seçimi ve kayıt yenileme işlemlerini onaylar, öğrencinin akademik gelişimini izler ve eğitim-öğretimle ilgili sorunlarında yol gösterir. Öğrenciler danışmanlarını Öğrenci Bilgi Sisteminden (OBS) öğrenebilir.\n\nAkademik danışmanlık hizmetleri Fakültemiz Rehberlik ve Danışmanlık Komisyonu tarafından izlenir (Başkan: Prof. Dr. Suat ERDOĞAN). Öğrencilerin akademik gelişimini desteklemek amacıyla Akademik Destek Programı da yürütülmektedir.\n\nDüzce Üniversitesi Ön Lisans ve Lisans Akademik Danışmanlık Yönergesi\n\nÖğrenci Bilgi Sistemi (OBS)\n\nİlahiyat Fakültesi Akademik Destek Programları Başlıyor (10 Ekim 2026) – Haber\n\nAkademik Destek Grupları Kahvaltı Programında Bir Araya Geldi (24 Ekim 2026) – Haber\n\nAkademik Destek Programı (14 Mart 2026) – Haber\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Düzce Üniversitesi Ön Lisans ve Lisans Akademik Danışmanlık Yönergesi",
+       "https://content.duzce.edu.tr/file/485905f5-07ce-4ec9-865e-ea6b5fdee811"
+      ],
+      [
+       "Öğrenci Bilgi Sistemi (OBS)",
+       "https://obs.duzce.edu.tr"
+      ],
+      [
+       "Haber",
+       "https://ilahiyat.duzce.edu.tr/duyuru/ef6c/lahiyat-fakultesi-akademik-destek-programlari-basliyor"
+      ],
+      [
+       "Haber",
+       "https://ilahiyat.duzce.edu.tr/duyuru/8f84/akademik-destek-gruplari-kahvalti-programinda-bir-araya-geldi"
+      ],
+      [
+       "Haber",
+       "https://ilahiyat.duzce.edu.tr/duyuru/a1f8/akademik-destek-programi"
+      ]
+     ],
+     "menu_adi": "Akademik Danışmanlık"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/66e6/ders-programlari",
+     "baslik": "Ders Programları",
+     "guncelleme": "2026-12-11",
+     "metin": "2026-2027 Eğitim-Öğretim Yılı\n\n2026-2027 Öğretim yılı Güz Dönemi Ders Programları (25 Eylül 2026) – Haber\n\nÖnceki dönemlerin ders programları Duyurular bölümünde yer almaktadır.\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Haber",
+       "https://ilahiyat.duzce.edu.tr/duyuru/de03/2026-2027-ogretim-yili-guz-donemi-ders-programlari"
+      ]
+     ],
+     "menu_adi": "Ders Programları"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/ac5f/sinav-programi",
+     "baslik": "Sınav Programı",
+     "guncelleme": "2026-12-11",
+     "metin": "2026-2027 Güz Dönemi\n\n-Güncellendi- 2026-2027 Akademik Yılı Güz Dönemi Vize Sınav Takvimi (23 Ekim 2026) – Haber\n\n2026-2027 Akademik Yılı Güz Dönemi Hazırlık Sınıfları Vize Sınav Takvimi (26 Ekim 2026) – Haber\n\nAZAMİ SÜRE SONU 1.EK SINAV TAKVİMİ (30 Ekim 2026) – Haber\n\nFinal ve bütünleme sınav takvimleri ilan edildiğinde bu sayfaya eklenecektir. Sınav tarihleri için Akademik Takvim sayfasına da bakınız.\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Haber",
+       "https://ilahiyat.duzce.edu.tr/duyuru/c9f8/-guncellendi--2026-2027akademik-yili-guz-donemi-vize-sinav-takvimi"
+      ],
+      [
+       "Haber",
+       "https://ilahiyat.duzce.edu.tr/duyuru/c9fb/2026-2027akademik-yili-guz-donemi-hazirlik-siniflari-vize-sinav-takvimi"
+      ],
+      [
+       "Haber",
+       "https://ilahiyat.duzce.edu.tr/duyuru/267c/azam-sure-sonu-1ek-snav-takvm"
+      ],
+      [
+       "Akademik Takvim",
+       "https://www.duzce.edu.tr/sayfa/2bd9/akademik-takvim"
+      ]
+     ],
+     "menu_adi": "Sınav Programı"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/4230/cift-anadal-yandal-programlari",
+     "baslik": "Çift Anadal / Yandal Programları",
+     "guncelleme": "2026-12-11",
+     "metin": "Başarılı öğrenciler, Düzce Üniversitesinin ilgili yönergeleri çerçevesinde başka bir lisans programında çift anadal ya da yandal yapabilir. Başvuru takvimi ve kontenjanlar Öğrenci İşleri Daire Başkanlığınca ilan edilir.\n\nYandal ve Çift Anadal Programları (Öğrenci İşleri Daire Başkanlığı)\n\nDüzce Üniversitesi Çift Anadal Programı Yönergesi\n\nDüzce Üniversitesi Yandal Program Yönergesi\n\nÇift anadal veya yandal ile gelen öğrencilerin intibak ve muafiyet işlemleri Fakültemiz Yatay Geçiş Kabul Komisyonu tarafından yürütülür.\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Yandal ve Çift Anadal Programları (Öğrenci İşleri Daire Başkanlığı)",
+       "https://ogrenciisleri.duzce.edu.tr/sayfa/23fd/yandal-ve-cift-anadal-programlari"
+      ],
+      [
+       "Düzce Üniversitesi Çift Anadal Programı Yönergesi",
+       "https://content.duzce.edu.tr/file/0cbab535-65f1-4dcb-8f93-84e9d7e57634"
+      ],
+      [
+       "Düzce Üniversitesi Yandal Program Yönergesi",
+       "https://content.duzce.edu.tr/file/cd218698-9e13-4d5b-911a-deeb096326de"
+      ]
+     ],
+     "menu_adi": "Çift Anadal / Yandal Programları"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/e061/ogrenci-degisim-programlari",
+     "baslik": "Öğrenci Değişim Programları",
+     "guncelleme": "2026-12-11",
+     "metin": "Fakültemiz öğrencileri Erasmus+, Farabi ve Mevlana değişim programlarından Düzce Üniversitesi Uluslararası Ofis ve Öğrenci İşleri Daire Başkanlığının ilanları doğrultusunda yararlanabilir.\n\nFakülte Erasmus Koordinatörlüğü\n\nGörevi Unvanı Adı Soyadı\n\nKoordinatör Doç. Dr. Emine GÜMÜŞ BÖKE\n\nKoordinatör Yardımcısı Doç. Dr. Selami YALÇIN\n\nÜye Arş. Gör. Handan Zülal ERSOY\n\nDüzce Üniversitesi Uluslararası Ofis\n\nÖğrenci Değişim Programları (Öğrenci İşleri Daire Başkanlığı)\n\nErasmus Programları Bilgilendirme Seminerine Katıldık (1 Mayıs 2025) – Haber\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Düzce Üniversitesi Uluslararası Ofis",
+       "https://uluslararasiofis.duzce.edu.tr"
+      ],
+      [
+       "Öğrenci Değişim Programları (Öğrenci İşleri Daire Başkanlığı)",
+       "https://ogrenciisleri.duzce.edu.tr/sayfa/ab5d/ogrenci-degisim-programlari"
+      ],
+      [
+       "Haber",
+       "https://ilahiyat.duzce.edu.tr/duyuru/287d/erasmus-programlari-bilgilendirme-seminerine-katildik"
+      ]
+     ],
+     "tablolar": [
+      [
+       [
+        "Görevi",
+        "Unvanı Adı Soyadı"
+       ],
+       [
+        "Koordinatör",
+        "Doç. Dr. Emine GÜMÜŞ BÖKE"
+       ],
+       [
+        "Koordinatör Yardımcısı",
+        "Doç. Dr. Selami YALÇIN"
+       ],
+       [
+        "Üye",
+        "Arş. Gör. Handan Zülal ERSOY"
+       ]
+      ]
+     ],
+     "menu_adi": "Öğrenci Değişim Programları"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/7ab7/ozel-gereksinimi-olan-ogrenci-danismanligi",
+     "baslik": "Özel Gereksinimi Olan Öğrenci Danışmanlığı",
+     "guncelleme": "2026-12-11",
+     "metin": "Özel gereksinimi olan öğrencilerimizin eğitim-öğretim süreçlerinin kolaylaştırılması Fakültemiz Özel Gereksinimli Öğrenci Komisyonu tarafından yürütülür. Öğrencilerimiz talep ve sorunlarını komisyon başkanına iletebilir.\n\nGörevi Unvanı Adı Soyadı\n\nBaşkan Dr. Öğr. Üyesi Kenan KARAGÖZ (kenankaragoz@duzce.edu.tr)\n\nBaşkan Yardımcısı Öğr. Gör. Dr. Fatih ATEŞ\n\nÜye Öğr. Gör. Yıldız HIZAL\n\nÜye Arş. Gör. Mehmet AKBAŞ\n\nDüzce Üniversitesi Engelsiz Üniversite Koordinatörlüğü\n\nDüzce Üniversitesi Özel Gereksinimli Öğrenciler İçin Eğitimde Fırsat Eşitliği Yönergesi\n\nHizmet Başvuru Formu\n\nÖğretim Uyarlama Formu\n\nSınav Uyarlama Formu\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Düzce Üniversitesi Engelsiz Üniversite Koordinatörlüğü",
+       "https://engelsiz.duzce.edu.tr"
+      ],
+      [
+       "Düzce Üniversitesi Özel Gereksinimli Öğrenciler İçin Eğitimde Fırsat Eşitliği Yönergesi",
+       "https://panel.duzce.edu.tr//Dosya/GetFile/024ef66a-d5d2-472f-86df-443989aaf1d1"
+      ],
+      [
+       "Hizmet Başvuru Formu",
+       "https://content.duzce.edu.tr/file/fa6d8273-3576-4994-a9ce-58d9b332ee1a"
+      ],
+      [
+       "Öğretim Uyarlama Formu",
+       "https://content.duzce.edu.tr/file/0a0c6c1e-da2c-41d7-8621-826735ac75e9"
+      ],
+      [
+       "Sınav Uyarlama Formu",
+       "https://content.duzce.edu.tr/file/15ee831b-9ef8-49a1-8af9-37c5041b2f60"
+      ]
+     ],
+     "tablolar": [
+      [
+       [
+        "Görevi",
+        "Unvanı Adı Soyadı"
+       ],
+       [
+        "Başkan",
+        "Dr. Öğr. Üyesi Kenan KARAGÖZ (kenankaragoz@duzce.edu.tr)"
+       ],
+       [
+        "Başkan Yardımcısı",
+        "Öğr. Gör. Dr. Fatih ATEŞ"
+       ],
+       [
+        "Üye",
+        "Öğr. Gör. Yıldız HIZAL"
+       ],
+       [
+        "Üye",
+        "Arş. Gör. Mehmet AKBAŞ"
+       ]
+      ]
+     ],
+     "menu_adi": "Özel Gereksinimi Olan Öğrenci Danışmanlığı"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/6554/staj-ogretmenlik-uygulamasi",
+     "baslik": "Staj / Öğretmenlik Uygulaması",
+     "guncelleme": "2026-12-11",
+     "metin": "İlahiyat lisans programında zorunlu staj bulunmamaktadır. Pedagojik formasyon kapsamındaki Öğretmenlik Uygulaması dersi, Millî Eğitim Bakanlığına bağlı uygulama okullarında Düzce İl Millî Eğitim Müdürlüğü ile iş birliği içinde yürütülür.\n\nÖğretmenlik Uygulaması Dersi Koordinatörlüğü\n\nGörevi Unvanı Adı Soyadı\n\nBaşkan Prof. Dr. Hamza AKTAŞ\n\nBaşkan Yardımcısı Doç. Dr. Emine GÜMÜŞ BÖKE\n\nÜye Arş. Gör. Burak PEKCAN\n\nÜye Arş. Gör. Ebru BARIŞ DENİZ\n\nGörevi Unvanı Adı Soyadı\n\nBaşkan Prof. Dr. Hamza AKTAŞ\n\nBaşkan Yardımcısı Dr. Öğr. Üyesi Hüseyin GÜLEÇ\n\nÜye Öğr. Gör. Bilal ABIR\n\nÜye Bilg. İşletm. Muhammed Necibullah YILDIZ\n\nİsteğe bağlı staj olanakları için Ulusal Staj Programı sayfasına bakınız.\n\n2026-2027 Güz Dönemi Öğretmenlik Uygulaması I – Uygulama Okulları ve Öğrenci Listesi\n\nDüzce İl Millî Eğitim Müdürlüğünün 27.10.2026 tarihli Makam Oluru ile uygun görülen güncel listedir. Kişisel verilerin korunması amacıyla öğrenci ve uygulama öğretmeni bilgileri kısaltılmıştır. Görsellere tıklayarak büyük boyutta açabilirsiniz.\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Ulusal Staj Programı",
+       "https://ulusalstajprogrami.iskur.gov.tr"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/4a727d42-2ba4-459c-93b1-02534fdfe677"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/11f87281-5524-4d97-84da-6ddc2a569f30"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/e19a2f1a-6855-4ba8-acc6-2ce8f2bd9a94"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/cc52b259-56ba-423e-bf32-0cb45947bc30"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/b1cc53a0-6fcb-46ae-b895-50c03f305f3f"
+      ],
+      [
+       "",
+       "https://content.duzce.edu.tr/file/0dbdc08c-488e-4424-b62a-a7aabeecef3e"
+      ]
+     ],
+     "tablolar": [
+      [
+       [
+        "Görevi",
+        "Unvanı Adı Soyadı"
+       ],
+       [
+        "Başkan",
+        "Prof. Dr. Hamza AKTAŞ"
+       ],
+       [
+        "Başkan Yardımcısı",
+        "Doç. Dr. Emine GÜMÜŞ BÖKE"
+       ],
+       [
+        "Üye",
+        "Arş. Gör. Burak PEKCAN"
+       ],
+       [
+        "Üye",
+        "Arş. Gör. Ebru BARIŞ DENİZ"
+       ]
+      ],
+      [
+       [
+        "Görevi",
+        "Unvanı Adı Soyadı"
+       ],
+       [
+        "Başkan",
+        "Prof. Dr. Hamza AKTAŞ"
+       ],
+       [
+        "Başkan Yardımcısı",
+        "Dr. Öğr. Üyesi Hüseyin GÜLEÇ"
+       ],
+       [
+        "Üye",
+        "Öğr. Gör. Bilal ABIR"
+       ],
+       [
+        "Üye",
+        "Bilg. İşletm. Muhammed Necibullah YILDIZ"
+       ]
+      ]
+     ],
+     "menu_adi": "Staj / Öğretmenlik Uygulaması"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/1a98/ogrenci-formlari",
+     "baslik": "Öğrenci Formları",
+     "guncelleme": "2026-12-11",
+     "metin": "Öğrenci Kimlik Kartı Talep Formu\n\nDers Muafiyet Talebi Dilekçesi\n\nDers Kaydı Düzeltme Dilekçesi\n\nMaddi Hata Dilekçesi\n\nMazeret Sınavı Talebi Dilekçesi\n\nTek Ders Sınav Talebi Dilekçesi\n\nÇift Ders Sınav Talebi Dilekçesi\n\nKayıt Dondurma Talebi Dilekçesi\n\nKayıt Silme Talebi Dilekçesi\n\nDers Kaydı Düzeltme Dilekçesi\n\nGeçici Mezuniyet Belgesi\n\nYemek Bursu Başvuru Formu\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Öğrenci Kimlik Kartı Talep Formu",
+       "https://content.duzce.edu.tr/file/af123b59-5bdf-4dd2-939a-aaabc919e348"
+      ],
+      [
+       "Ders Muafiyet Talebi Dilekçesi",
+       "https://content.duzce.edu.tr/file/50a40201-bd3d-4b4d-8983-c27bdf8608b6"
+      ],
+      [
+       "Ders Kaydı Düzeltme Dilekçesi",
+       "https://content.duzce.edu.tr/file/ace33b43-6994-42df-99a3-30aa78d5b915"
+      ],
+      [
+       "Evrak Talep Formu",
+       "https://content.duzce.edu.tr/file/d926a16f-5c0b-4f1c-b628-bc036817a199"
+      ],
+      [
+       "Maddi Hata Dilekçesi",
+       "https://content.duzce.edu.tr/file/0bf65144-f42a-48ce-8542-19b6167521b5"
+      ],
+      [
+       "Ders Telafi Formu",
+       "https://content.duzce.edu.tr/file/28539f7e-0b0e-433c-9f79-91231d0eace2"
+      ],
+      [
+       "Tek Ders Sınav Talebi Dilekçesi",
+       "https://content.duzce.edu.tr/file/c90efbb3-dbd7-4332-b5a3-48e9564737c5"
+      ],
+      [
+       "Çift Ders Sınav Talebi Dilekçesi",
+       "https://content.duzce.edu.tr/file/4a97e0a1-5efe-4494-b781-f7efb867f742"
+      ],
+      [
+       "Kayıt Dondurma Talebi Dilekçesi",
+       "https://content.duzce.edu.tr/file/ec6ddef1-1439-4216-9abc-2a2617918540"
+      ],
+      [
+       "Kayıt Silme Talebi Dilekçesi",
+       "https://content.duzce.edu.tr/file/e1e979c3-d860-433c-8a80-84b8d167f2d9"
+      ],
+      [
+       "Ders Kaydı Düzeltme Dilekçesi",
+       "https://content.duzce.edu.tr/file/c187399c-325c-4800-a89c-2e48cec2e324"
+      ],
+      [
+       "Geçici Mezuniyet Belgesi",
+       "https://content.duzce.edu.tr/file/f1a1b2fa-38a1-4463-ac2d-758d62cae8c9"
+      ],
+      [
+       "Yemek Bursu Başvuru Formu",
+       "https://content.duzce.edu.tr/file/f1f31a0b-cbca-4352-ac2e-c5fa4b094854"
+      ]
+     ],
+     "menu_adi": "Öğrenci Formları"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/6e27/ders-cerikleri",
+     "baslik": "Ders İçerikleri",
+     "guncelleme": "2026-12-11",
+     "metin": "Hazırlık Programı Ders İçerikleri\n\nOryantasyon Sunum Dosyası\n\nTemel Beceri Kitapçığı\n\nLisans Programı Ders İçerikleri Normal Öğretim\n\nLisans Programı Ders İçerikleri İkinci Öğretim\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Hazırlık Programı Ders İçerikleri",
+       "https://ebs.duzce.edu.tr/Bolum/OgretimProgrami/235?bot=280"
+      ],
+      [
+       "Oryantasyon Sunum Dosyası",
+       "https://content.duzce.edu.tr/file/092337d1-466c-421c-9fbf-3ca5309a6915"
+      ],
+      [
+       "Temel Beceri Kitapçığı",
+       "https://content.duzce.edu.tr/file/04157ede-b8ed-4ec2-9ca0-ba37d89835b5"
+      ],
+      [
+       "Lisans Programı Ders İçerikleri İkinci Öğretim",
+       "https://ebs.duzce.edu.tr/Bolum/OgretimProgrami/235?bot=364"
+      ],
+      [
+       "Müfredat",
+       "https://content.duzce.edu.tr/file/5de3e85b-de45-4670-8f36-985d5f9fb6cb"
+      ]
+     ],
+     "menu_adi": "Ders İçerikleri"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/8a00/temel-slam-bilimleri-bolumu",
+     "baslik": "Temel İslam Bilimleri Bölümü",
+     "guncelleme": "2026-12-11",
+     "metin": "Bölüm Başkanı: Prof. Dr. Ömer MENEKŞE\n\nArap Dili ve Belagati\n\nİslam Mezhepleri Tarihi\n\nKur'an Okuma ve Kıraat\n\nBölüm öğretim elemanları için Akademik Personel sayfasına bakınız.\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Akademik Personel",
+       "https://ilahiyat.duzce.edu.tr/personel/akademik"
+      ]
+     ],
+     "menu_adi": "Temel İslam Bilimleri Bölümü"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/e8fb/felsefe-ve-din-bilimleri-bolumu",
+     "baslik": "Felsefe ve Din Bilimleri Bölümü",
+     "guncelleme": "2026-12-11",
+     "metin": "Bölüm Başkanı: Prof. Dr. Hamza AKTAŞ\n\nBölüm öğretim elemanları için Akademik Personel sayfasına bakınız.\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Akademik Personel",
+       "https://ilahiyat.duzce.edu.tr/personel/akademik"
+      ]
+     ],
+     "menu_adi": "Felsefe ve Din Bilimleri Bölümü"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/ad1c/slam-tarihi-ve-sanatlari-bolumu",
+     "baslik": "İslam Tarihi ve Sanatları Bölümü",
+     "guncelleme": "2026-12-11",
+     "metin": "Bölüm Başkanı: Dr. Öğr. Üyesi Kenan KARAGÖZ\n\nTürk-İslam Edebiyatı\n\nBölüm öğretim elemanları için Akademik Personel sayfasına bakınız.\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Akademik Personel",
+       "https://ilahiyat.duzce.edu.tr/personel/akademik"
+      ]
+     ],
+     "menu_adi": "İslam Tarihi ve Sanatları Bölümü"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/0133/lisans",
+     "baslik": "Lisans",
+     "guncelleme": "2021-10-06",
+     "metin": "Son güncelleme: 06 Ekim 2021",
+     "ekler": [
+      [
+       "Normal Öğretim",
+       "https://ebs.duzce.edu.tr/tr-TR/Bolum/Index/235?bot=280"
+      ],
+      [
+       "İkinci Öğretim",
+       "https://ebs.duzce.edu.tr/tr-TR/Bolum/Index/235?bot=364"
+      ]
+     ],
+     "menu_adi": "Lisans"
+    },
+    {
+     "url": "https://ilahiyat.duzce.edu.tr/sayfa/e24a/baglantilar",
+     "baslik": "Bağlantılar",
+     "guncelleme": "2026-12-11",
+     "metin": "Diyanet İşleri Başkanlığı\n\nMEB Din Öğretimi Genel Müdürlüğü\n\nYükseköğretim Kurulu\n\nİSAM – İslam Araştırmaları Merkezi\n\nTDV İslâm Ansiklopedisi\n\nDüzce Üniversitesi İlahiyat Fakültesi Dergisi\n\nYÖK Ulusal Tez Merkezi\n\nDüzce Üniversitesi Kütüphanesi\n\nSon güncelleme: 11 Aralık 2026",
+     "ekler": [
+      [
+       "Diyanet İşleri Başkanlığı",
+       "https://www.diyanet.gov.tr"
+      ],
+      [
+       "MEB Din Öğretimi Genel Müdürlüğü",
+       "https://dogm.meb.gov.tr"
+      ],
+      [
+       "Yükseköğretim Kurulu",
+       "https://www.yok.gov.tr"
+      ],
+      [
+       "ÖSYM",
+       "https://www.osym.gov.tr"
+      ],
+      [
+       "İSAM – İslam Araştırmaları Merkezi",
+       "https://www.isam.org.tr"
+      ],
+      [
+       "TDV İslâm Ansiklopedisi",
+       "https://islamansiklopedisi.org.tr"
+      ],
+      [
+       "Düzce Üniversitesi İlahiyat Fakültesi Dergisi",
+       "https://dergipark.org.tr/tr/pub/duifad"
+      ],
+      [
+       "YÖK Ulusal Tez Merkezi",
+       "https://tez.yok.gov.tr"
+      ],
+      [
+       "Düzce Üniversitesi Kütüphanesi",
+       "https://kutuphane.duzce.edu.tr"
+      ]
+     ],
+     "menu_adi": "BAĞLANTILAR"
+    }
+   ],
+   "duyurular": [
+    {
+     "kod": "9366",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/9366/fakultemizde-musiki-meskleri-programi-gerceklestirildi",
+     "baslik": "Fakültemizde “Mûsikî Meşkleri” Programı Gerçekleştirildi",
+     "yayin": "2026-12-30",
+     "alindi": false
+    },
+    {
+     "kod": "2224",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/2224/2026-yili-akademik-yukseltme-ve-odul-toreninde-ogretim-uyelerimiz-cubbelerini-giydi",
+     "baslik": "2026 Yılı Akademik Yükseltme ve Ödül Töreni'nde Öğretim Üyelerimiz Cübbelerini Giydi",
+     "yayin": "2026-12-28",
+     "alindi": false
+    },
+    {
+     "kod": "a86c",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/a86c/fakultemizde-dini-materyaller-sergisi-gerceklestirildi",
+     "baslik": "Fakültemizde “Dinî Materyaller Sergisi” Gerçekleştirildi",
+     "yayin": "2026-12-24",
+     "alindi": false
+    },
+    {
+     "kod": "d015",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/d015/fakultemiz-dini-musiki-toplulugu-tarafindan-musiki-mesleri-programi-duzenlenecek",
+     "baslik": "Fakültemiz Dinî Musikî Topluluğu Tarafından \"Musikî Meşleri\" Programı Düzenlenecek",
+     "yayin": "2026-12-23",
+     "alindi": false
+    },
+    {
+     "kod": "e2b8",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/e2b8/fakultemizde-dunya-arapca-gunu-programi-duzenlendi",
+     "baslik": "Fakültemizde Dünya Arapça Günü Programı Düzenlendi",
+     "yayin": "2026-12-18",
+     "alindi": false
+    },
+    {
+     "kod": "ae8a",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/ae8a/genc-ofiste-mevlana-haftasi-etkinligi",
+     "baslik": "Genç Ofis’te Mevlana Haftası Etkinliği",
+     "yayin": "2026-12-18",
+     "alindi": false
+    },
+    {
+     "kod": "7a4b",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/7a4b/-guncellendi--2026-2027-guz-donemi-final-sinavlari-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-18",
+     "alindi": true,
+     "guncelleme": "2026-12-18",
+     "metin": "-Güncellendi- 2026-2027 Güz Dönemi Final Sınavları Takvimi\n\n2026-2027 Güz Dönemi Final Sınavları Takvimi için tıklayınız.",
+     "ekler": [
+      [
+       "tıklayınız.",
+       "https://content.duzce.edu.tr/file/55d23158-21e4-48ef-8c4d-1946369bd304"
+      ]
+     ]
+    },
+    {
+     "kod": "535b",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/535b/din-bilimleri-etutleri-seminer-dizisinde-toplumsal-yukselis-ve-cokus-yasalari-ele-alindi",
+     "baslik": "Din Bilimleri Etütleri Seminer Dizisinde Toplumsal Yükseliş ve Çöküş Yasaları Ele Alındı",
+     "yayin": "2026-12-16",
+     "alindi": false
+    },
+    {
+     "kod": "2011",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/2011/fakultemizde-dini-materyaller-sergisi-duzenlenecek",
+     "baslik": "Fakültemizde “Dinî Materyaller Sergisi” Düzenlenecek",
+     "yayin": "2026-12-16",
+     "alindi": false
+    },
+    {
+     "kod": "df56",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/df56/fakultemiz-ogretim-uyesi-trt-radyo-1e-konuk-oldu",
+     "baslik": "Fakültemiz Öğretim Üyesi TRT Radyo 1’e Konuk Oldu",
+     "yayin": "2026-12-15",
+     "alindi": false
+    },
+    {
+     "kod": "1136",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/1136/2026-2027-guz-hazirlik-ara-sinav-donem-sonu-programi",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-15",
+     "alindi": true,
+     "guncelleme": "2026-12-15",
+     "metin": "2026-2027 Güz Hazırlık II. Ara Sınav (Dönem Sonu) Programı\n\n2026-2027 Güz Hazırlık II. Ara Sınav (Dönem Sonu) Programı için tıklayınız.",
+     "ekler": [
+      [
+       "tıklayınız.",
+       "https://content.duzce.edu.tr/file/8dae5006-6b86-47cf-af8c-b58d29ad9858"
+      ]
+     ]
+    },
+    {
+     "kod": "6848",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/6848/umre-odullu-genclk-blg-yarsmas",
+     "baslik": "UMRE ÖDÜLLÜ GENÇLİK BİLGİ YARIŞMASI",
+     "yayin": "2026-12-14",
+     "alindi": false
+    },
+    {
+     "kod": "ce0d",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/ce0d/fakultemiz-dekan-yardimcisi-cahit-zarifoglu-yurdunda-regaib-kandili-ozel-programina-katildi",
+     "baslik": "Fakültemiz Dekan Yardımcısı Cahit Zarifoğlu Yurdu'nda Regaib Kandili Özel Programına Katıldı",
+     "yayin": "2026-12-12",
+     "alindi": false
+    },
+    {
+     "kod": "fe3d",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/fe3d/fakultemizde-guzel-ahlakiyla-ornek-nsan-peygamber-efendimiz-ogrenci-paneli-gerceklestirildi",
+     "baslik": "Fakültemizde “Güzel Ahlakıyla Örnek İnsan: Peygamber Efendimiz” Öğrenci Paneli Gerçekleştirildi",
+     "yayin": "2026-12-10",
+     "alindi": false
+    },
+    {
+     "kod": "cb4c",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/cb4c/spor-her-yerde-satranc-turnuvasi",
+     "baslik": "Spor Her yerde Satranç Turnuvası",
+     "yayin": "2026-12-09",
+     "alindi": false
+    },
+    {
+     "kod": "9858",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/9858/ulusal-staj-programi",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-09",
+     "alindi": true,
+     "guncelleme": "2026-12-09",
+     "metin": "Ulusal Staj Programı\n\nDetaylı bilgi için ; https://ulusalstajprogrami.iskur.gov.tr/",
+     "ekler": [
+      [
+       "https://ulusalstajprogrami.iskur.gov.tr/",
+       "https://ulusalstajprogrami.iskur.gov.tr/"
+      ]
+     ]
+    },
+    {
+     "kod": "8ef6",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/8ef6/8-aralik-2026-sali-uzaktan-egitim-ile-yapilacak-derslerin-linkleri",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-08",
+     "alindi": true,
+     "guncelleme": "2026-12-08",
+     "metin": "8 Aralık 2026 Salı Uzaktan Eğitim ile Yapılacak Derslerin Linkleri\n\n8 Aralık 2026 Salı Uzaktan Eğitim ile Yapılacak Derslerin Linkleri için tıklayınız.",
+     "ekler": [
+      [
+       "tıklayınız.",
+       "https://content.duzce.edu.tr/file/583d70f6-45da-4556-8c51-1e2ba59279d3"
+      ]
+     ]
+    },
+    {
+     "kod": "b1f1",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/b1f1/fakultemizde-seb-i-arus-konferansi-gerceklestirildi",
+     "baslik": "Fakültemizde “Şeb-i Arûs” Konferansı Gerçekleştirildi",
+     "yayin": "2026-12-07",
+     "alindi": false
+    },
+    {
+     "kod": "25c7",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/25c7/fakultemizde-uc-aylarin-mujdecisi-regaib-kandili-programi-duzenlenecek",
+     "baslik": "Fakültemizde “Üç Ayların Müjdecisi Regâib Kandili” Programı Düzenlenecek",
+     "yayin": "2026-12-07",
+     "alindi": false
+    },
+    {
+     "kod": "7118",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/7118/fakultemiz-ogretim-uyesi-doc-dr-hatice-ayar-dunden-bugune-yaygin-din-egitimi-sempozyumuna-katildi",
+     "baslik": "Fakültemiz Öğretim Üyesi Doç. Dr. Hatice Ayar \"Dünden Bugüne Yaygın Din Eğitimi Sempozyumu\"na Katıldı",
+     "yayin": "2026-12-07",
+     "alindi": false
+    },
+    {
+     "kod": "89c7",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/89c7/7592-sayili-af-kanunu-lahiyat-fakultesi-lisans-sonuclari-2",
+     "baslik": "7592 Sayılı Af Kanunu İlahiyat Fakültesi Lisans Sonuçları 2",
+     "yayin": "2026-12-03",
+     "alindi": false
+    },
+    {
+     "kod": "f4a4",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/f4a4/din-bilimleri-etutleri-seminer-dizisinde-kudus-kutuphaneleri-ele-alindi",
+     "baslik": "Din Bilimleri Etütleri Seminer Dizisinde “Kudüs Kütüphaneleri” Ele Alındı",
+     "yayin": "2026-12-03",
+     "alindi": false
+    },
+    {
+     "kod": "1355",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/1355/fakultemiz-ogrencilerinden-uygulama-camiinde-manevi-ziyafet",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-01",
+     "alindi": true,
+     "guncelleme": "2026-12-01",
+     "metin": "Fakültemiz Öğrencilerinden Uygulama Camiinde Manevi Ziyafet\n\nHitabet ve Mesleki Uygulama dersi kapsamında Fakültemiz öğrencileri, 27 Kasım Cuma günü Düzce Üniversitesi İlahiyat Fakültesi Uygulama Camii'nde Yâsîn-i Şerif, kaside, ilahi ve sureler tilavet etti. Program eğitim camiamız için yapılan dua ile sona erdi.\n\nGönüllere dokunan icralarıyla cemaatimize güzel anlar yaşatan Kadir Uzuner, Doğan Erden, Mustafa Ensar Kahraman, Tunahan Yeşiller, Muhammed Arin, Berat Gürbüz, Muhammed Arif Kaya ve Oğuzhan Fındıkçı adlı öğrencilerimizi tebrik ederiz.",
+     "ekler": []
+    },
+    {
+     "kod": "6674",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/6674/fakultemiz-ogretim-uyesi-muallim-brahim-cudi-efendi-bilgi-solenine-katildi",
+     "baslik": "Fakültemiz Öğretim Üyesi “Muallim İbrâhim Cûdî Efendi Bilgi Şöleni”ne Katıldı",
+     "yayin": "2026-11-30",
+     "alindi": false
+    },
+    {
+     "kod": "bac5",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/bac5/mevlana-seb-i-arus-haftasinda-anilacak",
+     "baslik": "Mevlâna Şeb-i Arûs Haftasında Anılacak",
+     "yayin": "2026-11-30",
+     "alindi": false
+    },
+    {
+     "kod": "be25",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/be25/turkce-yeterlk-snav-tys-duyurusu",
+     "baslik": "Duyuru",
+     "yayin": "2026-11-30",
+     "alindi": true,
+     "guncelleme": "2026-11-30",
+     "metin": "TÜRKÇE YETERLİK SINAVI (TYS) DUYURUSU\n\nSınav Takvimi ve Başvuru Bilgileri:\n\nBaşvuru Tarihleri: 23 Kasım – 18 Aralık 2026\n\nBaşvuru Tarihleri: 23 Kasım – 18 Aralık 2026\n\nSınav Tarihi: 17 Ocak 2027\n\nSınav Tarihi: 17 Ocak 2027\n\nBaşvuru Adresi: sinav.yee.org.tr\n\nBaşvuru Adresi: sinav.yee.org.tr\n\nDetaylı Bilgi ve Sınav Merkezleri: tys.yee.org.tr\n\nDetaylı Bilgi ve Sınav Merkezleri: tys.yee.org.tr",
+     "ekler": [
+      [
+       "sinav.yee.org.tr",
+       "https://sinav.yee.org.tr"
+      ],
+      [
+       "tys.yee.org.tr",
+       "https://tys.yee.org.tr"
+      ]
+     ]
+    },
+    {
+     "kod": "4e05",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/4e05/fakultemiz-dekan-yardimcisi-doc-dr-emine-gumus-boke-guven-toplumunun-nsasinda-kadinin-rolu-paneline-katildi",
+     "baslik": "Fakültemiz Dekan Yardımcısı Doç. Dr. Emine Gümüş Böke “Güven Toplumunun İnşasında Kadının Rolü” Paneline Katıldı",
+     "yayin": "2026-11-26",
+     "alindi": false
+    },
+    {
+     "kod": "56cd",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/56cd/fakultemiz-ogretim-uyesi-doc-dr-tugba-torunun-editorlugunde-hazirlanan-kitap-yayimlandi",
+     "baslik": "Fakültemiz Öğretim Üyesi Doç. Dr. Tuğba Torun’un Editörlüğünde Hazırlanan Kitap Yayımlandı",
+     "yayin": "2026-11-26",
+     "alindi": false
+    },
+    {
+     "kod": "37fb",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/37fb/fakultemiz-ogretim-uyesi-dr-ogr-uyesi-feyza-cevherli-slam-ekonomisi-ve-finansi-webinar-serisine-katildi",
+     "baslik": "Fakültemiz Öğretim Üyesi Dr. Öğr. Üyesi Feyza Cevherli, İslam Ekonomisi ve Finansı Webinar Serisine Katıldı",
+     "yayin": "2026-11-26",
+     "alindi": false
+    },
+    {
+     "kod": "8acb",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/8acb/fakultemiz-dekan-yardimcisi-doc-dr-emine-gumus-bokenin-yeni-kitabi-yayimlandi",
+     "baslik": "Fakültemiz Dekan Yardımcısı Doç. Dr. Emine Gümüş Böke’nin Yeni Kitabı Yayımlandı",
+     "yayin": "2026-11-23",
+     "alindi": false
+    },
+    {
+     "kod": "53b2",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/53b2/2026-2027-guz-vze-mazeret-snavlar",
+     "baslik": "Duyuru",
+     "yayin": "2026-11-23",
+     "alindi": true,
+     "guncelleme": "2026-11-23",
+     "metin": "2026-2027 GÜZ VİZE MAZERET SINAVLARI\n\n2026-27 Güz dönemi Vize mazeret sınavları 23.11.2026 - 24.11.2026 tarihlerinde yapılacaktır.\n\nBu tarihlerde (listedeki) mazereti kabul edilmiş öğrencilerin dersin sorumlu Hocalarına başvurmaları gerekmektedir.",
+     "ekler": []
+    },
+    {
+     "kod": "17ce",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/17ce/uluslararasi-nanc-ve-medeniyet-arastirmalari-kongresi-fakultemiz-ev-sahipliginde-basladi",
+     "baslik": "Uluslararası İnanç ve Medeniyet Araştırmaları Kongresi Fakültemiz Ev Sahipliğinde Başladı",
+     "yayin": "2026-11-21",
+     "alindi": false
+    },
+    {
+     "kod": "fff8",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/fff8/uluslararasi-nanc-ve-medeniyet-arastirmalari-kongresi-fakultemiz-ev-sahipliginde-gerceklestirilecek",
+     "baslik": "Uluslararası İnanç ve Medeniyet Araştırmaları Kongresi Fakültemiz Ev Sahipliğinde Gerçekleştirilecek",
+     "yayin": "2026-11-16",
+     "alindi": false
+    },
+    {
+     "kod": "957e",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/957e/guzel-ahlakiyla-ornek-nsan-peygamber-efendimiz-ogrenci-paneli-duzenlenecek",
+     "baslik": "“Güzel Ahlakıyla Örnek İnsan: Peygamber Efendimiz” Öğrenci Paneli Düzenlenecek",
+     "yayin": "2026-11-13",
+     "alindi": false
+    },
+    {
+     "kod": "9320",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/9320/modern-cagda-aile-olmak-aile-kalmak-konferansi-gerceklestirildi",
+     "baslik": "“Modern Çağda Aile Olmak Aile Kalmak” Konferansı Gerçekleştirildi",
+     "yayin": "2026-11-07",
+     "alindi": false
+    },
+    {
+     "kod": "6a53",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/6a53/dr-ogr-uyesi-seyhan-ozsoy-bir-konu-bir-konuk-programinda-genclerle-bulustu",
+     "baslik": "Dr. Öğr. Üyesi Seyhan ÖZSOY “Bir Konu Bir Konuk” Programında Gençlerle Buluştu",
+     "yayin": "2026-11-07",
+     "alindi": false
+    },
+    {
+     "kod": "267c",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/267c/azam-sure-sonu-1ek-snav-takvm",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-30",
+     "alindi": true,
+     "guncelleme": "2026-10-30",
+     "metin": "AZAMİ SÜRE SONU 1.EK SINAV TAKVİMİ",
+     "ekler": []
+    },
+    {
+     "kod": "3ab6",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/3ab6/ders-telafi-programlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-28",
+     "alindi": true,
+     "guncelleme": "2026-10-28",
+     "metin": "Ders Telafi Programları\n\nDers Telafi Programları için tıklayınız:\n\nFelsefe ve Din Bilimleri\n\nİslam Tarihi ve Sanatları\n\nTemel İslam Bilimleri (Lisans)\n\nTemel İslam Bilimleri (Lisansüstü)",
+     "ekler": [
+      [
+       "Felsefe ve Din Bilimleri",
+       "https://content.duzce.edu.tr/file/6460074e-f1e6-4e06-8fb4-3672261f1f4c"
+      ],
+      [
+       "İslam Tarihi ve Sanatları",
+       "https://content.duzce.edu.tr/file/b040ad5a-cba2-433a-87b6-10bd3a42dd8b"
+      ],
+      [
+       "Temel İslam Bilimleri (Lisans)",
+       "https://content.duzce.edu.tr/file/8c23b07c-11f5-4a52-a07f-3c16856a70ae"
+      ],
+      [
+       "Temel İslam Bilimleri (Lisansüstü)",
+       "https://content.duzce.edu.tr/file/3763601a-4d2b-4ead-ab0a-0e6af8c55638"
+      ]
+     ]
+    },
+    {
+     "kod": "de27",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/de27/duzce-universitesi-lahiyat-fakultesi-derneginden-14-ogrenciye-yemek-bursu",
+     "baslik": "Düzce Üniversitesi İlahiyat Fakültesi Derneği'nden 14 Öğrenciye Yemek Bursu",
+     "yayin": "2026-10-28",
+     "alindi": false
+    },
+    {
+     "kod": "479e",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/479e/modern-cagda-aile-olmak-aile-kalmak-konferansi-duzenlenecek",
+     "baslik": "“Modern Çağda Aile Olmak, Aile Kalmak” Konferansı Düzenlenecek",
+     "yayin": "2026-10-28",
+     "alindi": false
+    },
+    {
+     "kod": "3314",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/3314/duzceli-alimler-kitabi-bulgaristanda",
+     "baslik": "Düzceli Âlimler Kitabı Bulgaristan'da",
+     "yayin": "2026-10-27",
+     "alindi": false
+    },
+    {
+     "kod": "8c54",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/8c54/din-bilimleri-etutleri-seminer-dizisinin-lk-programi-gerceklestirildi",
+     "baslik": "Din Bilimleri Etütleri Seminer Dizisinin İlk Programı Gerçekleştirildi",
+     "yayin": "2026-10-27",
+     "alindi": false
+    },
+    {
+     "kod": "32d6",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/32d6/yemek-bursu-tanimlanan-ogrenciler",
+     "baslik": "Yemek Bursu Tanımlanan Öğrenciler",
+     "yayin": "2026-10-27",
+     "alindi": false
+    },
+    {
+     "kod": "0ea6",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/0ea6/skur-genclik-programi-basvulari-basladi",
+     "baslik": "İşkur Gençlik Programı Başvuları Başladı",
+     "yayin": "2026-10-27",
+     "alindi": false
+    },
+    {
+     "kod": "c9fb",
+     "adres": "https://ilahiyat.duzce.edu.tr/duyuru/c9fb/2026-2027akademik-yili-guz-donemi-hazirlik-siniflari-vize-sinav-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-26",
+     "alindi": true,
+     "guncelleme": "2026-10-26",
+     "metin": "2026-2027 Akademik Yılı Güz Dönemi Hazırlık Sınıfları Vize Sınav Takvimi\n\n2026-2027 Akademik Yılı Güz Dönemi Hazırlık Sınıfları Vize Sınav Takvimi için tıklayınız.",
+     "ekler": [
+      [
+       "tıklayınız.",
+       "https://content.duzce.edu.tr/file/50764c09-66a8-459b-b6db-3ea3dca5494e"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
