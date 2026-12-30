@@ -1,24 +1,61 @@
-# Gecici deneme, main'e birlesmez: bolum sitesine kac GitHub makinesinden ulasiliyor? Yalniz robots.txt okunur.
+# Sabah duyuru taramasi: dokuz sitenin /duyurular sayfasi okunur, sonuc "duyuru-verisi" dalina yazilir.
+# Sunucu dosyayi o daldan alir (core/duyurular.py); yeni duyuru icin imaj derlenmez, yayin yapilmaz.
+# main'e hicbir sey yazmaz, sir kullanmaz, dil modeli cagirmaz.
+#
+# Neden uc saat: 30 Aralik 2026 denemesinde 11 GitHub makinesinden birinden universitenin hicbir sitesi
+# acilmadi. Her deneme baska bir makinede calisir; bu sabah okunmus siteler atlanir. Ilk iki denemede
+# acilmayan site sessizce sonrakine kalir, sonuncuda da acilmazsa is kirmizi olur ve GitHub e-posta yollar.
 name: deneme-duyuru-yolu
+
 on:
   push:
     branches: ["deneme/duyuru-yolu"]
+
+concurrency:
+  group: duyuru-tarama
+  cancel-in-progress: false
+
 permissions:
-  contents: read
+  contents: write  # yalniz duyuru-verisi dalina yazmak icin
+
 jobs:
-  dene:
+  tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    strategy:
-      fail-fast: false
-      matrix:
-        makine: [1, 2, 3, 4, 5, 6, 7, 8]
+    timeout-minutes: 20
+    env:
+      DAL: deneme/duyuru-verisi
     steps:
-      - name: Bak
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bagimliliklar (surumler requirements.txt'den)
+        run: grep -E '^(requests|urllib3|beautifulsoup4)==' requirements.txt | xargs pip install -q
+      - name: Onceki sonucu al
         run: |
-          s=""
-          for h in bm.mf.duzce.edu.tr ogrenciisleri.duzce.edu.tr content.duzce.edu.tr; do
-            r=$(curl -sk -A "Mozilla/5.0" --connect-timeout 10 -m 15 -o /dev/null -w '%{http_code}/%{time_connect}' "https://$h/robots.txt" || true)
-            s="$s ${h%%.*}=$r"; sleep 1
-          done
-          echo "::notice title=makine ${{ matrix.makine }}::$s"
+          git config --global user.name "Numan Çırpan"
+          git config --global user.email "196259149+numancirpan@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$DAL" >/dev/null; then
+            git fetch -q --depth 1 origin "$DAL"
+            git worktree add -q -B "$DAL" sonuc FETCH_HEAD
+          else
+            git worktree add -q --orphan -b "$DAL" sonuc
+          fi
+      - name: Tara
+        id: tara
+        run: |
+          kod=0
+          python pipeline/duyuru_tara.py sonuc/duyurular.json --ozet "$GITHUB_STEP_SUMMARY" || kod=$?
+          [ "$kod" -le 1 ] || exit "$kod"
+          echo "kod=$kod" >> "$GITHUB_OUTPUT"
+      - name: Sonucu dala yaz
+        working-directory: sonuc
+        run: |
+          git add duyurular.json
+          git diff --cached --quiet || git commit -q -m "Duyurular: $(TZ=Europe/Istanbul date '+%d.%m.%Y %H.%M')"
+          git push -q origin "$DAL"
+      - name: Son denemede de okunamayan site varsa haber ver
+        if: steps.tara.outputs.kod == '1' && github.event.schedule != '17 3 * * *' && github.event.schedule != '17 4 * * *'
+        run: |
+          echo "::error::Bazi sitelerin duyurulari okunamadi; ozet sayfasina bak. Eski duyurular gosterilmeye devam ediyor."
+          exit 1
