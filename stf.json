@@ -1,0 +1,1875 @@
+{
+ "fakulte": "stf.duzce.edu.tr",
+ "siteler": [
+  {
+   "site": "stf.duzce.edu.tr",
+   "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi — Düzce Üniversitesi",
+   "menu": [
+    [
+     "Ana içeriğe geç",
+     "https://stf.duzce.edu.tr/"
+    ],
+    [
+     "TR — Türkçe",
+     "https://stf.duzce.edu.tr/dil-degis/tr"
+    ],
+    [
+     "ENG — English",
+     "https://stf.duzce.edu.tr/dil-degis/en"
+    ],
+    [
+     "Genel Bilgiler/Hakkımızda",
+     "https://stf.duzce.edu.tr/sayfa/5d16/genel-bilgilerhakkimizda"
+    ],
+    [
+     "Dekanlık",
+     "https://stf.duzce.edu.tr/dekanlik"
+    ],
+    [
+     "Fakülte Kurulu",
+     "https://stf.duzce.edu.tr/sayfa/d999/fakulte-kurulu"
+    ],
+    [
+     "Kurul Kararları",
+     "https://stf.duzce.edu.tr/sayfa/2dca/kurul-kararlari"
+    ],
+    [
+     "Fakülte Yönetim Kurulu",
+     "https://stf.duzce.edu.tr/sayfa/4c3d/fakulte-yonetim-kurulu"
+    ],
+    [
+     "Yönetim Kurulu Kararları",
+     "https://stf.duzce.edu.tr/sayfa/4c2c/yonetim-kurulu-kararlari"
+    ],
+    [
+     "Misyon-Vizyon-Temel Değerler",
+     "https://stf.duzce.edu.tr/sayfa/3f2a/misyon-vizyon-temel-degerler"
+    ],
+    [
+     "Organizasyon Şeması",
+     "https://stf.duzce.edu.tr/sayfa/fe33/organizasyon-semasi"
+    ],
+    [
+     "Kurullar - Komisyonlar",
+     "https://stf.duzce.edu.tr/sayfa/76e3/kurullar---komisyonlar"
+    ],
+    [
+     "İletişim/Ulaşım",
+     "https://stf.duzce.edu.tr/sayfa/3a91/letisimulasim"
+    ],
+    [
+     "Kurumsal Kimlik Kılavuzu",
+     "https://stf.duzce.edu.tr/sayfa/16f7/kurumsal-kimlik-kilavuzu"
+    ],
+    [
+     "Görev Tanımları",
+     "https://stf.duzce.edu.tr/sayfa/b1b6/gorev-tanimlari"
+    ],
+    [
+     "İş Akış Şemaları",
+     "https://stf.duzce.edu.tr/sayfa/03b8/s-akis-semalari"
+    ],
+    [
+     "Formlar",
+     "https://stf.duzce.edu.tr/sayfa/2d92/formlar"
+    ],
+    [
+     "Değişim Yönetim Modeli",
+     "https://stf.duzce.edu.tr/sayfa/66f7/degisim-yonetim-modeli"
+    ],
+    [
+     "Sürdürülebilirlik Raporu",
+     "https://stf.duzce.edu.tr/sayfa/cd95/surdurulebilirlik-raporu"
+    ],
+    [
+     "Şablon Yazılar Kılavuzu",
+     "https://stf.duzce.edu.tr/sayfa/cb76/sablon-yazilar-kilavuzu"
+    ],
+    [
+     "2547 Sayılı Yükseköğretim Kanununun 37. Maddesi Uyarınca Görevlendirilmeler",
+     "https://stf.duzce.edu.tr/sayfa/a6a9/2547-sayili-yuksekogretim-kanununun-37-maddesi-uyarinca-gorevlendirilmeler"
+    ],
+    [
+     "İşbirlikleri",
+     "https://stf.duzce.edu.tr/sayfa/2d38/sbirlikleri"
+    ],
+    [
+     "Akademik",
+     "https://stf.duzce.edu.tr/personel/akademik"
+    ],
+    [
+     "İdari",
+     "https://stf.duzce.edu.tr/personel/idari"
+    ],
+    [
+     "Bölüm Başkanları",
+     "https://stf.duzce.edu.tr/sayfa/fbdb/bolum-baskanlari"
+    ],
+    [
+     "Personel Daire Başkanlığı",
+     "https://personel.duzce.edu.tr"
+    ],
+    [
+     "Akademik Personel Bilgi Bankası",
+     "https://akademik.duzce.edu.tr"
+    ],
+    [
+     "Personel Bilgi Sistemi (PBS)",
+     "https://pbs.duzce.edu.tr"
+    ],
+    [
+     "Ek Ders Otomasyonu",
+     "https://ekders.duzce.edu.tr"
+    ],
+    [
+     "Bilgi İşlem Talep Bildirim Sistemi",
+     "https://bidbtalep.duzce.edu.tr"
+    ],
+    [
+     "Öğrenci Bilgi Sistemi",
+     "https://duzce.edu.tr/05a6/ogrenci-bilgi-sayfasi"
+    ],
+    [
+     "Akademik Danışmanlık",
+     "https://stf.duzce.edu.tr/sayfa/75c0/akademik-danismanlik"
+    ],
+    [
+     "Ders Programları",
+     "https://stf.duzce.edu.tr/sayfa/1d75/ders-programlari"
+    ],
+    [
+     "Sınav Programı",
+     "https://stf.duzce.edu.tr/sayfa/c485/sinav-programi"
+    ],
+    [
+     "Sınav Kuralları",
+     "https://stf.duzce.edu.tr/sayfa/c1a0/sinav-kurallari"
+    ],
+    [
+     "Çift Anadal Programı (ÇAP)",
+     "https://stf.duzce.edu.tr/sayfa/2e9a/cift-anadal-programi-cap"
+    ],
+    [
+     "Öğrenci Değişim Programları",
+     "https://uluslararasiofis.duzce.edu.tr"
+    ],
+    [
+     "Özel Gereksinimi Olan Öğrenci Danışmanlığı",
+     "https://stf.duzce.edu.tr/sayfa/123c/ozel-gereksinimi-olan-ogrenci-danismanligi"
+    ],
+    [
+     "Staj",
+     "https://stf.duzce.edu.tr/sayfa/f30f/staj"
+    ],
+    [
+     "Ulusal Staj Programı",
+     "https://stf.duzce.edu.tr/sayfa/6618/ulusal-staj-programi"
+    ],
+    [
+     "Öğrenci Formları",
+     "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari"
+    ],
+    [
+     "Diploma Takip Sistemi",
+     "https://diploma.ogrenciisleri.duzce.edu.tr"
+    ],
+    [
+     "Yönetmelikler ve Yönergeler",
+     "https://duzce.edu.tr/sayfa/a7b8/universitemiz-mevzuati"
+    ],
+    [
+     "Endüstriyel Tasarım",
+     "https://stf.duzce.edu.tr/sayfa/5e1e/endustriyel-tasarim"
+    ],
+    [
+     "Geleneksel Türk Sanatları",
+     "https://stf.duzce.edu.tr/sayfa/9d68/geleneksel-turk-sanatlari"
+    ],
+    [
+     "Görsel İletişim Tasarımı",
+     "https://stf.duzce.edu.tr/sayfa/6b23/gorsel-letisim-tasarimi"
+    ],
+    [
+     "Heykel",
+     "https://stf.duzce.edu.tr/sayfa/9d74/heykel"
+    ],
+    [
+     "Mimarlık",
+     "https://stf.duzce.edu.tr/sayfa/742f/mimarlik"
+    ],
+    [
+     "Müzik",
+     "https://stf.duzce.edu.tr/sayfa/e573/muzik"
+    ],
+    [
+     "Radyo, Televizyon ve Sinema",
+     "https://stf.duzce.edu.tr/sayfa/75d1/radyo-televizyon-ve-sinema"
+    ],
+    [
+     "Resim",
+     "https://stf.duzce.edu.tr/sayfa/0a92/resim"
+    ],
+    [
+     "Sahne Sanatları",
+     "https://stf.duzce.edu.tr/sayfa/434d/sahne-sanatlari"
+    ],
+    [
+     "Temel Sanat Bilimleri",
+     "https://stf.duzce.edu.tr/sayfa/316d/temel-sanat-bilimleri"
+    ],
+    [
+     "Stratejik Plan (2025-2029)",
+     "https://stf.duzce.edu.tr/sayfa/731f/stratejik-plan-2025-2029"
+    ],
+    [
+     "Kalite Politikalarımız",
+     "https://stf.duzce.edu.tr/sayfa/f4dc/kalite-politikalarimiz"
+    ],
+    [
+     "Kalite İyileştirme Eylem Planı",
+     "https://stf.duzce.edu.tr/sayfa/d43c/kalite-yilestirme-eylem-plani"
+    ],
+    [
+     "Kalite Yönetim Sistemi",
+     "https://kaliteyonetim.duzce.edu.tr"
+    ],
+    [
+     "Kalite Hedefleri",
+     "https://stf.duzce.edu.tr/sayfa/a4bd/kalite-hedefleri"
+    ],
+    [
+     "Komisyon Kararları",
+     "https://stf.duzce.edu.tr/sayfa/1dc0/komisyon-kararlari"
+    ],
+    [
+     "Kurum İç Değerlendirme Raporu (KİDR)",
+     "https://stf.duzce.edu.tr/sayfa/1aa3/kurum-c-degerlendirme-raporu-kdr"
+    ],
+    [
+     "Birim İç Değerlendirme Raporu (BİDR)",
+     "https://stf.duzce.edu.tr/sayfa/5e95/birim-c-degerlendirme-raporu-bdr"
+    ],
+    [
+     "Birim Faaliyet Raporu",
+     "https://stf.duzce.edu.tr/sayfa/9b46/birim-faaliyet-raporu"
+    ],
+    [
+     "Anket Raporları",
+     "https://stf.duzce.edu.tr/sayfa/78b6/anket-raporlari"
+    ],
+    [
+     "Etkinlik Değerlendirme Anketi (2026)",
+     "https://docs.google.com/forms/d/15pH1G6Isb6B40erdOVn-RZOkmvKfyCLHqY9hua-iEKY/viewform"
+    ],
+    [
+     "Danışmanlık Hizmetleri Değerlendirme Anketi (2026)",
+     "https://docs.google.com/forms/d/e/1FAIpQLSf50jBgfjDPLhu7Uu0Vz-7COm1KTg7Rr4IDeGcpeYkuXZq2Vw/viewform"
+    ],
+    [
+     "Öğrenci Memnuniyet Anketi",
+     "https://stf.duzce.edu.tr/sayfa/ad3f/ogrenci-memnuniyet-anketi"
+    ],
+    [
+     "Akademik Personel Memnuniyet Anketi",
+     "https://stf.duzce.edu.tr/sayfa/012b/akademik-personel-memnuniyet-anketi"
+    ],
+    [
+     "İdari Personel Memnuniyet Anketi",
+     "https://stf.duzce.edu.tr/sayfa/22b7/dari-personel-memnuniyet-anketi"
+    ],
+    [
+     "Dış Paydaş Personel Memnuniyet Anketi",
+     "https://stf.duzce.edu.tr/sayfa/05f1/dis-paydas-personel-memnuniyet-anketi"
+    ],
+    [
+     "Tercih Nedenleri Değerlendirme Anketi",
+     "https://stf.duzce.edu.tr/sayfa/5076/tercih-nedenleri-degerlendirme-anketi"
+    ],
+    [
+     "Mezun Memnuniyet Anketi",
+     "https://tr.surveymonkey.com/r/mezunmemnuniyet"
+    ],
+    [
+     "Sergi /Panel / Söyleşi / Gezi vb. Katılım Kaydı ve Değerlendirme Anketi",
+     "https://docs.google.com/forms/d/e/1FAIpQLSfoPEfCDIC0GGSn9kyssaa9gfN1bCJk670GzQF-G_k8wspx-g/viewform"
+    ],
+    [
+     "Akreditasyon",
+     "https://stf.duzce.edu.tr/sayfa/fbf5/akreditasyon"
+    ],
+    [
+     "Çevre",
+     "https://stf.duzce.edu.tr/sayfa/a299/cevre"
+    ],
+    [
+     "Eğitim",
+     "https://stf.duzce.edu.tr/sayfa/d86c/egitim"
+    ],
+    [
+     "Kültür-Sanat-Spor",
+     "https://stf.duzce.edu.tr/sayfa/26e4/kultur-sanat-spor"
+    ],
+    [
+     "Sağlık",
+     "https://stf.duzce.edu.tr/sayfa/b9d8/saglik"
+    ],
+    [
+     "Sosyal-Toplumsal Hizmetler",
+     "https://stf.duzce.edu.tr/sayfa/fd00/sosyal-toplumsal-hizmetler"
+    ],
+    [
+     "Tarih ve Kültürel Sanat",
+     "https://stf.duzce.edu.tr/sayfa/5d52/tarih-ve-kulturel-sanat"
+    ],
+    [
+     "Hassas Görevler",
+     "https://stf.duzce.edu.tr/sayfa/358c/hassas-gorevler"
+    ],
+    [
+     "Hizmet Standartları ve Envanteri",
+     "https://stf.duzce.edu.tr/sayfa/96d4/hizmet-standartlari-ve-envanteri"
+    ],
+    [
+     "",
+     "https://stf.duzce.edu.tr/stf.duzce.edu.tr"
+    ],
+    [
+     "TÜM DUYURULAR",
+     "https://stf.duzce.edu.tr/duyurular"
+    ],
+    [
+     "2026-2027 Güz Final Programları",
+     "https://stf.duzce.edu.tr/duyuru/b2b5/2026-2027-guz-final-programlari"
+    ],
+    [
+     "Kan Bağışı Duyurusu",
+     "https://stf.duzce.edu.tr/duyuru/0f27/kan-bagisi-duyurusu"
+    ],
+    [
+     "Fakültemizde Kök Hücre ve Kan Bağışına Yönelik Farkındalık…",
+     "https://stf.duzce.edu.tr/duyuru/904e/fakultemizde-kok-hucre-ve-kan-bagisina-yonelik-farkindalik-etkinligi-gerceklestirildi"
+    ],
+    [
+     "Formasyon Dersleri Final Sınavları Takvimi",
+     "https://stf.duzce.edu.tr/duyuru/b530/formasyon-dersleri-final-sinavlari-takvimi"
+    ],
+    [
+     "Görsel İletişim Tasarımı Etkinlikleri Kapsamında “Üç…",
+     "https://stf.duzce.edu.tr/duyuru/c196/gorsel-letisim-tasarimi-etkinlikleri-kapsaminda-uc-boyutlu-tasarim-ve-sektorel-uygulamalar-soylesisi-gerceklestirildi"
+    ],
+    [
+     "Heykel Bölümü Konuşmaları’nda Brancusi’nin Sanat Dünyasına…",
+     "https://stf.duzce.edu.tr/duyuru/8826/heykel-bolumu-konusmalarinda-brancusinin-sanat-dunyasina-yolculuk"
+    ],
+    [
+     "AKADEMİK TAKVİM",
+     "https://duzce.edu.tr/sayfa/2bd9/akademik-takvim"
+    ],
+    [
+     "OBS",
+     "https://obs.duzce.edu.tr/"
+    ],
+    [
+     "E-POSTA",
+     "https://duzce.edu.tr/eposta"
+    ],
+    [
+     "EBYS",
+     "https://ebys.duzce.edu.tr/"
+    ],
+    [
+     "MEZUN BİLGİ SİSTEMİ",
+     "https://mbs.duzce.edu.tr"
+    ],
+    [
+     "ÜNİVERSİTE YAYINLARI",
+     "https://bidek.duzce.edu.tr/sayfa/6b39/dergiler"
+    ],
+    [
+     "KÜTÜPHANE",
+     "https://kutuphane.duzce.edu.tr"
+    ],
+    [
+     "UZEM",
+     "https://uzem.duzce.edu.tr/"
+    ],
+    [
+     "YEMEK MENÜSÜ",
+     "https://duzce.edu.tr/sayfa/1B29/yemek-menusu"
+    ],
+    [
+     "ANKETLER",
+     "https://stf.duzce.edu.tr/sayfa/e1fa/anketler"
+    ],
+    [
+     "REHBER",
+     "https://rehber.duzce.edu.tr"
+    ],
+    [
+     "RİMER",
+     "https://rimer.duzce.edu.tr/basvuru"
+    ],
+    [
+     "EĞİTİM BİLGİ SİSTEMİ",
+     "https://ebs.duzce.edu.tr/"
+    ],
+    [
+     "ULUSLARARASI OFİS",
+     "https://uluslararasiofis.duzce.edu.tr/"
+    ],
+    [
+     "DERS PROGRAMI",
+     "https://stf.duzce.edu.tr/duyuru/d9e9/2026-2027-guz-ders-programlari"
+    ],
+    [
+     "TYKHE Sanat ve Tasarım Dergisi",
+     "https://dergipark.org.tr/tr/pub/tykhe"
+    ],
+    [
+     "WEB SANAT GALERİSİ",
+     "https://sanalsergi.duzce.edu.tr"
+    ],
+    [
+     "AKADEMİK BİLGİ BANKASI",
+     "https://akademik.duzce.edu.tr/"
+    ],
+    [
+     "WHITE UP",
+     "https://stf.duzce.edu.tr/sayfa/6543/resim-bolumu-sergileme-alani"
+    ],
+    [
+     "",
+     "https://stf.duzce.edu.tr/duyuru/f57a/10-kasm-tarh-hafza-ve-mll-blnc"
+    ],
+    [
+     "",
+     "https://stf.duzce.edu.tr/duyuru/06bd/degsen-manzara"
+    ],
+    [
+     "",
+     "https://stf.duzce.edu.tr/duyuru/f015/gorsel-letsm-tasarm-etknlkler-bagmsz-tasarmc-olarak-calsmak"
+    ],
+    [
+     "",
+     "https://www.instagram.com/duzce_stmf/"
+    ],
+    [
+     "",
+     "https://www.youtube.com/watch?v=fDhrUV7oSE8"
+    ]
+   ],
+   "sayfalar": [
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/5d16/genel-bilgilerhakkimizda",
+     "baslik": "Genel Bilgiler/Hakkımızda",
+     "guncelleme": "2026-10-17",
+     "metin": "Sanat, Tasarım ve Mimarlık Fakültesi 28.03.1983 tarihli ve 2809 sayılı Kanun’un ek 30. maddesine göre Bakanlar Kurulu’nca 01.02.2010 tarihinde, evrensel düşünce ve değerlere sahip, sorunlara analitik yaklaşabilen, estetik duyarlılıkları gelişmiş, yaratıcı ve yenilikçi ürünler ve mekânlar tasarlarken niteliği ve doğayı göz ardı etmeyen, insan ve topluma öncelik veren, bilgisayar ve enformasyon teknolojilerini tasarım süreçlerine uygulayabilen, meslek sorumluluklarına ve özgüvene sahip bireyler yetiştirmek amacıyla kurulmuştur.\n\nHedefler: • Sanat, tasarım ve mimarlık eğitiminde güncel yaklaşımlar ve teknolojiler doğrultusunda öğretim programlarını sürekli iyileştirmek, • Öğrencilerin yaratıcı, eleştirel ve analitik düşünme becerilerini geliştirmek, • Disiplinler arası iş birliklerini ve ortak projeleri teşvik etmek, • Ulusal ve uluslararası sergi, proje ve akademik etkinliklerde görünürlüğü artırmak, • Fakültenin kültürel ve sanatsal üretim kapasitesini güçlendirerek toplumsal etki alanını genişletmek.\n\nFakültemizdeki Bölümler: Mimarlık, Müzik, Heykel, Resim, Sahne Sanatları, Radyo Televizyon ve Sinema, Görsel İletişim Tasarımı, Geleneksel Türk Sanatları*, Endüstriyel Tasarım*, Temel Sanat Bilimleri**\n\n*Henüz öğrenci alınmamaktadır. **Öğrenci almayan bir bölümdür.\n\nSon güncelleme: 17 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Genel Bilgiler/Hakkımızda"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/3a91/letisimulasim",
+     "baslik": "İletişim/Ulaşım",
+     "guncelleme": "2026-10-20",
+     "metin": "Telefon: 0 (380) 5421264\n\nFaks: 0 (380) 5421297\n\nMail: stf@duzce.edu.tr\n\nAdres: Düzce Üniversitesi Sanat, Tasarım ve Mimarlık Fakültesi Üskübü Yerleşkesi Çiftepınarlar Mh. Türbe Sk. No:7/1 Konuralp/DÜZCE\n\nDilek-Şikayet ve Öneri Formu\n\nSanat Tasarım ve Mimarlık Fakültesi Resmi Sosyal Medya Hesabı Instagram\n\nSon güncelleme: 20 Ekim 2026",
+     "ekler": [
+      [
+       "Dilek-Şikayet ve Öneri Formu",
+       "https://content.duzce.edu.tr/file/7924579d-4d94-4927-9f99-b85b5532f3f6"
+      ],
+      [
+       "Instagram",
+       "https://www.instagram.com/duzce_stmf/"
+      ]
+     ],
+     "menu_adi": "İletişim/Ulaşım"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/03b8/s-akis-semalari",
+     "baslik": "İş Akış Şemaları",
+     "guncelleme": "2026-12-09",
+     "metin": "Özel Öğrenci Başvuru\n\nÖğrencilerin Ders Seçme ve Kayıt Süreci\n\nÖğrencilerin Ders Muafiyeti ve İntibak İşlemleri\n\nKayıt Dondurma Süreci\n\nHatalı Not Düzeltme İşlemleri\n\nDr. Öğr. Üyesi İlk Atama\n\nDr. Öğr. Üyesi Yeniden Atama\n\nHastalık Raporları ile Hastalık ve Refakat İzni\n\nYıllık İzin İşlemleri\n\nYurt İçi - Yurt Dışı Görevlendirme\n\nGörevden Çekilme (İstifa)\n\nYurt İçi Geçici Görev Yolluğu\n\nYurt İçi Sürekli Görev Yolluğu\n\nTaşınır Devir (Giriş) İşlemleri\n\nTaşınır Yıl Sonu İşlemleri\n\nZimmetten Düşme İşlemleri\n\nTaşınır Devir (Çıkış) İşlemleri\n\nSatın Alma Yoluyla Malzeme Giriş\n\nTüketim Malzemeleri Çıkış\n\nZimmet Verme İşlemleri\n\nSon güncelleme: 09 Aralık 2026",
+     "ekler": [
+      [
+       "Özel Öğrenci Başvuru",
+       "https://content.duzce.edu.tr/file/bd4a2199-5001-44bd-80f8-4b07f6fde6b7"
+      ],
+      [
+       "Öğrencilerin Ders Seçme ve Kayıt Süreci",
+       "https://content.duzce.edu.tr/file/0f77da34-996c-4603-a895-7663c15f8d31"
+      ],
+      [
+       "Öğrencilerin Ders Muafiyeti ve İntibak İşlemleri",
+       "https://content.duzce.edu.tr/file/640248e7-b9d6-4391-b155-91f9814f7315"
+      ],
+      [
+       "Kayıt Dondurma Süreci",
+       "https://content.duzce.edu.tr/file/cb88dc05-ac4a-4e96-ad4a-af567422bc24"
+      ],
+      [
+       "İlişik Kesme Süreci",
+       "https://content.duzce.edu.tr/file/c442f33e-9b2d-4d4d-8175-3dbcd6804c95"
+      ],
+      [
+       "Hatalı Not Düzeltme İşlemleri",
+       "https://content.duzce.edu.tr/file/dbfaf144-00ec-4123-a35b-d74b44e4ff0e"
+      ],
+      [
+       "Ders Kayıt Hazırlık",
+       "https://content.duzce.edu.tr/file/54a086c7-3545-4cb1-937e-dabd882152b5"
+      ],
+      [
+       "Dr. Öğr. Üyesi İlk Atama",
+       "https://content.duzce.edu.tr/file/53d38efd-3821-40ad-a1cc-ab163d7d187f"
+      ],
+      [
+       "Dr. Öğr. Üyesi Yeniden Atama",
+       "https://content.duzce.edu.tr/file/443c34db-5982-4e13-a438-db912851bdf9"
+      ],
+      [
+       "Hastalık Raporları ile Hastalık ve Refakat İzni",
+       "https://content.duzce.edu.tr/file/d67079a5-f713-4000-ad5f-ca28b7b95ed9"
+      ],
+      [
+       "Yıllık İzin İşlemleri",
+       "https://content.duzce.edu.tr/file/a0dab88e-82bf-4eb0-8bf8-67a63b41a271"
+      ],
+      [
+       "Yurt İçi - Yurt Dışı Görevlendirme",
+       "https://content.duzce.edu.tr/file/96d39f3e-7655-4245-9237-fcb3c8a7795e"
+      ],
+      [
+       "Doğum İzni",
+       "https://content.duzce.edu.tr/file/8bead0da-6151-43e7-857b-0e5a47ec6e10"
+      ],
+      [
+       "Görevden Çekilme (İstifa)",
+       "https://content.duzce.edu.tr/file/c0e8b6e7-ad7c-4988-b8d7-eaff16817a33"
+      ],
+      [
+       "Pasaport Talep",
+       "https://content.duzce.edu.tr/file/0f873653-d1e7-424e-8e62-0f56778d50ed"
+      ],
+      [
+       "Yurt İçi Geçici Görev Yolluğu",
+       "https://content.duzce.edu.tr/file/e74d12d6-130d-4b38-af2a-e11ca5760773"
+      ],
+      [
+       "Yurt İçi Sürekli Görev Yolluğu",
+       "https://content.duzce.edu.tr/file/07443f96-8baa-4b78-8ad6-be2b3b7d79a5"
+      ],
+      [
+       "Maaş İşlemleri",
+       "https://content.duzce.edu.tr/file/68f2d5db-2457-4bd7-b633-6517c4024e9d"
+      ],
+      [
+       "Ek Ders",
+       "https://content.duzce.edu.tr/file/afcd00e5-ab21-4206-8d82-bfeabe21e626"
+      ],
+      [
+       "Taşınır Devir (Giriş) İşlemleri",
+       "https://content.duzce.edu.tr/file/406f558b-63fb-4d4f-ab28-85489ae9fd10"
+      ],
+      [
+       "Hurda Malzeme Çıkış",
+       "https://content.duzce.edu.tr/file/56034377-0381-4110-9e43-d1455e12173b"
+      ],
+      [
+       "Taşınır Yıl Sonu İşlemleri",
+       "https://content.duzce.edu.tr/file/5c2cd488-df4b-4f83-90a5-a0827d01004a"
+      ],
+      [
+       "Zimmetten Düşme İşlemleri",
+       "https://content.duzce.edu.tr/file/5c48bd63-b571-459b-803c-a61e5a6171a0"
+      ],
+      [
+       "Malzeme Giriş",
+       "https://content.duzce.edu.tr/file/4be7a44f-de30-40a2-8893-deddab0298bd"
+      ],
+      [
+       "Taşınır Devir (Çıkış) İşlemleri",
+       "https://content.duzce.edu.tr/file/16705cdb-aee1-4cdb-90ef-0954a827d691"
+      ],
+      [
+       "Satın Alma Yoluyla Malzeme Giriş",
+       "https://content.duzce.edu.tr/file/6d37b135-a9e6-4719-a5f9-f0c1fc75a651"
+      ],
+      [
+       "Tüketim Malzemeleri Çıkış",
+       "https://content.duzce.edu.tr/file/4ffce5ef-81fa-44e4-8d83-22469288f763"
+      ],
+      [
+       "Zimmet Verme İşlemleri",
+       "https://content.duzce.edu.tr/file/42b6ec73-5310-4d96-9b2d-4ca1adaf2059"
+      ]
+     ],
+     "menu_adi": "İş Akış Şemaları"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/2d92/formlar",
+     "baslik": "Formlar",
+     "guncelleme": "2026-10-20",
+     "metin": "a.Ders Programı Şablonu\n\nb.Derslik Programı Şablonu\n\n1.3. Bölüm Kurulu/Program Kurulu Kararları\n\na.Bölüm/Program Kurulu Kararı Üst Yazısı\n\nb.Bölüm/Program Kurulu Kararı\n\n1.4. Görüş Tutanakları\n\nb.Görüş Tutanağı Üst Yazısı\n\n1.5. Harcama Yetkilisi Vekaleti\n\na.Harcama Yetkilisi Vekaletinin Personel Daire Başkanlığına Bildirilmesi\n\nb.Harcama Yetkilisi Vekaletinin Strateji Geliştirme Daire Başkanlığına Bildirilmesi\n\nc.Harcama-Yetkisi Devir Formu\n\n1.6 Gerçekleştirme Görevlisi Vekaleti\n\na.Gerçekleştirme Görevlisi Vekaletinin Strateji Geliştirme Başkanlığına Bildirilmesi\n\nb.Gerceklestirme Görevlisi Vekalet_İmza Sirküsü\n\n1.7 İzin-Rapor vs. gibi İşlemler\n\na.Süt İzni Kullanım Talebi\n\nb.Sağlık Raporu İzni Talebi\n\nc.Yük.Lis.Dokt.Eğitimi İle İlgili Mazeret İzin Talebi\n\nd.Tüm Mazeret İzni Taleplerinin Bölüm Başkanlığı Üst Yazısı\n\n1.8 Kayıtta Kullanılan Belgeler\n\nb.Sabıka Kaydı Beyanı\n\nc.Lise Diploması Eksik Evrak Dilekçesi\n\nd.Kayıt Yaptıran Öğrencilerin Listesi\n\ne.Manuel Öğrenci Belgesi\n\n1.9 Yolluklu ve Yolluksuz Görevlendirmeler\n\na.Yolluklu/Yolluksuz Görevlendirme Talep Yazısı (Talep Eden)\n\nb .Yolluklu/Yolluksuz Görevlendirme Bölüm Başkanlığı Üst Yazıs ı\n\n1.10 Öğrenci Cüppe Dağıtım İşlemleri\n\na.Cüppe İade Tutanağı\n\nb.Cüppe ve Kep İcmal Tablosu\n\n1.11 Dr.Öğr.Üyesi Kadrosuna Yeniden Atanma Aşamaları\n\nc.Düzce Üniversitesi Atama Kriterleri – (Güncel Hali Personel Daire Başkanlığından alınmalıdır)\n\nd.Dr.Öğr.Üyesi Yeniden Atama Bölüm Başkanlığı Üst Yazısı\n\ne.Jüri Üyeliği GörevlendirmeTebliğ Dekanlık Üst Yazısı\n\nf.Jüri Üyeliği Ücreti Talep Dilekçesi (Öğr.Üyesinin ilk atamasında ödenir, yeniden atmalarda ödenmez )\n\n1.12 Öğretim Görevlisi ve Arş.Gör. Kadrosuna Yeniden Atanma Aşamaları\n\na. Öğr.Gör. ve Arş.Gör. Yeniden Atanma İçin Yazacağı Talep Dilekçesi\n\nc.Bölüm Başkanlığının Dekanlığa Teklif Üst Yazı\n\n1.13 Burs Komisyon Tutanağı\n\n1.14 Düzeltici, Önleyici Faaliyet Formu (DÖF)\n\n1.15 Birim Oryantasyon Takip Formu\n\n2.EĞİTİM-ÖĞRETİM İLE İLGİLİ İŞLER\n\n2.1. Öğretim Programı Değişikliği\n\na.Bölüm Kurulu Kararı Üst Yazısı\n\nb.Program Kurulu Kararı\n\nc.Öğretim Programı Değişikliği İntibak Çizelgeleri (Word Formatlı)\n\ne.Karşılaştırma Tablosu (Excel Formatlı)\n\n2.2. Derslerin Gruplara Ayrılma Gerekçeleri\n\na.Bölüm Kurulu Kararı Üst Yazısı\n\nb.Bölüm Kurulu Kararı\n\nc.Derslerin Gruplara Ayrılma Gerekçelerinin Çizelgesi - Tablo 1\n\n2.3 Sınav Tarihleri Belirlenmesi\n\na.Sınav Tarihleri ve Gözetmen Listesi Dekanlığa Bildirme Üst Yazısı\n\nb.Sınav Tarihleri Gözetmen Talep Yazısı Dekanlığa\n\nc.Sınav Komisyon Kurma Talep Bölüm Üst Yazısı\n\nd.Sınav Komisyonu Dekanlık Üst Yazısı\n\n2.4 Mazeret Sınavları\n\na.Mazeret Sınav Hakkı Başvuru Formu\n\nb.Mazeret Sınav Bilgilerinin Gönderilmesi (Rektörlüğe)\n\n2.5 Not Düzeltme/Maddi Hata İşlemi\n\na.Maddi Hata İtiraz Formu\n\nb.Not İşlemleri Formu\n\nb.Sınav Evrakı(Sınav evraklarının bulunduğu zarfın üstündeki etiket)\n\nc.Notbildirim formu - Sınav Sonuç Belgesi (Bakınız 2.5b)\n\nd.Sınav Kağıdı Teslim Tutanağı\n\ne. Diğer Birimlerde Verilen Derslerin Sınav Evrak Teslim Tutanağı\n\n2.7 Ders Devam Muafiyet\n\na.Derse Devam Muafiyet Tablosu\n\nb.Derse Devam Muafiyet Bölüm Başkanlığı Üst Yazısı Dekanlığa\n\nc.Derse Devam Muafiyet Karar ÖİDBŞK ve Bölümlere Dekanlık Üst Yazı\n\n2.8 Kurumlar Arası Yatay Geçiş (KAYG) - Not Ortalaması ve Merkezi Yerleştirme Puanına Göre\n\na.Not Ortamalasına Göre KAYG Basvuru Dilekcesi\n\nb.Merkezi Yerleştirme Puanına Göre KAYG Basvuru Dilekcesi\n\nc.Dekanlığın Bölümlere Yazacağı Üst Yazı (Not Ortalamasına Göre KAYG)\n\nd.Dekanlığın Bölümlere Yazacağı Üst Yazı (Merkezi Yerleştirme Puanına Göre KAYG)\n\ne.Not Ortalamasına Göre Kurumlar Arası Yatay Geçiş Sonuç Değerlendirme Tablosu\n\nf.Merkezi Yerleştirme Puanına Göre Yatay Geçiş Sonuç Değerlendirme Tablosu\n\ng.Yatay Geçiş Muafiyet Tablosu (İntibak Tablosu-Tüm İntibaklarda kullanılabilir)\n\na.Zorunlu Staj Başvuru Formu\n\nb.Staj Rapor Dosyası\n\n2.10 Ders Görevlendirme/Ders Dağılım İşlemleri\n\na.Ek Ders Karşılığı (40.a) Farklı Bir Birimden Öğretim Elamanı Görevlendirme Talebi Üst Yazısı\n\nb.Bölüm Kurulu Karar Örneği ve Ekleri (Dönem Başı Açılacak Dersler ve Ders Paylaşımları)\n\nc.Toplantı Katılım Tutanağı (İmza Föyü)\n\n3.ARAŞTIRMA FAALİYETLERİ İLE İLGİLİ İŞLER\n\na.Araştırma/Çekim vs. Formu\n\nb.Bilimsel Çalışmalara Ait Tablolar\n\nc.Bireysel Çalışma Raporu\n\nd.Kurum Dışı Paydaşlar ve Kurum Etkinlikleri Tablosu\n\n4.1 Öğrenci Konsey Seçimleri\n\nb.Bölüm_Program Temsilcileri Seçim Sonucu Tutanağı\n\nc.Fakülte Temsilciler Kurulu Seçim Sonuç Tutanağı\n\n4.2 Çeşitli Belgeler\n\na.Tebliğ-Tebellüğ Belgesi\n\nSon güncelleme: 20 Ekim 2026",
+     "ekler": [
+      [
+       "a.Bölüm/Program Kurulu Kararı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/8d0be09c-5b68-45b6-ba3f-25009f3ebc76"
+      ],
+      [
+       "b.Bölüm/Program Kurulu Kararı",
+       "https://content.duzce.edu.tr/file/2ecb4f86-dc76-4c33-a0cd-19b21ea20571"
+      ],
+      [
+       "a.Görüş Tutanağı",
+       "https://content.duzce.edu.tr/file/0c50fa8c-ff55-4c1c-89ce-d701cd145d46"
+      ],
+      [
+       "b.Görüş Tutanağı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/fdb58988-1b0e-451a-83a3-774d5a35e8fc"
+      ],
+      [
+       "a.Harcama Yetkilisi Vekaletinin Personel Daire Başkanlığına Bildirilmesi",
+       "https://content.duzce.edu.tr/file/c54fc13c-1c11-4357-aedd-8e56c084fd01"
+      ],
+      [
+       "",
+       "https://stf.duzce.edu.tr/Dokumanlar/stf/1.5b%20Harcama%20Yetkisi%20Vekalet%20Strateji%20ve%20Geli%C5%9Ftirme%20Daire"
+      ],
+      [
+       "b.Harcama Yetkilisi Vekaletinin Strateji Geliştirme Daire Başkanlığına Bildirilmesi",
+       "https://content.duzce.edu.tr/file/4f117e11-8006-48e1-ae60-1759b570a45d"
+      ],
+      [
+       "c.Harcama-Yetkisi Devir Formu",
+       "https://content.duzce.edu.tr/file/67e94fe0-87a5-4723-a88d-53f9ea6d8ca4"
+      ],
+      [
+       "a.Gerçekleştirme Görevlisi Vekaletinin Strateji Geliştirme Başkanlığına Bildirilmesi",
+       "https://content.duzce.edu.tr/file/52526d0e-17aa-4234-abba-e080cebcfcbc"
+      ],
+      [
+       "b.Gerceklestirme Görevlisi Vekalet_İmza Sirküsü",
+       "https://content.duzce.edu.tr/file/480af327-415f-4158-b4a6-983abc5382db"
+      ],
+      [
+       "a.Süt İzni Kullanım Talebi",
+       "https://content.duzce.edu.tr/file/689503f4-9d18-43ab-b044-9ef5690c2cf6"
+      ],
+      [
+       "b.Sağlık Raporu İzni Talebi",
+       "https://content.duzce.edu.tr/file/5cb9cc8f-e110-4077-951e-de36803cb484"
+      ],
+      [
+       "c.Yük.Lis.Dokt.Eğitimi İle İlgili Mazeret İzin Talebi",
+       "https://content.duzce.edu.tr/file/221560b5-a6b4-49bb-b48d-47efe5f89e3e"
+      ],
+      [
+       "d.Tüm Mazeret İzni Taleplerinin Bölüm Başkanlığı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/d714d6b8-0a12-4a6c-a1a3-49d29c26e4df"
+      ],
+      [
+       "a.Etik Sözleşmesi",
+       "https://content.duzce.edu.tr/file/8cbdcf5c-ec23-4b41-b69a-05b75030506f"
+      ],
+      [
+       "b.Sabıka Kaydı Beyanı",
+       "https://content.duzce.edu.tr/file/325a3b81-e857-4fe0-8969-824ec21a9ae8"
+      ],
+      [
+       "c.Lise Diploması Eksik Evrak Dilekçesi",
+       "https://content.duzce.edu.tr/file/f149f9e8-1ed2-4cfb-b851-f39584e3ace6"
+      ],
+      [
+       "d.Kayıt Yaptıran Öğrencilerin Listesi",
+       "https://content.duzce.edu.tr/file/dddd89fc-ff42-4e17-8794-53cf7be92a0e"
+      ],
+      [
+       "e.Manuel Öğrenci Belgesi",
+       "https://content.duzce.edu.tr/file/f1e6fd04-f219-412a-9a0d-3d553c64d205"
+      ],
+      [
+       "a.Yolluklu/Yolluksuz Görevlendirme Talep Yazısı (Talep Eden)",
+       "https://content.duzce.edu.tr/file/047122ca-3f26-4396-9d51-b7dc932e6b8f"
+      ],
+      [
+       "b",
+       "https://stf.duzce.edu.tr/Dokumanlar/stf/1.9b%20Yolluklu-Yolluksuz%20G%C3%B6revlendirme%20B%C3%B6l%C3%BCm%20Ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1%20%C3%9Cst%20Yaz%C4%B1s%C4%B1.docx"
+      ],
+      [
+       ".Yolluklu/Yolluksuz Görevlendirme Bölüm Başkanlığı Üst Yazıs",
+       "https://content.duzce.edu.tr/file/52040db1-50e7-4a38-8921-dc330e7fe469"
+      ],
+      [
+       "a.Cüppe İade Tutanağı",
+       "https://content.duzce.edu.tr/file/26cd5428-e294-41d2-a29d-4eb083664588"
+      ],
+      [
+       "b.Cüppe ve Kep İcmal Tablosu",
+       "https://content.duzce.edu.tr/file/d29312f2-d8bc-4515-9861-247dec791430"
+      ],
+      [
+       "a.Dilekçe",
+       "https://content.duzce.edu.tr/file/d4499729-a9c4-44f7-a60e-bbb92dcf328d"
+      ],
+      [
+       "b.Özgecmis Örneği",
+       "https://content.duzce.edu.tr/file/3e76cd8c-500b-4483-a4e3-8267e77c4838"
+      ],
+      [
+       "d.Dr.Öğr.Üyesi Yeniden Atama Bölüm Başkanlığı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/88543400-cc3c-4366-9c18-1cf6a39f652d"
+      ],
+      [
+       "",
+       "https://stf.duzce.edu.tr/Dokumanlar/stf/1.11e Jüri Üyeliği Görevlendirme Dekanlık Üst Yazısı.docx"
+      ],
+      [
+       "e.Jüri Üyeliği GörevlendirmeTebliğ Dekanlık Üst Yazısı",
+       "https://content.duzce.edu.tr/file/4ef5c1c2-2e25-4fcb-a43f-7f5b02013da1"
+      ],
+      [
+       "f.Jüri Üyeliği Ücreti Talep Dilekçesi (Öğr.Üyesinin ilk atamasında ödenir, yeniden atmalarda ödenmez",
+       "https://content.duzce.edu.tr/file/8752703c-5ae1-4691-8dae-b3cb70b87cb0"
+      ],
+      [
+       "a. Öğr.Gör. ve Arş.Gör. Yeniden Atanma İçin Yazacağı Talep Dilekçesi",
+       "https://content.duzce.edu.tr/file/9dd7a213-2f86-474c-8839-486ae018dcac"
+      ],
+      [
+       "b.Faaliyet Raporu",
+       "https://content.duzce.edu.tr/file/ee350a35-c04a-4d17-9db6-48c9f67e4bf4"
+      ],
+      [
+       "c.Bölüm Başkanlığının Dekanlığa Teklif Üst Yazı",
+       "https://content.duzce.edu.tr/file/7524cdd0-088f-4fa9-a16f-638c7abc3832"
+      ],
+      [
+       "Burs Komisyon Tutanağı",
+       "https://content.duzce.edu.tr/file/6ad8dcd0-3139-4931-acde-ddedae38af9b"
+      ],
+      [
+       "Düzeltici, Önleyici Faaliyet Formu (DÖF)",
+       "https://content.duzce.edu.tr/file/2cdbadf4-e5ab-474b-be04-3be7f53fc551"
+      ],
+      [
+       "Birim Oryantasyon Takip Formu",
+       "https://content.duzce.edu.tr/file/e72f3ab6-e528-4987-99ef-34c11b8fe093"
+      ],
+      [
+       "a.Bölüm Kurulu Kararı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/c27b021e-c356-44f4-af12-eaf39c134597"
+      ],
+      [
+       "b.Program Kurulu Kararı",
+       "https://content.duzce.edu.tr/file/6c3bf3ed-9e2e-4bdc-ae39-858f60ff6847"
+      ],
+      [
+       "c.Öğretim Programı Değişikliği İntibak Çizelgeleri (Word Formatlı)",
+       "https://content.duzce.edu.tr/file/5bf3907e-d8e9-487f-9ac8-768262501f9c"
+      ],
+      [
+       "d.Ders Bilgi Formu",
+       "https://content.duzce.edu.tr/file/0cef9a32-c997-4cfd-9427-f7b6cf323bd1"
+      ],
+      [
+       "e.Karşılaştırma Tablosu (Excel Formatlı)",
+       "https://content.duzce.edu.tr/file/04bdbe22-033e-4b10-a4d3-a7c06ad8fe1f"
+      ],
+      [
+       "a.Bölüm Kurulu Kararı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/9443d415-d820-4adc-8faa-630c6270ca98"
+      ],
+      [
+       "b.Bölüm Kurulu Kararı",
+       "https://content.duzce.edu.tr/file/8129f5ee-1c5d-4fcb-a575-3621d0cd217f"
+      ],
+      [
+       "c.Derslerin Gruplara Ayrılma Gerekçelerinin Çizelgesi - Tablo 1",
+       "https://content.duzce.edu.tr/file/63301805-b339-459f-b72d-e73ef6246f33"
+      ],
+      [
+       "a.Mazeret Sınav Hakkı Başvuru Formu",
+       "https://content.duzce.edu.tr/file/8622ea9f-25e4-47f6-8b63-d200a5a6b7e4"
+      ],
+      [
+       "a.Maddi Hata İtiraz Formu",
+       "https://content.duzce.edu.tr/file/079e1aaf-e864-45a3-bc0f-a928619c4d83"
+      ],
+      [
+       "b.Not İşlemleri Formu",
+       "https://content.duzce.edu.tr/file/a7223641-7c3d-4f2d-b967-3fefe71dec14"
+      ],
+      [
+       "a.Sınav Tutanağı",
+       "https://content.duzce.edu.tr/file/e9df576a-277d-4de3-87cf-1b80075f64de"
+      ],
+      [
+       "b.Sınav Evrakı(Sınav evraklarının bulunduğu zarfın üstündeki etiket)",
+       "https://content.duzce.edu.tr/file/fd7055ff-1c0a-441e-af41-e1343ec4bbaf"
+      ],
+      [
+       "d.Sınav Kağıdı Teslim Tutanağı",
+       "https://content.duzce.edu.tr/file/ef0f59c1-fe12-4fb5-b9c1-b77ba45a3171"
+      ],
+      [
+       "e. Diğer Birimlerde Verilen Derslerin Sınav Evrak Teslim Tutanağı",
+       "https://content.duzce.edu.tr/file/3d79e693-1f64-4020-ba7b-109d0fc10380"
+      ],
+      [
+       "",
+       "https://stf.duzce.edu.tr/Dokumanlar/stf/2.7a Derse devam-muafiyet Tablosu.xlsx"
+      ],
+      [
+       "a.Derse Devam Muafiyet Tablosu",
+       "https://content.duzce.edu.tr/file/3cf99fde-481d-4d44-804c-c03b44893831"
+      ],
+      [
+       "b.Derse Devam Muafiyet Bölüm Başkanlığı Üst Yazısı Dekanlığa",
+       "https://content.duzce.edu.tr/file/f00c1907-7925-4877-aac5-d0e7455239ab"
+      ],
+      [
+       "c.Derse Devam Muafiyet Karar ÖİDBŞK ve Bölümlere Dekanlık Üst Yazı",
+       "https://content.duzce.edu.tr/file/827aa1ab-8a67-4056-bb2f-f410983b7ff8"
+      ],
+      [
+       "a.Not Ortamalasına Göre KAYG Basvuru Dilekcesi",
+       "https://content.duzce.edu.tr/file/9b79b9d8-54cf-42fd-bb72-1999f06be1e2"
+      ],
+      [
+       "b.Merkezi Yerleştirme Puanına Göre KAYG Basvuru Dilekcesi",
+       "https://content.duzce.edu.tr/file/fbf63513-eac1-4bcc-b12b-11092aa1bcc7"
+      ],
+      [
+       "c.Dekanlığın Bölümlere Yazacağı Üst Yazı (Not Ortalamasına Göre KAYG)",
+       "https://content.duzce.edu.tr/file/059dc15a-35e9-4303-a550-8a78123cf0ba"
+      ],
+      [
+       "d.Dekanlığın Bölümlere Yazacağı Üst Yazı (Merkezi Yerleştirme Puanına Göre KAYG)",
+       "https://content.duzce.edu.tr/file/264bc065-7c04-4d9d-a0b9-aa0692e0cdd1"
+      ],
+      [
+       "e.Not Ortalamasına Göre Kurumlar Arası Yatay Geçiş Sonuç Değerlendirme Tablosu",
+       "https://content.duzce.edu.tr/file/cb2be44d-1930-492c-9d46-3f238cbe6f12"
+      ],
+      [
+       "f.Merkezi Yerleştirme Puanına Göre Yatay Geçiş Sonuç Değerlendirme Tablosu",
+       "https://content.duzce.edu.tr/file/67662e22-903f-452f-864d-bf5a2f3feabf"
+      ],
+      [
+       "g.Yatay Geçiş Muafiyet Tablosu (İntibak Tablosu-Tüm İntibaklarda kullanılabilir)",
+       "https://content.duzce.edu.tr/file/6af2f6b6-b33a-4af1-b286-62182628543f"
+      ],
+      [
+       "a.Ek Ders Karşılığı (40.a) Farklı Bir Birimden Öğretim Elamanı Görevlendirme Talebi Üst Yazısı",
+       "https://content.duzce.edu.tr/file/c1c94ab7-f5eb-4930-a264-ace31c84f49a"
+      ],
+      [
+       "b.Bölüm Kurulu Karar Örneği ve Ekleri (Dönem Başı Açılacak Dersler ve Ders Paylaşımları)",
+       "https://content.duzce.edu.tr/file/61780b93-0f54-4d80-b851-0c9a20c720f1"
+      ],
+      [
+       "a.Telafi Formu",
+       "https://content.duzce.edu.tr/file/8f1960df-8172-4298-b98e-78330e216b7b"
+      ],
+      [
+       "a.Tebliğ-Tebellüğ Belgesi",
+       "https://content.duzce.edu.tr/file/6238fa69-4258-4479-ab30-778a1bc398d9"
+      ]
+     ],
+     "menu_adi": "Formlar"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/cb76/sablon-yazilar-kilavuzu",
+     "baslik": "Şablon Yazılar Kılavuzu",
+     "guncelleme": "2026-10-20",
+     "metin": "a.Ders Programı Şablonu\n\nb.Derslik Programı Şablonu\n\n1.3. Bölüm Kurulu/Program Kurulu Kararları\n\na.Bölüm/Program Kurulu Kararı Üst Yazısı\n\nb.Bölüm/Program Kurulu Kararı\n\n1.4. Görüş Tutanakları\n\nb.Görüş Tutanağı Üst Yazısı\n\n1.5. Harcama Yetkilisi Vekaleti\n\na.Harcama Yetkilisi Vekaletinin Personel Daire Başkanlığına Bildirilmesi\n\nb.Harcama Yetkilisi Vekaletinin Strateji Geliştirme Daire Başkanlığına Bildirilmesi\n\nc.Harcama-Yetkisi Devir Formu\n\n1.6 Gerçekleştirme Görevlisi Vekaleti\n\na.Gerçekleştirme Görevlisi Vekaletinin Strateji Geliştirme Başkanlığına Bildirilmesi\n\nb.Gerceklestirme Görevlisi Vekalet_İmza Sirküsü\n\n1.7 İzin-Rapor vs. gibi İşlemler\n\na.Süt İzni Kullanım Talebi\n\nb.Sağlık Raporu İzni Talebi\n\nc.Yük.Lis.Dokt.Eğitimi İle İlgili Mazeret İzin Talebi\n\nd.Tüm Mazeret İzni Taleplerinin Bölüm Başkanlığı Üst Yazısı\n\n1.8 Kayıtta Kullanılan Belgeler\n\nb.Sabıka Kaydı Beyanı\n\nc.Lise Diploması Eksik Evrak Dilekçesi\n\nd.Kayıt Yaptıran Öğrencilerin Listesi\n\ne.Manuel Öğrenci Belgesi\n\n1.9 Yolluklu ve Yolluksuz Görevlendirmeler\n\na.Yolluklu/Yolluksuz Görevlendirme Talep Yazısı (Talep Eden)\n\nb .Yolluklu/Yolluksuz Görevlendirme Bölüm Başkanlığı Üst Yazıs ı\n\n1.10 Öğrenci Cüppe Dağıtım İşlemleri\n\na.Cüppe İade Tutanağı\n\nb.Cüppe ve Kep İcmal Tablosu\n\n1.11 Dr.Öğr.Üyesi Kadrosuna Yeniden Atanma Aşamaları\n\nc.Düzce Üniversitesi Atama Kriterleri – (Güncel Hali Personel Daire Başkanlığından alınmalıdır)\n\nd.Dr.Öğr.Üyesi Yeniden Atama Bölüm Başkanlığı Üst Yazısı\n\ne.Jüri Üyeliği GörevlendirmeTebliğ Dekanlık Üst Yazısı\n\nf.Jüri Üyeliği Ücreti Talep Dilekçesi (Öğr.Üyesinin ilk atamasında ödenir, yeniden atmalarda ödenmez )\n\n1.12 Öğretim Görevlisi ve Arş.Gör. Kadrosuna Yeniden Atanma Aşamaları\n\na. Öğr.Gör. ve Arş.Gör. Yeniden Atanma İçin Yazacağı Talep Dilekçesi\n\nc.Bölüm Başkanlığının Dekanlığa Teklif Üst Yazı\n\n1.13 Burs Komisyon Tutanağı\n\n1.14 Düzeltici, Önleyici Faaliyet Formu (DÖF)\n\n1.15 Birim Oryantasyon Takip Formu\n\n2.EĞİTİM-ÖĞRETİM İLE İLGİLİ İŞLER\n\n2.1. Öğretim Programı Değişikliği\n\na.Bölüm Kurulu Kararı Üst Yazısı\n\nb.Program Kurulu Kararı\n\nc.Öğretim Programı Değişikliği İntibak Çizelgeleri (Word Formatlı)\n\ne.Karşılaştırma Tablosu (Excel Formatlı)\n\n2.2. Derslerin Gruplara Ayrılma Gerekçeleri\n\na.Bölüm Kurulu Kararı Üst Yazısı\n\nb.Bölüm Kurulu Kararı\n\nc.Derslerin Gruplara Ayrılma Gerekçelerinin Çizelgesi - Tablo 1\n\n2.3 Sınav Tarihleri Belirlenmesi\n\na.Sınav Tarihleri ve Gözetmen Listesi Dekanlığa Bildirme Üst Yazısı\n\nb.Sınav Tarihleri Gözetmen Talep Yazısı Dekanlığa\n\nc.Sınav Komisyon Kurma Talep Bölüm Üst Yazısı\n\nd.Sınav Komisyonu Dekanlık Üst Yazısı\n\n2.4 Mazeret Sınavları\n\na.Mazeret Sınav Hakkı Başvuru Formu\n\nb.Mazeret Sınav Bilgilerinin Gönderilmesi (Rektörlüğe)\n\n2.5 Not Düzeltme/Maddi Hata İşlemi\n\na.Maddi Hata İtiraz Formu\n\nb.Not İşlemleri Formu\n\nb.Sınav Evrakı(Sınav evraklarının bulunduğu zarfın üstündeki etiket)\n\nc.Notbildirim formu - Sınav Sonuç Belgesi (Bakınız 2.5b)\n\nd.Sınav Kağıdı Teslim Tutanağı\n\ne. Diğer Birimlerde Verilen Derslerin Sınav Evrak Teslim Tutanağı\n\n2.7 Ders Devam Muafiyet\n\na.Derse Devam Muafiyet Tablosu\n\nb.Derse Devam Muafiyet Bölüm Başkanlığı Üst Yazısı Dekanlığa\n\nc.Derse Devam Muafiyet Karar ÖİDBŞK ve Bölümlere Dekanlık Üst Yazı\n\n2.8 Kurumlar Arası Yatay Geçiş (KAYG) - Not Ortalaması ve Merkezi Yerleştirme Puanına Göre\n\na.Not Ortamalasına Göre KAYG Basvuru Dilekcesi\n\nb.Merkezi Yerleştirme Puanına Göre KAYG Basvuru Dilekcesi\n\nc.Dekanlığın Bölümlere Yazacağı Üst Yazı (Not Ortalamasına Göre KAYG)\n\nd.Dekanlığın Bölümlere Yazacağı Üst Yazı (Merkezi Yerleştirme Puanına Göre KAYG)\n\ne.Not Ortalamasına Göre Kurumlar Arası Yatay Geçiş Sonuç Değerlendirme Tablosu\n\nf.Merkezi Yerleştirme Puanına Göre Yatay Geçiş Sonuç Değerlendirme Tablosu\n\ng.Yatay Geçiş Muafiyet Tablosu (İntibak Tablosu-Tüm İntibaklarda kullanılabilir)\n\na.Zorunlu Staj Başvuru Formu\n\nb.Staj Rapor Dosyası\n\n2.10 Ders Görevlendirme/Ders Dağılım İşlemleri\n\na.Ek Ders Karşılığı (40.a) Farklı Bir Birimden Öğretim Elamanı Görevlendirme Talebi Üst Yazısı\n\nb.Bölüm Kurulu Karar Örneği ve Ekleri (Dönem Başı Açılacak Dersler ve Ders Paylaşımları)\n\nc.Toplantı Katılım Tutanağı (İmza Föyü)\n\n3.ARAŞTIRMA FAALİYETLERİ İLE İLGİLİ İŞLER\n\na.Araştırma/Çekim vs. Formu\n\nb.Bilimsel Çalışmalara Ait Tablolar\n\nc.Bireysel Çalışma Raporu\n\nd.Kurum Dışı Paydaşlar ve Kurum Etkinlikleri Tablosu\n\n4.1 Öğrenci Konsey Seçimleri\n\nb.Bölüm_Program Temsilcileri Seçim Sonucu Tutanağı\n\nc.Fakülte Temsilciler Kurulu Seçim Sonuç Tutanağı\n\n4.2 Çeşitli Belgeler\n\na.Tebliğ-Tebellüğ Belgesi\n\nSon güncelleme: 20 Ekim 2026",
+     "ekler": [
+      [
+       "a.Bölüm/Program Kurulu Kararı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/8d0be09c-5b68-45b6-ba3f-25009f3ebc76"
+      ],
+      [
+       "b.Bölüm/Program Kurulu Kararı",
+       "https://content.duzce.edu.tr/file/2ecb4f86-dc76-4c33-a0cd-19b21ea20571"
+      ],
+      [
+       "a.Görüş Tutanağı",
+       "https://content.duzce.edu.tr/file/0c50fa8c-ff55-4c1c-89ce-d701cd145d46"
+      ],
+      [
+       "b.Görüş Tutanağı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/fdb58988-1b0e-451a-83a3-774d5a35e8fc"
+      ],
+      [
+       "a.Harcama Yetkilisi Vekaletinin Personel Daire Başkanlığına Bildirilmesi",
+       "https://content.duzce.edu.tr/file/c54fc13c-1c11-4357-aedd-8e56c084fd01"
+      ],
+      [
+       "",
+       "https://stf.duzce.edu.tr/Dokumanlar/stf/1.5b%20Harcama%20Yetkisi%20Vekalet%20Strateji%20ve%20Geli%C5%9Ftirme%20Daire"
+      ],
+      [
+       "b.Harcama Yetkilisi Vekaletinin Strateji Geliştirme Daire Başkanlığına Bildirilmesi",
+       "https://content.duzce.edu.tr/file/4f117e11-8006-48e1-ae60-1759b570a45d"
+      ],
+      [
+       "c.Harcama-Yetkisi Devir Formu",
+       "https://content.duzce.edu.tr/file/67e94fe0-87a5-4723-a88d-53f9ea6d8ca4"
+      ],
+      [
+       "a.Gerçekleştirme Görevlisi Vekaletinin Strateji Geliştirme Başkanlığına Bildirilmesi",
+       "https://content.duzce.edu.tr/file/52526d0e-17aa-4234-abba-e080cebcfcbc"
+      ],
+      [
+       "b.Gerceklestirme Görevlisi Vekalet_İmza Sirküsü",
+       "https://content.duzce.edu.tr/file/480af327-415f-4158-b4a6-983abc5382db"
+      ],
+      [
+       "a.Süt İzni Kullanım Talebi",
+       "https://content.duzce.edu.tr/file/689503f4-9d18-43ab-b044-9ef5690c2cf6"
+      ],
+      [
+       "b.Sağlık Raporu İzni Talebi",
+       "https://content.duzce.edu.tr/file/5cb9cc8f-e110-4077-951e-de36803cb484"
+      ],
+      [
+       "c.Yük.Lis.Dokt.Eğitimi İle İlgili Mazeret İzin Talebi",
+       "https://content.duzce.edu.tr/file/221560b5-a6b4-49bb-b48d-47efe5f89e3e"
+      ],
+      [
+       "d.Tüm Mazeret İzni Taleplerinin Bölüm Başkanlığı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/d714d6b8-0a12-4a6c-a1a3-49d29c26e4df"
+      ],
+      [
+       "a.Etik Sözleşmesi",
+       "https://content.duzce.edu.tr/file/8cbdcf5c-ec23-4b41-b69a-05b75030506f"
+      ],
+      [
+       "b.Sabıka Kaydı Beyanı",
+       "https://content.duzce.edu.tr/file/325a3b81-e857-4fe0-8969-824ec21a9ae8"
+      ],
+      [
+       "c.Lise Diploması Eksik Evrak Dilekçesi",
+       "https://content.duzce.edu.tr/file/f149f9e8-1ed2-4cfb-b851-f39584e3ace6"
+      ],
+      [
+       "d.Kayıt Yaptıran Öğrencilerin Listesi",
+       "https://content.duzce.edu.tr/file/dddd89fc-ff42-4e17-8794-53cf7be92a0e"
+      ],
+      [
+       "e.Manuel Öğrenci Belgesi",
+       "https://content.duzce.edu.tr/file/f1e6fd04-f219-412a-9a0d-3d553c64d205"
+      ],
+      [
+       "a.Yolluklu/Yolluksuz Görevlendirme Talep Yazısı (Talep Eden)",
+       "https://content.duzce.edu.tr/file/047122ca-3f26-4396-9d51-b7dc932e6b8f"
+      ],
+      [
+       "b",
+       "https://stf.duzce.edu.tr/Dokumanlar/stf/1.9b%20Yolluklu-Yolluksuz%20G%C3%B6revlendirme%20B%C3%B6l%C3%BCm%20Ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1%20%C3%9Cst%20Yaz%C4%B1s%C4%B1.docx"
+      ],
+      [
+       ".Yolluklu/Yolluksuz Görevlendirme Bölüm Başkanlığı Üst Yazıs",
+       "https://content.duzce.edu.tr/file/52040db1-50e7-4a38-8921-dc330e7fe469"
+      ],
+      [
+       "a.Cüppe İade Tutanağı",
+       "https://content.duzce.edu.tr/file/26cd5428-e294-41d2-a29d-4eb083664588"
+      ],
+      [
+       "b.Cüppe ve Kep İcmal Tablosu",
+       "https://content.duzce.edu.tr/file/d29312f2-d8bc-4515-9861-247dec791430"
+      ],
+      [
+       "a.Dilekçe",
+       "https://content.duzce.edu.tr/file/d4499729-a9c4-44f7-a60e-bbb92dcf328d"
+      ],
+      [
+       "b.Özgecmis Örneği",
+       "https://content.duzce.edu.tr/file/3e76cd8c-500b-4483-a4e3-8267e77c4838"
+      ],
+      [
+       "d.Dr.Öğr.Üyesi Yeniden Atama Bölüm Başkanlığı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/88543400-cc3c-4366-9c18-1cf6a39f652d"
+      ],
+      [
+       "",
+       "https://stf.duzce.edu.tr/Dokumanlar/stf/1.11e Jüri Üyeliği Görevlendirme Dekanlık Üst Yazısı.docx"
+      ],
+      [
+       "e.Jüri Üyeliği GörevlendirmeTebliğ Dekanlık Üst Yazısı",
+       "https://content.duzce.edu.tr/file/4ef5c1c2-2e25-4fcb-a43f-7f5b02013da1"
+      ],
+      [
+       "f.Jüri Üyeliği Ücreti Talep Dilekçesi (Öğr.Üyesinin ilk atamasında ödenir, yeniden atmalarda ödenmez",
+       "https://content.duzce.edu.tr/file/8752703c-5ae1-4691-8dae-b3cb70b87cb0"
+      ],
+      [
+       "a. Öğr.Gör. ve Arş.Gör. Yeniden Atanma İçin Yazacağı Talep Dilekçesi",
+       "https://content.duzce.edu.tr/file/9dd7a213-2f86-474c-8839-486ae018dcac"
+      ],
+      [
+       "b.Faaliyet Raporu",
+       "https://content.duzce.edu.tr/file/ee350a35-c04a-4d17-9db6-48c9f67e4bf4"
+      ],
+      [
+       "c.Bölüm Başkanlığının Dekanlığa Teklif Üst Yazı",
+       "https://content.duzce.edu.tr/file/7524cdd0-088f-4fa9-a16f-638c7abc3832"
+      ],
+      [
+       "Burs Komisyon Tutanağı",
+       "https://content.duzce.edu.tr/file/6ad8dcd0-3139-4931-acde-ddedae38af9b"
+      ],
+      [
+       "Düzeltici, Önleyici Faaliyet Formu (DÖF)",
+       "https://content.duzce.edu.tr/file/2cdbadf4-e5ab-474b-be04-3be7f53fc551"
+      ],
+      [
+       "Birim Oryantasyon Takip Formu",
+       "https://content.duzce.edu.tr/file/e72f3ab6-e528-4987-99ef-34c11b8fe093"
+      ],
+      [
+       "a.Bölüm Kurulu Kararı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/c27b021e-c356-44f4-af12-eaf39c134597"
+      ],
+      [
+       "b.Program Kurulu Kararı",
+       "https://content.duzce.edu.tr/file/6c3bf3ed-9e2e-4bdc-ae39-858f60ff6847"
+      ],
+      [
+       "c.Öğretim Programı Değişikliği İntibak Çizelgeleri (Word Formatlı)",
+       "https://content.duzce.edu.tr/file/5bf3907e-d8e9-487f-9ac8-768262501f9c"
+      ],
+      [
+       "d.Ders Bilgi Formu",
+       "https://content.duzce.edu.tr/file/0cef9a32-c997-4cfd-9427-f7b6cf323bd1"
+      ],
+      [
+       "e.Karşılaştırma Tablosu (Excel Formatlı)",
+       "https://content.duzce.edu.tr/file/04bdbe22-033e-4b10-a4d3-a7c06ad8fe1f"
+      ],
+      [
+       "a.Bölüm Kurulu Kararı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/9443d415-d820-4adc-8faa-630c6270ca98"
+      ],
+      [
+       "b.Bölüm Kurulu Kararı",
+       "https://content.duzce.edu.tr/file/8129f5ee-1c5d-4fcb-a575-3621d0cd217f"
+      ],
+      [
+       "c.Derslerin Gruplara Ayrılma Gerekçelerinin Çizelgesi - Tablo 1",
+       "https://content.duzce.edu.tr/file/63301805-b339-459f-b72d-e73ef6246f33"
+      ],
+      [
+       "a.Mazeret Sınav Hakkı Başvuru Formu",
+       "https://content.duzce.edu.tr/file/8622ea9f-25e4-47f6-8b63-d200a5a6b7e4"
+      ],
+      [
+       "a.Maddi Hata İtiraz Formu",
+       "https://content.duzce.edu.tr/file/079e1aaf-e864-45a3-bc0f-a928619c4d83"
+      ],
+      [
+       "b.Not İşlemleri Formu",
+       "https://content.duzce.edu.tr/file/a7223641-7c3d-4f2d-b967-3fefe71dec14"
+      ],
+      [
+       "a.Sınav Tutanağı",
+       "https://content.duzce.edu.tr/file/e9df576a-277d-4de3-87cf-1b80075f64de"
+      ],
+      [
+       "b.Sınav Evrakı(Sınav evraklarının bulunduğu zarfın üstündeki etiket)",
+       "https://content.duzce.edu.tr/file/fd7055ff-1c0a-441e-af41-e1343ec4bbaf"
+      ],
+      [
+       "d.Sınav Kağıdı Teslim Tutanağı",
+       "https://content.duzce.edu.tr/file/ef0f59c1-fe12-4fb5-b9c1-b77ba45a3171"
+      ],
+      [
+       "e. Diğer Birimlerde Verilen Derslerin Sınav Evrak Teslim Tutanağı",
+       "https://content.duzce.edu.tr/file/3d79e693-1f64-4020-ba7b-109d0fc10380"
+      ],
+      [
+       "",
+       "https://stf.duzce.edu.tr/Dokumanlar/stf/2.7a Derse devam-muafiyet Tablosu.xlsx"
+      ],
+      [
+       "a.Derse Devam Muafiyet Tablosu",
+       "https://content.duzce.edu.tr/file/3cf99fde-481d-4d44-804c-c03b44893831"
+      ],
+      [
+       "b.Derse Devam Muafiyet Bölüm Başkanlığı Üst Yazısı Dekanlığa",
+       "https://content.duzce.edu.tr/file/f00c1907-7925-4877-aac5-d0e7455239ab"
+      ],
+      [
+       "c.Derse Devam Muafiyet Karar ÖİDBŞK ve Bölümlere Dekanlık Üst Yazı",
+       "https://content.duzce.edu.tr/file/827aa1ab-8a67-4056-bb2f-f410983b7ff8"
+      ],
+      [
+       "a.Not Ortamalasına Göre KAYG Basvuru Dilekcesi",
+       "https://content.duzce.edu.tr/file/9b79b9d8-54cf-42fd-bb72-1999f06be1e2"
+      ],
+      [
+       "b.Merkezi Yerleştirme Puanına Göre KAYG Basvuru Dilekcesi",
+       "https://content.duzce.edu.tr/file/fbf63513-eac1-4bcc-b12b-11092aa1bcc7"
+      ],
+      [
+       "c.Dekanlığın Bölümlere Yazacağı Üst Yazı (Not Ortalamasına Göre KAYG)",
+       "https://content.duzce.edu.tr/file/059dc15a-35e9-4303-a550-8a78123cf0ba"
+      ],
+      [
+       "d.Dekanlığın Bölümlere Yazacağı Üst Yazı (Merkezi Yerleştirme Puanına Göre KAYG)",
+       "https://content.duzce.edu.tr/file/264bc065-7c04-4d9d-a0b9-aa0692e0cdd1"
+      ],
+      [
+       "e.Not Ortalamasına Göre Kurumlar Arası Yatay Geçiş Sonuç Değerlendirme Tablosu",
+       "https://content.duzce.edu.tr/file/cb2be44d-1930-492c-9d46-3f238cbe6f12"
+      ],
+      [
+       "f.Merkezi Yerleştirme Puanına Göre Yatay Geçiş Sonuç Değerlendirme Tablosu",
+       "https://content.duzce.edu.tr/file/67662e22-903f-452f-864d-bf5a2f3feabf"
+      ],
+      [
+       "g.Yatay Geçiş Muafiyet Tablosu (İntibak Tablosu-Tüm İntibaklarda kullanılabilir)",
+       "https://content.duzce.edu.tr/file/6af2f6b6-b33a-4af1-b286-62182628543f"
+      ],
+      [
+       "a.Ek Ders Karşılığı (40.a) Farklı Bir Birimden Öğretim Elamanı Görevlendirme Talebi Üst Yazısı",
+       "https://content.duzce.edu.tr/file/c1c94ab7-f5eb-4930-a264-ace31c84f49a"
+      ],
+      [
+       "b.Bölüm Kurulu Karar Örneği ve Ekleri (Dönem Başı Açılacak Dersler ve Ders Paylaşımları)",
+       "https://content.duzce.edu.tr/file/61780b93-0f54-4d80-b851-0c9a20c720f1"
+      ],
+      [
+       "a.Telafi Formu",
+       "https://content.duzce.edu.tr/file/8f1960df-8172-4298-b98e-78330e216b7b"
+      ],
+      [
+       "a.Tebliğ-Tebellüğ Belgesi",
+       "https://content.duzce.edu.tr/file/6238fa69-4258-4479-ab30-778a1bc398d9"
+      ]
+     ],
+     "menu_adi": "Şablon Yazılar Kılavuzu"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/75c0/akademik-danismanlik",
+     "baslik": "Akademik Danışmanlık",
+     "guncelleme": "2026-10-20",
+     "metin": "Son güncelleme: 20 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Akademik Danışmanlık"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/1d75/ders-programlari",
+     "baslik": "Ders Programları",
+     "guncelleme": "2026-10-20",
+     "metin": "Radyo, Televizyon ve Sinema\n\nGörsel İletişim Tasarımı\n\nResim Bölümü UGS Kodlu Dersler\n\nSon güncelleme: 20 Ekim 2026",
+     "ekler": [
+      [
+       "Radyo, Televizyon ve Sinema",
+       "https://content.duzce.edu.tr/file/8b97e8cd-ea87-4586-a24d-2742834e2970"
+      ],
+      [
+       "Görsel İletişim Tasarımı",
+       "https://content.duzce.edu.tr/file/b0d78f05-f7c9-4fe1-b4b4-9cc34adc9811"
+      ],
+      [
+       "Sahne Sanatları",
+       "https://content.duzce.edu.tr/file/af3f08b6-e6e0-4592-8b0c-4bb0803e1f6b"
+      ],
+      [
+       "Mimarlık",
+       "https://content.duzce.edu.tr/file/2282acd9-9d95-4f61-a040-cd9b8b93d6b2"
+      ],
+      [
+       "Heykel",
+       "https://content.duzce.edu.tr/file/4c736c64-4172-4d0d-abe8-cbe66be26087"
+      ],
+      [
+       "Resim",
+       "https://content.duzce.edu.tr/file/5d1104ce-62ef-44af-9ecc-4d38cb9bdc0b"
+      ],
+      [
+       "Resim Bölümü UGS Kodlu Dersler",
+       "https://content.duzce.edu.tr/file/281cbfe9-bca7-4444-9cc5-1e4c0545c5ed"
+      ]
+     ],
+     "menu_adi": "Ders Programları"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/c485/sinav-programi",
+     "baslik": "Sınav Programı",
+     "guncelleme": "2026-10-20",
+     "metin": "Son güncelleme: 20 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Sınav Programı"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/c1a0/sinav-kurallari",
+     "baslik": "Sınav Kuralları",
+     "guncelleme": "2026-10-20",
+     "metin": "Son güncelleme: 20 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Sınav Kuralları"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/2e9a/cift-anadal-programi-cap",
+     "baslik": "Çift Anadal Programı (ÇAP)",
+     "guncelleme": "2026-10-20",
+     "metin": "Son güncelleme: 20 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Çift Anadal Programı (ÇAP)"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/123c/ozel-gereksinimi-olan-ogrenci-danismanligi",
+     "baslik": "Özel Gereksinimi Olan Öğrenci Danışmanlığı",
+     "guncelleme": "2026-10-20",
+     "metin": "Son güncelleme: 20 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Özel Gereksinimi Olan Öğrenci Danışmanlığı"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/f30f/staj",
+     "baslik": "Staj",
+     "guncelleme": "2026-10-20",
+     "metin": "Son güncelleme: 20 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Staj"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/6618/ulusal-staj-programi",
+     "baslik": "Ulusal Staj Programı",
+     "guncelleme": "2026-10-20",
+     "metin": "Son güncelleme: 20 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Ulusal Staj Programı"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari",
+     "baslik": "Öğrenci Formları",
+     "guncelleme": "2026-12-13",
+     "metin": "STMF-FR-001 Belge Talep Formu\n\nSTMF-FR-002 Mezuniyet Başvurusu Formu\n\nSTMF-FR-003 Ders Kayıt Formu\n\nSTMF-FR-004 Ders Saydırma-Sildirme Formu\n\nSTMF-FR-005 Öğrenci Kimlik Kart Talep Formu\n\nSTMF-FR-006 Muafiyet Başvuru Formu\n\nSTMF-FR-007 Ders Aktarma Formu\n\nSTMF-FR-008 Kayıt Dondurma Dilekçesi\n\nSTMF-FR-009 Harç İadesi Talep Formu\n\nSTMF-FR-010 İlişik Kesme Formu\n\nSTMF-FR-011 Sınav Notuna İtiraz Maddi Hata Başvuru Formu\n\nSTMF-FR-012 Mazeret Sınavı Başvuru Formu\n\nSTMF-FR-013 AKTS Değişiklik Formu\n\nSTMF-FR-014 Çift Anadal-Yan Dal Başvuru Formu\n\nSTMF-FR-015 Tek-Çift Ders Sınavı Başvuru Formu\n\nSTMF-FR-016 Azami Süre Sonu Sınav Başvuru Formu\n\nSTMF-FR-017 Hazırlık Tercihi Değiştirme Dilekçesi\n\nSTMF-FR-018 Yaz Okulunda Başka Okuldan Ders Alma Dilekçesi\n\nSTMF-FR-019 Yatay Geçişe Engel Olmadığına Dair Belge İstek Formu\n\nSTMF-FR-020 Yatay Geçiş Yapılmadığına Dair Belge İstek Formu\n\nSTMF-FR-021 Bilimsel Araştırma ve Yayın Etik Kurulu Başvuru Formu\n\nSTMF-FR-022 Kardeş İndirimi Formu (Kendisi ve Ailesi Türkiye'de İkamet İzni Almış Yabancı Uyruklu Öğrenciler İçin)\n\nSTMF-FR-023 Ön Lisans Diploması Talep Formu\n\nUluslararası Öğrenci Beyan Formu\n\nSTMF-AN-001 İşveren Değerlendirme Anketi\n\nSTMF-AN-002 Öğrenci Staj Değerlendirme Anketi\n\nSon güncelleme: 13 Aralık 2026",
+     "ekler": [
+      [
+       "STMF-FR-001 Belge Talep Formu",
+       "https://content.duzce.edu.tr/file/27d26e60-5897-4e7a-b544-d6b66f2281b7"
+      ],
+      [
+       "STMF-FR-002 Mezuniyet Başvurusu Formu",
+       "https://content.duzce.edu.tr/file/900317c5-f2e0-4c70-9b8c-293cb5351d45"
+      ],
+      [
+       "STMF-FR-003 Ders Kayıt Formu",
+       "https://content.duzce.edu.tr/file/f035d0ac-7a47-49ca-aca3-1f896aba521a"
+      ],
+      [
+       "STMF-FR-004 Ders Saydırma-Sildirme Formu",
+       "https://content.duzce.edu.tr/file/93bf5251-3c7f-4e20-9397-11573f97a3aa"
+      ],
+      [
+       "STMF-FR-005 Öğrenci Kimlik Kart Talep Formu",
+       "https://content.duzce.edu.tr/file/284fa25f-2f5f-4eda-be7c-faae6e4d141e"
+      ],
+      [
+       "STMF-FR-006 Muafiyet Başvuru Formu",
+       "https://content.duzce.edu.tr/file/68096393-47e3-4b62-8ba7-4c8f6f0b1281"
+      ],
+      [
+       "STMF-FR-007 Ders Aktarma Formu",
+       "https://content.duzce.edu.tr/file/54eff9f5-efa5-4365-b5bf-07860a92aba0"
+      ],
+      [
+       "STMF-FR-008 Kayıt Dondurma Dilekçesi",
+       "https://content.duzce.edu.tr/file/fb220a99-e317-4fea-894a-7520c3f80a12"
+      ],
+      [
+       "STMF-FR-009 Harç İadesi Talep Formu",
+       "https://content.duzce.edu.tr/file/ee2ef700-9469-408b-ac5f-ae8a4a0ce00e"
+      ],
+      [
+       "STMF-FR-010 İlişik Kesme Formu",
+       "https://content.duzce.edu.tr/file/1834a04f-d116-456b-a621-16e256c2a54b"
+      ],
+      [
+       "STMF-FR-011 Sınav Notuna İtiraz Maddi Hata Başvuru Formu",
+       "https://content.duzce.edu.tr/file/a0647137-488e-40d9-bcc9-6d59ef28f774"
+      ],
+      [
+       "STMF-FR-012 Mazeret Sınavı Başvuru Formu",
+       "https://content.duzce.edu.tr/file/eb746670-6aeb-4ab7-b44a-999d2d4b2b5d"
+      ],
+      [
+       "STMF-FR-013 AKTS Değişiklik Formu",
+       "https://content.duzce.edu.tr/file/3d46541f-5834-497f-a17f-e7091f3d8a98"
+      ],
+      [
+       "STMF-FR-014 Çift Anadal-Yan Dal Başvuru Formu",
+       "https://content.duzce.edu.tr/file/d0df762e-e72c-4894-acb1-61aed8cda7dd"
+      ],
+      [
+       "STMF-FR-015 Tek-Çift Ders Sınavı Başvuru Formu",
+       "https://content.duzce.edu.tr/file/499eaa06-bc7c-4f15-85dc-2da42afc4e4e"
+      ],
+      [
+       "STMF-FR-016 Azami Süre Sonu Sınav Başvuru Formu",
+       "https://content.duzce.edu.tr/file/5988e6fc-d059-4466-acbb-99e44e031ba8"
+      ],
+      [
+       "STMF-FR-017 Hazırlık Tercihi Değiştirme Dilekçesi",
+       "https://content.duzce.edu.tr/file/c75c3737-c21a-4f7b-9c1a-84bf50277209"
+      ],
+      [
+       "STMF-FR-018 Yaz Okulunda Başka Okuldan Ders Alma Dilekçesi",
+       "https://content.duzce.edu.tr/file/8353b6a5-9c95-4c70-98a7-e4f2222f2925"
+      ],
+      [
+       "STMF-FR-019 Yatay Geçişe Engel Olmadığına Dair Belge İstek Formu",
+       "https://content.duzce.edu.tr/file/fa68c5c9-19d8-4ee8-a86f-9e28df9ac51c"
+      ],
+      [
+       "STMF-FR-020 Yatay Geçiş Yapılmadığına Dair Belge İstek Formu",
+       "https://content.duzce.edu.tr/file/d0823a6c-9b3d-4bfd-b03e-7dffd1d5ac12"
+      ],
+      [
+       "STMF-FR-021 Bilimsel Araştırma ve Yayın Etik Kurulu Başvuru Formu",
+       "https://content.duzce.edu.tr/file/12661134-3b56-4b5d-b650-a615629a8f2e"
+      ],
+      [
+       "STMF-FR-022 Kardeş İndirimi Formu (Kendisi ve Ailesi Türkiye'de İkamet İzni Almış Yabancı Uyruklu Öğrenciler İçin)",
+       "https://content.duzce.edu.tr/file/1d9a2d7e-942d-4d9f-8ddb-256b34de7445"
+      ],
+      [
+       "STMF-FR-023 Ön Lisans Diploması Talep Formu",
+       "https://content.duzce.edu.tr/file/6cca69dc-5726-4256-b749-eaab7b7a4f29"
+      ],
+      [
+       "Uluslararası Öğrenci Beyan Formu",
+       "https://content.duzce.edu.tr/file/c225fb9d-0e2b-4329-b8db-dc1108ef541c"
+      ],
+      [
+       "STMF-AN-001 İşveren Değerlendirme Anketi",
+       "https://content.duzce.edu.tr/file/c213632b-8b4e-4a67-9294-e9299769a973"
+      ],
+      [
+       "STMF-AN-002 Öğrenci Staj Değerlendirme Anketi",
+       "https://content.duzce.edu.tr/file/192e1e7c-9c23-4816-9c49-ba0e426f6db6"
+      ]
+     ],
+     "menu_adi": "Öğrenci Formları"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/5e1e/endustriyel-tasarim",
+     "baslik": "Endüstriyel Tasarım",
+     "guncelleme": "2026-02-05",
+     "metin": "Bölümümüze henüz öğrenci alınmamaktadır.\n\nEndüstriyel Tasarım Bölümünün temel hedefi; kullanıcı deneyimini temel alarak bir ürünü, sistemi veya hizmeti geliştirebilecek; var olan ve olabilecekleri değerlendirme ve kullanıcı odaklı problem çözme yetilerine sahip uzmanlar yetiştirmektir.\n\nEndüstriyel Tasarım eğitiminde; ürün geliştirme sürecinde, kullanıcının ürünle ilişkili işlevsel, duygusal, estetik deneyimi detaylı bir şekilde çözümleyebilme ve bu çözümlemenin ardından ürünün üretim aşamalarını da dikkate alarak belirlenen ihtiyaçlara yönelik tasarım çözümleri geliştirebilme becerilerini geliştirmek amacıyla teorik ve uygulamalı dersler gerçekleştirilmektedir. Öğrenciler bu süreç sonunda tasarım düşüncesi ve üç boyutlu düşünme becerisi kazanmaktadır.\n\nMezun öğrenciler otomotiv, bilişim, tüketici elektroniği, plastik, mobilya, kamu, gibi pek çok farklı sektörde, büyük veya küçük firmalarda ürün, hizmet ya da sistem tasarımı konusunda çalışma olanaklarına sahiptir.\n\nSon güncelleme: 05 Şubat 2026",
+     "ekler": [],
+     "menu_adi": "Endüstriyel Tasarım"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/9d68/geleneksel-turk-sanatlari",
+     "baslik": "Geleneksel Türk Sanatları",
+     "guncelleme": "2021-03-26",
+     "metin": "Bölümümüze henüz öğrenci alınmamaktadır.\n\nGeleneksel El Sanatları bölümü, alanında farklı disiplinlerden beslenerek, ülkemize özgü değerlerin ve motiflerin korunması, aktarılması ve yeniden uygulanması noktasında öncü bir yaklaşıma sahiptir. Program kapsamında ülkemizce sahip olunan kültür miraslarının korunması ve çoğaltılarak gelecek nesillere bırakılabilmesi amaçlanmaktadır.\n\nGeleneksel El Sanatları Bölümünün vizyonu; alanında yetkin, akademik bilgi birikimine sahip ve geleneksel kültürden gelen bilgiyi günümüz teknolojilerini kullanarak şekillendirecek nitelikte tasarımcılar yetiştirmek, kalitesi ile örnek bir kurum olmaktır.\n\nSon güncelleme: 26 Mart 2021",
+     "ekler": [],
+     "menu_adi": "Geleneksel Türk Sanatları"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/6b23/gorsel-letisim-tasarimi",
+     "baslik": "Görsel İletişim Tasarımı",
+     "guncelleme": "2022-07-22",
+     "metin": "Görsel İletişim Tasarımı Lisans Programı, 2022-2023 akademik yılında ilk kez öğrenci alacaktır. Bölümümüze merkezi sınav sistemi (sözel puanı) ile yerleştirme yapılmaktadır.\n\nGörsel iletişim tasarımının kavram, kuram ve tekniğini; tasarım kültüründen beslenerek yaratıcı düşüncenin bakış açısı ile becerilerini özgün bir şekilde ortaya koyabilecek, düşünsel, sanatsal ve teknik bilgiye sahip tasarımcılar yetiştirmektir.\n\nAkademik alanda ve görsel iletişim tasarımı sektöründe (yayınevleri, grafik-animasyon ve multimedya yapım şirketleri, reklam ve grafik tasarım ajansları, firmaların tasarım merkezleri, vb. gibi) yer alacak sanatsal ve akademik düzeyde donanımlı tasarımcılar yetiştirmek; örnek, kalitede öncü bir kurum olarak tanınmak.\n\nSon güncelleme: 22 Temmuz 2022",
+     "ekler": [],
+     "menu_adi": "Görsel İletişim Tasarımı"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/9d74/heykel",
+     "baslik": "Heykel",
+     "guncelleme": "2021-11-08",
+     "metin": "Nesne olarak heykel; geleneksel ve çağdaş malzemelerin dışında fotoğraf, video, bilgisayar, performans, enstalasyon ve ses unsurunu da kapsayarak nesnenin geleneksel sınırlarını genişletmiştir.\n\nHeykel sanatına eklenen yeniliklerin getirdiği felsefi anlayış ve heykelin yeni uygulama alanları heykel sanatının çağdaş formunu oluşturmuştur.Bu yeni anlayış Plastik Sanatlar alanında eğitim veren ve bu konuda öncülük eden bazı üniversitelerin bölüm adlarına ekleme yapmalarına neden olmuştur\n\nHeykel sanatının geniş yelpazesi diğer bölümlerin de kullanım yörüngesine girdiği kadar diğer bölümlerde heykel sanatının eğitim programına girmiştir. Plastik Sanatlar alanında eğitim veren diğer bütün bölümler de heykel bölümü için geçerli olan değişim sür Heykel sanatının geniş yelpazesi diğer bölümlerin de kullanım yörüngesine girdiği kadar diğer bölümlerde heykel sanatının eğitim programına girmiştir. Plastik Sanatlar alanında eğitim veren diğer bütün bölümler de heykel bölümü için geçerli olan değişim sürecini yaşamış, günümüz sanat formunun oluşturulmasında ki ortak paydadır.\n\nHeykel uygulamalarında öğrencilerin yaratıcılık ve yorum yeteneklerini geliştirecek temel teknik bilgilerin aktarımı. Teorik araştırmalar ve pratik uygulamalarla heykel sanatında güncel ve geçmiş kültürel birikimin öğrencilere kazandırılması amaçlanmaktadır.\n\nHeykel Sanatçılığı, anıtsal ve mimari uygulamalar, çevre tasarımcılığı, özel sanat eğitimciliği, sanat danışmanlığı, üç boyutlu tasarım-uygulama alanları, 3B modelleme, animasyon, sinema-tv ve sahne dekoratörlüğü-özel efektler gibi alanlarda çalışma olanakları vardır.\n\nHeykel Bölümü 2016-2017 eğitim-öğretim yılında ilk öğrencilerini almıştır.\n\nBölüm Ders İçerikleri İçin Tıklayınız.\n\nSon güncelleme: 08 Kasım 2021",
+     "ekler": [
+      [
+       "Bölüm Ders İçerikleri İçin Tıklayınız.",
+       "https://content.duzce.edu.tr/file/839bc556-c455-489b-9d3e-6a5b312ad59a"
+      ]
+     ],
+     "menu_adi": "Heykel"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/742f/mimarlik",
+     "baslik": "Mimarlık",
+     "guncelleme": "2022-08-04",
+     "metin": "Mimarlık, yaşamımız için en temel gereksinimlerden olan, barınma gereksinimi ile ortaya çıkmış, zaman içinde insan yaşam çevrelerini, oda ölçeğinden kent ölçeğine kadar geniş bir yelpazede, mimarlığın üç temel ilkesi olan işlevsellik, sağlamlık ve estetiğin yanı sıra, kültür, teknoloji ve çevre bağlamında ele alan dünyanın en eski mesleklerden biridir. Tıp ve hukuk ile birlikte mimarlık, eğitim kurallarına özel önem verilen, standartları yüksek tutulan ve AB normlarına göre seçilmiş üç meslek dalından biridir.\n\nMimarlık eğitimi öğrenciye tasarlama kuram ve yöntemlerini, yapım sistem ve teknolojilerini, sanat ve mimarlık tarihini, toplumsal yapıyı, psikolojik ve ekonomik etmenleri, doğal ve kültürel çevreyi dikkate alarak özgün tasarımlar yapma becerisini kazandırır. Tarihî ve kültürel varlıkların dökümlerinin yapılması, korunması, restorasyonu ve gelecek kuşaklara aktarılması da mimarlık mesleğinin topluma karşı olan görevlerindendir. Mimarlık eğitimi almakta olan bir öğrenci, açık fikirli, eleştirel ve çok boyutlu düşünebilen, sorgulayan, görsel algısı ve toplumsal farkındalığı yüksek, disiplinler arası çalışabilen, sanatsal birikime ve sorumluluk duygusuna sahip olma gibi nitelikler kazanır. Bu anlamda mimarlık bir meslekten öte, bir yaşam tarzıdır.\n\nMimarlık eğitiminin temelinde özgün tasarıma ulaşmak için, yaparak öğrenilen, karşılıklı iletişime dayanan bir sistem bulunur. Tasarım süreci, her öğrencinin farklı bakış açısı, algı, ardalan ve becerilerine dayandığı ve böylece kişiye özel olduğu için, tasarım stüdyolarındaki yaklaşımlar öğrenci merkezlidir.\n\nÜlkemizin ekonomik yapısı içinde inşaat sektörü, halen çok sayıda istihdam yaratan lokomotif sektörler arasındadır. Ayrıca ülkemizin en etkin deprem kuşaklarından birisi üzerinde yer alması da mimarlık eğitiminde bilinçli, sürdürülebilir tasarım ve uygulamayı daha da önemli kılmaktadır. Bu nedenle öğrencilerin eğitimleri sırasında büro ve şantiye stajı yapmaları da zorunludur.\n\nMezunlarının Mimarlar Odası’na kayıt olarak Mimar yetkisi, ünvanı ve sorumlulukları ile çok çeşitli çalışma alanı bulunmaktadır. Mezunlarımız kendi bürolarında serbest mimarlık yapabilecekleri gibi, mimarlık, inşaat ve denetim bürolarında ya da şantiyelerinde ücretli çalışabilirler. Yapı elemanları ve malzemelerinin tasarlanması, üretilmesi, geliştirilmesi ya da uygulanması ile ilgili endüstrilerde, görsel tasarım gerektiren bilişim teknolojilerinde, özellikle belediye ve bakanlıklar gibi çeşitli kamu kurum ve kuruluşlarında çalışma olanağına sahiptirler. Mezunlarımız, lisansüstü eğitimlerine devam ederek, eğitim alanlarında akademisyen ya da çeşitli kurumlarda araştırmacı olarak görev alabilirler. Diğer yandan, edindikleri tasarım becerisi ve kültürel altyapıyla örneklerine sıkça rastladığımız edebiyat, sinema, müzik, medya gibi yaratıcı alanlarda da başarılı olmaları mümkündür.\n\nBölüm Ders İçerikleri İçin Tıklayınız.\n\nÖĞRENCİ TOPLULUĞUMUZUN BAĞLANTILARI:\n\nDU.MİTO \"DÜZCE ÜNİVERSİTESİ MİMARLIK VE TASARIM TOPLULUĞU\"\n\nhttps://www.instagram.com/du.mito/ https://linktr.ee/dumit\n\nMİMARLIK BÖLÜMÜ ÖĞRENCİ ÇALIŞMALARI :\n\n302 PROJELERİ - PDF DOSYASI\n\n401 PROJELERİ - PDF DOSYASI\n\n402-A PROJELERİ - PDF DOSYASI\n\n402-B PROJELERİ - PDF DOSYASI\n\n402-C PROJELERİ - PDF DOSYASI\n\nSon güncelleme: 04 Ağustos 2022",
+     "ekler": [
+      [
+       "Bölüm Ders İçerikleri İçin Tıklayınız.",
+       "https://content.duzce.edu.tr/file/ce6901a2-2178-4545-b6ae-e86f365fbfc2"
+      ],
+      [
+       "https://www.instagram.com/du.mito/",
+       "https://www.instagram.com/du.mito/"
+      ],
+      [
+       "https://linktr.ee/dumit",
+       "https://linktr.ee/dumito"
+      ],
+      [
+       "302 PROJELERİ - PDF DOSYASI",
+       "https://content.duzce.edu.tr/file/fbc6940f-5def-4fe7-9c03-30a05bb3ec63"
+      ],
+      [
+       "401 PROJELERİ - PDF DOSYASI",
+       "https://content.duzce.edu.tr/file/4a603288-5902-4ba7-b4b7-ba8805365d66"
+      ],
+      [
+       "402-A PROJELERİ - PDF DOSYASI",
+       "https://content.duzce.edu.tr/file/dcaea986-a1f1-4e25-9719-469eca144daa"
+      ],
+      [
+       "402-B PROJELERİ - PDF DOSYASI",
+       "https://content.duzce.edu.tr/file/195243de-7990-42b3-8c8e-0958e3a1d283"
+      ],
+      [
+       "402-C PROJELERİ - PDF DOSYASI",
+       "https://content.duzce.edu.tr/file/c84ab21c-c9b3-4e12-bd97-a64bf5b984e6"
+      ]
+     ],
+     "menu_adi": "Mimarlık"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/e573/muzik",
+     "baslik": "Müzik",
+     "guncelleme": "2021-11-08",
+     "metin": "Müzik Bölümümüzün amacı, ulusal müzik kültürümüzün de ğ erlerine sahip çıkan, bu değerleri çağdaş yaşamın gereksinimlerini karşılayacak nitelikte, teknik, yaratıcı ve özgün düşünceye sahip, teknolojiye hakim, estetik bilinci gelişmiş, disiplinler arası işbirliği kurabilen, etik değerlere bağlı, adalet duygusu gelişkin, topluma saygılı, yenilikçi ve özgürlükçü, çok sesli, araştıran, sorgulayan sanatçı kadrolar yetiştirmektir.\n\nMüzik Sanatı konusunda, gelenek ve çağdaşlık kavramlarının dengeli uyumu ile hazırlanan eğitim programımız ve alanında yetkin öğretim elemanları ile müzik eğitimi ve öğretiminde bölgenin önde gelen, uluslararası düzeyde tercih edilebilen ve örnek olan öncü bir bölüm olmak hedefimizdir.\n\nMüzik bölümümüz 2015-2016 Eğitim öğretim yılında lisans düzeyinde öğrenci alımına başlamış olup, Türk Müzi ğ i Anasanat Dalı ’nda öğrenci yetiştirmektedir.\n\nBölüm Ders İçerikleri İçin Tıklayınız.\n\nSon güncelleme: 08 Kasım 2021",
+     "ekler": [
+      [
+       "Bölüm Ders İçerikleri İçin Tıklayınız.",
+       "https://content.duzce.edu.tr/file/a8760141-f339-45f5-94b2-38c0b8971bbb"
+      ]
+     ],
+     "menu_adi": "Müzik"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/0a92/resim",
+     "baslik": "Resim",
+     "guncelleme": "2021-11-08",
+     "metin": "Resim Bölümümüz, günümüz sanatının disiplinlerarası özelliklerine uygun olarak, sanat üretiminde farklı disiplinleri birlikte kullanabilecek bilgi ve beceriye sahip sanatçılar yetiştirmeyi amaçlar. Bu sebeple öğrencilerin kuramsal ve uygulama sorunlarını kavramaları ve bunları kendi özgün yaklaşımlarıyla yorumlayarak yapıt üretmeleri için düşünsel ve fiziksel bir ortam hazırlar.\n\nProgramımızın eğitsel odağı, teknik beceri ile sanatsal yaratıcılığı buluşturmaya yöneliktir. Bu sebeple, bölümümüzün eğitim programı, profesyonel standartlar düzeyinde bir sanat donanımı vermek amacıyla çağdaş ölçütler dikkate alınarak tasarlanmıştır. Burada amaç, öğrencilere sanat kültürü ve sanat donanımı kazandırmaktır.\n\nBu amaçlar doğrultusunda şekillenen resim bölümümüz; genç, çağdaş ve yeniliklere açık akademik kadrosuyla dikkat çekmektedir. Bu kadro sanatçı- eğitimci kimlikleriyle kurdukları ulusal ve uluslararası bağlantıları, deneyimleri ve Türkiye’nin farklı üniversitelerinden almış oldukları sanat eğitimleriyle bölümün daima dinamik ve ilerici yapısını güçlendirmeyi hedeflemektedir.\n\nResim Bölümümüz 2016-2017 eğitim-öğretim yılında ilk öğrencilerini almıştır.\n\nBölüm Ders İçerikleri İçin Tıklayınız.\n\nSon güncelleme: 08 Kasım 2021",
+     "ekler": [
+      [
+       "Bölüm Ders İçerikleri İçin Tıklayınız.",
+       "https://content.duzce.edu.tr/file/838dde38-fe04-4656-a400-47df5767c3b9"
+      ]
+     ],
+     "menu_adi": "Resim"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/434d/sahne-sanatlari",
+     "baslik": "Sahne Sanatları",
+     "guncelleme": "2021-11-08",
+     "metin": "Tiyatro Eleştirmenliği ve Dramaturji Ana Bilim Dalı 2018-2019 Eğitim-Öğretim yılında, merkezi sistem sınavı ile ilk öğrencilerini almıştır.\n\nTiyatro sanat ve bilimini geliştirmek amacıyla Tiyatro bilimine kaynaklık edecek akademik bilgiyi üreterek, Tiyatro sanatına yön verecek donanımlı sanatçıları yetiştirecek bir eğitim vermek.\n\nTiyatro sanatı ve bilimi alanında, ülkemizin gereksinimlerini karşılayacak nitelikte sanatsal / akademik düzeyde tam donanımlı bireyler yetiştirerek örnek kalitede öncü bir kurum olarak tanınmak.\n\nSahne Sanatları Bölümü Tiyatro Eleştirmenliği ve Dramaturji Anabilim Dalı, Dramatik Yazarlık Anasanat Dalı ve Oyunculuk Anasanat Dalı adı altında nitelikli sanat ve bilim insanları yetiştirmeyi hedeflemektedir.\n\nOrtak ve seçmeli dersler aracılığıyla birbirinden beslenen bu üç farklı öğretim programının her birinin öğretim süresi dört yıldır. Yetenek sınavları aracılığıyla bölüme kabul edilen öğrenciler, okudukları programa özgü ana dersleri takip etmek dışında, Tiyatro Tarihi, Tiyatro Kuramları, Oyun incelemesi, Türk Tiyatrosu, Toplumbilim, Sahne Uygulaması, Eleştiri Kuramları gibi ortak dersler aracılığıyla tiyatroyu bütüncül olarak kavrayacaklardır.\n\nBölümden mezun olacak öğrenciler, Devlet ve Şehir Tiyatrolarında, Özel Tiyatrolarda, Televizyon ve Radyo kanallarında; oyuncu, dramaturg, eleştirmen, metin yazarı ve program koordinatörü olarak çalışma olanağı bulabilirler.\n\nOyunculuk Anasanat Dalı:\n\nOyunculuk Anasanat Dalının öğrenim programı, diğer dallarla birlikte alınan teorik dersler dışında, Doğaçlama, Rol, Mimik, Hareket, Dans, Eskrim; Konuşma Sanatı ve Tekniği, Şan, Oyunculuk Yöntemleri, Kamera Oyunculuğu gibi geniş bir yelpazeden oluşmaktadır. Programın amacı; en temel enstrümanı olan bedenini yetkince kullanabilen, eleştirel düşünebilen, entelektüel kapasitesi yüksek yaratıcı oyuncular yetiştirmektir.\n\nDramatik Yazarlık Anasanat Dalı:\n\nDramatik Yazarlık Anasanat Dalı tiyatro, sinema, radyo TV reklam yazarlığı gibi Dramatik Yazarlık alanlarında ürün verecek metin yazarları yetiştirmeyi hedeflemektedir. Öğrencilere dramatik yazarlık tekniğinin gerektirdiği bilgi ve uygulamaların yanı sıra, Dramaturgi Tiyatro Eleştirmenliği ve Tiyatro araştırmacılığı alanlarında gerekli formasyonu kazanacakları bir eğitim öğretim programı uygulanacaktır.\n\nTiyatro Eleştirmenliği ve Dramaturji Anabilim Dalı:\n\nTiyatro Eleştirmenliği ve Dramaturji programı, yazılı anlatım biçimlerinin tümünün incelendiği, dramatik estetiğin temel ilke ve öğelerinin öğretildiği, tiyatronun bilimsel yönüne vurgu yapan, bütünüyle kuram ve eleştiri eğitimine odaklanan, ülkemiz tiyatrosunun uluslararası alanda tanınması ve tiyatro teorisi ve eleştirisi alanının mevcut niteliğinin geliştirilmesi için çalışmalar yapacak; tiyatro teorisyenleri, eleştirmenleri ve dramaturgları yetiştirmeyi hedeflemektedir.\n\nBölüm Ders İçerikleri İçin Tıklayınız.\n\nSon güncelleme: 08 Kasım 2021",
+     "ekler": [
+      [
+       "Bölüm Ders İçerikleri İçin Tıklayınız.",
+       "https://content.duzce.edu.tr/file/dd40df6d-4568-4d67-a3f8-b877f9009d6b"
+      ]
+     ],
+     "menu_adi": "Sahne Sanatları"
+    },
+    {
+     "url": "https://stf.duzce.edu.tr/sayfa/316d/temel-sanat-bilimleri",
+     "baslik": "Temel Sanat Bilimleri",
+     "guncelleme": "2024-09-24",
+     "metin": "Sanat Tasarım ve Mimarlık Fakültesi Temel Sanat Bilimleri Bölümü , fakültemizin tüm bölümlerinin faydalanabileceği temel sanat/tasarım dersleri ile kuramsal dersleri tasarlamak ve koordine etmek amacıyla öğrenci almayan bir bölüm olarak 2015 yılında kurulmuştur. Temel sanat öğelerinin kavranması ve bilgilerin hem uygulamalı hem de kuramsal alanda deneyimlenmesi için zorunlu ve seçmeli kategorilerde hazırlanan dersler, öğrencinin sanat ve tasarım alanlarına, geçmişin ve bugünün sanatına dair genel bir bakış açısı geliştirmesine katkıda bulunacaktır. Çağımızın genel eğilimi doğrultusunda, sanatsal ve bilimsel disiplinler kendi sınırlarını aşarak birbirine yaklaşmakta ve etkileşime geçmektedir. Disiplinlerarasılık, sanat ve tasarım alanlarında önce kendi içinde bir zenginleşme yaratarak sınırların erimesini sağlamış, sonrasında sosyoloji, felsefe, çevrebilim, siyaset gibi farklı disiplinlerle ortak çalışma alanları üretmiştir. Çağdaş bir sanat eğitimi için bu bilinçle şekillenen sanat kavramları, sanat tarihi, estetik, sanat felsefesi, sanat psikolojisi, sanat sosyolojisi, sanat yapıtları analizi, mitoloji ve ikonografi gibi kuramsal derslerle yapılandırılan Temel Sanat Bilimleri Bölümü, fakültemiz için bir ortak payda sağlamaktadır. Derslerin içerikleri ve kredileri belirlenirken diğer bölümlerin ihtiyaçları gözetilmekte ve programlar ortak bir çalışma sonucunda oluşturulmaktadır.\n\nSon güncelleme: 24 Eylül 2024",
+     "ekler": [],
+     "menu_adi": "Temel Sanat Bilimleri"
+    }
+   ],
+   "duyurular": [
+    {
+     "kod": "b2b5",
+     "adres": "https://stf.duzce.edu.tr/duyuru/b2b5/2026-2027-guz-final-programlari",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-11",
+     "alindi": true,
+     "guncelleme": "2026-12-25",
+     "metin": "2026-2027 Güz Final Programları\n\nRadyo, Televizyon ve Sinema\n\nResim Bölümü UGS Kodlu Dersler\n\nGörsel İletişim Tasarımı",
+     "ekler": [
+      [
+       "Radyo, Televizyon ve Sinema",
+       "https://content.duzce.edu.tr/file/5aea7973-7fc2-4f5e-89ac-e1126821c7cd"
+      ],
+      [
+       "Resim",
+       "https://content.duzce.edu.tr/file/7447b3a3-5786-486d-8032-bb6079a0c9cb"
+      ],
+      [
+       "Resim Bölümü UGS Kodlu Dersler",
+       "https://content.duzce.edu.tr/file/134d8b64-0284-4a66-823d-5505d3713293"
+      ],
+      [
+       "Sahne Sanatları",
+       "https://content.duzce.edu.tr/file/e3836a9e-377b-4022-849a-57c76a405e7a"
+      ],
+      [
+       "Heykel",
+       "https://content.duzce.edu.tr/file/04281f7b-eb3e-4919-a178-9c5801c3e5ce"
+      ],
+      [
+       "Müzik",
+       "https://content.duzce.edu.tr/file/26db1a82-776e-449f-8a48-ea88e5526a6d"
+      ],
+      [
+       "Mimarlık",
+       "https://content.duzce.edu.tr/file/75c489c6-f3d4-4dd8-b465-a404d6b9c87b"
+      ],
+      [
+       "Görsel İletişim Tasarımı",
+       "https://content.duzce.edu.tr/file/37689024-6924-42fb-989d-2f1279c5647e"
+      ]
+     ]
+    },
+    {
+     "kod": "0f27",
+     "adres": "https://stf.duzce.edu.tr/duyuru/0f27/kan-bagisi-duyurusu",
+     "baslik": "Kan Bağışı Duyurusu",
+     "yayin": "2026-12-23",
+     "alindi": false
+    },
+    {
+     "kod": "904e",
+     "adres": "https://stf.duzce.edu.tr/duyuru/904e/fakultemizde-kok-hucre-ve-kan-bagisina-yonelik-farkindalik-etkinligi-gerceklestirildi",
+     "baslik": "Fakültemizde Kök Hücre ve Kan Bağışına Yönelik Farkındalık Etkinliği Gerçekleştirildi",
+     "yayin": "2026-12-23",
+     "alindi": false
+    },
+    {
+     "kod": "b530",
+     "adres": "https://stf.duzce.edu.tr/duyuru/b530/formasyon-dersleri-final-sinavlari-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-22",
+     "alindi": true,
+     "guncelleme": "2026-12-22",
+     "metin": "Formasyon Dersleri Final Sınavları Takvimi\n\nİsteğe Bağlı Pedagojik Formasyon Dersleri FİNAL SINAV Takvimine erişmek için tıklayınız .",
+     "ekler": [
+      [
+       "tıklayınız",
+       "https://content.duzce.edu.tr/file/a6dc438f-ec17-40de-a869-f69bbf05e89e"
+      ]
+     ]
+    },
+    {
+     "kod": "c196",
+     "adres": "https://stf.duzce.edu.tr/duyuru/c196/gorsel-letisim-tasarimi-etkinlikleri-kapsaminda-uc-boyutlu-tasarim-ve-sektorel-uygulamalar-soylesisi-gerceklestirildi",
+     "baslik": "Görsel İletişim Tasarımı Etkinlikleri Kapsamında “Üç Boyutlu Tasarım ve Sektörel Uygulamalar” Söyleşisi Gerçekleştirildi",
+     "yayin": "2026-12-18",
+     "alindi": false
+    },
+    {
+     "kod": "8826",
+     "adres": "https://stf.duzce.edu.tr/duyuru/8826/heykel-bolumu-konusmalarinda-brancusinin-sanat-dunyasina-yolculuk",
+     "baslik": "Heykel Bölümü Konuşmaları’nda Brancusi’nin Sanat Dünyasına Yolculuk",
+     "yayin": "2026-12-18",
+     "alindi": false
+    },
+    {
+     "kod": "ea01",
+     "adres": "https://stf.duzce.edu.tr/duyuru/ea01/kan-bagisini-etkileyen-faktorler-konulu-anket-duyurusu",
+     "baslik": "Kan Bağışını Etkileyen Faktörler Konulu Anket Duyurusu",
+     "yayin": "2026-12-16",
+     "alindi": false
+    },
+    {
+     "kod": "5055",
+     "adres": "https://stf.duzce.edu.tr/duyuru/5055/kan-bagisi-ve-kok-hucre-bagisinin-onemi-bilgilendirme-ve-kan-bagisi-etkinligi",
+     "baslik": "“Kan Bağışı ve Kök Hücre Bağışının Önemi” Bilgilendirme ve Kan Bağışı Etkinliği",
+     "yayin": "2026-12-16",
+     "alindi": false
+    },
+    {
+     "kod": "9b57",
+     "adres": "https://stf.duzce.edu.tr/duyuru/9b57/makine-destekli-tekstil-sanati-atolyesi-duzenlendi",
+     "baslik": "“Makine Destekli Tekstil Sanatı” Atölyesi Düzenlendi",
+     "yayin": "2026-12-12",
+     "alindi": false
+    },
+    {
+     "kod": "40a1",
+     "adres": "https://stf.duzce.edu.tr/duyuru/40a1/ogretim-uyemiz-riyadda-geleneksel-kagit-sanatini-ve-duzcenin-kulturel-degerlerini-tanitti",
+     "baslik": "Öğretim Üyemiz Riyad'da Geleneksel Kâğıt Sanatını ve Düzce'nin Kültürel Değerlerini Tanıttı",
+     "yayin": "2026-12-12",
+     "alindi": false
+    },
+    {
+     "kod": "f7f8",
+     "adres": "https://stf.duzce.edu.tr/duyuru/f7f8/sanat-tasarim-ve-mimarlik-fakultemizden-doga-ve-sanat-semineri",
+     "baslik": "Sanat, Tasarım ve Mimarlık Fakültemizden “Doğa ve Sanat” Semineri",
+     "yayin": "2026-12-12",
+     "alindi": false
+    },
+    {
+     "kod": "29d2",
+     "adres": "https://stf.duzce.edu.tr/duyuru/29d2/ogretim-uyemizin-oyunu-sidney-universitesinde-sahnelendi",
+     "baslik": "Öğretim Üyemizin Oyunu Sidney Üniversitesi’nde Sahnelendi",
+     "yayin": "2026-12-12",
+     "alindi": false
+    },
+    {
+     "kod": "4f28",
+     "adres": "https://stf.duzce.edu.tr/duyuru/4f28/resim-bolumumuz-saha-arastirmasi-ve-sanatsal-uretimi-bir-araya-getirdi",
+     "baslik": "Resim Bölümümüz Saha Araştırması ve Sanatsal Üretimi Bir Araya Getirdi",
+     "yayin": "2026-12-12",
+     "alindi": false
+    },
+    {
+     "kod": "51ff",
+     "adres": "https://stf.duzce.edu.tr/duyuru/51ff/universitemizde-ki-ozel-sergi-es-zamanli-olarak-kapilarini-sanatseverlere-acti",
+     "baslik": "Üniversitemizde İki Özel Sergi Eş Zamanlı Olarak Kapılarını Sanatseverlere Açtı",
+     "yayin": "2026-12-12",
+     "alindi": false
+    },
+    {
+     "kod": "6375",
+     "adres": "https://stf.duzce.edu.tr/duyuru/6375/universitemizde-romantizm-ve-yeni-materyalizm-arasinda-gunumuz-sanati-soylesisi-gerceklestirildi",
+     "baslik": "Üniversitemizde “Romantizm ve Yeni Materyalizm Arasında: Günümüz Sanatı” Söyleşisi Gerçekleştirildi",
+     "yayin": "2026-12-12",
+     "alindi": false
+    },
+    {
+     "kod": "d11e",
+     "adres": "https://stf.duzce.edu.tr/duyuru/d11e/universitemizde-10-kasim-tarih-hafiza-ve-milli-bilinc-programi-gerceklestirildi",
+     "baslik": "Üniversitemizde “10 Kasım: Tarih, Hafıza ve Milli Bilinç” Programı Gerçekleştirildi",
+     "yayin": "2026-12-12",
+     "alindi": false
+    },
+    {
+     "kod": "e3a1",
+     "adres": "https://stf.duzce.edu.tr/duyuru/e3a1/ogretim-uyemizden-etkili-letisim-ve-kna-teknikleri-egitimi",
+     "baslik": "Öğretim Üyemizden Etkili İletişim ve İkna Teknikleri Eğitimi",
+     "yayin": "2026-12-12",
+     "alindi": false
+    },
+    {
+     "kod": "d6fb",
+     "adres": "https://stf.duzce.edu.tr/duyuru/d6fb/2026-2027-mimarlik-bolumu-ogrenci-affi-kapsaminda-ntibak-komisyonu-degerlendirme-sonuclari",
+     "baslik": "2026-2027 Mimarlık Bölümü Öğrenci Affı Kapsamında İntibak Komisyonu Değerlendirme Sonuçları",
+     "yayin": "2026-12-08",
+     "alindi": false
+    },
+    {
+     "kod": "f499",
+     "adres": "https://stf.duzce.edu.tr/duyuru/f499/2026-2027-rts-bolumu-ogrenci-affi-kapsaminda-ntibak-komisyonu-degerlendirme-sonuclari",
+     "baslik": "2026-2027 RTS Bölümü Öğrenci Affı Kapsamında İntibak Komisyonu Değerlendirme Sonuçları",
+     "yayin": "2026-12-08",
+     "alindi": false
+    },
+    {
+     "kod": "1c41",
+     "adres": "https://stf.duzce.edu.tr/duyuru/1c41/2026-2027-mimarlik-bolumu-ogrenci-affi-kapsaminda-ntibak-komisyonu-degerlendirme-sonuclari",
+     "baslik": "2026-2027 Mimarlık Bölümü Öğrenci Affı Kapsamında İntibak Komisyonu Değerlendirme Sonuçları",
+     "yayin": "2026-12-07",
+     "alindi": false
+    },
+    {
+     "kod": "6cde",
+     "adres": "https://stf.duzce.edu.tr/duyuru/6cde/ogretim-uyemiz-37-uluslararasi-ankara-film-festivalinde-juri-uyesi-olarak-gorev-aldi",
+     "baslik": "Öğretim Üyemiz 37. Uluslararası Ankara Film Festivali’nde Jüri Üyesi Olarak Görev Aldı",
+     "yayin": "2026-11-30",
+     "alindi": false
+    },
+    {
+     "kod": "8c7d",
+     "adres": "https://stf.duzce.edu.tr/duyuru/8c7d/guz-yaryl-vze-mazeret-snavlar-lstes",
+     "baslik": "GÜZ YARIYILI VİZE MAZERET SINAVLARI LİSTESİ",
+     "yayin": "2026-11-26",
+     "alindi": false
+    },
+    {
+     "kod": "49da",
+     "adres": "https://stf.duzce.edu.tr/duyuru/49da/skur-genclk-program-stenen-evraklar-ve-kayt-ve-belge-yukleme",
+     "baslik": "Duyuru",
+     "yayin": "2026-11-13",
+     "alindi": true,
+     "guncelleme": "2026-11-13",
+     "metin": "İŞKUR GENÇLİK PROGRAMI İSTENEN EVRAKLAR VE KAYIT VE BELGE YÜKLEME\n\nBağlantı linki için tıklayınız.",
+     "ekler": [
+      [
+       "tıklayınız.",
+       "https://sks.duzce.edu.tr/duyuru/99d3/skur-asil-adaylarin-sisteme-kayit-ve-belge-yukleme-slemleri-14-18-kasim-2026"
+      ]
+     ]
+    },
+    {
+     "kod": "4011",
+     "adres": "https://stf.duzce.edu.tr/duyuru/4011/2026-2027-radyo-televizyon-ve-sinema-bolumu-af-kanunu-yatay-gecis-sonuclari",
+     "baslik": "2026-2027 Radyo, Televizyon ve Sinema Bölümü Af Kanunu Yatay Geçiş Sonuçları",
+     "yayin": "2026-11-10",
+     "alindi": false
+    },
+    {
+     "kod": "b8bc",
+     "adres": "https://stf.duzce.edu.tr/duyuru/b8bc/ekrani-sustur-notalara-kulak-ver-baslikli-flut-piyano-resitali-gerceklestirildi",
+     "baslik": "“Ekranı Sustur, Notalara Kulak Ver” Başlıklı Flüt-Piyano Resitali Gerçekleştirildi",
+     "yayin": "2026-10-30",
+     "alindi": false
+    },
+    {
+     "kod": "22d2",
+     "adres": "https://stf.duzce.edu.tr/duyuru/22d2/29-ekim-cumhuriyet-bayrami-ve-10-kasim-ataturku-anma-haftasi-temali-serginin-acilisi-yapildi",
+     "baslik": "29 Ekim Cumhuriyet Bayramı ve 10 Kasım Atatürk’ü Anma Haftası Temalı Serginin Açılışı Yapıldı",
+     "yayin": "2026-10-30",
+     "alindi": false
+    },
+    {
+     "kod": "bedb",
+     "adres": "https://stf.duzce.edu.tr/duyuru/bedb/erasmus-proje-katilimcilarindan-sanat-tasarim-ve-mimarlik-fakultemize-ziyaret",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-30",
+     "alindi": true,
+     "guncelleme": "2026-10-30",
+     "metin": "Erasmus+ Proje Katılımcılarından Sanat, Tasarım ve Mimarlık Fakültemize Ziyaret\n\nÜniversitemiz ve Düzce 15 Temmuz Şehitler Anadolu Lisesi iş birliğinde yürütülen Erasmus+ “Mitigating the Negative Effects of Social Media Through Art” projesi kapsamında, Portekiz, İspanya ve Yunanistan’dan gelen proje katılımcıları, Sanat, Tasarım ve Mimarlık Fakültemizi ziyaret etti.\n\nZiyaret kapsamında Resim ve Heykel Bölümü atölyelerini gezen katılımcılar, öğrencilerle bir araya gelerek yürütülen sanatsal çalışmalar ve uygulamalı dersler hakkında bilgi aldı.\n\nKarşılıklı fikir alışverişi ve sanatsal etkileşime olanak sağlayan ziyaret, katılımcıların öğrencilerle gerçekleştirdiği sohbetlerin ardından sona erdi.",
+     "ekler": []
+    },
+    {
+     "kod": "328d",
+     "adres": "https://stf.duzce.edu.tr/duyuru/328d/universitemizde-degisen-manzara-sergisi-acildi",
+     "baslik": "Üniversitemizde “Değişen Manzara” Sergisi Açıldı",
+     "yayin": "2026-10-28",
+     "alindi": false
+    },
+    {
+     "kod": "d785",
+     "adres": "https://stf.duzce.edu.tr/duyuru/d785/gorsel-letisim-tasarimi-etkinlikleri-kapsaminda-bagimsiz-tasarimci-olarak-calismak-soylesisi-gerceklestirildi",
+     "baslik": "Görsel İletişim Tasarımı Etkinlikleri Kapsamında “Bağımsız Tasarımcı Olarak Çalışmak” Söyleşisi Gerçekleştirildi",
+     "yayin": "2026-10-28",
+     "alindi": false
+    },
+    {
+     "kod": "08d3",
+     "adres": "https://stf.duzce.edu.tr/duyuru/08d3/hazineler-basho-ve-sarkis-baslikli-soylesi-gerceklestirildi",
+     "baslik": "“Hazineler: Bashō ve Sarkis” Başlıklı Söyleşi Gerçekleştirildi",
+     "yayin": "2026-10-28",
+     "alindi": false
+    },
+    {
+     "kod": "c5e2",
+     "adres": "https://stf.duzce.edu.tr/duyuru/c5e2/yemek-bursu-kazanan-ogrenci-listesi",
+     "baslik": "Yemek Bursu Kazanan Öğrenci Listesi",
+     "yayin": "2026-10-28",
+     "alindi": false
+    },
+    {
+     "kod": "baf5",
+     "adres": "https://stf.duzce.edu.tr/duyuru/baf5/2026-2027-guz-donemi-vize-programi",
+     "baslik": "2026-2027 Güz Dönemi Vize Programı",
+     "yayin": "2026-10-22",
+     "alindi": false
+    },
+    {
+     "kod": "2840",
+     "adres": "https://stf.duzce.edu.tr/duyuru/2840/2026-2027-guz-donemi-telafi-programi",
+     "baslik": "2026-2027 Güz Dönemi Telafi Programı",
+     "yayin": "2026-10-16",
+     "alindi": false
+    },
+    {
+     "kod": "ce95",
+     "adres": "https://stf.duzce.edu.tr/duyuru/ce95/2026-2027-mimarlik-bolumu-af-kanunu-yatay-gecis-sonuclari",
+     "baslik": "2026-2027 Mimarlık Bölümü Af Kanunu Yatay Geçiş Sonuçları",
+     "yayin": "2026-10-13",
+     "alindi": false
+    },
+    {
+     "kod": "d8c6",
+     "adres": "https://stf.duzce.edu.tr/duyuru/d8c6/ek-kontenjan-le-kayt-olan-ogrenclermz-cn-nglzce-ders-muafyet-snav-hakknda",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-13",
+     "alindi": true,
+     "guncelleme": "2026-10-13",
+     "metin": "EK KONTENJAN İLE KAYIT OLAN ÖĞRENCİLERİMİZ İÇİN-İNGİLİZCE DERSİ MUAFİYET SINAVI HAKKINDA\n\n2026-2027 Eğitim-Öğretim Yılında, fakültemize Yükseköğretim Kurumları Sınavı (YKS) ek yerleştirme sonuçlarına göre yerleşerek 23 Eylül 2026 tarihinden sonra kayıt yaptıran öğrenciler ile özel yetenek sınavı sonucunda yerleştirilen öğrencilere yönelik Yabancı Dil (İngilizce) ve Yabancı Dil I-II (İngilizce I-II) Muafiyet Sınavlarının 21 Ekim 2026 tarihinde saat 17.00'de Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'nde yapılması planlanmıştır.\n\nSınava katılmak isteyen öğrencilerin 16 Ekim 2026 tarihi mesai bitimine kadar kayıtlı bulundukları akademik birim öğrenci işleri birimine başvurmaları gerekmektedir.",
+     "ekler": [],
+     "tablolar": [
+      []
+     ]
+    },
+    {
+     "kod": "0d0e",
+     "adres": "https://stf.duzce.edu.tr/duyuru/0d0e/fakultemiz-2026-2027-egitim-ogretim-yili-akademik-kurul-toplantisi-gerceklestirildi",
+     "baslik": "Fakültemiz 2026-2027 Eğitim-Öğretim Yılı Akademik Kurul Toplantısı Gerçekleştirildi",
+     "yayin": "2026-10-07",
+     "alindi": false
+    },
+    {
+     "kod": "7d08",
+     "adres": "https://stf.duzce.edu.tr/duyuru/7d08/sanat-tasarim-ve-mimarlik-fakultesi-2026-2027-oryantasyon-programi-gerceklestirildi",
+     "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi 2026-2027 Oryantasyon Programı Gerçekleştirildi",
+     "yayin": "2026-10-07",
+     "alindi": false
+    },
+    {
+     "kod": "7cd4",
+     "adres": "https://stf.duzce.edu.tr/duyuru/7cd4/2025-2026-fakultemiz-mezuniyet-toreni-gerceklestirildi",
+     "baslik": "2025-2026 Fakültemiz Mezuniyet Töreni Gerçekleştirildi",
+     "yayin": "2026-10-07",
+     "alindi": false
+    },
+    {
+     "kod": "0a96",
+     "adres": "https://stf.duzce.edu.tr/duyuru/0a96/duzce-universitesi-2022-2026-kitabi-yayimlandi",
+     "baslik": "Düzce Üniversitesi 2022-2026 Kitabı Yayımlandı",
+     "yayin": "2026-10-07",
+     "alindi": false
+    },
+    {
+     "kod": "e800",
+     "adres": "https://stf.duzce.edu.tr/duyuru/e800/sanat-tasarim-ve-mimarlik-fakultesi-mezuniyet-festivalinde-hafiza-temasi-hayat-buldu",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-07",
+     "alindi": true,
+     "guncelleme": "2026-10-07",
+     "metin": "Sanat Tasarım ve Mimarlık Fakültesi Mezuniyet Festivali’nde “Hafıza” Teması Hayat Buldu\n\nÜniversitemiz Sanat, Tasarım ve Mimarlık Fakültesi tarafından düzenlenen ve fakültenin 10 yıllık sanat eğitimi birikimini çağdaş sanat perspektifiyle ele alan “Hafıza” temalı Mezuniyet Festivali, sanatseverlerin yoğun ilgisiyle gerçekleştirildi.\n\nSanat, Tasarım ve Mimarlık Fakültesi Üskübü (Prusias) Yerleşkesi’nde düzenlenen etkinliğin açılışına; Rektör Yardımcılarımız Prof. Dr. Ali Öztürk ve Prof. Dr. Mustafa Koç, Düzce İl Emniyet Müdürü İbrahim Ergüder, akademisyenlerimiz, öğrencilerimiz ve çok sayıda davetli katıldı.\n\nSanat Performansları ve Sergiler Büyük İlgi Gördü\n\nResim, Heykel, Mimarlık, Görsel İletişim Tasarımı, Sahne Sanatları, Müzik ile Radyo, Televizyon ve Sinema bölümlerinden öğrenci ve akademisyenlerin katkılarıyla hazırlanan festivalde, hafıza kavramı unutma ve hatırlama arasındaki ilişki üzerinden farklı sanat disiplinlerinin anlatım diliyle yorumlandı. Etkinlik kapsamında sergilenen eserler ve performanslar; bireysel ve toplumsal belleğin izlerini görünür kılarken, doğanın bozulan dengesi, kaybolan izler, kişisel hikâyeler ve kültürel miras gibi konulara da dikkat çekti.\n\nSanatın Farklı Disiplinleri “Hafıza” Temasında Buluştu\n\nFestival kapsamında Doç. Dr. Ayşe Kaptan tarafından gerçekleştirilen müzik dinletisi, Süleyman İnceefe yönetimindeki “Kuşlar” performansı, kukla sanatçısı Adem Yaşar’ın sahne aldığı müzikli kukla gösterisi, Resim, Heykel, Mimarlık ve Görsel İletişim Tasarımı Bölümlerinin mezuniyet sergileri ile müzik dinletileri ve Süleyman İnceefe yönetimindeki “Kafkas Tebeşir Dairesi” tiyatro gösterimi katılımcılardan büyük beğeni topladı.\n\nOn Yıllık Sanat Birikiminin Yansıması\n\nFakültenin 10 yıllık sanat eğitimi deneyiminin kavramsal bir yansıması olarak kurgulanan “Hafıza”, öğrencilerin kendi dünyalarından ürettikleri imgeler ve hikâyeler aracılığıyla geçmiş ile bugün arasında güçlü bağlar kurdu. Çağdaş sanatın eleştirel ve dönüştürücü yaklaşımını merkeze alan çalışmalar; resim, heykel, mimarlık, müzik, tiyatro, sinema ve grafik tasarım gibi farklı disiplinlerin ortak bir tema etrafında buluşmasına olanak sağladı.\n\n“Hafıza, Farklı Sözcüklerin Bir Aradalığıyla Yeni Bir Cümle Kuruyor”\n\nSergi Komisyonu Başkanı Prof. Dr. Lütfi Özden, etkinliğin farklı disiplinleri ortak bir düşünce etrafında buluşturarak yeni ifade alanları oluşturduğunu belirterek, sanatın farklı anlatım biçimlerinin bir aradalığının güçlü bir bütünlük oluşturduğunu ifade etti. Açık sergileme anlayışıyla tasarlanan festival, yalnızca galeri ve sergi mekânlarıyla sınırlı kalmayıp yerleşke ve kamusal alanlarla da etkileşim kurdu.",
+     "ekler": []
+    },
+    {
+     "kod": "102b",
+     "adres": "https://stf.duzce.edu.tr/duyuru/102b/mimarlik-bolumu-ogrencilerimizden-final-jurisi-ve-proje-sergisi",
+     "baslik": "Mimarlık Bölümü Öğrencilerimizden Final Jürisi ve Proje Sergisi",
+     "yayin": "2026-10-07",
+     "alindi": false
+    },
+    {
+     "kod": "e53d",
+     "adres": "https://stf.duzce.edu.tr/duyuru/e53d/radyo-televizyon-ve-sinema-bolumu-ogrencilerimiz-duayen-simlerle-roportaj-yapti",
+     "baslik": "Radyo Televizyon ve Sinema Bölümü Öğrencilerimiz Duayen İsimlerle Röportaj Yaptı",
+     "yayin": "2026-10-07",
+     "alindi": false
+    },
+    {
+     "kod": "8547",
+     "adres": "https://stf.duzce.edu.tr/duyuru/8547/ogrencilerimizin-anlamli-sosyal-sorumluluk-projesi-basariyla-tamamlandi",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-07",
+     "alindi": true,
+     "guncelleme": "2026-10-07",
+     "metin": "Öğrencilerimizin Anlamlı Sosyal Sorumluluk Projesi Başarıyla Tamamlandı\n\nÜniversitemiz Sanat, Tasarım ve Mimarlık Fakültesi Görsel İletişim Tasarımı Bölümü öğrencileri tarafından yürütülen “Kendine Bir Adım” projesi kapsamında, Kasım Aktaş Ortaokulu 5/A sınıfı öğrencileriyle gerçekleştirilen kapanış etkinliğiyle başarıyla tamamlandı.\n\nGörsel İletişim Tasarımı Bölümü öğrencileri Ayşe Öztürk, Başak Fırtın ve Meltem Uzun tarafından Sosyal Sorumluluk dersi kapsamında, Dr. Öğr. Üyesi Nurgül Soydaş danışmanlığında hayata geçirilen proje; öğrencilerin iletişim becerilerini geliştirmeyi, kendilerini daha rahat ifade edebilmelerini ve sosyal ortamlarda daha özgüvenli bireyler hâline gelmelerini amaçlıyor.\n\nÜç aşamalı görev sistemiyle yürütülen projenin son aşamasında düzenlenen kapanış etkinliğinde, proje sürecine aktif katılım gösteren öğrencilere başarı belgeleri takdim edildi. Böylece öğrencilerin proje boyunca gösterdikleri çaba ve gelişim takdir edilerek anlamlı bir kapanış gerçekleştirildi. Etkinlik kapsamında proje danışmanı Dr. Öğr. Üyesi Nurgül Soydaş tarafından öğrencilere yönelik bir sunum da gerçekleştirildi. Sunumda iletişim, özgüven ve kişisel gelişim konularına değinilirken, öğrencilerle proje sürecine ilişkin değerlendirmeler paylaşıldı. Öğrencilerin görüş ve deneyimlerini aktardığı etkinlik, samimi ve etkileşimli bir ortamda gerçekleşti.",
+     "ekler": []
+    },
+    {
+     "kod": "b526",
+     "adres": "https://stf.duzce.edu.tr/duyuru/b526/ogrencilerimizden-du-paylasim-noktasi-projesi",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-07",
+     "alindi": true,
+     "guncelleme": "2026-10-07",
+     "metin": "Öğrencilerimizden “DÜ Paylaşım Noktası” Projesi\n\nÜniversitemiz Sanat, Tasarım ve Mimarlık Fakültesi Görsel İletişim Tasarımı Bölümü öğrencileri tarafından geliştirilen “DÜ Paylaşım Noktası” projesi, hayata geçiyor. Görsel İletişim Tasarımı Bölümü 3. sınıf öğrencileri Aleyna Karabağ, Özlem Önelge, Nisa Dede ve Sudecan Baba tarafından, Gönüllülük Çalışmaları dersi kapsamında Dr. Öğr. Üyesi Nurgül Soydaş danışmanlığında hazırlanan proje, kullanılabilir durumdaki çizim ve tasarım malzemelerinin ihtiyaç sahibi öğrencilerle buluşturulmasını amaçlıyor.\n\nProje kapsamında öğrenciler, kullanmadıkları ancak işlevselliğini koruyan çizim ve tasarım malzemelerini belirlenen paylaşım noktasına bırakarak diğer öğrencilerin kullanımına sunabilecek. Bu sayede hem kullanılmayan malzemelerin yeniden değerlendirilmesi sağlanacak hem de öğrenciler arasında yardımlaşma ve dayanışma duygusu güçlendirilecek. “Paylaşmak bizim sanatımız, birlikte daha güzel yarınlara” sloganıyla yürütülen proje; sürdürülebilirlik, sosyal sorumluluk ve kaynakların verimli kullanılması konularında farkındalık oluşturmayı hedefliyor.",
+     "ekler": []
+    },
+    {
+     "kod": "b30c",
+     "adres": "https://stf.duzce.edu.tr/duyuru/b30c/universitemizde-viyolonsel-flut-piyano-konseri-gerceklestirildi",
+     "baslik": "Üniversitemizde Viyolonsel, Flüt, Piyano Konseri Gerçekleştirildi",
+     "yayin": "2026-10-07",
+     "alindi": false
+    }
+   ]
+  }
+ ]
+}
