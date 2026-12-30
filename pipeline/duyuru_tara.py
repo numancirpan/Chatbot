@@ -52,6 +52,7 @@ TIMEOUT = (10, 20)
 
 _CODE = re.compile(r"^/duyuru/([0-9a-z]+)(?:/|$)")
 _DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_NEW_TAB = re.compile(r"\s*\(yeni sekmede açılır\)")
 _STUDENT_NUMBER = re.compile(r"(?<!\d)\d{9,12}(?!\d)")
 # "Ayşe YILMAZ", "AYŞE NUR YILMAZ", "A*** Y***": satirin tamami bir ad ise kisi listesi satiridir
 _NAME_LINE = re.compile(
@@ -103,6 +104,11 @@ def parse_detail(html: str, url: str) -> Dict:
     article = BeautifulSoup(html, "html.parser").find("article")
     if article is None:
         raise PageChanged("duyuru metni bulunamadi")
+    # Site, baglantilarin icine ekran okuyucu icin gizli "(yeni sekmede açılır)" yazar; metnin parcasi degildir.
+    for hidden in article.find_all(class_="sr-only"):
+        hidden.decompose()
+    for text in article.find_all(string=_NEW_TAB):
+        text.replace_with(_NEW_TAB.sub("", text))
     day = article.find("time")
     updated = (day.get("datetime") or "") if day else ""
     heading = article.find(["h1", "h2"])
