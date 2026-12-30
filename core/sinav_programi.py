@@ -101,7 +101,16 @@ def exam_program_index(query: str, scope: str, chunks: List[Dict], calendar: Lis
         day = first_exam_day(chunk.get("content", ""), windows)
         if day:
             found.append((-int(year[1]), day, index))
-    return min(found)[2] if found else None
+    if not found:
+        return None
+    _, day, index = min(found)
+    # Tablosu bozuk okunan programda ilk gun kaybolabiliyor (İnşaat'ta 4 Ocak okunamadi, 5 Ocak ilk gun sanildi).
+    # Bu yuzden gun, araligin ilk is gunune denk gelmiyorsa programa guvenilmez ve takvim oldugu gibi kalir.
+    return index if any(day <= _first_weekday(start) for start, end in windows if day <= end + _MARGIN) else None
+
+
+def _first_weekday(day: date) -> date:
+    return day + timedelta(days={5: 2, 6: 1}.get(day.weekday(), 0))
 
 
 def promote_exam_program(ranked: List[int], index: Optional[int]) -> List[int]:

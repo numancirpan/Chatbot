@@ -3,7 +3,7 @@ from datetime import date
 
 import pytest
 
-from core.sinav_programi import exam_kind, exam_windows, first_exam_day, promote_exam_program
+from core.sinav_programi import exam_kind, exam_program_index, exam_windows, first_exam_day, promote_exam_program
 from tests.test_uluslararasi_hedef import _bm25_bot
 
 TAKVIM = "GÜZ | Başlangıç: 3.01.2027 | Bitiş: 10.01.2027 | Açıklama: Dönem Sonu Sınavları\nGÜZ | Başlangıç: 3.01.2027 | Bitiş: 12.01.2027 | Açıklama: Dönem Sonu Notlarının Girilmesi"
@@ -32,6 +32,17 @@ def test_en_erken_gun_bulunur_guncelleme_tarihi_sayilmaz():
 def test_program_basa_alinir_digerleri_atilmaz():
     assert promote_exam_program([3, 1, 2], 2) == [2, 3, 1]
     assert promote_exam_program([3, 1, 2], None) == [3, 1, 2]
+
+
+class _Label:
+    topic, units, title = "ders_sinav_programi", frozenset({"makine_muhendisligi"}), "Makine - 2026-2027 Güz Final Sınav Programı"
+
+
+@pytest.mark.parametrize("text, found", [("4 OCAK PAZARTESİ | Fizik", 1), ("5 OCAK SALI | Fizik", None), ("okunamadı", None)])
+def test_ilk_gunu_okunamayan_programa_guvenilmez(text, found):
+    chunks = [{"content": TAKVIM}, {"content": text, "etiket": _Label()}]
+    assert exam_program_index("Finaller ne zaman?", "makine_muhendisligi", chunks, [0]) == found
+    assert exam_program_index("Finaller ne zaman?", "cevre_muhendisligi", chunks, [0]) is None
 
 
 @pytest.fixture(scope="module")
