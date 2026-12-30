@@ -98,12 +98,21 @@ def find(sources: List[Source], results: Dict[str, Dict], state: Dict[str, Any])
             found.append(_changed(source, result))
         elif result["durum"] == MISSING:
             found.append(Finding(source, MISSING, MISSING, [], note=f"{result['neden']}. Bot hâlâ eski metni kullanıyor."))
-        elif source.summary and result.get("iz") and state["izler"].get(source.url, result["iz"]) != result["iz"]:
-            note = "Kaynak değişmiş. Bizdeki metin elle yazılmış bir özet; özetin elle güncellenmesi gerek."
-            found.append(Finding(source, CHANGED, result["iz"][:16], [], note=note))
+        elif source.summary and result.get("iz") and _previous(source, state) not in ("", result["iz"]):
+            # Sayfanin izi onceki metnidir, dosyaninki yalniz kimligi: sayfada neyin degistigi de yazilabilir.
+            changes = judge(_previous(source, state), result["iz"])[1] if source.kind == "sayfa" else []
+            if changes or source.kind != "sayfa":
+                note = "Kaynak değişmiş. Bizdeki metin elle düzenlendiği için kendiliğinden yenilenmez, elle bakmak gerek."
+                found.append(Finding(source, CHANGED, _trace(result["iz"]), changes, note=note))
         elif result["durum"] == UNREAD and len(state["acilamayan"].get(source.url, [])) >= UNREAD_DAYS:
             found.append(Finding(source, UNREAD, UNREAD, [], note=f"{UNREAD_DAYS} gündür açılamıyor: {result['neden']}."))
     return found
+
+
+def _previous(source: Source, state: Dict[str, Any]) -> str:
+    """Elle duzenlenen kaydin kaynaginin onceki okumasi; ilk okumada ya da kayit o gunden beri yenilendiyse bos."""
+    before = state["izler"].get(source.url)
+    return before["iz"] if before and before["kayit"] == _trace(source.record["icerik"]) else ""
 
 
 def _changed(source: Source, result: Dict) -> Finding:
@@ -168,9 +177,9 @@ def _finding_lines(finding: Finding) -> List[str]:
     for old, new in finding.changes[:MAX_CHANGES]:
         before, after = side_by_side(old, new)
         if before and after:
-            lines += [f"  - Bizde: {before}", f"  - Şimdi: {after}"]
+            lines += [f"  - {'Önceden' if finding.source.summary else 'Bizde'}: {before}", f"  - Şimdi: {after}"]
         else:
-            lines.append(f"  - Sayfadan kalkmış, bizde duruyor: {before}" if before else f"  - Yeni eklenmiş, bizde yok: {after}")
+            lines.append(f"  - Kaynaktan kalkmış: {before}" if before else f"  - Yeni eklenmiş: {after}")
     if len(finding.changes) > MAX_CHANGES:
         lines.append(f"  - ve {len(finding.changes) - MAX_CHANGES} fark daha")
     return lines
@@ -252,8 +261,12 @@ def count(sources: List[Source], results: Dict[str, Dict], found: List[Finding])
 def next_state(state: Dict[str, Any], now: datetime, sources: List[Source], pages: Dict[str, Dict], results: Dict[str, Dict],
                asked: Dict[str, Dict]) -> Dict[str, Any]:
     in_use = {source.url: source for source in sources}
-    traces = {url: trace for url, trace in state["izler"].items() if url in in_use}
-    traces.update({url: result["iz"] for url, result in results.items() if url in in_use and in_use[url].summary and "iz" in result})
+    # Elle duzenlenen kaydin izi, kayit yenilenene kadar eskisi kalir; yoksa fark ertesi sabah unutulurdu.
+    traces = {}
+    for source in (source for source in sources if source.summary):
+        before = _previous(source, state) or results.get(source.url, {}).get("iz", "")
+        if before:
+            traces[source.url] = {"iz": before, "kayit": _trace(source.record["icerik"])}
     links = {url: found for url, found in state["baglantilar"].items() if url in in_use}
     links.update({url: result["baglantilar"] for url, result in pages.items() if "baglantilar" in result})
     today = now.date().isoformat()
