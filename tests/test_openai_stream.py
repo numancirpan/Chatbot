@@ -50,6 +50,7 @@ def server(monkeypatch):
     monkeypatch.setenv("NO_PROXY", "127.0.0.1")
     monkeypatch.setattr(llm.time, "sleep", lambda seconds: None)
     monkeypatch.setattr(llm.settings, "LLM_MAX_RETRIES", 1)
+    monkeypatch.setattr(llm.settings, "LLM_SERVER_RETRIES", 1)
     provider = llm.OpenAICompatibleProvider(f"http://127.0.0.1:{httpd.server_port}/v1", "k")
     yield provider, script, requests_seen
     httpd.shutdown()
@@ -165,3 +166,61 @@ def test_sohbet_akisi_ve_son_cevap_ayni(server, no_models, monkeypatch):
     tokens = [data for kind, data in events if kind == "token"]
     assert len(tokens) > 1 and "".join(tokens) == "Üst sınır 24 AKTS'dir. [Kaynak 1]"
     assert "Üst sınır 24 AKTS'dir." in result["cevap"] and result["kaynaklar"]
+
+
+BUSY = b'data: [{"error": {"code": 503, "message": "overloaded", "status": "UNAVAILABLE"}}]\n\n'
+# "alinti" ogrenciye gosterilmez; ekrana ilk yazi "cevap" alaniyla gelir.
+QUOTE_ONLY = GOOD[: next(i for i in range(len(PIECES)) if '"cevap"' in "".join(PIECES[: i + 1]))]
+
+
+def _ask(provider, monkeypatch):
+    import core.chatbot as chatbot
+
+    monkeypatch.setattr(chatbot, "get_provider", lambda: provider)
+    events = []
+    bot = chatbot.RAGChatbot()
+    result = bot.chat("Yaz okulunda en fazla kaç AKTS alınabilir?", on_event=lambda k, d: events.append((k, d)))
+    return result, "".join(data for kind, data in events if kind == "token")
+
+
+@pytest.mark.parametrize("broken", [QUOTE_ONLY, [*QUOTE_ONLY, BUSY]], ids=["baglanti-koptu", "servis-mesgul"])
+def test_ekrana_yazi_cikmadan_yarida_kesilen_cevap_yeniden_istenir(server, no_models, monkeypatch, broken):
+    provider, script, seen = server
+    script.extend([(200, broken), (200, GOOD)])
+    result, shown = _ask(provider, monkeypatch)
+    assert result["durum"] == "yanit" and len(seen) == 2
+    assert shown == "Üst sınır 24 AKTS'dir. [Kaynak 1]"
+
+
+def test_ekrana_yazi_ciktiktan_sonra_kesilen_cevap_yeniden_istenmez(server, no_models, monkeypatch):
+    provider, script, seen = server
+    script.append((200, GOOD[:-3]))
+    result, shown = _ask(provider, monkeypatch)
+    assert shown and result["durum"] == "kesinti" and len(seen) == 1
+
+
+def test_yarida_kesilme_surerse_bir_kez_yeniden_istenir(server, no_models, monkeypatch):
+    provider, script, seen = server
+    script.extend([(200, QUOTE_ONLY), (200, QUOTE_ONLY)])
+    result, shown = _ask(provider, monkeypatch)
+    assert not shown and result["durum"] == "kesinti" and len(seen) == 2
+
+
+def test_sunucu_hatasinda_14_saniyeye_kadar_yeniden_denenir(server, monkeypatch):
+    # Canli olcum, 30 Ara: 6 saniyede uc deneme 27 sorunun ikisine yetmedi.
+    provider, script, seen = server
+    waits = []
+    monkeypatch.setattr(llm.time, "sleep", waits.append)
+    monkeypatch.setattr(llm.settings, "LLM_SERVER_RETRIES", 3)  # varsayilan
+    script.extend([(503, [b"{}"])] * 3 + [(200, GOOD)])
+    assert "".join(provider.stream_json("m", "istem", {})) == ANSWER
+    assert waits == [2, 4, 8] and len(seen) == 4
+
+
+def test_kota_ve_sunucu_hatasinin_deneme_sayisi_ayri(server, monkeypatch):
+    provider, script, seen = server
+    monkeypatch.setattr(llm.settings, "LLM_SERVER_RETRIES", 3)
+    script.extend([(429, [b"{}"])] * 2)  # kota: LLM_MAX_RETRIES=1, yani iki istek
+    with pytest.raises(LLMError) as caught:
+        list(provider.stream_json("m", "istem", {}))
+    assert caught.value.quota is True and len(seen) == 2
