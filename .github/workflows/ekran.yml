@@ -1,0 +1,26 @@
+# Gecici: yalniz bu dalda calisir, birlesmez. Arayuzun yerel derlemesini 30 Aralik taramasinin verisiyle gezer.
+name: ekran
+on:
+  push:
+    branches: ["ekran/duyurular"]
+permissions:
+  contents: write
+jobs:
+  ekran:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd web && npm ci --no-audit --no-fund && npm run build
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core@1.63.0
+      - run: |
+          (cd web && npx vite preview &)
+          for i in $(seq 20); do curl -sf localhost:4174/ >/dev/null && break; sleep 1; done
+          node ekran/gez.mjs "$PWD/ekran/sonuc" | tee ekran/sonuc.txt
+      - if: always()
+        run: |
+          git config user.name "Numan Çırpan"
+          git config user.email "196259149+numancirpan@users.noreply.github.com"
+          git add -f ekran/sonuc ekran/sonuc.txt && git commit -qm "Ekran görüntüleri" && git push -q origin HEAD:refs/heads/ekran/duyurular
