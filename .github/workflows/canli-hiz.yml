@@ -38,3 +38,10 @@ jobs:
         run: |
           set -o pipefail
           python3 tests/yuk_olc.py "https://$SITE" --kisi "$KISI" --tekli "$TEKLI" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Kandirma
+        if: always()
+        env:
+          SITE: ${{ vars.DEPLOY_SITE }}
+        run: |
+          sleep 60
+          python3 tests/kandirma_dene.py "https://$SITE"
