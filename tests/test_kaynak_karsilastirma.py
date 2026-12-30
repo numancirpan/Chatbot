@@ -267,12 +267,35 @@ def test_acilamayan_ayni_sayilmaz_ucuncu_gun_sorulur():
     assert "3 gündür açılamıyor" in finding.note and not finding.text
 
 
-def test_bosalan_sayfa_ve_ozet_icin_veri_hazirlanmaz():
-    source, summary = _source(), _source(url="https://ef.duzce.edu.tr/a", summary=True)
-    results = {source.url: _result(new="Sayfa hazırlanıyor, lütfen bekleyin."), summary.url: {"durum": SAME, "iz": "yeni"}}
-    found = kaynak_bildir.find([source, summary], results, _state(izler={summary.url: "eski"}))
-    assert len(found) == 2 and not any(finding.text for finding in found) and "elle" in found[1].note
-    assert len(kaynak_bildir.find([source, summary], results, _state())) == 1  # ozetin kaynagi ilk kez okunuyor
+def test_bosalan_sayfa_icin_veri_hazirlanmaz():
+    source = _source()
+    (finding,) = kaynak_bildir.find([source], {source.url: _result(new="Sayfa hazırlanıyor.")}, _state())
+    assert not finding.text and "çok kısa" in finding.note
+
+
+def test_elle_duzenlenen_kaydin_kaynagi_onceki_okumasiyla_karsilastirilir():
+    """Bizdeki metin sayfadan farklidir (dosya adlari eklenmis); fark ancak sayfa degisince sorulur, metin hazirlanmaz."""
+    source = _source(text="Final programı. Sayfadaki dosyalar: İşletme.", summary=True)
+    day1 = {source.url: {"durum": SAME, "iz": "Final programı\n\n28.12.2026 tarihinde güncellenmiştir."}}
+    day2 = {source.url: {"durum": SAME, "iz": "Final programı\n\n02.01.2027 tarihinde güncellenmiştir."}}
+    assert not kaynak_bildir.find([source], day1, _state())
+    state = kaynak_bildir.next_state(_state(), NOW, [source], day1, day1, {})
+    (finding,) = kaynak_bildir.find([source], day2, state)
+    text = "\n".join(kaynak_bildir._finding_lines(finding))
+    assert not finding.text and "elle bakmak gerek" in text and "kalkmış: 28.12.2026" in text and "eklenmiş: 02.01.2027" in text
+    state = kaynak_bildir.next_state(state, NOW, [source], day2, day2, {})
+    assert kaynak_bildir.find([source], day2, state) == [finding]  # kayit yenilenene kadar fark durur
+    renewed = source._replace(record={**source.record, "icerik": "Final programı, 2 Ocak hali."})
+    assert not kaynak_bildir.find([renewed], day2, state)
+
+
+def test_elle_isaretli_kaynaklar_okuyucunun_metniyle_yarismaz():
+    """Uc fakultenin sayfalarina elle eklenen yazilar "degisti" sanilip silinmesin."""
+    marked = {source["adres"] for source in kaynak_karsilastir._listed() if source.get("elle")}
+    summaries = {source.record["url"] for source in load_sources() if source.summary}
+    assert "https://if.duzce.edu.tr/sayfa/1a2e/sinav-programlari" in marked
+    in_data = {source.record["url"] for source in load_sources()}
+    assert marked & in_data <= summaries
 
 
 def test_eski_dosya_sonucu_yenilenen_veriyi_yeniden_sormaz():

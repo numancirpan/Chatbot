@@ -44,6 +44,7 @@ MAX_REDIRECTS = 5
 WORKERS = 8
 PAIR_RATIO = 0.5  # eski ve yeni blok bu kadar benziyorsa ayni yerin iki hali sayilir
 CONTAINER_RATIO = 0.8
+MAX_TRACE = 20_000
 PROGRAM_TOPIC = "ders_sinav_programi"
 GONE = (404, 410)
 
@@ -58,7 +59,7 @@ class Source(NamedTuple):
     title: str
     kind: str  # sayfa, tablo, dosya; elle: kendiliginden okunamaz; liste: baska tarama izler
     record: Dict[str, Any]
-    summary: bool = False  # kayit sayfanin kendisi degil, elle yazilmis ozeti: metin degil, kaynagin degisip degismedigi izlenir
+    summary: bool = False  # kayit elle yazilmis ya da duzenlenmis: kaynagin onceki okumasiyla karsilastirilir
 
 
 def _read(name: str) -> Any:
@@ -88,9 +89,10 @@ def _kind(url: str, record_type: str) -> str:
     return "liste" if urlparse(url).path.rstrip("/").lower() in ("", "/duyurular") else "sayfa"
 
 
-def sources_in_use(records: List[Dict], chunks: List[Dict], summaries: List[Dict]) -> List[Source]:
+def sources_in_use(records: List[Dict], chunks: List[Dict], summaries: List[Dict], by_hand: frozenset = frozenset()) -> List[Source]:
     """Botun cevap verirken kullandigi kaynaklar, her adres bir kez. summaries: elle yazilmis kayitlar
-    (data/supplemental_sources.json); "#bolum" tasiyan derlemeler asil belgenin adresiyle anilir."""
+    (data/supplemental_sources.json); "#bolum" tasiyan derlemeler asil belgenin adresiyle anilir. by_hand: kaynak
+    listesinde "elle" isareti tasiyan adresler; metinleri elle duzenlendigi icin okuyucunun metniyle karsilastirilmaz."""
     used = {_address(url) for chunk in chunks for url in [chunk["source_url"], *chunk.get("alt_urls", [])]}
     titles = {_address(chunk["source_url"]): chunk["source_title"] for chunk in reversed(chunks) if chunk.get("source_title")}
     written = {_address(item["url"]) for item in summaries}
@@ -102,7 +104,7 @@ def sources_in_use(records: List[Dict], chunks: List[Dict], summaries: List[Dict
     found = []
     for url, record in by_url.items():
         kind = _kind(url, record.get("icerik_tipi", "html"))
-        summary = "#" in record["url"] or (url in written and kind != "tablo" and not _has_own_text(record, summaries))
+        summary = "#" in record["url"] or url in by_hand or (url in written and kind != "tablo" and not _has_own_text(record, summaries))
         found.append(Source(url, record.get("baslik") or titles.get(url) or _name(url), kind, record, summary))
     return found
 
@@ -113,7 +115,13 @@ def _has_own_text(record: Dict, summaries: List[Dict]) -> bool:
 
 
 def load_sources() -> List[Source]:
-    return sources_in_use(_read("knowledge_base"), _read("chunks"), _read("supplemental_sources"))
+    by_hand = frozenset(_address(source["adres"]) for source in _listed() if source.get("elle"))
+    return sources_in_use(_read("knowledge_base"), _read("chunks"), _read("supplemental_sources"), by_hand)
+
+
+def _listed() -> List[Dict]:
+    listing = _read("bolum_kaynaklari")
+    return [source for unit in [*listing["bolumler"].values(), *listing.get("genel", {}).values()] for source in unit["kaynaklar"]]
 
 
 # --- karsilastirma ---
@@ -174,10 +182,6 @@ def without_repeats(old: str, new: str) -> str:
                 continue  # ardindan gelen paragraflarin tek satirda tekrari
         kept.append(block)
     return "\n\n".join(kept)
-
-
-def fingerprint(text: str) -> str:
-    return hashlib.md5(normalize_text(text).encode("utf-8")).hexdigest()
 
 
 def judge(old: str, new: str) -> Tuple[str, List[Change]]:
@@ -283,7 +287,7 @@ def compare_pages(sources: List[Source], records: List[Dict]) -> Dict[str, Dict]
         if page.status:
             results[source.url] = {"durum": page.status, "neden": page.reason}
         elif source.summary:
-            results[source.url] = {"durum": SAME, "iz": fingerprint(clean_new[source.record["url"]]), "baglantilar": page.links}
+            results[source.url] = {"durum": SAME, "iz": clean_new[source.record["url"]][:MAX_TRACE], "baglantilar": page.links}
         else:
             state, changes = judge(clean_old[source.record["url"]], clean_new[source.record["url"]])
             if state == SAME and source.record["icerik"] != text:
@@ -296,15 +300,9 @@ def compare_pages(sources: List[Source], records: List[Dict]) -> Dict[str, Dict]
 
 # --- dosyalar (bilgisayar) ---
 
-def _side_names() -> Dict[str, List[str]]:
-    listing = _read("bolum_kaynaklari")
-    units = [*listing["bolumler"].values(), *listing.get("genel", {}).values()]
-    return {source["adres"]: source.get("yan_yana", []) for unit in units for source in unit["kaynaklar"]}
-
-
 def compare_files(sources: List[Source], crawler) -> Dict[str, Dict]:
     """crawler: pipeline/bolum_cek.make_crawler(). Kayit hangi okuma bicimiyle alindiysa (tablolu, tablosuz) o denenir."""
-    listed = _side_names()
+    listed = {source["adres"]: source.get("yan_yana", []) for source in _listed()}
     downloads: Dict[str, requests.Response] = {}
     fetch = crawler._get
 

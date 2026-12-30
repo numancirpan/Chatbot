@@ -410,7 +410,7 @@
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/d894/cift-anadal-ve-yan-dal", "baslik": "Yönetim Bilişim Sistemleri - Çift Anadal ve Yan Dal", "konu": "cap_yandal"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/4174/sikca-sorulan-sorular", "baslik": "Yönetim Bilişim Sistemleri - Sıkça Sorulan Sorular", "konu": "ders_kaydi"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/07df/ogrenci-bilgilendirme-kilavuzu", "baslik": "Yönetim Bilişim Sistemleri - Öğrenci Bilgilendirme Kılavuzu", "konu": "ders_kaydi"},
-        {"adres": "https://ybs.if.duzce.edu.tr/sayfa/fdb1/sletme-fakultes---yonetm-blsm-sstemler-bolumu-ders-plan", "baslik": "Yönetim Bilişim Sistemleri - Ders Planı Eylül 2022 ve Sonrası Girişliler", "konu": "ders_kaydi"},
+        {"adres": "https://ybs.if.duzce.edu.tr/sayfa/fdb1/sletme-fakultes---yonetm-blsm-sstemler-bolumu-ders-plan", "baslik": "Yönetim Bilişim Sistemleri - Ders Planı Eylül 2022 ve Sonrası Girişliler", "konu": "ders_kaydi", "elle": "ders planı tablo biçimine çevrildi, 30 Aralık 2026"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/8569/lisans-ders-cerikleri-eylul-2022-ve-sonrasinda-kayit-yaptiranlar-icin", "baslik": "Yönetim Bilişim Sistemleri - Ders İçerikleri Eylül 2022 ve Sonrası Girişliler", "konu": "ders_kaydi"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/b6a1/erasmus-degisim-programi", "baslik": "Yönetim Bilişim Sistemleri - Erasmus Değişim Programı", "konu": "degisim"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/270c/farabi-degisim-programi", "baslik": "Yönetim Bilişim Sistemleri - Farabi Değişim Programı", "konu": "degisim"},
@@ -490,7 +490,7 @@
       "ders_kodlari": [],
       "durum": "hazirlik",
       "kaynaklar": [
-        {"adres": "https://stf.duzce.edu.tr/sayfa/e573/muzik", "baslik": "Müzik - Müzik Bölümü Sayfası", "konu": "ogrenci_yasami"},
+        {"adres": "https://stf.duzce.edu.tr/sayfa/e573/muzik", "baslik": "Müzik - Müzik Bölümü Sayfası", "konu": "ogrenci_yasami", "elle": "bölünmüş harfler düzeltildi, 30 Aralık 2026"},
         {"adres": "https://content.duzce.edu.tr/file/a8760141-f339-45f5-94b2-38c0b8971bbb", "baslik": "Müzik - Müzik Bölümü Ders İçerikleri", "konu": "ders_kaydi", "bekliyor": "derslerin adı okunurken düşmüş, düzelen okuyucuyla yeniden çekilecek"},
         {"adres": "https://content.duzce.edu.tr/file/26db1a82-776e-449f-8a48-ea88e5526a6d", "baslik": "Müzik - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
@@ -634,8 +634,8 @@
       "durum": "hazirlik",
       "kaynaklar": [
         {"adres": "https://content.duzce.edu.tr/file/01fcc645-27e6-49e7-9048-9d6476072d76", "baslik": "İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu", "konu": "isletmede_mesleki_egitim", "elle": "yönergede olmayan kısmı alındı, 30 Aralık 2026"},
-        {"adres": "https://if.duzce.edu.tr/sayfa/8214/ders-programlari", "baslik": "İşletme Fakültesi - 2026-2027 Güz Haftalık Ders Programları Sayfası", "konu": "ders_sinav_programi"},
-        {"adres": "https://if.duzce.edu.tr/sayfa/1a2e/sinav-programlari", "baslik": "İşletme Fakültesi - 2026-2027 Güz Final Sınav Programları Sayfası", "konu": "ders_sinav_programi"},
+        {"adres": "https://if.duzce.edu.tr/sayfa/8214/ders-programlari", "baslik": "İşletme Fakültesi - 2026-2027 Güz Haftalık Ders Programları Sayfası", "konu": "ders_sinav_programi", "elle": "sayfadaki dosyaların adları eklendi, 30 Aralık 2026"},
+        {"adres": "https://if.duzce.edu.tr/sayfa/1a2e/sinav-programlari", "baslik": "İşletme Fakültesi - 2026-2027 Güz Final Sınav Programları Sayfası", "konu": "ders_sinav_programi", "elle": "sayfadaki dosyaların adları eklendi, 30 Aralık 2026"},
         {"adres": "https://if.duzce.edu.tr/sayfa/aaff/stege-bagli-yaz-staji", "baslik": "İşletme Fakültesi - İsteğe Bağlı Yaz Stajı Sayfası", "konu": "staj"},
         {"adres": "https://if.duzce.edu.tr/sayfa/5fd2/sletmelerde-mesleki-egitim", "baslik": "İşletme Fakültesi - İşletmelerde Mesleki Eğitim Sayfası", "konu": "isletmede_mesleki_egitim"},
         {"adres": "https://if.duzce.edu.tr/duyuru/1435/yaz-okulu", "baslik": "İşletme Fakültesi - 2025-2026 Yaz Okulu Dersleri Duyurusu", "konu": "yaz_okulu", "donem": "2025-2026 yaz okulu"},
@@ -680,8 +680,8 @@
     "sanat_tasarim_mimarlik_fakultesi": {
       "durum": "hazirlik",
       "kaynaklar": [
-        {"adres": "https://stf.duzce.edu.tr/sayfa/1d75/ders-programlari", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - 2026-2027 Güz Haftalık Ders Programları Sayfası", "konu": "ders_sinav_programi"},
-        {"adres": "https://stf.duzce.edu.tr/duyuru/b2b5/2026-2027-guz-final-programlari", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - 2026-2027 Güz Final Programları Duyurusu", "konu": "ders_sinav_programi"},
+        {"adres": "https://stf.duzce.edu.tr/sayfa/1d75/ders-programlari", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - 2026-2027 Güz Haftalık Ders Programları Sayfası", "konu": "ders_sinav_programi", "elle": "sayfadaki dosyaların adları eklendi, 30 Aralık 2026"},
+        {"adres": "https://stf.duzce.edu.tr/duyuru/b2b5/2026-2027-guz-final-programlari", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - 2026-2027 Güz Final Programları Duyurusu", "konu": "ders_sinav_programi", "elle": "sayfadaki dosyaların adları eklendi, 30 Aralık 2026"},
         {"adres": "https://stf.duzce.edu.tr/sayfa/5d16/genel-bilgilerhakkimizda", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - Genel Bilgiler", "konu": "ogrenci_yasami"},
         {"adres": "https://stf.duzce.edu.tr/sayfa/3a91/letisimulasim", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - İletişim ve Ulaşım", "konu": "ogrenci_yasami"},
         {"adres": "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari", "baslik": "Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi", "konu": "ders_kaydi"},
@@ -721,7 +721,7 @@
     "orman_fakultesi": {
       "durum": "hazirlik",
       "kaynaklar": [
-        {"adres": "https://of.duzce.edu.tr/sayfa/1d6e/ders-programi-2026-2027-guz", "baslik": "Orman Fakültesi - 2026-2027 Güz Haftalık Ders Programları Sayfası", "konu": "ders_sinav_programi"},
+        {"adres": "https://of.duzce.edu.tr/sayfa/1d6e/ders-programi-2026-2027-guz", "baslik": "Orman Fakültesi - 2026-2027 Güz Haftalık Ders Programları Sayfası", "konu": "ders_sinav_programi", "elle": "sayfadaki dosyaların adları eklendi, 30 Aralık 2026"},
         {"adres": "https://of.duzce.edu.tr/sayfa/2e4c/genel-bilgiler-hakkimizda", "baslik": "Orman Fakültesi - Genel Bilgiler", "konu": "ogrenci_yasami"},
         {"adres": "https://of.duzce.edu.tr/sayfa/3b5d/sinav-kurallari", "baslik": "Orman Fakültesi - Sınav Kuralları", "konu": "sinavlar"},
         {"adres": "https://of.duzce.edu.tr/sayfa/56e0/cift-ana-dal---yan-dal", "baslik": "Orman Fakültesi - Çift Ana Dal ve Yan Dal", "konu": "cap_yandal"},
