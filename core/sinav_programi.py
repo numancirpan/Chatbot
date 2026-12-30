@@ -106,7 +106,7 @@ def exam_program_index(query: str, scope: str, chunks: List[Dict], calendar: Lis
     _, day, index = min(found)
     # Tablosu bozuk okunan programda ilk gun kaybolabiliyor (İnşaat'ta 4 Ocak okunamadi, 5 Ocak ilk gun sanildi).
     # Bu yuzden gun, araligin ilk is gunune denk gelmiyorsa programa guvenilmez ve takvim oldugu gibi kalir.
-    return index if any(day <= _first_weekday(start) for start, end in windows if day <= end + _MARGIN) else None
+    return index if any(start - _MARGIN <= day <= _first_weekday(start) for start, _ in windows) else None
 
 
 def _first_weekday(day: date) -> date:
