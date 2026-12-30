@@ -37,7 +37,7 @@ jobs:
           (cd eski/web && npx vite preview --port 4175 &)
           sleep 3
           rm -rf ekran/sonuc && mkdir -p ekran/sonuc
-          timeout 240 node ekran/ok.mjs 2>&1 | tee ekran/sonuc/sonuc.txt || true
+          (timeout 100 node ekran/ok.mjs; timeout 150 node ekran/gez.mjs) 2>&1 | tee ekran/sonuc/sonuc.txt || true
       - name: Sonucu dala yaz
         run: |
           git config user.name "Numan Çırpan"

@@ -28,7 +28,7 @@ export function CampusScene({ lit, hidden }: { lit: number; hidden: boolean }) {
   // translate-y-full olmaz: Tailwind onu "translate" özelliğiyle yazar, Stage ise "transform" ile oynatır; ikisi toplanırdı.
   const layer = cn("absolute inset-0", hidden && "transform-[translateY(100%)]");
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden className="pointer-events-none clip absolute inset-0">
       <div data-sky className={cn("absolute inset-0 bg-hero", hidden && "opacity-0")} />
       <div className="absolute inset-x-0 bottom-0 h-(--scene)">
         <div data-layer className={layer}>

@@ -7,6 +7,8 @@ const ESKI = "http://localhost:4175/";
 const arrow = (p) => p.getByRole("button", { name: "En alta in" });
 // Düğmenin ortasına basılınca gerçekten o düğme mi basılıyor, yoksa üstünde başka bir şey mi var?
 const free = (l) => l.evaluate((e) => { const r = e.getBoundingClientRect(); return [0.15, 0.5, 0.85].every((k) => { const t = document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2); return t === e || e.contains(t); }); });
+// Yazı kutusu yerinde mi: sayfa yukarı itilirse kutu ortada ya da ekran dışında kalır.
+const inPlace = (p) => p.evaluate(() => { const r = document.querySelector("[data-composer]").getBoundingClientRect(); return innerHeight - r.bottom > 20 && innerHeight - r.bottom < 90 && ["main", "main > div", "#root > div", "html"].every((q) => document.querySelector(q).scrollTop === 0); });
 const open = async (o, url) => {
   const p = await page({ ...o, store }); await p.goto(url); await S(1200);
   if (o.vp === MOB) { await p.getByRole("button", { name: "Sohbet geçmişi" }).click(); await S(400); }
@@ -20,8 +22,8 @@ for (const [v, vp] of [["mobil", MOB], ["masaustu", DESK]]) for (const [t, dark]
     await down.click(); await S(700); await shot(p, n);
     const cancel = p.getByRole("button", { name: "Vazgeç" }), send = p.locator("form").getByRole("button", { name: "Gönder" }).first();
     const ok = (await free(cancel)) && (await free(send)), inView = await send.evaluate((e) => { const r = e.getBoundingClientRect(); return r.bottom <= document.querySelector("[data-composer]").getBoundingClientRect().top; });
-    if (h === "once") { console.log("ESKI  ", n, "düğmeler açıkta:", ok, "form tam görünür:", inView); return; }
-    check(`${n}: Vazgeç ve Gönder basılabilir`, ok); check(`${n}: form düğmeleriyle görünür`, inView); check(`${n}: ok gizli`, !(await arrow(p).isVisible()));
+    if (h === "once") { console.log("ESKI  ", n, "düğmeler açıkta:", ok, "form tam görünür:", inView, "sayfa yerinde:", await inPlace(p)); return; }
+    check(`${n}: Vazgeç ve Gönder basılabilir`, ok); check(`${n}: form düğmeleriyle görünür`, inView); check(`${n}: sayfa yukarı itilmiyor`, await inPlace(p)); check(`${n}: ok gizli`, !(await arrow(p).isVisible()));
     await cancel.click(); await S(400);
     const view = p.locator("[data-log] .overflow-y-auto");
     await view.evaluate((e) => e.scrollTo(0, 0)); await S(600);
@@ -32,8 +34,11 @@ for (const [v, vp] of [["mobil", MOB], ["masaustu", DESK]]) for (const [t, dark]
     // Üstteki yanıtın formu: sayfa en alttan yukarıdayken de düğmeler açıkta olmalı.
     await p.getByRole("button", { name: "Beğenmedim" }).first().scrollIntoViewIfNeeded(); await p.getByRole("button", { name: "Beğenmedim" }).first().click(); await S(600);
     check(`${n}: önceki yanıtın formunda da düğmeler açıkta`, (await free(cancel)) && (await free(send))); 
+    check(`${n}: önceki yanıtta sayfa yerinde`, await inPlace(p));
+    if (v === "mobil") await shot(p, `${n}-onceki-yanit`);
     await p.getByText("Yanlış", { exact: true }).click(); await send.click(); await p.getByText(/geri bildiriminiz kaydedildi/).waitFor({ timeout: 4000 });
     await S(300); check(`${n}: gönderince ok geri geliyor`, await arrow(p).isVisible());
+    check(`${n}: sonda sayfa yerinde`, await inPlace(p));
     check(`${n}: konsol temiz`, !p.errs.length, JSON.stringify(p.errs));
   } catch (e) { check(n + " (test kırıldı)", false, String(e).split("\n")[0]); await shot(p, n + "-kirik"); }
   await p.context().close();

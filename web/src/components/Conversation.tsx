@@ -71,7 +71,8 @@ export function Conversation() {
       <ThreadPrimitive.Root data-log className="group/log relative flex min-h-0 w-full flex-1 flex-col">
         <h1 className="sr-only">{active.title}</h1>
         <Announcer />
-        <ThreadPrimitive.Viewport className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        {/* relative: görünmez etiketler ve seçenek düğmeleri mesajlarla birlikte kaysın, ekranın dışına taşmasın. */}
+        <ThreadPrimitive.Viewport className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="mx-auto max-w-180 space-y-5 px-4 py-5">
             <ThreadPrimitive.Messages>
               {({ message }) => {
