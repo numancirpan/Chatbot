@@ -8,68 +8,1215 @@
     "genel: bolum degildir; universitenin butun ogrencileri icin gecerli sayfalar (burs, yurt, ulasim, kutuphane, Erasmus). core/bolumler.py bu girisi okumaz, bot onu bolum sanmaz. Alinmayanlar: veride zaten olan iki yonerge, yalniz baslik ya da baglantidan olusan sayfalar, kutuphanenin 2020 salgin kurallari, Yonetim Bilisim Sistemleri icin yazilmis Farabi sayfasi (yonergesi veride).",
     "yan_yana: belgede iki liste yan yana duruyorsa (eski ve yeni mufredat) soldan saga adlari; her liste ayri okunur.",
     "Ogrenci listesi, not listesi gibi kisi adi tasiyan dosyalar eklenmez.",
-    "Makine'den alinmayanlar: 2024 oncesi kayitlilarin uc cift anadal plani (taranmis resim) ve 2025-2026 yaz okulu ders listesi (Excel'in icinde resim) okunamiyor; Staj Uygulama Esaslari'nin 2023 surumunun yenisi listede; tarihi gecmis sinav programlari, bilgilendirme toplantisi duyurulari ve lisansustu sayfalari alinmadi (29 Aralik'ta butun sayfalar yeniden tarandi); yaz staji donemleri resmi data/supplemental_sources.json'a elle yazildi."
+    "Makine'den alinmayanlar: 2024 oncesi kayitlilarin uc cift anadal plani (taranmis resim) ve 2025-2026 yaz okulu ders listesi (Excel'in icinde resim) okunamiyor; Staj Uygulama Esaslari'nin 2023 surumunun yenisi listede; tarihi gecmis sinav programlari, bilgilendirme toplantisi duyurulari ve lisansustu sayfalari alinmadi (29 Aralik'ta butun sayfalar yeniden tarandi); yaz staji donemleri resmi data/supplemental_sources.json'a elle yazildi.",
+    "Bolum sayfasinda duran ama yururlukten kalkmis belgeler alinmaz, gecerlisi zaten veride: Biyomedikal'in 2018 Cift Anadal Yonergesi, Elektrik-Elektronik'in eski Ozel Ogrenci Yonergesi, Endustri'nin 2019 Isletmede Mesleki Egitim Yonergesi. Biyomedikal'in final duyurusundaki ilk dosya vize programi, ogretim planinin ilk dosyasi eski ve yeni plani yan yana gosteren degisiklik tablosu oldugu icin alinmadi. Insaat'in 2026-2027 guz final programi da alinmadi: PDF tablosunda gun ve saat hucreleri birbirine karisiyor, ders yanlis gune yazilabilirdi; duyuru sayfasi (programin baglantisi) veride. Sitede acilmayanlar (404): Cevre'nin stajyerlerin izleyecegi yol belgesi, Mekatronik'in basvuru is akis semasi.",
+    "29 Aralik'ta eklenen alti bolumden alinmayanlar: ogrenci adi tasiyabilecek ornek staj defterleri, danisman atama listeleri ve Insaat mezuniyet komisyonu kararlari; EBS'deki ogretim planlari (robots.txt kapali: Elektrik-Elektronik, Insaat ve Cevre'nin plani yalniz orada); Elektrik-Elektronik'in Google E-Tablo'daki ders ve sinav programlari (universite adresi degil); eski mufredatlar; Biyomedikal'in 2019 tek-cift duyurusu ve icerigi baska siteye giden Yaz Okulu sayfasi."
   ],
   "bolumler": {
     "makine_muhendisligi": {
       "ad": "Makine Mühendisliği",
       "fakulte": "muhendislik",
       "site": "mm.mf.duzce.edu.tr",
-      "ders_kodlari": ["MM"],
+      "ders_kodlari": [
+        "MM"
+      ],
       "durum": "acik",
       "kaynaklar": [
-        {"adres": "https://mm.mf.duzce.edu.tr/sayfa/559b/staj", "baslik": "Makine Mühendisliği - Staj", "konu": "staj"},
-        {"adres": "https://mm.mf.duzce.edu.tr/sayfa/6e04/formlar", "baslik": "Makine Mühendisliği - Formlar Listesi", "konu": "ders_kaydi"},
-        {"adres": "https://mm.mf.duzce.edu.tr/sayfa/53d3/s-akis-semalari", "baslik": "Makine Mühendisliği - İş Akış Şemaları Listesi", "konu": "ders_kaydi"},
-        {"adres": "https://mm.mf.duzce.edu.tr/sayfa/5365/yaz-okulu", "baslik": "Makine Mühendisliği - Yaz Okulu", "konu": "yaz_okulu"},
-        {"adres": "https://mm.mf.duzce.edu.tr/sayfa/b3b8/cift-anadal-programlari-ders-plani", "baslik": "Makine Mühendisliği - Çift Anadal Programları", "konu": "cap_yandal"},
-        {"adres": "https://mm.mf.duzce.edu.tr/sayfa/a8f6/lsans-btrme-tez-ve-projes-yazm-klavuzu", "baslik": "Makine Mühendisliği - Bitirme Tezi Yazım Kılavuzu Sayfası", "konu": "mezuniyet"},
-        {"adres": "https://mm.mf.duzce.edu.tr/sayfa/efa5/bolum-sekreterligi", "baslik": "Makine Mühendisliği - Bölüm Sekreterliği", "konu": "ders_kaydi"},
-        {"adres": "https://mm.mf.duzce.edu.tr/sayfa/5a5f/hakkinda", "baslik": "Makine Mühendisliği - Bölüm Hakkında, Eğitim Dili ve Hazırlık", "konu": "yabanci_dil"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/cb8a/staj-ders-secimi-hk", "baslik": "Makine Mühendisliği - Staj Dersi Seçimi", "konu": "staj", "donem": "2025-2026 bahar"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/7e0f/yaz-staji-donemleri-hk", "baslik": "Makine Mühendisliği - 2025-2026 Yaz Stajı Dönemleri Duyurusu", "konu": "staj", "donem": "2025-2026"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/8c23/yaz-okulu-sonrasi-staj-hk-6-donem", "baslik": "Makine Mühendisliği - 2025-2026 Yaz Okulu Sonrası Staj (6. Dönem)", "konu": "staj", "donem": "2025-2026"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/c14e/6-staj-donemi-hk", "baslik": "Makine Mühendisliği - 2025-2026 Yazı 6. Staj Dönemi", "konu": "staj", "donem": "2025-2026"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/4155/guncellendi-staj-1-uretim-staj-defteri-teslimi-hk", "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj 1 (Üretim) Staj Defteri Teslimi", "konu": "staj", "donem": "2026-2027 güz"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/21ec/staj--defter-teslimi-tarihleri-hakkinda", "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj 2 Defter Teslimi Tarihleri", "konu": "staj", "donem": "2026-2027 güz"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/9b55/staj-defterleri-son-teslim-tarihi-hk", "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj Defterleri Son Teslim Tarihi", "konu": "staj", "donem": "2026-2027 güz"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/e83b/staj-ders-notlari-girisi-hk", "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj Ders Notları ve İtiraz", "konu": "staj", "donem": "2026-2027 güz"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/83ff/2025-2026-yaz-okulu-dersler-hk", "baslik": "Makine Mühendisliği - 2025-2026 Yaz Okulu Dersleri Duyurusu", "konu": "yaz_okulu", "donem": "2025-2026"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/1e9a/ders-muafyet-hakknda", "baslik": "Makine Mühendisliği - Ders Muafiyeti Duyurusu", "konu": "muafiyet_intibak", "donem": "2026-2027 güz"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/62ee/kinci-ogretim-kapanan-dersler-hk", "baslik": "Makine Mühendisliği - 2026-2027 Güz İkinci Öğretimde Kapanan Dersler", "konu": "ders_kaydi", "donem": "2026-2027 güz"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/c78d/2025---2026-bahar-donemi-bitirme-tezi-kontrolleri", "baslik": "Makine Mühendisliği - 2025-2026 Bahar Bitirme Tezi Kontrolleri", "konu": "mezuniyet", "donem": "2025-2026 bahar"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/5328/bitirme-tezi-sunumlari-hakkinda", "baslik": "Makine Mühendisliği - 2025-2026 Bahar Bitirme Tezi Sunumları", "konu": "mezuniyet", "donem": "2025-2026 bahar"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/a717/guncellendi-2026-2027-egtm-ogretm-yl-guz-donem-ders-program-08092026", "baslik": "Makine Mühendisliği - 2026-2027 Güz Ders Programı Duyurusu", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
-        {"adres": "https://mm.mf.duzce.edu.tr/duyuru/11a3/2026-2027-guz-donemi-final-sinav-programi", "baslik": "Makine Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
-        {"adres": "https://mm.mf.duzce.edu.tr/sayfa/8869/sinavlarda-uyulmasi-gereken-kurallar", "baslik": "Makine Mühendisliği - Sınavlarda Uyulması Gereken Kurallar", "konu": "sinavlar"},
-        {"adres": "https://content.duzce.edu.tr/file/ac6c3dd9-4ce6-4c59-80aa-0418b83196ae", "baslik": "Makine Mühendisliği - 2026-2027 Güz Yabancı Dil Muafiyet Sınavı", "konu": "yabanci_dil", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/2d6a9f7a-eed3-42ad-96ea-42dd53ed256d", "baslik": "Makine Mühendisliği - Staj Uygulama Esasları", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/6a1dbdd5-3c9d-4fde-a698-4d69aaf9cacf", "baslik": "Makine Mühendisliği - Staj Raporu Hazırlama Kılavuzu", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/111f7d8d-c73b-4751-a10a-d5a099780122", "baslik": "Makine Mühendisliği - Staj Defteri Biçimi", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/d438edcd-5127-4a0d-aa7b-efdf62ae3510", "baslik": "Makine Mühendisliği - Staj Sicil Fişi", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/ef6e4654-0c2d-4adb-9ff9-300806e4b4a7", "baslik": "Makine Mühendisliği - Staj Zorunluluk Belgesi", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/0bdb2974-8e76-4d23-8f0d-cbd9347d4afc", "baslik": "Makine Mühendisliği - Form 1 Staj Kabul ve Sözleşme Formu", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/f6c758dd-fd14-415a-9345-830a18f364cb", "baslik": "Makine Mühendisliği - Form 2 Öğrenci Staj Sicil Fişi", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/55c74380-4b3a-4118-8159-8a6524cce815", "baslik": "Makine Mühendisliği - Form 3a İşveren Staj Değerlendirme Anketi", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/0abdd2ed-13df-4fdf-af73-2456ef903792", "baslik": "Makine Mühendisliği - Form 3b Öğrenci Staj Değerlendirme Anketi", "konu": "staj"},
-        {"adres": "https://content.duzce.edu.tr/file/fabcefa9-9746-4d1c-af09-00109119a3d0", "baslik": "Makine Mühendisliği - Form 4 Ders Aktarma Formu", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/d41a03a0-d89e-443b-a674-d8fd2d379b49", "baslik": "Makine Mühendisliği - Form 5 Ders Sildirme Formu", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/c65d148e-6eb1-44f8-8d90-cbc0f7f34fc6", "baslik": "Makine Mühendisliği - Form 6 Tek-Çift Ders Sınavı Başvuru Formu", "konu": "sinavlar"},
-        {"adres": "https://content.duzce.edu.tr/file/786a0348-1004-460c-9d70-ced617ea6991", "baslik": "Makine Mühendisliği - Form 7 Yaz Okulunda Diğer Üniversitelerden Ders Alma Formu", "konu": "yaz_okulu"},
-        {"adres": "https://content.duzce.edu.tr/file/079ad7d9-6013-44c9-88b1-ce5e74015d0f", "baslik": "Makine Mühendisliği - Form 8 Mezuniyet Dilekçesi", "konu": "mezuniyet"},
-        {"adres": "https://content.duzce.edu.tr/file/7211ab4a-e717-4393-b666-fce092ed3840", "baslik": "Makine Mühendisliği - Form 9 Ders Ekleme-Çıkarma Formu", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/a365a879-a01a-465a-b2f4-f2c1ce8d6e28", "baslik": "Makine Mühendisliği - Ders Aktarma Başvurusu İş Akış Şeması", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/d3fb7f6a-79ee-4e94-8dea-f94dd63c8008", "baslik": "Makine Mühendisliği - Ders Kaldırma Başvurusu İş Akış Şeması", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/1f8c210e-f66a-4673-810e-8e19991ab9a0", "baslik": "Makine Mühendisliği - Tek-Çift Ders Sınav Başvurusu İş Akış Şeması", "konu": "sinavlar"},
-        {"adres": "https://content.duzce.edu.tr/file/614dc4fa-1c9f-4a2d-9948-66d7cdc9433e", "baslik": "Makine Mühendisliği - Yatay-Dikey Geçiş İntibak Başvurusu İş Akış Şeması", "konu": "muafiyet_intibak"},
-        {"adres": "https://content.duzce.edu.tr/file/d3428d7f-9fe5-4abf-9b5f-7aa4048722f0", "baslik": "Makine Mühendisliği - Ders Ekleme-Silme Başvurusu İş Akış Şeması", "konu": "ders_kaydi"},
-        {"adres": "https://content.duzce.edu.tr/file/9cb009c6-20a7-4cfe-b8fb-d06965916782", "baslik": "Makine Mühendisliği - Lisans Ders Planı", "konu": "ders_kaydi", "yan_yana": ["2023-2024 ve öncesi müfredat", "2024-2025 ve sonrası müfredat"]},
-        {"adres": "https://content.duzce.edu.tr/file/ac41d6b4-0468-4937-bc09-6c708d5421d2", "baslik": "Makine Mühendisliği - Endüstri Mühendisliği Öğrencileri için Çift Anadal Ders Planı (2024-2025 Müfredatı)", "konu": "cap_yandal"},
-        {"adres": "https://content.duzce.edu.tr/file/394c79a8-4b1f-4b40-9524-69fa3b031ab7", "baslik": "Makine Mühendisliği - Biyomedikal Mühendisliği Öğrencileri için Çift Anadal Ders Planı (2024-2025 Müfredatı)", "konu": "cap_yandal"},
-        {"adres": "https://content.duzce.edu.tr/file/5801474a-6025-4112-8eed-dfc91e0e84a6", "baslik": "Makine Mühendisliği - Mekatronik Mühendisliği Öğrencileri için Çift Anadal Ders Planı (2024-2025 Müfredatı)", "konu": "cap_yandal"},
-        {"adres": "https://content.duzce.edu.tr/file/12787365-9114-4f1a-9f52-2fcc85229135", "baslik": "Makine Mühendisliği - Bitirme Tezi ve Projesi Yazım Kılavuzu", "konu": "mezuniyet"},
-        {"adres": "https://content.duzce.edu.tr/file/6b681afa-fccc-4d55-ad9c-d57f2953d5cd", "baslik": "Makine Mühendisliği - 2026-2027 Güz Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/bdeee839-88b8-40a0-b9a1-92d0d8cbaa8e", "baslik": "Makine Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/sayfa/559b/staj",
+          "baslik": "Makine Mühendisliği - Staj",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/sayfa/6e04/formlar",
+          "baslik": "Makine Mühendisliği - Formlar Listesi",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/sayfa/53d3/s-akis-semalari",
+          "baslik": "Makine Mühendisliği - İş Akış Şemaları Listesi",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/sayfa/5365/yaz-okulu",
+          "baslik": "Makine Mühendisliği - Yaz Okulu",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/sayfa/b3b8/cift-anadal-programlari-ders-plani",
+          "baslik": "Makine Mühendisliği - Çift Anadal Programları",
+          "konu": "cap_yandal"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/sayfa/a8f6/lsans-btrme-tez-ve-projes-yazm-klavuzu",
+          "baslik": "Makine Mühendisliği - Bitirme Tezi Yazım Kılavuzu Sayfası",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/sayfa/efa5/bolum-sekreterligi",
+          "baslik": "Makine Mühendisliği - Bölüm Sekreterliği",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/sayfa/5a5f/hakkinda",
+          "baslik": "Makine Mühendisliği - Bölüm Hakkında, Eğitim Dili ve Hazırlık",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/cb8a/staj-ders-secimi-hk",
+          "baslik": "Makine Mühendisliği - Staj Dersi Seçimi",
+          "konu": "staj",
+          "donem": "2025-2026 bahar"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/7e0f/yaz-staji-donemleri-hk",
+          "baslik": "Makine Mühendisliği - 2025-2026 Yaz Stajı Dönemleri Duyurusu",
+          "konu": "staj",
+          "donem": "2025-2026"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/8c23/yaz-okulu-sonrasi-staj-hk-6-donem",
+          "baslik": "Makine Mühendisliği - 2025-2026 Yaz Okulu Sonrası Staj (6. Dönem)",
+          "konu": "staj",
+          "donem": "2025-2026"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/c14e/6-staj-donemi-hk",
+          "baslik": "Makine Mühendisliği - 2025-2026 Yazı 6. Staj Dönemi",
+          "konu": "staj",
+          "donem": "2025-2026"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/4155/guncellendi-staj-1-uretim-staj-defteri-teslimi-hk",
+          "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj 1 (Üretim) Staj Defteri Teslimi",
+          "konu": "staj",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/21ec/staj--defter-teslimi-tarihleri-hakkinda",
+          "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj 2 Defter Teslimi Tarihleri",
+          "konu": "staj",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/9b55/staj-defterleri-son-teslim-tarihi-hk",
+          "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj Defterleri Son Teslim Tarihi",
+          "konu": "staj",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/e83b/staj-ders-notlari-girisi-hk",
+          "baslik": "Makine Mühendisliği - 2026-2027 Güz Staj Ders Notları ve İtiraz",
+          "konu": "staj",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/83ff/2025-2026-yaz-okulu-dersler-hk",
+          "baslik": "Makine Mühendisliği - 2025-2026 Yaz Okulu Dersleri Duyurusu",
+          "konu": "yaz_okulu",
+          "donem": "2025-2026"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/1e9a/ders-muafyet-hakknda",
+          "baslik": "Makine Mühendisliği - Ders Muafiyeti Duyurusu",
+          "konu": "muafiyet_intibak",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/62ee/kinci-ogretim-kapanan-dersler-hk",
+          "baslik": "Makine Mühendisliği - 2026-2027 Güz İkinci Öğretimde Kapanan Dersler",
+          "konu": "ders_kaydi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/c78d/2025---2026-bahar-donemi-bitirme-tezi-kontrolleri",
+          "baslik": "Makine Mühendisliği - 2025-2026 Bahar Bitirme Tezi Kontrolleri",
+          "konu": "mezuniyet",
+          "donem": "2025-2026 bahar"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/5328/bitirme-tezi-sunumlari-hakkinda",
+          "baslik": "Makine Mühendisliği - 2025-2026 Bahar Bitirme Tezi Sunumları",
+          "konu": "mezuniyet",
+          "donem": "2025-2026 bahar"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/a717/guncellendi-2026-2027-egtm-ogretm-yl-guz-donem-ders-program-08092026",
+          "baslik": "Makine Mühendisliği - 2026-2027 Güz Ders Programı Duyurusu",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/duyuru/11a3/2026-2027-guz-donemi-final-sinav-programi",
+          "baslik": "Makine Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mm.mf.duzce.edu.tr/sayfa/8869/sinavlarda-uyulmasi-gereken-kurallar",
+          "baslik": "Makine Mühendisliği - Sınavlarda Uyulması Gereken Kurallar",
+          "konu": "sinavlar"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/ac6c3dd9-4ce6-4c59-80aa-0418b83196ae",
+          "baslik": "Makine Mühendisliği - 2026-2027 Güz Yabancı Dil Muafiyet Sınavı",
+          "konu": "yabanci_dil",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/2d6a9f7a-eed3-42ad-96ea-42dd53ed256d",
+          "baslik": "Makine Mühendisliği - Staj Uygulama Esasları",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/6a1dbdd5-3c9d-4fde-a698-4d69aaf9cacf",
+          "baslik": "Makine Mühendisliği - Staj Raporu Hazırlama Kılavuzu",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/111f7d8d-c73b-4751-a10a-d5a099780122",
+          "baslik": "Makine Mühendisliği - Staj Defteri Biçimi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/d438edcd-5127-4a0d-aa7b-efdf62ae3510",
+          "baslik": "Makine Mühendisliği - Staj Sicil Fişi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/ef6e4654-0c2d-4adb-9ff9-300806e4b4a7",
+          "baslik": "Makine Mühendisliği - Staj Zorunluluk Belgesi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/0bdb2974-8e76-4d23-8f0d-cbd9347d4afc",
+          "baslik": "Makine Mühendisliği - Form 1 Staj Kabul ve Sözleşme Formu",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/f6c758dd-fd14-415a-9345-830a18f364cb",
+          "baslik": "Makine Mühendisliği - Form 2 Öğrenci Staj Sicil Fişi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/55c74380-4b3a-4118-8159-8a6524cce815",
+          "baslik": "Makine Mühendisliği - Form 3a İşveren Staj Değerlendirme Anketi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/0abdd2ed-13df-4fdf-af73-2456ef903792",
+          "baslik": "Makine Mühendisliği - Form 3b Öğrenci Staj Değerlendirme Anketi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/fabcefa9-9746-4d1c-af09-00109119a3d0",
+          "baslik": "Makine Mühendisliği - Form 4 Ders Aktarma Formu",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/d41a03a0-d89e-443b-a674-d8fd2d379b49",
+          "baslik": "Makine Mühendisliği - Form 5 Ders Sildirme Formu",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/c65d148e-6eb1-44f8-8d90-cbc0f7f34fc6",
+          "baslik": "Makine Mühendisliği - Form 6 Tek-Çift Ders Sınavı Başvuru Formu",
+          "konu": "sinavlar"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/786a0348-1004-460c-9d70-ced617ea6991",
+          "baslik": "Makine Mühendisliği - Form 7 Yaz Okulunda Diğer Üniversitelerden Ders Alma Formu",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/079ad7d9-6013-44c9-88b1-ce5e74015d0f",
+          "baslik": "Makine Mühendisliği - Form 8 Mezuniyet Dilekçesi",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/7211ab4a-e717-4393-b666-fce092ed3840",
+          "baslik": "Makine Mühendisliği - Form 9 Ders Ekleme-Çıkarma Formu",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/a365a879-a01a-465a-b2f4-f2c1ce8d6e28",
+          "baslik": "Makine Mühendisliği - Ders Aktarma Başvurusu İş Akış Şeması",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/d3fb7f6a-79ee-4e94-8dea-f94dd63c8008",
+          "baslik": "Makine Mühendisliği - Ders Kaldırma Başvurusu İş Akış Şeması",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/1f8c210e-f66a-4673-810e-8e19991ab9a0",
+          "baslik": "Makine Mühendisliği - Tek-Çift Ders Sınav Başvurusu İş Akış Şeması",
+          "konu": "sinavlar"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/614dc4fa-1c9f-4a2d-9948-66d7cdc9433e",
+          "baslik": "Makine Mühendisliği - Yatay-Dikey Geçiş İntibak Başvurusu İş Akış Şeması",
+          "konu": "muafiyet_intibak"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/d3428d7f-9fe5-4abf-9b5f-7aa4048722f0",
+          "baslik": "Makine Mühendisliği - Ders Ekleme-Silme Başvurusu İş Akış Şeması",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/9cb009c6-20a7-4cfe-b8fb-d06965916782",
+          "baslik": "Makine Mühendisliği - Lisans Ders Planı",
+          "konu": "ders_kaydi",
+          "yan_yana": [
+            "2023-2024 ve öncesi müfredat",
+            "2024-2025 ve sonrası müfredat"
+          ]
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/ac41d6b4-0468-4937-bc09-6c708d5421d2",
+          "baslik": "Makine Mühendisliği - Endüstri Mühendisliği Öğrencileri için Çift Anadal Ders Planı (2024-2025 Müfredatı)",
+          "konu": "cap_yandal"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/394c79a8-4b1f-4b40-9524-69fa3b031ab7",
+          "baslik": "Makine Mühendisliği - Biyomedikal Mühendisliği Öğrencileri için Çift Anadal Ders Planı (2024-2025 Müfredatı)",
+          "konu": "cap_yandal"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/5801474a-6025-4112-8eed-dfc91e0e84a6",
+          "baslik": "Makine Mühendisliği - Mekatronik Mühendisliği Öğrencileri için Çift Anadal Ders Planı (2024-2025 Müfredatı)",
+          "konu": "cap_yandal"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/12787365-9114-4f1a-9f52-2fcc85229135",
+          "baslik": "Makine Mühendisliği - Bitirme Tezi ve Projesi Yazım Kılavuzu",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/6b681afa-fccc-4d55-ad9c-d57f2953d5cd",
+          "baslik": "Makine Mühendisliği - 2026-2027 Güz Ders Programı",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/bdeee839-88b8-40a0-b9a1-92d0d8cbaa8e",
+          "baslik": "Makine Mühendisliği - 2026-2027 Güz Final Sınav Programı",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        }
+      ]
+    },
+    "endustri_muhendisligi": {
+      "ad": "Endüstri Mühendisliği",
+      "fakulte": "muhendislik",
+      "site": "endustri.mf.duzce.edu.tr",
+      "ders_kodlari": [
+        "ENM"
+      ],
+      "durum": "acik",
+      "kaynaklar": [
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/8a64/sletmede-mesleki-egitim-hakkinda",
+          "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/e7fb/bitirme-projesi-hakkinda",
+          "baslik": "Endüstri Mühendisliği - Bitirme Projesi",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/caf9/mezuniyet-slemleri-ve-sonrasi",
+          "baslik": "Endüstri Mühendisliği - Mezuniyet İşlemleri ve Sonrası",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/93e3/cift-anadal-ve-yandal",
+          "baslik": "Endüstri Mühendisliği - Çift Anadal ve Yandal",
+          "konu": "cap_yandal"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/8ab6/yaz-okulu",
+          "baslik": "Endüstri Mühendisliği - Yaz Okulu",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/71c1/sss",
+          "baslik": "Endüstri Mühendisliği - Sıkça Sorulan Sorular",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/ada3/ntibak-slemleri",
+          "baslik": "Endüstri Mühendisliği - İntibak İşlemleri",
+          "konu": "muafiyet_intibak"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/7ccf/erasmus-ders-secimi",
+          "baslik": "Endüstri Mühendisliği - Erasmus Ders Seçimi",
+          "konu": "degisim"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/d312/formlar",
+          "baslik": "Endüstri Mühendisliği - Formlar Listesi",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/ad21/surec-akis-semalari",
+          "baslik": "Endüstri Mühendisliği - Süreç Akış Şemaları Listesi",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/9c05/egitim-plani",
+          "baslik": "Endüstri Mühendisliği - Eğitim Planı Sayfası",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/7f03/bolum-sekreterligi",
+          "baslik": "Endüstri Mühendisliği - Bölüm Sekreterliği",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/7019/tarihce",
+          "baslik": "Endüstri Mühendisliği - Bölüm Tarihçesi",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/sayfa/fab1/yks-rehber",
+          "baslik": "Endüstri Mühendisliği - YKS Rehberi",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/duyuru/4e80/2026-2027-bahar-donemi-sletmede-mesleki-egitim-basvurulari-hakkinda",
+          "baslik": "Endüstri Mühendisliği - 2026-2027 Bahar İşletmede Mesleki Eğitim Başvuruları",
+          "konu": "isletmede_mesleki_egitim",
+          "donem": "2026-2027 bahar"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/duyuru/6a12/2026-2027-bahar-doneminde-sletmede-mesleki-egitim-kontenjanlari",
+          "baslik": "Endüstri Mühendisliği - 2026-2027 Bahar İşletmede Mesleki Eğitim Kontenjanları",
+          "konu": "isletmede_mesleki_egitim",
+          "donem": "2026-2027 bahar"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/duyuru/92dd/2026-2027-guz-yaryl-sletmede-meslek-egtm-ders-alan-ogrenclern-dkkatne",
+          "baslik": "Endüstri Mühendisliği - 2026-2027 Güz İşletmede Mesleki Eğitim Rapor Teslimi",
+          "konu": "isletmede_mesleki_egitim",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/duyuru/71f9/enm490-sletmede-mesleki-egitim-basvurulari-hk",
+          "baslik": "Endüstri Mühendisliği - 2026-2027 Güz ENM490 İşletmede Mesleki Eğitim Başvuruları",
+          "konu": "isletmede_mesleki_egitim",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/duyuru/b8e5/2026-2027-guz-yariyili-bitirme-projesi-dersi-alan-ogrencilerin-dikkatine",
+          "baslik": "Endüstri Mühendisliği - 2026-2027 Güz Bitirme Projesi Teslimi",
+          "konu": "mezuniyet",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/duyuru/fb92/2026-2027-guz-donem-btrme-projes-ders-alan-ogrenclern-dkkatne",
+          "baslik": "Endüstri Mühendisliği - 2026-2027 Güz Bitirme Projesi Dersi Duyurusu",
+          "konu": "mezuniyet",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/duyuru/5139/tek-cift-sinavlari-hak-2025-2026-yaz-okulu-ve-staj-sonu",
+          "baslik": "Endüstri Mühendisliği - 2025-2026 Yaz Okulu ve Staj Sonu Tek-Çift Sınavları",
+          "konu": "sinavlar",
+          "donem": "2025-2026"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/duyuru/d018/azami-sure-sonu-ve-ek-sure-sonu-sinavlari-hk",
+          "baslik": "Endüstri Mühendisliği - 2025-2026 Bahar Azami Süre Sonu ve Ek Süre Sonu Sınavları",
+          "konu": "sinavlar",
+          "donem": "2025-2026 bahar"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/duyuru/a35a/2026-2027-egitim-ogretim-yili-guz-donemi-haftalik-ders-programi",
+          "baslik": "Endüstri Mühendisliği - 2026-2027 Güz Haftalık Ders Programı Duyurusu",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://endustri.mf.duzce.edu.tr/duyuru/8db7/2026-2027-guz-donem-sonu-sinav-programi-guncel-28122026-1400",
+          "baslik": "Endüstri Mühendisliği - 2026-2027 Güz Dönem Sonu Sınav Programı Duyurusu",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/2f40a160-24cd-4f35-9cda-9c633e7a38ad",
+          "baslik": "Endüstri Mühendisliği - 2023-2024 ve Öncesi Girişliler Eğitim Planı",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/d26eb0c7-d90c-4285-91d9-b10c02151548",
+          "baslik": "Endüstri Mühendisliği - 2024-2025 ve Sonrası Girişliler Eğitim Planı",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/680ff7d3-b52b-4384-870a-eddefa47bf91",
+          "baslik": "Endüstri Mühendisliği - Ders Aktarma-Kaldırma Başvurusu İş Akış Şeması",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/93f28808-dc30-4023-a473-1912feda3587",
+          "baslik": "Endüstri Mühendisliği - Ders Ekleme-Silme Başvurusu İş Akış Şeması",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/bb5826f8-586a-43f4-b558-d5918b41a2cb",
+          "baslik": "Endüstri Mühendisliği - İngilizce I-II Muafiyet Sınavı İş Akış Şeması",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/98ac5a32-6fa6-4160-800a-02db5df7fc8f",
+          "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim ve Mezuniyet İş Akış Şeması",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/42bf4ae9-5afe-4355-b7d7-9e491e1704e2",
+          "baslik": "Endüstri Mühendisliği - Tek-Çift Ders Sınav Başvurusu İş Akış Şeması",
+          "konu": "sinavlar"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/92b7d7a4-d894-4d29-9e6c-72701bfcd343",
+          "baslik": "Endüstri Mühendisliği - Transkriptte Çift Görünen Ders Düzeltme İş Akış Şeması",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/cde93c7f-ef99-4b66-a5c8-2e2e1d56b67a",
+          "baslik": "Endüstri Mühendisliği - Yatay-Dikey Geçiş İntibak Başvurusu İş Akış Şeması",
+          "konu": "muafiyet_intibak"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/4c8a0027-bd95-4e4e-95a9-e738a93e66d7",
+          "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim Bilgi Sistemi Akış Şeması",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/8f00145a-77f2-4517-b86d-6846a2a50a8c",
+          "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim Kılavuzu",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/d9ffa57f-00c2-4368-8c60-406b5cdd6620",
+          "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim Danışman Tercih Formu",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/b2f3fa6e-9ca0-4746-b41b-422656bd4053",
+          "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim Yöneticisi Değerlendirme Formu",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/c0ea23b6-560b-4319-a597-f9b19ef1be79",
+          "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim İlerleme Raporu Şablonu",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/8138f10e-b3af-4840-9078-cc60b0e16ec1",
+          "baslik": "Endüstri Mühendisliği - İşletmede Mesleki Eğitim Raporu Şablonu",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/b7d44d37-0606-4d1f-8e7e-dfc2adaedbfc",
+          "baslik": "Endüstri Mühendisliği - Staj Bilgi Sistemi Başvuru Aşamaları",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://mf.duzce.edu.tr/sayfa/3c78/71-sletmede-mesleki-egitim",
+          "baslik": "Endüstri Mühendisliği - Fakültenin 7+1 İşletmede Mesleki Eğitim Sayfası",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/c0602b84-e7b4-4746-a9df-84ef2f0d8649",
+          "baslik": "Endüstri Mühendisliği - Bitirme Projesi Danışman Tercih Formu",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/80f2856c-91f0-47df-a1fb-194408a8e224",
+          "baslik": "Endüstri Mühendisliği - Bitirme Projesi Yazım Kılavuzu",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/ff4cdaca-3235-4f55-9c7d-236d6ac2f778",
+          "baslik": "Endüstri Mühendisliği - Bitirme Projesi Yönergesi",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/a1d51d7c-984d-4cf0-8225-68726f861f43",
+          "baslik": "Endüstri Mühendisliği - Bitirme Projesi İlerleme Raporu",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/2689418d-4b44-479c-8dda-3f0b397767c7",
+          "baslik": "Endüstri Mühendisliği - Proje Görev Dağılım ve Yönetim Formu",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/b75deba8-b4b9-4874-a6f5-d2d137c076c4",
+          "baslik": "Endüstri Mühendisliği - İntibak Dilekçesi",
+          "konu": "muafiyet_intibak"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/cce49e3e-2767-446e-9b64-a0247b164f6f",
+          "baslik": "Endüstri Mühendisliği - Erasmus Ders Seçimi Örnek Tablosu",
+          "konu": "degisim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/a3accd15-de81-4433-9a0f-85c4bc005475",
+          "baslik": "Endüstri Mühendisliği - Erasmus Öğrenim Hareketliliği İş Akış Süreci",
+          "konu": "degisim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/df8b6438-7e23-4e12-99b0-c32b2b672f52",
+          "baslik": "Endüstri Mühendisliği - Erasmus Staj Hareketliliği İş Akış Süreci",
+          "konu": "degisim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/12da6763-b98b-450d-b9cd-52eadb46a364",
+          "baslik": "Endüstri Mühendisliği - Oryantasyon Sunumu",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/3ea4d9cd-fdc8-41ff-9cfc-1f6a220948f9",
+          "baslik": "Endüstri Mühendisliği - 2026-2027 Güz Haftalık Ders Programı",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/c43a74ac-5ed3-41a7-aad6-07c38da5d86f",
+          "baslik": "Endüstri Mühendisliği - 2026-2027 Güz Dönem Sonu Sınav Programı",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        }
+      ]
+    },
+    "elektrik_elektronik_muhendisligi": {
+      "ad": "Elektrik-Elektronik Mühendisliği",
+      "fakulte": "muhendislik",
+      "site": "eem.mf.duzce.edu.tr",
+      "ders_kodlari": [
+        "EEM"
+      ],
+      "soruda": [
+        "elektrik elektronik"
+      ],
+      "durum": "acik",
+      "kaynaklar": [
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/8FB5/staj-bilgi-sayfasi",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Staj",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/d048/mezuniyet-slemleri",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Mezuniyet İşlemleri",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/c733/yaz-okulu",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Yaz Okulu",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/6b21/ntibak-yaz-okulu-yeni-kayit-ozel-ogrenci-ve-diger-ntibaklar",
+          "baslik": "Elektrik-Elektronik Mühendisliği - İntibak İşlemleri ve Özel Öğrencilik",
+          "konu": "muafiyet_intibak"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/7ef5/gerekli-formlar",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Gerekli Formlar Listesi",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/15b1/sinavlarda-uyulmasi-gereken-kurallar",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Sınavlarda Uyulması Gereken Kurallar",
+          "konu": "sinavlar"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/1848/bolum-sekreterligi",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Bölüm Sekreterliği",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/06aa/tanitim",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Bölüm Tanıtımı ve Hazırlık",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/5a2d/yks-aday-ogrenci-rehberi",
+          "baslik": "Elektrik-Elektronik Mühendisliği - YKS Aday Öğrenci Rehberi",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/ceca/elektrik-elektronik-muhendisligi-bolumu-adayi-ogrenciler",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Aday Öğrenciler",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/371e/elektrik-elektronik-muhendisligi-bolumu-o-adayi-ogrenciler",
+          "baslik": "Elektrik-Elektronik Mühendisliği - İkinci Öğretim Aday Öğrenciler",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/sayfa/4892/ders-cerikleri",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Ders İçerikleri Sayfası",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/duyuru/d88e/tek-cift-sinavlari-ve-yaz-staji-durumu",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Tek-Çift Sınavları ve Yaz Stajı Durumu",
+          "konu": "sinavlar",
+          "donem": "2025-2026"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/duyuru/611f/yabanci-dil-muafiyet-sinavi",
+          "baslik": "Elektrik-Elektronik Mühendisliği - 2026-2027 Güz Yabancı Dil Muafiyet Sınavı",
+          "konu": "yabanci_dil",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/duyuru/697e/2026-2027-egitim-ogretim-yili-guz-donemi-ders-programi",
+          "baslik": "Elektrik-Elektronik Mühendisliği - 2026-2027 Güz Ders Programı Duyurusu",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://eem.mf.duzce.edu.tr/duyuru/06b8/2026-2027-guz-donemi-final-sinav-programi",
+          "baslik": "Elektrik-Elektronik Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/94b8a2de-6a13-4115-84d3-e9b968bc3447",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Staj Süreçleri",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/27bea07e-4cfe-4ba5-ad58-21bf633137c6",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Form 1a Staj Başvuru Formu",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/5cec3719-ea79-4656-bf60-bff23cb4b8d7",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Form 2 Öğrenci Staj Sicil Fişi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/67379554-3b5e-477a-9dd7-793129a1eefb",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Form 3a İşveren Staj Değerlendirme Anketi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/037e06e6-4099-4bd3-a341-eecd56875f00",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Form 3b Öğrenci Staj Değerlendirme Anketi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/a6019b1f-c05a-4764-9cc5-c2a769e401c1",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Staj Zorunluluk Belgesi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/eb8a9352-2e46-4253-9297-d55965853331",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Staj Zorunluluk Belgesi (E-İmzalı)",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/e19d6b8e-9624-49dd-86c1-c88c31ea449f",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Staj Defteri Hazırlama Kılavuzu",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/15b1eaee-b2d5-4f70-871c-7821dd88cf72",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Staj Defteri Anteti",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/b5caa7fa-0170-4f58-9411-95eeb05860c9",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Mezuniyet Dilekçesi",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/5814d8b5-e834-4b93-9035-870bf643b107",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Bitirme Projesi ve Mühendislik Tasarımı Formu",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/b7118516-ac4a-4475-b949-0141b9c3d29d",
+          "baslik": "Elektrik-Elektronik Mühendisliği - İntibak Dilekçesi (AKTS ve Kodu Farklı Dersler)",
+          "konu": "muafiyet_intibak"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/ffb3d768-ea9b-4f1b-b20b-eb255275f29a",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Özel Öğrenci Başvuru Formu",
+          "konu": "muafiyet_intibak"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/4e75d8ec-49d1-4805-a5ce-9d9eb8e8fe6e",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Özel Öğrenci Dönüşü İntibak Formu",
+          "konu": "muafiyet_intibak"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/c224234e-77bc-4067-8aec-aa103ef783fe",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Teknoloji Fakültesine Ders Saydırma Tablosu",
+          "konu": "muafiyet_intibak"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/ca0ff0ca-d8e9-4744-8ca5-57f7f9d44e01",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Yaz Okulu EK 1 Bölümden Ders Alma Formu",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/a6c5f278-f0ff-4838-8685-6be65829beaf",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Yaz Okulu EK 2 Farklı Bölümden Ders Alma Formu",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/9bab552e-d5aa-4cb3-a50f-d588a9e05770",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Yaz Okulu EK 3 Üniversite Dışından Öğrenci Formu",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/8e13cef5-242d-467a-bcfe-7ed4371a642d",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Yaz Okulu EK 4 Farklı Üniversiteden Ders Alma Formu",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/84fafbf2-2805-420e-a5b2-50e0e9deb7a0",
+          "baslik": "Elektrik-Elektronik Mühendisliği - Mühendislik Tamamlama",
+          "konu": "ogrenci_kabulu"
+        }
+      ]
+    },
+    "mekatronik_muhendisligi": {
+      "ad": "Mekatronik Mühendisliği",
+      "fakulte": "muhendislik",
+      "site": "mekatronik.mf.duzce.edu.tr",
+      "ders_kodlari": [
+        "MEM"
+      ],
+      "soruda": [
+        "mekatronik"
+      ],
+      "durum": "acik",
+      "kaynaklar": [
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/9afd/sletmede-mesleki-egitim",
+          "baslik": "Mekatronik Mühendisliği - İşletmede Mesleki Eğitim (Staj)",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/9833/ders-kayitlari-hakkinda-bilgiler-ve-ders-ekleme-silme-slemleri",
+          "baslik": "Mekatronik Mühendisliği - Ders Kayıtları ve Ders Ekleme-Silme",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/6f72/butunleme-sinavlari",
+          "baslik": "Mekatronik Mühendisliği - Bütünleme Sınavları",
+          "konu": "sinavlar"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/b0b6/bitirme-projesi",
+          "baslik": "Mekatronik Mühendisliği - Bitirme Projesi",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/d8bb/tek---cift-ders-sinavlarina-basvurular",
+          "baslik": "Mekatronik Mühendisliği - Tek-Çift Ders Sınavlarına Başvuru",
+          "konu": "sinavlar"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/79e0/azami-sure-sonu-sinavlari",
+          "baslik": "Mekatronik Mühendisliği - Azami Süre Sonu Sınavları",
+          "konu": "sinavlar"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/9d29/mezuniyet-slemleri-ve-sonrasi",
+          "baslik": "Mekatronik Mühendisliği - Mezuniyet İşlemleri ve Sonrası",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/6bfd/ogretim-programlari-ve-dersler-lisans",
+          "baslik": "Mekatronik Mühendisliği - Öğretim Programı ve Dersler",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/2415/s-akis-semalari",
+          "baslik": "Mekatronik Mühendisliği - İş Akış Şemaları Listesi",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/bc06/bolum-sekreteri",
+          "baslik": "Mekatronik Mühendisliği - Bölüm Sekreterliği",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/sayfa/3041/hakkinda",
+          "baslik": "Mekatronik Mühendisliği - Bölüm Hakkında",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/duyuru/7dcd/staj-yapacak-ogrencilerin-dikkatine",
+          "baslik": "Mekatronik Mühendisliği - 2026-2027 Güz MEM490 Özet Rapor Duyurusu",
+          "konu": "isletmede_mesleki_egitim",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/duyuru/1043/2026-2027-guz-donem-ders-kaytlar",
+          "baslik": "Mekatronik Mühendisliği - 2026-2027 Güz Ders Kayıtları",
+          "konu": "ders_kaydi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/duyuru/a291/yabanc-dl---nglzce---muafyet-snav-snav-takvm",
+          "baslik": "Mekatronik Mühendisliği - 2026-2027 Güz İngilizce I-II Muafiyet Sınavı",
+          "konu": "yabanci_dil",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://mekatronik.mf.duzce.edu.tr/duyuru/100a/2026-2027-guz-donem-fnal-snav-program",
+          "baslik": "Mekatronik Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/6037f139-114c-4900-9790-53f2738359d5",
+          "baslik": "Mekatronik Mühendisliği - İşletmede Mesleki Eğitim İş Akış Şeması",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/1cc198aa-f662-4020-8c78-f6ead950001f",
+          "baslik": "Mekatronik Mühendisliği - İşletmede Mesleki Eğitim Belgesi",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/dae78ba7-90e3-4a25-ba80-bd81fdb42d0c",
+          "baslik": "Mekatronik Mühendisliği - İşletmede Mesleki Eğitim Sunumu",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/77b324ce-454e-45eb-a5d3-d97cfa7b5865",
+          "baslik": "Mekatronik Mühendisliği - Staj Bilgi Sistemi İş Akış Şeması",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/f2830dca-3cea-45e4-980c-1ecb6958e1ab",
+          "baslik": "Mekatronik Mühendisliği - Staj Bilgi Sistemi Başvuru Aşamaları",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/bd541a83-6eb8-438b-a7ed-f1618902e23c",
+          "baslik": "Mekatronik Mühendisliği - İşletmede Mesleki Eğitim Değerlendirme Formu",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/a6633116-6cad-44ee-b4e1-0b21f0487025",
+          "baslik": "Mekatronik Mühendisliği - İşletmede Mesleki Eğitim Dosyası",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/67ba98b6-f0cb-4c81-8a42-7dc5010aa269",
+          "baslik": "Mekatronik Mühendisliği - Sigorta Priminin Dekanlıkça Ödeneceğine Dair Belge",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/fb6d0161-7816-42ce-8dfe-22c1d150797f",
+          "baslik": "Mekatronik Mühendisliği - Tek-Çift Ders Sınavı Başvurusu İş Akış Şeması",
+          "konu": "sinavlar"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/1366c290-72ec-4bbf-b57a-98d4b1dbad69",
+          "baslik": "Mekatronik Mühendisliği - İngilizce Muafiyet Sınavı İş Akış Şeması",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/38968fe8-70b6-4759-8bb6-2d00c4a64977",
+          "baslik": "Mekatronik Mühendisliği - Yatay-Dikey Geçiş İntibak Başvurusu İş Akış Şeması",
+          "konu": "muafiyet_intibak"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/e2c83b25-e2e5-4333-9c9b-bc16fd080ebb",
+          "baslik": "Mekatronik Mühendisliği - Yaz Okulunda Başka Yerden Alınan Dersler İçin İntibak İş Akış Şeması",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/90116b8c-22b3-4fe4-9c2a-89eec7b4d19b",
+          "baslik": "Mekatronik Mühendisliği - Ders Ekleme-Silme Başvurusu İş Akış Şeması",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/33fe96aa-77a4-4c97-8106-99eb0ca5a39e",
+          "baslik": "Mekatronik Mühendisliği - Mezuniyet İşlemleri Başvurusu İş Akış Şeması",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/9cbf171e-8608-4004-b871-895e06d9d0f0",
+          "baslik": "Mekatronik Mühendisliği - Transkriptte Çift Görünen Ders Düzeltme İş Akış Şeması",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/77e912ac-c693-4ab6-b9ad-c7837868357e",
+          "baslik": "Mekatronik Mühendisliği - Ders Aktarma Başvurusu İş Akış Şeması",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/0a4aaafc-cf90-4133-ad9a-25fb30fd62e8",
+          "baslik": "Mekatronik Mühendisliği - Ders Kaldırma Başvurusu İş Akış Şeması",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/9984677d-2bb5-4366-8144-f5ad05f3f610",
+          "baslik": "Mekatronik Mühendisliği - 2024-2025 ve Sonrası Girişliler Zorunlu Ders Müfredatı",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/9ee74d77-0793-4a36-9edf-959e37a8b086",
+          "baslik": "Mekatronik Mühendisliği - 2021-2024 Girişliler Zorunlu Ders Müfredatı",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/abe8c0da-6270-4325-bd77-e56aa440b711",
+          "baslik": "Mekatronik Mühendisliği - 2021-2022 ve Sonrası Girişliler Seçmeli Derslerli Müfredat",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/b1207688-c39c-4e01-9fc1-2d69219fb2cc",
+          "baslik": "Mekatronik Mühendisliği - 2018-2019 ve Sonrası Ders İçerikleri",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/4d2589bf-70ab-462b-a9df-33cb391d4489",
+          "baslik": "Mekatronik Mühendisliği - Ders Kayıtları ile İlgili Sık Sorulan Sorular",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/fe8e97e9-6060-453e-943e-3fadb3494cc9",
+          "baslik": "Mekatronik Mühendisliği - Bitirme Tezi Şablonu",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/80e6708b-aade-4504-8e2c-5182a34047a3",
+          "baslik": "Mekatronik Mühendisliği - 2026-2027 Güz Ders Programı",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/859cc47d-4c53-4278-8390-0a644163619d",
+          "baslik": "Mekatronik Mühendisliği - 2026-2027 Güz Final Sınav Programı",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        }
+      ]
+    },
+    "insaat_muhendisligi": {
+      "ad": "İnşaat Mühendisliği",
+      "fakulte": "muhendislik",
+      "site": "im.mf.duzce.edu.tr",
+      "ders_kodlari": [
+        "INS"
+      ],
+      "soruda": [
+        "insaat"
+      ],
+      "durum": "acik",
+      "kaynaklar": [
+        {
+          "adres": "https://im.mf.duzce.edu.tr/sayfa/3f79/yaz-staji",
+          "baslik": "İnşaat Mühendisliği - Yaz Stajı",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/sayfa/4b40/s-yeri-egitimi",
+          "baslik": "İnşaat Mühendisliği - İş Yeri Eğitimi",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/sayfa/314e/mezuniyet-slemleri",
+          "baslik": "İnşaat Mühendisliği - Mezuniyet İşlemleri",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/sayfa/c9f9/yaz-okulu-genel-bilgiler",
+          "baslik": "İnşaat Mühendisliği - Yaz Okulu Genel Bilgiler",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/sayfa/9e10/tekcift-ders-sinavi",
+          "baslik": "İnşaat Mühendisliği - Tek/Çift Ders Sınavı",
+          "konu": "sinavlar"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/sayfa/02ca/nsaat-muhendisligi-bolumu-adayi-ogrenciler",
+          "baslik": "İnşaat Mühendisliği - Aday Öğrenciler, Hazırlık ve Çift Anadal",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/sayfa/c9fb/hakkimizda",
+          "baslik": "İnşaat Mühendisliği - Bölüm Hakkında",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/sayfa/117e/letisim",
+          "baslik": "İnşaat Mühendisliği - İletişim",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/duyuru/b107/2026-2027-guz-yariyili-ders-kayitlari",
+          "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Ders Kayıtları Duyurusu",
+          "konu": "ders_kaydi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/duyuru/8058/ngilizce---dersleri-muafiyet-sinavi",
+          "baslik": "İnşaat Mühendisliği - 2026-2027 Güz İngilizce I-II Muafiyet Sınavı",
+          "konu": "yabanci_dil",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/duyuru/677f/yaz-okulu-genel-bilgiler",
+          "baslik": "İnşaat Mühendisliği - 2025-2026 Yaz Okulu Genel Bilgiler Duyurusu",
+          "konu": "yaz_okulu",
+          "donem": "2025-2026"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/duyuru/43ec/yaz-okulunda-diger-universitelerden-ders-alma-hk",
+          "baslik": "İnşaat Mühendisliği - 2025-2026 Yaz Okulunda Diğer Üniversitelerden Ders Alma",
+          "konu": "yaz_okulu",
+          "donem": "2025-2026"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/duyuru/4571/2025-2026-egitim-ogretim-yili-yaz-okulunda-acilacak-olan-dersler-hk",
+          "baslik": "İnşaat Mühendisliği - 2025-2026 Yaz Okulunda Açılan Dersler Duyurusu",
+          "konu": "yaz_okulu",
+          "donem": "2025-2026"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/duyuru/96d3/azami-sure-sonu-ve-ek-sure-sonu-sinavlari-hk",
+          "baslik": "İnşaat Mühendisliği - 2025-2026 Güz Azami Süre Sonu ve Ek Süre Sonu Sınavları",
+          "konu": "sinavlar",
+          "donem": "2025-2026 güz"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/b2d62f9d-1a5f-4cde-87ad-85c195759ae4",
+          "baslik": "İnşaat Mühendisliği - Form 18 Yaz Okulunda Başka Üniversiteden Ders Alma Dilekçesi",
+          "konu": "yaz_okulu"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/badd6d23-8ae2-4339-9ce7-7d9f7b219c9f",
+          "baslik": "İnşaat Mühendisliği - 2025-2026 Yaz Okulunda Açılan ve Eşdeğer Sayılan Dersler",
+          "konu": "yaz_okulu",
+          "donem": "2025-2026"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/duyuru/6add/2026-2027-guz-yariyili-muhendislik-fakultesi-nsaat-muhendisligi-bolumu-ders-programi",
+          "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Ders Programı Duyurusu",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://im.mf.duzce.edu.tr/duyuru/a1e9/2026-2027-guz-donemi-nsaat-muhendisligi-bolumu-final-sinav-programi-revize-28122026",
+          "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/d97dc508-4a5e-488d-9562-f7e9b7a235ee",
+          "baslik": "İnşaat Mühendisliği - Mezuniyet Dilekçesi",
+          "konu": "mezuniyet"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/165476b0-def3-49a1-9f31-76b399aff4c0",
+          "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Ders Kayıtları Bilgilendirmesi",
+          "konu": "ders_kaydi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/59c2c658-aced-4f67-b82c-48126e111125",
+          "baslik": "İnşaat Mühendisliği - 2026-2027 Güz Ders Programı",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        }
+      ]
+    },
+    "biyomedikal_muhendisligi": {
+      "ad": "Biyomedikal Mühendisliği",
+      "fakulte": "muhendislik",
+      "site": "biyomedikal.mf.duzce.edu.tr",
+      "ders_kodlari": [
+        "BMM"
+      ],
+      "soruda": [
+        "biyomedikal"
+      ],
+      "durum": "acik",
+      "kaynaklar": [
+        {
+          "adres": "https://biyomedikal.mf.duzce.edu.tr/duyuru/4b17/2026-2027-guz-donemi-final-sinav-programi",
+          "baslik": "Biyomedikal Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/5aaa1e4f-9d62-4cd4-b902-bd04c11df02c",
+          "baslik": "Biyomedikal Mühendisliği - 2026-2027 Güz Final Sınav Programı",
+          "konu": "ders_sinav_programi",
+          "donem": "2026-2027 güz"
+        }
+      ]
+    },
+    "cevre_muhendisligi": {
+      "ad": "Çevre Mühendisliği",
+      "fakulte": "muhendislik",
+      "site": "cevre.mf.duzce.edu.tr",
+      "ders_kodlari": [
+        "CEV"
+      ],
+      "durum": "acik",
+      "kaynaklar": [
+        {
+          "adres": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0/staj",
+          "baslik": "Çevre Mühendisliği - Staj",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://cevre.mf.duzce.edu.tr/sayfa/81fb/s-yeri-egitimi",
+          "baslik": "Çevre Mühendisliği - İş Yeri Eğitimi",
+          "konu": "isletmede_mesleki_egitim"
+        },
+        {
+          "adres": "https://cevre.mf.duzce.edu.tr/sayfa/2748/bolum-baskanindan-mesaj",
+          "baslik": "Çevre Mühendisliği - Bölüm Tanıtımı",
+          "konu": "yabanci_dil"
+        },
+        {
+          "adres": "https://cevre.mf.duzce.edu.tr/sayfa/86ac/letisim",
+          "baslik": "Çevre Mühendisliği - İletişim",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/ff66a0ae-01fd-4be7-aa5d-d94909e4e426",
+          "baslik": "Çevre Mühendisliği - Form 2 Öğrenci Staj Sicil Fişi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/2f81f059-0958-4981-b91c-67adf9e34152",
+          "baslik": "Çevre Mühendisliği - Form 3a İşveren Staj Değerlendirme Anketi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/c730e403-c9d8-4878-b3f7-7bbe0ef2d38e",
+          "baslik": "Çevre Mühendisliği - Form 3b Öğrenci Staj Değerlendirme Anketi",
+          "konu": "staj"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/5c10b16d-80c9-4439-b544-89aecb5472d9",
+          "baslik": "Çevre Mühendisliği - Staj Defteri Taslağı",
+          "konu": "staj"
+        }
       ]
     }
   },
@@ -78,24 +1225,97 @@
       "ad": "Düzce Üniversitesi",
       "site": "duzce.edu.tr",
       "kaynaklar": [
-        {"adres": "https://duzce.edu.tr/sayfa/0cc5/ucretsiz-yemek-bursu-destegi", "baslik": "Düzce Üniversitesi - Ücretsiz Yemek Bursu Desteği", "konu": "burs"},
-        {"adres": "https://sks.duzce.edu.tr/sayfa/E44A/sikca-sorulan-sorular", "baslik": "Düzce Üniversitesi - Kısmi Zamanlı Öğrenci Sıkça Sorulan Sorular", "konu": "burs"},
-        {"adres": "https://sks.duzce.edu.tr/duyuru/3758/skur-genclik-programi-basvulari-basladi", "baslik": "Düzce Üniversitesi - İŞKUR Gençlik Programı Bilgilendirme ve Katılım Şartları", "konu": "burs", "donem": "2026-2027"},
-        {"adres": "https://cdn.duzce.edu.tr/File/GetFile/a0651162-035e-49e8-93c6-5be5894fe17a", "baslik": "Düzce Üniversitesi - YÖK Destek Bursu (lisans)", "konu": "burs"},
-        {"adres": "https://duzce.edu.tr/sayfa/73ee/yurt-bilgileri", "baslik": "Düzce Üniversitesi - Yurt Bilgileri", "konu": "ogrenci_yasami"},
-        {"adres": "https://duzce.edu.tr/sayfa/a32b/ogrencilerimize-ucretsiz-ring-seferleri", "baslik": "Düzce Üniversitesi - Ücretsiz Ring Seferleri", "konu": "ogrenci_yasami"},
-        {"adres": "https://duzce.edu.tr/sayfa/0cf2/kizilay-butik-ogrenci-butigi", "baslik": "Düzce Üniversitesi - Kızılay Butik (Öğrenci Butiği)", "konu": "ogrenci_yasami"},
-        {"adres": "https://content.duzce.edu.tr/file/bc9ead0f-2b29-4967-9217-dc335c3d9d67", "baslik": "Düzce Üniversitesi - Kızılay Butik Yararlanma Koşulları", "konu": "ogrenci_yasami"},
-        {"adres": "https://duzce.edu.tr/sayfa/bf46/pskolojk-dansma-ve-rehberlk-brm", "baslik": "Düzce Üniversitesi - Psikolojik Danışma ve Rehberlik Birimi", "konu": "ogrenci_yasami"},
-        {"adres": "https://sks.duzce.edu.tr/sayfa/180b/saglik-hizmetleri-birimi", "baslik": "Düzce Üniversitesi - Sağlık Hizmetleri Birimi", "konu": "ogrenci_yasami"},
-        {"adres": "https://engelsiz.duzce.edu.tr/sayfa/5a09/basvurular-ve-sleyis", "baslik": "Düzce Üniversitesi - Engelsiz Üniversite Başvurular ve İşleyiş", "konu": "ogrenci_yasami"},
-        {"adres": "https://kutuphane.duzce.edu.tr/sayfa/f58c/s-s-s", "baslik": "Düzce Üniversitesi - Kütüphane Sıkça Sorulan Sorular", "konu": "ogrenci_yasami"},
-        {"adres": "https://sks.duzce.edu.tr/sayfa/9F2F/spor-tesisleri", "baslik": "Düzce Üniversitesi - Spor Tesisleri (Sağlık Kültür ve Spor)", "konu": "ogrenci_yasami"},
-        {"adres": "https://duzce.edu.tr/sayfa/17c9/kampuslerimiz", "baslik": "Düzce Üniversitesi - Kampüslerimiz", "konu": "ogrenci_yasami"},
-        {"adres": "https://eduroam.duzce.edu.tr/sayfa/ae12/os", "baslik": "Düzce Üniversitesi - Eduroam Kablosuz Ağ Bağlantısı (iPhone ve iPad)", "konu": "ogrenci_yasami"},
-        {"adres": "https://panel.duzce.edu.tr/Dosya/GetFile/af446c05-a4bf-41fa-be33-853f0cf7dcc3", "baslik": "Düzce Üniversitesi - OBS Şifresini Unutma ve Yeni Şifre Alma", "konu": "ders_kaydi"},
-        {"adres": "https://uluslararasiofis.duzce.edu.tr/sayfa/cc6f/erasmus-ogrenm-harketllg", "baslik": "Düzce Üniversitesi - Erasmus+ Öğrenim Hareketliliği", "konu": "degisim"},
-        {"adres": "https://uluslararasiofis.duzce.edu.tr/sayfa/318e/erasmus-staj-hareketllg", "baslik": "Düzce Üniversitesi - Erasmus+ Staj Hareketliliği", "konu": "degisim"}
+        {
+          "adres": "https://duzce.edu.tr/sayfa/0cc5/ucretsiz-yemek-bursu-destegi",
+          "baslik": "Düzce Üniversitesi - Ücretsiz Yemek Bursu Desteği",
+          "konu": "burs"
+        },
+        {
+          "adres": "https://sks.duzce.edu.tr/sayfa/E44A/sikca-sorulan-sorular",
+          "baslik": "Düzce Üniversitesi - Kısmi Zamanlı Öğrenci Sıkça Sorulan Sorular",
+          "konu": "burs"
+        },
+        {
+          "adres": "https://sks.duzce.edu.tr/duyuru/3758/skur-genclik-programi-basvulari-basladi",
+          "baslik": "Düzce Üniversitesi - İŞKUR Gençlik Programı Bilgilendirme ve Katılım Şartları",
+          "konu": "burs",
+          "donem": "2026-2027"
+        },
+        {
+          "adres": "https://cdn.duzce.edu.tr/File/GetFile/a0651162-035e-49e8-93c6-5be5894fe17a",
+          "baslik": "Düzce Üniversitesi - YÖK Destek Bursu (lisans)",
+          "konu": "burs"
+        },
+        {
+          "adres": "https://duzce.edu.tr/sayfa/73ee/yurt-bilgileri",
+          "baslik": "Düzce Üniversitesi - Yurt Bilgileri",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://duzce.edu.tr/sayfa/a32b/ogrencilerimize-ucretsiz-ring-seferleri",
+          "baslik": "Düzce Üniversitesi - Ücretsiz Ring Seferleri",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://duzce.edu.tr/sayfa/0cf2/kizilay-butik-ogrenci-butigi",
+          "baslik": "Düzce Üniversitesi - Kızılay Butik (Öğrenci Butiği)",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://content.duzce.edu.tr/file/bc9ead0f-2b29-4967-9217-dc335c3d9d67",
+          "baslik": "Düzce Üniversitesi - Kızılay Butik Yararlanma Koşulları",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://duzce.edu.tr/sayfa/bf46/pskolojk-dansma-ve-rehberlk-brm",
+          "baslik": "Düzce Üniversitesi - Psikolojik Danışma ve Rehberlik Birimi",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://sks.duzce.edu.tr/sayfa/180b/saglik-hizmetleri-birimi",
+          "baslik": "Düzce Üniversitesi - Sağlık Hizmetleri Birimi",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://engelsiz.duzce.edu.tr/sayfa/5a09/basvurular-ve-sleyis",
+          "baslik": "Düzce Üniversitesi - Engelsiz Üniversite Başvurular ve İşleyiş",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://kutuphane.duzce.edu.tr/sayfa/f58c/s-s-s",
+          "baslik": "Düzce Üniversitesi - Kütüphane Sıkça Sorulan Sorular",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://sks.duzce.edu.tr/sayfa/9F2F/spor-tesisleri",
+          "baslik": "Düzce Üniversitesi - Spor Tesisleri (Sağlık Kültür ve Spor)",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://duzce.edu.tr/sayfa/17c9/kampuslerimiz",
+          "baslik": "Düzce Üniversitesi - Kampüslerimiz",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://eduroam.duzce.edu.tr/sayfa/ae12/os",
+          "baslik": "Düzce Üniversitesi - Eduroam Kablosuz Ağ Bağlantısı (iPhone ve iPad)",
+          "konu": "ogrenci_yasami"
+        },
+        {
+          "adres": "https://panel.duzce.edu.tr/Dosya/GetFile/af446c05-a4bf-41fa-be33-853f0cf7dcc3",
+          "baslik": "Düzce Üniversitesi - OBS Şifresini Unutma ve Yeni Şifre Alma",
+          "konu": "ders_kaydi"
+        },
+        {
+          "adres": "https://uluslararasiofis.duzce.edu.tr/sayfa/cc6f/erasmus-ogrenm-harketllg",
+          "baslik": "Düzce Üniversitesi - Erasmus+ Öğrenim Hareketliliği",
+          "konu": "degisim"
+        },
+        {
+          "adres": "https://uluslararasiofis.duzce.edu.tr/sayfa/318e/erasmus-staj-hareketllg",
+          "baslik": "Düzce Üniversitesi - Erasmus+ Staj Hareketliliği",
+          "konu": "degisim"
+        }
       ]
     }
   }
