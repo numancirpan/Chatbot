@@ -1,6 +1,6 @@
 """Tek satira akmis program tablosunu, modele verilirken satirlarina ayirmak.
 
-PDF'ten gelen sinav ve ders programlarinda satirlar arka arkaya diziliyor:
+Belge parcalanirken satir sonlari silindigi icin sinav ve ders programlarinin satirlari arka arkaya diziliyor:
 "... M6-215 5 OCAK SALI | 10:00-10:45 | 2.SINIF | AIB 101 ... 5 OCAK SALI | 12:30-14:00 | 2.SINIF | MM 207 Mukavemet I ...".
 Model bir dersin satirini bulurken yandaki satirin gununu alabiliyor (4 Ocak yazip saati dogru vermek gibi).
 Burada yalniz satir basi konur: kelime eklenmez, silinmez, sirasi degismez. Arama metni ve veri dosyasi ayni kalir;

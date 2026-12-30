@@ -1,5 +1,5 @@
 """Program tablosunun satirlari modele ayri ayri gider. 30 Aralik olcumunde Mukavemet I finali icin 5 Ocak yerine
-yandaki satirlarin gunu (4 Ocak) yazildi: PDF'ten gelen satirlar tek satira akmisti."""
+yandaki satirlarin gunu (4 Ocak) yazildi: programin satirlari tek satira akmisti."""
 import json
 from pathlib import Path
 
