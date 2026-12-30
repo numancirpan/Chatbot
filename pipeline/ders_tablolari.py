@@ -46,7 +46,11 @@ def _usual_names(row: Row) -> Row:
 
 def _blocks(names: Row, labels: List[Tuple[int, str]]) -> List[Dict]:
     """Yan yana listeler: [{"columns": {sutun: ad}, "label": ust baslik}]."""
-    starts = [col for col, name in enumerate(names) if name == "Kodu"]
+    # "Ders Adı | Kodu | ..." (Resim, Heykel, Müzik kataloglari): ad koddan once geliyorsa liste addan baslar.
+    kinds = [(col, "ad" if name in {"Ders Adı", "Dersin Adı"} else "kod") for col, name in enumerate(names)
+             if name in {"Kodu", "Ders Adı", "Dersin Adı"}]
+    first = kinds[0][1]
+    starts = [col for col, kind in kinds if kind == first]
     columns = {col: name for col, name in enumerate(names) if name}
     if labels and labels[0][0] < starts[0] and len(labels) == len(starts) + 1:
         # Soldaki listenin sutun adlari bos birakilmis: sagdakinin duzeni gecerlidir.

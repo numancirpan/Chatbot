@@ -9,6 +9,7 @@ import pytest
 from core.etiketler import document_key, label_errors, load_labels, read_labels_file
 from core.intents import PROGRAM_SCOPE_HINTS, PROGRAM_SCOPE_LABELS, SCOPE_FACULTIES, infer_query_scope
 from pipeline import bolum_cek
+from pipeline.veri_guvenlik import check_departments
 
 ROOT = Path(__file__).resolve().parents[1]
 MAKINE, BM = "makine_muhendisligi", "bilgisayar_muhendisligi"
@@ -191,6 +192,42 @@ def test_ham_yalniz_belgelerin_aslini_kaydeder_veriye_dokunmaz(tmp_path):
     assert [item["dosya"] for item in saved] == ["a1.pdf", "b2.xlsx", "c3.docx", "d4.jpg"]
     assert (tmp_path / "a1.pdf").read_bytes() == files["a1"]
     assert [source["baslik"] for source, _ in problems] == ["Makine Mühendisliği - yok"]
+
+
+def test_bekleyen_belge_veriye_girmez_asli_once_o_indirilir(tmp_path):
+    """Metni guvenle okunamayan belge (gun-saat izgarasi, taranmis resim) listede "bekliyor" diye durur."""
+    host = "https://content.duzce.edu.tr/file"
+    read = {"adres": f"{host}/a1", "baslik": "Mimarlık - Staj Yönergesi", "konu": "staj"}
+    waiting = {"adres": f"{host}/b2", "baslik": "Mimarlık - Final Programı", "konu": "ders_sinav_programi", "bekliyor": "gün ve saat ızgarası"}
+    asked = []
+
+    class Crawler:
+        fetch_errors = {}
+        is_document_url = staticmethod(lambda url: "/file/" in url)
+
+        def process_url(self, url, category):
+            asked.append(url)
+            return {"url": url, "icerik": "Staj süresi. " * 50}
+
+        def _get(self, url, timeout):
+            asked.append(url)
+            return type("Response", (), {"content": b"%PDF-1.7", "raise_for_status": lambda self: None})()
+
+    records, problems = bolum_cek.fetch([read, waiting], Crawler())
+    assert asked == [read["adres"]] and [r["url"] for r in records] == [read["adres"]]
+    assert problems == [(waiting, "bekliyor: gün ve saat ızgarası")]
+    asked.clear()
+    bolum_cek.save_raw([read, waiting], Crawler(), tmp_path)
+    assert asked == [waiting["adres"]]
+    assert not check_departments({"mimarlik": {"kaynaklar": [read, waiting]}})
+
+
+def test_bekleyen_belge_parcalarda_yok():
+    listing = json.loads((ROOT / "data" / "bolum_kaynaklari.json").read_text(encoding="utf-8"))
+    waiting = {document_key(source["adres"]) for part in ("bolumler", "genel") for info in listing[part].values()
+               for source in info["kaynaklar"] if source.get("bekliyor")}
+    chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    assert waiting and not waiting & {document_key(chunk["source_url"]) for chunk in chunks}
 
 
 def test_word_tablosu_satir_satir_okunur():

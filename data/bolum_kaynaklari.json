@@ -464,7 +464,7 @@
       "durum": "hazirlik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/0a92/resim", "baslik": "Resim - Resim Bölümü Sayfası", "konu": "ogrenci_yasami"},
-        {"adres": "https://content.duzce.edu.tr/file/838dde38-fe04-4656-a400-47df5767c3b9", "baslik": "Resim - Resim Bölümü Ders İçerikleri", "konu": "ders_kaydi"},
+        {"adres": "https://content.duzce.edu.tr/file/838dde38-fe04-4656-a400-47df5767c3b9", "baslik": "Resim - Resim Bölümü Ders İçerikleri", "konu": "ders_kaydi", "bekliyor": "derslerin adı okunurken düşmüş, düzelen okuyucuyla yeniden çekilecek"},
         {"adres": "https://content.duzce.edu.tr/file/5d1104ce-62ef-44af-9ecc-4d38cb9bdc0b", "baslik": "Resim - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/281cbfe9-bca7-4444-9cc5-1e4c0545c5ed", "baslik": "Resim - 2026-2027 Güz UGS Kodlu Dersler Haftalık Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/7447b3a3-5786-486d-8032-bb6079a0c9cb", "baslik": "Resim - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
@@ -479,7 +479,7 @@
       "durum": "hazirlik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/9d74/heykel", "baslik": "Heykel - Heykel Bölümü Sayfası", "konu": "ogrenci_yasami"},
-        {"adres": "https://content.duzce.edu.tr/file/839bc556-c455-489b-9d3e-6a5b312ad59a", "baslik": "Heykel - Heykel Bölümü Ders İçerikleri", "konu": "ders_kaydi"},
+        {"adres": "https://content.duzce.edu.tr/file/839bc556-c455-489b-9d3e-6a5b312ad59a", "baslik": "Heykel - Heykel Bölümü Ders İçerikleri", "konu": "ders_kaydi", "bekliyor": "derslerin adı okunurken düşmüş, düzelen okuyucuyla yeniden çekilecek"},
         {"adres": "https://content.duzce.edu.tr/file/4c736c64-4172-4d0d-abe8-cbe66be26087", "baslik": "Heykel - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/04281f7b-eb3e-4919-a178-9c5801c3e5ce", "baslik": "Heykel - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
@@ -492,7 +492,7 @@
       "durum": "hazirlik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/e573/muzik", "baslik": "Müzik - Müzik Bölümü Sayfası", "konu": "ogrenci_yasami"},
-        {"adres": "https://content.duzce.edu.tr/file/a8760141-f339-45f5-94b2-38c0b8971bbb", "baslik": "Müzik - Müzik Bölümü Ders İçerikleri", "konu": "ders_kaydi"},
+        {"adres": "https://content.duzce.edu.tr/file/a8760141-f339-45f5-94b2-38c0b8971bbb", "baslik": "Müzik - Müzik Bölümü Ders İçerikleri", "konu": "ders_kaydi", "bekliyor": "derslerin adı okunurken düşmüş, düzelen okuyucuyla yeniden çekilecek"},
         {"adres": "https://content.duzce.edu.tr/file/26db1a82-776e-449f-8a48-ea88e5526a6d", "baslik": "Müzik - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
@@ -504,7 +504,7 @@
       "durum": "hazirlik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/434d/sahne-sanatlari", "baslik": "Sahne Sanatları - Bölüm Sayfası", "konu": "ogrenci_yasami"},
-        {"adres": "https://content.duzce.edu.tr/file/dd40df6d-4568-4d67-a3f8-b877f9009d6b", "baslik": "Sahne Sanatları - Ders İçerikleri", "konu": "ders_kaydi"},
+        {"adres": "https://content.duzce.edu.tr/file/dd40df6d-4568-4d67-a3f8-b877f9009d6b", "baslik": "Sahne Sanatları - Ders İçerikleri 2021-2022 ve Sonrası Girişliler", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/af3f08b6-e6e0-4592-8b0c-4bb0803e1f6b", "baslik": "Sahne Sanatları - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
         {"adres": "https://content.duzce.edu.tr/file/e3836a9e-377b-4022-849a-57c76a405e7a", "baslik": "Sahne Sanatları - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
