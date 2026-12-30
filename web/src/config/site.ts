@@ -75,7 +75,7 @@ export const site: SiteConfig = {
   logoUrl: null,
   programs: [
     { value: "bilgisayar_muhendisligi", label: { tr: "Bilgisayar Mühendisliği", en: "Computer Engineering" } },
-    { value: "insaat_muhendisligi", label: { tr: "İnşaat Mühendisliği", en: "Civil Engineering" }, closed: true },
+    { value: "insaat_muhendisligi", label: { tr: "İnşaat Mühendisliği", en: "Civil Engineering" } },
     { value: "isletme", label: { tr: "İşletme", en: "Business Administration" } },
     { value: "elektrik_elektronik_muhendisligi", label: { tr: "Elektrik-Elektronik Mühendisliği", en: "Electrical and Electronics Engineering" }, closed: true },
     { value: "endustri_muhendisligi", label: { tr: "Endüstri Mühendisliği", en: "Industrial Engineering" }, closed: true },

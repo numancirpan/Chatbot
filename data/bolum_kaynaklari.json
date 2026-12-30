@@ -238,7 +238,7 @@
       "site": "im.mf.duzce.edu.tr",
       "ders_kodlari": ["INS"],
       "soruda": ["insaat"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://im.mf.duzce.edu.tr/sayfa/3f79/yaz-staji", "baslik": "İnşaat Mühendisliği - Yaz Stajı", "konu": "staj"},
         {"adres": "https://im.mf.duzce.edu.tr/sayfa/4b40/s-yeri-egitimi", "baslik": "İnşaat Mühendisliği - İş Yeri Eğitimi", "konu": "isletmede_mesleki_egitim"},
