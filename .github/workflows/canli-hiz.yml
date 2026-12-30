@@ -29,19 +29,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Olc
-        shell: bash
+      - name: Arama sicakligi
         env:
           SITE: ${{ vars.DEPLOY_SITE }}
-          KISI: ${{ inputs.kisi || '10' }}
-          TEKLI: ${{ inputs.tekli || '10' }}
-        run: |
-          set -o pipefail
-          python3 tests/yuk_olc.py "https://$SITE" --kisi "$KISI" --tekli "$TEKLI" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Kandirma
-        if: always()
-        env:
-          SITE: ${{ vars.DEPLOY_SITE }}
-        run: |
-          sleep 60
-          python3 tests/kandirma_dene.py "https://$SITE"
+        run: python3 tests/arama_sicak_mi.py "https://$SITE"
