@@ -13,6 +13,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from core import settings
 from core.doc_urls import current_document_url, source_key
 from core.duyuru_arama import AnnouncementSearch
+from core.etiketler import document_key
 from core.program_satirlari import split_rows
 from core.intents import drop_excluded_terms, expand_search_terms
 from core.sinav_programi import exam_page_index, exam_program_index, promote_exam_program
@@ -607,7 +608,7 @@ class RAGChatbot:
         if self.announcement_search is None or not scope:
             return results
         try:
-            return self.announcement_search.merge(
+            merged = self.announcement_search.merge(
                 results,
                 {self.chunks[index]["chunk_id"]: score for index, score in scores.items()},
                 queries,
@@ -620,6 +621,12 @@ class RAGChatbot:
                 rrf_c,
                 pool,
             )
+            # One alinan sinav programi sayfasinin yerine bu sabahki duyurusu gectiyse o da onde kalir.
+            page = self._exam_page_index(query)
+            if page is not None:
+                key = document_key(self.chunks[page].get("source_url", ""))
+                merged.sort(key=lambda chunk: document_key(chunk.get("source_url", "")) != key)
+            return merged
         except Exception as exc:  # duyuru aramasi bozulsa da soru belgelerden cevaplansin
             print(f"UYARI: duyurular aramaya katilamadi: {type(exc).__name__}: {exc}")
             return results
