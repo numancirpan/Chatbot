@@ -67,6 +67,33 @@ def test_programi_okunamayan_ya_da_secilmeyen_bolumde_degismez(bot, scope):
     assert "sınav programından" not in session._scope_rule("Finaller ne zaman başlıyor?")
 
 
+@pytest.mark.parametrize("query, expected", [
+    ("Veritabanı Yönetim Sistemleri final sınavı ne zaman?", True),
+    ("Final sınav programı nerede?", True),
+    ("Final notları ne zaman açıklanır?", False),
+    ("Final mazeret sınavı ne zaman?", False),
+    ("Staj ne zaman başlar?", False),
+])
+def test_tablosu_olmayan_bolumde_programin_sayfasi_kanita_girer(bot, query, expected):
+    """30 Ara: Bilgisayar'in programi Google tablosunda; "Veritabanı finali ne zaman?" sorusunda bolumun sayfasi hic gelmiyordu."""
+    session = bot.new_session("bilgisayar_muhendisligi")
+    index = session._exam_page_index(query)
+    assert (index is not None) == expected
+    if expected:
+        assert session.chunks[index]["source_title"] == "2026-27 Güz Final Sınav Programı"  # gecen yilinki degil
+        assert session.chunks[index]["chunk_id"] in [chunk["chunk_id"] for chunk in session.hybrid_search(query, k=20)[:5]]
+
+
+def test_tablosu_olmayan_bolumde_istem_sayfaya_yonlendirir(bot):
+    rule = bot.new_session("bilgisayar_muhendisligi")._scope_rule("Veritabanı finali ne zaman?")
+    assert "sayfadaki programa yönlendir" in rule and "Haftalık ders gününü" in rule
+    assert "yönlendir" not in bot.new_session("makine_muhendisligi")._scope_rule("Mukavemet I finali ne zaman?")
+
+
+def test_tablosu_verideki_bolumde_sayfa_one_alinmaz(bot):
+    assert bot.new_session("makine_muhendisligi")._exam_page_index("Mukavemet I final sınavı ne zaman?") is None
+
+
 def test_istemde_arayuz_ifadesi_yok(bot):
     session = bot.new_session("biyomedikal_muhendisligi")
     for query in ("Staj kaç gün?", "Makine Mühendisliği stajı kaç gün?"):
