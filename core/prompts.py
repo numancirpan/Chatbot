@@ -223,6 +223,17 @@ ANSWER_SCHEMA = {
 }
 
 
+def broken_output(raw: str) -> bool:
+    """JSON diye baslayip bozuk biten cikti: alinti yazilirken kesilmis, "cevap" alani hic gelmemis olabilir."""
+    text = raw.strip()
+    if not text.startswith("{"):
+        return False
+    try:
+        return not isinstance(json.loads(text), dict)
+    except json.JSONDecodeError:
+        return True
+
+
 def extract_final_answer(raw: str) -> str:
     """JSON {alinti, cevap} ciktisindan cevabi alir. Alinti yoksa cevap ne derse desin kanit yok sayilir."""
     try:

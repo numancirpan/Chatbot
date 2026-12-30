@@ -122,6 +122,7 @@ from core.prompts import (  # noqa: F401
     FOLLOW_UP_SCHEMA,
     SCOPE_CLARIFICATION_TEXT,
     WHOLE_DOCUMENT_RULE,
+    broken_output,
     daily_quota_reset_hour,
     extract_cited_indexes,
     looks_english,
@@ -1288,6 +1289,12 @@ class RAGChatbot:
             "- Öğrencinin önceki mesajlarında kendi durumu için söylediği bilgi (ör. bir şartı sağlamadığı, bir "
             "dersi daha önce aldığı, hangi stajı yaptığı) ve asistanın bu duruma verdiği sonuç sonraki sorularda da "
             "geçerlidir. Yeni soru bu durumu değiştirmiyorsa ona aykırı bir sonuç yazma.\n"
+            "- Önceki cevaptaki evet ya da hayır yalnız o sorudaki işlem ve zaman içindir. Yeni soru başka bir programı, "
+            "sınavı, işlemi ya da zamanı soruyorsa sonucu yeniden bul: öğrencinin bilgisini (ör. ortalamasını) o işlemin "
+            "kendi şartıyla karşılaştır, şart sağlanıyorsa \"Evet\" ile, sağlanmıyorsa \"Hayır\" ile başla; ilk kelime "
+            "cümlenin kalanıyla çelişmesin. Kural bir şeyi yalnız belli bir süre ya da durum için yasaklıyorsa ve soru o "
+            "sürenin dışını soruyorsa yasağı o süreye de yayma: yasağın hangi süre için olduğunu söyle ve sorulan zaman için "
+            "belgelerde bir yasak geçmediğini yaz.\n"
             "- Cevap bir koşula bağlıysa (ör. mazeretin kabul edilmesi, bir notun alınması) ilk cümleyi o koşul "
             "sağlanınca ne olacağıyla kur: \"Evet, ... kabul edilirse ...\" ve sonra \"aksi halde ...\" yaz. "
             "\"Hayır, ... kabul edilmezse\" gibi olumsuz koşulla başlama.\n"
@@ -1388,6 +1395,14 @@ KANITLAR:
                 raw = self._stream_answer(prompt, options, on_event)
             else:
                 raw = get_provider().generate_json(self.model_name, prompt, ANSWER_SCHEMA, options=options)
+            if broken_output(raw):
+                # Model alintiya sohbeti kopyalayinca cikti "Öğrenci Sorusu:" durdurma sozunde yarida kesiliyor ve ham JSON
+                # ogrencinin ekranina cikiyordu (30 Ara takip testi). Durdurma sozu olmadan bir kez daha istenir.
+                print("BILGI: cevap bozuk bicimde geldi, yeniden isteniyor")
+                retry = {key: value for key, value in options.items() if key != "stop"}
+                raw = get_provider().generate_json(self.model_name, prompt, ANSWER_SCHEMA, options=retry)
+                if broken_output(raw):
+                    raise LLMError("cevap iki kez bozuk bicimde geldi")
         except LLMError as exc:
             self.last_status = "kota" if exc.quota else "kesinti"
             self.last_quota_kind = exc.quota_kind if exc.quota else ""
