@@ -21,7 +21,7 @@ EXAM_KINDS = (
 )
 # Soruda bunlardan ve bolum adindan baska kelime varsa (ders adi, not, mazeret, teslim...) soru donemin sinav gununu
 # degil baska bir seyi soruyor sayilir ve hicbir sey degismez. Kelime basi eslesir.
-_PLAIN_WORDS = ("ne", "zaman", "hangi", "gun", "tarih", "kacinda", "ilk", "son", "basla", "bit", "sona", "er", "sinav", "final",
+_PLAIN_WORDS = ("ne", "zaman", "hangi", "gun", "tarih", "kacinda", "ilk", "son", "basl", "bit", "sona", "er", "sinav", "final",
                 "donem", "yariyil", "sonu", "vize", "ara", "guz", "bahar", "bu", "bizim", "bolum", "muhendislig", "yil", "egitim",
                 "ogretim", "yapil", "olacak", "var", "mi", "acaba", "peki", "20")
 _TERMS = {"guz": ("guz",), "bahar": ("bahar",)}
@@ -39,7 +39,7 @@ def exam_kind(query: str, scope: str = "") -> Tuple[str, ...]:
     """Soru bir sinav doneminin gununu soruyorsa belge basligindaki adlari, sormuyorsa bos."""
     normalized = re.sub(r"[^a-z0-9 ]", " ", normalize_text(query))
     padded = f" {normalized}"
-    plain = _PLAIN_WORDS + tuple(scope.split("_"))
+    plain = _PLAIN_WORDS + tuple(part for part in scope.split("_") if part)
     if not asks_date(query) or not all(word.startswith(plain) for word in normalized.split()):
         return ()
     return next((names for words, names in EXAM_KINDS if any(f" {word}" in padded for word in words)), ())
