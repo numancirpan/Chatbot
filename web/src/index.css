@@ -84,12 +84,6 @@
   .rise {
     animation: rise 0.28s cubic-bezier(0.2, 0.85, 0.25, 1) calc(var(--n, 0) * 50ms) backwards;
   }
-  /* overflow: hidden kesilen yeri yine de kaydırır: ekran dışındaki bir öğe odaklanınca tarayıcı bütün sayfayı
-     yukarı iter ve ekran boş kalırdı. clip hiç kaydırmaz; tanımayan eski tarayıcı hidden'da kalır. */
-  .clip {
-    overflow: hidden;
-    overflow: clip;
-  }
   .hill-in {
     animation: hill-in 0.7s cubic-bezier(0.2, 0.85, 0.25, 1) backwards;
   }
