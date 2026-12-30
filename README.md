@@ -1,13 +1,14 @@
 # Hakem durumu
 
-**Bekliyor, yeni koşu yok**
+**Puanlama başladı: koşu 35 (olcum/2026-12-30-gece, 9b56e9f)**
 
-Son haber: 30.12.2026 22:10
+Son haber: 30.12.2026 23:06
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
 ## Son olaylar
 
+- 30.12 23:06 Puanlama başladı: koşu 35 (olcum/2026-12-30-gece, 9b56e9f)
 - 30.12 19:08 Veri geldi: duyuru-20261230
 - 30.12 19:06 Veri çekiliyor: duyuru-20261230
 - 30.12 16:19 Veri geldi: uc-fakulte
