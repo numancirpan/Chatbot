@@ -161,3 +161,8 @@ NETWORK_QUESTIONS_PER_DAY = _number("CHATBOT_NETWORK_QUESTIONS_PER_DAY", 300)
 ADMIN_PASSWORD = _text("CHATBOT_ADMIN_PASSWORD", "")
 # Kullanici geri bildirimlerinin SQLite dosyasi (core/feedback.py). Docker'da var/ bir birime baglanir.
 FEEDBACK_DB_PATH = _text("CHATBOT_FEEDBACK_DB", str(ROOT_DIR / "var" / "feedback.db"))
+# Sabah duyuru taramasinin sonucu (core/duyurular.py). Bos birakilirsa duyurular kapali kalir.
+ANNOUNCEMENTS_URL = _text(
+    "CHATBOT_ANNOUNCEMENTS_URL", "https://raw.githubusercontent.com/numancirpan/Chatbot/duyuru-verisi/duyurular.json"
+)
+ANNOUNCEMENTS_PATH = _text("CHATBOT_ANNOUNCEMENTS_FILE", str(ROOT_DIR / "var" / "duyurular.json"))
