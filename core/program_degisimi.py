@@ -50,9 +50,11 @@ class Change(NamedTuple):
 
     @property
     def key(self) -> str:
-        """Ayni degisiklik iki kez sorulmasin diye."""
+        """Ayni degisiklik iki kez sorulmasin diye. "Veride yok" ile "bizdeki eskidi" ayri sorulardir: bolumun
+        verisi sonradan eski dosyayla eklenirse yeniden sorulur."""
         host, code = self.url.split("/")[2], self.url.split("/")[4]
-        return f"{host}/{code}:{self.day if self.same_file or not self.new else ','.join(self.new)}"
+        what = self.day if self.same_file or not self.new else ",".join(self.new)
+        return f"{host}/{code}:{what}" if self.old else f"{host}/{code}:yok:{what}"
 
 
 def program_of(title: str) -> Program | None:

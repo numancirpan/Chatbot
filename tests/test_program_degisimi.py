@@ -72,6 +72,12 @@ def test_veride_olmayan_program_yalniz_guncelse_sorulur():
     assert program_changes(data(old), LABELS, TODAY) == []
 
 
+def test_veride_yokken_sorulan_program_eski_dosyayla_eklenince_yeniden_sorulur():
+    (missing,) = program_changes(data(item()), SimpleNamespace(documents={}), TODAY)
+    (outdated,) = program_changes(data(item()), LABELS, TODAY)
+    assert missing.key != outdated.key
+
+
 # --- mevzuat ---
 
 ROW = '<li><a href="https://content.duzce.edu.tr/file/{0}">{1}</a> {2}</li>'
