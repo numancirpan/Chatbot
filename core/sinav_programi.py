@@ -10,6 +10,7 @@ import re
 from datetime import date, timedelta
 from typing import Dict, List, Optional, Tuple
 
+from core.program_satirlari import split_rows
 from core.takvim import asks_date
 from core.text import normalize_text
 
@@ -26,6 +27,12 @@ _PLAIN_WORDS = ("ne", "zaman", "hangi", "gun", "tarih", "kacinda", "ilk", "son",
                 "ogretim", "yapil", "olacak", "var", "mi", "acaba", "peki", "20")
 # Bu kelimelerden biri varsa soru sinavin gunu degil, notu, mazereti ya da teslimi hakkindadir.
 _OTHER_SUBJECTS = ("not", "itiraz", "mazeret", "rapor", "proje", "odev", "teslim", "butunleme", "tek ders", "cift ders", "form", "basvur")
+# Dersin gununu, saatini ya da salonunu soran sorudaki soru kelimeleri: dersin adi bunlardan sonra kalandir.
+# Kisa olanlar aynen eslesir: "ve" ile "veritabani", "bu" ile "bulut", "ne" ile "nesne" silinmesin.
+_ASKING = re.compile(
+    r"ne|hangi|kac|kacta|kacinda|ara|guz|bahar|bu|bizim|var|mi|ve|icin|acaba|peki|yer|yeri|bitis|biter|bitiyor|sonu|\d\d?|20\d\d"
+    r"|(?:zaman|gun|tarih|saat|nerede|nerde|salon|sinif|sinav|final|vize|donem|yariyil|bolum|ders|program|yapil|olacak|basl|hafta)\w*")
+_PLACE_WORDS = ("nerede", "nerde", "salon", "sinif", "saat", "kacta", "yer")
 _TERMS = {"guz": ("guz",), "bahar": ("bahar",)}
 _MONTHS = {name: number for number, name in enumerate(
     "ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik".split(), 1)}
@@ -114,7 +121,7 @@ def exam_program_index(query: str, scope: str, chunks: List[Dict], calendar: Lis
 def exam_page_index(query: str, scope: str, chunks: List[Dict], calendar: List[int]) -> Optional[int]:
     """Programinin tablosu veride olmayan bolumde ("Veritabanı finali ne zaman?") programin yayimlandigi sayfa.
 
-    Bilgisayar ve Elektrik-Elektronik programini Google tablosunda, İnşaat okunamayan bir PDF'te yayimliyor. Dersin gunu
+    Elektrik-Elektronik programini Google tablosunda, İnşaat okunamayan bir PDF'te yayimliyor. Dersin gunu
     kanitta yokken sayfa da gelmezse bot yalniz takvimdeki araligi soyluyor, ogrenci programi nerede bulacagini ogrenemiyordu.
     Tablosu veride olan bolumde None: dersin satirini arama bulur.
     """
@@ -138,6 +145,90 @@ def exam_page_index(query: str, scope: str, chunks: List[Dict], calendar: List[i
     if any("duyuru" not in normalize_text(chunks[i]["etiket"].title) and first_exam_day(chunks[i].get("content", ""), windows) for i in newest):
         return None
     return newest[0]
+
+
+_COURSE_CODE = re.compile(r"[a-z]{2,4}\d{3}")
+
+
+def _words(text: str) -> List[str]:
+    """Kelimeler; "BM 309" ile "BM309" ayni kod sayilir."""
+    text = re.sub(r"[^a-z0-9 ]", " ", normalize_text(text))
+    return re.sub(r"\b([a-z]{2,4}) (\d{3})\b", r"\1\2", text).split()
+
+
+def _same_word(asked: str, written: str) -> bool:
+    """Kisa kelime ("i", "ii") ve ders kodu aynen; uzun kelime bas harfleriyle ("nesne" ~ "nesneye") ya da ekiyle
+    ("sistemlerinin" ~ "sistemleri") taninir. Ek dort harfi gecmez: "veritabani", "veri" degildir."""
+    if asked == written:
+        return True
+    return min(len(asked), len(written)) >= 4 and (written.startswith(asked) or asked.startswith(written) and len(asked) - len(written) <= 4)
+
+
+def _pairs(words: List[str]) -> List[str]:
+    """Yan yana kelimelerin bitisik hali: "veri tabani" ile "veritabani" ayni ders olsun."""
+    return [a + b for a, b in zip(words, words[1:])]
+
+
+def exam_row_index(query: str, scope: str, chunks: List[Dict]) -> Optional[int]:
+    """Bolumun en yeni sinav programinda, sorulan dersin satirini tasiyan parca; ders bulunamazsa None.
+
+    Program parcalari onlarca dersin adindan olustugu icin tek dersin adiyla yapilan aramada geride kaliyor:
+    30 Aralik'ta kelime aramasinda Bilgisayar'in 35 dersinden 5'i adiyla, 8'i koduyla sorulunca ilk 20 parcaya girmiyordu.
+    """
+    normalized = f" {normalize_text(query)}"
+    names = next((names for words, names in EXAM_KINDS if any(f" {word}" in normalized for word in words)), ())
+    if not scope or not names or not (asks_date(query) or any(f" {word}" in normalized for word in _PLACE_WORDS)):
+        return None
+    if any(f" {word}" in normalized for word in _OTHER_SUBJECTS):
+        return None
+    named = list(dict.fromkeys(word for word in _words(query) if _COURSE_CODE.fullmatch(word) or not _ASKING.fullmatch(word)))
+    # Bolumun adi dersi ayirt etmez ama dersin adinda da gecebilir ("Bilgisayar Mühendisliğine Giriş").
+    words = [word for word in named if not word.startswith(tuple(scope.split("_"))[:-1] + ("muhendislig",))]
+    if not any(len(word) >= 4 for word in words):
+        return None
+    programs: Dict[int, List[int]] = {}
+    for index, chunk in enumerate(chunks):
+        label = chunk.get("etiket")
+        if label is None or label.topic != EXAM_TOPIC or label.units != frozenset({scope}) or chunk.get("kategori") == "duyuru":
+            continue
+        title, year = normalize_text(label.title), _YEAR.search(label.title)
+        if year and "duyuru" not in title and any(name in title for name in names):
+            programs.setdefault(int(year[1]), []).append(index)
+    best, best_score = None, None
+    for index in programs[max(programs)] if programs else ():
+        for row in split_rows(chunks[index].get("content", "")).splitlines():
+            written = _words(row)
+            spellings = written + _pairs(written)
+            found = {word for word in named if any(_same_word(word, other) for other in spellings)}
+            found |= {word for a, b in zip(named, named[1:]) if any(_same_word(a + b, other) for other in written) for word in (a, b)}
+            matched = [word for word in words if word in found]
+            # Sorulan kelimelerin yarisindan azi gecen satir baska bir derstir.
+            if len(matched) * 2 < len(words) or not any(len(word) >= 4 for word in matched):
+                continue
+            # Esitlikte adi sorulan kelimeyle baslayan ders secilir: "İngilizce I", "Mesleki İngilizce I" degil.
+            starts = any(_COURSE_CODE.fullmatch(code) and _same_word(named[0], name) for code, name in zip(written, written[1:]))
+            score = (len(matched), len(found), starts, -len(written))
+            if best_score is None or score > best_score:
+                best, best_score = index, score
+    return best
+
+
+def live_table_note(item: Dict) -> str:
+    """Program bolumun canli Google tablosundan elle okunduysa kanitin basina yazilan satir; degilse bos.
+
+    Bilgisayar programini Google tablosunda yayimliyor ve satirlari sinavlara kadar yerinde degistiriyor ("Güncellendi").
+    Dosyanin adresi hic degismedigi icin sabah taramasi bunu gormez; ogrenci tablonun hangi gunku halini okudugunu
+    ve son halinin nerede oldugunu bilmeli.
+    """
+    url, read = item.get("source_url", ""), item.get("cekim_tarihi", "")[:10]
+    if not url.startswith("https://docs.google.com/spreadsheets/") or not read:
+        return ""
+    day = ".".join(reversed(read.split("-")))
+    return (
+        f"Not: Bu tablo bölümün canlı Google tablosundan {day} tarihinde okundu; bölüm sonradan değiştirmiş olabilir. Bu "
+        f"tablodan gün, saat ya da salon yazarsan sonuna bilginin tablonun {day} tarihli hali olduğunu ve sınavdan önce "
+        f"tablonun son haline bakılması gerektiğini ekle: {url}\n"
+    )
 
 
 def _first_weekday(day: date) -> date:

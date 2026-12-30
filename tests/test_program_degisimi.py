@@ -170,7 +170,7 @@ def test_bot_eski_tabloyu_uyariyla_verir(no_models):
     # Tablosu veride olan bolum: tablo basta, uyarisiyla
     ("endustri_muhendisligi", "Endüstri Mühendisliği", "Finaller ne zaman başlıyor?", False),
     # Tablosu veride olmayan bolum: programin sayfasi (ya da bu sabahki duyurusu) basta kalir
-    ("bilgisayar_muhendisligi", "Bilgisayar Mühendisliği", "Veritabanı finali ne zaman?", True),
+    ("elektrik_elektronik_muhendisligi", "Elektrik-Elektronik Mühendisliği", "Devre Teorisi finali ne zaman?", True),
 ])
 def test_one_alinan_program_ve_uyari_birlikte_calisir(no_models, unit, name, question, page_first):
     bot = RAGChatbot().new_session(unit)
