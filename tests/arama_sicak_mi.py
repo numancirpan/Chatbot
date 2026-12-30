@@ -4,7 +4,7 @@ cagirmaz ("hangi bolum?" cevabi sabittir): Gemini kotasi harcanmaz, sure aramani
 import json
 import sys
 import time
-import urllib.request
+import urllib.request  # yalniz standart kitaplik
 import uuid
 
 url = sys.argv[1].rstrip("/") + "/api/chat/stream"
