@@ -13,8 +13,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: grep -E '^(requests|urllib3|beautifulsoup4)==' requirements.txt | xargs pip install -q
-      - run: python deneme/cek.py
       - run: |
-          git config user.name "Numan Çırpan"; git config user.email "196259149+numancirpan@users.noreply.github.com"
-          git checkout -q --orphan sonuc; git rm -rqf --cached .; git add -f ham.json.gz; git commit -qm "deneme: ham sayfalar"
+          git config --global user.name "Numan Çırpan"; git config --global user.email "196259149+numancirpan@users.noreply.github.com"
+          time python pipeline/kaynak_karsilastir.py sayfa sayfa.json
+          python pipeline/kaynak_bildir.py bildir sayfa.json --dosyalar dosyalar --onceki yok.json --durum yeni.json --ozet ozet.md --cikti bildirim --acik "" | tail -2
+          cat ozet.md >> "$GITHUB_STEP_SUMMARY"
+          git diff --stat -- data tests
+          # ertesi sabah: ayni fark yeniden sorulmamali
+          sed -i 's/"konu": 0\b/"konu": 900/' yeni.json
+          python pipeline/kaynak_bildir.py bildir sayfa.json --onceki yeni.json --durum yeni2.json --ozet ozet2.md --cikti bildirim2 --acik "900" | tail -1
+          ls bildirim2
+          mkdir -p /tmp/c; cp -r sayfa.json yeni.json yeni2.json ozet.md bildirim data/knowledge_base.json data/chunks.json /tmp/c/
+          git checkout -q --orphan sonuc; git rm -rqf --cached .; rm -rf cikti; cp -r /tmp/c cikti; git add -f cikti; git commit -qm "deneme: karsilastirma"
           git push -qf origin HEAD:refs/heads/deneme/kaynak-sonuc
