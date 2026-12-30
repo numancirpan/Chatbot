@@ -14,6 +14,7 @@ const item = (id: number, rating: "up" | "down") => ({
   id,
   created_at: "2026-12-24T18:00:00+00:00",
   rating,
+  user_reason: rating === "down" ? "eski" : "",
   query: `soru ${id}`,
   answer: "Sayın öğrencimiz,\nCevap metni.",
   note: rating === "down" ? "Tarih eksik" : "",
@@ -335,6 +336,18 @@ describe("yönetim paneli", () => {
     await waitFor(() => expect(saved).toHaveLength(1));
     expect(saved[0]).toMatch(/^geri-bildirimler-\d{4}-\d\d-\d\d\.csv$/);
     expect(seen.at(-1)).toMatchObject({ path: "/admin/feedback.csv?review=yeni&q=staj+g%C3%BCn%C3%BC", auth: "Bearer jeton-1" });
+  });
+
+  it("öğrencinin seçtiği nedeni gösterir ve ona göre süzer", async () => {
+    const { seen } = mockAdmin();
+    await open();
+    await signIn();
+    await openTab("Geri bildirimler");
+    const down = (await screen.findByText("soru 2")).closest("li")!;
+    expect(down).toHaveTextContent("Kullanıcının nedeni: Eski bilgi");
+    expect(screen.getByText("soru 3").closest("li")).not.toHaveTextContent("Kullanıcının nedeni");
+    await userEvent.selectOptions(screen.getByLabelText("Kullanıcının nedeni"), "Yanlış");
+    await waitFor(() => expect(seen.at(-1)!.path).toBe("/admin/feedback?user_reason=yanlis&limit=20"));
   });
 
   it("kaydederken oturum bitmişse giriş ekranına döner", async () => {

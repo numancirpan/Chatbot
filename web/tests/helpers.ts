@@ -14,12 +14,19 @@ export const BUSY =
 
 export const event = (name: string, data: unknown) => `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`;
 
-export const answerEvents = (cevap = ANSWER, kaynaklar: unknown[] = [SOURCE], durum?: string, kota_turu?: string) => [
+/** extra: done olayına eklenen alanlar (öneriler, iletişim). */
+export const answerEvents = (
+  cevap = ANSWER,
+  kaynaklar: unknown[] = [SOURCE],
+  durum?: string,
+  kota_turu?: string,
+  extra: Record<string, unknown> = {},
+) => [
   event("status", "Resmi kaynaklarda aranıyor"),
   event("evidence", ["D.Ü. Yaz Okulu Yönergesi"]),
   event("status", "Cevap yazılıyor"),
   event("token", cevap),
-  event("done", { query: "s", cevap, kaynaklar, durum, kota_turu }),
+  event("done", { query: "s", cevap, kaynaklar, durum, kota_turu, ...extra }),
 ];
 
 /** Metni verilen boyda baytlara bölen akış; Türkçe harflerin ortasından da böler. */

@@ -16,6 +16,8 @@ from core.intents import drop_excluded_terms, expand_search_terms
 from core.takvim import newest_calendar_indexes, promote_calendar_rows
 from core.light_search import NumpyVectorStore, light_files_exist, read_vector_count
 from core.llm import LLMError, get_provider, strip_code_fence, wait_notice
+from core.next_steps import FOLLOW_UPS, NEARBY, contact, suggest
+from core.quotes import passages
 from core.whole_documents import DocumentIndex, build_documents
 
 # Fonksiyonlar ve sabitler konu konu ayri modullerde. Eski kod ve betikler
@@ -894,11 +896,31 @@ class RAGChatbot:
             return inferred
         return result.get("kategori", "Genel").replace("_", " ").title()
 
+    def _evidence_parts(self, item: Dict) -> List[Dict]:
+        """Kaniti olusturan parcalar: birlesik kanitta ardisik parcalar, butun belgede belgenin parcalari."""
+        ids = item.get("joined_chunk_ids")
+        if ids:
+            return [self.chunks[self.chunk_index_by_id[i]] for i in ids if i in self.chunk_index_by_id]
+        if settings.WHOLE_DOCUMENTS:
+            return [self.chunks[i] for i in self._chunks_of_source(item.get("source_url", ""))]
+        return [item]
+
+    def _cited_passages(self, raw: str, evidence: List[Dict]) -> Dict[int, List[Dict]]:
+        """Yalniz ekranda gosterilir; hata cevabi bozmasin."""
+        try:
+            return passages(raw, evidence, self.last_cited_indexes, self._evidence_parts)
+        except Exception as exc:
+            print(f"BILGI: alintilar gosterilemiyor: {exc}")
+            return {}
+
     def _format_sources(self, results: List[Dict], answer: str, query: str = "", limit: int = 5) -> List[Dict]:
         """Cevabin dayandigi kaynaklari dondurur: LLM'in [Kaynak n] ile atif yaptigi kanitlar.
 
         Siralama ve secim elle yazilmis kurallarla degil, modelin kendi atiflariyla yapilir.
         Atif yoksa (or. LLM'e ulasilamadi) reranker sirasindaki ilk kanitlar gosterilir.
+
+        Ayni belgenin iki maddesine atif yapildiysa belge bir kez listelenir; hangi [Kaynak n]'in hangi maddeye
+        ve cumleye dayandigi "dayanaklar" icindedir.
         """
         if not self._answer_should_show_sources(answer):
             return []
@@ -907,24 +929,28 @@ class RAGChatbot:
         numbered = [(index, evidence[index - 1]) for index in cited] or list(enumerate(evidence[:limit], start=1))
 
         sources = []
-        seen_urls = set()
+        by_url: Dict[str, Dict] = {}
         for index, result in numbered:
             # Belgeler cdn.duzce.edu.tr'den content.duzce.edu.tr'ye tasindi; eski adres acilmiyor.
             # Veride eski adres kalsa da kullaniciya yeni adres gosterilir.
             url = current_document_url((result.get("source_url") or "").strip())
-            if not url or source_key(url) in seen_urls:
+            if not url:
                 continue
-            seen_urls.add(source_key(url))
-            sources.append(
-                {
-                    "kategori": result.get("kategori", "Genel"),
-                    "baslik": self._source_title(result),
-                    "url": url,
-                    "kaynak_no": index,
-                }
-            )
+            passages_here = [{"kaynak_no": index, **entry} for entry in self.last_passages.get(index, [])]
+            known = by_url.get(source_key(url))
+            if known:
+                known["dayanaklar"] += passages_here
+                continue
             if len(sources) >= limit:
-                break
+                continue
+            by_url[source_key(url)] = {
+                "kategori": result.get("kategori", "Genel"),
+                "baslik": self._source_title(result),
+                "url": url,
+                "kaynak_no": index,
+                "dayanaklar": passages_here,
+            }
+            sources.append(by_url[source_key(url)])
         return sources
 
     def _attach_source_summary(self, answer: str, sources: List[Dict]) -> str:
@@ -1126,6 +1152,8 @@ class RAGChatbot:
     last_status = "yanit"
     # "kota" durumunda hangi sinir: "gunluk", "dakikalik", "yerel" ya da "" (core/llm.py quota_kind)
     last_quota_kind = ""
+    # Son cevapta kanit numarasi -> dayanilan maddeler ve dogrulanmis alintilar (core/quotes.py)
+    last_passages: Dict[int, List[Dict]] = {}
 
     def _follow_up_rule(self, memory_text: str) -> str:
         """Sohbet surerken istemin kurallarina eklenen satir; ilk soruda bos (istem ve K2 degismez).
@@ -1167,6 +1195,7 @@ class RAGChatbot:
         """query: aramada kullanilan soru (takip sorusunda onceki soru eklenmis). asked: modele gosterilecek soru."""
         self.last_answer_context = []
         self.last_cited_indexes = []
+        self.last_passages = {}
         self.last_status = "yanit"
         self.last_quota_kind = ""
         if not context:
@@ -1260,6 +1289,7 @@ KANITLAR:
             return self._with_greeting(self._text("llm_busy" if exc.quota else "llm_unavailable"))
         answer = extract_final_answer(raw)
         self.last_cited_indexes = extract_cited_indexes(raw, answer)
+        self.last_passages = self._cited_passages(raw, evidence_context)
 
         # Turkce arayuzde modelin araya kattigi Ingilizce satirlar atilir; Ingilizce cevapta atilmaz.
         english_markers = [] if english else [
@@ -1379,7 +1409,26 @@ KANITLAR:
             "durum": self.last_status,
             # Yalniz kota durumunda: "gunluk" ya da "dakikalik" (bu surecin kendi dakikalik sirasi da dakikalik sayilir)
             "kota_turu": self._quota_type(),
+            **self._next_steps(query),
         }
+
+    def _next_steps(self, query: str) -> Dict:
+        """Cevabin altindaki hazir sorular ve bulunamayinca iletisim. Dil modeli cagrilmaz; hata cevabi bozmaz.
+
+        Bolum sorusu, kota ve kesintide bos; selamlama ve kriz cevabi buraya hic gelmez.
+        """
+        program, language = self.program_scope or "", self.answer_language
+        try:
+            asked = [message.content for message in self.message_history.messages if message.type == "human"]
+            if self.last_status == "yanit":
+                topic = self.conversation_state.get("topic", "")
+                return {"oneriler": suggest(query, program, language, limit=FOLLOW_UPS, topic=topic, asked=asked)}
+            if self.last_status == "kaynak_yok":
+                nearby = suggest(query, program, language, limit=NEARBY, asked=asked)
+                return {"oneriler": nearby, "iletisim": contact(program, language)}
+        except Exception as exc:
+            print(f"UYARI: oneriler hazirlanamadi: {exc}")
+        return {}
 
     def _new_feeling_sentence(self, query: str) -> str:
         """Ogrenci sikintisini yazdiysa cevabin basina gelecek cumle; bu sohbette soylendiyse bos."""

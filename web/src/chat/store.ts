@@ -1,5 +1,6 @@
 import type { Language } from "@/config/site";
 import type { AnswerKind } from "@/lib/answer";
+import type { Contact, UserReason } from "@/lib/api";
 import { ApiError, resetMemory, sendFeedback, streamChat, type Source } from "@/lib/api";
 import type { QuestionLimit } from "@/lib/question-limit";
 import { readItem, writeItem } from "@/lib/storage";
@@ -22,6 +23,9 @@ export interface AssistantMessage {
   sources: Source[];
   /** Cevap tamamlanınca bellidir. */
   kind?: AnswerKind;
+  /** Cevabın altındaki hazır sorular ve başvurulacak birim; eski kayıtlı sohbetlerde yoktur. */
+  suggestions?: string[];
+  contact?: Contact | null;
   createdAt: number;
   language: Language;
   /** Soru sorulurken seçili olan bölüm. */
@@ -169,7 +173,7 @@ export function createChatStore() {
           },
         },
       );
-      patchAnswer(sessionId, id, { text: result.text, sources: result.sources, kind: result.kind, status: "done", stage: undefined });
+      patchAnswer(sessionId, id, { ...result, status: "done", stage: undefined });
     } catch (error) {
       if (controller.signal.aborted) patchAnswer(sessionId, id, { status: "stopped", stage: undefined });
       else if (error instanceof ApiError && error.limit) patchAnswer(sessionId, id, { status: "limited", stage: undefined, limit: error.limit });
@@ -255,14 +259,14 @@ export function createChatStore() {
     },
 
     /** Başarısızsa hata fırlatır; düğme "gönderilemedi" der. */
-    async rate(messageId: string, rating: "up" | "down", note = "") {
+    async rate(messageId: string, rating: "up" | "down", note = "", user_reason: UserReason = "") {
       const { id, messages } = active;
       const index = messages.findIndex((item) => item.id === messageId);
       const answer = messages[index];
       const question = messages.slice(0, index).findLast((item) => item.role === "user");
       if (answer?.role !== "assistant" || !question) return;
       const sources = answer.sources.map((source) => source.url).filter(Boolean);
-      await sendFeedback({ rating, query: question.text, answer: answer.text, note, sources, language: answer.language });
+      await sendFeedback({ rating, user_reason, query: question.text, answer: answer.text, note, sources, language: answer.language });
       patchAnswer(id, messageId, { feedback: rating });
     },
   };
