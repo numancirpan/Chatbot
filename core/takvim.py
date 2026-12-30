@@ -14,7 +14,7 @@ from core.text import normalize_text
 
 # Tarih soran soru kaliplari (normalize_text sonrasi; kelime basi). Test sorularina bakilarak secilmedi.
 DATE_MARKERS = (
-    "ne zaman", "hangi tarih", "tarihi", "tarihler", "tarih ne", "son gun", "son tarih", "kacinda", "ne vakit",
+    "ne zaman", "hangi tarih", "hangi gun", "tarihi", "tarihler", "tarih ne", "son gun", "son tarih", "kacinda", "ne vakit",
     "baslar", "basliyor", "bitiyor", "biter", "sona erer", "when", "deadline", "what date", "start date",
 )
 # Takvimde soru kelimesi gibi her satirda gecen ya da tarih sorma kelimeleri: satir secerken sayilmaz.

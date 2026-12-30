@@ -20,6 +20,7 @@ if ROOT_DIR not in sys.path:
 from core.doc_urls import CONTENT_HOST, OLD_CDN_HOST, current_document_url, is_document_path, source_key  # noqa: E402
 from core.text import looks_binary  # noqa: E402
 from pipeline.pdf_tables import TABLE_END, TABLE_START, pdf_text_with_tables  # noqa: E402
+from pipeline.pptx_metni import is_pptx, pptx_text  # noqa: E402
 from pipeline.xlsx_tables import is_xlsx, xlsx_text  # noqa: E402
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -131,6 +132,8 @@ def html_text(html: str) -> str:
         text = ' '.join(tag.get_text(separator=' ', strip=True).split())
         if len(text) >= 20:
             blocks.append(text)
+        elif text and blocks and blocks[-1].endswith("?"):
+            blocks[-1] += f" {text}"  # sorunun kisa cevabi ("Giremez."); atilirsa soru cevapsiz kalir
     if blocks:
         return '\n\n'.join(blocks)
     return '\n\n'.join(
@@ -481,6 +484,11 @@ class AdvancedUniversityCrawler:
                 if not text:
                     self.fetch_errors[url] = "metin_yok: Excel dosyasinda hucre yok, icinde yalniz resim var"
                 return text, "xlsx"
+            if is_pptx(content):
+                if not self.full_tables:
+                    self.fetch_errors[url] = "okunamayan_dosya: PowerPoint (.pptx), yalniz bolum_cek okur"
+                    return "", "pptx"
+                return pptx_text(content)[:MAX_TEXT_CHARS], "pptx"
             if content[:2] == b"PK" and DOCX_SUPPORT:
                 import io
                 doc = Document(io.BytesIO(content))

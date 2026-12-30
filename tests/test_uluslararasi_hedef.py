@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from core.etiketler import INTERNATIONAL, LABELS_FILE, DocumentLabel, Labels, label_errors
+from core.etiketler import INTERNATIONAL, LABELS_FILE, DocumentLabel, Labels, label_errors, read_labels_file
 from core.intents import names_international, names_other_level
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,7 +46,7 @@ def test_hedefsiz_belgeye_dokunulmaz():
 
 
 def test_etiket_dosyasi_hedefi_okur_ve_yanlis_degeri_yakalar():
-    data = json.load(open(LABELS_FILE, encoding="utf-8"))
+    data = read_labels_file(LABELS_FILE)  # birimlere kaynak listesindeki bolumler de eklenir
     assert label_errors(data) == []
     bad = json.loads(json.dumps(data))
     bad["belgeler"][0]["hedef"] = "yabanci"

@@ -47,6 +47,13 @@ def test_secilen_bolume_baska_birimin_belgesi_gelmez(engine, scope, question):
         assert document_labels().applies_to_unit(chunk["etiket"], scope), (scope, chunk["source_title"])
 
 
+@pytest.mark.parametrize("scope", ["endustri_muhendisligi", "mekatronik_muhendisligi", "biyomedikal_muhendisligi"])
+def test_otekilerin_benzer_belgeleri_adaylari_tuketmez(engine, scope):
+    """Yedi bolumde de staj ve bitirme sayfasi var: elenenler adaylari tuketirse kanit 20 parcanin altina iner."""
+    for question in ("Bitirme tezi nasıl hazırlanır?", "Staj defteri nasıl hazırlanır?"):
+        assert len(engine.new_session(scope).hybrid_search(question, k=20)) == 20
+
+
 def test_soru_baska_birimi_anarsa_belgesi_gelir(engine):
     results = engine.new_session(BM).hybrid_search("Orman Fakültesi stajı kaç gün?", k=20)
     assert any("orman_fakultesi" in chunk["etiket"].units for chunk in results)
