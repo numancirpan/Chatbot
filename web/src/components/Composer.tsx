@@ -1,5 +1,6 @@
 import { ArrowUpIcon, SquareIcon } from "lucide-react";
 import { useLayoutEffect, useRef, type FormEvent, type KeyboardEvent } from "react";
+import { PrivacyLink } from "@/components/PrivacyLink";
 import { QuestionLength } from "@/components/QuestionLength";
 import { Button } from "@/components/ui/button";
 import { MAX_QUESTION_CHARS } from "@/config/limits";
@@ -86,7 +87,8 @@ export function ComposerNote() {
   const { t } = useI18n();
   return (
     <p className="text-center text-[0.8125rem] leading-snug text-balance">
-      {t("composer.note")} {t(isTrial() ? "composer.trial" : "composer.recorded")}
+      {t("composer.note")} {t(isTrial() ? "composer.trial" : "composer.recorded")}{" "}
+      <PrivacyLink />
     </p>
   );
 }
