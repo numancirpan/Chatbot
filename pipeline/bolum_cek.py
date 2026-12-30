@@ -11,13 +11,13 @@ erisilemedigi icin kendi bilgisayarinda calistirilir. Proje klasorunde, sanal or
 
 - Baslik ve konu listeden gelir: sitede "STAJ" yazan sayfa "Makine Mühendisliği - Staj" olur; model ve
   ogrenci kaynagin hangi bolume ait oldugunu basliktan gorur.
+- Listede bir kaynagin adresi degistiyse (main'deki listeye gore, ayni baslik) yeni dosya alininca eskisi veriden ve
+  etiketlerden cikar; bot iki tabloyu birden gormez.
 - Etiketler (data/belge_etiketleri.json) veriyle AYNI anda eklenir. Etiketsiz belge saklanmadigi icin
   (core/intents.py hidden_for_scope) sonraya birakilsa baska bolumun ogrencisine de gosterilirdi.
 - Alinamayan ya da metni okunamayan dosyalar adi ve adresiyle ekrana ve
   data/reports/bolum_<bolum>.md dosyasina yazilir; elle indirilip bakilabilir.
 - Kaynaklarin yarisindan azi alinirsa hicbir dosya degismeden durur (ag ya da site sorunu).
-- Listede bir kaynagin adresi degistiyse (main'deki listeye gore, ayni baslik) yeni dosya alininca eskisi veriden ve
-  etiketlerden cikar; bot iki tabloyu birden gormez.
 - Listedeki "genel" girisi bolum degildir: universitenin butun ogrencileri icin gecerli sayfalar (burs, yurt,
   kutuphane). Belgeleri birim adiyla ("universite") ve butun duzeyler icin etiketlenir.
 - Yalniz duzce.edu.tr altindaki acik adresler cekilir, robots.txt'ye uyulur (pipeline/veri_guvenlik.py).
