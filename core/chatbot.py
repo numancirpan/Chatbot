@@ -1247,6 +1247,22 @@ class RAGChatbot:
     # Son cevapta kanit numarasi -> dayanilan maddeler ve dogrulanmis alintilar (core/quotes.py)
     last_passages: Dict[int, List[Dict]] = {}
 
+    @staticmethod
+    def _full_question_line(full_question: str) -> str:
+        """Takip mesajinin tam hali, sorunun hemen ustunde.
+
+        Aramaya tam soru, modele yalniz ogrencinin cumlesi gidiyordu: "yaz okulunda kaç AKTS" sorusundan sonraki
+        "birini bıraksam" mesajinda yaz okulunun kurali 1. kanittayken cevap normal donemin kuralindan yazildi
+        (30 Ara testi, 5 yanlis takip cevabinin 3'u boyle). Ogrencinin cumlesi yine son satirda kalir.
+        """
+        if not full_question:
+            return ""
+        return (
+            f"Son mesajın sohbetle birlikte tam hâli: {full_question}\n"
+            "Cevabı bu tam hâle göre yaz: içinde geçen konunun (ör. yaz okulu, tek ders sınavı, ara sınav) kendi kuralı "
+            "kanıtlarda varken başka bir dönemin ya da işlemin kuralını yazma. Önceki soruyu yeniden cevaplama.\n\n"
+        )
+
     def _follow_up_rule(self, memory_text: str) -> str:
         """Sohbet surerken istemin kurallarina eklenen satir; ilk soruda bos (istem ve K2 degismez).
 
@@ -1283,8 +1299,10 @@ class RAGChatbot:
         context: List[Dict],
         on_event: Optional[EventCallback] = None,
         asked: Optional[str] = None,
+        full_question: str = "",
     ) -> str:
-        """query: aramada kullanilan soru (takip sorusunda onceki soru eklenmis). asked: modele gosterilecek soru."""
+        """query: aramada kullanilan soru (takip sorusunda onceki soru eklenmis). asked: modele gosterilecek soru.
+        full_question: takip mesajinin sohbetle tamamlanmis hali; modele soruyla birlikte gosterilir."""
         self.last_answer_context = []
         self.last_cited_indexes = []
         self.last_passages = {}
@@ -1336,8 +1354,10 @@ Kurallar:
 - "alinti" boşsa "cevap" olarak yalnızca şunu yaz: "{self._text("no_answer")}"
 - Kanıtlar soruyu yalnız kısmen cevaplıyorsa, bulduğun kısmı yaz ve eksik kalan kısım için cevabın dilinde "{missing_part}" de; bu durumda bütün cevabı "bilgiye ulaşılamadı" diye geçiştirme.
 - Soru bir tarih ya da süre soruyorsa ve kanıtta (ör. akademik takvimde) tarih varsa, tarihi cevapta aynen yaz; "takvimde belirtilmiştir" deyip bırakma. Kanıtta birden fazla yılın tarihi varsa en yeni eğitim-öğretim yılınınkini yaz ve yılını belirt. Soru tarihlerin nereden öğrenileceğini soruyorsa ve kanıtta takvim varsa takvimin adını ve ilgili tarihleri de yaz; yalnız bir adres verip bırakma.
+- Soru bir belgenin, takvimin, programın ya da duyurunun nerede yayımlandığını soruyorsa ve kanıtlardan birinin başlığı o belge ya da sayfaysa cevap o sayfadır: başlık satırını alıntı say, sayfanın adını ve URL'sini yaz; "bilgiye ulaşılamadı" deme.
 - Soru, kanıtta geçmeyen bir terim ya da kısaltma kullanıyorsa: kanıtta aynı kavram açıkça geçiyorsa kanıttaki terimle cevap ver ve o terimi kullandığını söyle; iki terimin aynı şey olduğunu kanıt söylemiyorsa aynı olduğunu iddia etme.
 - Soru iki terimin aynı olup olmadığını ya da farkını soruyorsa kanıttaki tanımlarını karşılaştır ve sonucu ilk cümlede söyle: tanımlar aynı hesaplamayı ya da kavramı anlatıyorsa ikisinin tanımının aynı olduğunu yaz; farklıysa farkı yaz. İki tanımı yalnızca yan yana sıralayıp karşılaştırmayı okuyucuya bırakma.
+- Cevabın ilk cümlesi sorulan şeyin kendisi olsun: "kaç" sorusunda sayı, "ne zaman" sorusunda tarih, "nereye" ya da "kime" sorusunda birim, "nasıl" sorusunda ilk adım, "... mi?" sorusunda evet, hayır ya da belgelerde geçmediği. Yakın konudaki bir kuralı bunun yerine yazma. Belge öğrenciye ya da görevliye talimat veriyorsa ("kontrol ediniz", "emin olunuz") o cümleyi olduğu gibi aktarma, içindeki bilgiyi sorunun cevabı olarak söyle (ör. belge "en az X günü tamamladığınızdan emin olunuz" diyorsa: "En az X gün gerekir."). Koşulu, istisnayı ve ayrıntıyı sonraki cümlelerde yaz, atlama.
 - Soru evet/hayır sorusuysa ("... mi?", "... olur mu?", "... gerekir mi?") cevabın ilk cümlesi açık bir evet, hayır ya da koşula bağlı cevapla başlasın ve koşulu aynı cümlede söyle (ör. "Evet, ... şartıyla ..."). Kanıt sorulan durumu düzenlemiyorsa evet ya da hayır deme: sorulan durumun belgelerde geçmediğini açıkça söyle, kanıtın düzenlediği yakın durumu ayrıca yaz. Sorudaki kelime kanıtta başka bir durumu anlatan bir cümlede geçiyorsa (ör. başka bir dönemin sınavından ya da tarihinden söz ediyorsa) o cümle cevap değildir; kanıt o konuda hangi işlemleri ya da sınavları sayıyorsa onları yaz ve sorulanın aralarında geçmediğini belirt.
 - Kanıt aynı soruya farklı durumlar için farklı cevap veriyorsa (ör. "derse daha önce kayıtlıysa ..." ve "ilk kez kayıtlanacaksa ..."), her durumu ayrı ayrı yaz; yalnız birini seçme.
 - Aynı ders eski ve yeni müfredatta farklı değerle geçiyorsa ve öğrenci müfredatını söylemediyse güncel müfredatın değerini, hangi müfredat olduğunu belirterek yaz. Öğrenci eski müfredatı ya da dersin eski kodunu anıyorsa eskisinin değerini aynı biçimde yaz.
@@ -1355,7 +1375,7 @@ Sohbet Geçmişi:
 KANITLAR:
 {context_text}
 
-Öğrenci Sorusu: {asked or query}"""
+{self._full_question_line(full_question)}Öğrenci Sorusu: {asked or query}"""
 
         options = {
             "temperature": ANSWER_TEMPERATURE,
@@ -1493,7 +1513,8 @@ KANITLAR:
         sentence = self._new_feeling_sentence(query)
         answer = self._finalize_answer(
             self.generate_response(
-                search_query, results, self._with_first_token(on_event, sentence), asked=query if own_words else None
+                search_query, results, self._with_first_token(on_event, sentence), asked=query if own_words else None,
+                full_question=standalone if standalone and standalone != query and self.answer_language == "tr" else "",
             )
         )
         if self.last_status == "yanit" and not self._answer_should_show_sources(answer):
