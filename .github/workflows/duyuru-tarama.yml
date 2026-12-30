@@ -64,7 +64,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python pipeline/degisim_bildir.py sonuc/duyurular.json yeni-durum.json --cikti bildirim --repo "$GITHUB_REPOSITORY" \
+          python pipeline/degisim_bildir.py sonuc/duyurular.json yeni-durum.json --cikti bildirim \
             --onceki sonuc/degisimler.json
           if [ -f bildirim/dal.txt ]; then
             dal=$(cat bildirim/dal.txt)

@@ -102,7 +102,7 @@ def _program_line(change: Change, requested: bool) -> str:
     return text + (" **Yeni dosya bilgisayarından istendi.**" if requested else " Hangi dosyanın geçerli olduğuna elle bakmak gerek.")
 
 
-def issue_body(programs: List[Change], requested: List[Change], legislation: List[Tuple[str, str, str]], branch: str, repo: str) -> str:
+def issue_body(programs: List[Change], requested: List[Change], legislation: List[Tuple[str, str, str]], branch: str) -> str:
     known = document_labels().documents
     lines = ["Sabah taraması bunları buldu. Botun verisi değişmedi; sınav tablosu ve mevzuat senin onayınla değişir.", ""]
     if programs:
@@ -118,7 +118,7 @@ def issue_body(programs: List[Change], requested: List[Change], legislation: Lis
         name = branch.removeprefix("veri-istek/")
         lines += [
             f"- Hakem penceresi açıksa yeni dosyayı kendiliğinden çeker ve `veri/{name}` dalına koyar.",
-            f"- Dal gelince [buradan PR aç](https://github.com/{repo}/compare/main...veri/{name}?expand=1). Birleştirmezsen hiçbir şey değişmez.",
+            "- Gelen dal denetlenir; sonucu ve PR bağlantısı bu konuya yorum olarak yazılır. Birleştirmezsen hiçbir şey değişmez.",
         ]
     lines += ["- Gerekmeyen bir değişiklikse bu konuyu kapatman yeter; aynısı yeniden sorulmaz."]
     return "\n".join(lines) + "\n"
@@ -130,7 +130,6 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument("durum", type=Path, help="yazilacak durum: bildirilen degisiklikler ve mevzuat listesi")
     parser.add_argument("--onceki", type=Path, help="onceki durum; ayri dosyadir ki soru acilamazsa degisiklik unutulmasin")
     parser.add_argument("--cikti", type=Path, required=True, help="konu.md, baslik.txt ve varsa istek/ buraya yazilir")
-    parser.add_argument("--repo", default="numancirpan/Chatbot")
     args = parser.parse_args(argv)
     now = datetime.now(ZoneInfo("Europe/Istanbul"))
     state = {"bildirilen": [], "mevzuat": {}}
@@ -157,14 +156,14 @@ def main(argv: List[str] | None = None) -> int:
     except (requests.RequestException, ValueError) as exc:
         print(f"::warning::Mevzuat sayfasi okunamadi, sonraki taramada denenir: {type(exc).__name__}: {str(exc)[:200]}")
 
-    write(args.cikti, programs, legislation, now.date(), args.repo)
+    write(args.cikti, programs, legislation, now.date())
     state["bildirilen"] = sorted(told | {change.key for change in programs})
     args.durum.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"Program: {len(programs)} yeni degisiklik")
     return 0
 
 
-def write(folder: Path, programs: List[Change], legislation: List[Tuple[str, str, str]], today: date, repo: str) -> None:
+def write(folder: Path, programs: List[Change], legislation: List[Tuple[str, str, str]], today: date) -> None:
     """Sorulacak bir sey varsa konu metnini, gerekiyorsa bilgisayara birakilacak istegi yazar."""
     count = len(programs) + len(legislation)
     if not count:
@@ -179,7 +178,7 @@ def write(folder: Path, programs: List[Change], legislation: List[Tuple[str, str
         (request / SOURCES_FILE.name).write_text(listing, encoding="utf-8", newline="\n")
         (folder / "dal.txt").write_text(branch, encoding="utf-8")
     (folder / "baslik.txt").write_text(f"{count} değişiklik onayını bekliyor ({today:%d.%m.%Y})", encoding="utf-8")
-    (folder / "konu.md").write_text(issue_body(programs, requested, legislation, branch, repo), encoding="utf-8")
+    (folder / "konu.md").write_text(issue_body(programs, requested, legislation, branch), encoding="utf-8")
 
 
 if __name__ == "__main__":

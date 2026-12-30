@@ -133,7 +133,10 @@ def run(tmp_path, monkeypatch):
 def test_degisiklik_sorulur_istek_birakilir_ve_ikinci_kez_sorulmaz(run):
     folder, state = run("ilk", data(item()))
     body = (folder / "konu.md").read_text(encoding="utf-8")
-    assert "Makine Mühendisliği, final programı" in body and "28.12.2026" in body and "compare/main...veri/duyuru-" in body
+    assert "Makine Mühendisliği, final programı" in body and "28.12.2026" in body
+    # Is akisi konuyu dalin adindan bulur; PR baglantisi ancak gelen dal denetlenince verilir.
+    branch = (folder / "dal.txt").read_text(encoding="utf-8").replace("veri-istek/", "veri/")
+    assert f"`{branch}`" in body and "compare/" not in body
     assert (folder / "baslik.txt").read_text(encoding="utf-8").startswith("1 değişiklik")
     request, listing = (json.loads((folder / "istek/data" / n).read_text(encoding="utf-8")) for n in ("veri_istegi.json", "bolum_kaynaklari.json"))
     assert read_request(request, listing) == [MM]  # bekcinin kendi denetiminden gecer
