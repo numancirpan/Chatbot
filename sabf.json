@@ -1,0 +1,1733 @@
+{
+ "fakulte": "sabf.duzce.edu.tr",
+ "siteler": [
+  {
+   "site": "sabf.duzce.edu.tr",
+   "baslik": "Sağlık Bilimleri Fakültesi — Düzce Üniversitesi",
+   "menu": [
+    [
+     "Ana içeriğe geç",
+     "https://sabf.duzce.edu.tr/"
+    ],
+    [
+     "TR — Türkçe",
+     "https://sabf.duzce.edu.tr/dil-degis/tr"
+    ],
+    [
+     "ENG — English",
+     "https://sabf.duzce.edu.tr/dil-degis/en"
+    ],
+    [
+     "Dekanlık",
+     "https://sabf.duzce.edu.tr/sayfa/923c/dekanlik"
+    ],
+    [
+     "Fakülte Yönetim Kurulu/Fakülte Kurulu",
+     "https://sabf.duzce.edu.tr/sayfa/5e6b/fakulte-yonetim-kurulufakulte-kurulu"
+    ],
+    [
+     "Bölüm Başkanları",
+     "https://sabf.duzce.edu.tr/sayfa/1474/bolum-baskanlari"
+    ],
+    [
+     "İletişim",
+     "https://sabf.duzce.edu.tr/sayfa/0d8b/letisim"
+    ],
+    [
+     "Akademik Personel",
+     "https://sabf.duzce.edu.tr/personel/akademik"
+    ],
+    [
+     "İdari Personel",
+     "https://sabf.duzce.edu.tr/personel/idari"
+    ],
+    [
+     "Hemşirelik Bölümü",
+     "https://sabf.duzce.edu.tr/sayfa/bee9/hemsirelik-bolumu"
+    ],
+    [
+     "Sosyal Hizmet Bölümü",
+     "https://sabf.duzce.edu.tr/sayfa/aa1a/sosyal-hizmet-bolumu"
+    ],
+    [
+     "Beslenme ve Diyetetik Bölümü",
+     "https://sabf.duzce.edu.tr/sayfa/9f11/beslenme-ve-diyetetik-bolumu"
+    ],
+    [
+     "Fizyoterapi ve Rehabilitasyon Bölümü",
+     "https://sabf.duzce.edu.tr/sayfa/ee96/fizyoterapi-ve-rehabilitasyon-bolumu"
+    ],
+    [
+     "D.Ü Simulasyon Laboratuvarı Tanıtım Videosu",
+     "https://sabf.duzce.edu.tr/sayfa/3b06/duzce-universitesi-simulasyon-laboratuvari-tanitim-videosu"
+    ],
+    [
+     "D.Ü Simulasyon Laboratuvarı Personelleri",
+     "https://sabf.duzce.edu.tr/sayfa/1443/du-simulasyon-laboratuvari-personelleri"
+    ],
+    [
+     "D.Ü Simulasyon Laboratuvarı 3DMedSim Kullanıcı Hesapları",
+     "https://frontend.duzce.local.3dmedsim.net/login"
+    ],
+    [
+     "Sınav Kuralları",
+     "https://sabf.duzce.edu.tr/sayfa/df61/sinav-kurallari"
+    ],
+    [
+     "Sosyal Transkript",
+     "https://sabf.duzce.edu.tr/sayfa/367e/sosyal-transkript"
+    ],
+    [
+     "Özel Gereksinimi Olan Öğrenci Danışmanlığı",
+     "https://sabf.duzce.edu.tr/sayfa/9241/ozel-gereksinimi-olan-ogrenci-danismanligi"
+    ],
+    [
+     "Öğrenci Değişim Programları",
+     "https://sabf.duzce.edu.tr/sayfa/e7c3/ogrenci-degisim-programlari"
+    ],
+    [
+     "Mezun Bilgi Sistemi",
+     "https://sabf.duzce.edu.tr/sayfa/b8dd/mezun-ogrenci"
+    ],
+    [
+     "Engelsiz Üniversite Koordinatörlüğü",
+     "https://sabf.duzce.edu.tr/sayfa/487b/engelsiz-ogrenci-basvuru-formlari"
+    ],
+    [
+     "Akademik Takvim",
+     "https://duzce.edu.tr/sayfa/2bd9/akademik-takvim"
+    ],
+    [
+     "Haftalık Ders Programı",
+     "https://sabf.duzce.edu.tr/sayfa/6313/haftalik-ders-programi"
+    ],
+    [
+     "Bologna Ders İçerikleri",
+     "https://sabf.duzce.edu.tr/sayfa/f096/bologna-ders-cerikleri"
+    ],
+    [
+     "Hemşirelik Bölümü-Yönerge",
+     "https://sabf.duzce.edu.tr/sayfa/d542/hemsirelik-bolumu-yonerge"
+    ],
+    [
+     "Sosyal Hizmet Bölümü - Yönergeler",
+     "https://sabf.duzce.edu.tr/sayfa/e94e/ogrenci"
+    ],
+    [
+     "YKS Sonuç Raporları",
+     "https://ogrenciisleri.duzce.edu.tr/sayfa/ebb8/yks-sonuc-raporlari"
+    ],
+    [
+     "ÖSYS Taban-Tavan Puanlar",
+     "https://ogrenciisleri.duzce.edu.tr/sayfa/6263/taban-tavan-puanlar"
+    ],
+    [
+     "Araştırma İzni",
+     "https://sabf.duzce.edu.tr/sayfa/8ec0/ogrenci"
+    ],
+    [
+     "Formlar-Öğrenci İşleri",
+     "https://ogrenciisleri.duzce.edu.tr/sayfa/f006/ogrenci-formlari"
+    ],
+    [
+     "Lisansüstü Programları",
+     "https://sabf.duzce.edu.tr/sayfa/5691/lisansustu-programlari"
+    ],
+    [
+     "Misyon / Vizyon / Temel Değerler",
+     "https://sabf.duzce.edu.tr/sayfa/1e83/misyon-vizyon-temel-degerler"
+    ],
+    [
+     "Organizasyon Şeması",
+     "https://sabf.duzce.edu.tr/sayfa/26f4/organizasyon-semasi"
+    ],
+    [
+     "Kurumsal Kimlik Kılavuzu ve Paketi",
+     "https://sabf.duzce.edu.tr/sayfa/083b/kurumsal-kimlik-kilavuzu-ve-paketi"
+    ],
+    [
+     "Dilek / İstek / Şikayet / Öneri Formu",
+     "https://sabf.duzce.edu.tr/sayfa/9561/dilek-stek-sikayet-oneri-formu"
+    ],
+    [
+     "Talep Formu",
+     "https://docs.google.com/forms/d/e/1FAIpQLSfKJ28VO0cy7Fm1XeOg0CJkTIFZF7BYEi-OtqZtqhrUniNLPQ/viewform"
+    ],
+    [
+     "Derslik Tablosu",
+     "https://sabf.duzce.edu.tr/sayfa/7cf7/derslik-tablosu"
+    ],
+    [
+     "Sağlık Bilimleri Fakültesi Konferans Salonu Takip Çizelgesi",
+     "https://sabf.duzce.edu.tr/sayfa/0c84/saglik-bilimleri-fakultesi-konferans-salonu-takip-cizelgesi"
+    ],
+    [
+     "Fakültemiz Öğretim Elemanlarının 2547 Sayılı kanunun 37'nci Maddesi Uyarınca Görevlendirilmeleri Hk.",
+     "https://sabf.duzce.edu.tr/sayfa/60dc/fakultemiz-ogretim-elemanlarinin-2547-sayili-kanunun-37nci-maddesi-uyarinca-gorevlendirilmeleri-hk"
+    ],
+    [
+     "Mevzuat",
+     "https://ogrenciisleri.duzce.edu.tr/sayfa/b149/mevzuat"
+    ],
+    [
+     "Komisyonlar",
+     "https://sabf.duzce.edu.tr/sayfa/8bd2/komisyonlar"
+    ],
+    [
+     "Şablon Yazılar Kılavuzu",
+     "https://sabf.duzce.edu.tr/sayfa/120e/sablon-yazilar-kilavuzu"
+    ],
+    [
+     "Hizmet Envanteri-Hizmet Standardı",
+     "https://sabf.duzce.edu.tr/sayfa/6b5a/hizmet-envanteri-hizmet-standardi"
+    ],
+    [
+     "Fakülte Risk Kontrol Eylem Planı",
+     "https://sabf.duzce.edu.tr/sayfa/5475/fakulte-risk-kontrol-eylem-plani"
+    ],
+    [
+     "Fakülte Risk Değerlendirme",
+     "https://sabf.duzce.edu.tr/sayfa/c2af/fakulte-risk-degerlendirme"
+    ],
+    [
+     "Hassas Görevler",
+     "https://sabf.duzce.edu.tr/sayfa/8198/c-kontrol"
+    ],
+    [
+     "Görev Tanımları",
+     "https://sabf.duzce.edu.tr/sayfa/5b07/gorev-tanimlari"
+    ],
+    [
+     "İş Akış Süreçleri",
+     "https://sabf.duzce.edu.tr/sayfa/7af4/s-akis-surecleri"
+    ],
+    [
+     "Çevre",
+     "https://sabf.duzce.edu.tr/sayfa/1f19/cevre"
+    ],
+    [
+     "Eğitim",
+     "https://sabf.duzce.edu.tr/sayfa/8dc7/egitim"
+    ],
+    [
+     "Kültür-Sanat-Spor",
+     "https://sabf.duzce.edu.tr/sayfa/236b/kultur-sanat-spor"
+    ],
+    [
+     "Sağlık",
+     "https://sabf.duzce.edu.tr/sayfa/3191/saglik"
+    ],
+    [
+     "Sosyal-Toplumsal Hizmetler",
+     "https://sabf.duzce.edu.tr/sayfa/c5d7/sosyal-toplumsal-hizmetler"
+    ],
+    [
+     "Tarih ve Kültürel Miras",
+     "https://sabf.duzce.edu.tr/sayfa/8542/tarih-ve-kulturel-miras"
+    ],
+    [
+     "\"Katkı\"m Var",
+     "https://dutok.duzce.edu.tr/sayfa/006b/katkim-var"
+    ],
+    [
+     "2025-2026 Öğretim Yılı Komisyon Raporları",
+     "https://sabf.duzce.edu.tr/sayfa/9e1c/2025-2026-ogretim-yili-komisyon-raporlari"
+    ],
+    [
+     "Komisyon Faaliyetleri",
+     "https://sabf.duzce.edu.tr/sayfa/702d/komisyon-faaliyetleri"
+    ],
+    [
+     "Son 3 Yılın Yayın ve Proje Sayıları",
+     "https://sabf.duzce.edu.tr/sayfa/3010/son-3-yilin-yayin-ve-proje-sayilari"
+    ],
+    [
+     "Projeler",
+     "https://sabf.duzce.edu.tr/sayfa/8631/projeler"
+    ],
+    [
+     "Kitaplar",
+     "https://sabf.duzce.edu.tr/sayfa/edde/kitaplar"
+    ],
+    [
+     "Tezler",
+     "https://sabf.duzce.edu.tr/sayfa/7b13/tezler"
+    ],
+    [
+     "Öğrenci İstatistkileri",
+     "https://sabf.duzce.edu.tr/sayfa/6896/ogrenci-statistkileri"
+    ],
+    [
+     "Danışmanlık Öğrenci İzlem Formları",
+     "https://sabf.duzce.edu.tr/sayfa/fce6/danismanlik-ogrenci-zlem-formlari"
+    ],
+    [
+     "2026 yılı Performans Gösterge ve Hedefleri",
+     "https://sabf.duzce.edu.tr/sayfa/d96e/2026-yili-performans-gosterge-ve-hedefleri"
+    ],
+    [
+     "Uzmanlık Alan Bilgi Bankası",
+     "https://sabf.duzce.edu.tr/sayfa/3f82/uzmanlik-alan-bilgi-bankasi"
+    ],
+    [
+     "UABB Veri Arama Modülü",
+     "https://uabs.duzce.edu.tr"
+    ],
+    [
+     "UABB Veri Giriş Modülü",
+     "https://uabs.duzce.edu.tr/Giris/GirisYap"
+    ],
+    [
+     "Hemşirelik-Uygulamalı Meslek Dersleri Uygulama Süreci-Formları",
+     "https://sabf.duzce.edu.tr/sayfa/e1ab/uygulamali-meslek-dersleri-uygulama-sureci-formlari"
+    ],
+    [
+     "Birim İç Değerlendirme Raporu",
+     "https://sabf.duzce.edu.tr/sayfa/92b3/birim-c-degerlendirme-raporu"
+    ],
+    [
+     "Dış Paydaş Komisyonu",
+     "https://sabf.duzce.edu.tr/sayfa/f595/dis-paydas-komisyonu"
+    ],
+    [
+     "Faaliyet Raporu",
+     "https://sabf.duzce.edu.tr/sayfa/b340/faaliyet-raporu"
+    ],
+    [
+     "İklim Değişikliği ve Eylem Planı",
+     "https://sabf.duzce.edu.tr/sayfa/788c/klim-degisikligi-ve-eylem-plani"
+    ],
+    [
+     "2025-2029 Stratejik Plan Amaç ve Hedefleri",
+     "https://sabf.duzce.edu.tr/sayfa/7770/2025-2029-stratejik-plan-amac-ve-hedefleri"
+    ],
+    [
+     "Duyurular",
+     "https://sabf.duzce.edu.tr/duyurular"
+    ],
+    [
+     "",
+     "https://sabf.duzce.edu.tr/1"
+    ],
+    [
+     "2026-2027 Güz Final Sınav Takvimleri",
+     "https://sabf.duzce.edu.tr/duyuru/88e3/2026-2027-guz-final-sinav-takvimleri"
+    ],
+    [
+     "592 Sayılı Af Kanunu Başvuruları Hakkında...",
+     "https://sabf.duzce.edu.tr/duyuru/b892/592-sayili-af-kanunu-basvurulari-hakkinda"
+    ],
+    [
+     "2026-2027 Güz Vize Mazeret Sınav Takvimi",
+     "https://sabf.duzce.edu.tr/duyuru/1ee6/2026-2027-guz-vize-mazeret-sinav-takvimi"
+    ],
+    [
+     "2026-2027 HMF 205 Kodlu Sağlık Eğitim I dersi sunum planı",
+     "https://sabf.duzce.edu.tr/duyuru/9dc5/2026-2027-hmf-205-kodlu-saglik-egitim-dersi-sunum-plani"
+    ],
+    [
+     "2026-2027 Güz Sınav Takvimleri",
+     "https://sabf.duzce.edu.tr/duyuru/9000/2026-2027-guz-sinav-takvimleri"
+    ],
+    [
+     "YABANCI DİL MUAFİYET SINAV TAKVİMİ",
+     "https://sabf.duzce.edu.tr/duyuru/37c1/yabanc-dl-muafyet-snav-takvm"
+    ],
+    [
+     "OBS",
+     "https://obs.duzce.edu.tr/"
+    ],
+    [
+     "E-POSTA",
+     "https://duzce.edu.tr/eposta"
+    ],
+    [
+     "EBYS",
+     "https://ebys.duzce.edu.tr/"
+    ],
+    [
+     "UZEM",
+     "https://uzem.duzce.edu.tr/"
+    ],
+    [
+     "DERS PROGRAMI",
+     "https://content.duzce.edu.tr/file/7f8248da-91dc-4ffc-a570-c110fb8ebf72"
+    ],
+    [
+     "EĞİTİM BİLGİ SİSTEMİ",
+     "https://ebs.duzce.edu.tr/"
+    ],
+    [
+     "AKADEMİK BİLGİ BANK.",
+     "https://akademik.duzce.edu.tr/"
+    ],
+    [
+     "ULUSLARARASI OFİS",
+     "https://uluslararasiofis.duzce.edu.tr/"
+    ],
+    [
+     "KÜTÜPHANE",
+     "https://kutuphane.duzce.edu.tr/"
+    ],
+    [
+     "MEZUN BİLGİ SİSTEMİ",
+     "https://mbs.duzce.edu.tr/Account/Login"
+    ],
+    [
+     "ÖĞRENCİ TOPLULUKLARI",
+     "https://sks.duzce.edu.tr/sayfa/349d/ogrenci-topluluklari-listesi"
+    ],
+    [
+     "HABER PORTALI",
+     "https://haber.duzce.edu.tr/"
+    ],
+    [
+     "REHBER",
+     "https://rehber.duzce.edu.tr/"
+    ],
+    [
+     "HAKEMLİ DERGİLERİMİZ",
+     "https://bidek.duzce.edu.tr/sayfa/6b39/dergiler"
+    ],
+    [
+     "KURUMSAL KİMLİK DOSYASI",
+     "https://duzce.edu.tr/sayfa/84cf/kurumsal-kimlik-kilavuzu"
+    ],
+    [
+     "ÖNERİ-İSTEK ŞİKAYET",
+     "https://rimer.duzce.edu.tr/auth"
+    ],
+    [
+     "",
+     "https://sabf.duzce.edu.tr/duyuru/7bc8/tebrik-duyurusu"
+    ],
+    [
+     "",
+     "https://sabf.duzce.edu.tr/duyuru/566b/simulasyon-laboratuvarinda-klinik-beceri-uygulamalari"
+    ],
+    [
+     "",
+     "https://sabf.duzce.edu.tr/duyuru/d9b0/smulasyon-laboratuvarmz-kocael-saglk-ve-teknoloj-unverstes-tarafndan-zyaret-edld"
+    ],
+    [
+     "",
+     "https://www.instagram.com/duzcesaglikbilimlerifakultesi/"
+    ],
+    [
+     "",
+     "https://twitter.com/DuzceSagl"
+    ]
+   ],
+   "sayfalar": [
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/0d8b/letisim",
+     "baslik": "İletişim",
+     "guncelleme": "2024-11-11",
+     "metin": "Sağlık Bilimleri Fakültesi\n\nYeni Sağlık Bilimleri Fakültesi Hizmet Binası 5.Kat DÜZCE\n\nFaks: 0380 542 11 40\n\nE-posta: sabf@duzce.edu.tr\n\nTELEFON REHBERİ için tıklayınız.\n\nSon güncelleme: 11 Kasım 2024",
+     "ekler": [
+      [
+       "TELEFON REHBERİ için tıklayınız.",
+       "https://rehber.duzce.edu.tr"
+      ]
+     ],
+     "menu_adi": "İletişim"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/bee9/hemsirelik-bolumu",
+     "baslik": "Hemşirelik Bölümü",
+     "guncelleme": "2026-12-23",
+     "metin": "Hemşirelik, birey, aile ve toplumun sağlığını koruma, geliştirme, bozulan sağlığı yeniden kazanma ve rehabilitasyonunu sağlama amacıyla hizmet veren bir meslektir. Hemşireler bu hizmeti bakım verme, yönetim, eğitim, araştırma ve danışmanlık gibi rolleri ile gerçekleştirmektedirler. Bu nedenle hemşirelik eğitiminde öğrencinin temel bilimler ve hemşirelik bilimlerinden oluşan teorik bilgiyi uygulama ile birleştirmesi sağlanmakta, böylece mezun öğrenci çalışma hayatına etkili bir biçimde ve hemen başlayabilmektedir.\n\nHemşirelikte Lisans programının amacı, insanın değer ve davranışlarını anlayan, sağlıklı ya da hasta bireylerin gereksinimlerini saptayabilen ve bu gereksinimler doğrultusunda sağlık bakım hizmeti verebilen bireyler yetiştirmektir. Bu amaçla verilen hemşirelik eğitimi, uluslararası standartlara, ulusal yasa, yönetmelik ve gereksinimlere yönelik olarak, bilimsel problem çözme, sürekli araştırma ve öğrenme temelinde yürütülmektedir. Bu bağlamda hemşire, hem var olan hem de olası sağlık sorunlarının çözümünde bireyi bio-psiko-sosyal-manevi boyutuyla bir bütün olarak gören ve bilimsel problem çözme sistemi olan hemşirelik sürecini kullanan kişidir.\n\nHemşirelik, Dünyada ve Türkiye’de, toplumun çok gereksinim duyduğu, sayısal olarak eksikliği yaşanan ve çok çeşitli alanlarda istihdam edilme olanaklarına sahip bir meslektir. Lisans eğitim programını başarıyla tamamlayanlar; koruyucu, tedavi edici ve rehabilite edici hizmetlerde, özel ve resmi sağlık kuruluşlarında, üniversite, devlet hastanesi, okul ve fabrika gibi kurumlarda, aile sağlığı merkezlerinde, çalışabilmektedirler. Yüksek lisans eğitimini tamamlamış hemşireler alanda çalışmak istediklerinde ‘ uzman hemşire’ statüsünde, hemşirelik eğitimi ve araştırma alanında çalışmak istediklerinde ise, öğretim görevli statüsünde ya da akademik çalışmalar yapmak suretiyle araştırma görevlisi, öğretim üyesi gibi statülerde üniversitelerde çalışabilmektedirler. Hemşirelikte lisans eğitimi sonrası mezunlarımız diplomalarının denkliği nedeni ile dünyanın birçok ülkesinde çalışabilme olanaklarına sahiptirler.\n\nSon güncelleme: 23 Aralık 2026",
+     "ekler": [],
+     "menu_adi": "Hemşirelik Bölümü"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/aa1a/sosyal-hizmet-bolumu",
+     "baslik": "Sosyal Hizmet Bölümü",
+     "guncelleme": "2026-10-09",
+     "metin": "Bir disiplin ve meslek olan sosyal hizmet, insanlar ve çevreleri arasındaki birçok karmaşık hareketliliği inceler. Sosyal hizmetin amacı, her insanın potansiyelini tam olarak geliştirmesini, yaşamını zenginleştirmesini sağlamak ve işlev bozukluğunu önlemektir. Sosyal hizmet mesleği, sorun çözmeye ve değişime odaklanmıştır. Buna bağlı olarak sosyal hizmet uzmanları toplumdaki ve hizmet verdikleri bireylerin, ailelerin ve toplulukların yaşamlarındaki değişim temsilcileridir. Sosyal hizmet birbiriyle ilişkili bir değerler, kuram ve uygulama sistemidir. Sosyal hizmetin değerleri, mesleğin ulusal ve uluslararası ahlak kurallarını temsil etmektedir.\n\nSosyal hizmet toplumda var olan engelleri, eşitsizlikleri ve adaletsizlikleri ele alır. Krizlere ve acil durumlara olduğu kadar, günlük kişisel ya da sosyal sorunlara da yanıt verir. Sosyal hizmet, insanlara ve çevrelerine yönelik bütüncül odağıyla tutarlı olarak pek çok vasıf, teknik ve etkinlik kullanır. Sosyal hizmet müdahaleleri öncelikle insan odaklı psikososyal süreçlerden, sosyal politika, planlama ve kalkınmaya dâhil olmaya kadar değişiklik gösterir. Bunlar hem danışmanlığı, klinik sosyal hizmeti, grup çalışmasını, sosyal pedagojik çalışmayı ve aile tedavisi ile terapisini hem de toplumda insanların hizmet ve kaynak edinmesine yardıma yönelik çabaları içerir. Müdahaleler ayrıca kurum iradesini, toplum örgütlenmesini, sosyal politikayı ve ekonomik gelişmeyi etkilemek amacıyla sosyal ve politik faaliyetlerde bulunmayı da içerir. Sosyal hizmetin bütüncül odağı evrenseldir; ancak sosyal hizmet uygulamasının öncelikleri kültürel, tarihsel ve sosyo-ekonomik koşullara bağlı olarak ülkeden ülkeye, zamandan zamana çeşitlilik gösterebilir.Sosyal hizmet bölümünden mezun olanlar “sosyal çalışmacı” ünvanıyla başta Aile ve Sosyal Politikalar Bakanlığı merkez ve taşra teşkilatı olmak üzere sağlık, özel eğitim, gençlik, sosyal güvenlik, sosyal yardım, çalışma, yükseköğretim vb. alanlarda görev yapmaktadırlar.\n\nSon güncelleme: 09 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Sosyal Hizmet Bölümü"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/9f11/beslenme-ve-diyetetik-bolumu",
+     "baslik": "Beslenme ve Diyetetik Bölümü",
+     "guncelleme": "2026-10-09",
+     "metin": "- Henüz Öğrenci Alımı Yapılmamaktadır.\n\nBeslenme ve Diyetetik Bölümü, toplumun beslenme durumunun saptanması, beslenme düzeyinin geliştirilmesi için çözüm yollarının araştırılması, önerilmesi ve uygulanması, ülkenin besin, beslenme plan ve politikalarının saptanması ve yönlendirilmesi, değişik yaş gruplarının besin gereksinimlerinin belirlenmesi, hastalıklara özgü diyetlerin düzenlenmesi ve uygulanması, toplu beslenme hizmeti veren kuruluşlarda yemek servisinin yönetimi ve organizasyonu gibi çeşitli alanlarda bilimsel çalışmaları yürütecek, sağlığın korunması ve geliştirilmesi ile hastalıkların tedavisi açısından toplumda yeterli ve dengeli beslenme bilincinin yerleşmesini sağlayacak insan gücünü yetiştirmeyi amaçlar.\n\nBeslenme ve Diyetetik Bilim Dalı çok sayıda disiplinin işbirliği ile sistemli, ekip çalışmasına dayalı bir programdır. Bu bilim dalının tek ve yetkili temsilcileri ise diyetisyenlerdir. Diyetisyen, sağlıkla ilgili herhangi bir yüksek öğretim kurumunun en az 4 yıllık (bir yıl hazırlık ile 5 yıl) Beslenme ve Diyetetik eğitim-öğretim programını tamamlayarak “Beslenme ve Diyetetik Lisans Diploması” ile “Diyetisyen” unvanı alarak diyetisyenlik mesleğini yapmaya ve uygulamaya hak kazanan kişidir.\n\nDiyetisyenler koruyucu, tedavi ve rehabilite edici sağlık hizmetlerinin her basamağında görev alabilirler. Diyetisyenler, akademisyenliğin yanı sıra, yataklı tedavi kurumlarında, çocuk ve yaşlı bakımevlerinde, yemek fabrikalarında, toplu beslenme yapılan yerlerde, sporcu sağlığı merkezlerinde, özel beslenme-diyet merkezlerinde, gıda-ilaç sanayinde, görsel-yazılı basında beslenme programlarının hazırlanmasında ve yürütülmesinde görev alırlar.\n\nSon güncelleme: 09 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Beslenme ve Diyetetik Bölümü"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/ee96/fizyoterapi-ve-rehabilitasyon-bolumu",
+     "baslik": "Fizyoterapi ve Rehabilitasyon Bölümü",
+     "guncelleme": "2026-10-09",
+     "metin": "- Henüz Öğrenci Alımı Yapılmamaktadır.\n\nFizyoterapi ve Rehabilitasyon Bölümü ülkemizde sağlık sektöründe nitelikli fizyoterapistler yetiştiren, sağlık alanında kanıta dayalı eğitim ve araştırma olanakları sağlamayı amaçlayan bir bölümdür. Bölümün güncel bilimsel gelişmeler örnek alınarak çağdaş bir anlayışla hazırlanan eğitim programı dört yıldır. Eğitim programı hareket sistemi problemlerinde, tedavi programını planlama ve uygulamaya yönelik, temel bilimler, klinik bilimler, mesleki dersler, araştırma metodolojisi, seminerler ve klinik çalışmayı kapsamaktadır.\n\nSon güncelleme: 09 Ekim 2026",
+     "ekler": [],
+     "menu_adi": "Fizyoterapi ve Rehabilitasyon Bölümü"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/df61/sinav-kurallari",
+     "baslik": "Sınav Kuralları",
+     "guncelleme": "2025-07-30",
+     "metin": "1. Öğrenci Kimlik Kartı veya öğrenci belgesi yanında olmayanlar sınava alınmayacaktır.\n\n2. Sınavlarda öğrenci kimlik kartları, sınav süresince masanın üzerine olmalıdır.\n\n3. Sınava cep telefonu/akıllı saat/çağrı cihazı vb. veri aktarabilen/alabilen/depolayabilen vb. cihazlar gözetmen ve öğretim elemanının belirttiği yerlerde kapalı olarak tutulur.\n\n4. Sınav evraklarının öğrencilere dağıtılmaya başlandığı andan itibaren, sınav süresince öğrencilerin kendi aralarında konuşmaları yasaktır.\n\n5. Sınav başlangıcından itibaren en az 20 (yirmi) dakika dolmadan öğrencilerin sınav salonunu terk etmesi yasaktır.\n\n6. Sınav başladıktan 15 (on beş) dakika sonra gelen öğrenciler sınava kesinlikle alınmayacaktır.\n\n7. Öğrenciler gözetmen öğretim elemanlarının her türlü uyarılarına uymak zorundadırlar.\n\n8. Sınavda öğrencilerin oturdukları yerde/ulaşabilecekleri yerdeki çanta/cüzdan vb. ders ile ilgili/ilgisiz herhangi bir ders notu, kitap vb. materyal bulundurmaları yasaktır.\n\n9. “Sınavlarda kopya çekmek veya çektirmek veya bunlara teşebbüs etmek” Yükseköğretim Kurumları Öğrenci Disiplin Yönetmeliği’nin ilgili maddeleri kapsamındaki cezalar uygulanır.\n\nSon güncelleme: 30 Temmuz 2025",
+     "ekler": [],
+     "menu_adi": "Sınav Kuralları"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/367e/sosyal-transkript",
+     "baslik": "Sosyal Transkript",
+     "guncelleme": "2025-09-17",
+     "metin": "Sosyal Transkript hakkında bilgi için tıklayınız.\n\nSon güncelleme: 17 Eylül 2025",
+     "ekler": [
+      [
+       "Sosyal Transkript hakkında bilgi için tıklayınız.",
+       "https://content.duzce.edu.tr/file/d9418036-89f3-4c4b-aee3-98bc38a55393"
+      ]
+     ],
+     "menu_adi": "Sosyal Transkript"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/9241/ozel-gereksinimi-olan-ogrenci-danismanligi",
+     "baslik": "Özel Gereksinimi Olan Öğrenci Danışmanlığı",
+     "guncelleme": "2026-10-27",
+     "metin": "Gerekli bilgiler için tıklayınız.\n\nSon güncelleme: 27 Ekim 2026",
+     "ekler": [
+      [
+       "Gerekli bilgiler için tıklayınız.",
+       "https://ef.duzce.edu.tr/sayfa/f54f/ozel-gereksinimi-olan-ogrenci-danismanligi"
+      ]
+     ],
+     "menu_adi": "Özel Gereksinimi Olan Öğrenci Danışmanlığı"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/e7c3/ogrenci-degisim-programlari",
+     "baslik": "Öğrenci Değişim Programları",
+     "guncelleme": "2026-10-27",
+     "metin": "Gerekli bilgi için tıklayınız.\n\nSon güncelleme: 27 Ekim 2026",
+     "ekler": [
+      [
+       "Gerekli bilgi için tıklayınız.",
+       "https://ogrenciisleri.duzce.edu.tr/sayfa/ab5d/ogrenci-degisim-programlari"
+      ]
+     ],
+     "menu_adi": "Öğrenci Değişim Programları"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/b8dd/mezun-ogrenci",
+     "baslik": "Mezun Bilgi Sistemi",
+     "guncelleme": "2024-02-16",
+     "metin": "Mezun Bilgi Sistemi için tıklayınız.\n\nMezun Hemşirelik Bölümü Öğrencileri İçin \"Hemşirelik Lisans Eğitim Programı Değerlendirme Formu\" için tıklayınız. (Ölçeğin kullanım izni sorumlu yazarlardan alınmıştır.)\n\nSon güncelleme: 16 Şubat 2024",
+     "ekler": [
+      [
+       "Mezun Bilgi Sistemi için tıklayınız.",
+       "https://mbs.duzce.edu.tr/"
+      ],
+      [
+       "Mezun Hemşirelik Bölümü Öğrencileri İçin \"Hemşirelik Lisans Eğitim Programı Değerlendirme Formu\" için tıklayınız.",
+       "https://docs.google.com/forms/d/1OWJiKL5EMiU2xSn9sHmzIH2871IeaQKjBZWZlE_Zgns/edit"
+      ]
+     ],
+     "menu_adi": "Mezun Bilgi Sistemi"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/487b/engelsiz-ogrenci-basvuru-formlari",
+     "baslik": "Engelsiz Üniversite Koordinatörlüğü",
+     "guncelleme": "2025-05-21",
+     "metin": "Engelsiz Üniversite Koordinatörlüğü Başvuru Süreci\n\nEngelsiz Üniversite Koordinatörlüğü Başvuru Formları\n\nFakültemiz Engelsiz Öğrenci Komisyon Biligleri\n\nHemşirelik Dr.Öğr.Üyesi Merve ÇAKAR\n\nSosyal Hizmet Dr.Öğr.Üyesi Ülkü AKÇA ÜŞENTİ\n\nSon güncelleme: 21 Mayıs 2025",
+     "ekler": [
+      [
+       "Engelsiz Üniversite Koordinatörlüğü Başvuru",
+       "https://engelsiz.duzce.edu.tr/"
+      ],
+      [
+       "Süreci",
+       "https://content.duzce.edu.tr/file/3fbbd085-97c1-4da8-b84b-a2ec09d5bfc9"
+      ],
+      [
+       "Başvuru Formları",
+       "https://engelsiz.duzce.edu.tr/sayfa/8e34/formlar"
+      ]
+     ],
+     "menu_adi": "Engelsiz Üniversite Koordinatörlüğü"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/6313/haftalik-ders-programi",
+     "baslik": "Haftalık Ders Programı",
+     "guncelleme": "2026-02-04",
+     "metin": "Ders ve Derslik Programı için tıklayınız.\n\nSon güncelleme: 04 Şubat 2026",
+     "ekler": [
+      [
+       "Ders ve Derslik Programı için tıklayınız.",
+       "https://content.duzce.edu.tr/file/4fc0c6e9-43fe-43ab-9db6-73b4ec991882"
+      ]
+     ],
+     "menu_adi": "Haftalık Ders Programı"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/f096/bologna-ders-cerikleri",
+     "baslik": "Bologna Ders İçerikleri",
+     "guncelleme": "2023-03-02",
+     "metin": "HEMŞİRELİK BÖLÜMÜ BOLOGNA DERS İÇERİKLERİ\n\n(2017 Yılında kapatılan Sağlık Yüksekokulu Hemşirelik Bölümü Ders İçerikleri)\n\nSOSYAL HİZMET BÖLÜMÜ BOLOGNA DERS İÇERİKLERİ\n\n(2017 Yılında kapatılan Sağlık Yüksekokulu Sosyal Hizmet Bölümü Ders İçerikleri)\n\nSOSYAL HİZMET BÖLÜMÜ DERS PLANINDA ÖNKOŞULLU DERS LER VE DİKKAT EDİLECEK HUSUSULAR\n\n1) 1,2,3,4. yarıyıllarda, tüm dönemin seçmeli yükü yerine üniversite seçmeli ders seçilebilir.\n\n2) 5,6,7,8. yarıyıllarda ise üniversite seçmeli ders seçilemez.\n\n3) “Sosyal Hizmet Araştırması II\" dersinin önkoşulu “Sosyal Hizmet Araştırması I” dersini başarıyla geçmiş olmaktır.\n\n4) “Uygulamalı Araştırma I” dersinin önkoşulu “Sosyal Hizmet Araştırması I” ve “Sosyal Hizmet Araştırması II” derslerini başarıyla geçmiş olmaktır.\n\n5) “Uygulamalı Araştırma II” dersin önkoşulu “Sosyal Hizmet Araştırması I”, “Sosyal Hizmet Araştırması II” ve “Uygulamalı Araştırma I” derslerini başarıyla geçmiş olmaktır.\n\nSon güncelleme: 02 Mart 2023",
+     "ekler": [
+      [
+       "HEMŞİRELİK BÖLÜMÜ BOLOGNA DERS İÇERİKLERİ",
+       "https://ebs.duzce.edu.tr/tr-TR/Bolum/OgretimProgrami/280?bot=332"
+      ],
+      [
+       "(2017 Yılında kapatılan Sağlık Yüksekokulu Hemşirelik Bölümü Ders İçerikleri)",
+       "https://content.duzce.edu.tr/file/2f66e8cd-9a2f-4a78-9752-fe50c6fc0151"
+      ],
+      [
+       "SOSYAL HİZMET BÖLÜMÜ BOLOGNA DERS İÇERİKLERİ",
+       "https://ebs.duzce.edu.tr/tr-TR/Bolum/OgretimProgrami/283?bot=333"
+      ],
+      [
+       "(2017 Yılında kapatılan Sağlık Yüksekokulu Sosyal Hizmet Bölümü Ders İçerikleri)",
+       "https://content.duzce.edu.tr/file/da8abd8c-1b35-454d-85e1-d3adea406f48"
+      ]
+     ],
+     "menu_adi": "Bologna Ders İçerikleri"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/d542/hemsirelik-bolumu-yonerge",
+     "baslik": "Hemşirelik Bölümü-Yönerge",
+     "guncelleme": "2023-03-31",
+     "metin": "İşletmede Mesleki Eğitim Yönergesi için tıklayınız.\n\nÖğrenci Taahhütnamesi için tıklayınız.\n\nSon güncelleme: 31 Mart 2023",
+     "ekler": [
+      [
+       "İşletmede Mesleki Eğitim Yönergesi için tıklayınız.",
+       "https://content.duzce.edu.tr/file/278763c0-05c2-439b-a1ac-696e4bb28140"
+      ],
+      [
+       "Öğrenci Taahhütnamesi için tıklayınız.",
+       "https://content.duzce.edu.tr/file/a98e3c62-186d-4096-8c05-2f5c67b24ab0"
+      ]
+     ],
+     "menu_adi": "Hemşirelik Bölümü-Yönerge"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/e94e/ogrenci",
+     "baslik": "Sosyal Hizmet Bölümü - Yönergeler",
+     "guncelleme": "2021-10-14",
+     "metin": "Sosyal Hizmet Uygulamalar Yönergesi Sosyal Hizmet Uygulamalar Kılavuzu\n\nUygulamalı Araştırma Yönergesi Uygulamalı Araştırma Kılavuzu\n\nSon güncelleme: 14 Ekim 2021",
+     "ekler": [
+      [
+       "Sosyal Hizmet Uygulamalar Yönergesi",
+       "https://content.duzce.edu.tr/file/c87ec2d6-14b9-43ce-bc2e-e35d6034787a"
+      ],
+      [
+       "Sosyal Hizmet Uygulamalar Kılavuzu",
+       "https://content.duzce.edu.tr/file/0bc8f818-1e3d-4f7b-b6ad-9c20f86accae"
+      ],
+      [
+       "Uygulamalı Araştırma Yönergesi",
+       "https://content.duzce.edu.tr/file/a7b0ad8b-d1f7-4f4f-955c-9f7879514794"
+      ],
+      [
+       "Uygulamalı Araştırma Kılavuzu",
+       "https://content.duzce.edu.tr/file/97dbf5e1-a5fb-4b6d-9626-d64375557cb8"
+      ]
+     ],
+     "menu_adi": "Sosyal Hizmet Bölümü - Yönergeler"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/8ec0/ogrenci",
+     "baslik": "Araştırma İzni",
+     "kisi_listesi": true,
+     "menu_adi": "Araştırma İzni"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/9561/dilek-stek-sikayet-oneri-formu",
+     "baslik": "Dilek / İstek / Şikayet / Öneri Formu",
+     "guncelleme": "2024-01-16",
+     "metin": "Fakültemizle ilgili önerilerinizi, isteklerinizi veya şikayetlerinizi bu formu doldurup sabf@duzce.edu.tr adresine e-posta ile göndererek bildirebilirsiniz.\n\nSon güncelleme: 16 Ocak 2024",
+     "ekler": [
+      [
+       "bu formu",
+       "https://content.duzce.edu.tr/file/ec92cc6a-a9ad-46b0-89fe-018a2d2c3078"
+      ],
+      [
+       "sabf@duzce.edu.tr",
+       "https://fenedebiyat@duzce.edu.tr/"
+      ]
+     ],
+     "menu_adi": "Dilek / İstek / Şikayet / Öneri Formu"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/7cf7/derslik-tablosu",
+     "baslik": "Derslik Tablosu",
+     "guncelleme": "2025-12-12",
+     "metin": "Çizelge için tıklayınız.\n\nSon güncelleme: 12 Aralık 2025",
+     "ekler": [
+      [
+       "Çizelge için tıklayınız.",
+       "https://docs.google.com/spreadsheets/d/1S7S_qgJ2IDrgNArIsug_X09Umhql1c9Tfh5JWOe806c/edit?hl=tr&gid=0"
+      ]
+     ],
+     "menu_adi": "Derslik Tablosu"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/0c84/saglik-bilimleri-fakultesi-konferans-salonu-takip-cizelgesi",
+     "baslik": "Sağlık Bilimleri Fakültesi Konferans Salonu Takip Çizelgesi",
+     "guncelleme": "2025-03-13",
+     "metin": "Çizelge için tıklayınız.\n\nSon güncelleme: 13 Mart 2025",
+     "ekler": [
+      [
+       "Çizelge için tıklayınız.",
+       "https://docs.google.com/spreadsheets/d/1SLZen5roAm5ztbb49MPRGNg5T8v_f3b80ba87XI0b94/edit?usp=drive_link"
+      ]
+     ],
+     "menu_adi": "Sağlık Bilimleri Fakültesi Konferans Salonu Takip Çizelgesi"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/120e/sablon-yazilar-kilavuzu",
+     "baslik": "Şablon Yazılar Kılavuzu",
+     "guncelleme": "2026-12-29",
+     "metin": "Şablon Yazılar Kılavuzu için tıklayınız.\n\na .Ders Programı Şablonu\n\nb .Derslik Programı Şablonu\n\n1.3.Bölüm Kurulu/Program Kurulu Kararları\n\na .Bölüm/Program Kurulu Kararı Üst Yazısı\n\nb .Bölüm/Program Kurulu Kararı\n\n1.4.Görüş Tutanakları\n\nb .Görüş Tutanağı Üst Yazısı\n\n1.7.Harcama Yetkilisi Vekaleti\n\na .Harcama Yetkilisi Vekaletinin Personel Daire Başkanlığına Bildirilmes i\n\nb .Harcama Yetkilisi Vekaletinin Strateji Geliştirme Daire Başkanlığına Bildirilmesi\n\nc .Harcama-Yetkisi Devir Formu\n\n1.8.Gerçekleştirme Görevlisi Vekaleti\n\na .Gerçekleştirme Görevlisi Vekaletinin Strateji Geliştirme Başkanlığına Bildirilmesi\n\nb .Gerceklestirme Görevlisi Vekalet_İmza Sirküsü\n\n1.9.Süt İzni Kullanım Talebi\n\n1.10.Kayıtta Kullanılan Belgeler\n\nb .Sabıka Kaydı Beyanı\n\nc .Lise Diploması Eksik Evrak Dilekçesi\n\nd .Kayıt Yaptıran Öğrencilerin Listesi\n\ne .Öğrenci Belgesi (Kampus bilgi sisteminden verilir.)\n\n1.11.Yolluklu ve Yolluksuz Görevlendirmeler\n\na .Yolluklu Yolluksuz Görevlendirme Talep Yazısı\n\n1.12.Cüppe İade Tutanağı\n\na . Cüppe ve Kep İcmal Tablosu\n\n1.13.Doktor Öğretim Üyesi Kadrosuna Yeniden Atanma Aşamaları\n\nc .Düzce Üniversitesi Atama Kriterleri - ADAY ETKİNLİK-PUAN LİSTESİ\n\nd . Jüri Üyeliği Tebliğ Yazısı\n\ne . Juri Üyeliği Ücreti Talep Dilekçesi (Öğr.Üyesinin ilk atamasında ödenir, yeniden atmalarda ödenmez)\n\n1.14.Öğretim Görevlisi Kadrosuna Yeniden Atanma Aşamaları\n\n1.15.Burs Komisyon Tutanağı\n\n1.16.Düzeltici, Önleyici Faaliyet Formu (DÖF)- İstek ve Şikayetler İçin\n\n2.EĞİTİM-ÖĞRETİM İLE İLGİLİ İŞLER\n\n2.1.Öğretim Programı Değişikliği\n\na .Program Kurulu Kararı Üst Yazısı\n\nb .Program Kurulu Kararı\n\nc .Öğretim Programı Değişikliği İntibak Çizelgeleri\n\ne .Karşılaştırma Tablosu (Excel Formatlı)\n\n2.2.Derslerin Gruplara Ayrılma Gerekçeleri\n\na .Program Kurulu Kararı Üst Yazısı\n\nb .Program Kurulu Kararı\n\nc .Derslerin Gruplara Ayrılma Gerekçelerinin Çizelgesi - Tablo 1\n\nd .Birden Fazla Öğretim Elemanı Tarafından Verilen Derslerin Haftalara Göre Dağılımı-Tablo 2\n\n2.3.Sınav Tarihleri İlan Formu\n\n2.4.Mazeret Sınav Formu\n\na . Mazeret Dilekçesi Örneği\n\nb .Mazeret Sınav Bilgilerinin Dekanlığa İletilmesi\n\nc .Mazeret Sınav Bilgilerinin ÖİDB İletilmesi\n\n2.5.Not Düzeltme/Maddi Hata İşlemi\n\na .Maddi Hata Dilekçesi\n\nb .Not İşlemleri Formu\n\nb .Sınav Evrakı(Sınav evraklarının bulunduğu zarfın üstündeki etiket)\n\nc .Notbildirim formu - Sınav Sonuç Belgesi (Listeye OBS'den de ulaşılabilir)\n\nd .Sınav Kağıdı Teslim Tutanağı\n\n2.7.Ders Devam Muafiyet Tablosu\n\n2.8.Kurumlar Arası Yatay Geçiş (KAYG) - Not Ortalaması ve Merkezi Yerleştirme Puanına Göre\n\na .Not Ortamalasına Göre Yatay Geçiş Basvuru Dilekcesi\n\nb .Merkezi Yerleştirme Puanına Göre Yatay Geçiş Basvuru Dilekcesi\n\n3.ARAŞTIRMA FAALİYETLERİ İLE İLGİLİ İŞLER\n\n3.1.Araştırma Formu (Kurum dışı çalışmalar için) - Sağlık Bakanlığına Bağlı Birimlerde Yapılacak Çalışmalar İçin\n\n3.2.Bilimsel Çalışmalara Ait Tablolar\n\na .Bireysel Çalışma Raporu\n\n3.3.Kurum Dışı Paydaşlar ve Kurum Etkinlikleri Tablosu\n\na .Doğrudan Teminde Kullanılan Evraklar (Hazır Excel Tablosu)\n\nc .Ödeme Emri Belgesi\n\ne .Teslim Edilecek Evrakların Listesi ve Sırası\n\n4.2.Telefon Faturası\n\na. Ödeme Emri Belgesi\n\nc .Hakediş Belgesi Örneği\n\nd .Hizmet İşleri Kabul Teklif Belgesi Örneği\n\ne .Hizmet İşleri Kabul Tutanağı Örneği\n\nf .Muayene Kabul Komisyonu Listesi Örneği\n\ng .Resmi Özel Görüşme Listesi\n\nh .Teslim Edilecek Evrakların Listesi ve Sırası\n\n4.3.Bütçe Hazırlık Aşamaları\n\na .Tavan Aşan Bütçe Tablosu Formu\n\nc .Hizmet Gerekçesi ve Hedefleri (FORM-1)\n\nd .Form-27- Öğrenci Sayıları Bilgi Formu (FORM-27)\n\ne .Birimlerin Hizmet Maliyetinin Tespitine İlişkin Bilgi Formu (FORM-10)\n\nf .Bütçe-Fiziksel Değerler Bilgi Formu (FORM-11)\n\ng .Gider Bütçe Fişleri (FORM-13)\n\nh .Teslim Edilecek Evrakların Listesi ve Sırası\n\n5.1.Öğrenci Konsey Seçimleri (Seçimlere ait tutanaklar ve oy pusulaları)\n\nb .Bölüm_Program Temsilcileri Seçim Sonucu Tutanağı\n\nc .Fakülte Temsilciler Kurulu Seçim Sonuç Tutanağı\n\n5.2.Tebliğ-Tebellüğ Belgesi\n\nSon güncelleme: 29 Aralık 2026",
+     "ekler": [
+      [
+       "Şablon Yazılar Kılavuzu için tıklayınız.",
+       "https://content.duzce.edu.tr/file/fa773ce3-c54c-45d0-99d4-01964bd042f6"
+      ],
+      [
+       "a .Ders Programı Şablonu",
+       "https://content.duzce.edu.tr/file/e7c9e057-0ff4-4587-9d8b-c5323e6d46ab"
+      ],
+      [
+       "b .Derslik Programı Şablonu",
+       "https://content.duzce.edu.tr/file/de650cea-5c0f-4050-8cb6-2e2f3b3a56f2"
+      ],
+      [
+       "a .Bölüm/Program Kurulu Kararı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/ab484c37-73a1-4040-a50a-d5b2fa18639d"
+      ],
+      [
+       "b .Bölüm/Program Kurulu Kararı",
+       "https://content.duzce.edu.tr/file/5d74ac7c-02f2-4715-b051-64600da4b667"
+      ],
+      [
+       "a .Görüş Tutanağı",
+       "https://content.duzce.edu.tr/file/50a6cb63-7c6d-4382-9f8a-9aaeef26fa66"
+      ],
+      [
+       "b .Görüş Tutanağı Üst Yazısı",
+       "https://content.duzce.edu.tr/file/a7316f5b-020f-4753-9ee7-dc76f0473377"
+      ],
+      [
+       "a .Harcama Yetkilisi Vekaletinin Personel Daire Başkanlığına Bildirilmes",
+       "https://content.duzce.edu.tr/file/f88b161e-a01c-406f-b187-9797c6d8b542"
+      ],
+      [
+       "b .Harcama Yetkilisi Vekaletinin Strateji Geliştirme Daire Başkanlığına Bildirilmesi",
+       "https://content.duzce.edu.tr/file/c8d49c35-f0e0-4a10-9417-f25e459bf445"
+      ],
+      [
+       "c .Harcama-Yetkisi Devir Formu",
+       "https://content.duzce.edu.tr/file/27e58bf6-ebd4-4bb0-af10-49383106eeee"
+      ],
+      [
+       "a .Gerçekleştirme Görevlisi Vekaletinin Strateji Geliştirme Başkanlığına Bildirilmesi",
+       "https://content.duzce.edu.tr/file/d37c8ce3-04e9-4833-be01-fe4bae0dde57"
+      ],
+      [
+       "b .Gerceklestirme Görevlisi Vekalet_İmza Sirküsü",
+       "https://content.duzce.edu.tr/file/22e2f164-19a3-4475-9d17-1fb1d02a0755"
+      ],
+      [
+       "1.9.Süt İzni Kullanım Talebi",
+       "https://content.duzce.edu.tr/file/13e593ea-d790-4110-bd5b-a1b810f7ccc3"
+      ],
+      [
+       "a .Etik Sözleşmesi",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/56c5fac4-3349-41a8-9914-b7341e1aed45.pdf"
+      ],
+      [
+       "c .Lise Diploması Eksik Evrak Dilekçesi",
+       "https://content.duzce.edu.tr/file/27420177-a7da-4d47-a9db-3969f6b3a022"
+      ],
+      [
+       "d .Kayıt Yaptıran Öğrencilerin Listesi",
+       "https://content.duzce.edu.tr/file/c5134abe-873a-4700-87c3-9462a64c2eeb"
+      ],
+      [
+       "a .Yolluklu Yolluksuz Görevlendirme Talep Yazısı",
+       "https://content.duzce.edu.tr/file/4c496438-256b-495d-b32b-dce237d3baba"
+      ],
+      [
+       "a . Cüppe ve Kep İcmal Tablosu",
+       "https://content.duzce.edu.tr/file/5b87d7ee-c939-4498-a915-35347141b901"
+      ],
+      [
+       "a . Dilekçe",
+       "https://content.duzce.edu.tr/file/85c47ccc-3675-4f71-bf5b-2a68c7726253"
+      ],
+      [
+       "b .Özgecmis Örneği",
+       "https://content.duzce.edu.tr/file/350b8a6d-d97e-4b55-9141-e133866cd94f"
+      ],
+      [
+       "c",
+       "https://personel.duzce.edu.tr/Dokumanlar/personel/Dosyalar/13%20Haziran%204B/20180704%2027.06.2018%20tarihli%20senato%20karar%C4%B1%20ile%20beraber%20d%C3%BCzce%20%C3%BCni%20akademik%20ek%20ko%C5%9Fullar.pdf"
+      ],
+      [
+       "ADAY ETKİNLİK-PUAN LİSTESİ",
+       "https://content.duzce.edu.tr/file/afd85c2b-7cb1-47d2-b2ce-de36240d8e8c"
+      ],
+      [
+       "d .",
+       "https://content.duzce.edu.tr/file/171aaf4d-ba63-4550-b2cb-c8c4f5836748"
+      ],
+      [
+       "e .",
+       "https://content.duzce.edu.tr/file/4f6244b1-8283-4bd1-8e37-edd7f3907ed9"
+      ],
+      [
+       "a .Dilekçe",
+       "https://content.duzce.edu.tr/file/633c252c-f35c-447a-888e-7d9f52c7c000"
+      ],
+      [
+       "b .Faaliyet Raporu",
+       "https://content.duzce.edu.tr/file/0f547228-a393-499b-a109-db9fb6ad2794"
+      ],
+      [
+       "1.15.Burs Komisyon Tutanağı",
+       "https://content.duzce.edu.tr/file/455baa07-7831-4690-8ff8-357bd31406a5"
+      ],
+      [
+       "1.16.Düzeltici, Önleyici Faaliyet Formu (DÖF)- İstek ve Şikayetler İçin",
+       "https://content.duzce.edu.tr/file/adb29998-e776-4277-be1d-3303f742e67f"
+      ],
+      [
+       "a .Program Kurulu Kararı Üst Yazısı",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/61c48448-1669-47b0-a40e-d768ce5f3659.docx"
+      ],
+      [
+       "b .Program Kurulu Kararı",
+       "https://content.duzce.edu.tr/file/c64965fe-e5ad-4953-a4b1-17d73ecb7a57"
+      ],
+      [
+       "c .Öğretim Programı Değişikliği İntibak Çizelgeleri",
+       "https://content.duzce.edu.tr/file/1e3de5d0-7fdc-4722-aa54-2e082c75e025"
+      ],
+      [
+       "d .Ders Bilgi Formu",
+       "https://content.duzce.edu.tr/file/e391bbef-223f-4df1-94c5-48e66a9e88a4"
+      ],
+      [
+       "e .Karşılaştırma Tablosu (Excel Formatlı)",
+       "https://content.duzce.edu.tr/file/ce0f1c92-05f5-42fa-84d0-0475943d6bb0"
+      ],
+      [
+       "a .Program Kurulu Kararı Üst Yazısı",
+       "https://duzce.edu.tr/idari/egitimkoordinatorlugu/e31a/derslerin-guruplarasubelere-bolunmesi"
+      ],
+      [
+       "2.3.Sınav Tarihleri İlan Formu",
+       "https://content.duzce.edu.tr/file/3cf80ca3-a51d-4f43-8658-9cb9ebc5e9b9"
+      ],
+      [
+       "a . Mazeret Dilekçesi Örneği",
+       "https://content.duzce.edu.tr/file/76fbcf28-fc7b-45cf-9cf0-cb4f1c4a418f"
+      ],
+      [
+       "b .Mazeret Sınav Bilgilerinin Dekanlığa İletilmesi",
+       "https://content.duzce.edu.tr/file/2645c049-62b4-4d8d-9b51-963b426d5e9d"
+      ],
+      [
+       "a .Maddi Hata Dilekçesi",
+       "https://content.duzce.edu.tr/file/5d058e15-37dc-47f8-8bc8-0e4349283631"
+      ],
+      [
+       "b .Not İşlemleri Formu",
+       "https://content.duzce.edu.tr/file/a4d2b91b-2768-471d-ad7f-ebbc47b8446a"
+      ],
+      [
+       "a .Sınav Tutanağı",
+       "https://content.duzce.edu.tr/file/953ba8e8-4495-49ce-98dd-f2195315c170"
+      ],
+      [
+       "b .Sınav Evrakı(Sınav evraklarının bulunduğu zarfın üstündeki etiket)",
+       "https://content.duzce.edu.tr/file/110671fa-a247-48f3-b57f-2c37302ca4e2"
+      ],
+      [
+       "d .Sınav Kağıdı Teslim Tutanağı",
+       "https://content.duzce.edu.tr/file/fa181e09-41b3-43c6-a398-a7cb731e55d2"
+      ],
+      [
+       "2.7.Ders Devam Muafiyet Tablosu",
+       "https://content.duzce.edu.tr/file/74598c55-7921-46e3-8714-3ace9015c9ab"
+      ],
+      [
+       "a .Not Ortamalasına Göre",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/36cab1b2-cde0-4dce-8a7a-e8af86cf5bc1.docx"
+      ],
+      [
+       "Yatay Geçiş",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/c2c20500-0503-467f-bfa6-f9d211a26dae.docx"
+      ],
+      [
+       "3.1.Araştırma Formu (Kurum dışı çalışmalar için)",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/3a89dafe-7793-44d2-aefa-6901148a0ecf.doc"
+      ],
+      [
+       "a .Bireysel Çalışma Raporu",
+       "https://content.duzce.edu.tr/file/1f513f6d-cc69-4a81-90fc-29188463f8ed"
+      ],
+      [
+       "3.3.Kurum Dışı Paydaşlar ve Kurum Etkinlikleri Tablosu",
+       "https://sabf.duzce.edu.tr/Dokumanlar/syo/Dosyalar/kurumdışı paydaş.xlsx"
+      ],
+      [
+       "a",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/4.1.e.DT_Belge%20S%C4%B1ralamas%C4%B1.docx"
+      ],
+      [
+       "b. Tif Raporu",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/a93226ca-cb17-493f-9bb7-774c85863041.jpg"
+      ],
+      [
+       "c .Ödeme Emri Belgesi",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/1c3fdb96-7b5b-4c7b-b392-49879b244962.pdf"
+      ],
+      [
+       "d. Performans",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/19b1a647-2760-4749-9502-5893cbf651c2.jpg"
+      ],
+      [
+       "a.",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/83ed0914-caf0-4920-9e67-93438028eda6.jpg"
+      ],
+      [
+       "Ödeme Emri Belgesi",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/ae52026b-8606-4ac8-ab3a-d181cf752f84.jpg"
+      ],
+      [
+       "b.",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/26970453-8cc5-4dde-9f7e-bcf0f373764e.jpg"
+      ],
+      [
+       "c",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/dc40969b-158b-40c3-a17d-a5d68cfe01fd.xlsx"
+      ],
+      [
+       "d",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/4a710af0-72bf-4522-b4a1-57ce86fe898d.docx"
+      ],
+      [
+       "e",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/36db60ce-92bf-4f5a-ab98-23b15bfaa8d5.docx"
+      ],
+      [
+       "f",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/841c1855-d814-4dad-89c8-feb34c4817d8.docx"
+      ],
+      [
+       "g",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/a0fe747d-a997-4905-b2cc-ca57dd38c657.xlsx"
+      ],
+      [
+       "h .Teslim Edilecek Evrakların Listesi ve Sırası",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/6d3f56a4-3067-4f09-9aa8-efaf77dd0100.docx"
+      ],
+      [
+       "a .Tavan Aşan Bütçe Tablosu Formu",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/34175dd7-e00b-477e-aff1-22b5797e092d.xls"
+      ],
+      [
+       "b .İstenen Bilgiler",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/74fe68cd-f0c3-464a-ae49-c45bec1858c0.doc"
+      ],
+      [
+       "c .Hizmet Gerekçesi ve Hedefleri (FORM-1)",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/c01e9b70-04e3-4127-b662-f6b1e62aeefe.doc"
+      ],
+      [
+       "d .Form-27- Öğrenci Sayıları Bilgi Formu (FORM-27)",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/fc8ebc25-6faf-4de2-84c3-a968afc3d377.xls"
+      ],
+      [
+       "e .Birimlerin Hizmet Maliyetinin Tespitine İlişkin Bilgi Formu (FORM-10)",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/01b9b93f-2915-4dc2-a12c-1bd6cb99c89d.xls"
+      ],
+      [
+       "f .Bütçe-Fiziksel Değerler Bilgi Formu (FORM-11)",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/b20e9d59-74c4-4b97-964c-bd747fa3056f.xls"
+      ],
+      [
+       "g .Gider Bütçe Fişleri (FORM-13)",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/89ababfb-e062-4746-9b19-8081a2133072.zip"
+      ],
+      [
+       "h .Teslim Edilecek Evrakların Listesi ve Sırası",
+       "https://www.shmyo.duzce.edu.tr/Dokumanlar/shmyo/629617a4-53c7-4ece-8b10-67d3bcc2d532.docx"
+      ],
+      [
+       "a .Oy Pusulası",
+       "https://content.duzce.edu.tr/file/62d339a5-a5ab-4d2a-936b-dafed7d0835c"
+      ],
+      [
+       "b .Bölüm_Program Temsilcileri Seçim Sonucu Tutanağı",
+       "https://content.duzce.edu.tr/file/d85c23cb-7f60-429a-8877-d1e6559be9d6"
+      ],
+      [
+       "c .Fakülte Temsilciler Kurulu Seçim Sonuç Tutanağı",
+       "https://content.duzce.edu.tr/file/64b10eb0-8d71-40fc-845c-72f49dcefbc7"
+      ],
+      [
+       "5.2.Tebliğ-Tebellüğ Belgesi",
+       "https://content.duzce.edu.tr/file/55517da5-f42a-4843-99ad-cad521e450d7"
+      ]
+     ],
+     "menu_adi": "Şablon Yazılar Kılavuzu"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/7af4/s-akis-surecleri",
+     "baslik": "İş Akış Süreçleri",
+     "guncelleme": "2021-04-27",
+     "metin": "\"Aslı Gibidir\" onaylı belge hazırlanma süreci\n\nBurs başvuru işlemleri\n\nDers açma ve danışman atama işlemleri\n\nDers muafiyeti ve intibak işlemleri\n\nGeçici mezuniyet belgesi hazırlama işlemleri\n\nHatalı not düzeltme işlemleri\n\nİlişik kesme işlemleri\n\nKayıt dondurma işlemleri\n\nKısmi zamanlı öğrenci belirleme işlemleri\n\nMazeret sınavı işlemleri\n\nÖğrenci belgesi hazırlama işlemleri\n\nÖğrenci kimliği ve bandrol işlemleri\n\nÖğrenci temsilcisi seçimi işlemleri\n\nTek-çift ders sınav işlemleri\n\nYatay-dikey geçiş işlemleri\n\n39.madde görevlendirme\n\nAraştırma Görevlisi atama işlemleri\n\nÖğretim elemanı görev süresi uzatma işlemleri\n\nDers görevlendirme işlemleri\n\nDr.Öğr.Üyesi atama işlemleri\n\nDr.Öğr.Üyesi görevsüresi uzatma işlemleri\n\nGöreve başlama işlemleri\n\nGörevden ayrılma işlemleri\n\nEBYS üzerinden gelen evrak işlemleri\n\nGelen evrak kayıt işlemleri\n\nDemirbaş eşya düşme ve zimmet işlemleri\n\nDemirbaş eşya zimmetleme işlemleri\n\nDevir yoluyla taşınır giriş işlemleri\n\nGiyim yardımı işlemleri\n\nHurdaya ayırma yoluyla demirbaş çıkış işlemleri\n\nÖdenek talebi işlemleri\n\nSatın alma yoluyla taşınır giriş işlemleri\n\nDoğrudan temin yoluyla taşınır giriş işlemleri\n\nTaşınır Yönetim Hesabı işlemleri\n\nTelefon faturası ödeme işlemleri\n\nYersiz ve fazla ödeme işlemleri\n\nSon güncelleme: 27 Nisan 2021",
+     "ekler": [
+      [
+       "\"Aslı Gibidir\" onaylı belge hazırlanma süreci",
+       "https://content.duzce.edu.tr/file/74fd180d-58a8-4904-afef-6ccee762758e"
+      ],
+      [
+       "Burs başvuru işlemleri",
+       "https://content.duzce.edu.tr/file/aafd627c-d05a-45e1-9f32-2ef840381f33"
+      ],
+      [
+       "Ders açma ve danışman atama işlemleri",
+       "https://content.duzce.edu.tr/file/1f855ce4-795c-4c05-aa22-2d8b4b9eb180"
+      ],
+      [
+       "Ders muafiyeti ve intibak işlemleri",
+       "https://content.duzce.edu.tr/file/9f1d8f12-9a2e-4abe-9b97-0f04e851c318"
+      ],
+      [
+       "Disiplin işlemleri",
+       "https://content.duzce.edu.tr/file/15cfb1d1-75ee-40b1-89c7-fb080a501d1c"
+      ],
+      [
+       "Harç iade işlemleri",
+       "https://content.duzce.edu.tr/file/a6e0cf92-56da-4a3f-b903-5765545cffdc"
+      ],
+      [
+       "Hatalı not düzeltme işlemleri",
+       "https://content.duzce.edu.tr/file/4c910467-5523-4460-ab6d-d6e7a1325381"
+      ],
+      [
+       "İlişik kesme işlemleri",
+       "https://content.duzce.edu.tr/file/996bc496-ef3e-43f2-866a-dbc24c3f4b66"
+      ],
+      [
+       "Kayıt dondurma işlemleri",
+       "https://content.duzce.edu.tr/file/6264bd59-e83d-4a37-a53f-3353d6be7cf4"
+      ],
+      [
+       "Kayıt işlemleri",
+       "https://content.duzce.edu.tr/file/c1ce7e16-9db7-405b-9a45-6ba5712754af"
+      ],
+      [
+       "Kısmi zamanlı öğrenci belirleme işlemleri",
+       "https://content.duzce.edu.tr/file/e7ff3ff9-3834-4bda-b09d-5b9455dee027"
+      ],
+      [
+       "Mazeret sınavı işlemleri",
+       "https://content.duzce.edu.tr/file/24f09b30-84f5-4b8a-be0f-ee56e00aa7c8"
+      ],
+      [
+       "Mezuniyet işlemleri",
+       "https://content.duzce.edu.tr/file/bb46f60f-4343-4b72-8b6d-696914bb56a8"
+      ],
+      [
+       "Öğrenci belgesi hazırlama işlemleri",
+       "https://content.duzce.edu.tr/file/8b81596b-473e-4721-ab13-3d93bb5fb5f2"
+      ],
+      [
+       "Öğrenci kimliği ve bandrol işlemleri",
+       "https://content.duzce.edu.tr/file/2392cebb-8f6f-446c-afaa-75a0bc85ab15"
+      ],
+      [
+       "Öğrenci temsilcisi seçimi işlemleri",
+       "https://content.duzce.edu.tr/file/c172384e-5dba-4539-8ddf-ed5951619db0"
+      ],
+      [
+       "Tek-çift ders sınav işlemleri",
+       "https://content.duzce.edu.tr/file/5b61c100-6de9-4595-9c02-a6edcd48853e"
+      ],
+      [
+       "Yatay-dikey geçiş işlemleri",
+       "https://content.duzce.edu.tr/file/a326c71e-e912-43fa-85d5-5f83ab3d67fc"
+      ],
+      [
+       "Yaz okulu işlemleri",
+       "https://content.duzce.edu.tr/file/a081d583-13bc-440f-b047-f0ec0a4d31ad"
+      ],
+      [
+       "39.madde görevlendirme",
+       "https://content.duzce.edu.tr/file/f93b1673-d03b-44bd-82d9-5292a232810b"
+      ],
+      [
+       "Araştırma Görevlisi atama işlemleri",
+       "https://content.duzce.edu.tr/file/57d667de-bd43-4b68-ad6e-89eede063940"
+      ],
+      [
+       "Öğretim elemanı görev süresi uzatma işlemleri",
+       "https://content.duzce.edu.tr/file/a5395c4b-cb5d-4aaa-ba8e-24d11c249e41"
+      ],
+      [
+       "Ders görevlendirme işlemleri",
+       "https://content.duzce.edu.tr/file/2a8e66a3-047d-4c62-a9d8-b38f7c3e2d1e"
+      ],
+      [
+       "Dr.Öğr.Üyesi atama işlemleri",
+       "https://content.duzce.edu.tr/file/efaabe55-0494-4ccb-a244-46a1e9c9e0e2"
+      ],
+      [
+       "Dr.Öğr.Üyesi görevsüresi uzatma işlemleri",
+       "https://content.duzce.edu.tr/file/e4a0d4b9-da00-4b31-bf9a-c238fb031272"
+      ],
+      [
+       "Göreve başlama işlemleri",
+       "https://content.duzce.edu.tr/file/feb7cfdc-22ac-4e6a-9338-904dc7667a9d"
+      ],
+      [
+       "Görevden ayrılma işlemleri",
+       "https://content.duzce.edu.tr/file/eb1b31e4-a11b-4c0d-89bf-ce838c5b44f4"
+      ],
+      [
+       "İzin işlemleri",
+       "https://content.duzce.edu.tr/file/7478f2e9-f2d5-4ccc-9926-5a880376b029"
+      ],
+      [
+       "EBYS üzerinden gelen evrak işlemleri",
+       "https://content.duzce.edu.tr/file/8af66fb0-7678-4c84-9215-2dcc7dc08b20"
+      ],
+      [
+       "Gelen evrak kayıt işlemleri",
+       "https://content.duzce.edu.tr/file/b30f057f-bc7e-4669-88de-7a1b412e3a51"
+      ],
+      [
+       "Yazışmalar",
+       "https://content.duzce.edu.tr/file/34767353-515f-4a7d-959a-943662b89818"
+      ],
+      [
+       "Demirbaş eşya düşme ve zimmet işlemleri",
+       "https://content.duzce.edu.tr/file/f83663af-587c-4b94-aef2-ed1ae756f461"
+      ],
+      [
+       "Demirbaş eşya zimmetleme işlemleri",
+       "https://content.duzce.edu.tr/file/8b1d9aac-59aa-47e6-a1a0-38deef454cf2"
+      ],
+      [
+       "Devir yoluyla taşınır giriş işlemleri",
+       "https://content.duzce.edu.tr/file/5bb1640d-18dc-481e-b455-86584ce214ba"
+      ],
+      [
+       "Ekders işlemleri",
+       "https://content.duzce.edu.tr/file/6f034dcb-7730-48ad-9e2f-30800e00ab8c"
+      ],
+      [
+       "Giyim yardımı işlemleri",
+       "https://content.duzce.edu.tr/file/bc6e34d7-9c6a-40ee-bac2-94f5f9fe5b57"
+      ],
+      [
+       "Hurdaya ayırma yoluyla demirbaş çıkış işlemleri",
+       "https://content.duzce.edu.tr/file/0dacc6a9-8425-4173-98f6-0f6e2b3ab258"
+      ],
+      [
+       "Maaş işlemleri",
+       "https://content.duzce.edu.tr/file/b937a871-ea7e-4b56-9b94-fe38f2be947c"
+      ],
+      [
+       "Ödenek talebi işlemleri",
+       "https://content.duzce.edu.tr/file/ee05ccf3-c428-4c12-b359-19fbc2424547"
+      ],
+      [
+       "Satın alma yoluyla taşınır giriş işlemleri",
+       "https://content.duzce.edu.tr/file/bff6c1a8-a816-4d3b-aa3a-ad7e69122c35"
+      ],
+      [
+       "Doğrudan temin yoluyla taşınır giriş işlemleri",
+       "https://content.duzce.edu.tr/file/0e979e36-c545-4c30-b27d-23307d0946b7"
+      ],
+      [
+       "Taşınır Yönetim Hesabı işlemleri",
+       "https://content.duzce.edu.tr/file/a90114ef-d78f-4c44-9946-d6b696891644"
+      ],
+      [
+       "Telefon faturası ödeme işlemleri",
+       "https://content.duzce.edu.tr/file/cc3b8b95-1ad1-4201-babf-7dd0cbea19cb"
+      ],
+      [
+       "Yersiz ve fazla ödeme işlemleri",
+       "https://content.duzce.edu.tr/file/524c3158-b6b0-411c-9b62-ea62cc216d2d"
+      ],
+      [
+       "Yıl sonu işlemleri",
+       "https://content.duzce.edu.tr/file/30cf0573-9ddf-4ccd-9d61-173f1b40ada5"
+      ],
+      [
+       "Yolluk işlemleri",
+       "https://content.duzce.edu.tr/file/71bfd475-f674-4b61-9a0e-4e0beb2aa6cf"
+      ]
+     ],
+     "menu_adi": "İş Akış Süreçleri"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/3010/son-3-yilin-yayin-ve-proje-sayilari",
+     "baslik": "Son 3 Yılın Yayın ve Proje Sayıları",
+     "guncelleme": "2025-12-09",
+     "metin": "Son güncelleme: 09 Aralık 2025",
+     "ekler": [],
+     "menu_adi": "Son 3 Yılın Yayın ve Proje Sayıları"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/8631/projeler",
+     "baslik": "Projeler",
+     "guncelleme": "2025-09-11",
+     "metin": "Son güncelleme: 11 Eylül 2025",
+     "ekler": [],
+     "menu_adi": "Projeler"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/edde/kitaplar",
+     "baslik": "Kitaplar",
+     "guncelleme": "2025-09-10",
+     "metin": "Son güncelleme: 10 Eylül 2025",
+     "ekler": [],
+     "menu_adi": "Kitaplar"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/7b13/tezler",
+     "baslik": "Tezler",
+     "guncelleme": "2025-09-11",
+     "metin": "Son güncelleme: 11 Eylül 2025",
+     "ekler": [],
+     "menu_adi": "Tezler"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/6896/ogrenci-statistkileri",
+     "baslik": "Öğrenci İstatistkileri",
+     "guncelleme": "2026-11-18",
+     "metin": "Öğrenci İstatistkileri için tıklayınız.\n\nSon güncelleme: 18 Kasım 2026",
+     "ekler": [
+      [
+       "Öğrenci İstatistkileri için tıklayınız.",
+       "https://content.duzce.edu.tr/file/e57486f2-dede-4d46-ac76-eec367b29bfc"
+      ]
+     ],
+     "menu_adi": "Öğrenci İstatistkileri"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/fce6/danismanlik-ogrenci-zlem-formlari",
+     "baslik": "Danışmanlık Öğrenci İzlem Formları",
+     "guncelleme": "2025-02-10",
+     "metin": "Formlar için tıklayınız.\n\nSon güncelleme: 10 Şubat 2025",
+     "ekler": [
+      [
+       "Formlar için tıklayınız.",
+       "https://ogrenciisleri.duzce.edu.tr/sayfa/6abc/akademik-birim-formlari"
+      ]
+     ],
+     "menu_adi": "Danışmanlık Öğrenci İzlem Formları"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/d96e/2026-yili-performans-gosterge-ve-hedefleri",
+     "baslik": "2026 yılı Performans Gösterge ve Hedefleri",
+     "guncelleme": "2026-10-19",
+     "metin": "2026-27 Eğitim öğretim yılı Hemşirelik bölümü hedef ve performans göstergeleri\n\nSon güncelleme: 19 Ekim 2026",
+     "ekler": [
+      [
+       "2026-27 Eğitim öğretim yılı Hemşirelik bölümü hedef ve performans göstergeleri",
+       "https://content.duzce.edu.tr/file/845e0c18-f0bd-4dc2-a620-f5636b5b2439"
+      ]
+     ],
+     "menu_adi": "2026 yılı Performans Gösterge ve Hedefleri"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/3f82/uzmanlik-alan-bilgi-bankasi",
+     "baslik": "Uzmanlık Alan Bilgi Bankası",
+     "guncelleme": "2021-11-04",
+     "metin": "Son güncelleme: 04 Kasım 2021",
+     "ekler": [],
+     "menu_adi": "Uzmanlık Alan Bilgi Bankası"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/e1ab/uygulamali-meslek-dersleri-uygulama-sureci-formlari",
+     "baslik": "Hemşirelik-Uygulamalı Meslek Dersleri Uygulama Süreci-Formları",
+     "guncelleme": "2024-10-31",
+     "metin": "Uygulamalı Dersler ile İlgili Resmi İşler Uygulama Süreci\n\nHemşirelik Bölümü Uygulamalı Derslerinde Kullanılan Formlar 1) Hemşirelik Esasları\n\n2) Cerrahi Hastalıkları Hemşireliği\n\n* Klinik Uygulama Formları\n\n* Cerrahi Hemşireliği Dersi Öğrenci Değerlendirme Formu\n\n3) İç Hastalıkları Hemşireliği\n\n* Hasta İzlem Formları ve Değerlendirme Skalaları\n\n* Hemşirelik Bakım Planı\n\n* Veri Toplama Formu\n\n4) Çocuk Sağlığı ve Hastalıkları Hemşireliği\n\n* Hasta İzlem Formları ve Değerlendirme Skalaları\n\n* Hemşirelik Bakım Planı\n\n* Pediyatrik Veri Toplama Formu\n\n* Yenidoğan Veri Toplama Formu\n\n5) Doğum ve Kadın Sağlığı Hemşireliği\n\n* Hasta İzlem Formları ve Değerlendirme Skalaları\n\n* Hemşirelik Bakım Planı\n\n* Veri Toplama Formu\n\n6) Halk Sağlığı Hemşireliği\n\n* Veri Toplama Formu\n\n* Genel Uygulama Değerlendirme Formu\n\n7) Ruh Sağlığı ve Hastalıkları Hemşireliği\n\n* Hemşirelik Bakım Planı\n\n* Veri Toplama Formu\n\n8) İşletmede Mesleki Eğitim\n\n* Ameliyathane Değerlendirme Formu-Sorumlu Hemşire\n\n* Ameliyathane Değerlendirme Formu-Öğretim Elemanı\n\n* Öğretim Elemanı Değerlendirme Formu\n\n* Öğretim Elemanı Not Bildirim Formu\n\n* Pediyatri Hemşireliği intörnlük değerlendirme kriterleri\n\n* Sorumlu Hemşire Değerlendirme Formları\n\nSon güncelleme: 31 Ekim 2024",
+     "ekler": [
+      [
+       "Uygulamalı Dersler ile İlgili Resmi İşler Uygulama Süreci",
+       "https://content.duzce.edu.tr/file/aad78349-7479-4034-a4d8-fd2165adf7b8"
+      ],
+      [
+       "Danışmanlık Formu",
+       "https://content.duzce.edu.tr/file/2f454ac1-de3e-468d-a80a-d86636568980"
+      ],
+      [
+       "",
+       "https://sabf.duzce.edu.tr/Dokumanlar/syo/Dosyalar/uygulamalı derslerde yapılacaklar-SÜREÇ.docx"
+      ],
+      [
+       "1) Hemşirelik Esasları",
+       "https://content.duzce.edu.tr/file/de4c16b6-7c10-4469-986b-164064a033c8"
+      ],
+      [
+       "* Klinik Uygulama Formları",
+       "https://content.duzce.edu.tr/file/d772c5e7-b759-4a81-aabd-4dd5148a554b"
+      ],
+      [
+       "* Cerrahi Hemşireliği Dersi Öğrenci Değerlendirme Formu",
+       "https://content.duzce.edu.tr/file/17f24cea-48d8-4773-8ec1-bd280f3f8268"
+      ],
+      [
+       "* Hasta İzlem Formları ve Değerlendirme Skalaları",
+       "https://content.duzce.edu.tr/file/252cbee1-7d9f-4eae-befc-486dbf2034c5"
+      ],
+      [
+       "* Hemşirelik Bakım Planı",
+       "https://content.duzce.edu.tr/file/4257f047-c88b-4bb2-9e5a-fef0ba552f51"
+      ],
+      [
+       "* Veri Toplama Formu",
+       "https://content.duzce.edu.tr/file/d9f98b7b-27a0-4c3f-906b-485a4594cd27"
+      ],
+      [
+       "* Hasta İzlem Formları ve Değerlendirme Skalaları",
+       "https://content.duzce.edu.tr/file/96d17e09-ba33-4078-9ffb-20149ca19f5b"
+      ],
+      [
+       "* Hemşirelik Bakım Planı",
+       "https://content.duzce.edu.tr/file/07843487-a85d-4b3c-bd84-5fb3322ab2c7"
+      ],
+      [
+       "* Pediyatrik Veri Toplama Formu",
+       "https://content.duzce.edu.tr/file/8d483fad-7aa8-4026-99dd-e68298f759be"
+      ],
+      [
+       "* Yenidoğan Veri Toplama Formu",
+       "https://content.duzce.edu.tr/file/4c6047e9-cb69-4b52-b537-e57c26db44ac"
+      ],
+      [
+       "* Hasta İzlem Formları ve Değerlendirme Skalaları",
+       "https://content.duzce.edu.tr/file/e9bd3f63-b710-4bbb-858a-748e8c127752"
+      ],
+      [
+       "* Hemşirelik Bakım Planı",
+       "https://content.duzce.edu.tr/file/87043de4-715a-48e0-b6a1-61f4102ef562"
+      ],
+      [
+       "* Veri Toplama Formu",
+       "https://content.duzce.edu.tr/file/b1741772-e0db-452d-b227-d8fe255a20c1"
+      ],
+      [
+       "* Veri Toplama Formu",
+       "https://content.duzce.edu.tr/file/94a66410-1fb0-4616-90de-1c74b89f11a4"
+      ],
+      [
+       "* Genel Uygulama Değerlendirme Formu",
+       "https://content.duzce.edu.tr/file/ec4e8632-70dd-40b0-b276-86eb68cbb799"
+      ],
+      [
+       "* Rehber Kitapçık",
+       "https://content.duzce.edu.tr/file/6d9dc35d-c832-4542-956f-afb17aba55ab"
+      ],
+      [
+       "* Hemşirelik Bakım Planı",
+       "https://content.duzce.edu.tr/file/fb552076-ec38-413e-863b-353e1bd08143"
+      ],
+      [
+       "* Veri Toplama Formu",
+       "https://content.duzce.edu.tr/file/ecc0c3a7-1234-491d-b9d8-5b97e52740b5"
+      ],
+      [
+       "* Ameliyathane Değerlendirme Formu-Sorumlu Hemşire",
+       "https://content.duzce.edu.tr/file/cc88c45a-95ae-4593-b54c-1c82546688d9"
+      ],
+      [
+       "* Ameliyathane Değerlendirme Formu-Öğretim Elemanı",
+       "https://content.duzce.edu.tr/file/351b6ff6-d03d-4c07-86a3-5d85164e0e15"
+      ],
+      [
+       "* Öğretim Elemanı Değerlendirme Formu",
+       "https://content.duzce.edu.tr/file/ef99fa0a-bf7a-4d49-869e-ef1ee233b2f1"
+      ],
+      [
+       "Öğretim Elemanı Not Bildirim Formu",
+       "https://content.duzce.edu.tr/file/d71fbc84-069b-4ea4-b437-c99376426c26"
+      ],
+      [
+       "Pediyatri Hemşireliği intörnlük değerlendirme kriterleri",
+       "https://content.duzce.edu.tr/file/1212ceda-a0cd-47e4-b03d-d1e1cfa3cced"
+      ],
+      [
+       "Sorumlu Hemşire Değerlendirme Formları",
+       "https://content.duzce.edu.tr/file/da45c171-67ac-436d-9704-8407cbda4b29"
+      ]
+     ],
+     "menu_adi": "Hemşirelik-Uygulamalı Meslek Dersleri Uygulama Süreci-Formları"
+    },
+    {
+     "url": "https://sabf.duzce.edu.tr/sayfa/788c/klim-degisikligi-ve-eylem-plani",
+     "baslik": "İklim Değişikliği ve Eylem Planı",
+     "guncelleme": "2025-09-09",
+     "metin": "İklim Değişikliği ve Eylem Planı hakkında bilgi için tıklayınız.\n\nSon güncelleme: 09 Eylül 2025",
+     "ekler": [
+      [
+       "İklim Değişikliği ve Eylem Planı hakkında bilgi için tıklayınız.",
+       "https://content.duzce.edu.tr/file/b0205a92-c7fc-406d-af47-8e3c6e122a50"
+      ]
+     ],
+     "menu_adi": "İklim Değişikliği ve Eylem Planı"
+    }
+   ],
+   "duyurular": [
+    {
+     "kod": "88e3",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/88e3/2026-2027-guz-final-sinav-takvimleri",
+     "baslik": "Duyuru",
+     "yayin": "2026-12-17",
+     "alindi": true,
+     "guncelleme": "2026-12-17",
+     "metin": "2026-2027 Güz Final Sınav Takvimleri\n\nHemşirelik ve Sosyal hizmet bölümlerimiz için sınav takvimleri için tıklayınız.\n\nLinki açan hemşirelik bölümü öğrencilerimizin linkteki ders sınav kurallarını dikkatlice okumaları gerekmektedir.",
+     "ekler": [
+      [
+       "Hemşirelik ve Sosyal hizmet bölümlerimiz için sınav takvimleri için tıklayınız.",
+       "https://docs.google.com/spreadsheets/d/1AtX_D-_JAUhT9g5zTtdv1L1CohxtxTHO0VUBim7LvlE/edit?usp=sharing"
+      ]
+     ]
+    },
+    {
+     "kod": "b892",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/b892/592-sayili-af-kanunu-basvurulari-hakkinda",
+     "baslik": "592 Sayılı Af Kanunu Başvuruları Hakkında...",
+     "yayin": "2026-12-02",
+     "alindi": false
+    },
+    {
+     "kod": "1ee6",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/1ee6/2026-2027-guz-vize-mazeret-sinav-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-11-20",
+     "alindi": true,
+     "guncelleme": "2026-11-20",
+     "metin": "2026-2027 Güz Vize Mazeret Sınav Takvimi",
+     "ekler": []
+    },
+    {
+     "kod": "9dc5",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/9dc5/2026-2027-hmf-205-kodlu-saglik-egitim-dersi-sunum-plani",
+     "baslik": "Duyuru",
+     "yayin": "2026-11-19",
+     "alindi": true,
+     "guncelleme": "2026-11-19",
+     "metin": "2026-2027 HMF 205 Kodlu Sağlık Eğitim I dersi sunum planı",
+     "ekler": []
+    },
+    {
+     "kod": "9000",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/9000/2026-2027-guz-sinav-takvimleri",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-23",
+     "alindi": true,
+     "guncelleme": "2026-11-03",
+     "metin": "2026-2027 Güz Sınav Takvimleri\n\nHemşirelik bölümü için tıklayınız.\n\nSosyal Hizmet bölümü için tıklayınız.\n\n1-Sosyolojiye Giriş dersinin sınavı 09.11.2026 Pazartesi günü saat 15:00'den saat 15:30 güncellenmiştir.\n\n2-Yara Bakımı dersi 9.11.2026 Pazartesi günü saat 13:00 den 09:00 olarak güncellenmiştir.",
+     "ekler": [
+      [
+       "Hemşirelik bölümü için tıklayınız.",
+       "https://content.duzce.edu.tr/file/92b81778-8bb7-412f-b7f2-5d2317dbfe8d"
+      ],
+      [
+       "Sosyal Hizmet bölümü için tıklayınız.",
+       "https://content.duzce.edu.tr/file/f4facb58-e28a-4fbb-aeb1-347c26440366"
+      ]
+     ]
+    },
+    {
+     "kod": "37c1",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/37c1/yabanc-dl-muafyet-snav-takvm",
+     "baslik": "Duyuru",
+     "yayin": "2026-10-01",
+     "alindi": true,
+     "guncelleme": "2026-10-01",
+     "metin": "YABANCI DİL MUAFİYET SINAV TAKVİMİ\n\nYabancı Dil Muafiyet Sınav takvimi için tıklayınız.",
+     "ekler": [
+      [
+       "Yabancı Dil Muafiyet Sınav takvimi için tıklayınız.",
+       "https://content.duzce.edu.tr/file/72484a31-db4c-4e38-a420-599b7e74d686"
+      ]
+     ]
+    },
+    {
+     "kod": "7b76",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/7b76/yemek-bursu-basvurulari-basladi",
+     "baslik": "Yemek Bursu Başvuruları Başladı !!!",
+     "yayin": "2026-09-28",
+     "alindi": false
+    },
+    {
+     "kod": "2b07",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/2b07/ngilizce---dersleri-muafiyet-sinavi-basvurusu",
+     "baslik": "Duyuru",
+     "yayin": "2026-09-24",
+     "alindi": true,
+     "guncelleme": "2026-09-24",
+     "metin": "İngilizce I-II Dersleri Muafiyet Sınavı Başvurusu\n\nDuyuru metni için tıklayınız.",
+     "ekler": [
+      [
+       "Duyuru metni için tıklayınız.",
+       "https://content.duzce.edu.tr/file/9583049c-7d2d-4f29-a08a-5e076cf2b8e2"
+      ]
+     ]
+    },
+    {
+     "kod": "e9de",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/e9de/2026-27-guz-donem-sletmede-meslek-egtm-oryantasyon-program",
+     "baslik": "Duyuru",
+     "yayin": "2026-09-21",
+     "alindi": true,
+     "guncelleme": "2026-09-21",
+     "metin": "2026-27 GÜZ DÖNEMİ İŞLETMEDE MESLEKİ EĞİTİM ORYANTASYON PROGRAMI",
+     "ekler": []
+    },
+    {
+     "kod": "135d",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/135d/7592-sayili-af-kanunu-basvuru-sonuclari",
+     "baslik": "7592 Sayılı Af Kanunu Başvuru Sonuçları",
+     "yayin": "2026-09-09",
+     "alindi": false
+    },
+    {
+     "kod": "678f",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/678f/tesyev-turkiye-engelliler-spor-yardim-ve-egitim-vakfi-bursu",
+     "baslik": "TESYEV (Türkiye Engelliler Spor Yardım ve Eğitim Vakfı) Bursu",
+     "yayin": "2026-09-07",
+     "alindi": false
+    },
+    {
+     "kod": "6d8e",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/6d8e/2026-2027-ogretim-yili-ders-ve-derslik-tablosu",
+     "baslik": "Duyuru",
+     "yayin": "2026-09-07",
+     "alindi": true,
+     "guncelleme": "2026-09-07",
+     "metin": "2026-2027 Öğretim yılı Ders ve Derslik Tablosu\n\nTablo için tıklayınız.",
+     "ekler": [
+      [
+       "Tablo için tıklayınız.",
+       "https://content.duzce.edu.tr/file/7f8248da-91dc-4ffc-a570-c110fb8ebf72"
+      ]
+     ]
+    },
+    {
+     "kod": "d7ae",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/d7ae/ngilizce-muafiyet-sinav-basvurusu-hakkinda",
+     "baslik": "Duyuru",
+     "yayin": "2026-09-02",
+     "alindi": true,
+     "guncelleme": "2026-09-02",
+     "metin": "İngilizce Muafiyet Sınav Başvurusu Hakkında",
+     "ekler": []
+    },
+    {
+     "kod": "33d6",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/33d6/2026-2027-lisansustu-egitim-enstittusu-bilim-sinavi-duyurusu",
+     "baslik": "Duyuru",
+     "yayin": "2026-08-31",
+     "alindi": true,
+     "guncelleme": "2026-08-31",
+     "metin": "2026-2027 Lisansüstü Eğitim Enstittüsü Bilim Sınavı Duyurusu\n\nAnabilim Dalı Sınav Yeri\n\nCerrahi Hemşireliği 3.Kat Toplantı Salonu Saat 10:00\n\n3.Kat Toplantı Salonu Saat 10:00\n\nİç Hastalıkları Hemşireliği 3. Kat 6 nolu Derslik Saat 10:00\n\nİç Hastalıkları Hemşireliği\n\nDoğum ve Kadın Hastalıkları Hemşireliği 3. Kat 1 nolu Derslik Saat 10:00\n\nDoğum ve Kadın Hastalıkları Hemşireliği\n\nHemşirelik Yüksek Lisans (Halk Sağlığı Hemşireliği) 3. Kat 4 nolu Derslik Saat 10:00\n\nHemşirelik Yüksek Lisans\n\n(Halk Sağlığı Hemşireliği)\n\n3. Kat 4 nolu Derslik Saat 10:00\n\nHemşirelik Yüksek Lisans (Hemşirelik Esasları) 3. Kat 3 nolu Derslik Saat 10:00\n\nHemşirelik Yüksek Lisans\n\n(Hemşirelik Esasları)\n\n3. Kat 3 nolu Derslik Saat 10:00\n\nPsikiyatri Hemşireliği 3. Kat 5 nolu Derslik Saat 10:00\n\nPsikiyatri Hemşireliği",
+     "ekler": [],
+     "tablolar": [
+      [
+       [
+        "Anabilim Dalı",
+        "Sınav Yeri"
+       ],
+       [
+        "Cerrahi Hemşireliği",
+        "3.Kat Toplantı Salonu Saat 10:00"
+       ],
+       [
+        "İç Hastalıkları Hemşireliği",
+        "3. Kat 6 nolu Derslik Saat 10:00"
+       ],
+       [
+        "Doğum ve Kadın Hastalıkları Hemşireliği",
+        "3. Kat 1 nolu Derslik Saat 10:00"
+       ],
+       [
+        "Hemşirelik Yüksek Lisans (Halk Sağlığı Hemşireliği)",
+        "3. Kat 4 nolu Derslik Saat 10:00"
+       ],
+       [
+        "Hemşirelik Yüksek Lisans (Hemşirelik Esasları)",
+        "3. Kat 3 nolu Derslik Saat 10:00"
+       ],
+       [
+        "Psikiyatri Hemşireliği",
+        "3. Kat 5 nolu Derslik Saat 10:00"
+       ]
+      ]
+     ]
+    },
+    {
+     "kod": "fed6",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/fed6/merkezi-yerlestirme-puani-ile-yatay-gecis-sonuclari",
+     "baslik": "Merkezi Yerleştirme Puanı ile Yatay Geçiş Sonuçları",
+     "yayin": "2026-08-20",
+     "alindi": false
+    },
+    {
+     "kod": "8d89",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/8d89/yatay-gecis-basvuru-yedek-basvurusu-2026-2027-guz-kurumlararasi",
+     "baslik": "Yatay Geçiş Başvuru Yedek Başvurusu 2026-2027 Güz Kurumlararası",
+     "yayin": "2026-07-30",
+     "alindi": false
+    },
+    {
+     "kod": "2561",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/2561/sletmede-mesleki-egitim-dersini-alacak-ogrencilerin-dikkatine",
+     "baslik": "Duyuru",
+     "yayin": "2026-07-21",
+     "alindi": true,
+     "guncelleme": "2026-07-21",
+     "metin": "İşletmede Mesleki Eğitim Dersini Alacak Öğrencilerin Dikkatine !\n\n2026-2027 GÜZ DÖNEMİ İŞLETMEDE MESLEKİ EĞİTİM DERSİ KAPSAMINDA ZORUNLU SEROLOJİK TESTLER\n\n2026-2027 Güz Döneminde HMF405 İşletmede Mesleki Eğitim Dersi alacak olan öğrencilerin, aşağıda belirtilen serolojik testleri son 6 ay içerisinde yaptırmış olmaları kaydıyla, 21 Eylül 2026 tarihine kadar eksiksiz şekilde tamamlamaları ve test sonuçlarını Araş. Gör. İsmail AŞATIR’a teslim etmeleri gerekmektedir.\n\nBelirtilen tarihe kadar test sonuçlarını hekim kaşe imzalı teslim etmeyen öğrenciler, derse katılamayacaklardır.\n\nYapılması Gereken Serolojik Testler: • HBsAg • Anti-HBs • HCV • Anti-HIV • Anti-HBc IgG • Anti-HAV IgG • Anti-Rubella IgG\n\nÖğrencilerimizin belirtilen tarihe ve şartlara özen göstermeleri önemle rica olunur. İşletmede Mesleki Eğitim Koordinatörlüğü",
+     "ekler": []
+    },
+    {
+     "kod": "fae3",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/fae3/2025-2026-bahar-tekcift-sinav-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-07-03",
+     "alindi": true,
+     "guncelleme": "2026-07-03",
+     "metin": "2025-2026 Bahar Tek/Çift Sınav Takvimi\n\nTakvim için tıklayınız.",
+     "ekler": [
+      [
+       "Takvim için tıklayınız.",
+       "https://content.duzce.edu.tr/file/9d010ebb-380a-4010-8125-5097804eb5ce"
+      ]
+     ]
+    },
+    {
+     "kod": "147a",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/147a/2025-2026-bahar-mezunyet-toren",
+     "baslik": "2025-2026 BAHAR MEZUNİYET TÖRENİ",
+     "yayin": "2026-06-18",
+     "alindi": false
+    },
+    {
+     "kod": "b97e",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/b97e/butunleme-sinav-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-06-17",
+     "alindi": true,
+     "guncelleme": "2026-06-17",
+     "metin": "Bütünleme Sınav Takvimi\n\nHemşirelik için tıklayınız.\n\nSosyal Hizmet için tıklayınız.",
+     "ekler": [
+      [
+       "Hemşirelik için tıklayınız.",
+       "https://content.duzce.edu.tr/file/ab1c27c9-5210-4c04-92a2-55eaa610bf06"
+      ],
+      [
+       "Sosyal Hizmet için tıklayınız.",
+       "https://content.duzce.edu.tr/file/1c426f13-8821-4ebb-a07e-bcf50e568d73"
+      ]
+     ]
+    },
+    {
+     "kod": "ae30",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/ae30/sho301-kodlu-uygulamal-arastrma-dersn-alacak-ogrenclern-dkkatne",
+     "baslik": "Duyuru",
+     "yayin": "2026-06-09",
+     "alindi": true,
+     "guncelleme": "2026-06-09",
+     "metin": "SHO301 KODLU UYGULAMALI ARAŞTIRMA I DERSİNİ ALACAK ÖĞRENCİLERİN DİKKATİNE!\n\nGerekli duyuru için tıklayınız.",
+     "ekler": [
+      [
+       "Gerekli duyuru için tıklayınız.",
+       "https://content.duzce.edu.tr/file/cae43632-f3f1-4382-8cf0-d1e2c4a9afdc"
+      ]
+     ]
+    },
+    {
+     "kod": "2782",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/2782/2025-2026-bahar-donemi-final-sinav-takvimi",
+     "baslik": "Duyuru",
+     "yayin": "2026-05-18",
+     "alindi": true,
+     "guncelleme": "2026-06-08",
+     "metin": "2025-2026 Bahar Dönemi Final Sınav Takvimi\n\nSosyal Hizmet bölümü\n\n1-Halkla İlişkiler sınavı 11.06.2026 saat 10:00 da 1.kat 2 no'lu derslik olarak güncellenmiştir.\n\n2-Bilgiye Ulaşma dersinin final sınavı ödev şeklinde yapılacaktır.",
+     "ekler": [
+      [
+       "Hemşirelik bölümü",
+       "https://content.duzce.edu.tr/file/38c77af9-94f5-4d70-b1ce-c498fc52797c"
+      ],
+      [
+       "Sosyal Hizmet bölümü",
+       "https://content.duzce.edu.tr/file/94e25601-b0bf-4b74-b7ca-33b27f70dcfa"
+      ]
+     ]
+    },
+    {
+     "kod": "d507",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/d507/hemsirelik-haftasi-etkinlikleri",
+     "baslik": "Hemşirelik Haftası Etkinlikleri",
+     "yayin": "2026-05-05",
+     "alindi": false
+    },
+    {
+     "kod": "059e",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/059e/lk-mezunlarimizla-deneyim-bulusmasi",
+     "baslik": "İlk Mezunlarımızla Deneyim buluşması",
+     "yayin": "2026-05-04",
+     "alindi": false
+    },
+    {
+     "kod": "4f0d",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/4f0d/2025-2026-bahar-telafi-takvimi",
+     "baslik": "2025-2026 Bahar Telafi Takvimi",
+     "yayin": "2026-04-21",
+     "alindi": false
+    },
+    {
+     "kod": "5521",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/5521/2025-26-bahar-vize-mazeret-sinav-takvimi",
+     "baslik": "2025-26 Bahar Vize Mazeret Sınav Takvimi",
+     "yayin": "2026-04-16",
+     "alindi": false
+    },
+    {
+     "kod": "d73d",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/d73d/kanser-ve-konulu-konferans",
+     "baslik": "KANSER VE .... Konulu Konferans",
+     "yayin": "2026-04-09",
+     "alindi": false
+    },
+    {
+     "kod": "0cbf",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/0cbf/konferans",
+     "baslik": "KONFERANS",
+     "yayin": "2026-04-03",
+     "alindi": false
+    },
+    {
+     "kod": "08dd",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/08dd/sosyal-transkript-sistemi-toplantisi",
+     "baslik": "Sosyal Transkript Sistemi Toplantısı",
+     "yayin": "2026-03-31",
+     "alindi": false
+    },
+    {
+     "kod": "ba87",
+     "adres": "https://sabf.duzce.edu.tr/duyuru/ba87/kamp-mavi-vatan-kampi",
+     "baslik": "KAMP Mavi Vatan Kampi",
+     "yayin": "2026-03-27",
+     "alindi": false
+    }
+   ]
+  }
+ ]
+}
