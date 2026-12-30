@@ -16,6 +16,9 @@ saklanir; bilgisayar kapanirsa ayni kosu kaldigi yerden surer.
 Veri cekme: ayni pencere, GitHub'da bekleyen bolum listesi varsa (veri-istek/<ad>) onu da ceker ve sonucu
 veri/<ad> dalina gonderir; kurallari ve guvenlik sinirlari pipeline/veri_istegi.py'de.
 
+Dosya karsilastirma: ayni pencere, botun elindeki dosyalari yeniden okuyup degisen var mi diye bakar (sinav ve
+ders programlari gunde bir, hepsi haftada bir). Sonuc kaynak-dosya dalina gider; pipeline/dosya_karsilastir.py.
+
 Uzaktan izleme: durum hakem-durum dalindaki README.md'ye yazilir (is basinda, puanlarken ve beklerken
 araliklarla); telefondan GitHub'da acilir. "Son haber" eskidiyse script ya da bilgisayar durmustur.
 """
@@ -34,7 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from pipeline import veri_istegi  # noqa: E402
+from pipeline import dosya_karsilastir, veri_istegi  # noqa: E402
 from tests import hakem_siki  # noqa: E402
 
 RESULT_BRANCH = "olcum-sonuclari"
@@ -433,6 +436,26 @@ def fetch_requested_data(attempts: dict) -> None:
         status.write(f"Veri geldi: {name}", summary)
 
 
+def compare_files() -> None:
+    """Sirasi geldiyse dosyalari eldeki veriyle karsilastirir. Hata bekciyi durdurmaz; iki saat sonra yeniden denenir."""
+    scope = dosya_karsilastir.due(WORK_DIR, datetime.now())
+    if not scope:
+        return
+    label = "Butun dosyalar" if scope == dosya_karsilastir.ALL else "Sinav ve ders programi dosyalari"
+    say(f"{label} eldeki veriyle karsilastiriliyor; uzun surebilir.")
+    status.write("Dosyalar karşılaştırılıyor")
+    try:
+        exists = bool(remote_branches(dosya_karsilastir.RESULT_BRANCH))
+        counts = dosya_karsilastir.run(scope, git, WORK_DIR, push_files, exists, datetime.now())
+    except (HakemError, ValueError, OSError, subprocess.SubprocessError) as exc:
+        say(f"UYARI karsilastirma: {exc}")
+        status.write("Sorun: dosya karşılaştırma", public_text(exc))
+        return
+    summary = ", ".join(f"{name} {count}" for name, count in sorted(counts.items()))
+    say(f"Karsilastirma bitti: {summary}")
+    status.write("Dosyalar karşılaştırıldı", summary)
+
+
 def watch(prompts: list, minutes: float) -> None:
     say(f"Bekliyor: {RESULT_BRANCH} dalina {minutes:g} dakikada bir bakiliyor. Durdurmak icin Ctrl+C.")
     status.write("Açıldı, yeni koşu bekliyor")
@@ -460,7 +483,8 @@ def watch(prompts: list, minutes: float) -> None:
                         attempts[number] = 0  # gecici engel (ag, Ollama): duzelene kadar denenir
                     elif attempts[number] >= MAX_ATTEMPTS:
                         say(f"Kosu {number} {MAX_ATTEMPTS} kez denendi, bekci yeniden acilana kadar atlaniyor.")
-            fetch_requested_data(data_attempts)  # once puanlama, sonra veri
+            fetch_requested_data(data_attempts)  # once puanlama, sonra veri, en son karsilastirma
+            compare_files()
         except HakemError as exc:
             say(f"UYARI: {exc}")
         status.write("Bekliyor, yeni koşu yok", every=STATUS_WAITING_MINUTES)
