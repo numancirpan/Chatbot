@@ -103,6 +103,9 @@ WHOLE_DOCUMENT_COUNT = max(1, _number("CHATBOT_WHOLE_DOCUMENT_COUNT", 6))
 WHOLE_DOCUMENT_CHARS = _number("CHATBOT_WHOLE_DOCUMENT_CHARS", 12000)
 WHOLE_TOTAL_CHARS = _number("CHATBOT_WHOLE_TOTAL_CHARS", 60000)
 LLM_TIMEOUT_SECONDS = _number("CHATBOT_LLM_TIMEOUT", 300)
+# Yalnizca LLM_PROVIDER=openai, akan cevap: servisten bu kadar saniye hic veri gelmezse istek birakilip yeniden
+# denenir. Olagan ilk parca 1-6 sn'de gelir; canli olcumde (30 Ara) sessiz kalan bir istek ogrenciyi 66 sn bekletti.
+LLM_STREAM_SILENCE_SECONDS = _number("CHATBOT_LLM_STREAM_SILENCE", 15)
 # Yalnizca LLM_PROVIDER=openai: kota (429) hatasinda kac kez yeniden denenecegi.
 LLM_MAX_RETRIES = _number("CHATBOT_LLM_MAX_RETRIES", 2)
 # Gecici sunucu hatasinda (5xx, baglanti) kac kez yeniden denenecegi ve ilk bekleme (saniye; her denemede ikiye
@@ -161,3 +164,8 @@ NETWORK_QUESTIONS_PER_DAY = _number("CHATBOT_NETWORK_QUESTIONS_PER_DAY", 300)
 ADMIN_PASSWORD = _text("CHATBOT_ADMIN_PASSWORD", "")
 # Kullanici geri bildirimlerinin SQLite dosyasi (core/feedback.py). Docker'da var/ bir birime baglanir.
 FEEDBACK_DB_PATH = _text("CHATBOT_FEEDBACK_DB", str(ROOT_DIR / "var" / "feedback.db"))
+# Sabah duyuru taramasinin sonucu (core/duyurular.py). Bos birakilirsa duyurular kapali kalir.
+ANNOUNCEMENTS_URL = _text(
+    "CHATBOT_ANNOUNCEMENTS_URL", "https://raw.githubusercontent.com/numancirpan/Chatbot/duyuru-verisi/duyurular.json"
+)
+ANNOUNCEMENTS_PATH = _text("CHATBOT_ANNOUNCEMENTS_FILE", str(ROOT_DIR / "var" / "duyurular.json"))

@@ -68,10 +68,11 @@ export function Conversation() {
   return (
     // Her sohbet kendi kaydırma konumuyla baştan kurulur.
     <ThreadRuntime key={active.id}>
-      <ThreadPrimitive.Root data-log className="relative flex min-h-0 w-full flex-1 flex-col">
+      <ThreadPrimitive.Root data-log className="group/log relative flex min-h-0 w-full flex-1 flex-col">
         <h1 className="sr-only">{active.title}</h1>
         <Announcer />
-        <ThreadPrimitive.Viewport className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        {/* relative: görünmez etiketler ve seçenek düğmeleri mesajlarla birlikte kaysın, ekranın dışına taşmasın. */}
+        <ThreadPrimitive.Viewport className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="mx-auto max-w-180 space-y-5 px-4 py-5">
             <ThreadPrimitive.Messages>
               {({ message }) => {
@@ -106,12 +107,13 @@ export function Conversation() {
             {pending ? <ProgramNote program={program} /> : null}
           </div>
         </ThreadPrimitive.Viewport>
+        {/* Beğenmeme formu açıkken gizlenir: telefonda formun düğmelerinin üstüne biniyordu. */}
         <ThreadPrimitive.ScrollToBottom
           aria-label={t("thread.toBottom")}
           className={buttonVariants({
             variant: "outline",
             size: "icon",
-            className: "absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full shadow-md disabled:invisible",
+            className: "absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full shadow-md group-has-[form]/log:invisible disabled:invisible",
           })}
         >
           <ArrowDownIcon />
