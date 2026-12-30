@@ -1,13 +1,16 @@
 # Hakem durumu
 
-**Veri çekiliyor: duyuru-20261230**
+**Veri geldi: duyuru-20261230**
 
-Son haber: 30.12.2026 19:06
+Son haber: 30.12.2026 19:08
+
+biyomedikal_muhendisligi: 37 kaynak
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
 ## Son olaylar
 
+- 30.12 19:08 Veri geldi: duyuru-20261230
 - 30.12 19:06 Veri çekiliyor: duyuru-20261230
 - 30.12 16:19 Veri geldi: uc-fakulte
 - 30.12 15:57 Veri çekiliyor: uc-fakulte
