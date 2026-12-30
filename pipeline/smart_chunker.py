@@ -817,7 +817,9 @@ def should_skip_chunk(text: str, meta: Dict) -> bool:
     normalized = normalize_text(text)
     if len(text.strip()) < MIN_CHUNK:
         return True
-    if noise_score(text, meta.get("source_title", "")) >= 7:
+    # "|" sayfada menu ayracidir; Word ve Excel'de tablo hucresini ayirir (crawler.docx_text), gurultu sayilmaz.
+    scored = text.replace("|", " ") if meta.get("icerik_tipi") in ("docx", "xlsx") else text
+    if noise_score(scored, meta.get("source_title", "")) >= 7:
         return True
     if normalized.count("bolum") >= 6 and normalized.count("muhendisligi") >= 4 and len(normalized.split()) < 120:
         return True

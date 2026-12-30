@@ -36,6 +36,17 @@ def test_html_text_drops_menus_and_keeps_content():
         assert noise not in text
 
 
+def test_html_text_keeps_a_short_answer_after_a_question():
+    page = """<main><p>2. İki dersi ve stajı kalan öğrenci sınava girebilir mi?</p><p>Giremez.</p>
+    <p>3. Tek dersi kalan öğrenci sınava girebilir mi?</p><p>Bölüm başkanlığına başvurarak girebilir.</p>
+    <p>Kısa satır</p></main>"""
+    assert crawler.html_text(page).split("\n\n") == [
+        "2. İki dersi ve stajı kalan öğrenci sınava girebilir mi? Giremez.",
+        "3. Tek dersi kalan öğrenci sınava girebilir mi?",
+        "Bölüm başkanlığına başvurarak girebilir.",
+    ]
+
+
 def test_html_title_prefers_h1_then_title():
     assert crawler.html_title(PAGE) == "İşletmede Mesleki Eğitim ve Staj"
     no_h1 = PAGE.replace("<h1>İşletmede Mesleki Eğitim ve Staj</h1>", "")

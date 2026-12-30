@@ -1,6 +1,7 @@
 """Soru niyeti ve kapsam tespiti: program/birim kapsami, konu, takip sorusu ve konuya ozel asks_* dedektorleri."""
 
 import re
+from functools import lru_cache
 from typing import Dict, List
 
 from core.bolumler import departments, hints as department_hints
@@ -575,20 +576,26 @@ def belongs_to_other_faculty(chunk: Dict, scope: str, query: str = "") -> bool:
     return not words & set(normalize_text(query).split())
 
 
+@lru_cache(maxsize=64)
+def _course_code_units(query: str) -> frozenset:
+    """Sorudaki ders kodlarinin bolumleri. hidden_for_scope ayni soruyu binlerce parca icin sorar; bir kez aranir."""
+    return frozenset(course_codes(query).values())
+
+
 def hidden_for_scope(chunk: Dict, scope: str, query: str = "") -> bool:
     """Belge, secilen bolumun ogrencisini ilgilendirmeyen bir birime mi ait? Oyleyse aramaya girmez.
 
     Yalniz ETIKETE bakar (data/belge_etiketleri.json): ogrenci kendi bolumunun, fakultesinin ve
     universitenin belgelerini gorur. Etiketi olmayan belge hicbir zaman saklanmaz; basligi baska fakulteyi
     adlandiriyorsa yalniz geri plana alinir (bkz. belongs_to_other_faculty). Soru o birimi aniyorsa belge kalir.
-    Bolum secilmemisse yalniz hazirliktaki bolumun belgeleri saklanir: verisi eklenmis ama testi gecmemistir.
+    Bolum secilmemisse kaynak listesindeki bolumlerin belgeleri, soru o bolumu ya da ders kodunu anmiyorsa saklanir.
     """
     label = chunk.get("etiket")
     if label is None:
         return False
     labels = document_labels()
     if not scope:
-        return labels.in_preparation(label) and not labels.named_in(label, query)
+        return labels.only_when_chosen(label) and not labels.named_in(label, query) and not label.units & _course_code_units(query)
     return not labels.applies_to_unit(label, scope) and not labels.named_in(label, query)
 
 

@@ -15,6 +15,9 @@ CLOSING_PATTERN = re.compile(r"\s*sayg[ıi]lar[ıi]m(?:[ıi]z)?la\W*$", re.IGNOR
 SENTENCE_SPLIT_PATTERN = re.compile(r"(?<=[.!?])\s+|\n+")
 
 
+_NON_ASCII = re.compile(r"[^\x00-\x7f]")
+
+
 def normalize_text(text: str) -> str:
     translation_table = str.maketrans(
         {
@@ -34,7 +37,8 @@ def normalize_text(text: str) -> str:
     )
     text = text.translate(translation_table).lower()
     text = unicodedata.normalize("NFKD", text)
-    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    # Yalniz ASCII disi harflere bakilir: birlesen isaret silinir, otekiler zaten asagida bosluk olur.
+    text = _NON_ASCII.sub(lambda match: "" if unicodedata.combining(match[0]) else " ", text)
     text = re.sub(r"[^a-z0-9]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 

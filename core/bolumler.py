@@ -10,8 +10,8 @@ Alanlar:
   site          bolum sitesinin sunucu adi
   ders_kodlari  ders kodu on ekleri (["MM"]); ders planindan ya da siteden dogrulanmadan yazilmaz
   soruda        (istege bagli) soruda bolumu anan ek kelimeler
-  durum         "hazirlik": verisi eklendi ya da ekleniyor, kendi testini gecmedi. Belgeleri yalniz o bolum
-                secilince ya da soruda anilinca gelir ve arayuzde secenek kapalidir. "acik": testi gecti.
+  durum         "hazirlik": verisi eklendi ya da ekleniyor, kendi testini gecmedi, arayuzde secenek kapalidir.
+                "acik": testi gecti. Iki durumda da belgeleri yalniz o bolum secilince ya da soruda anilinca gelir.
 """
 
 from __future__ import annotations

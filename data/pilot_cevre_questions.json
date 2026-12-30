@@ -1,0 +1,285 @@
+{
+  "description": "Cevre Muhendisligi pilot testi: bolum seciliyken sorulur. Gecme siniri 25 soruda 20 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "cevre_muhendisligi",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "cases": [
+    {
+      "id": "ce01",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajım kaç gün sürecek?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "25 iş günü.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce02",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staja en erken ne zaman başlayabilirim?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "2. sınıfın sonunda.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce03",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj yapacağım firmada çevre mühendisi olmak zorunda mı?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Evet, en az bir çevre mühendisi; firma ilgili alanda çalışmalı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce04",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj defterim kaç sayfa olmalı?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "25-40 sayfa.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce05",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Cumartesi günleri stajdan sayılıyor mu?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Evet, iş yerinde cumartesi çalışılıyorsa.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce06",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Bütün stajımı tek seferde bitirebilir miyim?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Hayır, toplam süre bir defada tamamlanamaz.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce07",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj başvurusunu nereden yapıyorum?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Düzce Üniversitesi Staj Sistemi (SBS) üzerinden; önce firma için staj komisyonundan onay.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce08",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj sicil fişini kim dolduruyor, nasıl teslim ediyorum?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "İşyeri yetkilisi (Form-2 ve Form-3a); kapalı mühürlü zarfla bölüm sekreterliğine.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce09",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Öğrenci staj değerlendirme anketini nereye vereceğim?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Öğrenci doldurur (Form-3b), bölüm sekreterliğine teslim eder.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce10",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj defterini internetten kopyalayıp yapıştırırsam ne olur?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Mülakata çağrılmadan yetersiz girilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce11",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Bütün derslerimi verdim ama stajım eksik, mezun olabilir miyim?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Hayır, mezuniyet belgesi alınamaz.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce12",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Hangi tür yerlerde staj yapabilirim?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Bakanlık ve il müdürlükleri, belediye arıtma ve katı atık tesisleri, İlbank, arıtma tesisi projelendiren şirketler, sanayi, akredite laboratuvarlar, danışmanlık şirketleri (birkaçı yeter).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce13",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Fakültenin ilan ettiği tarihler dışında staj yapabilir miyim?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Hayır, kabul edilmez.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce14",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj türlerinden kaçını yapmam gerekiyor?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Şantiye, laboratuvar, büro, yönetim-planlama ve işletme türlerinden en az biri; son yılda iş yeri eğitimi de tamamlanmalı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce15",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İş yeri eğitiminde notum nasıl belirleniyor?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/81fb",
+      "beklenen": "%50 dönem sonu sınavı/değerlendirmesi, %25 akademik danışman, %25 iş yeri danışmanı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce16",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İş yeri eğitimi mülakatının takvimini nereden öğreneceğim?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/81fb",
+      "beklenen": "Komisyon belirler, bölümün duyurularında ilan edilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce17",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj işlemlerine başlamadan önce ilk ne yapmalıyım?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Stajyer öğrencilerin izleyecekleri yol belgesini indirip okumak.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce18",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj yerine karar verdim, stajyer olarak hangi adımları izleyeceğim?"
+      ],
+      "source_url": "https://cevre.mf.duzce.edu.tr/sayfa/c4c0",
+      "beklenen": "Staj komisyonundaki danışmandan firma için onay alınır, firmadan kabul alınınca fakülte sayfasındaki formlar eksiksiz doldurulup bölüme teslim edilir; başvuru Staj Bilgi Sistemi (SBS) üzerinden yapılır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce19",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj defterinin kapağında neler yazacak?"
+      ],
+      "source_url": "file/5c10b16d",
+      "beklenen": "Üniversite, fakülte ve bölüm adı, 'Zorunlu Staj Raporu' başlığı, hazırlayanın adı soyadı ve numarası, kuruluşun ismi ve yeri, staj tarihleri ve imza.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce20",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İş yeri eğitimine başvurmak için kaç AKTS tamamlamış olmalıyım?"
+      ],
+      "source_url": "fakulte/e62b9dfd",
+      "beklenen": "Altıncı yarıyıl tamamlanmış ve en az 150 AKTS başarılmış olmalı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce21",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Yaz okulunda en fazla kaç AKTS alabilirim?"
+      ],
+      "source_url": "universite/0a10d86d",
+      "beklenen": "24 AKTS.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce22",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olmak için ortalamam kaç olmalı?"
+      ],
+      "source_url": "universite/e61c395b",
+      "beklenen": "En az 2.50.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce23",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Vizeye hastalık yüzünden giremedim, raporu kaç gün içinde vermeliyim?"
+      ],
+      "source_url": "universite/e61c395b",
+      "beklenen": "Üç iş günü içinde birim sekreterliğine.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce24",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Bir dersim kaldı, tek ders sınavına nasıl başvururum?"
+      ],
+      "source_url": "universite/e61c395b",
+      "beklenen": "Yarıyıl sonu sonuçlarının ilanından itibaren bir hafta içinde dilekçeyle bölüm başkanlığına.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ce25",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Okulu en fazla kaç yılda bitirmem gerekiyor?"
+      ],
+      "source_url": "universite/e61c395b",
+      "beklenen": "7 yıl, hazırlık hariç.",
+      "durum": "metinle karsilastirildi"
+    }
+  ]
+}

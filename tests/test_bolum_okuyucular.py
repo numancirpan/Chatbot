@@ -170,3 +170,21 @@ def test_derlemenin_her_sorusunun_cevabi_ayni_parcada():
             if question.endswith("?"):
                 first = " ".join(answer.split())[:80]
                 assert any(question in text and first in text for text in texts), question
+
+
+def test_powerpoint_text_follows_slide_order():
+    import io
+    import zipfile
+
+    from pipeline.pptx_metni import is_pptx, pptx_text
+
+    space = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+    slide = "<s {0}>" + "<a:p><a:r><a:t>{1}</a:t></a:r><a:r><a:t>{2}</a:t></a:r></a:p><a:p/></s>"
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as file:
+        file.writestr("ppt/slides/slide10.xml", slide.format(space, "Staj ", "sonrası"))
+        file.writestr("ppt/slides/slide2.xml", slide.format(space, "Staj ", "öncesi"))
+        file.writestr("ppt/slideLayouts/slideLayout1.xml", slide.format(space, "Şablon ", "yazısı"))
+    assert is_pptx(data.getvalue())
+    assert not is_pptx(_xlsx({"A1": "Ders"}))
+    assert pptx_text(data.getvalue()) == "Staj öncesi\n\nStaj sonrası"

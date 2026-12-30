@@ -90,7 +90,8 @@ function Shell() {
           aria-labelledby={tabId("announcements")}
           hidden={view !== "announcements"}
           tabIndex={0}
-          className="min-h-0 flex-1 overflow-y-auto"
+          // relative: içindeki sr-only yazılar (absolute) sayfanın kendisini uzatıp ikinci kaydırma çubuğu çıkarmasın
+          className="relative min-h-0 flex-1 overflow-y-auto"
         >
           {view === "announcements" ? <Announcements /> : null}
         </div>

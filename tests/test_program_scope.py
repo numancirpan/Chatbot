@@ -89,7 +89,7 @@ def test_soruda_baska_bolum_varsa_secim_uygulanmaz(engine, fake_llm):
 )
 def test_baska_bolumun_kurali_ogrencinin_kurali_gibi_sunulmaz(engine, selected, question, other):
     rule = engine.new_session(selected)._scope_rule(question)
-    assert f"{other} kuralı olarak yaz" in rule and "arayüzde" in rule
+    assert f"{other} kuralı olarak yaz" in rule and "arayüz" not in rule  # iç ifade cevaba sızıyordu
     assert engine.new_session("")._scope_rule(question) == ""  # bolum secilmediyse istem degismez
 
 

@@ -140,10 +140,11 @@ class Labels:
             return True
         return bool(label.units & set(chain))
 
-    def in_preparation(self, label: DocumentLabel) -> bool:
-        """Belge yalniz hazirliktaki bolumlerin mi? Verisi eklenmis, kendi testini henuz gecmemis bolum
-        ("hazirlik": true); test gecip arayuze eklenince isaret kaldirilir."""
-        return all(self.units[unit].get("hazirlik") for unit in label.units)
+    def only_when_chosen(self, label: DocumentLabel) -> bool:
+        """Belge yalniz kaynak listesindeki bolumlerin mi (data/bolum_kaynaklari.json)? Bolumu secmeyen ogrenciye
+        gelmez. Yalniz hazirliktaki bolumler saklanirken bes bolum acilinca yedi bolumun benzer staj, ders kaydi ve
+        mezuniyet sayfalari birbirinin onune gecti: bolum secili degilken K1 %90,4'ten %81,9'a dustu (30 Ara)."""
+        return all(self.units[unit].get("listede") or self.units[unit].get("hazirlik") for unit in label.units)
 
     def named_in(self, label: DocumentLabel, query: str) -> bool:
         """Soru belgenin birimlerinden birini aniyor mu ("Orman Fakültesi stajı kaç gün")?"""
@@ -204,6 +205,7 @@ def read_labels_file(path: str = LABELS_FILE) -> Dict:
     for unit, listed in label_units().items():
         info = data["birimler"].setdefault(unit, listed)
         info.pop("hazirlik", None)
+        info["listede"] = True
         if in_preparation(unit):
             info["hazirlik"] = True
     return data

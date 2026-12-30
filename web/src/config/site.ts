@@ -78,6 +78,11 @@ export const site: SiteConfig = {
     { value: "bilgisayar_muhendisligi", label: { tr: "Bilgisayar Mühendisliği", en: "Computer Engineering" } },
     { value: "insaat_muhendisligi", label: { tr: "İnşaat Mühendisliği", en: "Civil Engineering" } },
     { value: "isletme", label: { tr: "İşletme", en: "Business Administration" } },
+    { value: "elektrik_elektronik_muhendisligi", label: { tr: "Elektrik-Elektronik Mühendisliği", en: "Electrical and Electronics Engineering" } },
+    { value: "endustri_muhendisligi", label: { tr: "Endüstri Mühendisliği", en: "Industrial Engineering" } },
+    { value: "mekatronik_muhendisligi", label: { tr: "Mekatronik Mühendisliği", en: "Mechatronics Engineering" } },
+    { value: "biyomedikal_muhendisligi", label: { tr: "Biyomedikal Mühendisliği", en: "Biomedical Engineering" } },
+    { value: "cevre_muhendisligi", label: { tr: "Çevre Mühendisliği", en: "Environmental Engineering" } },
     { value: "makine_muhendisligi", label: { tr: "Makine Mühendisliği", en: "Mechanical Engineering" } },
     { value: "mimarlik", label: { tr: "Mimarlık", en: "Architecture" } },
     { value: "orman_muhendisligi", label: { tr: "Orman Mühendisliği", en: "Forest Engineering" } },
@@ -110,6 +115,54 @@ export const site: SiteConfig = {
     {
       programs: ["makine_muhendisligi"],
       question: { tr: "Dönem içinde staj yapabilir miyim?", en: "Can I do my internship during the semester?" },
+    },
+    {
+      programs: ["elektrik_elektronik_muhendisligi"],
+      question: { tr: "Toplam kaç gün staj yapmam gerekiyor?", en: "How many days of internship do I have to do in total?" },
+    },
+    {
+      programs: ["elektrik_elektronik_muhendisligi"],
+      question: { tr: "Dönem içinde staj yapabilir miyim?", en: "Can I do my internship during the semester?" },
+    },
+    {
+      programs: ["endustri_muhendisligi"],
+      question: { tr: "Kaç AKTS ile mezun oluyorum?", en: "How many ECTS do I need to graduate?" },
+    },
+    {
+      programs: ["endustri_muhendisligi"],
+      question: { tr: "Çift anadal için ortalamam en az kaç olmalı?", en: "What is the minimum GPA for a double major?" },
+    },
+    {
+      programs: ["mekatronik_muhendisligi"],
+      question: { tr: "Mezun olmak için toplam kaç AKTS gerekiyor?", en: "How many ECTS in total do I need to graduate?" },
+    },
+    {
+      programs: ["mekatronik_muhendisligi"],
+      question: { tr: "Tek çift ders sınavının mazereti var mı?", en: "Is there a make-up for the single/double course exam?" },
+    },
+    {
+      programs: ["biyomedikal_muhendisligi"],
+      question: { tr: "Toplam kaç iş günü staj yapacağım?", en: "How many working days of internship will I do in total?" },
+    },
+    {
+      programs: ["biyomedikal_muhendisligi"],
+      question: { tr: "Dönem içinde staj yapabilir miyim?", en: "Can I do my internship during the semester?" },
+    },
+    {
+      programs: ["cevre_muhendisligi"],
+      question: { tr: "Stajım kaç gün sürecek?", en: "How many days will my internship last?" },
+    },
+    {
+      programs: ["cevre_muhendisligi"],
+      question: { tr: "Staj başvurusunu nereden yapıyorum?", en: "Where do I apply for the internship?" },
+    },
+    {
+      programs: ["insaat_muhendisligi"],
+      question: { tr: "Yaz stajı başvurusunu nereden yapıyorum?", en: "Where do I apply for the summer internship?" },
+    },
+    {
+      programs: ["insaat_muhendisligi"],
+      question: { tr: "Mezuniyet dilekçemi nereye teslim edeceğim?", en: "Where do I submit my graduation petition?" },
     },
     {
       question: { tr: "Yaz okulunda en fazla kaç AKTS alabilirim?", en: "How many ECTS can I take in summer school?" },

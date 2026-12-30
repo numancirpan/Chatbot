@@ -50,12 +50,14 @@ def test_konusuz_takip_sorusunda_cevabin_konusu_kullanilir():
 
 def test_soru_dosyasi():
     golden = {case["id"]: case["query"] for case in json.loads((ROOT / "data/golden_questions.json").read_text(encoding="utf-8"))}
-    pilot = json.loads((ROOT / "data/pilot_makine_questions.json").read_text(encoding="utf-8"))
-    measured = {**golden, **{case["id"]: case["turns"][0] for case in pilot["cases"]}}
+    pilots = [json.loads(path.read_text(encoding="utf-8")) for path in sorted((ROOT / "data").glob("pilot_*_questions.json"))]
+    measured = {**golden, **{case["id"]: case["turns"][0] for pilot in pilots for case in pilot["cases"]}}
+    program_of = {case["id"]: pilot["program"] for pilot in pilots for case in pilot["cases"]}
     for item in QUESTIONS:
         assert item["konu"] in TOPIC_LABELS and item["en"]
         assert item.get("bolum") is None or item["bolum"] in PROGRAM_SCOPE_LABELS
         assert measured[item["olcum"]] == item["tr"]  # olculen soru neyse o gosterilir
+        assert program_of.get(item["olcum"], item.get("bolum")) == item.get("bolum")  # bolumun sorusu baska bolumde cikmaz
     assert len({(item["tr"], item.get("bolum")) for item in QUESTIONS}) == len(QUESTIONS)
 
 

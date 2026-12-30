@@ -30,7 +30,7 @@ def engine():
         ("ce 209 zorunlu mu", BM),
         ("mm-314 kaç AKTS", MM),
         ("MAT101 kaç AKTS?", ""),  # ortak ders kodu bolum soylemez
-        ("BMM210 kaç kredi?", ""),  # Biyomedikal'in kodu BM sayilmaz
+        ("BMM210 kaç kredi?", "biyomedikal_muhendisligi"),  # Biyomedikal'in kodu BM sayilmaz
         ("cm 210 kağıt", ""),
         ("BM229 yerine MM232 sayılır mı?", ""),  # iki bolum birden: secilen bolum gecerli kalir
     ],
@@ -66,8 +66,10 @@ def test_baska_bolumun_kodunda_o_bolumun_belgeleri_gelir(engine):
 def test_kod_on_ekleri_verideki_ders_planlariyla_ayni():
     """Baska bir bolumun ders planinda bu on ekler gorunurse esleme yanlis demektir."""
     chunks = json.loads((ROOT / "data" / "chunks.json").read_text(encoding="utf-8"))
+    # Bolumler planini farkli adla yayimliyor; cift anadal planlari iki bolumun kodunu birlikte tasir
+    plans = [c for c in chunks if re.search("Ders Planı|Eğitim Planı|Öğretim Planı|Müfredat", c["source_title"]) and "Çift Anadal" not in c["source_title"]]
     for prefix, scope in COURSE_CODE_SCOPES.items():
-        titles = {c["source_title"] for c in chunks if "Lisans Ders Planı" in c["source_title"] and re.search(rf"\b{prefix}\d{{3}}\b", c["content"])}
+        titles = {c["source_title"] for c in plans if re.search(rf"\b{prefix}\d{{3}}\b", c["content"])}
         assert all(title.startswith(PROGRAM_SCOPE_LABELS[scope]) for title in titles), (prefix, titles)
         assert titles or in_preparation(scope), prefix  # plani henuz cekilmemis bolum
 
