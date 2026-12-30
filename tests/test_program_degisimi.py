@@ -133,7 +133,10 @@ def run(tmp_path, monkeypatch):
 def test_degisiklik_sorulur_istek_birakilir_ve_ikinci_kez_sorulmaz(run):
     folder, state = run("ilk", data(item()))
     body = (folder / "konu.md").read_text(encoding="utf-8")
-    assert "Makine Mühendisliği, final programı" in body and "28.12.2026" in body and "compare/main...veri/duyuru-" in body
+    assert "Makine Mühendisliği, final programı" in body and "28.12.2026" in body
+    # Is akisi konuyu dalin adindan bulur; PR baglantisi ancak gelen dal denetlenince verilir.
+    branch = (folder / "dal.txt").read_text(encoding="utf-8").replace("veri-istek/", "veri/")
+    assert f"`{branch}`" in body and "compare/" not in body
     assert (folder / "baslik.txt").read_text(encoding="utf-8").startswith("1 değişiklik")
     request, listing = (json.loads((folder / "istek/data" / n).read_text(encoding="utf-8")) for n in ("veri_istegi.json", "bolum_kaynaklari.json"))
     assert read_request(request, listing) == [MM]  # bekcinin kendi denetiminden gecer
@@ -142,6 +145,15 @@ def test_degisiklik_sorulur_istek_birakilir_ve_ikinci_kez_sorulmaz(run):
 
     again, _ = run("ikinci", data(item()), before=state)
     assert not again.exists()
+
+
+def test_istekte_yalniz_yeni_dosyanin_satiri_degisir(run):
+    """Ilk istek butun listeyi yeniden bicimlendirmisti: 1700 satir fark, listeye dokunan her PR ile cakisma."""
+    source = degisim_bildir.SOURCES_FILE
+    compact = json.dumps(json.loads(source.read_text(encoding="utf-8")), ensure_ascii=False).replace('"kaynaklar": [', '"kaynaklar": [\n  ')
+    source.write_text(compact + "\n", encoding="utf-8")
+    folder, _ = run("satir", data(item()))
+    assert (folder / "istek/data/bolum_kaynaklari.json").read_text(encoding="utf-8") == source.read_text(encoding="utf-8").replace(OLD, NEW)
 
 
 def test_hangi_dosya_oldugu_belirsizse_istek_birakilmaz(run):
@@ -170,7 +182,7 @@ def test_bot_eski_tabloyu_uyariyla_verir(no_models):
     # Tablosu veride olan bolum: tablo basta, uyarisiyla
     ("endustri_muhendisligi", "Endüstri Mühendisliği", "Finaller ne zaman başlıyor?", False),
     # Tablosu veride olmayan bolum: programin sayfasi (ya da bu sabahki duyurusu) basta kalir
-    ("bilgisayar_muhendisligi", "Bilgisayar Mühendisliği", "Veritabanı finali ne zaman?", True),
+    ("elektrik_elektronik_muhendisligi", "Elektrik-Elektronik Mühendisliği", "Devre Teorisi finali ne zaman?", True),
 ])
 def test_one_alinan_program_ve_uyari_birlikte_calisir(no_models, unit, name, question, page_first):
     bot = RAGChatbot().new_session(unit)

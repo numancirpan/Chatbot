@@ -1,0 +1,40 @@
+# Sabah taramasinin istedigi dosya bilgisayardan gelince (veri/duyuru-<tarih>) dal main ile karsilastirilir.
+# Sonuc, dosyayi isteyen konuya yazilir: temizse PR baglantisi, degilse "birlestirme" uyarisi.
+# Dala ve main'e yazmaz, sir kullanmaz, dil modeli cagirmaz.
+name: veri-denetimi
+
+on:
+  push:
+    branches: ["veri/duyuru-*"]
+
+permissions:
+  contents: read
+  issues: write  # sonucu konuya yazmak icin
+
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # dalin main'den ciktigi yer bulunur
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Karsilastir
+        run: |
+          git worktree add -q --detach ../eski "$(git merge-base origin/main HEAD)"
+          python pipeline/veri_denetimi.py ../eski/data data --dal "$GITHUB_REF_NAME" --cikti yorum.md --repo "$GITHUB_REPOSITORY"
+          cat yorum.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Konuya yaz
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          konu=$(gh issue list --state open --limit 50 --json number,body \
+            --jq "[.[] | select(.body | contains(\"\`$GITHUB_REF_NAME\`\"))][0].number // empty")
+          if [ -n "$konu" ]; then
+            gh issue comment "$konu" --body-file yorum.md
+          else
+            echo "::warning::Bu dali isteyen acik konu yok; sonuc yalniz ozet sayfasinda."
+          fi
