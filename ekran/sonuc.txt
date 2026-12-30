@@ -1,0 +1,28 @@
+GECTI telefon-acik: tek kaydirma cubugu 
+GECTI telefon-acik: yana tasma yok 
+GECTI telefon-acik: kontrast >= 4.5 
+GECTI telefon-acik: dokunma >= 44 
+BILGI telefon-acik: duzeltmesiz sayfa/pencere yuksekligi 2816/800
+GECTI telefon-acik: konsol temiz 
+GECTI telefon-koyu: tek kaydirma cubugu 
+GECTI telefon-koyu: yana tasma yok 
+GECTI telefon-koyu: kontrast >= 4.5 
+GECTI telefon-koyu: dokunma >= 44 
+GECTI telefon-koyu: konsol temiz 
+GECTI masaustu-acik: tek kaydirma cubugu 
+GECTI masaustu-acik: yana tasma yok 
+GECTI masaustu-acik: kontrast >= 4.5 
+GECTI masaustu-acik: dokunma >= 44 
+BILGI masaustu-acik: duzeltmesiz sayfa/pencere yuksekligi 2463/900
+GECTI masaustu-acik: konsol temiz 
+GECTI masaustu-koyu: tek kaydirma cubugu 
+GECTI masaustu-koyu: yana tasma yok 
+GECTI masaustu-koyu: kontrast >= 4.5 
+GECTI masaustu-koyu: dokunma >= 44 
+GECTI masaustu-koyu: konsol temiz 
+GECTI hal-yok: tasma ve kontrast 
+GECTI hal-bolumsuz: tasma ve kontrast 
+GECTI hal-hata: tasma ve kontrast 
+GECTI hal-yukleniyor: tasma ve kontrast 
+GECTI hal-eski: tasma ve kontrast 
+HEPSI GECTI
