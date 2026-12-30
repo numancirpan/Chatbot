@@ -201,6 +201,8 @@ jobs:
           if [ "$TAKIP_EKLE" = "1" ]; then SETS="$SETS takip"; fi
           SETS="$SETS pilot_makine pilot_isletme pilot_mimarlik pilot_orman"
           if [ "$INGILIZCE_EKLE" = "1" ]; then SETS="$SETS english"; fi
+          # 30 Aralik gecesi gunluk haktan ~100 istek kaldi: yalniz takip testi (43 istek) sorulur, gerisi yarin.
+          SETS="takip"
           for SET in $SETS; do
             if [ "$SET" = "takip" ]; then
               # Zincirler tek sohbette sorulur; cikti takip_answers.json (hakem ayni komutla okur).
