@@ -1028,8 +1028,8 @@ class RAGChatbot:
         return code_rule + (
             f"- Öğrenci {own} öğrencisi, ama sorusu {other} ile ilgili bir bölüm, ders kodu ya da belge "
             f"anıyor. İlk cümlede bunun {other} için olduğunu söyle, kuralı {other} kuralı olarak yaz ve {own} "
-            f"öğrencisi için geçerli olduğunu ima etme. Kanıtlarda {own} için bilgi yoksa bunu da belirt. Öğrencinin "
-            f"bölümünü nereden bildiğini yazma.\n"
+            f"öğrencisi için geçerli olduğunu ima etme. Kanıtlarda {own} için bilgi yoksa bunu da belirt. Hangi "
+            f"bölümün öğrencisi olduğunu nereden bildiğini yazma.\n"
         ) + self._exam_rule(query)
 
 
