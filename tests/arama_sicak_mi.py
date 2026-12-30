@@ -8,7 +8,7 @@ import urllib.request
 import uuid
 
 url = sys.argv[1].rstrip("/") + "/api/chat/stream"
-for pause in (0, 0, 0, 0, 120, 0, 0, 240, 0, 0):
+for pause in (0, 0, 0, 0, 0):
     time.sleep(pause)
     body = {"query": "Zorunlu staj kaç iş günü?", "session_id": f"sicak-{uuid.uuid4()}", "language": "tr", "deneme": True}
     request = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "X-Tarayici": str(uuid.uuid4())})
