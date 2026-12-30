@@ -1,74 +1,37 @@
-GECTI  mobil-acik: ana ekran yana taşmıyor 
-GECTI  masaustu-koyu: ana ekran yana taşmıyor 
-GECTI  mobil-acik: ana ekran tam sığıyor, manzaranın altında boşluk yok 704,704,704
-GECTI  masaustu-koyu: ana ekran tam sığıyor, manzaranın altında boşluk yok 740,740,740
-GECTI  masaustu-acik: ana ekran yana taşmıyor 
-GECTI  masaustu-acik: ana ekran tam sığıyor, manzaranın altında boşluk yok 740,740,740
-GECTI  mobil-acik: sohbet yana taşmıyor 
-GECTI  masaustu-koyu: sohbet yana taşmıyor 
-GECTI  masaustu-acik: sohbet yana taşmıyor 
-GECTI  masaustu-koyu: hatada tekrar dene var 
-GECTI  masaustu-koyu: konsol temiz ["error Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
-GECTI  masaustu-acik: hatada tekrar dene var 
-GECTI  masaustu-acik: konsol temiz ["error Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
-GECTI  mobil-acik: hatada tekrar dene var 
-GECTI  mobil-acik: konsol temiz ["error Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
-GECTI  masaustu-en: ana ekran yana taşmıyor 
-GECTI  mobil-koyu: ana ekran yana taşmıyor 
-GECTI  masaustu-en: ana ekran tam sığıyor, manzaranın altında boşluk yok 740,740,740
-GECTI  mobil-koyu: ana ekran tam sığıyor, manzaranın altında boşluk yok 704,704,704
-GECTI  mobil-en: ana ekran yana taşmıyor 
-GECTI  mobil-en: ana ekran tam sığıyor, manzaranın altında boşluk yok 704,704,704
-GECTI  masaustu-en: sohbet yana taşmıyor 
-GECTI  mobil-koyu: sohbet yana taşmıyor 
-GECTI  mobil-en: sohbet yana taşmıyor 
-GECTI  masaustu-en: hatada tekrar dene var 
-GECTI  masaustu-en: konsol temiz ["error Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
-GECTI  mobil-koyu: hatada tekrar dene var 
-GECTI  mobil-koyu: konsol temiz ["error Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
-GECTI  mobil-en: hatada tekrar dene var 
-GECTI  mobil-en: konsol temiz ["error Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
-GECTI  masaustu: geçişte yalnız transform ve opacity oynuyor opacity,transform
-GECTI  soru + 30 ms sonra yeni sohbet: soru ekranı düzgün 
-GECTI  soru + 30 ms: hiçbir parça sönük kalmadı 
-GECTI  soru + 100 ms sonra yeni sohbet: soru ekranı düzgün 
-GECTI  soru + 100 ms: hiçbir parça sönük kalmadı 
-GECTI  masaustu: kutu aşağıda 
-GECTI  masaustu: yeni sohbette kutu ve bina yerine döndü 
-GECTI  masaustu: geçiş sonrası çalışan animasyon kalmadı 
-GECTI  mobil: geçişte yalnız transform ve opacity oynuyor opacity,transform
-GECTI  soru + 30 ms: yanıt arkada tamamlandı, geçmişten açılıyor 
-GECTI  soru + 30 ms: konsol temiz []
-GECTI  soru + 100 ms: yanıt arkada tamamlandı, geçmişten açılıyor 
-GECTI  soru + 100 ms: konsol temiz []
-GECTI  soru + 200 ms sonra yeni sohbet: soru ekranı düzgün 
-GECTI  soru + 200 ms: hiçbir parça sönük kalmadı 
-GECTI  mobil: kutu aşağıda 
-GECTI  mobil: yeni sohbette kutu ve bina yerine döndü 
-GECTI  mobil: geçiş sonrası çalışan animasyon kalmadı 
-GECTI  soru + 400 ms sonra yeni sohbet: soru ekranı düzgün 
-GECTI  soru + 400 ms: hiçbir parça sönük kalmadı 
-GECTI  geçişin 40. ms'sinde durdurma çalışıyor 
-GECTI  soru + 200 ms: yanıt arkada tamamlandı, geçmişten açılıyor 
-GECTI  soru + 200 ms: konsol temiz []
-GECTI  soru + 400 ms: yanıt arkada tamamlandı, geçmişten açılıyor 
-GECTI  soru + 400 ms: konsol temiz []
-GECTI  geçişin 250. ms'sinde durdurma çalışıyor 
-GECTI  hareketi azalt: sohbet hemen geldi 
-GECTI  hareketi azalt: animasyon yok, pencereler yanık {"n":0,"lit":true}
-GECTI  eski kayıtlar tarih gruplarında Dün,Son 7 gün,Daha eski
-GECTI  kısa ekran: manzaranın altında boşluk yok 
-GECTI  eski sohbet açılıyor 
-GECTI  sohbetten sohbete geçiş 
-GECTI  silince liste kısalıyor 
-GECTI  kısa ekran: taşma yok 
-GECTI  geri alınca sohbet yeniden açık 
-GECTI  ilk açılışta sohbet kodu beklenmiyor, sonra arkadan iniyor index-qi2DoZVA.js
-GECTI  sekme ikonu 
-GECTI  yönetim sayfası açılıyor 
-GECTI  sohbet kodu inmezse açıklama ve yenile düğmesi 
-GECTI  8 sn sonra geri al kapanıyor 
-GECTI  gizli panel hatırlanıyor 
-GECTI  örnek sorular bölüme göre 
-GECTI  geçmiş: konsol temiz []
+GECTI  ok-mobil-koyu-sonra: Vazgeç ve Gönder basılabilir 
+GECTI  ok-mobil-koyu-sonra: form düğmeleriyle görünür 
+GECTI  ok-mobil-acik-sonra: Vazgeç ve Gönder basılabilir 
+GECTI  ok-mobil-acik-sonra: form düğmeleriyle görünür 
+GECTI  ok-mobil-koyu-sonra: ok gizli 
+GECTI  ok-mobil-acik-sonra: ok gizli 
+ESKI   ok-mobil-koyu-once düğmeler açıkta: false form tam görünür: false
+ESKI   ok-mobil-acik-once düğmeler açıkta: false form tam görünür: false
+GECTI  ok-mobil-acik-sonra: form kapalıyken yukarıda ok çıkıyor 
+GECTI  ok-mobil-koyu-sonra: form kapalıyken yukarıda ok çıkıyor 
+GECTI  ok-mobil-koyu-sonra: ok en alta indiriyor ve kayboluyor 
+GECTI  ok-mobil-acik-sonra: ok en alta indiriyor ve kayboluyor 
+GECTI  ok-mobil-acik-sonra: önceki yanıtın formunda da düğmeler açıkta 
+GECTI  ok-mobil-koyu-sonra: önceki yanıtın formunda da düğmeler açıkta 
+ESKI   ok-masaustu-acik-once düğmeler açıkta: false form tam görünür: false
+GECTI  ok-masaustu-acik-sonra: Vazgeç ve Gönder basılabilir 
+GECTI  ok-masaustu-acik-sonra: form düğmeleriyle görünür 
+GECTI  ok-masaustu-acik-sonra: ok gizli 
+GECTI  ok-mobil-koyu-sonra: gönderince ok geri geliyor 
+GECTI  ok-mobil-koyu-sonra: konsol temiz []
+GECTI  ok-mobil-acik-sonra: gönderince ok geri geliyor 
+GECTI  ok-mobil-acik-sonra: konsol temiz []
+GECTI  ok-masaustu-acik-sonra: form kapalıyken yukarıda ok çıkıyor 
+GECTI  ok-masaustu-acik-sonra: ok en alta indiriyor ve kayboluyor 
+GECTI  ok-masaustu-acik-sonra: önceki yanıtın formunda da düğmeler açıkta 
+ESKI   ok-masaustu-koyu-once düğmeler açıkta: false form tam görünür: false
+GECTI  ok-masaustu-koyu-sonra: Vazgeç ve Gönder basılabilir 
+GECTI  ok-masaustu-koyu-sonra: form düğmeleriyle görünür 
+GECTI  ok-masaustu-koyu-sonra: ok gizli 
+GECTI  ok-masaustu-acik-sonra: gönderince ok geri geliyor 
+GECTI  ok-masaustu-acik-sonra: konsol temiz []
+GECTI  ok-masaustu-koyu-sonra: form kapalıyken yukarıda ok çıkıyor 
+GECTI  ok-masaustu-koyu-sonra: ok en alta indiriyor ve kayboluyor 
+GECTI  ok-masaustu-koyu-sonra: önceki yanıtın formunda da düğmeler açıkta 
+GECTI  ok-masaustu-koyu-sonra: gönderince ok geri geliyor 
+GECTI  ok-masaustu-koyu-sonra: konsol temiz []
 HEPSI GECTI
