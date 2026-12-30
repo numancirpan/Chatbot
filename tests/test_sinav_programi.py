@@ -91,7 +91,10 @@ def test_program_sayfasinin_bu_sabahki_duyurusu_da_basta_kalir(bot):
     query = "Veritabanı Yönetim Sistemleri final sınavı ne zaman?"
     page = session.chunks[session._exam_page_index(query)]
     fresh = dict(page, chunk_id="duyuru:bm/1", duyuru={})
-    session.announcement_search = SimpleNamespace(merge=lambda results, *_: [r for r in results if r["chunk_id"] != page["chunk_id"]] + [fresh])
+    session.announcement_search = SimpleNamespace(
+        mark_replaced=lambda results: results,
+        merge=lambda results, *_: [r for r in results if r["chunk_id"] != page["chunk_id"]] + [fresh],
+    )
     found = session.hybrid_search(query, k=20)
     assert found[0]["chunk_id"] == "duyuru:bm/1" and len({chunk["chunk_id"] for chunk in found}) == len(found)
 
