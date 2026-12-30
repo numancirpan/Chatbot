@@ -6,7 +6,7 @@ import { I18nProvider } from "@/i18n";
 const TODAY = new Date().toISOString().slice(0, 10);
 const STATS = {
   feedback: { total: 3, up: 1, down: 2, daily: [{ day: TODAY, up: 1, down: 1 }] },
-  questions: { days: 30, by_status: { yanit: 3, kaynak_yok: 1, kota: 4, sohbet: 9 }, answered: 3, unanswered: 1, answer_rate: 0.75 },
+  questions: { days: 30, by_status: { yanit: 3, kaynak_yok: 1, kota: 4, sohbet: 9 }, answered: 3, unanswered: 1, answer_rate: 0.75, first_token_p90_ms: 4210 },
   data: { documents: 330, chunks: 3132, last_crawled: "2026-12-24" },
   model: "gemini-test",
 };
@@ -14,6 +14,7 @@ const item = (id: number, rating: "up" | "down") => ({
   id,
   created_at: "2026-12-24T18:00:00+00:00",
   rating,
+  user_reason: rating === "down" ? "eski" : "",
   query: `soru ${id}`,
   answer: "Sayın öğrencimiz,\nCevap metni.",
   note: rating === "down" ? "Tarih eksik" : "",
@@ -35,6 +36,7 @@ const question = (id: number, status: string, extra = {}) => ({
   program: "isletme",
   language: "tr",
   duration_ms: 2340,
+  first_token_ms: id % 2 ? null : 1480,
   sources: ["https://content.duzce.edu.tr/file/1", "javascript:alert(1)"],
   review: "yeni",
   admin_note: "",
@@ -211,6 +213,7 @@ describe("yönetim paneli", () => {
     expect(screen.getByText("4 sorunun 3 tanesi")).toBeInTheDocument();
     expect(screen.getByText("Kota").nextSibling).toHaveTextContent("4");
     expect(screen.getByText("Kesinti").nextSibling).toHaveTextContent("0");
+    expect(screen.getByText("İlk kelimeyi bekleme süresi").nextSibling).toHaveTextContent("10 sorudan 9'unda en çok 4,2 sn");
     expect(screen.queryByText("Sohbet")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Cevapsızları göster (1)" }));
     expect(await screen.findByText("kayıtlı soru 8")).toBeInTheDocument();
@@ -218,11 +221,12 @@ describe("yönetim paneli", () => {
   });
 
   it("soru yokken oran yerine çizgi gösterir", async () => {
-    const questions = { days: 30, by_status: {}, answered: 0, unanswered: 0, answer_rate: null };
+    const questions = { days: 30, by_status: {}, answered: 0, unanswered: 0, answer_rate: null, first_token_p90_ms: null };
     mockAdmin(undefined, () => Response.json({ ...STATS, questions }));
     await open();
     await signIn();
     expect(await screen.findByText("–")).toBeInTheDocument();
+    expect(screen.queryByText("İlk kelimeyi bekleme süresi")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Cevapsızları/ })).not.toBeInTheDocument();
   });
 
@@ -234,10 +238,13 @@ describe("yönetim paneli", () => {
     const first = (await screen.findByText("kayıtlı soru 8")).closest("li")!;
     expect(first).toHaveTextContent("Kaynak yok");
     expect(first).toHaveTextContent("İşletme");
-    expect(first).toHaveTextContent("2,3 sn");
+    expect(first).toHaveTextContent("ilk kelime 1,5 sn, toplam 2,3 sn");
     expect(first).toHaveTextContent("Modelin incelediği belgeler (2)");
     expect(document.querySelector('a[href^="javascript"]')).toBeNull();
     expect(screen.getByText("kayıtlı soru 7").closest("li")).toHaveTextContent("Modele belge gitmedi.");
+    // Ölçüm başlamadan önceki kayıtta yalnız toplam süre var.
+    expect(screen.getByText("kayıtlı soru 7").closest("li")).toHaveTextContent("2,3 sn");
+    expect(screen.getByText("kayıtlı soru 7").closest("li")).not.toHaveTextContent("ilk kelime");
 
     await userEvent.click(screen.getByRole("button", { name: "Daha eskileri göster" }));
     expect(await screen.findByText("kayıtlı soru 6")).toBeInTheDocument();
@@ -329,6 +336,18 @@ describe("yönetim paneli", () => {
     await waitFor(() => expect(saved).toHaveLength(1));
     expect(saved[0]).toMatch(/^geri-bildirimler-\d{4}-\d\d-\d\d\.csv$/);
     expect(seen.at(-1)).toMatchObject({ path: "/admin/feedback.csv?review=yeni&q=staj+g%C3%BCn%C3%BC", auth: "Bearer jeton-1" });
+  });
+
+  it("öğrencinin seçtiği nedeni gösterir ve ona göre süzer", async () => {
+    const { seen } = mockAdmin();
+    await open();
+    await signIn();
+    await openTab("Geri bildirimler");
+    const down = (await screen.findByText("soru 2")).closest("li")!;
+    expect(down).toHaveTextContent("Kullanıcının nedeni: Eski bilgi");
+    expect(screen.getByText("soru 3").closest("li")).not.toHaveTextContent("Kullanıcının nedeni");
+    await userEvent.selectOptions(screen.getByLabelText("Kullanıcının nedeni"), "Yanlış");
+    await waitFor(() => expect(seen.at(-1)!.path).toBe("/admin/feedback?user_reason=yanlis&limit=20"));
   });
 
   it("kaydederken oturum bitmişse giriş ekranına döner", async () => {

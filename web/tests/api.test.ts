@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { answerKind, copyText, dailyQuotaResetHour, displayText, linkCitations } from "@/lib/answer";
 import { ApiError, streamChat } from "@/lib/api";
-import { ANSWER, answerEvents, BUSY, event, mockApi, NO_ANSWER, streamOf } from "./helpers";
+import { remaining } from "@/lib/question-limit";
+import { ANSWER, answerEvents, BUSY, event, limited, mockApi, NO_ANSWER, streamOf } from "./helpers";
 
 const params = { query: "Kaç AKTS?", sessionId: "s1", programScope: "bilgisayar_muhendisligi", language: "tr" as const };
-const source = { title: "D.Ü. Yaz Okulu Yönergesi", url: "https://content.duzce.edu.tr/file/1", number: 1 };
+const source = { title: "D.Ü. Yaz Okulu Yönergesi", url: "https://content.duzce.edu.tr/file/1", number: 1, passages: [] };
 
 describe("streamChat", () => {
   it.each([1, 7, 64, 1_000_000])("akış %d baytlık parçalarla gelse de aynı sonucu verir", async (size) => {
@@ -12,9 +13,20 @@ describe("streamChat", () => {
     const tokens: string[] = [];
     const evidence = vi.fn();
     const answer = await streamChat(params, { onToken: (text) => tokens.push(text), onEvidence: evidence });
-    expect(answer).toEqual({ text: ANSWER, sources: [source], kind: "answer" });
+    expect(answer).toEqual({ text: ANSWER, sources: [source], kind: "answer", suggestions: [], contact: null });
     expect(tokens.join("")).toBe(ANSWER);
     expect(evidence).toHaveBeenCalledWith(["D.Ü. Yaz Okulu Yönergesi"]);
+  });
+
+  it("madde, alıntı, öneri ve iletişimi okur", async () => {
+    const kaynak = { baslik: "Yönerge", url: "https://a", kaynak_no: 2, dayanaklar: [{ kaynak_no: 2, madde: "7", alinti: "Cümle." }] };
+    const iletisim = { birim: "Sekreterlik", telefon: "0380 000 00 00", dahili: null, eposta: null, kaynak: "https://b", kontrol: "2026-12-30" };
+    mockApi(() => new Response(streamOf(answerEvents(ANSWER, [kaynak], "yanit", undefined, { oneriler: ["Soru?"], iletisim }).join(""))));
+    expect(await streamChat(params)).toMatchObject({
+      sources: [{ number: 2, passages: [{ number: 2, article: "7", quote: "Cümle." }] }],
+      suggestions: ["Soru?"],
+      contact: { unit: "Sekreterlik", phone: "0380 000 00 00", extension: null, email: null, url: "https://b", checked: "2026-12-30" },
+    });
   });
 
   it("isteği mevcut API'nin alanlarıyla gönderir", async () => {
@@ -36,6 +48,44 @@ describe("streamChat", () => {
     const error = await streamChat(params).catch((caught: unknown) => caught);
     expect(error).toBeInstanceOf(ApiError);
     expect((error as ApiError).kind).toBe(kind);
+  });
+});
+
+describe("soru sınırı", () => {
+  it("her soru aynı tarayıcı kimliğini taşır, kimlik tarayıcıda saklanır", async () => {
+    const calls = mockApi();
+    await streamChat(params);
+    await streamChat({ ...params, sessionId: "s2" });
+    const [first, second] = calls.map((call) => call.headers.get("X-Tarayici"));
+    expect(first).toBeTruthy();
+    expect(second).toBe(first);
+  });
+
+  it.each([
+    ["tarayici", "dakika", "minute"],
+    ["tarayici", "gun", "day"],
+    ["ag", "gun", "network"],
+  ] as const)("%s/%s sınırı %s nedeniyle ve bitiş anıyla döner", async (kapsam, pencere, reason) => {
+    mockApi(() => limited(kapsam, pencere, 30));
+    const error = (await streamChat(params).catch((caught: unknown) => caught)) as ApiError;
+    expect(error.limit?.reason).toBe(reason);
+    expect(error.limit!.until - Date.now()).toBeGreaterThan(29_000);
+  });
+
+  it("başka bir 429 soru sınırı sayılmaz", async () => {
+    mockApi(() => Response.json({ detail: "Cok fazla yanlis deneme" }, { status: 429 }));
+    const error = (await streamChat(params).catch((caught: unknown) => caught)) as ApiError;
+    expect(error).toMatchObject({ kind: "server", status: 429, limit: undefined });
+  });
+
+  it.each([
+    [200, "seconds", 1, 0],
+    [59_000, "seconds", 59, 0],
+    [59_500, "minutes", 1, 0],
+    [59 * 60_000 + 1, "hours", 1, 0],
+    [200 * 60_000, "hours", 3, 20],
+  ])("kalan %d ms → %s %d %d", (ms, unit, n, minutes) => {
+    expect(remaining(ms)).toEqual({ unit, n, minutes });
   });
 });
 

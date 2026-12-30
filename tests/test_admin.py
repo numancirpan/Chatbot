@@ -108,6 +108,13 @@ def test_geri_bildirim_listesi_sayfalanir_ve_suzulur(make_client):
     assert [row["note"] for row in down] == ["not 3", "not 1"]
     assert http.get("/admin/feedback?limit=1000", headers=headers).status_code == 422
 
+    store.add(rating="down", query="soru 5", answer="cevap", user_reason="eski")
+    dated = http.get("/admin/feedback?rating=down&user_reason=eski", headers=headers).json()["items"]
+    assert [(row["query"], row["user_reason"]) for row in dated] == [("soru 5", "eski")]
+    assert len(http.get("/admin/feedback?rating=down&user_reason=", headers=headers).json()["items"]) == 2  # nedensizler
+    assert http.get("/admin/feedback?user_reason=baska", headers=headers).status_code == 422
+    assert "user_reason" in http.get("/admin/feedback.csv", headers=headers).text.splitlines()[0]
+
 
 def test_istatistik(make_client):
     http, _, api = make_client()

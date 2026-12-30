@@ -119,7 +119,7 @@ class LLMError(RuntimeError):
     """LLM'e ulasilamadi, zaman asimi oldu ya da cevap beklenen bicimde degil.
 
     quota: neden kota ya da hiz siniriysa (HTTP 429) True; arayuz bunu kesintiden ayirir.
-    transient: hata gecici (servis mesgul, baglanti koptu); ilk parcadan once yeniden denenebilir.
+    transient: hata gecici (servis mesgul, baglanti koptu); ekrana yazi cikmadiysa yeniden denenebilir.
     """
 
     def __init__(self, message: str = "", *, quota: bool = False, transient: bool = False, quota_kind: str = ""):
@@ -307,6 +307,11 @@ class OpenAICompatibleProvider(LLMProvider):
             wait = base * (2**attempt)
         return max(0.0, min(wait, self.MAX_WAIT_SECONDS))
 
+    @staticmethod
+    def _attempts(quota: bool) -> int:
+        """Bir istek en fazla kac kez gonderilir: kota (429) ve gecici sunucu hatasinin sayisi ayridir."""
+        return max(0, settings.LLM_MAX_RETRIES if quota else settings.LLM_SERVER_RETRIES) + 1
+
     def _timeout(self, timeout: Optional[int]):
         read = timeout or settings.LLM_TIMEOUT_SECONDS
         return (min(self.CONNECT_TIMEOUT_SECONDS, read), read)
@@ -344,7 +349,7 @@ class OpenAICompatibleProvider(LLMProvider):
     def generate_json(self, model, prompt, schema, *, options=None, timeout=None, chat=False) -> str:
         payload = self._payload(model, prompt, schema, options)
         url = f"{self.base_url}/chat/completions"
-        attempts = max(0, settings.LLM_MAX_RETRIES) + 1
+        attempts = max(self._attempts(quota=True), self._attempts(quota=False))
         last_error = "bilinmeyen hata"
         quota = False
         kind = ""
@@ -393,7 +398,7 @@ class OpenAICompatibleProvider(LLMProvider):
                         return strip_code_fence(content)
             if attempt < attempts - 1:
                 wait = self._wait_seconds(attempt, response, status)
-                if waited + wait > settings.LLM_MAX_WAIT_SECONDS:
+                if attempt + 1 >= self._attempts(quota) or waited + wait > settings.LLM_MAX_WAIT_SECONDS:
                     # Ogrenciyi bosuna bekletmemek icin: bekleme ust siniri asilacaksa hemen vazgecilir.
                     attempts = attempt + 1
                     break
@@ -410,13 +415,14 @@ class OpenAICompatibleProvider(LLMProvider):
         """Cevabi yazildikca verir (Server-Sent Events: "data: {...}" satirlari, sonda "data: [DONE]").
 
         Yeniden deneme yalniz ilk parcadan ONCE yapilir: ekrana yazi gittikten sonra bastan baslamak
-        ayni cumleyi iki kez gosterirdi. Akis yarida koparsa LLMError; cagiran kod kesinti cevabini verir.
+        ayni cumleyi iki kez gosterirdi. Akis yarida koparsa LLMError (transient): ekrana yazi gidip gitmedigini
+        cagiran kod bilir, gitmediyse bastan isteyebilir.
         Servis akisli istegi tanimazsa (HTTP 400) ya da duz JSON dondururse cevap tek parca alinir.
         """
         payload = {**self._payload(model, prompt, schema, options), "stream": True}
         # Sikistirilmis akista parcalar tamponda bekleyebilir; duz metin istenir.
         headers = {**self._headers(), "Accept-Encoding": "identity"}
-        attempts = max(0, settings.LLM_MAX_RETRIES) + 1
+        attempts = max(self._attempts(quota=True), self._attempts(quota=False))
         last_error = "bilinmeyen hata"
         quota = False
         kind = ""
@@ -455,7 +461,7 @@ class OpenAICompatibleProvider(LLMProvider):
                         return
             except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError) as exc:
                 if started:
-                    raise LLMError(f"LLM servisi akisi yarida kesildi ({self.base_url}): {exc}") from exc
+                    raise LLMError(f"LLM servisi akisi yarida kesildi ({self.base_url}): {exc}", transient=True) from exc
                 last_error = f"baglanti/zaman asimi: {exc}"
                 quota = False
             except LLMError as exc:
@@ -469,28 +475,21 @@ class OpenAICompatibleProvider(LLMProvider):
             except ValueError as exc:
                 # Ilk parcadan once bozuk akis satiri: baglanti yarim veri getirmis; yeniden denenir.
                 if started:
-                    raise LLMError(f"LLM servisi akisi yarida bozuldu ({self.base_url}): {exc}") from exc
+                    raise LLMError(f"LLM servisi akisi yarida bozuldu ({self.base_url}): {exc}", transient=True) from exc
                 last_error = f"bozuk akis satiri: {exc}"
                 quota = False
             except (requests.RequestException, KeyError, IndexError, TypeError, AttributeError) as exc:
                 raise LLMError(f"LLM servisi akis istegi basarisiz ({self.base_url}): {exc}") from exc
-            if attempt < attempts - 1:
-                wait = self._wait_seconds(attempt, response, status)
-                if waited + wait > settings.LLM_MAX_WAIT_SECONDS:
-                    raise LLMError(
-                        f"LLM servisi istegi basarisiz ({self.base_url}), {attempt + 1} deneme: {last_error}",
-                        quota=quota,
-                        quota_kind=kind if quota else "",
-                    )
-                _notify_wait(wait)
-                time.sleep(wait)
-                waited += wait
-        else:
-            raise LLMError(
-                f"LLM servisi istegi basarisiz ({self.base_url}), {attempts} deneme: {last_error}",
-                quota=quota,
-                quota_kind=kind if quota else "",
-            )
+            wait = self._wait_seconds(attempt, response, status)
+            if attempt + 1 >= self._attempts(quota) or waited + wait > settings.LLM_MAX_WAIT_SECONDS:
+                raise LLMError(
+                    f"LLM servisi istegi basarisiz ({self.base_url}), {attempt + 1} deneme: {last_error}",
+                    quota=quota,
+                    quota_kind=kind if quota else "",
+                )
+            _notify_wait(wait)
+            time.sleep(wait)
+            waited += wait
         yield self.generate_json(model, prompt, schema, options=options, timeout=timeout)
 
     def _stream_pieces(self, response) -> Iterator[str]:
@@ -562,6 +561,7 @@ class StubProvider(LLMProvider):
 
     def generate_json(self, model, prompt, schema, *, options=None, timeout=None, chat=False) -> str:
         self.calls.append({"model": model, "prompt": prompt, "options": options or {}, "chat": chat})
+        time.sleep(settings.STUB_SECONDS)
         return json.dumps(_stub_value(schema), ensure_ascii=False)
 
     def list_models(self) -> List[str]:

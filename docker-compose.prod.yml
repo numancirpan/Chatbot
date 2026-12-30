@@ -51,7 +51,9 @@ services:
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:?SITE_ADDRESS .env icinde tanimli olmali}
     volumes:
-      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Dosya degil klasor baglanir: git pull dosyayi yenisiyle degistirince tek dosyalik baglama eskisini
+      # gormeye devam ediyordu. Caddyfile degisince: docker compose -f docker-compose.prod.yml restart caddy
+      - ./deploy:/etc/caddy:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

@@ -1,4 +1,4 @@
-import { ApiError, request } from "@/lib/api";
+import { ApiError, request, type UserReason } from "@/lib/api";
 
 // Yönetim uçları: POST /admin/login, /admin/logout; GET /admin/stats, /admin/feedback, /admin/questions
 // (.csv ile dosya olarak), /admin/groups, /admin/candidates; iş takibi için PATCH /admin/feedback/{id},
@@ -21,6 +21,8 @@ export interface FeedbackItem extends Tracking {
   id: number;
   created_at: string;
   rating: "up" | "down";
+  /** Öğrencinin seçtiği neden; yöneticinin verdiği reason'dan ayrıdır. Beğenide ve eski kayıtlarda boştur. */
+  user_reason: UserReason;
   query: string;
   answer: string;
   note: string;
@@ -46,6 +48,8 @@ export interface QuestionItem extends Tracking {
   program: string;
   language: string;
   duration_ms: number;
+  /** Öğrenci ilk kelimeyi kaç ms sonra gördü; sabit yanıtlarda ve ölçüm başlamadan önceki kayıtlarda null. */
+  first_token_ms: number | null;
   /** Cevabın kaynakları; cevap bulunamadıysa modelin incelediği belgeler. */
   sources: string[];
 }
@@ -64,6 +68,8 @@ export interface Stats {
     unanswered: number;
     /** Orana giren soru yoksa null. */
     answer_rate: number | null;
+    /** İlk kelime 10 sorudan 9'unda en geç bu sürede geldi; ölçüm yoksa null. */
+    first_token_p90_ms: number | null;
   };
   data: { documents: number; chunks: number; last_crawled: string };
   model: string;
@@ -137,11 +143,13 @@ export const getStats = () => call<Stats>("/admin/stats");
 
 export interface FeedbackQuery {
   rating: Rating;
+  /** "" hepsi demektir. */
+  user_reason: UserReason;
   review: Review | null;
   q: string;
 }
 
-const feedbackParams = ({ rating, review, q }: FeedbackQuery) => params({ rating, review, q });
+const feedbackParams = ({ rating, user_reason, review, q }: FeedbackQuery) => params({ rating, user_reason, review, q });
 
 export const getFeedback = (query: FeedbackQuery, beforeId: number | null = null) =>
   call<Page<FeedbackItem>>(`/admin/feedback?${paged(feedbackParams(query), beforeId)}`);

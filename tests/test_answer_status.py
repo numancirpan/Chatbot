@@ -91,6 +91,7 @@ def test_son_denemenin_nedeni_gecerli(monkeypatch, statuses, quota):
     monkeypatch.setattr(llm.requests, "post", lambda *a, **k: replies.pop(0))
     monkeypatch.setattr(llm.time, "sleep", lambda seconds: None)
     monkeypatch.setattr(llm.settings, "LLM_MAX_RETRIES", 1)
+    monkeypatch.setattr(llm.settings, "LLM_SERVER_RETRIES", 1)
     with pytest.raises(LLMError) as caught:
         llm.OpenAICompatibleProvider("http://x.test", "k").generate_json("m", "istem", {})
     assert caught.value.quota is quota

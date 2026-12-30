@@ -1,6 +1,8 @@
 import { ArrowUpIcon, SquareIcon } from "lucide-react";
 import { useLayoutEffect, useRef, type FormEvent, type KeyboardEvent } from "react";
+import { QuestionLength } from "@/components/QuestionLength";
 import { Button } from "@/components/ui/button";
+import { MAX_QUESTION_CHARS } from "@/config/limits";
 import { useI18n } from "@/i18n";
 import { isTrial } from "@/lib/trial";
 import { useMediaQuery } from "@/lib/use-media-query";
@@ -55,14 +57,14 @@ export function Composer({ value, onChange, onSend, onStop, running, first, clas
   return (
     <form
       onSubmit={submit}
-      className={cn("flex items-end gap-2 rounded-2xl border-[1.5px] bg-card p-1.5 pl-4 text-foreground focus-within:border-link", className)}
+      className={cn("flex flex-wrap items-end gap-x-2 rounded-2xl border-[1.5px] bg-card p-1.5 pl-4 text-foreground focus-within:border-link", className)}
     >
       <textarea
         ref={input}
         id="soru"
         autoFocus={mouse}
         rows={1}
-        maxLength={2000}
+        maxLength={MAX_QUESTION_CHARS}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
@@ -74,6 +76,7 @@ export function Composer({ value, onChange, onSend, onStop, running, first, clas
       <Button type="submit" size="icon" disabled={!running && value.trim().length < 2} aria-label={t(running ? "composer.stop" : "composer.send")}>
         {running ? <SquareIcon className="size-4! fill-current" /> : <ArrowUpIcon />}
       </Button>
+      <QuestionLength length={value.length} />
     </form>
   );
 }

@@ -1,5 +1,6 @@
 import type { Stats } from "@/admin/api";
 import { Figure, Figures } from "@/admin/Figure";
+import { formatSeconds } from "@/admin/seconds";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 
@@ -7,7 +8,7 @@ import { useI18n } from "@/i18n";
 export function AnswerRate({ questions, onShowUnanswered }: { questions: Stats["questions"]; onShowUnanswered: () => void }) {
   const { t, language } = useI18n();
   const number = (value = 0) => value.toLocaleString(language);
-  const { answered, unanswered, answer_rate: rate, by_status: counts } = questions;
+  const { answered, unanswered, answer_rate: rate, first_token_p90_ms: firstWord, by_status: counts } = questions;
   return (
     <section aria-label={t("admin.questions")} className="space-y-3">
       <Figures className="grid-cols-3">
@@ -21,6 +22,11 @@ export function AnswerRate({ questions, onShowUnanswered }: { questions: Stats["
             </span>
           </span>
         </Figure>
+        {firstWord ? (
+          <Figure label={t("admin.firstWord")} className="col-span-3">
+            {t("admin.firstWordP90", { n: formatSeconds(firstWord, language) })}
+          </Figure>
+        ) : null}
         <Figure label={t("status.quota")}>{number(counts.kota)}</Figure>
         <Figure label={t("status.busy")}>{number(counts.kesinti)}</Figure>
         <Figure label={t("status.error")}>{number(counts.hata)}</Figure>
