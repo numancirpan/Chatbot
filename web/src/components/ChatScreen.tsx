@@ -64,14 +64,16 @@ export function ChatScreen() {
     focusComposer();
   };
 
+  // overflow-hidden değil overflow-clip: hidden kesilen yeri yine de kaydırır; ekran dışındaki bir öğe
+  // odaklanınca tarayıcı bütün sayfayı yukarı iter ve ekran boş kalırdı. clip hiç kaydırmaz.
   return (
     <Stage
       screen={home ? "home" : "chat"}
       leaving={leaving}
       chatId={active.id}
-      className={cn("relative min-h-0 flex-1", home ? "overflow-y-auto" : "overflow-hidden")}
+      className={cn("relative min-h-0 flex-1", home ? "overflow-y-auto" : "overflow-clip")}
     >
-      <div className={cn("relative flex flex-col items-center overflow-hidden", home ? "on-hero min-h-full" : "h-full")}>
+      <div className={cn("relative flex flex-col items-center overflow-clip", home ? "on-hero min-h-full" : "h-full")}>
         <CampusScene hidden={!home} lit={leaving ? WINDOW_COUNT : Math.min(WINDOW_COUNT, Math.ceil(draft.trim().length / 4))} />
         {home ? <WelcomeTitle /> : null}
         {!home && View ? <View /> : null}
