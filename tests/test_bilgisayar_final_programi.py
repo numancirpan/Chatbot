@@ -1,7 +1,7 @@
 """Bilgisayar'in final programi: bot, Numan'in gonderdigi Google tablosunu satir satir aynen tasir.
 
-tests/veri/bilgisayar-final-2026-12-30.csv tablonun 30 Aralik 2026'da uc kez okunan halidir. Bolum tabloyu degistirirse
-once bu dosya, sonra veri yenilenir; ikisi ayri kalirsa bu test duser.
+tests/veri/bilgisayar-final.csv tablonun kendisidir (ilk hali 30 Aralik 2026'da uc kez okundu). Bolum tabloyu degistirince
+sabah karsilastirmasi (pipeline/kaynak_bildir.py) veriyle birlikte yeniler; ikisi ayri kalirsa bu test duser.
 """
 import csv
 import re
@@ -15,7 +15,7 @@ from tests.test_uluslararasi_hedef import _bm25_bot
 
 UNIT = "bilgisayar_muhendisligi"
 TITLE = "Bilgisayar Mühendisliği - 2026-2027 Güz Final Sınav Programı"
-ROWS = list(csv.DictReader((Path(__file__).parent / "veri" / "bilgisayar-final-2026-12-30.csv").open(encoding="utf-8")))
+ROWS = list(csv.DictReader((Path(__file__).parent / "veri" / "bilgisayar-final.csv").open(encoding="utf-8")))
 ROW = re.compile(r"(\d+) OCAK (\S+) \| (\d\d:\d\d) \| (\d)\.SINIF \| (\S+) ([^|]+?) \| ([^|]+?)(?: \| (.+))?")
 DAYS = {"Pazartesi": "PAZARTESİ", "Salı": "SALI", "Çarşamba": "ÇARŞAMBA", "Perşembe": "PERŞEMBE", "Cuma": "CUMA"}
 PROJECTS = ("İBSPF 109", "MS321", "MS332", "BM439", "BM440", "BM455", "BM465", "BM471", "BM478", "BM496")
@@ -44,7 +44,7 @@ def test_her_satir_tabloyla_ayni(chunks):
             other, name = name.split(" – ")
             code = f"{code}/{other}"
         expected.add((row["sinif"], code, name, DAYS[row["gun"]], row["tarih"], row["baslangic"], row["salon"].rstrip("."), row["not"]))
-    assert len(table) == len(ROWS) == 35 and found == expected
+    assert len(table) == len(ROWS) and found == expected
 
 
 def test_satirlar_modele_alt_alta_gider(chunks):
