@@ -74,6 +74,8 @@ load_env_file(ENV_FILE)
 # --- LLM ---
 # ollama (varsayilan, yerel) | openai (OpenAI uyumlu servis) | stub (sahte, testler icin)
 LLM_PROVIDER = _text("LLM_PROVIDER", "ollama").lower()
+# Yalnizca LLM_PROVIDER=stub icin: sahte model cevabi bu kadar saniye bekletir (CI'daki yuk olcumu)
+STUB_SECONDS = _number("CHATBOT_STUB_SECONDS", 0)
 # Yalnizca LLM_PROVIDER=openai icin: servisin adresi (or. https://.../v1) ve anahtari
 LLM_API_BASE_URL = _text("LLM_API_BASE_URL", "")
 LLM_API_KEY = _text("LLM_API_KEY", "")
@@ -146,6 +148,12 @@ TRANSLATE_ENGLISH = _flag("CHATBOT_TRANSLATE_ENGLISH", True)
 
 # --- API ---
 CORS_ORIGINS = _items("CHATBOT_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
+# Soru siniri (core/limits.py): tarayici basina ve internet adresi basina. 0 = o sinir kapali.
+# Gemini'nin ucretsiz kotasi gunde 500 istek; adres siniri tek yerden gelenin hepsini bitirmesini onler.
+BROWSER_QUESTIONS_PER_MINUTE = _number("CHATBOT_BROWSER_QUESTIONS_PER_MINUTE", 5)
+BROWSER_QUESTIONS_PER_DAY = _number("CHATBOT_BROWSER_QUESTIONS_PER_DAY", 40)
+NETWORK_QUESTIONS_PER_MINUTE = _number("CHATBOT_NETWORK_QUESTIONS_PER_MINUTE", 20)
+NETWORK_QUESTIONS_PER_DAY = _number("CHATBOT_NETWORK_QUESTIONS_PER_DAY", 300)
 # Yonetim paneli sifresi (core/admin.py). Bos ya da 12 karakterden kisaysa panel kapali kalir.
 ADMIN_PASSWORD = _text("CHATBOT_ADMIN_PASSWORD", "")
 # Kullanici geri bildirimlerinin SQLite dosyasi (core/feedback.py). Docker'da var/ bir birime baglanir.

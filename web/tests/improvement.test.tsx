@@ -14,7 +14,7 @@ const GROUP: Group = {
   question_ids: [9, 4],
   feedback_ids: [2],
   records: [
-    { kind: "question", id: 9, created_at: "2026-12-24T18:00:00+00:00", query: "staj defteri teslim", status: "kaynak_yok", answer: "Bilgi bulunamadı.", conversation: "", conversation_size: 1, program: "isletme", language: "tr", duration_ms: 1000, sources: [], ...tracking },
+    { kind: "question", id: 9, created_at: "2026-12-24T18:00:00+00:00", query: "staj defteri teslim", status: "kaynak_yok", answer: "Bilgi bulunamadı.", conversation: "", conversation_size: 1, program: "isletme", language: "tr", duration_ms: 1000, first_token_ms: null, sources: [], ...tracking },
     { kind: "feedback", id: 2, created_at: "2026-12-23T18:00:00+00:00", rating: "down", query: "staj defterini teslim", answer: "Yanlış cevap metni", note: "", sources: [], language: "tr", model: "m", ...tracking },
   ],
 };

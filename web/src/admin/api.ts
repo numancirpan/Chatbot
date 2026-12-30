@@ -46,6 +46,8 @@ export interface QuestionItem extends Tracking {
   program: string;
   language: string;
   duration_ms: number;
+  /** Öğrenci ilk kelimeyi kaç ms sonra gördü; sabit yanıtlarda ve ölçüm başlamadan önceki kayıtlarda null. */
+  first_token_ms: number | null;
   /** Cevabın kaynakları; cevap bulunamadıysa modelin incelediği belgeler. */
   sources: string[];
 }
@@ -64,6 +66,8 @@ export interface Stats {
     unanswered: number;
     /** Orana giren soru yoksa null. */
     answer_rate: number | null;
+    /** İlk kelime 10 sorudan 9'unda en geç bu sürede geldi; ölçüm yoksa null. */
+    first_token_p90_ms: number | null;
   };
   data: { documents: number; chunks: number; last_crawled: string };
   model: string;

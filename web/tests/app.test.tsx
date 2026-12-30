@@ -1,12 +1,12 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { App } from "@/App";
 import { groupByAge } from "@/components/History";
 import { sampleQuestionsFor, site } from "@/config/site";
 import { I18nProvider } from "@/i18n";
 import { ThemeProvider } from "@/lib/theme";
-import { answerEvents, BUSY, event, hanging, mockApi, NO_ANSWER, SOURCE, streamOf } from "./helpers";
+import { answerEvents, BUSY, event, hanging, limited, mockApi, NO_ANSWER, SOURCE, streamOf } from "./helpers";
 
 const open = () =>
   render(
@@ -201,6 +201,45 @@ describe("cevap durumları", () => {
     expect(screen.getByText(/Türkiye saatiyle 1[01]\.00 sonrasında/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Yaz Okulu Yönergesi/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Tekrar dene" })).not.toBeInTheDocument();
+  });
+
+  it("soru sınırında nedeni ve kalan süreyi söyler; süre bitince tekrar dene çıkar", async () => {
+    let attempts = 0;
+    mockApi(() => (++attempts === 1 ? limited("tarayici", "dakika", 28) : respond("Evet. [Kaynak 1]", [SOURCE])()));
+    open();
+    await ask("Sınav ne zaman?");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Kısa sürede çok soru sordunuz");
+    expect(screen.getByText("28 saniye sonra yeniden sorabilirsiniz.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Tekrar dene" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Beğendim" })).not.toBeInTheDocument();
+
+    const later = Date.now() + 29_000;
+    const clock = vi.spyOn(Date, "now").mockImplementation(() => later);
+    const retry = await screen.findByRole("button", { name: "Tekrar dene" }, { timeout: 3000 });
+    clock.mockRestore();
+    expect(screen.getByText("Artık yeniden sorabilirsiniz.")).toBeInTheDocument();
+    await userEvent.click(retry);
+    expect(await screen.findByText("Kaynaklar")).toBeInTheDocument();
+  });
+
+  it("aynı ağdan çok soru geldiyse suçu öğrenciye yüklemez", async () => {
+    mockApi(() => limited("ag", "gun", 200 * 60));
+    open();
+    await ask("Sınav ne zaman?");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Bulunduğunuz ağdan çok soru geldi");
+    expect(screen.getByText("3 saat 20 dakika sonra yeniden sorabilirsiniz.")).toBeInTheDocument();
+  });
+
+  it("yazı alanı 1000 karakterle sınırlıdır; yaklaşınca sayaç, dolunca açıklama çıkar", () => {
+    open();
+    const input = screen.getByLabelText("Sorunuz");
+    expect(input).toHaveAttribute("maxlength", "1000");
+    fireEvent.change(input, { target: { value: "a".repeat(899) } });
+    expect(screen.queryByText(/karakter/)).not.toBeInTheDocument();
+    fireEvent.change(input, { target: { value: "a".repeat(950) } });
+    expect(screen.getByText("950/1000 karakter")).toBeInTheDocument();
+    fireEvent.change(input, { target: { value: "a".repeat(1000) } });
+    expect(screen.getByText("En çok 1000 karakter yazılabilir.")).toHaveAttribute("role", "status");
   });
 
   it("model kapalıysa uyarı, belgeler ve yeniden dene gösterir; beğeni istemez", async () => {

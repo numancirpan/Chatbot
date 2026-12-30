@@ -1,5 +1,6 @@
 import type { Language } from "@/config/site";
 import { answerKind, type AnswerKind } from "@/lib/answer";
+import { browserId, readLimit, type QuestionLimit } from "@/lib/question-limit";
 import { isTrial } from "@/lib/trial";
 
 // Mevcut FastAPI uçlarının istemcisi: POST /chat/stream, /feedback, /reset-memory ve GET /health.
@@ -25,6 +26,8 @@ export class ApiError extends Error {
   constructor(
     readonly kind: "network" | "server",
     readonly status?: number,
+    /** Yalnızca soru sınırı dolduğunda (429): neden ve ne zamana kadar. */
+    readonly limit?: QuestionLimit,
   ) {
     super(kind);
     this.name = "ApiError";
@@ -55,14 +58,17 @@ export async function request(path: string, init?: RequestInit): Promise<Respons
     if (init?.signal?.aborted) throw error; // kullanıcı durdurdu; hata değil
     throw new ApiError("network");
   }
-  if (!response.ok) throw new ApiError("server", response.status);
+  if (!response.ok) {
+    const limit = response.status === 429 ? await readLimit(response) : undefined;
+    throw new ApiError("server", response.status, limit);
+  }
   return response;
 }
 
-const post = (path: string, body: unknown, signal?: AbortSignal) =>
+const post = (path: string, body: unknown, signal?: AbortSignal, headers?: Record<string, string>) =>
   request(path, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...headers },
     body: JSON.stringify(body),
     signal: signal ?? null,
   });
@@ -120,7 +126,7 @@ export async function streamChat(params: ChatParams, handlers: StreamHandlers = 
     language: params.language,
     ...(isTrial() && { deneme: true }),
   };
-  const response = await post("/chat/stream", body, params.signal);
+  const response = await post("/chat/stream", body, params.signal, { "X-Tarayici": browserId() });
   if (!response.body) throw new ApiError("server");
 
   try {
