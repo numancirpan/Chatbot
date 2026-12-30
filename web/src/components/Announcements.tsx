@@ -9,7 +9,7 @@ import { useProgram } from "@/lib/program";
 const STEP = 10;
 const SHOWN_ATTACHMENTS = 3;
 // Sitelerde bağlantıların çoğunun adı yalnızca "TIKLAYINIZ."; tek başına bir şey anlatmaz, yerine genel ad yazılır.
-const EMPTY_NAME = /^(buraya |buradan )?(tıklayınız|tıklayın|ulaşabilirsiniz|link|bağlantı)[.: ]*$/;
+const EMPTY_NAME = /^[( ]*(buraya |buradan )?(tıklayınız|tıklayın|ulaşabilirsiniz|link|bağlantı)?[).: ]*$/;
 const CLICK_HERE = /\s+(için )?tıklayınız\.?$/;
 
 type Load = { state: "loading" } | { state: "failed" } | { state: "ready"; page: AnnouncementPage };
