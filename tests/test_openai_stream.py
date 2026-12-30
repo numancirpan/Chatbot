@@ -2,6 +2,7 @@
 
 import json
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
@@ -224,3 +225,29 @@ def test_kota_ve_sunucu_hatasinin_deneme_sayisi_ayri(server, monkeypatch):
     with pytest.raises(LLMError) as caught:
         list(provider.stream_json("m", "istem", {}))
     assert caught.value.quota is True and len(seen) == 2
+
+
+def test_sessiz_kalan_istek_erken_birakilip_yeniden_denenir(server, monkeypatch):
+    # Canli olcum, 30 Ara: Gemini'den hic veri gelmeyen istek 60 sn'lik zaman asimini bekletti (ilk kelime 66 sn).
+    provider, script, seen = server
+    monkeypatch.setattr(llm.settings, "LLM_STREAM_SILENCE_SECONDS", 0.3)
+    silence = threading.Event()
+    script.extend([(200, [silence, *GOOD]), (200, GOOD)])
+    started = time.monotonic()
+    assert "".join(provider.stream_json("m", "istem", {}, timeout=60)) == ANSWER
+    silence.set()
+    assert len(seen) == 2 and time.monotonic() - started < 3
+
+
+def test_sessiz_gecen_sure_de_bekleme_sinirina_sayilir(server, monkeypatch):
+    provider, script, seen = server
+    monkeypatch.setattr(llm.settings, "LLM_STREAM_SILENCE_SECONDS", 0.3)
+    monkeypatch.setattr(llm.settings, "LLM_SERVER_RETRIES", 3)
+    monkeypatch.setattr(llm.settings, "LLM_RETRY_BASE_SECONDS", 0.01)
+    monkeypatch.setattr(llm.settings, "LLM_MAX_WAIT_SECONDS", 0.5)
+    silence = threading.Event()
+    script.extend([(200, [silence])] * 4)
+    with pytest.raises(LLMError, match="2 deneme") as caught:
+        list(provider.stream_json("m", "istem", {}))
+    silence.set()
+    assert caught.value.quota is False and len(seen) == 2
