@@ -14,7 +14,7 @@ on:
     - cron: "17 5 * * *"
   push:  # birlestirilince ilk tarama sabahi beklemeden baslasin
     branches: [main]
-    paths: [pipeline/duyuru_tara.py, pipeline/degisim_bildir.py, core/program_degisimi.py, data/duyuru_siteleri.json, .github/workflows/duyuru-tarama.yml]
+    paths: [pipeline/duyuru_tara.py, pipeline/degisim_bildir.py, pipeline/kaynak_karsilastir.py, pipeline/kaynak_bildir.py, pipeline/google_tablo.py, core/program_degisimi.py, data/duyuru_siteleri.json, .github/workflows/duyuru-tarama.yml]
   workflow_dispatch:
 
 concurrency:
@@ -22,8 +22,8 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write  # duyuru-verisi ve veri-istek/duyuru-* dallari; main'e yazilmaz
-  issues: write  # degisen sinav programi ya da mevzuat icin onay sorusu
+  contents: write  # duyuru-verisi, veri-istek/duyuru-* ve veri/kaynak-* dallari; main'e yazilmaz
+  issues: write  # degisen sinav programi, mevzuat ya da kaynak icin onay sorusu
 
 jobs:
   tara:
@@ -81,11 +81,51 @@ jobs:
             gh issue create --title "$(cat bildirim/baslik.txt)" --body-file bildirim/konu.md --assignee "$GITHUB_REPOSITORY_OWNER"
           fi
           cp yeni-durum.json sonuc/degisimler.json
+      # Botun elindeki butun sayfalar ve Google tablosu bugunku halleriyle karsilastirilir (pipeline/kaynak_karsilastir.py);
+      # dosyalarin sonucunu bilgisayardaki bekci kaynak-dosya dalina koyar. Fark varsa sorulur, bot kendiliginden degismez.
+      # Gunde bir kez: bu sabah yapildiysa atlanir. Bozulursa duyurular yine yayimlanir.
+      - name: Kaynaklari eldeki veriyle karsilastir
+        id: karsilastir
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && python pipeline/kaynak_bildir.py yapildi sonuc/kaynaklar.json; then
+            echo "Bu sabah karsilastirildi."
+            exit 0
+          fi
+          if git ls-remote --exit-code origin refs/heads/kaynak-dosya >/dev/null; then
+            git fetch -q --depth 1 origin refs/heads/kaynak-dosya
+            git worktree add -q --detach dosyalar FETCH_HEAD
+          fi
+          python pipeline/kaynak_karsilastir.py sayfa sayfa.json
+          acik=$(gh issue list --state open --limit 200 --json number --jq 'map(.number) | join(",")')
+          python pipeline/kaynak_bildir.py bildir sayfa.json --dosyalar dosyalar --onceki sonuc/kaynaklar.json --durum yeni-kaynaklar.json \
+            --ozet kaynak-ozeti.md --cikti kaynak-bildirim --acik "$acik" --repo "$GITHUB_REPOSITORY"
+          [ -f yeni-kaynaklar.json ] || exit 0  # siteler bu makineden acilmadi; sonraki denemede bakilir
+          cat kaynak-ozeti.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f kaynak-bildirim/dal.txt ]; then
+            git checkout -q --detach
+            git add data tests/veri
+            git commit -q -m "Veri: degisen kaynaklarin bugunku metinleri"
+            git push -q origin "HEAD:refs/heads/$(cat kaynak-bildirim/dal.txt)"
+          fi
+          if [ -f kaynak-bildirim/konu.md ]; then
+            konu=$(gh issue create --title "$(cat kaynak-bildirim/baslik.txt)" --body-file kaynak-bildirim/konu.md --assignee "$GITHUB_REPOSITORY_OWNER")
+            sed -i "s/\"konu\": 0\b/\"konu\": ${konu##*/}/" yeni-kaynaklar.json
+          fi
+          while read -r numara; do
+            [ -z "$numara" ] || gh issue close "$numara" --comment "Bu konudaki farklar giderildi; botun metni kaynakla aynı."
+          done < <(cat kaynak-bildirim/kapat.txt; echo)
+          cp yeni-kaynaklar.json sonuc/kaynaklar.json
+          cp kaynak-ozeti.md sonuc/kaynak-ozeti.md
       - name: Sonucu dala yaz
         working-directory: sonuc
         run: |
           git add duyurular.json
-          [ ! -f degisimler.json ] || git add degisimler.json
+          for dosya in degisimler.json kaynaklar.json kaynak-ozeti.md; do
+            [ ! -f "$dosya" ] || git add "$dosya"
+          done
           git diff --cached --quiet || git commit -q -m "Duyurular: $(TZ=Europe/Istanbul date '+%d.%m.%Y %H.%M')"
           git push -q origin "$DAL"
       - name: Son denemede de okunamayan site varsa haber ver
