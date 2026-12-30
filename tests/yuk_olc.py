@@ -48,7 +48,7 @@ def ask(url: str, question: str, timeout: float) -> dict:
         headers={"Content-Type": "application/json", "X-Tarayici": str(uuid.uuid4())},
     )
     started = time.monotonic()
-    result = {"ilk": None, "toplam": None, "durum": "yarim kaldi"}
+    result = {"arama": None, "bekleme": 0, "ilk": None, "toplam": None, "durum": "yarim kaldi"}
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             event = ""
@@ -56,8 +56,12 @@ def ask(url: str, question: str, timeout: float) -> dict:
                 line = raw.decode("utf-8").rstrip("\r\n")
                 if line.startswith("event: "):
                     event = line[len("event: "):]
+                    if event == "evidence" and result["arama"] is None:
+                        result["arama"] = time.monotonic() - started
                     if event == "token" and result["ilk"] is None:
                         result["ilk"] = time.monotonic() - started
+                elif line.startswith("data: ") and event == "status" and "Yoğunluk" in json.loads(line[len("data: "):]):
+                    result["bekleme"] += 1  # dakikalik sira ya da yeniden deneme
                 elif line.startswith("data: ") and event == "done":
                     result["durum"] = json.loads(line[len("data: "):])["durum"]
                 elif line.startswith("data: ") and event == "error":
@@ -105,9 +109,9 @@ def percentile(values: list[float], share: float) -> float:
 def report(title: str, results: list[dict]) -> bool:
     """Markdown tablosu basar (Actions ozetinde de okunur). Hepsi cevaplandiysa True."""
     seconds = lambda value: "-" if value is None else f"{value:.1f}"
-    print(f"### {title}\n\n| Soru | İlk kelime (sn) | Toplam (sn) | Durum |\n|---|---|---|---|")
+    print(f"### {title}\n\n| Soru | Arama bitti (sn) | Bekleme bildirimi | İlk kelime (sn) | Toplam (sn) | Durum |\n|---|---|---|---|---|---|")
     for number, item in enumerate(sorted(results, key=lambda item: item["toplam"]), 1):
-        print(f"| {number} | {seconds(item['ilk'])} | {seconds(item['toplam'])} | {item['durum']} |")
+        print(f"| {number} | {seconds(item['arama'])} | {item['bekleme']} | {seconds(item['ilk'])} | {seconds(item['toplam'])} | {item['durum']} |")
     # bolum_gerekli ve kaynak_yok sabit metinle de gelebilir: cevaptir ama ilk kelime suresi yoktur.
     answered = [item for item in results if item["durum"] in {"yanit", "kaynak_yok", "bolum_gerekli"}]
     first = [item["ilk"] for item in answered if item["ilk"] is not None]

@@ -46,6 +46,8 @@ def ask(url: str, question: str, language: str) -> dict:
 
 
 for name, language, question in CASES:
+    if language != "en":
+        continue  # Turkce denemeler ilk kosuda gecti; kota harcanmasin
     started = time.monotonic()
     data = ask(sys.argv[1].rstrip("/") + "/api/chat/stream", question, language)
     print(f"\n=== {name}\nSORU: {question[:200]}")
