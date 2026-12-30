@@ -1,0 +1,367 @@
+[
+ {
+  "adres": "https://mf.duzce.edu.tr/duyurular",
+  "ilk_yanit_sn": 1.82,
+  "kod": 200,
+  "son_adres": "https://mf.duzce.edu.tr/duyurular",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 54628,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 1.82,
+  "duyuru_sayisi": 15
+ },
+ {
+  "adres": "https://mf.duzce.edu.tr/duyuru/0e86/kan-bagisi-ve-kok-hucre-bagisinin-onemi-bilgilendirme-ve-kan-bagisi-etkinligi",
+  "ilk_yanit_sn": 0.81,
+  "kod": 200,
+  "son_adres": "https://mf.duzce.edu.tr/duyuru/0e86/kan-bagisi-ve-kok-hucre-bagisinin-onemi-bilgilendirme-ve-kan-bagisi-etkinligi",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 42802,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 0.81,
+  "zaman": [
+   "2026-12-24"
+  ],
+  "metin_uzunlugu": 1215,
+  "resim": 1,
+  "baglanti_siteleri": []
+ },
+ {
+  "adres": "https://bm.mf.duzce.edu.tr/duyurular",
+  "ilk_yanit_sn": 1.95,
+  "kod": 200,
+  "son_adres": "https://bm.mf.duzce.edu.tr/duyurular",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 47346,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 1.95,
+  "duyuru_sayisi": 15
+ },
+ {
+  "adres": "https://bm.mf.duzce.edu.tr/duyuru/a1fb/2026-27-guz-donemi-lisansustu-final-sinav-takvimi",
+  "ilk_yanit_sn": 1.0,
+  "kod": 200,
+  "son_adres": "https://bm.mf.duzce.edu.tr/duyuru/a1fb/2026-27-guz-donemi-lisansustu-final-sinav-takvimi",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 35293,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 1.0,
+  "zaman": [
+   "2026-12-29"
+  ],
+  "metin_uzunlugu": 878,
+  "resim": 0,
+  "baglanti_siteleri": [
+   "docs.google.com",
+   "mf.duzce.edu.tr"
+  ]
+ },
+ {
+  "adres": "https://mm.mf.duzce.edu.tr/duyurular",
+  "ilk_yanit_sn": 2.04,
+  "kod": 200,
+  "son_adres": "https://mm.mf.duzce.edu.tr/duyurular",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 51407,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 2.04,
+  "duyuru_sayisi": 15
+ },
+ {
+  "adres": "https://mm.mf.duzce.edu.tr/duyuru/11a3/2026-2027-guz-donemi-final-sinav-programi",
+  "ilk_yanit_sn": 0.93,
+  "kod": 200,
+  "son_adres": "https://mm.mf.duzce.edu.tr/duyuru/11a3/2026-2027-guz-donemi-final-sinav-programi",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 41499,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 0.93,
+  "zaman": [
+   "2026-12-21"
+  ],
+  "metin_uzunlugu": 2780,
+  "resim": 0,
+  "baglanti_siteleri": [
+   "content.duzce.edu.tr"
+  ]
+ },
+ {
+  "adres": "https://endustri.mf.duzce.edu.tr/duyurular",
+  "ilk_yanit_sn": 1.94,
+  "kod": 200,
+  "son_adres": "https://endustri.mf.duzce.edu.tr/duyurular",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 50005,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 1.94,
+  "duyuru_sayisi": 15
+ },
+ {
+  "adres": "https://endustri.mf.duzce.edu.tr/duyuru/b8e5/2026-2027-guz-yariyili-bitirme-projesi-dersi-alan-ogrencilerin-dikkatine",
+  "ilk_yanit_sn": 1.02,
+  "kod": 200,
+  "son_adres": "https://endustri.mf.duzce.edu.tr/duyuru/b8e5/2026-2027-guz-yariyili-bitirme-projesi-dersi-alan-ogrencilerin-dikkatine",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 37528,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 1.02,
+  "zaman": [
+   "2026-12-28"
+  ],
+  "metin_uzunlugu": 1143,
+  "resim": 0,
+  "baglanti_siteleri": []
+ },
+ {
+  "adres": "https://eem.mf.duzce.edu.tr/duyurular",
+  "ilk_yanit_sn": 1.99,
+  "kod": 200,
+  "son_adres": "https://eem.mf.duzce.edu.tr/duyurular",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 54035,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 1.99,
+  "duyuru_sayisi": 15
+ },
+ {
+  "adres": "https://eem.mf.duzce.edu.tr/duyuru/06b8/2026-2027-guz-donemi-final-sinav-programi",
+  "ilk_yanit_sn": 1.02,
+  "kod": 200,
+  "son_adres": "https://eem.mf.duzce.edu.tr/duyuru/06b8/2026-2027-guz-donemi-final-sinav-programi",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 41577,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 1.02,
+  "zaman": [
+   "2026-12-19"
+  ],
+  "metin_uzunlugu": 364,
+  "resim": 0,
+  "baglanti_siteleri": [
+   "docs.google.com",
+   "eem.mf.duzce.edu.tr"
+  ]
+ },
+ {
+  "adres": "https://mekatronik.mf.duzce.edu.tr/duyurular",
+  "ilk_yanit_sn": 2.1,
+  "kod": 200,
+  "son_adres": "https://mekatronik.mf.duzce.edu.tr/duyurular",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 45049,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 2.1,
+  "duyuru_sayisi": 15
+ },
+ {
+  "adres": "https://mekatronik.mf.duzce.edu.tr/duyuru/e9bd/muhtelif-duyurular-akademik-birim-ogrenci-gorusleri-anketi",
+  "ilk_yanit_sn": 0.87,
+  "kod": 200,
+  "son_adres": "https://mekatronik.mf.duzce.edu.tr/duyuru/e9bd/muhtelif-duyurular-akademik-birim-ogrenci-gorusleri-anketi",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 81257,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 1.07,
+  "zaman": [
+   "2026-10-15"
+  ],
+  "metin_uzunlugu": 34493,
+  "resim": 14,
+  "baglanti_siteleri": [
+   "cbddo.gov.tr",
+   "content.duzce.edu.tr",
+   "docs.google.com",
+   "duzce.edu.tr",
+   "edigilit.eu",
+   "ep-stages.gestmax.eu",
+   "forms.gle",
+   "gencizbiz.gsb.gov.tr",
+   "genclikhizmetleri.gov.tr",
+   "jeanmonnet.org.tr",
+   "kariyerkapisi.cbiko.gov.tr",
+   "liftup.tusas.com",
+   "lms.edigilit.eu",
+   "mf.duzce.edu.tr",
+   "modeluydu.turksat.com.tr",
+   "sks.duzce.edu.tr",
+   "star.tubitak.gov.tr",
+   "t.ly",
+   "tr.surveymonkey.com",
+   "w3.api.duzce.edu.tr",
+   "www.ab.gov.tr",
+   "www.ayatayazilim.com",
+   "www.gidatarim.edu.tr",
+   "www.teknofest.org",
+   "www.vizyonergenc.com",
+   "www.yetenekkapisi.org"
+  ]
+ },
+ {
+  "adres": "https://im.mf.duzce.edu.tr/duyurular",
+  "ilk_yanit_sn": 1.85,
+  "kod": 200,
+  "son_adres": "https://im.mf.duzce.edu.tr/duyurular",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 44056,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 1.85,
+  "duyuru_sayisi": 15
+ },
+ {
+  "adres": "https://im.mf.duzce.edu.tr/duyuru/a1e9/2026-2027-guz-donemi-nsaat-muhendisligi-bolumu-final-sinav-programi-revize-28122026",
+  "ilk_yanit_sn": 0.83,
+  "kod": 200,
+  "son_adres": "https://im.mf.duzce.edu.tr/duyuru/a1e9/2026-2027-guz-donemi-nsaat-muhendisligi-bolumu-final-sinav-programi-revize-28122026",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 31346,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 0.83,
+  "zaman": [
+   "2026-12-28"
+  ],
+  "metin_uzunlugu": 488,
+  "resim": 0,
+  "baglanti_siteleri": [
+   "content.duzce.edu.tr"
+  ]
+ },
+ {
+  "adres": "https://biyomedikal.mf.duzce.edu.tr/duyurular",
+  "ilk_yanit_sn": 2.06,
+  "kod": 200,
+  "son_adres": "https://biyomedikal.mf.duzce.edu.tr/duyurular",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 45422,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 2.06,
+  "duyuru_sayisi": 15
+ },
+ {
+  "adres": "https://biyomedikal.mf.duzce.edu.tr/duyuru/4b17/2026-2027-guz-donemi-final-sinav-programi",
+  "ilk_yanit_sn": 0.93,
+  "kod": 200,
+  "son_adres": "https://biyomedikal.mf.duzce.edu.tr/duyuru/4b17/2026-2027-guz-donemi-final-sinav-programi",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 33300,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 0.94,
+  "zaman": [
+   "2026-12-28"
+  ],
+  "metin_uzunlugu": 776,
+  "resim": 0,
+  "baglanti_siteleri": [
+   "bm.mf.duzce.edu.tr",
+   "content.duzce.edu.tr",
+   "eem.mf.duzce.edu.tr",
+   "mm.mf.duzce.edu.tr"
+  ]
+ },
+ {
+  "adres": "https://cevre.mf.duzce.edu.tr/duyurular",
+  "ilk_yanit_sn": 2.13,
+  "kod": 200,
+  "son_adres": "https://cevre.mf.duzce.edu.tr/duyurular",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 44459,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 2.13,
+  "duyuru_sayisi": 15
+ },
+ {
+  "adres": "https://cevre.mf.duzce.edu.tr/duyuru/8900/2026-2027-guz-yariyili-cevre-muhendisligi-abd-final-sinav-programi",
+  "ilk_yanit_sn": 0.84,
+  "kod": 200,
+  "son_adres": "https://cevre.mf.duzce.edu.tr/duyuru/8900/2026-2027-guz-yariyili-cevre-muhendisligi-abd-final-sinav-programi",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 30665,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 0.84,
+  "zaman": [
+   "2026-12-30"
+  ],
+  "metin_uzunlugu": 172,
+  "resim": 0,
+  "baglanti_siteleri": [
+   "content.duzce.edu.tr"
+  ]
+ },
+ {
+  "adres": "https://ogrenciisleri.duzce.edu.tr/duyurular",
+  "ilk_yanit_sn": 2.02,
+  "kod": 200,
+  "son_adres": "https://ogrenciisleri.duzce.edu.tr/duyurular",
+  "tur": "text/html; charset=utf-8",
+  "bayt": 157378,
+  "etag": null,
+  "degisme": null,
+  "onbellek": null,
+  "sunucu": "Microsoft-IIS/10.0",
+  "toplam_sn": 2.43,
+  "duyuru_sayisi": 0
+ },
+ {
+  "adres": "https://content.duzce.edu.tr/file/d41a03a0-d89e-443b-a674-d8fd2d379b49",
+  "hata": "BlockedAddress: robots.txt okunamadi, siteye girilmedi",
+  "toplam_sn": 10.67
+ },
+ {
+  "adres": "https://content.duzce.edu.tr/file/c65d148e-6eb1-44f8-8d90-cbc0f7f34fc6",
+  "hata": "BlockedAddress: robots.txt okunamadi, siteye girilmedi",
+  "toplam_sn": 10.01
+ }
+]
