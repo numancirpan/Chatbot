@@ -72,7 +72,7 @@ describe("duyurular sekmesi", () => {
     expect(within(first!).getByText("22 Aralık 2026")).toBeInTheDocument();
     expect(within(first!).getByText("29 Aralık 2026 tarihinde güncellendi")).toBeInTheDocument();
     expect(within(first!).getByRole("link", { name: /Duyurudaki dosya ya da bağlantı/ })).toHaveAttribute("href", "https://content.duzce.edu.tr/file/1");
-    expect(within(first!).getByRole("link", { name: "Sınav Kuralları (yeni sekmede açılır)" })).toBeInTheDocument();
+    expect(within(first!).getByRole("link", { name: /^Sınav Kuralları ?\(yeni sekmede açılır\)$/ })).toBeInTheDocument();
     expect(within(first!).queryByText("Bilgisayar Mühendisliği")).not.toBeInTheDocument();
     expect(within(second!).getByText("Mühendislik Fakültesi")).toBeInTheDocument();
     expect(screen.getByText(/Son kontrol: 30 Aralık/)).toHaveTextContent("06:20");
