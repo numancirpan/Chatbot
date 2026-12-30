@@ -21,6 +21,8 @@ from xml.etree import ElementTree
 _MAIN = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 _REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 _TIME = re.compile(r"(\d{1,2})[.:](\d{2})\s*-\s*(\d{1,2})[.:](\d{2})")
+_FRACTION = re.compile(r"0[.]\d+")  # Excel'de saat, gunun kesridir: 0.5 = 12:00
+_CLOCK_CELL = re.compile(r"\d{1,2}[.:]\d{2}(\s*-|$)")
 _DATE_FORMATS = {14, 15, 16, 17, 22}
 Grid = Dict[Tuple[int, int], str]
 
@@ -97,6 +99,24 @@ def read_sheets(content: bytes) -> List[Tuple[str, Grid, List[Tuple[int, int, in
     return sheets
 
 
+def fix_serial_dates(line: str) -> str:
+    """Excel'in sayi olarak sakladigi gun ve saati yazar: "46392 | 0.4583333333333333" -> "05.01.2027 | 11:00".
+
+    Dosya tarih bicimini tasimayabilir (Isletme Fakultesi'nin sinav programlari oyle). Baska bir sayi (ogrenci no,
+    oda no) tarihe donmesin diye yalniz yan yana duran gun ve saat hucrelerine dokunulur.
+    """
+    cells = line.split(" | ")
+    for index in range(len(cells) - 1):
+        day, clock = cells[index], cells[index + 1]
+        if not (re.fullmatch(r"4[3-9]\d{3}", day) and (_FRACTION.fullmatch(clock) or _CLOCK_CELL.match(clock))):
+            continue
+        cells[index] = (datetime(1899, 12, 30) + timedelta(days=int(day))).strftime("%d.%m.%Y")
+        if _FRACTION.fullmatch(clock):
+            minutes = round(float(clock) * 24 * 60)
+            cells[index + 1] = f"{minutes // 60:02d}:{minutes % 60:02d}"
+    return " | ".join(cells)
+
+
 def _clock(text: str) -> Optional[Tuple[str, str]]:
     match = _TIME.search(text)
     return (f"{int(match[1]):02d}:{match[2]}", f"{int(match[3]):02d}:{match[4]}") if match else None
@@ -166,5 +186,6 @@ def xlsx_text(content: bytes) -> str:
     pages = []
     for _, grid, merges in read_sheets(content):
         if grid:
-            pages.append("\n".join(_program_lines(grid, merges) or _plain_lines(grid, merges)))
+            lines = _program_lines(grid, merges) or _plain_lines(grid, merges)
+            pages.append("\n".join(fix_serial_dates(line) for line in lines))
     return "\n\n".join(pages)
