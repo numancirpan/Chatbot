@@ -11,6 +11,8 @@ erisilemedigi icin kendi bilgisayarinda calistirilir. Proje klasorunde, sanal or
 
 - Baslik ve konu listeden gelir: sitede "STAJ" yazan sayfa "Makine Mühendisliği - Staj" olur; model ve
   ogrenci kaynagin hangi bolume ait oldugunu basliktan gorur.
+- Listede bir kaynagin adresi degistiyse (main'deki listeye gore, ayni baslik) yeni dosya alininca eskisi veriden ve
+  etiketlerden cikar; bot iki tabloyu birden gormez.
 - Etiketler (data/belge_etiketleri.json) veriyle AYNI anda eklenir. Etiketsiz belge saklanmadigi icin
   (core/intents.py hidden_for_scope) sonraya birakilsa baska bolumun ogrencisine de gosterilirdi.
 - Alinamayan ya da metni okunamayan dosyalar adi ve adresiyle ekrana ve
@@ -28,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime
@@ -129,6 +132,61 @@ def add_labels(sources: List[Dict], unit: str, path: Path = LABELS, general: boo
         raise ValueError(f"{path}: 'belgeler' listesinin sonu bulunamadi")
     path.write_text(head + ",\n" + ",\n".join(lines) + separator + tail, encoding="utf-8", newline="\n")
     return len(lines)
+
+
+def committed_sources() -> List[Dict]:
+    """main'deki (calisma klasorunun ciktigi commit'teki) listenin butun kaynaklari; okunamazsa bos."""
+    done = subprocess.run(["git", "show", f"HEAD:{SOURCES.relative_to(ROOT).as_posix()}"], cwd=ROOT, capture_output=True)
+    if done.returncode:
+        return []
+    data = json.loads(done.stdout.decode("utf-8"))
+    return [source for unit in [*data["bolumler"].values(), *data.get("genel", {}).values()] for source in unit["kaynaklar"]]
+
+
+def replaced_documents(before: List[Dict], sources: List[Dict], listed: List[Dict]) -> Dict[str, str]:
+    """Yeni belge -> yerine gectigi eski belge. Ayni baslikta tek eski varsa ve eski adres listede hic kalmadiysa."""
+    now, old = {document_key(source["adres"]) for source in listed}, {}
+    for source in before:
+        key = document_key(source["adres"])
+        if key not in now:
+            old.setdefault(source["baslik"], set()).add(key)
+    known = {document_key(source["adres"]) for source in before}
+    return {
+        document_key(source["adres"]): next(iter(old[source["baslik"]]))
+        for source in sources
+        if document_key(source["adres"]) not in known and len(old.get(source["baslik"], ())) == 1
+    }
+
+
+def remove_labels(keys: set, path: Path = LABELS) -> int:
+    """Veriden cikan belgelerin etiket satirlarini siler; obur satirlarin bicimine dokunmaz. Donus: silinen sayisi."""
+    kept, removed = [], 0
+    for line in path.read_text(encoding="utf-8").split("\n"):
+        if line.startswith('    {"adres": '):
+            item = json.loads(line.rstrip(","))
+            if not item.get("kopyalar") and label_key(item["adres"]) in keys:
+                removed += 1
+                continue
+        elif line.startswith("  ]") and removed:
+            kept[-1] = kept[-1].rstrip(",")  # son satir silindiyse
+        kept.append(line)
+    if removed:
+        path.write_text("\n".join(kept), encoding="utf-8", newline="\n")
+    return removed
+
+
+def rebuild_chunks() -> bool:
+    """Parcalari yeniden uretir ve tekrarlari ayiklar. Biri bozulursa eski parcalar geri konur, yarim veri kalmaz.
+
+    Cikti kodlamasi acikca verilir: Windows'ta cikti dosyaya giderken harfler cp1254'e cevriliyor, ayiklama raporundaki
+    bir isaret (\\uf0b7) islemi durduruyordu. 30 Aralik'ta uc cekimin ucu de 500-750 fazla parcayla geldi."""
+    before = CHUNKS.read_bytes()
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8:replace"}
+    for script in (["pipeline/smart_chunker.py"], ["pipeline/noise_audit.py", "--apply"]):
+        if subprocess.run([sys.executable, *script], cwd=ROOT, env=env).returncode:
+            CHUNKS.write_bytes(before)
+            return False
+    return True
 
 
 def report_markdown(unit: str, sources: List[Dict], records: List[Dict], problems: List[Problem]) -> str:
@@ -254,17 +312,20 @@ def main(argv: List[str] | None = None) -> int:
     existing = json.loads(KB.read_text(encoding="utf-8"))
     for records, _ in taken.values():
         existing = merge_records(existing, records)
-    KB.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     keys = {unit: {document_key(record["url"]) for record in records} for unit, (records, _) in taken.items()}
+    listed = [source for unit in departments.values() for source in unit["kaynaklar"]]
+    replaced = replaced_documents(committed_sources(), [s for unit in taken for s in departments[unit]["kaynaklar"]], listed)
+    gone = {old for new, old in replaced.items() if any(new in fetched for fetched in keys.values())}
+    existing = [record for record in existing if label_key(record.get("url", "")) not in gone]
+    KB.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     added = sum(
         add_labels([s for s in departments[unit]["kaynaklar"] if document_key(s["adres"]) in keys[unit]], unit, LABELS,
                    general=unit in general)
         for unit in taken
     )
-    chunked = all(
-        subprocess.run([sys.executable, *script], cwd=ROOT).returncode == 0
-        for script in (["pipeline/smart_chunker.py"], ["pipeline/noise_audit.py", "--apply"])
-    )
+    if gone:
+        print(f"{remove_labels(gone)} eski belge yerine yenisi geldigi icin cikti.")
+    chunked = rebuild_chunks()
 
     REPORTS.mkdir(exist_ok=True)
     chunks = json.loads(CHUNKS.read_text(encoding="utf-8"))
