@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 30.12.2026 15:03
+Son haber: 30.12.2026 15:13
 
-heldout (siki istem): 13/30
+pilot_makine (eski istem): 3/25
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
