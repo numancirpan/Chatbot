@@ -1,0 +1,606 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 24,
+    "hatasiz": 19,
+    "tam_dogru": 13,
+    "eksik": 6,
+    "yanlis": 5,
+    "bulunamadi": 0,
+    "supheli": 5,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 6,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "takip1_1",
+      "question": "Son sınıfım, stajlar dışında 2 dersim kaldı. Ara dönem stajı yapabilir miyim?",
+      "cevap_ozeti": "812141f0ec0e91c2",
+      "iddialar": [
+        {
+          "iddia": "Son sınıfta, stajlar hariç en fazla 2 ders kalan öğrenci ara dönem stajı yapabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Bilgisayar Mühendisliği lisans öğrencileri (Son sınıf mezuniyet sürecindeki öğrenciler).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kalan derslerde devam zorunluluğu olmamalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Ara dönem stajı başvurusu yapan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ara dönem stajı sırasında başka ders alınamaz, sadece staj yapılabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Ara dönem stajı yapan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Eğer son sınıftaysanız ve mezuniyetinize stajlar haricinde 2 dersiniz kalmışsa ve derslerinizde devam zorunluluğunuz yoksa Ara dönem stajına başvurabilirsiniz.",
+      "neden": "Cevap, öğrencinin sorusundaki tüm koşulları (son sınıf, 2 ders, devam şartı) kanıtlardaki kurallarla birebir eşleştirerek doğru bir şekilde yanıtlamıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, son sınıftaysanız, mezuniyetinize stajlar dışında en fazla 2 dersiniz kalmışsa, bu derslerinizde devam zorunluluğunuz yoksa ve ara dönem stajıyla birlikte başka ders almama şartını sağlıyorsanız ara dönem stajı yapabilirsiniz [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "takip1_2",
+      "question": "bu dersler devam zorunluluğu olan dersler ama",
+      "cevap_ozeti": "fd7278f3f7f05d57",
+      "iddialar": [
+        {
+          "iddia": "Ara dönem stajıyla birlikte ders alınamaz, yalnızca staj yapılabilir.",
+          "kaynak": 3,
+          "kimin_icin": "Staj yapacak öğrenciler (genel kural).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kalan derslerde devam zorunluluğu varsa ara dönem stajı yapılamaz.",
+          "kaynak": 1,
+          "kimin_icin": "Son sınıf öğrencileri (stajlar hariç en fazla 2 dersi kalanlar).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Eğer son sınıftaysanız ve mezuniyetinize stajlar haricinde 2 dersiniz kalmışsa ve derslerinizde devam zorunluluğunuz yoksa Ara dönem stajına başvurabilirsiniz.",
+      "neden": "Cevap, öğrencinin kalan derslerinde devam zorunluluğu bulunması nedeniyle ara dönem stajı yapamayacağını doğru bir şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, ara dönem stajıyla birlikte ders alamazsınız çünkü bu dönemde yalnızca staj yapılabilmektedir [Kaynak 3]. Kalan derslerinizde devam zorunluluğu olması durumunda ara dönem stajı yapabilmeniz için bu şartı sağlamanız gerekmektedir [Kaynak 1] [Kaynak 3].\n\nDayanak: [Kaynak 1] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "takip1_3",
+      "question": "peki iki stajı birleştirsem",
+      "cevap_ozeti": "679ac1900a775271",
+      "iddialar": [
+        {
+          "iddia": "İki stajı birleştirmek için mezun durumda olmanız gerekir.",
+          "kaynak": 7,
+          "kimin_icin": "Mezun durumundaki öğrenciler (staj başvurusu yaptığı anda 10 AKTS'den daha az ders yükü kalanlar).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj süresi birleştirilmiş staj için 50 iş gününe kadar çıkabilir.",
+          "kaynak": 7,
+          "kimin_icin": "Mezun durumundaki öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Stajları aldığınızda o dönem mezun olmanız gerekmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "İki stajını aynı dönemde yapmak isteyen öğrenciler (özellikle yaz dönemi bağlamında).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Ara dönem stajında birleştirilmiş staj yapabilmek için 'mezun durumda olma' şartı aranmaz; sadece transkriptte stajlar hariç en fazla 2 dersin kalmış olması ve bu derslerde devam zorunluluğunun olmaması yeterlidir. Cevap, ara dönem stajı için gereksiz olarak 'mezun olma' şartını dayatmaktadır.",
+      "alinti": "[Kaynak 1] Evet. 2 stajınızı da ara dönem stajında yapmak istiyorsanız ikisini birleştirip yapabilirsiniz.",
+      "neden": "Cevap, ara dönem stajı için geçerli olan 'mezun olma' şartını yanlışlıkla uygulamış ve öğrencinin aslında bu şarta tabi olmadığını ima etmiştir. Öğrenci son sınıfta olduğu için mezun durumundadır ancak kural olarak ara dönemde birleştirme yapmak için mezuniyet beklenmez, sadece kalan ders sayısı ve devam durumu önemlidir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nEvet, iki stajınızı birleştirebilmeniz için mezun durumunda olmanız, staj başvurusu yaptığınız anda 10 AKTS'den daha az ders yükünüzün kalması ve bu stajları aldığınızda o dönem mezun olmanız gerekmektedir [Kaynak 1] [Kaynak 7]. Bu şartları sağladığınızda staj süreniz 50 iş gününe kadar çıkabilmektedir [Kaynak 7].\n\nDayanak: [Kaynak 1] Stajlar Hakkında Sıkça Sorulan Sorular; [Kaynak 7] D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi"
+    },
+    {
+      "id": "takip1_4",
+      "question": "orada bir yandan o kalan dersleri de alabilir miyim",
+      "cevap_ozeti": "7ac417aa2943e413",
+      "iddialar": [
+        {
+          "iddia": "Ara dönem stajıyla birlikte ders alınamaz.",
+          "kaynak": 3,
+          "kimin_icin": "Ara dönem stajı yapan tüm öğrenciler (özel bir grup kısıtlaması yok, genel kural olarak belirtilmiş).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ara dönem stajında yalnızca staj yapılabilmektedir.",
+          "kaynak": 3,
+          "kimin_icin": "Ara dönem stajı yapan tüm öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ara dönem stajıyla birlikte ders alınamaz. Sadece staj yapılabilir.",
+      "neden": "Cevap, sorulan durum için doğrudan ve net bir yasaklama içermekte olup kanıtlarla tam olarak örtüşmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, ara dönem stajıyla birlikte ders alamazsınız çünkü ara dönem stajında yalnızca staj yapılabilmektedir [Kaynak 3].\n\nDayanak: [Kaynak 3] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "takip2_1",
+      "question": "Tek dersim ve stajım kaldı, tek ders sınavına girebilir miyim?",
+      "cevap_ozeti": "ccb6b138fcf36668",
+      "iddialar": [
+        {
+          "iddia": "Öğrenci staj dersine hiç kayıtlanmadıysa tek/çift sınavına girme hakkı yoktur.",
+          "kaynak": 1,
+          "kimin_icin": "Staj yapmış veya yapacak olan lisans öğrencileri (özellikle son dönem öğrencileri).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrenci daha önce staj dersini alıp 'YZ' notu aldıysa tek/çift sınavına başvuruda bulunabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Stajı YZ (Yetersiz) ile geçen ve diğer şartları sağlayan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Tek dersi ve bahar yarıyılından stajı kalan öğrenci tek/çift sınavına yalnızca dersten girebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Bahar döneminde stajı kalan son dönem öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bahar yarıyılında katkı payı/öğrenim ücreti ödeyerek staj dersine kayıt yapılabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Stajını tamamlamayıp sınav hakkı arayan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sadece tek dersi ve stajı kalan öğrenci, tek/çift sınavına girebilir mi? Öğrenci staj dersine hiç kayıtlanmamış ise tek/çift sınavına girme hakkı yoktur.",
+      "neden": "Cevap, kanıtlardaki özel durumu (staj kaydı olup olmaması) net bir şekilde açıklıyor ve öğrencinin sorusuna doğrudan yanıt veriyor. Ek bilgi gerektiren belirsizlik veya çelişki bulunmuyor.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nÖğrenci staj dersine hiç kayıtlanmadıysa tek ders sınavına girme hakkı bulunmamaktadır [Kaynak 1]. Ancak öğrenci daha önce staj dersini alıp \"YZ\" notu aldıysa ve staj dosyası ile mülakat gibi işlemlerini tamamladıysa tek ders sınavına başvuruda bulunabilir [Kaynak 1]. Tek dersi ve bahar yarıyılından stajı kalan öğrenci tek ders sınavına yalnızca dersten girebilir ve bahar yarıyılında katkı payı ile öğrenim ücretini ödeyerek staj dersine kayıt yapabilir [Kaynak 1].\n\nDayanak: [Kaynak 1] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "takip2_2",
+      "question": "staj dersini hiç seçmedim",
+      "cevap_ozeti": "1b94b60acfcc122e",
+      "iddialar": [
+        {
+          "iddia": "Staj dersine hiç kayıtlanmamış olan öğrencinin tek/çift sınavına girme hakkı yoktur.",
+          "kaynak": 1,
+          "kimin_icin": "Staj dersini hiç almayan öğrenciler (özellikle stajı kalanlar için).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj yapmasanız bile staj dersini transkriptinizde bulunması için 1 kere OBS'den almanız gerekmektedir.",
+          "kaynak": 7,
+          "kimin_icin": "Staj yapmamış olsa dahi staj dersinin transkripte işlenmesi gereken öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Öğrencinin tek/çift sınavına girebilmesi için bahar yarıyılında Katkı Payı/Öğrenim Ücreti ödeyerek staj dersine kayıt yapması gerektiği ve bu işlemi yaptıktan sonra başvuru yapabileceği bilgisi eksiktir.",
+      "alinti": "Öğrenci staj dersine hiç kayıtlanmamış ise tek/çift sınavına girme hakkı yoktur.Ancak öğrenci daha önce staj dersini alıp \"YZ\" notu almış ise tek/çift sınavına başvuruda bulunabilir.",
+      "neden": "Cevap, stajı seçmeyen öğrencinin doğrudan hak kaybettiğini belirtse de, sorunun bağlamındaki 'tek ders ve staj kalan' durumu için gerekli olan kayıt açma ve ücret ödeme şartlarını içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖğrenci staj dersine hiç kayıtlanmamış ise tek/çift sınavına girme hakkı yoktur [Kaynak 1]. Staj yapmasanız da staj dersini transkriptinizde bulunması için 1 kere almanız gerekmektedir, çünkü staj dersini hiç almamanız staj notunuzun transkriptinize işlenememesine neden olur [Kaynak 7].\n\nDayanak: [Kaynak 1] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "takip2_3",
+      "question": "peki seçmiştim ama YZ olarak duruyor",
+      "cevap_ozeti": "12fc6a1e2860c5c7",
+      "iddialar": [
+        {
+          "iddia": "Staj başarılıysa transkriptteki YZ notu YT olarak değiştirilir.",
+          "kaynak": 2,
+          "kimin_icin": "Staj yapan ve stajı değerlendirilen tüm öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj komisyonu raporları değerlendirene kadar sistemde 'staj defteri onayı bekleniyor' veya benzeri bekleme durumu normaldir.",
+          "kaynak": 2,
+          "kimin_icin": "Stajını tamamlamış ancak henüz komisyon tarafından değerlendirilmemiş öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Öğrencinin staj notunun YZ olarak görünmesinin tek/çift sınav hakkı için engel teşkil edip etmediği veya bu durumda ne yapması gerektiği (örneğin staj dosyasını tamamlaması gerekliliği) belirtilmemiştir. Bağlamda öğrenci 'tek ders ve staj kaldı' demiş, ancak YZ notunun sınav hakkına etkisi netleştirilmemiştir.",
+      "alinti": "Staj komisyonu toplanıp raporları değerlendirdikten sonra yaptığınızın stajın değerlendirme notu olarak transkriptinizde ya YZ ya da YT olarak not girişi yapılacaktır.",
+      "neden": "Cevap, YZ notunun geçici bir durum olduğunu açıklıyor ancak öğrencinin asıl sorusu olan 'tek sınav hakkı' ile bu durum arasındaki ilişkiyi veya stajın tamamlanmış sayılması için gereken prosedürü (dosya teslimi vb.) içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStajınız değerlendirildikten sonra transkriptinizde YZ görülen notunuz stajınız başarılıysa YT olarak değiştirilecektir [Kaynak 2]. Staj komisyonu raporları değerlendirip not girişi yapana kadar sistemde bu şekilde görünmesi normaldir [Kaynak 2].\n\nDayanak: [Kaynak 2] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "takip2_4",
+      "question": "o zaman güz için ne zaman başvurmam lazım",
+      "cevap_ozeti": "484e7ab540b26920",
+      "iddialar": [
+        {
+          "iddia": "Staj başvurusu, öğrencinin belirlediği staj döneminin başlangıç tarihinden en geç 10 gün öncesine kadar yapılmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "SBS üzerinden staj başvurusu yapan tüm öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Sorunun bağlamı (tek ders ve stajın kalması) göz önüne alındığında, 'güz için başvuru' ifadesi muhtemelen staj dosyasının/raporun değerlendirilmesi veya staj dersinin notunun güncellenmesi sürecini kastetmektedir. Kanıtlar, yaz stajı raporlarının güz dönemi başladıktan yaklaşık 30 gün sonra toplanan komisyon tarafından değerlendirildiğini belirtir (Kaynak 1). Başvuru süresi ile değerlendirme zamanı karıştırılmamalıdır.",
+      "alinti": "Öğrenciler kendi belirledikleri staj döneminin başlangıç tarihinden en geç 10 gün öncesine kadar ilgili dönemde yapacağı staja başvurabilir. 10 gün öncesinde sistem kapanmaktadır ve yeni başvurular alınmamaktadır.",
+      "neden": "Cevap, staj başvurusunun teknik süresini doğru vermektedir ancak öğrencinin bağlamında (stajı zaten yapmış veya YZ notu ile bekliyor olması durumu) bu bilginin 'ne zaman değerlendirilir' veya 'not ne zaman güncellenir' sorusuna doğrudan yanıt olup olmadığı belirsizdir. Ancak soru 'başvuru' üzerine olduğu için teknik olarak doğrudur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj başvurunuzu kendi belirlediğiniz staj döneminin başlangıç tarihinden en geç 10 gün öncesine kadar yapmanız gerekmektedir [Kaynak 2].\n\nDayanak: [Kaynak 2] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "takip2_5",
+      "question": "kaldığım ders devamsızlıktan DVZ, yine de girebilir miyim di mi",
+      "cevap_ozeti": "03190e6ca8997c7e",
+      "iddialar": [
+        {
+          "iddia": "Devamsızlıktan DVZ notu alan öğrenci yarıyıl sonu sınavına giremez.",
+          "kaynak": 4,
+          "kimin_icin": "Derslere devam şartını sağlamayan tüm öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Devamsızlıktan DVZ notu alan öğrenci tek/çift ders sınavına giremez.",
+          "kaynak": 3,
+          "kimin_icin": "Devam şartını yerine getirmeyen ve DVZ notu alan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yarıyıl içinde bir dersin devam şartını yerine getirmeyen öğrencilere DVZ notu verilir. Bu öğrenciler, yarıyıl sonu ve tek/çift ders sınavına alınmazlar.",
+      "neden": "Cevap, kanıtlardaki açık yasaklamaya dayanarak soruyu doğru ve net bir şekilde yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, devamsızlıktan DVZ notu aldığınız için yarıyıl sonu ve tek/çift ders sınavına giremezsiniz [Kaynak 3].\n\nDayanak: [Kaynak 3] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "takip3_1",
+      "question": "Ortalamam 2,60, çift anadala başvurabilir miyim?",
+      "cevap_ozeti": "49aec7d7301cbd2a",
+      "iddialar": [
+        {
+          "iddia": "Çift anadal programına başvurabilmek için başvuru sırasında genel not ortalamasının en az 2,72 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 5, Madde 5(6)b)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Başvuru sırasında genel not ortalamasının en az 2,72 olması",
+      "neden": "Öğrencinin ortalaması (2,60) yönergede belirtilen asgari şartı (2,72) karşılamadığı için başvuru yapamayacağı doğru bir şekilde belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, genel not ortalamanız 2,60 olduğu için çift anadal programına başvuramazsınız; çünkü Düzce Üniversitesi Çift Anadal Programı Yönergesi'ne göre başvuru sırasında genel not ortalamasının en az 2,72 olması gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi Çift Anadal Programı Yönergesi"
+    },
+    {
+      "id": "takip3_2",
+      "question": "peki yandal",
+      "cevap_ozeti": "ea830911fd70ee91",
+      "iddialar": [
+        {
+          "iddia": "Yandal programına anadal lisans programının en erken 3. ve en geç 6. yarıyılın başında başvurulabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru için başvurulan yarıyıla kadar anadal programındaki tüm derslerin başarıyla tamamlanmış olması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru sırasındaki genel not ortalamasının en az 2,50 olması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvurular, akademik takvimde belirlenen ders kayıt tarihleri içerisinde, başvuru formu ve not dökümü belgesiyle anadal programının bağlı olduğu bölüm başkanlığına yapılır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 5)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrencilerin yandal programına başvurabilmesi için başvurduğu yarıyıla kadar anadal programındaki tüm dersleri başarıyla tamamlamış olması ve başvuru sırasındaki genel not ortalamasının en az 2,50 olması gerekir.",
+      "neden": "Cevap, güncel yönergeye (Kaynak 2) dayalı olarak yandal başvuru koşullarını, sürelerini ve başvuru yerini doğru ve eksiksiz aktarmaktadır. Öğrencinin mevcut ortalaması (2,60) şartı sağlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYandal programına anadal lisans programının en erken 3. ve en geç 6. yarıyılın başında başvurabilirsiniz [Kaynak 2]. Başvurabilmeniz için başvurduğunuz yarıyıla kadar anadal programındaki tüm dersleri başarıyla tamamlamış ve genel not ortalamanızın en az 2,50 olması şarttır [Kaynak 2]. Başvurularınızı Üniversitenin akademik takviminde belirlenen ders kayıt tarihleri içerisinde, başvuru formu ve not dökümü belgesiyle (transkript) anadal programınızın bağlı olduğu bölüm başkanlığına yapabilirsiniz [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Yandal Program Yönergesi"
+    },
+    {
+      "id": "takip3_3",
+      "question": "ikisini aynı anda yapabiliyor muyum",
+      "cevap_ozeti": "5a14bf03f46f6cc9",
+      "iddialar": [
+        {
+          "iddia": "Öğrenciler aynı anda çift anadal ile yandal programına kayıt yaptırabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi'nde eğitim gören tüm lisans öğrencileri (Madde 5, Fıkra 11)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler aynı anda birden fazla çift anadal diploma programına kayıt yaptıramaz; ancak, aynı anda çift anadal ile yandal programına kayıt yaptırabilir.",
+      "neden": "Kanıt, sorulan durumun (çift anadal ve yandalın aynı anda yapılması) açıkça izin verdiğini belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, Düzce Üniversitesi Çift Anadal Programı Yönergesi'ne göre aynı anda çift anadal ile yandal programına kayıt yaptırabilirsiniz [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi Çift Anadal Programı Yönergesi"
+    },
+    {
+      "id": "takip3_4",
+      "question": "2,80 yapsam ama ilk yüzde 20de değilim",
+      "cevap_ozeti": "9d70d8597e8aaaa6",
+      "iddialar": [
+        {
+          "iddia": "Genel not ortalaması en az 2,72 olan ancak sınıfında başarı sıralaması itibarıyla en üst %20'sinde yer almayan öğrencilerden, çift anadal yapılacak programın öğrencinin anadal programına kayıt yaptırdığı yıldaki ÖSYM sınavının taban puanından daha yüksek puana sahip olanlar bakımından şart sağlanmış sayılır.",
+          "kaynak": 1,
+          "kimin_icin": "Çift anadal programına başvuran lisans öğrencileri (Madde 5/fıkra 6-b)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "başvuruda bulunduğu yarıyılda sınıfında başarı sıralaması itibarıyla en üst %20’sinde yer almayan öğrencilerden, çift anadal yapılacak programın öğrencinin anadal programına kayıt yaptırdığı yıldaki ÖSYM sınavının taban puanından daha yüksek puana sahip olanlar bakımından bu bentteki şart sağlanmış sayılır",
+      "neden": "Cevap, öğrencinin %20 dışındayken başvuru yapabileceği özel durumu (ÖSYM taban puanı koşulu) ve gerekli minimum ortalama şartını (2,72) doğru bir şekilde aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDüzce Üniversitesi Çift Anadal Programı Yönergesi'ne göre genel not ortalamanız 2,80 olursa ve sınıfınızda en üst %20'lik başarı sıralamasında yer almasanız dahi, çift anadal yapılacak programın anadal programınıza kayıt yaptırdığınız yıldaki ÖSYM sınavının taban puanından daha yüksek bir puana sahip olmanız durumunda başvuru şartını sağlamış sayılırsınız [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi Çift Anadal Programı Yönergesi"
+    },
+    {
+      "id": "takip3_5",
+      "question": "yani ocakta başvursam geç kalmış olmam",
+      "cevap_ozeti": "b157347e413b9e68",
+      "iddialar": [
+        {
+          "iddia": "2025-2026 eğitim-öğretim yılı bahar yarıyılı için Çift Anadal ve Yandal başvuruları 2.02.2026 – 9.02.2026 tarihleri arasında yapılır.",
+          "kaynak": 5,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Çift Anadal ve Yandal başvuruları için)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı bahar yarıyılı için Çift Anadal ve Yandal başvuruları 18.01.2027 – 29.01.2027 tarihleri arasında yapılır.",
+          "kaynak": 6,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Çift Anadal ve Yandal başvuruları için)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru yapabilmek için anadal programındaki toplam ağırlıklı genel not ortalamasının en az 2,50 olması gerektiği (D.Ü. Yandal Program Yönergesi Madde 5) ve öğrencinin mevcut ortalamanın (2,60) bu sınırı karşıladığı ancak kontenjan kriterlerinin (ortakalı durumlar için öncelik sıralaması) başvuru sonucunu etkileyebileceği bilgisi.",
+      "alinti": "18.01.2027 – 29.01.2027: Çift Anadal ve Yandal Başvuruları",
+      "neden": "Cevap, öğrencinin sorduğu 'ocakta başvursam geç kalmış olur muyum' sorusuna akademik takvimdeki tarihleri vererek doğrudan yanıt vermektedir. Öğrencinin mevcut ortalaması (2,60) yandal için gereken asgari ortalama (2,50) şartını sağlamaktadır; dolayısıyla başvuru süresine odaklanmak uygundur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, 2025-2026 eğitim-öğretim yılı bahar yarıyılı için 2.02.2026 – 9.02.2026 tarihleri arasında veya 2026-2027 eğitim-öğretim yılı bahar yarıyılı için 18.01.2027 – 29.01.2027 tarihleri arasında başvuru yapabilirsiniz [Kaynak 5] [Kaynak 6].\n\nDayanak: [Kaynak 5] 2025-2026 Eğitim-Öğretim Yılı Akademik Takvimi; [Kaynak 6] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "takip4_1",
+      "question": "Yaz okulunda en fazla kaç AKTS alabilirim?",
+      "cevap_ozeti": "77ad14968d03e068",
+      "iddialar": [
+        {
+          "iddia": "Yaz okulunda en fazla 24 AKTS ders alınabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Üniversitemizin bünyesinde yürütülen ön lisans ve lisans programlarına/bölümlerine kayıtlı olan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "toplam 24 (yirmidört) AKTS kredisini aşmamak üzere ders alabilirler.",
+      "neden": "Cevap, Kanıt 1'deki Madde 7(5) hükmüne dayanarak sorulan maksimum AKTS limitini doğru ve açık bir şekilde belirtmektedir. Başka bir öğrenci grubu veya özel durum belirtilmediği için eksiklik yoktur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÜniversitemiz birimlerinde ya da diğer üniversitelerde açılacak olan yaz okulunda en fazla 24 AKTS ders alabilirsiniz [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "takip4_2",
+      "question": "kaydolduktan sonra birini bıraksam",
+      "cevap_ozeti": "88df8aba4c557599",
+      "iddialar": [
+        {
+          "iddia": "Kayıt sırasında alınan derslerden bazılarını bırakmak için yarıyılın başlangıcından itibaren ilk üç gün içinde danışman onayı alınmalıdır.",
+          "kaynak": 9,
+          "kimin_icin": "Öğrenciler (Genel Lisans Öğrencileri)",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Yaz okulunda ders bırakma uygulamasının bulunmadığına dair açık yasağı belirtmek.",
+      "alinti": "Yaz okulunda ders ekleme, ders bırakma ve dersten çekilme uygulanmaz.",
+      "neden": "Cevap, genel lisans yönetmeliğindeki 'ders bırakma' hakkını vererek öğrenciyi yanlış yönlendirmektedir; ancak soru 'yaz okulu' bağlamındadır ve yaz okulu yönergesine göre bu işlem yasaktır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİlk iki yarıyıl dışında olmak koşuluyla, yarıyılın başlangıcından itibaren ilk üç gün içinde danışmanınızın onayını alarak kayıt sırasında aldığınız derslerden bazılarını bırakabilirsiniz [Kaynak 9].\n\nDayanak: [Kaynak 9] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "takip4_3",
+      "question": "ya başka üniversiteden alsam sınır değişir mi",
+      "cevap_ozeti": "c7aa1d416687bcfc",
+      "iddialar": [
+        {
+          "iddia": "Başka üniversiteden ders almanın yaz okulundaki maksimum AKTS sınırını değiştirmez.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans programlarına kayıtlı öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başka üniversiteden alınan derslerin notlarının geçerli sayılabilmesi için bölüm başkanlığına 'eşdeğerlik' başvurusu yapılması gerektiği ve bu süreçte onaylı transkript ile intibak dilekçesi sunulmasının zorunlu olduğu bilgisi eksiktir. Ayrıca, diğer üniversitelerin harf notu baremlerinin dikkate alınmayacağı uyarısı da önemlidir.",
+      "alinti": "Düzce Üniversitesi dışından alınan dersler için not intibakları yapılabilmesi için dersi aldığı üniversiteden onaylı traskripti ekleyerek İntibak dilekçesiyle Bölüm Başkanlığına başvurması gerekmektedir.",
+      "neden": "Cevap sadece kredi sınırının değişmediğini belirtmiş, ancak başka üniversiteden ders almanın teknik prosedürünü (eşdeğerlik/intibak süreci) ve notların doğrudan geçersiz olma riskini açıklamadığı için eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nDüzce Üniversitesi birimlerinde ya da diğer üniversitelerde açılacak olan yaz okulunda alabileceğiniz derslerin toplamı en fazla 24 AKTS'dir; başka üniversiteden ders almanız bu sınırı değiştirmez [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "takip4_4",
+      "question": "aynı yaz staj da yapacaktım",
+      "cevap_ozeti": "406d60abef1c87ed",
+      "iddialar": [
+        {
+          "iddia": "Staj dersine daha önceden kayıtlanmış olan öğrenciler, normal öğretim süresi bitimini takip eden eğitim-öğretim döneminin başına kadar stajı bitiremezse yeni dönemde harç ücreti yatırarak staj dersine kayıtlanmadan en son kayıtlandığı dönemdeki staj notuna girilmesini sağlayabilir.",
+          "kaynak": 12,
+          "kimin_icin": "Staj dersine daha önceden kayıtlanmış öğrenciler.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Staj dersine ilk kez kayıtlanacak olan öğrenciler, normal öğretim süresi bitimini takip eden eğitim-öğretim döneminin başına kadar stajı bitiremezse yeni dönemde harç ücreti yatırarak staj dersine kayıtlanması ve notunun dönem sonu sınavları ile birlikte girilmesi gerekmektedir.",
+          "kaynak": 12,
+          "kimin_icin": "Staj dersine ilk kez kayıtlanacak öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenci staj dersine daha önceden kayıtlanmış ise; normal öğretim süresi bitimini takip eden eğitim-öğretim döneminin başına kadar (yaz okulu dahil) stajını bitiremeyen öğrencilerin yeni dönemde harç ücreti yatırarak staj dersine kayıtlanmadan en son kayıtlandığı dönemdeki staj notuna girilmesi",
+      "neden": "Cevap, sorunun bağlamı olan 'yaz okulunda staj yapma' durumunu dikkate almayarak, sadece mezuniyet sürecindeki geç kalan öğrenciler için geçerli olan harç ve kayıt kurallarını aktarmıştır. Soran öğrenci bir yaz stajı planlamaktadır; kaynak 14'e göre yaz stajı yapmak için ilgili Bahar döneminde başvuru yapıp kabul edilmesi gerekir ve staj sonrası ilk güz döneminde OBS'den ders seçilir. Cevaptaki 'normal öğretim süresi bitimini takip eden dönem' ifadesi, lisans eğitimi devam eden bir öğrencinin yaz stajı süreciyle ilgili değildir ve yanıltıcıdır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj dersine daha önceden kayıtlanmış iseniz normal öğretim süresi bitimini takip eden eğitim-öğretim döneminin başına kadar stajınızı bitiremeyen öğrenciler yeni dönemde harç ücreti yatırarak staj dersine kayıtlanmadan en son kayıtlandığınız dönemdeki staj notunuza girilmesini sağlayabilirsiniz [Kaynak 12]. Staj dersine ilk kez kayıtlanacak iseniz normal öğretim süresi bitimini takip eden eğitim-öğretim döneminin başına kadar stajınızı bitiremeyen öğrencilerin yeni dönemde harç ücreti yatırarak staj dersine kayıtlanması ve notunun dönem sonu sınavları ile birlikte girilmesi gerekmektedir [Kaynak 12].\n\nDayanak: [Kaynak 12] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "takip4_5",
+      "question": "peki bitince yapsam",
+      "cevap_ozeti": "0d6912ebe01e0cd5",
+      "iddialar": [
+        {
+          "iddia": "Staj raporunu staj sırasında veya staj bittikten sonra yazabilirsiniz.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Genel Staj SSS)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Staj raporunun staj bitimini takip eden Eğitim-Öğretim döneminin ilk gününden itibaren en geç bir ay (30 gün) içinde SBS'ye yüklenmesi gerektiği ve firma yetkilisinin formları kendi sistemi üzerinden onaylaması gerektiği belirtilmemiştir.",
+      "alinti": "Staj raporunu tüm sayfaları imzalı ve kaşeli olacak şekilde stajınızın bitimi ile başlayan Eğitim-Öğretim döneminin ilk gününden itibaren en geç bir ay (30 gün) içinde SBS'ye yükleyiniz.",
+      "neden": "Cevap sadece rapor yazma zamanına değinirken, öğrencinin bilmesi gereken kritik son teslim tarihi ve onay süreci eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj raporunuzu stajınızı yaparken de yazabilirsiniz, staj bittikten sonra da yazabilirsiniz [Kaynak 1].\n\nDayanak: [Kaynak 1] Stajlar Hakkında Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "takip5_1",
+      "question": "Final sınavına hasta olduğum için giremedim, ne yapmalıyım?",
+      "cevap_ozeti": "2966db4836f30ebc",
+      "iddialar": [
+        {
+          "iddia": "Sağlık sorunları nedeniyle final sınavına giremeyen öğrencilere ayrı bir mazeret sınavı yapılmamakta olup, mazeret kabulü halinde bütünleme sınavına girme hakkı tanınmaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Mazereti olan tüm lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 27/5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sağlık raporu gibi mazeret belgelerinin elden üç gün içerisinde veya posta ile bir hafta içerisinde fakülte sekreterliğine teslim edilmesi zorunludur.",
+          "kaynak": 8,
+          "kimin_icin": "Mazereti nedeniyle ara sınavına giremeyen öğrenciler (Öğrenci İşleri SSS)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Teslim edilen belgeler yapılacak ilk ilgili yönetim kurulunda karara bağlanmaktadır.",
+          "kaynak": 3,
+          "kimin_icin": "Mazeret belgesi teslim eden öğrenciler (Sınavlarda uygulanacak kurallar)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Bütünleme sınavına girebilmek için dersten FF veya FD notu ile başarısız olması gerektiği şartı.",
+      "alinti": "Mazereti kabul edilen öğrencilere sadece bütünleme sınavı yapılır.",
+      "neden": "Cevap mazeret sürecini ve bütünleme hakkını doğru açıklamaktadır ancak, bu hakkın kullanılabilmesi için dersten FF/FD notu alınması gerektiği kritik şartı eksiktir; bu şart sağlanmazsa öğrenci sınava giremez.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSağlık sorunları nedeniyle final (yarıyıl sonu) sınavına giremeyen öğrencilere yarıyıl sonu sınavı için ayrı bir mazeret sınavı yapılmamakta olup, mazeretleri kabul edildiği takdirde bütünleme sınavına girme hakkı tanınmaktadır [Kaynak 2]. Sağlık raporu gibi mazeret belgelerinin, elden üç gün içerisinde ya da posta ile bir hafta içerisinde fakülte/yüksekokul/meslek yüksekokulu sekreterliğine teslim edilmesi zorunludur [Kaynak 8]. Teslim edilen belgeler yapılacak ilk ilgili yönetim kurulunda karara bağlanmaktadır [Kaynak 3].\n\nDayanak: [Kaynak 8] OGRENCI ISLERI SIKCA SORULAN SORULAR; [Kaynak 3] Sınavlarda uygulanacak kurallar; [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "takip5_2",
+      "question": "raporu kaç gün içinde vermem lazım",
+      "cevap_ozeti": "af31a76b6d512a7c",
+      "iddialar": [
+        {
+          "iddia": "Sağlık raporunun elden üç gün içerisinde teslim edilmesi gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mazeret nedeniyle ara sınavına giremeyen öğrenciler (Kaynak 1'de 'bir dersin ara sınavına' deniyor).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Sağlık raporunun posta ile bir hafta içerisinde teslim edilmesi gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mazeret nedeniyle ara sınavına giremeyen öğrenciler (Kaynak 1'de 'bir dersin ara sınavına' deniyor).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Raporun fakülte evrak kayıt birimine teslim edilmesi gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mazeret nedeniyle ara sınavına giremeyen öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Sorunun bağlamı 'Final sınavı' olduğu için, Kaynak 4'e göre mazeret süresi '3 iş günü'dür ve teslim yeri 'birim sekreterliği'dir. Cevap, ara sınavlara ait olan '3 gün/1 hafta' kuralını vererek öğrenciyi yanlış yönlendirmektedir.",
+      "alinti": "Sağlık, doğal afet ve birim yönetim kurulunca kabul edilen diğer mazeretleri nedeniyle bir dersin ara sınavına veya yarıyıl sonu sınavına giremeyen öğrenciler; ... üç iş günü içerisinde elden, e-posta ve benzeri şekillerde birim sekreterliğine teslim etmek zorundadırlar.",
+      "neden": "Cevap, final (yarıyıl sonu) sınavları için geçerli olan '3 iş günü' kuralını değil, ara sınavlar için geçerli olan '3 gün/1 hafta' kuralını vererek yanıltıcıdır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nSağlık raporunu elden üç gün içerisinde veya posta ile bir hafta içerisinde fakülte evrak kayıt birimine teslim etmeniz gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Sınavlarda uygulanacak kurallar"
+    },
+    {
+      "id": "takip5_3",
+      "question": "peki bütünlemeye girebilir miyim",
+      "cevap_ozeti": "4856d225561c7d18",
+      "iddialar": [
+        {
+          "iddia": "Mazeret kabul edildiği takdirde bütünleme sınavına girilebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Mazereti ilgili yönetim kurulu tarafından kabul edilen öğrenciler (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 27/5).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Bütünleme sınavına girebilmek için dersten FF veya FD notu ile başarısız olunması gerektiği şartı.",
+      "alinti": "Mazereti kabul edildiği takdirde bütünleme sınavına girerler. Ancak öğrencinin bütünleme sınavına girebilmesi için dersin değerlendirme sonunda FF ve FD notu ile başarısız olması gerekmektedir.",
+      "neden": "Cevap mazeret durumunu doğru belirtse de, bütünlemeye giriş için zorunlu olan 'FF/FD notu' şartını atlamıştır; bu eksik bilgi öğrencinin yanlış bir beklentiye girmesine neden olabilir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nMazeretiniz ilgili yönetim kurulu tarafından kabul edildiği takdirde bütünleme sınavına girebilirsiniz [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "takip5_4",
+      "question": "yok vazgeçtim, vizeydi o",
+      "cevap_ozeti": "34232cbc4605c8cb",
+      "iddialar": [
+        {
+          "iddia": "Bu konuda resmi belgelerde bilgiye ulaşılamadım.",
+          "kaynak": 0,
+          "kimin_icin": "N/A",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Lütfen Öğrenci İşleri birimi ile iletişime geçiniz.",
+          "kaynak": 0,
+          "kimin_icin": "N/A",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "",
+      "neden": "Cevap, sorunun içeriğiyle (vize mazereti) ilgili herhangi bir bilgi vermemektedir. Oysa Kanıt 1, 2 ve 4'te vize/ara sınav mazeretleri için rapor teslim süresi (3 gün) ve usulü açıkça belirtilmiştir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
+    },
+    {
+      "id": "takip5_5",
+      "question": "bu arada staj raporunu ne zamana kadar yüklüyorduk",
+      "cevap_ozeti": "ca6b9c742275216e",
+      "iddialar": [
+        {
+          "iddia": "Staj raporunun SBS'ye yüklenme süresi, stajın bitimiyle başlayan eğitim-öğretim döneminin ilk gününden itibaren en geç bir ay (30 gün) içindedir.",
+          "kaynak": 5,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri (Staj Bittikten Sonra Yapılacaklar başlığı altında genel kural olarak belirtilmiş)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj raporunu tüm sayfaları imzalı ve kaşeli olacak şekilde stajınızın bitimi ile başlayan Eğitim-Öğretim döneminin ilk gününden itibaren en geç bir ay (30 gün) içinde SBS'ye yükleyiniz.",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan yanıt veren resmi süreyi ve sistemi doğru şekilde belirtmektedir. Kanıtlar bu sürenin geçerli olduğunu doğrulamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj raporunuzu stajınızın bitimi ile başlayan eğitim-öğretim döneminin ilk gününden itibaren en geç bir ay (30 gün) içinde Staj Bilgi Sistemi'ne (SBS) yüklemeniz gerekmektedir [Kaynak 5].\n\nDayanak: [Kaynak 5] Bilgisayar Mühendisliği - Staj"
+    }
+  ]
+}

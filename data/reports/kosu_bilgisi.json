@@ -1,0 +1,75 @@
+{
+  "kosu": 34,
+  "klasor": "2026-12-30_1248_kosu-34",
+  "dal": "olcum/2026-12-30",
+  "commit": "285caf0eeaa2eab3a5a6b693b02337cedca7d13e",
+  "kosu_id": "52718610659",
+  "model": "gemini-3.5-flash-lite",
+  "setler": "toplu",
+  "limit": "0",
+  "cevap_isi": "success",
+  "hakem": "qwen3.6:35b-a3b",
+  "istemler": [
+    "eski",
+    "siki"
+  ],
+  "siki_istem": "siki-1",
+  "sure_dakika": 186,
+  "ozet": [
+    "answer, eski istem: 90/94",
+    "answer, siki istem: hatasiz 89/94, tam dogru 59, eksik 30, supheli 8",
+    "answer, 27 Aralik okumasiyla: bilinen 0 yanlisin 0'ini yakaladi, 2 dogrunun 0'ine yanlis dedi; supheli listesinde yanlislarin 0'i, dogrularin 0'i var",
+    "english, eski istem: 30/32",
+    "english, siki istem: hatasiz 32/32, tam dogru 22, eksik 9, supheli 1",
+    "heldout, eski istem: 29/30",
+    "heldout, siki istem: hatasiz 23/30, tam dogru 18, eksik 5, supheli 7",
+    "pilot_makine, eski istem: 25/25",
+    "pilot_makine, siki istem: hatasiz 22/25, tam dogru 21, eksik 1, supheli 3",
+    "takip, eski istem: 20/24",
+    "takip, siki istem: hatasiz 19/24, tam dogru 13, eksik 6, supheli 5"
+  ],
+  "kiyas": [
+    {
+      "set": "answer",
+      "ortak_cevap": 2,
+      "ayni_karar": 2,
+      "bilinen_yanlis": 0,
+      "bilinen_yanlisi_yakaladi": 0,
+      "bilinen_dogru": 2,
+      "dogruya_yanlis_dedi": 0,
+      "bilinen_yanlisi_isaretledi": 0,
+      "dogruyu_isaretledi": 0,
+      "kacirdiklari": [],
+      "bosuna_yanlis_dedikleri": [],
+      "eski_hakem_yakaladi": 0,
+      "eski_hakem_dogruya_yanlis_dedi": 0
+    }
+  ],
+  "kontrol_edilecek": {
+    "answer": [
+      "akademik_takvim_duyurular_001",
+      "ders_kaydi_003",
+      "mezuniyet_001",
+      "muafiyet_intibak_001",
+      "not_sistemi_ortalama_004",
+      "sinavlar_006",
+      "yatay_gecis_001",
+      "yaz_okulu_001"
+    ],
+    "english": [
+      "en_askerlik_tecili_001"
+    ],
+    "pilot_makine": [
+      "mk18",
+      "mk20",
+      "mk24"
+    ],
+    "takip": [
+      "takip1_3",
+      "takip4_2",
+      "takip4_4",
+      "takip5_2",
+      "takip5_4"
+    ]
+  }
+}
