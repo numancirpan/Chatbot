@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, NamedTuple, Optional, Tuple
-from urllib.parse import urldefrag, urljoin, urlparse
+from urllib.parse import unquote, urldefrag, urljoin, urlparse
 
 import requests
 
@@ -43,6 +43,7 @@ TIMEOUT = 20
 MAX_REDIRECTS = 5
 WORKERS = 8
 PAIR_RATIO = 0.5  # eski ve yeni blok bu kadar benziyorsa ayni yerin iki hali sayilir
+CONTAINER_RATIO = 0.8
 PROGRAM_TOPIC = "ders_sinav_programi"
 GONE = (404, 410)
 
@@ -68,6 +69,12 @@ def _address(url: str) -> str:
     """Okunacak adres: "#bolum" atilir, eski belge adresi yenisine, http https'ye cevrilir."""
     base = current_document_url(urldefrag(url)[0])
     return "https://" + base[len("http://"):] if base.startswith("http://") else base
+
+
+def _name(url: str) -> str:
+    """Basligi olmayan kaynak icin adresten okunur bir ad."""
+    parsed = urlparse(url)
+    return f"{unquote(parsed.path).rstrip('/').rsplit('/', 1)[-1].replace('-', ' ')} ({parsed.netloc})"
 
 
 def _kind(url: str, record_type: str) -> str:
@@ -96,7 +103,7 @@ def sources_in_use(records: List[Dict], chunks: List[Dict], summaries: List[Dict
     for url, record in by_url.items():
         kind = _kind(url, record.get("icerik_tipi", "html"))
         summary = "#" in record["url"] or (url in written and kind != "tablo" and not _has_own_text(record, summaries))
-        found.append(Source(url, record.get("baslik") or titles.get(url) or url, kind, record, summary))
+        found.append(Source(url, record.get("baslik") or titles.get(url) or _name(url), kind, record, summary))
     return found
 
 
@@ -128,6 +135,30 @@ def text_changes(old: str, new: str) -> List[Change]:
         best = max(range(len(added)), key=ratios.__getitem__, default=None)
         changes.append((block, added.pop(best)) if best is not None and ratios[best] >= PAIR_RATIO else (block, ""))
     return changes + [("", block) for block in added]
+
+
+def without_repeats(old: str, new: str) -> str:
+    """Okuyucunun ayni yaziyi ikinci kez verdigi bloklar cikar: tablo satiri ile icindeki paragraflar gibi.
+
+    Yalniz kayitta olmayan bloklara bakilir; kayitta duran hicbir blok bu yuzden atilmaz."""
+    known = {normalize_text(block) for block in old.split("\n\n")}
+    blocks = [block for block in new.split("\n\n") if block.strip()]
+    words = [f" {normalize_text(block)} " for block in blocks]
+    rows = [text for text in words if text.strip() in known]
+    kept = []
+    for i, block in enumerate(blocks):
+        if words[i].strip() not in known:
+            if any(words[i] in row for row in rows):
+                continue  # kayitta duran satirin parcasi
+            inner = 0
+            for part in words[i + 1:]:
+                if part not in words[i]:
+                    break
+                inner += len(part) - 1
+            if inner >= CONTAINER_RATIO * len(words[i]):
+                continue  # ardindan gelen paragraflarin tek satirda tekrari
+        kept.append(block)
+    return "\n\n".join(kept)
 
 
 def fingerprint(text: str) -> str:
@@ -207,6 +238,10 @@ def read_sheet(source: Source) -> Page:
         return Page(CHANGED, str(error))
 
 
+def _own_text(source: Source, page: Page) -> str:
+    return page.text if source.summary or source.kind == "tablo" else without_repeats(source.record["icerik"], page.text)
+
+
 def compare_pages(sources: List[Source], records: List[Dict]) -> Dict[str, Dict]:
     """Sayfalari siteler halinde yan yana okur (bir sitenin istekleri aralikli gider), sonra birlikte karsilastirir."""
     groups: Dict[str, List[Source]] = {}
@@ -223,24 +258,24 @@ def compare_pages(sources: List[Source], records: List[Dict]) -> Dict[str, Dict]
         for part in pool.map(read_group, groups.values()):
             pages.update(part)
     # Menu ve yan panel, ayni sitenin sayfalarina birlikte bakilarak ayiklanir (parcalayicinin yaptigi gibi).
-    texts = {source.record["url"]: pages[source.url].text for source in sources if pages[source.url].text}
+    texts = {source.record["url"]: _own_text(source, pages[source.url]) for source in sources if pages[source.url].text}
     fresh = [{**record, "icerik": texts.get(record["url"], record["icerik"])} for record in records]
     clean_old, clean_new = ({r["url"]: r["icerik"] for r in strip_site_boilerplate(group)[0]} for group in (records, fresh))
 
     results = {}
     for source in sources:
-        page = pages[source.url]
+        page, text = pages[source.url], texts.get(source.record["url"], "")
         if page.status:
             results[source.url] = {"durum": page.status, "neden": page.reason}
         elif source.summary:
             results[source.url] = {"durum": SAME, "iz": fingerprint(clean_new[source.record["url"]]), "baglantilar": page.links}
         else:
-            state, changes = (SAME, []) if source.record["icerik"] == page.text else judge(clean_old[source.record["url"]], clean_new[source.record["url"]])
-            if state == SAME and source.record["icerik"] != page.text:
-                state = FORMAT
+            state, changes = judge(clean_old[source.record["url"]], clean_new[source.record["url"]])
+            if state == SAME and source.record["icerik"] != text:
+                state = FORMAT  # yalniz menu degismis
             results[source.url] = {"durum": state, "baglantilar": page.links}
             if state != SAME:
-                results[source.url].update(metin=page.text, fark=changes, **({"tablo": page.sheet} if page.sheet else {}))
+                results[source.url].update(metin=text, fark=changes, **({"tablo": page.sheet} if page.sheet else {}))
     return results
 
 
