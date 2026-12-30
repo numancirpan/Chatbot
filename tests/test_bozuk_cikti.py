@@ -71,4 +71,5 @@ def test_iki_kez_bozuksa_ham_cikti_yerine_kesinti_yazilir(ask):
 def test_onceki_evet_hayir_baska_isleme_tasinmaz(shared):
     rule = shared._follow_up_rule("Öğrenci: x")
     assert "yalnız o sorudaki işlem ve zaman içindir" in rule and "kendi şartıyla karşılaştır" in rule
+    assert "koşulları sayıp bırakma" in rule and "nasıl yapacağını" in rule  # "peki iki stajı birleştirsem"
     assert shared._follow_up_rule("Yok") == ""  # ilk soruda istem degismez, K2 ayni kalir
