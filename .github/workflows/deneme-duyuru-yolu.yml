@@ -1,0 +1,29 @@
+# Gecici deneme, main'e birlesmez: bolum siteleri GitHub'in makinesinden aciliyor mu? Sir ve sunucu kullanmaz.
+name: deneme-duyuru-yolu
+on:
+  push:
+    branches: ["deneme/duyuru-yolu"]
+permissions:
+  contents: write  # yalniz sonuc dalina yazmak icin
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.34.2 beautifulsoup4==4.15.0
+      - run: python deneme/yol_dene.py
+      - name: Sonucu ayri dala yaz
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "Numan Çırpan"
+          git config --global user.email "196259149+numancirpan@users.noreply.github.com"
+          cd sonuc
+          git init -q -b "deneme/duyuru-yolu-sonuc-$GITHUB_RUN_NUMBER"
+          git add -A
+          git commit -q -m "Deneme sonucu: duyuru sayfalarina ulasim"
+          git push -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD
