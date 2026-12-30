@@ -1,0 +1,18 @@
+{
+  "aciklama": [
+    "Duyuru sayfasi her sabah okunan siteler (pipeline/duyuru_tara.py). Adres: https://<site>/duyurular",
+    "bolumler: bu sitenin duyurularini gorecek bolumler; adlar web/src/config/site.ts'deki value degerleridir. Fakultenin duyurulari butun bolumlerinde gorunur.",
+    "Yeni bolum: ayni sayfa kalibini kullanan bir site icin buraya bir satir eklemek yeter."
+  ],
+  "siteler": [
+    {"site": "bm.mf.duzce.edu.tr", "ad": "Bilgisayar Mühendisliği", "bolumler": ["bilgisayar_muhendisligi"]},
+    {"site": "biyomedikal.mf.duzce.edu.tr", "ad": "Biyomedikal Mühendisliği", "bolumler": ["biyomedikal_muhendisligi"]},
+    {"site": "cevre.mf.duzce.edu.tr", "ad": "Çevre Mühendisliği", "bolumler": ["cevre_muhendisligi"]},
+    {"site": "eem.mf.duzce.edu.tr", "ad": "Elektrik-Elektronik Mühendisliği", "bolumler": ["elektrik_elektronik_muhendisligi"]},
+    {"site": "endustri.mf.duzce.edu.tr", "ad": "Endüstri Mühendisliği", "bolumler": ["endustri_muhendisligi"]},
+    {"site": "im.mf.duzce.edu.tr", "ad": "İnşaat Mühendisliği", "bolumler": ["insaat_muhendisligi"]},
+    {"site": "mm.mf.duzce.edu.tr", "ad": "Makine Mühendisliği", "bolumler": ["makine_muhendisligi"]},
+    {"site": "mekatronik.mf.duzce.edu.tr", "ad": "Mekatronik Mühendisliği", "bolumler": ["mekatronik_muhendisligi"]},
+    {"site": "mf.duzce.edu.tr", "ad": "Mühendislik Fakültesi", "bolumler": ["bilgisayar_muhendisligi", "biyomedikal_muhendisligi", "cevre_muhendisligi", "elektrik_elektronik_muhendisligi", "endustri_muhendisligi", "insaat_muhendisligi", "makine_muhendisligi", "mekatronik_muhendisligi"]}
+  ]
+}

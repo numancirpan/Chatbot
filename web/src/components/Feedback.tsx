@@ -1,5 +1,5 @@
 import { ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useChat } from "@/chat/ChatProvider";
 import type { AssistantMessage } from "@/chat/store";
 import { Button } from "@/components/ui/button";
@@ -75,6 +75,12 @@ export function FeedbackNote({ feedback }: { feedback: Feedback }) {
   const [reason, setReason] = useState<UserReason>("");
   const { given, state, noteOpen, setNoteOpen, send } = feedback;
 
+  // Form yazı alanının altında kalmasın: açılınca düğmeleriyle birlikte görünür yere kayar.
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (noteOpen) form.current?.scrollIntoView({ block: "nearest" });
+  }, [noteOpen]);
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     void send("down", note.trim(), reason);
@@ -83,7 +89,7 @@ export function FeedbackNote({ feedback }: { feedback: Feedback }) {
   return (
     <>
       {noteOpen && !given ? (
-        <form onSubmit={submit} className="space-y-3 rounded-xl border bg-card p-3">
+        <form ref={form} onSubmit={submit} className="space-y-3 rounded-xl border bg-card p-3">
           <fieldset>
             <legend className="mb-1.5 text-[0.9375rem] font-semibold">{t("feedback.why")}</legend>
             <div className="flex flex-wrap gap-2">
