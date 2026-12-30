@@ -315,3 +315,16 @@ def test_ilk_satir_sutun_adina_karismaz():
     ])
     assert result["lines"] == ["FAALİYET: Oryantasyon Programı | TARİH: 05.11.2026 (Perşembe)",
                                "FAALİYET: Başvuru Başlangıcı | TARİH: 02.11.2026"]
+
+
+def test_sinav_programinda_gun_alttaki_satirlara_da_yazilir():
+    """Orman Mühendisliği'nin programinda 55 sinavin 50'sinde gun okunmuyordu (birlesik hucre)."""
+    result = table_rows_text([
+        ["TARİH", "DERS KODU", "SAAT"],
+        ["04.01.2027 Pazartesi", "OM463", "10:00-12:00"],
+        [None, "OM211", "11:00-11:50"],
+        ["05.01.2027 Salı", "OM311", "09:00-09:50"],
+        [None, "OM415", None],
+    ])
+    assert [line.split(" | ")[0] for line in result["lines"]] == ["TARİH: 04.01.2027 Pazartesi"] * 2 + ["TARİH: 05.01.2027 Salı"] * 2
+    assert result["lines"][3] == "TARİH: 05.01.2027 Salı | DERS KODU: OM415"  # yazilmayan saat uydurulmaz

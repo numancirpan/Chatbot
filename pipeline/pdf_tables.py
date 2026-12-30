@@ -55,6 +55,20 @@ def _short_name(part: str) -> str:
     return cut if len(cut) >= 8 else part
 
 
+def _carry_exam_day(names: Sequence[str], data: List[List[str]]) -> None:
+    """Sinav programinda gun, o gunun yalniz ilk satirinda yazar (birlesik hucre); alttaki satirlara da yazilir.
+
+    Yalniz ilk sutunu gun ya da tarih olan ve SAAT sutunu bulunan tabloda: baska takvimde bos tarih gercekten bostur.
+    """
+    if not names or names[0].upper() not in {"TARİH", "GÜN"} or not any(name.upper().startswith("SAAT") for name in names[1:]):
+        return
+    day = ""
+    for row in data:
+        day = row[0] or day
+        if any(row[1:]):
+            row[0] = day
+
+
 def table_rows_text(rows: List[List[Optional[str]]], previous: Optional[dict] = None) -> Optional[dict]:
     """Tablo hucrelerinden satir metinleri; guvenle okunamiyorsa None.
 
@@ -126,6 +140,7 @@ def table_rows_text(rows: List[List[Optional[str]]], previous: Optional[dict] = 
     if not data:
         return None
 
+    _carry_exam_day(names, data)
     short = [" ".join(_short_name(part) for part in name.split(_LEVEL)) if name else "" for name in names]
     lines = []
     for row in data:
