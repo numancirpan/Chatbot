@@ -49,6 +49,19 @@ def daily_quota_reset_hour(now: "datetime.datetime | None" = None) -> int:
     return 10 if _us_dst(pacific.date()) else 11
 
 
+_MONTHS_TR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
+
+
+def today_text(now: "datetime.datetime | None" = None) -> str:
+    """Bugunun tarihi Turkiye saatiyle, isteme yazilir ("31 Aralık 2026"). Yokken model gecmis duyurunun
+    tarihini gelecekmis gibi, gecen yilin staj donemini de onumuzdeki donem diye yaziyordu (31 Ara)."""
+    import datetime
+
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    local = now.astimezone(datetime.timezone(datetime.timedelta(hours=3)))
+    return f"{local.day} {_MONTHS_TR[local.month - 1]} {local.year}"
+
+
 NO_ANSWER_TEXT = (
     "Bu konuda resmi belgelerde bilgiye ulaşılamadım. "
     "Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
