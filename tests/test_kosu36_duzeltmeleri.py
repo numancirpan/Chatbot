@@ -1,6 +1,7 @@
 """31 Aralik testinde cikan yanlislarin genel duzeltmeleri. Ornekler testteki sorular degil, yeni yazildi."""
 import datetime
 import json
+import re
 
 import pytest
 
@@ -75,6 +76,20 @@ def test_tanitim_sayfasi_hicbir_belgeyi_elemez():
 def test_gercek_veride_bolum_sayfasi_kanita_girer(shared):
     found = shared.new_session("mekatronik_muhendisligi").hybrid_search("Bölümümüz hangi yıl kuruldu?", k=20)
     assert any(chunk["source_title"] == "Mekatronik Mühendisliği - Bölüm Hakkında" for chunk in found)
+
+
+# --- tablodaki yuzdeler ---
+
+@pytest.mark.parametrize("line, noise", [("% 40", False), ("%25", False), ("12,5 %", False), ("40", True), ("% ", True), ("3", True)])
+def test_yuzde_satiri_sayfa_numarasi_sanilmaz(line, noise):
+    from pipeline.smart_chunker import is_noise_line
+
+    assert is_noise_line(line) is noise
+
+
+def test_not_agirliklari_parcalarda_var(shared):
+    text = " ".join(c["content"] for c in shared.chunks if "nlisans Uygulamalı Eğitimler Yönergesi" in c["source_title"])
+    assert re.search(r"Ödev %\s?\d{2}", text) and re.search(r"Ara Sınav %\s?\d{2}", text)
 
 
 # --- cevap kurallari ---
