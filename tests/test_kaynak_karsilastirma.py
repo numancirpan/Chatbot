@@ -301,7 +301,20 @@ def test_elle_isaretli_kaynaklar_okuyucunun_metniyle_yarismaz():
 def test_eski_dosya_sonucu_yenilenen_veriyi_yeniden_sormaz():
     old = _result()
     source = _source(text=YENI, url="https://content.duzce.edu.tr/file/x", kind="dosya")
-    assert kaynak_bildir.resolve(source, old)["durum"] == SAME
+    assert kaynak_bildir.resolve(source, old, {})["durum"] == SAME
+
+
+def test_elle_bakilmis_dosya_degismedikce_sorulmaz():
+    source = _source(url="https://content.duzce.edu.tr/file/x", kind="dosya")
+    read, reviewed = {**_result(), "iz": "a1"}, {source.url: "a1"}
+    assert kaynak_bildir.resolve(source, read, reviewed) == {"durum": SAME, "iz": "a1"}
+    assert kaynak_bildir.resolve(source, {**read, "iz": "b2"}, reviewed)["durum"] == CHANGED
+
+
+def test_incelenen_dosyalar_bizim_kaynaklarimiz():
+    files = {source.url for source in load_sources() if source.kind == "dosya"}
+    reviewed = kaynak_bildir.reviewed_files()
+    assert reviewed and reviewed.keys() <= files and all(len(trace) == 64 for trace in reviewed.values())
 
 
 def test_konu_metni_onay_yolunu_ve_iki_hali_yazar():

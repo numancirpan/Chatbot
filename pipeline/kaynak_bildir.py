@@ -36,6 +36,7 @@ from pipeline.google_tablo import plain_csv, with_read_date  # noqa: E402
 from pipeline.kaynak_karsilastir import CHANGED, FORMAT, MISSING, SAME, UNREAD, Change, Source, judge, load_sources  # noqa: E402
 
 KB, CHUNKS, SUPPLEMENTAL = (ROOT / "data" / f"{name}.json" for name in ("knowledge_base", "chunks", "supplemental_sources"))
+REVIEWED = ROOT / "data" / "incelenen_dosyalar.json"
 SHEET_TEST = ROOT / "tests" / "veri" / "bilgisayar-final.csv"
 ISTANBUL = ZoneInfo("Europe/Istanbul")
 FILE_RESULTS = ("dosya.json", "program.json")  # haftalik, gunluk; ayni dosyada yeni olan gecerli
@@ -79,10 +80,18 @@ def merge_files(folder: Path | None) -> Tuple[Dict[str, Dict], Dict[str, str]]:
     return results, read
 
 
-def resolve(source: Source, result: Dict) -> Dict:
-    """Dosya sonucu gunler once gelmis olabilir: arada veri yenilendiyse fark kalmamistir."""
+def reviewed_files() -> Dict[str, str]:
+    """Farki yalniz okuma bicimi olan, elle bakilmis dosyalar: adres -> dosyanin izi."""
+    return {item["adres"]: item["iz"] for item in json.loads(REVIEWED.read_text(encoding="utf-8"))["dosyalar"]}
+
+
+def resolve(source: Source, result: Dict, reviewed: Dict[str, str]) -> Dict:
+    """Dosya sonucu gunler once gelmis olabilir: arada veri yenilendiyse fark kalmamistir. Elle bakilmis dosya, izi
+    degismedikce aynidir."""
     if source.kind != "dosya" or "metin" not in result:
         return result
+    if result.get("iz") and reviewed.get(source.url) == result["iz"]:
+        return {"durum": SAME, "iz": result["iz"]}
     state, changes = judge(source.record["icerik"], result["metin"])
     return {**result, "durum": state, "fark": changes}
 
@@ -382,7 +391,8 @@ def main(argv: List[str] | None = None) -> int:
         print("::warning::Sayfalarin cogu acilmadi, karsilastirma sayilmadi; sonraki taramada yeniden denenir.")
         return 0
     files, read = merge_files(args.dosyalar)
-    results = {**{source.url: resolve(source, files[source.url]) for source in sources if source.url in files}, **pages}
+    reviewed = reviewed_files()
+    results = {**{source.url: resolve(source, files[source.url], reviewed) for source in sources if source.url in files}, **pages}
     found = find(sources, results, state)
     open_issues = {int(number) for number in args.acik.split(",") if number}
     new, waiting, asked = split_findings(found, state["sorulan"], open_issues)
