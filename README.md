@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 31.12.2026 16:13
+Son haber: 31.12.2026 16:23
 
-pilot_mimarlik (siki istem): 21/25
+pilot_orman (eski istem): 22/25
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
