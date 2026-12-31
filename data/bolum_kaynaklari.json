@@ -309,7 +309,7 @@
         {"adres": "https://content.duzce.edu.tr/file/102afb11-9574-4bc3-a828-868dd75de5f2", "baslik": "Biyomedikal Mühendisliği - 2023-2024 Girişliler Öğretim Planı", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/a849e0a5-2a1c-4fbf-818f-786a4b69e60a", "baslik": "Biyomedikal Mühendisliği - 2024-2025 ve Sonrası Girişliler Öğretim Planı", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/429ac5ee-e1bb-44f8-b34b-a387176db9da", "baslik": "Biyomedikal Mühendisliği - 2026-2027 Güz Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"},
-        {"adres": "https://content.duzce.edu.tr/file/5aaa1e4f-9d62-4cd4-b902-bd04c11df02c", "baslik": "Biyomedikal Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
+        {"adres": "https://content.duzce.edu.tr/file/d043c2f0-128b-4480-8511-802aa63f133d", "baslik": "Biyomedikal Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
     "cevre_muhendisligi": {
@@ -601,6 +601,7 @@
         {"adres": "https://content.duzce.edu.tr/file/ebe9305b-2b94-4796-b458-e127b7ec456a", "baslik": "Peyzaj Mimarlığı - Fidanlık Stajı Başvuru Formu", "konu": "staj", "bekliyor": "eski Word dosyası (.doc), okuyucu yok"},
         {"adres": "https://content.duzce.edu.tr/file/04fe53e2-227f-439c-a72f-a6733c404495", "baslik": "Peyzaj Mimarlığı - Ofis Stajı Başvuru Formu", "konu": "staj", "bekliyor": "eski Word dosyası (.doc), okuyucu yok"},
         {"adres": "https://content.duzce.edu.tr/file/445570fd-8244-472f-9387-832b3523af01", "baslik": "Peyzaj Mimarlığı - Bitirme Projesi Başvuru ve Değerlendirme Formu", "konu": "mezuniyet"},
+        {"adres": "https://content.duzce.edu.tr/file/6fc07d74-d871-4ca8-a992-44cfc1d41341", "baslik": "Peyzaj Mimarlığı - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "elle": "satırlar düz metin, tabloya elle çevrildi, 31 Aralık 2026"},
         {"adres": "https://content.duzce.edu.tr/file/11568f43-b0b4-441f-a8fe-8f68d29e9c88", "baslik": "Peyzaj Mimarlığı - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"}
       ]
     }
