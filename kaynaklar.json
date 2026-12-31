@@ -1,44 +1,7 @@
 {
  "surum": 1,
- "okuma": "2026-12-31T00:28:42+03:00",
- "sorulan": {
-  "https://duzce.edu.tr/05a6/ogrenci-bilgi-sayfasi": {
-   "iz": "kalkmis",
-   "konu": 170
-  },
-  "https://w3.api.duzce.edu.tr/05a6/ogrenci-bilgi-sayfasi": {
-   "iz": "kalkmis",
-   "konu": 170
-  },
-  "https://www.duzce.edu.tr/13518-duyurus-universitemizde-whatsapp-bildirim-hatti-kuruldu": {
-   "iz": "kalkmis",
-   "konu": 170
-  },
-  "https://w3.api.duzce.edu.tr/idari/mevzuat": {
-   "iz": "kalkmis",
-   "konu": 170
-  },
-  "https://duzce.edu.tr/akademik-takvim": {
-   "iz": "kalkmis",
-   "konu": 170
-  },
-  "https://duzce.edu.tr/idari/mevzuat": {
-   "iz": "kalkmis",
-   "konu": 170
-  },
-  "https://ogrenciisleri.duzce.edu.tr/S%C4%B1k%C3%A7a-Sorulan-Sorular": {
-   "iz": "kalkmis",
-   "konu": 170
-  },
-  "https://ogrenciisleri.duzce.edu.tr/idari/mevzuat": {
-   "iz": "kalkmis",
-   "konu": 170
-  },
-  "https://ogrenciisleri.duzce.edu.tr/05a6/ogrenci-bilgi-sayfasi": {
-   "iz": "kalkmis",
-   "konu": 170
-  }
- },
+ "okuma": "2026-12-31T08:41:05+03:00",
+ "sorulan": {},
  "izler": {
   "https://ogrenciisleri.duzce.edu.tr/sayfa/f006/ogrenci-formlari": {
    "iz": "Çift Ders Sınav Başvuru Formu (Lisans Öğrencileri İçin)\n\nÇift Ders Sınav Başvuru Formu (Ön Lisans Öğrencileri İçin)\n\nDers Kaydı Düzeltme Formu\n\nDers Muafiyeti Talep Formu\n\nDersten Çekilme Başvuru Formu\n\nFark Birimlerden Ders Alma Talep Formu (Lisans Öğrencileri İçin)\n\nFark Birimlerden Ders Alma Talep Formu (Ön Lisans Öğrencileri İçin)\n\nHarç İadesi Başvuru Dilekçesi\n\nİlişik Kesme Formu (TIP Fakültesi Öğrencileri İçin)\n\nKayıt Dondurma Talep Dilekçesi\n\nKayıt Sildirne Dilekçesi\n\nMaddi Hata Başvuru Dilekçesi\n\nMazeret Sınavına Alınma Dilekçesi\n\nÖzel Öğrenci Başvuru Dilekçesi\n\nÖzel Öğrenci Bölüm Başkanlığı Ders Eşleştirme Tablosu (Özel Öğrenci Başvrusu Dilekçe Eki İçin)\n\nPasaport Harcı Muafiyeti Başvuru Formu\n\nTek Ders Sınav Başvuru Formu (Lisans Öğrencileri İçin)\n\nTek Ders Sınav Başvuru Formu (Ön Lisans Öğrencileri İçin)\n\nYaz Okulunda Farklı Üniversiteden Ders Alma Onay Formu\n\nYaz Okulu Ücreti İadesi Başvuru Formu\n\nYeni Kayıt Eksik Belge Beyan Formu\n\nYatay Geçiş Yapan Öğrencilerin Geri Dönüş Başvuru Formu (Merkezi Puanla Geçiş Yapanlar)\n\nÖn Lisans Diploması Alma Talep Formu ( Lisans Eğtimini Tamamlamayan/Tamamlayamayan )",
@@ -1153,11 +1116,11 @@
   ]
  },
  "sayim": {
-  "toplam": 750,
-  "karsilastirilan": 267,
+  "toplam": 741,
+  "karsilastirilan": 258,
   "ayni": 258,
   "degisen": 0,
-  "kalkmis": 9,
+  "kalkmis": 0,
   "acilamayan": 1,
   "bekleyen": 475
  },
