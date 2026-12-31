@@ -46,6 +46,17 @@ def test_donem_soylenmeyen_soruda_butun_satirlar_sayilir():
     assert asked_term_words("Yaz okulu kaydı ne zaman?") == {"yaz"}
 
 
+@pytest.mark.parametrize("query, expected", [
+    ("Şubatta kaydımı yenilesem geç kalmış olur muyum?", True),
+    ("Ders eklemenin süresi geçti mi?", True),
+    ("Geçen dönemki dersim sayılır mı?", False),
+])
+def test_gec_kalma_sorusu_tarih_sorusudur(query, expected):
+    from core.takvim import asks_date
+
+    assert asks_date(query) is expected
+
+
 # --- bolumun tanitim sayfasi ---
 
 PAGES = [

@@ -16,6 +16,7 @@ from core.text import normalize_text
 DATE_MARKERS = (
     "ne zaman", "hangi tarih", "hangi gun", "tarihi", "tarihler", "tarih ne", "son gun", "son tarih", "kacinda", "ne vakit",
     "baslar", "basliyor", "bitiyor", "biter", "sona erer", "when", "deadline", "what date", "start date",
+    "gec kal", "yetisir", "yetisebil", "suresi gecti", "suresi doldu",
 )
 # Takvimde soru kelimesi gibi her satirda gecen ya da tarih sorma kelimeleri: satir secerken sayilmaz.
 _DATE_WORDS = {"ne", "zaman", "hangi", "tarih", "tarihi", "tarihleri", "son", "gun", "gunu", "kacinda", "vakit",
