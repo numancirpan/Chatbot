@@ -1,13 +1,16 @@
 # Hakem durumu
 
-**Veri çekiliyor: duyuru-20261231**
+**Veri geldi: duyuru-20261231**
 
-Son haber: 31.12.2026 17:33
+Son haber: 31.12.2026 17:36
+
+biyomedikal_muhendisligi: 37 kaynak, makine_muhendisligi: 51 kaynak
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
 ## Son olaylar
 
+- 31.12 17:36 Veri geldi: duyuru-20261231
 - 31.12 17:33 Veri çekiliyor: duyuru-20261231
 - 31.12 16:57 Bitti: koşu 36 (olcum/2026-12-31, d838504)
 - 31.12 12:42 Puanlama başladı: koşu 36 (olcum/2026-12-31, d838504)
