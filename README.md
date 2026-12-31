@@ -1,6 +1,6 @@
 # Hakem durumu
 
-**Açıldı, yeni koşu bekliyor**
+**Dosyalar karşılaştırılıyor**
 
 Son haber: 31.12.2026 08:25
 
@@ -8,4 +8,5 @@ Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eski
 
 ## Son olaylar
 
+- 31.12 08:25 Dosyalar karşılaştırılıyor
 - 31.12 08:25 Açıldı, yeni koşu bekliyor
