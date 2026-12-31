@@ -1,0 +1,285 @@
+{
+  "description": "Mimarlik pilot testi: bolum seciliyken sorulur. Gecme siniri 25 soruda 20 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "mimarlik",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "cases": [
+    {
+      "id": "mi01",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Toplam kaç gün staj yapacağım?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "45 iş günü: 20 büro, 25 şantiye.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi02",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Şantiye stajımı şantiyenin tasarım biriminde yapabilir miyim?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "Hayır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi03",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajları hangi yazlarda yapıyorum?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "4. ve 6. yarıyılı izleyen yaz tatilinde.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi04",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj yeri kabul formunu ne zaman vermeliyim?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "En erken staj başlama tarihinden en az 30 gün önce, Staj Komisyonuna.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi05",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Yazın yaptığım stajın defterini ne zaman teslim edeceğim?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "Güz yarıyılının en geç ilk iki haftası içinde, Bölüm Başkanlığına.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi06",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj sonucuna itiraz edebilir miyim?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "Evet, ilandan itibaren 7 gün içinde Dekanlığa dilekçeyle; en geç 10 günde karara bağlanır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi07",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Sigorta belgelerini staj başlamadan ne kadar önce vermem lazım?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "En geç 3 iş günü öncesine kadar.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi08",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Yurt dışında staj yapabilir miyim?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "Komisyonun bilgisi ve kabulüyle; defter yeminli tercümeyle Türkçe verilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi09",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Büro stajının sonunda neleri teslim ediyorum?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "Staj defteri (büro günlüğü), büro organizasyon raporu, yapılan iş raporu, çizim vb. dosyası, staj sicil fişi.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi10",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Arkeolojik kazıda çalışmam staj yerine geçer mi?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "Yönerge bu alanları sayıyor; değerlendirme Staj Komisyonunun takdirinde.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi11",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajda fakülte bana ücret öder mi?"
+      ],
+      "source_url": "https://panel.duzce.edu.tr//Dosya/GetFile/d8ef4f38-23fe-441a-b8f9-6e510eba3c20",
+      "beklenen": "Hayır; iş yeriyle mali ilişkiden üniversite sorumlu değildir. Sigorta primini fakülte öder.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi12",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Final programı nerede?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/duyuru/b2b5/2026-2027-guz-final-programlari",
+      "beklenen": "Fakültenin \"2026-2027 Güz Final Programları\" duyurusunda (bölümün tablosu okunamadığı için gün verilmez, sayfaya yönlendirilir).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi13",
+      "category": "yabanci_dil",
+      "behavior": "answer",
+      "turns": [
+        "Özel yetenek sınavıyla girdim, İngilizce muafiyet sınavı ne zamandı?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/duyuru/d8c6/ek-kontenjan-le-kayt-olan-ogrenclermz-cn-nglzce-ders-muafyet-snav-hakknda",
+      "beklenen": "21 Ekim 2026 saat 17.00, Atatürk Eğitim ve Kültür Merkezi; başvuru 16 Ekim 2026'ya kadardı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi14",
+      "category": "ogrenci_yasami",
+      "behavior": "answer",
+      "turns": [
+        "Fakülte hangi yerleşkede?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/3a91/letisimulasim",
+      "beklenen": "Üskübü Yerleşkesi, Konuralp.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi15",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Mazeret sınavı için fakültenin hangi formunu dolduruyorum?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari",
+      "beklenen": "STMF-FR-012 Mazeret Sınavı Başvuru Formu.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi16",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Kayıt dondurmak için hangi form var?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari",
+      "beklenen": "STMF-FR-008 Kayıt Dondurma Dilekçesi.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi17",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezuniyet başvurusunu hangi formla yapıyorum?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari",
+      "beklenen": "STMF-FR-002 Mezuniyet Başvurusu Formu.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi18",
+      "category": "harc_ucret",
+      "behavior": "answer",
+      "turns": [
+        "Harç iadesi için hangi formu dolduracağım?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari",
+      "beklenen": "STMF-FR-009 Harç İadesi Talep Formu.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi19",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Sınav notuma itiraz için kaç günüm var, hangi form?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "Sonuçların duyurulmasından itibaren yedi gün; form STMF-FR-011.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi20",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olmak için ortalamam en az kaç olmalı?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "2,50.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi21",
+      "category": "sinavlar",
+      "behavior": "correct_premise",
+      "turns": [
+        "Final mazeret sınavım ne zaman?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "Final için ayrıca mazeret sınavı yapılmaz; mazereti kabul edilen bütünlemeye girer.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi22",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Atölye derslerinde ne kadar devam zorunlu?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "Uygulama bölümünde %80, teorik bölümde %70.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi23",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Üst dönemden ders almak için ortalamam kaç olmalı?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "2,25 ve üzeri; dönem kredisinin en fazla üçte biri kadar fazla, danışman onayıyla.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi24",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "En fazla kaç dönem kayıt dondurabilirim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "En fazla dört yarıyıl, en az bir yarıyıl; geçerli mazeretle.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "mi25",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Bir dersim kaldı, tek ders sınavına ne zaman başvurmalıyım?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "Final sonuçlarının ilanından itibaren bir hafta içinde, dilekçeyle bölüm başkanlığına.",
+      "durum": "metinle karsilastirildi"
+    }
+  ]
+}

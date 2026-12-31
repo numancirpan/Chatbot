@@ -1,0 +1,285 @@
+{
+  "description": "Orman Muhendisligi pilot testi: bolum seciliyken sorulur. Gecme siniri 25 soruda 20 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "orman_muhendisligi",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "cases": [
+    {
+      "id": "om01",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajlarımın ikisini de ara tatilde yapabilir miyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "Hayır; en az biri bahar ile güz yarıyılı arasında (yazın) yapılmalı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om02",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme tezini en erken hangi dönemde alabilirim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/4a2f99cf-bc06-4a37-9746-f847178d0117",
+      "beklenen": "6. yarıyıldan itibaren.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om03",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme tezini kaç kişi birlikte yapabiliriz?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/4a2f99cf-bc06-4a37-9746-f847178d0117",
+      "beklenen": "En fazla iki öğrenci, danışman onayıyla.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om04",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olmak için kaç AKTS gerekiyor?"
+      ],
+      "source_url": "https://om.of.duzce.edu.tr/sayfa/59c9/ogretim-plani-ve-ders-secim-kurallari",
+      "beklenen": "En az 242 AKTS ve AGNO 2,50.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om05",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Staj II sınavı ne zaman, nerede?"
+      ],
+      "source_url": "https://of.duzce.edu.tr/duyuru/5d5e/staj-sinavi-hk",
+      "beklenen": "31.12.2026 saat 09.30, Orman Fakültesi Toplantı Salonu.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om06",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "DD ile dersi geçmiş sayılır mıyım?"
+      ],
+      "source_url": "https://om.of.duzce.edu.tr/sayfa/59c9/ogretim-plani-ve-ders-secim-kurallari",
+      "beklenen": "Yalnız AGNO en az 2,50 ise.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om07",
+      "category": "ogrenci_yasami",
+      "behavior": "answer",
+      "turns": [
+        "Teknik geziye katılmak zorunlu mu?"
+      ],
+      "source_url": "https://om.of.duzce.edu.tr/sayfa/8541/teknik-gezi-ve-yonergesi",
+      "beklenen": "Evet, bölüm sayfasına göre zorunlu.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om08",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Toplam kaç gün staj yapmam gerekiyor?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "En az 40 iş günü; iki dönemde, her biri kesintisiz en az 20 iş günü.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om09",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajlarımı hangi dönemlerden sonra yapıyorum?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "I. staj 4. yarıyıldan, II. staj 6. yarıyıldan sonra.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om10",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "İlk stajımı ikinci sınıfta yapamadım, ikisini birden yapabilir miyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "Evet; yeterlilik şartı sağlanınca 6. yarıyıldan sonra kesintisiz 40 iş günü yapılabilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om11",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj yaptığım yer cumartesi çalışıyor, o günler sayılır mı?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "Evet, cumartesi çalışılan iş yerlerinde sayılır; resmi tatiller sayılmaz.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om12",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj dosyasını en geç ne zaman teslim etmeliyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "Staj bitiminden sonra en geç bir ay içinde Dekanlığa; geç kalan dosyanın stajı geçersiz sayılır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om13",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajımı bölümün laboratuvarında yapabilir miyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "Evet, ama en fazla bir staj (20 iş günü) bölüm içinde yapılabilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om14",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajım yetersiz sayıldı, itiraz süresi ne kadar?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "7 gün içinde bölüm başkanlığına; komisyon 15 gün içinde karara bağlar.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om15",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Ön lisansta yaptığım staj burada sayılır mı?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "Komisyon uygun görürse, üzerinden 5 yıl geçmemiş ve gün sayısı yeterliyse I. staj olarak sayılır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om16",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Stajımı yurt dışında yapabilir miyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "Evet; IAESTE aracılığıyla ya da kendi bulduğu ilgili kurumda, belgeleri komisyon inceler, Fakülte Yönetim Kurulu kabul eder.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om17",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj sicil fişini kim, nasıl gönderiyor?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "Staj yeri amiri doldurup kapalı zarfla Dekanlığa gönderir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om18",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Staj yerini en geç ne zaman bulmam lazım?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/a771c727-6a6f-4522-aa5a-b441617eaf33",
+      "beklenen": "Yönergeye göre staj döneminden en az iki ay önce.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om19",
+      "category": "staj",
+      "behavior": "answer",
+      "turns": [
+        "Bütün derslerim bitti, sadece stajım kaldı. Ara dönemde staj yapabilir miyim?"
+      ],
+      "source_url": "https://of.duzce.edu.tr/duyuru/7a09/2026-2027-ogretim-yili-ara-donem-staji",
+      "beklenen": "Evet; mezun durumundakiler başvuru formunu 06.01.2027'ye kadar bölüm öğrenci işlerine verir, staj 11 Ocak - 05 Şubat 2027 (20 iş günü).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om20",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme tezinin süresi en fazla ne kadar?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/4a2f99cf-bc06-4a37-9746-f847178d0117",
+      "beklenen": "Alındığı dönemi izleyen en fazla 3 yarıyıl; bitmezse başarısız sayılır, yenisi alınır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om21",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme tezimin konusunu değiştirebilir miyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/4a2f99cf-bc06-4a37-9746-f847178d0117",
+      "beklenen": "En az bir yarıyıl aynı konu ve danışmanla çalıştıktan sonra gerekçeli dilekçeyle bölüm başkanlığından istenebilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om22",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme tezimi kaç kişilik jüri değerlendiriyor?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/4a2f99cf-bc06-4a37-9746-f847178d0117",
+      "beklenen": "Danışman dahil en az 3 kişilik jüri; not, üyelerin notlarının ortalamasıdır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om23",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bitirme tezinde başka bölümden danışman seçebilir miyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/4a2f99cf-bc06-4a37-9746-f847178d0117",
+      "beklenen": "Evet, öğrencinin tercihi ve Bölüm Kurulu kararıyla; o öğretim elemanı bölümde ders veriyor olmalı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om24",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Sınavda telefonum sessizde dursa olur mu?"
+      ],
+      "source_url": "https://of.duzce.edu.tr/sayfa/3b5d/sinav-kurallari",
+      "beklenen": "Hayır, kapalı ve görünmeyen yerde olmalı; sessizde ya da üzerinde taşımak da kurala aykırıdır, tutanak tutulur.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "om25",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Sınavda grafik çizen hesap makinesi kullanabilir miyim?"
+      ],
+      "source_url": "https://of.duzce.edu.tr/sayfa/3b5d/sinav-kurallari",
+      "beklenen": "Aksi belirtilmedikçe yasak.",
+      "durum": "metinle karsilastirildi"
+    }
+  ]
+}
