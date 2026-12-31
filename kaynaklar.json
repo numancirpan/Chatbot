@@ -1,16 +1,7 @@
 {
  "surum": 1,
- "okuma": "2026-12-31T11:46:30+03:00",
- "sorulan": {
-  "https://biyomedikal.mf.duzce.edu.tr/duyuru/4b17/2026-2027-guz-donemi-final-sinav-programi": {
-   "iz": "65a643f23c17cbca",
-   "konu": 175
-  },
-  "https://of.duzce.edu.tr/duyuru/3a5d/2026-2027-guz-donemi-final-sinav-tarihleri": {
-   "iz": "abfc5e0fe8b931c5",
-   "konu": 175
-  }
- },
+ "okuma": "2026-12-31T17:33:17+03:00",
+ "sorulan": {},
  "izler": {
   "https://ogrenciisleri.duzce.edu.tr/sayfa/f006/ogrenci-formlari": {
    "iz": "Çift Ders Sınav Başvuru Formu (Lisans Öğrencileri İçin)\n\nÇift Ders Sınav Başvuru Formu (Ön Lisans Öğrencileri İçin)\n\nDers Kaydı Düzeltme Formu\n\nDers Muafiyeti Talep Formu\n\nDersten Çekilme Başvuru Formu\n\nFark Birimlerden Ders Alma Talep Formu (Lisans Öğrencileri İçin)\n\nFark Birimlerden Ders Alma Talep Formu (Ön Lisans Öğrencileri İçin)\n\nHarç İadesi Başvuru Dilekçesi\n\nİlişik Kesme Formu (TIP Fakültesi Öğrencileri İçin)\n\nKayıt Dondurma Talep Dilekçesi\n\nKayıt Sildirne Dilekçesi\n\nMaddi Hata Başvuru Dilekçesi\n\nMazeret Sınavına Alınma Dilekçesi\n\nÖzel Öğrenci Başvuru Dilekçesi\n\nÖzel Öğrenci Bölüm Başkanlığı Ders Eşleştirme Tablosu (Özel Öğrenci Başvrusu Dilekçe Eki İçin)\n\nPasaport Harcı Muafiyeti Başvuru Formu\n\nTek Ders Sınav Başvuru Formu (Lisans Öğrencileri İçin)\n\nTek Ders Sınav Başvuru Formu (Ön Lisans Öğrencileri İçin)\n\nYaz Okulunda Farklı Üniversiteden Ders Alma Onay Formu\n\nYaz Okulu Ücreti İadesi Başvuru Formu\n\nYeni Kayıt Eksik Belge Beyan Formu\n\nYatay Geçiş Yapan Öğrencilerin Geri Dönüş Başvuru Formu (Merkezi Puanla Geçiş Yapanlar)\n\nÖn Lisans Diploması Alma Talep Formu ( Lisans Eğtimini Tamamlamayan/Tamamlayamayan )",
@@ -421,7 +412,7 @@
    "6b681afa-fccc-4d55-ad9c-d57f2953d5cd": "TIKLAYINIZ."
   },
   "https://mm.mf.duzce.edu.tr/duyuru/11a3/2026-2027-guz-donemi-final-sinav-programi": {
-   "bdeee839-88b8-40a0-b9a1-92d0d8cbaa8e": "2026-2027 Güz Dönemi Makine Mühendisliği Sınav Programı"
+   "a420c4ee-7790-4a72-993e-394e54772b3c": "2026-2027 Güz Dönemi Makine Mühendisliği Sınav Programı"
   },
   "https://duzce.edu.tr/sayfa/0cc5/ucretsiz-yemek-bursu-destegi": {
    "ce6e928e-d9ea-4621-9ad7-8248598fc03b": "Yemek Bursu Başvuru Formu",
@@ -1174,17 +1165,20 @@
   ]
  },
  "sayim": {
-  "toplam": 741,
-  "karsilastirilan": 730,
-  "ayni": 728,
-  "degisen": 2,
+  "toplam": 742,
+  "karsilastirilan": 729,
+  "ayni": 729,
+  "degisen": 0,
   "kalkmis": 0,
   "acilamayan": 1,
-  "bekleyen": 3
+  "bekleyen": 5
  },
  "belge_konulari": [
   {
    "konu": 175
+  },
+  {
+   "konu": 181
   }
  ]
 }

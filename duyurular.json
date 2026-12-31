@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "tarama": "2026-12-31T08:45:44+00:00",
+ "tarama": "2026-12-31T14:31:21+00:00",
  "siteler": [
   {
    "site": "bm.mf.duzce.edu.tr",
@@ -8,7 +8,7 @@
    "bolumler": [
     "bilgisayar_muhendisligi"
    ],
-   "son_okuma": "2026-12-31T05:39:01+00:00",
+   "son_okuma": "2026-12-31T14:31:21+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -272,7 +272,7 @@
    "bolumler": [
     "biyomedikal_muhendisligi"
    ],
-   "son_okuma": "2026-12-31T05:39:01+00:00",
+   "son_okuma": "2026-12-31T14:31:21+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -280,12 +280,12 @@
      "adres": "https://biyomedikal.mf.duzce.edu.tr/duyuru/4b17/2026-2027-guz-donemi-final-sinav-programi",
      "baslik": "2026-2027 Güz Dönemi Final Sınav Programı",
      "yayin": "2026-12-22",
-     "guncelleme": "2026-12-28",
-     "metin": "2026-2027 Eğitim Öğretim Yılı Güz Dönemi final sınav programı için tıklayınız.\nİngilizce sınav salonları, sınav günü Atatürk Eğitim ve Kültür Merkezindeki panolarda ilan edilecektir.\nYayınlanan sınav programı taslak niteliğinde olup, ilerleyen günlerde güncellenebilir. Programda meydana gelebilecek değişiklikleri takip edebilmek ve mağduriyet yaşamamak adına duyuruları düzenli olarak takip etmeli ve güncelleme tarih-saatini kontrol etmelisiniz.\nUS-MS kodlu dersler için dersin açıldığı bölümlerdeki programlar kontrol edilmelidir.\nEEM, BM ve MM bölümleri sınav programları için ilgili duyuru sayfaları:\nEEM\nBM\nMM\nSınav Kuralları\nDuyuru Tarihi ve Saati: 22.12.2026 / 10:25\nGüncelleme Tarihi ve Saati: 28.12.2026 / 12:00",
+     "guncelleme": "2026-12-31",
+     "metin": "2026-2027 Eğitim Öğretim Yılı Güz Dönemi final sınav programı için tıklayınız.\nSYO-561 Herkes İçin Spor Uygulamaları dersinin 2026-2027 Eğitim-Öğretim Yılı Güz Yarıyılı final sınavı, 08.01.2027 tarihinde saat 16.00'da, Mühendislik Fakültesi M6 Binası 217 ve 303 numaralı dersliklerde yapılacaktır.\nİngilizce sınav salonları, sınav günü Atatürk Eğitim ve Kültür Merkezindeki panolarda ilan edilecektir.\nYayınlanan sınav programı taslak niteliğinde olup, ilerleyen günlerde güncellenebilir. Programda meydana gelebilecek değişiklikleri takip edebilmek ve mağduriyet yaşamamak adına duyuruları düzenli olarak takip etmeli ve güncelleme tarih-saatini kontrol etmelisiniz.\nUS-MS kodlu dersler için dersin açıldığı bölümlerdeki programlar kontrol edilmelidir.\nEEM, BM ve MM bölümleri sınav programları için ilgili duyuru sayfaları:\nEEM\nBM\nMM\nSınav Kuralları\nDuyuru Tarihi ve Saati: 22.12.2026 / 10:25\nGüncelleme Tarihi ve Saati: 31.12.2026 / 10:30",
      "ekler": [
       {
        "ad": "tıklayınız.",
-       "adres": "https://content.duzce.edu.tr/file/5aaa1e4f-9d62-4cd4-b902-bd04c11df02c"
+       "adres": "https://content.duzce.edu.tr/file/d043c2f0-128b-4480-8511-802aa63f133d"
       },
       {
        "ad": "EEM",
@@ -305,7 +305,7 @@
       }
      ],
      "ilk_gorulme": "2026-12-30T11:36:33+00:00",
-     "son_degisme": "2026-12-30T11:36:33+00:00"
+     "son_degisme": "2026-12-31T14:31:21+00:00"
     },
     {
      "kod": "83b1",
@@ -560,7 +560,7 @@
    "bolumler": [
     "cevre_muhendisligi"
    ],
-   "son_okuma": "2026-12-31T05:39:01+00:00",
+   "son_okuma": "2026-12-31T14:31:21+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -646,7 +646,7 @@
    "bolumler": [
     "elektrik_elektronik_muhendisligi"
    ],
-   "son_okuma": "2026-12-31T05:39:01+00:00",
+   "son_okuma": "2026-12-31T14:31:21+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -911,9 +911,20 @@
    "bolumler": [
     "endustri_muhendisligi"
    ],
-   "son_okuma": "2026-12-31T05:39:01+00:00",
+   "son_okuma": "2026-12-31T14:31:21+00:00",
    "hata": "",
    "duyurular": [
+    {
+     "kod": "843a",
+     "adres": "https://endustri.mf.duzce.edu.tr/duyuru/843a/syo-561-herkes-cin-spor-uygulamalari-dersinin-donem-sonu-sinavi-hk",
+     "baslik": "SYO-561 Herkes İçin Spor Uygulamaları dersinin Dönem Sonu Sınavı hk.",
+     "yayin": "2026-12-31",
+     "guncelleme": "2026-12-31",
+     "metin": "Fakültemiz tarafından yürütülen ve Üniversite Genel Seçmeli dersi olarak okutulan SYO-561 Herkes İçin Spor Uygulamaları dersinin Dönem Sonu Sınavı 08.01.2027 Cuma günü saat 16:00'da M6 Binası 217 ve 303 numarlı dersliklerde gerçekleştirilecektir.",
+     "ekler": [],
+     "ilk_gorulme": "2026-12-31T14:31:21+00:00",
+     "son_degisme": "2026-12-31T14:31:21+00:00"
+    },
     {
      "kod": "b8e5",
      "adres": "https://endustri.mf.duzce.edu.tr/duyuru/b8e5/2026-2027-guz-yariyili-bitirme-projesi-dersi-alan-ogrencilerin-dikkatine",
@@ -1211,7 +1222,7 @@
    "bolumler": [
     "insaat_muhendisligi"
    ],
-   "son_okuma": "2026-12-31T05:39:01+00:00",
+   "son_okuma": "2026-12-31T14:31:21+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -1449,7 +1460,7 @@
    "bolumler": [
     "makine_muhendisligi"
    ],
-   "son_okuma": "2026-12-31T05:39:01+00:00",
+   "son_okuma": "2026-12-31T14:31:21+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -1457,16 +1468,16 @@
      "adres": "https://mm.mf.duzce.edu.tr/duyuru/11a3/2026-2027-guz-donemi-final-sinav-programi",
      "baslik": "2026-2027 Güz Dönemi Final Sınav Programı",
      "yayin": "2026-12-21",
-     "guncelleme": "2026-12-21",
+     "guncelleme": "2026-12-31",
      "metin": "Değerli öğrencilerimiz, 2026-2027 Güz Dönemi Final Sınav Programı'na aşağıda bulunan linkten erişebilirsiniz.\n2026-2027 Güz Dönemi Makine Mühendisliği Sınav Programı\nNot: Sınav programında güncellemeler olabilir. Bu sebeple sınavlara gelmeden önce kontrollerinizi sağlayınız. Güncel programın takibini sağlayınız.\nSınavlarda Uyulması Gereken Kurallar\nSınavlara çağrı cihazı/cep telefonu/akıllı saat ile girmek kesinlikle yasaktır. Cep telefonları/akıllı saatler sınav öncesi araştırma görevlileri tarafından toplanacaktır. Telefon yada saatini teslim etmeden sınava giren öğrencilerin sınav esnasında tesbit edilmesi durumunda kopya muamelesi yapılacaktır.\nSınav boyunca öğrencilerin birbirleri ile konuşması, birbirlerinden kalem vs alışverişi kesinlikle yasaktır.\nÖğrencilerin kopya çekmeleri veya çekilmesine yardımcı olmaları kesinlikle yasaktır. Ayrıca;\nDüzce Üniversitesi Eğitim Öğretim ve Sınav Yönetmeliğine göre\n(2) Öğrenciler; sınav programlarında belirtilen gün, saat ve yerde sınava girmek, ayrıca öğrenci kimlik belgeleri ile istenecek diğer kimlik belgelerini de yanlarında bulundurmak zorundadır. Öğrencilerin, usulüne uygun kayıt olmadıkları ve belirlenen şartları sağlamadıkları dersin sınavına girmeleri halinde aldıkları not iptal edilir.\n(5) (Değişik:RG-23/07/2012-28362) Sağlık, doğal afet ve ilgili yönetim kurulunca kabul edilen diğer mazeretleri nedeniyle bir dersin ara sınavına giremeyen öğrenciler; mazeretlerinin kabul edilebilmesi için aldıkları sağlık raporlarını veya diğer mazeret belgelerini, elden üç gün içerisinde, posta ile bir hafta içerisinde fakülte/yüksekokul sekreterliğine teslim etmek zorundadırlar. Rapor veya diğer mazeret belgeleri yapılacak olan ilk ilgili yönetim kurulunda karara bağlanır.\n(6) (Değişik:RG-21/08/2015-29452) Mazeret, yarıyıl sonu, bütünleme ve tek ders sınavları için mazeret sınavı yapılmaz. Ancak, yarıyıl sonu ve bütünleme sınavları süresinde Üniversitemizi veya Ülkemizi çeşitli etkinliklerde temsil eden öğrenciler ile milli sporcu öğrenciler; belgelemek koşulu ile başvurusunu elden üç gün içerisinde, posta ile bir hafta içerisinde fakülte/yüksekokul sekreterliğine teslim etmek zorundadırlar. Bu durumdaki öğrencilerin talepleri ilgili yönetim kurulunda karara bağlanır.\n(12) (Değişik:RG-23/07/2012-28362) Ara sınav, yarıyıl sonu, bütünleme sınavları, programda yer aldığı gün, saat ve yerde, ders sorumlularının ve bölüm başkanlığınca görevlendirilen gözcülerin denetimi ve gözetiminde yapılır.\n(13) (Değişik:RG-23/07/2012-28362) Yarıyıl içinde derslere devam etmeyen öğrencilere DVZ notu verilir ve bu öğrencilerin listesi yarıyıl sonu sınavından önce bölüm başkanlığı tarafından ilan edilir. Bu öğrenciler, yarıyıl sonu ve bütünleme sınavına giremez.",
      "ekler": [
       {
        "ad": "2026-2027 Güz Dönemi Makine Mühendisliği Sınav Programı",
-       "adres": "https://content.duzce.edu.tr/file/bdeee839-88b8-40a0-b9a1-92d0d8cbaa8e"
+       "adres": "https://content.duzce.edu.tr/file/a420c4ee-7790-4a72-993e-394e54772b3c"
       }
      ],
      "ilk_gorulme": "2026-12-30T11:36:33+00:00",
-     "son_degisme": "2026-12-30T11:36:33+00:00"
+     "son_degisme": "2026-12-31T14:31:21+00:00"
     },
     {
      "kod": "e83b",
@@ -1697,7 +1708,7 @@
    "bolumler": [
     "mekatronik_muhendisligi"
    ],
-   "son_okuma": "2026-12-31T05:39:01+00:00",
+   "son_okuma": "2026-12-31T14:31:21+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -1958,7 +1969,7 @@
     "makine_muhendisligi",
     "mekatronik_muhendisligi"
    ],
-   "son_okuma": "2026-12-31T05:39:01+00:00",
+   "son_okuma": "2026-12-31T14:31:21+00:00",
    "hata": "",
    "duyurular": [
     {
