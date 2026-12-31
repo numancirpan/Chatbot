@@ -439,7 +439,7 @@
         {"adres": "https://stf.duzce.edu.tr/sayfa/742f/mimarlik", "baslik": "Mimarlık - Bölüm Sayfası", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/ce6901a2-2178-4545-b6ae-e86f365fbfc2", "baslik": "Mimarlık - Ders İçerikleri", "konu": "ders_kaydi"},
         {"adres": "https://content.duzce.edu.tr/file/2282acd9-9d95-4f61-a040-cd9b8b93d6b2", "baslik": "Mimarlık - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
-        {"adres": "https://content.duzce.edu.tr/file/75c489c6-f3d4-4dd8-b465-a404d6b9c87b", "baslik": "Mimarlık - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "elle": "gün ve saat ızgarası, 30 Aralık 2026"}
+        {"adres": "https://content.duzce.edu.tr/file/1322b15b-6607-455c-bdfb-54fa831ce0c3", "baslik": "Mimarlık - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "elle": "gün ve saat ızgarası, 31 Aralık 2026"}
       ]
     },
     "gorsel_iletisim_tasarimi": {
@@ -492,7 +492,7 @@
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/e573/muzik", "baslik": "Müzik - Müzik Bölümü Sayfası", "konu": "ogrenci_yasami", "elle": "bölünmüş harfler düzeltildi, 30 Aralık 2026"},
         {"adres": "https://content.duzce.edu.tr/file/a8760141-f339-45f5-94b2-38c0b8971bbb", "baslik": "Müzik - Müzik Bölümü Ders İçerikleri", "konu": "ders_kaydi", "bekliyor": "derslerin adı okunurken düşmüş, düzelen okuyucuyla yeniden çekilecek"},
-        {"adres": "https://content.duzce.edu.tr/file/26db1a82-776e-449f-8a48-ea88e5526a6d", "baslik": "Müzik - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
+        {"adres": "https://content.duzce.edu.tr/file/43e018fa-f815-44c5-a3ee-d047b4ff20f9", "baslik": "Müzik - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
     "sahne_sanatlari": {
@@ -555,7 +555,7 @@
         {"adres": "https://oem.of.duzce.edu.tr/sayfa/54a6/teknik-gezi-ve-yonergesi", "baslik": "Orman Endüstri Mühendisliği - Teknik Gezi", "konu": "mezuniyet"},
         {"adres": "https://oem.of.duzce.edu.tr/sayfa/63e8/letisim", "baslik": "Orman Endüstri Mühendisliği - İletişim", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/fd87b5e4-78f5-421a-bcd2-f8e695e3c58c", "baslik": "Orman Endüstri Mühendisliği - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
-        {"adres": "https://content.duzce.edu.tr/file/4fc04f42-009d-4e25-a8b7-031e2cf14216", "baslik": "Orman Endüstri Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
+        {"adres": "https://content.duzce.edu.tr/file/3634ec30-d9f6-49d9-9b70-26d1485f6e62", "baslik": "Orman Endüstri Mühendisliği - 2026-2027 Güz Final Sınav Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz"}
       ]
     },
     "agac_isleri_endustri_muhendisligi": {
