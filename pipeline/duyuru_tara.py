@@ -39,13 +39,14 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from pipeline.sabah_istegi import read_this_round, second_round  # noqa: E402
 from pipeline.veri_guvenlik import UniversitySession, allowed_url  # noqa: E402
 
 SITES_FILE = ROOT / "data" / "duyuru_siteleri.json"
 VERSION = 1
 KEEP_DAYS = 180  # bundan eski duyuru tutulmaz
 REREAD_DAYS = 60  # bundan yeni duyurular her taramada yeniden acilir (guncellenmis olabilir)
-FRESH_HOURS = 6  # bu kadar once basariyla okunmus site yeniden okunmaz (ayni sabahin ikinci denemesi)
+FRESH_HOURS = 6  # bu kadar once basariyla okunmus site yeniden okunmaz (ayni turun ikinci denemesi)
 MAX_TEXT = 8_000
 MAX_LINKS = 10
 TIMEOUT = (10, 20)
@@ -186,6 +187,8 @@ def scan_site(site: Dict, known: List[Dict], session: requests.Session, now: dat
 
 def _fresh(state: Dict, now: datetime) -> bool:
     read = state.get("son_okuma")
+    if second_round(now) and not read_this_round(read or "", now):
+        return False  # final haftasinda sabah okunan site ogleden sonra yeniden okunur
     return bool(read) and now - datetime.fromisoformat(read) < timedelta(hours=FRESH_HOURS)
 
 
@@ -198,7 +201,7 @@ def scan(sites: List[Dict], previous: Dict, session: requests.Session, now: date
         state = {**site, "son_okuma": old.get("son_okuma", ""), "hata": "", "duyurular": old.get("duyurular", [])}
         states.append(state)
         if not force and not old.get("hata") and _fresh(old, now):
-            print(f"{site['ad']}: bu sabah okundu, atlandi")
+            print(f"{site['ad']}: az once okundu, atlandi")
             continue
         try:
             state["duyurular"] = scan_site(site, state["duyurular"], session, now)
@@ -232,7 +235,7 @@ def main(argv: List[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("dosya", type=Path, help="guncellenecek JSON dosyasi (yoksa olusturulur)")
     parser.add_argument("--ozet", type=Path, help="degisikliklerin eklenecegi Markdown dosyasi")
-    parser.add_argument("--hepsi", action="store_true", help="bu sabah okunmus siteleri de yeniden oku")
+    parser.add_argument("--hepsi", action="store_true", help="az once okunmus siteleri de yeniden oku")
     args = parser.parse_args(argv)
     sites = load_sites()
     closed = [site["site"] for site in sites if not allowed_url(f"https://{site['site']}/duyurular")]
