@@ -130,6 +130,7 @@ from core.prompts import (  # noqa: F401
     needs_turkish_search,
     normalize_language,
     today_text,
+    yes_no_line,
     extract_final_answer,
 )
 from core.sohbet import (
@@ -1437,7 +1438,7 @@ Sohbet Geçmişi:
 KANITLAR:
 {context_text}
 
-{self._full_question_line(full_question)}Öğrenci Sorusu: {asked or query}"""
+{self._full_question_line(full_question)}{yes_no_line(full_question or asked or query)}Öğrenci Sorusu: {asked or query}"""
 
         options = {
             "temperature": ANSWER_TEMPERATURE,

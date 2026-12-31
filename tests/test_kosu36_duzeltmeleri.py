@@ -6,7 +6,7 @@ import pytest
 
 import core.chatbot as chatbot
 from core.bolum_sayfasi import add_department_page, department_page_index
-from core.prompts import today_text
+from core.prompts import asks_yes_no, today_text
 from core.takvim import newest_calendar_indexes, promote_calendar_rows
 
 
@@ -111,6 +111,26 @@ def test_istemde_bugunun_tarihi_ve_yeni_kurallar_var(prompt_for):
     assert "ilk cümlede kanıttakinin ne olduğunu söyle" in prompt  # sorudaki yanlis varsayim
     assert '"Not:" satırı' in prompt                               # sinirlayan not
     assert "önce Çevre Mühendisliği, sonra bağlı olduğu fakülte" in prompt  # celisen belgeler
+
+
+@pytest.mark.parametrize("question, expected", [
+    ("Kütüphaneye staj günü girebilir miyim?", True),
+    ("Yurt başvurusu ücretli mi?", True),
+    ("Dersi bırakınca notum silinir mi", True),
+    ("Can I change my advisor?", True),
+    ("Yemekhane kaçta açılıyor?", False),
+    ("Başvuru ne zaman, yazın mı?", False),
+    ("Mimar odasına üyelik nasıl olur?", False),
+    ("When is the graduation ceremony?", False),
+])
+def test_evet_hayir_sorusu_taninir(question, expected):
+    assert asks_yes_no(question) is expected
+
+
+def test_evet_hayir_hatirlatmasi_sorunun_ustunde(prompt_for):
+    prompt = prompt_for("cevre_muhendisligi", "Yaz stajını iki ayrı firmada yapabilir miyim?")
+    assert "Bu bir evet/hayır sorusu." in prompt[-600:]
+    assert "Bu bir evet/hayır sorusu." not in prompt_for("cevre_muhendisligi", "Yaz stajı kaç gün?")
 
 
 def test_iki_bolumlu_soruda_ucuncu_bolum_cevap_sayilmaz(prompt_for):
