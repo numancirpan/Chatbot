@@ -1,0 +1,16 @@
+# Sabah taramasinin yedek dugmesi: sabah-taramasi dalina her gonderim duyuru-tarama isini main'deki haliyle baslatir.
+# Neden: GitHub'in zamanlanmis isleri saatlerce gecikebiliyor ya da hic baslamiyor; dala gonderim hemen baslatir.
+# Gonderen: acik duran hakem penceresi ya da pipeline/sabah_istegi.py. Dal main'e birlesmez.
+name: sabah-baslat
+
+on:
+  push:
+    branches: [sabah-taramasi]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  tara:
+    uses: numancirpan/Chatbot/.github/workflows/duyuru-tarama.yml@main

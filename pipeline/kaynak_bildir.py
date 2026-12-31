@@ -1,6 +1,6 @@
 """Kaynak karsilastirmasinin (pipeline/kaynak_karsilastir.py) sonucunu ozetler, sorar ve yeni veriyi hazirlar.
 
-    python pipeline/kaynak_bildir.py yapildi kaynaklar.json                       # bugun okunduysa 0
+    python pipeline/kaynak_bildir.py yapildi kaynaklar.json                       # bu sabah okunduysa 0
     python pipeline/kaynak_bildir.py bildir sayfa.json --dosyalar dal/ --onceki kaynaklar.json \\
         --durum yeni.json --ozet kaynak-ozeti.md --cikti bildirim/ --acik 163,171
 
@@ -22,7 +22,7 @@ import json
 import re
 import sys
 from collections import Counter
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, NamedTuple, Tuple
 from zoneinfo import ZoneInfo
@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT))
 from core.etiketler import document_key  # noqa: E402
 from core.text import normalize_text  # noqa: E402
 from pipeline.google_tablo import plain_csv, with_read_date  # noqa: E402
+from pipeline.sabah_istegi import this_morning  # noqa: E402
 from pipeline.kaynak_karsilastir import CHANGED, FORMAT, MISSING, SAME, UNREAD, Change, Source, judge, load_sources  # noqa: E402
 
 KB, CHUNKS, SUPPLEMENTAL = (ROOT / "data" / f"{name}.json" for name in ("knowledge_base", "chunks", "supplemental_sources"))
@@ -348,11 +349,8 @@ def prepare_data(findings: List[Finding], now: datetime) -> bool:
 
 # --- calistirma ---
 
-def read_today(path: Path, today: date) -> bool:
-    if not path.exists():
-        return False
-    read = json.loads(path.read_text(encoding="utf-8")).get("okuma", "")
-    return bool(read) and datetime.fromisoformat(read).astimezone(ISTANBUL).date() == today
+def read_today(path: Path, now: datetime) -> bool:
+    return path.exists() and this_morning(json.loads(path.read_text(encoding="utf-8")).get("okuma", ""), now)
 
 
 def main(argv: List[str] | None = None) -> int:
@@ -371,7 +369,7 @@ def main(argv: List[str] | None = None) -> int:
     args = parser.parse_args(argv)
     now = datetime.now(ISTANBUL)
     if args.komut == "yapildi":
-        return 0 if read_today(args.durum, now.date()) else 1
+        return 0 if read_today(args.durum, now) else 1
 
     state = dict(EMPTY_STATE)
     if args.onceki and args.onceki.exists():

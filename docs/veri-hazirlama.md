@@ -25,7 +25,7 @@ veriyi gereksiz yere daraltmayin.
 
 ## Bölüm duyuruları (her sabah, kendiliğinden)
 
-`duyuru-tarama` işi 06.17'de sekiz bölümün ve fakültenin duyuru sayfasını okur, sonucu `duyuru-verisi` dalındaki `duyurular.json` dosyasına yazar. Sunucu dosyayı 15 dakikada bir sorar; yeni duyuru yayın gerekmeden **Duyurular** sekmesine düşer. Açılmayan site için 07.17 ve 08.17'de yeniden denenir, sonuncuda da açılmazsa iş kırmızı olur. Hemen taramak için: **Actions > duyuru-tarama > Run workflow**. Ne değiştiği işin özet sayfasında yazar.
+`duyuru-tarama` işi 05.17'den 14.17'ye kadar saat başı dener; ilk çalışan sekiz bölümün ve fakültenin duyuru sayfasını okur, sonucu `duyuru-verisi` dalındaki `duyurular.json` dosyasına yazar. Sunucu dosyayı 15 dakikada bir sorar; yeni duyuru yayın gerekmeden **Duyurular** sekmesine düşer. Altı saat içinde okunmuş site atlanır, açılmayan site sonraki denemeye kalır; 09.17 ve 14.17'de de açılmazsa iş kırmızı olur. GitHub hiç başlatmazsa açık duran hakem penceresi 07.00'den sonra başlatır. Hemen taramak için: **Actions > duyuru-tarama > Run workflow**. Ne değiştiği işin özet sayfasında yazar.
 
 Yeni site eklemek için `data/duyuru_siteleri.json` dosyasına bir satır yeter. Ekteki dosyaların içi okunmaz, yalnız bağlantısı gelir (belge sunucusu GitHub'dan açılmıyor).
 
