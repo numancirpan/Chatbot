@@ -13,7 +13,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from core import settings
 from core.doc_urls import current_document_url, source_key
 from core.duyuru_arama import AnnouncementSearch
-from core.etiketler import document_key
+from core.etiketler import document_key, document_labels
 from core.program_satirlari import split_rows
 from core.intents import drop_excluded_terms, expand_search_terms
 from core.sinav_programi import exam_page_index, exam_program_index, exam_row_index, live_table_note, promote_exam_program
@@ -274,6 +274,10 @@ def unique_chunks(chunks: Iterable[Dict], limit: int) -> List[Dict]:
     return result
 
 
+# Secilen bolumle soruda anilan bolumu birlikte ilgilendiren konular (core/intents.py TOPIC_HINTS)
+BETWEEN_PROGRAM_TOPICS = {"cap_yandal", "yatay_gecis", "muafiyet_intibak"}
+
+
 class RAGChatbot:
     # Arama butun sohbetlerde ayni anda bir kez calisir: tek cekirdekli, 1 GB'lik sunucuda ust uste binen aramalar
     # birbirini yavaslatir ve bellegi buyutur. Dil modeli cagrilari bu kilidin DISINDADIR; onlar bekleyerek gecer.
@@ -423,6 +427,30 @@ class RAGChatbot:
         named = named or infer_course_code_scope(query)
         return self.program_scope if named in {"", self.program_scope} else ""
 
+    def _other_program(self, query: str) -> str:
+        """Ogrenci bolumunu secmisken sorunun adiyla ya da ders koduyla andigi baska bolum; yoksa bos."""
+        if self.program_scope not in PROGRAM_SCOPE_LABELS or self._selected_scope(query):
+            return ""
+        return infer_query_scope(query) or infer_course_code_scope(query)
+
+    def _hidden(self, query: str) -> Callable[[Dict], bool]:
+        """hidden(parca): parca bu soruda aramaya girmez.
+
+        Soru baska bir bolumu aniyorsa iki bolumun belgeleri de aday kalir. Eskiden yalniz anilan bolumunkiler
+        kaliyordu: Biyomedikal ogrencisi "Bilgisayar Mühendisliği ile çift anadal" diye sorunca kendi bolumunun
+        yayimladigi protokol aramaya hic girmiyordu (30 Ara). Ucuncu bolumlerin belgeleri iki halde de sakli.
+        """
+        scopes = [self._selected_scope(query)]
+        other = self._other_program(query)
+        if other:
+            # Etiket listesinde olmayan birimin (ör. Meslek Yüksekokulu) kendi gorunusu yok: bolum secilmemis gibi bakilir.
+            scopes = [self.program_scope, other if document_labels().unit_chain(other) else ""]
+        return lambda chunk: all(hidden_for_scope(chunk, scope, query) for scope in scopes)
+
+    def _asks_between_programs(self, query: str) -> bool:
+        """Soru ogrencinin bolumuyle baska bir bolumu birlikte mi ilgilendiriyor (cift anadal, yandal, gecis, intibak)?"""
+        return bool(self._other_program(query)) and infer_query_topic(query) in BETWEEN_PROGRAM_TOPICS
+
     def _resolve_topic(self, query: str) -> str:
         query_topic = infer_query_topic(query)
         if query_topic != "genel":
@@ -523,6 +551,7 @@ class RAGChatbot:
         - bolume gore degisen sorularda (staj) ayni arama bir de bolum adiyla yapilir ve siralamalar
           birlestirilir; yalniz bolum adli arama, konudan cok bolum adini gecen belgeleri one cikariyordu;
         - etiketi baska bir birimi gosteren belgeler elenir (hidden_for_scope); etiketsiz belge elenmez.
+        Secili bolum varken soru baska bir bolumu aniyorsa ikisinin belgeleri de aday kalir (_hidden).
         """
         rrf_c = 60  # RRF makalesindeki standart sabit
         scores: Dict[int, float] = {}
@@ -531,6 +560,10 @@ class RAGChatbot:
         queries = [expand_search_terms(search_query)]
         if scope and is_program_specific_query(query) and infer_query_scope(query) != scope:
             queries.append(f"{search_query} {self._scope_label(scope)}")
+        elif self._asks_between_programs(query):
+            # Soruda yalniz oteki bolumun adi geciyor; kendi bolumunun protokolu ve ders listesi kendi adiyla bulunur.
+            queries.append(f"{search_query} {self._scope_label(self.program_scope)}")
+        hidden = self._hidden(query)
 
         def add_ranking(search: Callable[[int], List[Any]]) -> None:
             """search(derinlik) parca kimlikleri dondurur. Eleme sonrasi pool kadar aday kalmadiysa daha derine
@@ -539,7 +572,7 @@ class RAGChatbot:
             while True:
                 found = search(depth)
                 indexes = [self.chunk_index_by_id[chunk_id] for chunk_id in found if chunk_id in self.chunk_index_by_id]
-                indexes = [i for i in indexes if not hidden_for_scope(self.chunks[i], scope, query)]
+                indexes = [i for i in indexes if not hidden(self.chunks[i])]
                 if len(indexes) >= pool or len(found) < depth or depth >= len(self.chunks):
                     break
                 depth = min(depth * 4, len(self.chunks))
@@ -1038,7 +1071,7 @@ class RAGChatbot:
             return None
         # Bolum arayuzde secildiyse soruyu geri cevirme: kanitta o bolume ait bilgi yoksa bunu
         # istemdeki bolum kuralina gore model soyler ve varsa genel kurali yazar.
-        if self._selected_scope(query):
+        if self._selected_scope(query) or self._asks_between_programs(query):
             return None
         effective_scope = self._resolve_program_scope(query)
         if effective_scope and any(
@@ -1096,9 +1129,9 @@ class RAGChatbot:
         Kanitlar o zaman oteki bolumun belgelerinden gelir. Bu satir yokken model oteki bolumun kuralini
         ogrencinin kendi kurali gibi yaziyordu (27 Ara pilotu).
         """
-        if self.program_scope not in PROGRAM_SCOPE_LABELS:
+        named = self._other_program(query)
+        if not named:
             return ""
-        named = infer_query_scope(query) or infer_course_code_scope(query)
         own, other = self._scope_label(self.program_scope), self._scope_label(named)
         codes = [code for code, scope in course_codes(query).items() if scope == named]
         # Yalniz "bu {other} icin" demek yetmiyordu: model kodun kime ait oldugunu soylemeden kurali yaziyor ya da
@@ -1109,6 +1142,13 @@ class RAGChatbot:
             if codes
             else ""
         )
+        if self._asks_between_programs(query):
+            return code_rule + (
+                f"- Öğrenci {own} öğrencisi ve sorusu {own} ile {other} bölümünü birlikte ilgilendiriyor. Cevabı iki bölümün "
+                f"belgelerine göre yaz: her kuralın, koşulun ve ders listesinin hangi bölümün belgesinden geldiğini aynı "
+                f"cümlede söyle, birinin kuralını ötekinin kuralı gibi yazma. İkisinden biri için bilgi yoksa bunu belirt. "
+                f"Hangi bölümün öğrencisi olduğunu nereden bildiğini yazma.\n"
+            )
         return code_rule + (
             f"- Öğrenci {own} öğrencisi, ama sorusu {other} ile ilgili bir bölüm, ders kodu ya da belge "
             f"anıyor. İlk cümlede bunun {other} için olduğunu söyle, kuralı {other} kuralı olarak yaz ve {own} "
@@ -1221,14 +1261,13 @@ class RAGChatbot:
             if chunk["chunk_id"] in self.chunk_index_by_id and chunk.get("content", "").strip()
         ]
         announcements = [dict(chunk) for chunk in used if "duyuru" in chunk]  # belge dizininde yok; zaten butun
-        scope = self._selected_scope(query)
         documents = build_documents(
             self._documents,
             hits,
             max_documents=settings.WHOLE_DOCUMENT_COUNT,
             document_chars=settings.WHOLE_DOCUMENT_CHARS,
             total_chars=settings.WHOLE_TOTAL_CHARS,
-            hidden=lambda chunk: hidden_for_scope(chunk, scope, query),
+            hidden=self._hidden(query),
         )
         return announcements + [
             dict(item, source_title=item.get("source_title") or infer_source_title(item)) for item in documents
