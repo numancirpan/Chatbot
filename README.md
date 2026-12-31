@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 31.12.2026 16:33
+Son haber: 31.12.2026 16:43
 
-pilot_orman (siki istem): 19/25
+takip (eski istem): 19/24
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
