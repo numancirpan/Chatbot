@@ -1,10 +1,8 @@
 # Hakem durumu
 
-**Veri geldi: final-20261231**
+**Bekliyor, yeni koşu yok**
 
-Son haber: 31.12.2026 09:14
-
-insaat_muhendisligi: 1 kaynak, orman_endustri_muhendisligi: 1 kaynak, muzik: 1 kaynak, mimarlik: 2 kaynak
+Son haber: 31.12.2026 10:14
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
