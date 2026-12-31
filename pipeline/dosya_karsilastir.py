@@ -2,7 +2,7 @@
 
 Neden: universitenin belge sunucusu (content.duzce.edu.tr) GitHub'dan acilmiyor. Bir dosya ayni adreste degisirse bunu
 yalniz ev agindaki bilgisayar gorebilir. Pencere aciksa sinav ve ders programi dosyalari gunde bir, butun dosyalar
-haftada bir yeniden okunur; sonuc kaynak-dosya dalina konur, soruyu sabah GitHub'daki tarama sorar.
+haftada bir yeniden okunur (final haftasinda programlar ogleden sonra bir kez daha); sonuc kaynak-dosya dalina konur, soruyu GitHub'daki tarama sorar.
 
 Karsilastirmayi main'deki kod yapar (pipeline/kaynak_karsilastir.py, ayri klasorde); acik dal ve dosyalar degismez.
 Bilgisayar kapanirsa is yarim sayilir ve sonraki acilista bastan yapilir.
@@ -17,6 +17,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict
 
+from pipeline.sabah_istegi import round_start, second_round
 from pipeline.veri_istegi import remove_folder
 
 RESULT_BRANCH = "kaynak-dosya"
@@ -40,6 +41,8 @@ def due(work_dir: Path, now: datetime) -> str:
     for scope, every in EVERY.items():
         if scope not in times or now - datetime.fromisoformat(times[scope]) >= every:
             return scope
+    if second_round(now) and datetime.fromisoformat(times[PROGRAM]).astimezone() < round_start(now):
+        return PROGRAM
     return ""
 
 
