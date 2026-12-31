@@ -1,13 +1,23 @@
 # Kaynak karşılaştırması
 
-Son okuma: 31.12.2026 08:41
+Son okuma: 31.12.2026 11:45
 
-**258 kaynak karşılaştırıldı: 258 aynı, 0 değişmiş, 0 kaldırılmış, 1 açılamadı.**
+**730 kaynak karşılaştırıldı: 728 aynı, 2 değişmiş, 0 kaldırılmış, 1 açılamadı.**
 
 - Botun kullandığı kaynak: 741
-- Henüz karşılaştırılmayan dosya: 475 (bilgisayardaki hakem penceresi açılınca okunur)
+- Henüz karşılaştırılmayan dosya: 3
 - Kendiliğinden okunamayan, elle bakılan: 6
-- Yeni sorulan fark: 0
+- Yeni sorulan fark: 2
+- Bütün dosyalar: bugün okundu.
+
+## Değişenler
+
+- **Biyomedikal Mühendisliği - 2026-2027 Güz Final Sınav Programı Duyurusu** ([sayfa](https://biyomedikal.mf.duzce.edu.tr/duyuru/4b17/2026-2027-guz-donemi-final-sinav-programi))
+  - Bizde: Güncelleme Tarihi ve Saati: **28.12.2026** / **12:00**
+  - Şimdi: Güncelleme Tarihi ve Saati: **31.12.2026** / **10:30**
+  - Yeni eklenmiş: SYO-561 Herkes İçin Spor Uygulamaları dersinin 2026-2027 Eğitim-Öğretim Yılı Güz Yarıyılı final sınavı, 08.01.2027 tarihinde saat 16.00'da , Mühendislik Fakültesi M6 Binası 217 ve 303 numaralı dersliklerde yapılacaktır.
+- **Orman Fakültesi - 2026-2027 Güz Final Sınav Tarihleri Duyurusu** ([sayfa](https://of.duzce.edu.tr/duyuru/3a5d/2026-2027-guz-donemi-final-sinav-tarihleri))
+  - Yeni eklenmiş: 2026 - 2027 Peyzaj Mimarlığı Güz Dönemi Final Sınav Programı
 
 ## Açılamayanlar (aynı sayılmadı)
 
