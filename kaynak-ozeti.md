@@ -1,13 +1,13 @@
 # Kaynak karşılaştırması
 
-Son okuma: 31.12.2026 11:45
+Son okuma: 31.12.2026 11:46
 
 **730 kaynak karşılaştırıldı: 728 aynı, 2 değişmiş, 0 kaldırılmış, 1 açılamadı.**
 
 - Botun kullandığı kaynak: 741
 - Henüz karşılaştırılmayan dosya: 3
 - Kendiliğinden okunamayan, elle bakılan: 6
-- Yeni sorulan fark: 2
+- Yeni sorulan fark: 0
 - Bütün dosyalar: bugün okundu.
 
 ## Değişenler
