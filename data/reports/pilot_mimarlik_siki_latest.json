@@ -1,0 +1,649 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 25,
+    "hatasiz": 25,
+    "tam_dogru": 18,
+    "eksik": 7,
+    "yanlis": 0,
+    "bulunamadi": 0,
+    "supheli": 0,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 5,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "mi01",
+      "question": "Toplam kaç gün staj yapacağım?",
+      "cevap_ozeti": "f5074c00ea599565",
+      "iddialar": [
+        {
+          "iddia": "Toplam staj süresi 45 işgünüdür.",
+          "kaynak": 2,
+          "kimin_icin": "D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü öğrencileri (Madde 7)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu süre iki ayrı staj şeklinde yapılır: Büro stajı 20 işgünü, şantiye stajı 25 işgünü.",
+          "kaynak": 2,
+          "kimin_icin": "D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü öğrencileri (Madde 7)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj yerlerinde yapılacak stajın toplam ve fiili çalışma süresi 45 (kırkbeş) işgünüdür. ... Birinci staj büro stajı olarak 20 (yirmi) işgünü yapılacaktır. ... İkinci staj 25 (yirmibeş) işgünü olarak sadece inşaat firmaları şantiyelerindeki faaliyetlerle ilgili olacaktır.",
+      "neden": "Cevap, sorulan toplam staj günlerini ve bu sürenin nasıl bölüneceğini Kanıt 2'deki Madde 7'ye dayanarak net bir şekilde açıklamaktadır. Başka bir önemli eksik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nSanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi'ne göre toplam staj süresi 45 işgünüdür [Kaynak 2]. Bu süre, büro stajı olarak 20 işgünü ve şantiye stajı olarak 25 işgünü olmak üzere iki ayrı staj şeklinde yapılacaktır [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "mi02",
+      "question": "Şantiye stajımı şantiyenin tasarım biriminde yapabilir miyim?",
+      "cevap_ozeti": "00d6b69d87024ac3",
+      "iddialar": [
+        {
+          "iddia": "Şantiye stajı şantiyedeki tasarım biriminde yapılamaz.",
+          "kaynak": 3,
+          "kimin_icin": "Mimarlık Bölümü lisans öğrencileri (Staj Yönergesi Madde 7 kapsamında).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Şantiye stajı bu tasarım biriminde çalışılarak yapılamayacaktır.",
+      "neden": "Kanıt (Madde 7), şantiye stajının sadece inşaat firmaları şantiyelerindeki üretim faaliyetleriyle ilgili olacağını ve tasarım biriminde yapılamayacağını açıkça belirtmektedir. Cevap bu kurala tam olarak uymaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, şantiye stajı şantiyedeki tasarım biriminde çalışılarak yapılamayacaktır [Kaynak 3].\n\nDayanak: [Kaynak 3] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "mi03",
+      "question": "Stajları hangi yazlarda yapıyorum?",
+      "cevap_ozeti": "edda1e4ff173501c",
+      "iddialar": [
+        {
+          "iddia": "Stajlar eğitim-öğretim ve sınav dönemleri dışında yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Mimarlık Bölümü öğrencileri (Madde 8)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Stajlar 4. yarıyıl ve 6. yarıyılı izleyen yaz tatilinde yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Mimarlık Bölümü öğrencileri (Madde 8)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj yapılabilecek dönemler... eğitim-öğretim ve sınav dönemleri dışında olup, 4. yarıyıl ve 6. yarıyılı izleyen yaz tatilinde yapılır.",
+      "neden": "Cevap, stajların hangi dönemlerde yapılacağını belirten Madde 8'i doğru şekilde aktarmaktadır ve soruyu doğrudan yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nStajlar, Fakülte Yönetim Kurulu’nun kabul edeceği özel durumlar hariç, eğitim-öğretim ve sınav dönemleri dışında olup 4. yarıyıl ve 6. yarıyılı izleyen yaz tatilinde yapılır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "mi04",
+      "question": "Staj yeri kabul formunu ne zaman vermeliyim?",
+      "cevap_ozeti": "34a3f59f41a95145",
+      "iddialar": [
+        {
+          "iddia": "Staj yeri kabul formunun en erken staj başlama tarihinden en az 30 gün önce Staj Komisyonuna teslim edilmesi gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mimarlık Bölümü öğrencileri (Madde 9)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "staj yapmak istediği yerin genel özelliklerinin tanıtıldığı ve staj yapılacak yerdeki yetkilinin öğrenciyi stajyer olarak kabul ettiğini belirten yazıyı içeren staj yeri kabul formunu akademik takvimde belirtilen en erken staj başlama tarihinden en az 30 (otuz) gün önce Staj Komisyonuna teslim eder.",
+      "neden": "Cevap, Kanıt 1'deki Madde 9'u doğru şekilde referans alarak soruyu net bir şekilde yanıtlamaktadır ve önemli bir eksik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj yeri kabul formunu akademik takvimde belirtilen en erken staj başlama tarihinden en az 30 (otuz) gün önce Staj Komisyonuna teslim etmeniz gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "mi05",
+      "question": "Yazın yaptığım stajın defterini ne zaman teslim edeceğim?",
+      "cevap_ozeti": "aebf65b55ae61334",
+      "iddialar": [
+        {
+          "iddia": "Yaz stajı defterinin teslim süresi, güz yarıyılının en geç ilk iki haftasıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Staj yaz aylarında yapan öğrenciler (MADDE 12 - Staj Defterinin Teslim Edilme Süresi).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj Defterinin Teslim Edilme Süresi MADDE 12 – (1) Staj yaz aylarında yapıldığında staj defteri güz yarıyılının en geç ilk iki haftası içinde işletme tarafından veya öğrenci eliyle Bölüm Başkanlığı’na ulaştırılmalıdır.",
+      "neden": "Cevap, verilen kanıtlardaki Madde 12'ye tam olarak uygun olarak yaz stajı defterinin teslim süresini belirtmektedir ve önemli bir eksik içermez.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz stajının defteri, güz yarıyılının en geç ilk iki haftası içinde işletme tarafından veya öğrenci eliyle Bölüm Başkanlığı’na ulaştırılmalıdır [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "mi06",
+      "question": "Staj sonucuna itiraz edebilir miyim?",
+      "cevap_ozeti": "2c58c7314067890d",
+      "iddialar": [
+        {
+          "iddia": "Staj değerlendirme sonuçlarına itiraz edilebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü staj yapan öğrenciler (MADDE 19).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtiraz süresi, sonuçların ilan edilmesinden itibaren 7 gündür.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü staj yapan öğrenciler (MADDE 19).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtiraz Dekanlığa dilekçeyle yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü staj yapan öğrenciler (MADDE 19).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler staj değerlendirme sonuçlarına ilan edilmesinden itibaren 7 (yedi) gün içinde Dekanlığa dilekçeyle başvurarak itiraz edebilirler.",
+      "neden": "Cevap, Kanıt 1'deki Madde 19'u doğru şekilde yansıtmakta ve öğrencinin sorusuna net bir şekilde cevap vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, staj değerlendirme sonuçlarına ilan edilmesinden itibaren 7 gün içinde Dekanlığa dilekçeyle başvurarak itiraz edebilirsiniz [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "mi07",
+      "question": "Sigorta belgelerini staj başlamadan ne kadar önce vermem lazım?",
+      "cevap_ozeti": "8e48f672935e1e07",
+      "iddialar": [
+        {
+          "iddia": "Sigorta primi için istenen belgelerin, staja başlamadan en geç 3 (üç) iş gününe kadar teslim edilmesi gerekmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Staj yapacak öğrenciler (Mimarlık Bölümü Staj Yönergesi Madde 22 kapsamında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler staja başlamadan en geç 3 (üç) iş gününe kadar sigorta primi için istenen belgeleri teslim etmesi gerekmektedir.",
+      "neden": "Cevap, Mimarlık Bölümü Staj Yönergesi'nin Madde 22'sindeki açık talimatı doğru ve eksiksiz aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSigorta primi için istenen belgelerin, staja başlamadan en geç 3 (üç) iş gününe kadar teslim edilmesi gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "mi08",
+      "question": "Yurt dışında staj yapabilir miyim?",
+      "cevap_ozeti": "a49db9cc4db5d08b",
+      "iddialar": [
+        {
+          "iddia": "Öğrenciler Staj Komisyonunun bilgisi ve kabulü veya uygun görüşü dâhilinde yurt dışında staj yapabilir.",
+          "kaynak": 2,
+          "kimin_icin": "D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü öğrencileri (Madde 9)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yurt dışında staj yapacak öğrencilerin öğretim programlarını aksatmaması gerekir.",
+          "kaynak": 5,
+          "kimin_icin": "Yükseköğretimde uygulamalı eğitim yapan tüm öğrenciler (Madde 18)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj faaliyetinin öğrencinin diploma programı için zorunlu olması gerekmez, ancak staj yapılacak sektör öğrencinin mevcut mesleki eğitim programı ile ilgili bir sektör olmalıdır.",
+          "kaynak": 13,
+          "kimin_icin": "Erasmus+ Staj Hareketliliği kapsamında olan öğrenciler (Madde 34)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Yurt dışı staj için gerekli olan 'yeminli tercüme bürosu tarafından Türkçeye çevrilen staj defterlerinin' teslim edilmesi zorunluluğu (Kaynak 2, Madde 9). Ayrıca Erasmus üzerinden yapılacaksa B1 İngilizce seviyesi ve sigorta gibi ek şartlar (Kaynak 8, Kaynak 11) belirtilmemiştir.",
+      "alinti": "Staj Komisyonunun bilgisi ve kabulü dâhilinde yurt dışında da staj yapılabilir. Bu durumda yabancı dilde hazırlanan ve yeminli tercüme büroları tarafından Türkçeye çevrilen staj defterlerinin Staj Komisyonuna teslim edilmesi gerekir.",
+      "neden": "Cevap genel olarak doğrudur ancak yurt dışı stajın en kritik prosedürlerinden biri olan 'yeminli tercüme' zorunluluğunu atlamıştır, bu da öğrenci için önemli bir eksikliktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, Düzce Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü öğrencileri Staj Komisyonunun bilgisi ve kabulü ya da uygun görüşü dâhilinde yurt dışında staj yapabilir [Kaynak 1], [Kaynak 2], [Kaynak 5]. Yurt dışında staj yapacak öğrencilerin öğretim programlarını aksatmaması gerekir [Kaynak 5]. Staj faaliyetinin öğrencinin diploma programı için zorunlu olması gerekmez, ancak staj yapılacak sektör öğrencinin mevcut mesleki eğitim programı ile ilgili bir sektör olmalıdır [Kaynak 13].\n\nDayanak: [Kaynak 1] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi; [Kaynak 5] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği; [Kaynak 13] Düzce Üniversitesi Erasmus+ Programı Yönergesi"
+    },
+    {
+      "id": "mi09",
+      "question": "Büro stajının sonunda neleri teslim ediyorum?",
+      "cevap_ozeti": "7d6f550656c4822b",
+      "iddialar": [
+        {
+          "iddia": "Büro stajı sonunda teslim edilmesi gereken belgeler arasında 'büro günlüğü' (staj defteri) bulunmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Mimarlık Bölümü büro (mimari tasarım) stajı yapan öğrenciler için Madde 16'da belirtilmiştir.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "'Büro organizasyon raporu' ve 'bırada yapılan iş ile ilgili rapor' teslim edilecek belgeler arasındadır.",
+          "kaynak": 1,
+          "kimin_icin": "Mimarlık Bölümü büro stajı yapan öğrenciler için Madde 16'da belirtilmiştir.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrencinin bizzat yaptığı çizim ve diğer belgelerin kopyalarının bir dosya halinde düzenlenip teslim edilmesi gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mimarlık Bölümü büro stajı yapan öğrenciler için Madde 16'da belirtilmiştir.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj sicil fişi kapalı zarf içinde diğer belgelerle birlikte Mimarlık Bölüm Başkanlığı'na teslim edilmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Mimarlık Bölümü büro stajı yapan öğrenciler için Madde 16'da belirtilmiştir.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Büro Stajı Sonunda İstenen Belgeler; a) Büro Günlüğü... b) Büro Organizasyon Raporu... c) Büroda Yapılan İş ile İlgili Rapor... ç) Büro Stajı Sırasında Yapılan Çizim vb. Dokümanlar... d) Staj Sicil Fişi",
+      "neden": "Cevap, Kanıt 1'deki Madde 16'ya dayanarak büro stajı için gereken tüm belgeleri (günlük, raporlar, dosya ve sicil fişi) doğru ve eksiksiz listelemektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nMimarlık Bölümü staj yönergesine göre büro stajı sonunda büro günlüğü, büro organizasyon raporu, büroda yapılan iş ile ilgili rapor, çizim ve belgelerin yer aldığı bir dosya ile staj sicil fişinin kapalı zarf içinde Mimarlık Bölüm Başkanlığı’na teslim edilmesi gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "mi10",
+      "question": "Arkeolojik kazıda çalışmam staj yerine geçer mi?",
+      "cevap_ozeti": "32c74a8580495ac7",
+      "iddialar": [
+        {
+          "iddia": "Arkeolojik kazı alanlarında yapılacak çalışmalar staj yerine geçer.",
+          "kaynak": 2,
+          "kimin_icin": "Mimarlık Bölümü öğrencileri (Özel Staj kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj yeri kabul formu en az 30 gün önce Staj Komisyonuna teslim edilmelidir.",
+          "kaynak": 3,
+          "kimin_icin": "Staj yapmak isteyen tüm öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Arkeolojik kazı stajının 'Özel Staj' kapsamında olduğu ve bu özel stajın tamamlanması için istenen belgeler (günlük defter, rapor, başarı belgesi vb.) ile büro/şantiye stajlarından farklılık gösterdiği belirtilmemiştir. Ayrıca, arkeolojik kazı çalışmasının 'buro ya da şantiye stajı niteliklerinden hangisine yakınsa' o gruba ait belgelerle değerlendirilebileceği kuralı eksiktir.",
+      "alinti": "arkeolojik kazı alanlarında ve/veya tarihi sit alanlarında ve/veya tarihi yapılarda mimari belgelemede yapılan çalışmalar büro ya da şantiye stajı niteliklerinden hangisine yakınsa, o gruba ait belgeler hazırlanarak teslim edilecektir.",
+      "neden": "Cevap arkeolojik kazının staj sayılacağını doğru belirtse de, bu çalışmanın 'Özel Staj' türünde olduğunu ve standart büro/şantiye stajlarından farklı belge ve raporlama süreçlerine tabi olduğunu açıklamadığı için eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, arkeolojik kazı alanlarında yapılacak çalışmalar staj yerine geçer [Kaynak 2]. Bu amaçla öğrenci staj yapmak istediği yerin genel özelliklerinin tanıtıldığı ve staj yapılacak yerdeki yetkilinin öğrenciyi stajyer olarak kabul ettiğini belirten yazıyı içeren staj yeri kabul formunu akademik takvimde belirtilen en erken staj başlama tarihinden en az 30 (otuz) gün önce Staj Komisyonuna teslim eder [Kaynak 3].\n\nDayanak: [Kaynak 2] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "mi11",
+      "question": "Stajda fakülte bana ücret öder mi?",
+      "cevap_ozeti": "4cc343292774201d",
+      "iddialar": [
+        {
+          "iddia": "Fakülte, staj süresince öğrencilere herhangi bir ücret ödemez.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi staj yapacak öğrenciler (Mimarlık Bölümü dahil).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sanat, Tasarım ve Mimarlık Fakültesi staj yapacak öğrencilere staj süresince herhangi bir ücret ödemez.",
+      "neden": "Cevap, Kanıt 1'deki Madde 21'e dayalı olarak soruyu doğrudan ve doğru bir şekilde yanıtlamaktadır; fakültelerin bu yönergeye göre ücret ödemeyeceği açıkça belirtilmiştir. Başka bir önemli kural veya istisna bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSanat, Tasarım ve Mimarlık Fakültesi staj yapacak öğrencilere staj süresince herhangi bir ücret ödemez [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Sanat, Tasarım ve Mimarlık Fakültesi Mimarlık Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "mi12",
+      "question": "Final programı nerede?",
+      "cevap_ozeti": "c658bfdb0a4419b5",
+      "iddialar": [
+        {
+          "iddia": "Mimarlık bölümünün final programı Sanat, Tasarım ve Mimarlık Fakültesi 2026-2027 Güz Final Programları Duyurusu sayfasında yer almaktadır.",
+          "kaynak": 6,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri (Mimarlık dahil).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sayfadaki program dosyaları: ... Mimarlık; ...",
+      "neden": "Cevap, sorulan final programının hangi duyuru sayfasında bulunduğunu doğru bir şekilde belirtmektedir ve bu bilgi Kanıt 6'da doğrulanmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nMimarlık bölümünün final programı Sanat, Tasarım ve Mimarlık Fakültesi 2026-2027 Güz Final Programları Duyurusu sayfasında yer almaktadır [Kaynak 6].\n\nDayanak: [Kaynak 6] Sanat, Tasarım ve Mimarlık Fakültesi - 2026-2027 Güz Final Programları Duyurusu"
+    },
+    {
+      "id": "mi13",
+      "question": "Özel yetenek sınavıyla girdim, İngilizce muafiyet sınavı ne zamandı?",
+      "cevap_ozeti": "0d22a1e756d95efa",
+      "iddialar": [
+        {
+          "iddia": "İngilizce muafiyet sınavı 21 Ekim 2026 tarihinde saat 17.00'de yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Özel yetenek sınavı sonucunda yerleştirilen öğrenciler (ve ek kontenjanla kayıt yapanlar).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınavın yapılacağı yer Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'dir.",
+          "kaynak": 1,
+          "kimin_icin": "Özel yetenek sınavı sonucunda yerleştirilen öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Sınava katılmak isteyen öğrencilerin 16 Ekim 2026 tarihi mesai bitimine kadar kayıtlı bulundukları akademik birim öğrenci işleri birimine başvurmaları gerektiği bilgisi eksiktir.",
+      "alinti": "özel yetenek sınavı sonucunda yerleştirilen öğrencilere yönelik Yabancı Dil (İngilizce) ve Yabancı Dil I-II (İngilizce I-II) Muafiyet Sınavlarının 21 Ekim 2026 tarihinde saat 17.00'de Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'nde yapılması planlanmıştır.",
+      "neden": "Cevap sınavın tarihini ve yerini doğru vermiş ancak başvuru son tarihi gibi kritik bir işlem adımı eksik bırakılmıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖzel yetenek sınavı sonucunda yerleştirilen öğrenciler için İngilizce muafiyet sınavı 21 Ekim 2026 tarihinde saat 17.00'de Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'nde yapılması planlanmıştır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - 2026-2027 Güz Ek Kontenjan İngilizce Muafiyet Sınavı"
+    },
+    {
+      "id": "mi14",
+      "question": "Fakülte hangi yerleşkede?",
+      "cevap_ozeti": "74f8c406bf211776",
+      "iddialar": [
+        {
+          "iddia": "Sanat Tasarım ve Mimarlık Fakültesi Üskübü Yerleşkesi'nde yer almaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Sanat Tasarım ve Mimarlık Fakültesi Dekanlığı",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sanat Tasarım ve Mimarlık Fakültesi Düzce Üniversitesi Sanat Tasarım ve Mimarlık Fakültesi Dekanlığı Üskübü Yerleşkesi",
+      "neden": "Cevap, mimarlık lisans öğrencisinin bağlı olduğu fakültenin (Sanat, Tasarım ve Mimarlık) bulunduğu yerleşkeyi doğru bir şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSanat Tasarım ve Mimarlık Fakültesi, Üskübü Yerleşkesi'nde yer almaktadır [Kaynak 1], [Kaynak 2].\n\nDayanak: [Kaynak 2] Düzce Üniversitesi - Kampüslerimiz; [Kaynak 1] KURUMLAR ARASI VE YURT DIŞI"
+    },
+    {
+      "id": "mi15",
+      "question": "Mazeret sınavı için fakültenin hangi formunu dolduruyorum?",
+      "cevap_ozeti": "d899f362fa652566",
+      "iddialar": [
+        {
+          "iddia": "Mazeret sınavı için 'Sanat, Tasarım ve Mimarlık Fakültesi - FR-012 Mazeret Sınavı Başvuru Formu' doldurulmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu formun adı 'FR-012 Mazeret Sınavı Başvuru Formu'dur.",
+          "kaynak": 5,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "FR-012 Mazeret Sınavı Başvuru Formu",
+      "neden": "Cevap, soran mimarlık lisans öğrencisinin bağlı olduğu fakülte için geçerli olan doğru formu ve kodunu kanıtlara dayanarak net bir şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMazeret sınavı için Sanat, Tasarım ve Mimarlık Fakültesi - FR-012 Mazeret Sınavı Başvuru Formu doldurulmaktadır [Kaynak 1] [Kaynak 5].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - FR-012 Mazeret Sınavı Başvuru Formu; [Kaynak 5] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi"
+    },
+    {
+      "id": "mi16",
+      "question": "Kayıt dondurmak için hangi form var?",
+      "cevap_ozeti": "45c9288f75ccde05",
+      "iddialar": [
+        {
+          "iddia": "Mimarlık öğrencileri için kayıt dondurma başvurularında Sanat Tasarım ve Mimarlık Fakültesi - FR-008 Kayıt Dondurma Dilekçesi kullanılır.",
+          "kaynak": 2,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri (Mimarlık dahil).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İlgili fakülte form listesinde STMF-FR-008 Kayıt Dondurma Dilekçesi bulunmaktadır.",
+          "kaynak": 7,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Genel olarak Kayıt Dondurma Talep Dilekçesi de bir alternatif olarak sunulmaktadır.",
+          "kaynak": 4,
+          "kimin_icin": "Genel başvuru formu.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Kayıt dondurma işleminin sadece dilekçe ile bitmediği; mazereti gösterir belgelerin eklenmesi gerektiği, başvurunun Bölüm Başkanlığına yapılacağı ve Fakülte Yönetim Kurulu tarafından karara bağlanacağı (İş Akışı) bilgisi eksiktir. Ayrıca en fazla 2 dönem tek seferde, toplamda 4 dönem sınırı da önemli bir kısıtlamadır.",
+      "alinti": "Tek seferde en fazla 2 dönem, toplamda en fazla 4 dönem kayıt dondurulabilir.",
+      "neden": "Cevap sadece form numarasını vermiş, başvuru sürecinin nasıl işlediğine (bölüm başkanlığına müracaat, yönetim kurulu kararı) ve süre sınırlarına değinmemiştir. Öğrenci formu doldurup nereye göndereceğini ve hangi belgeleri hazırlaması gerektiğini bilmez.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMimarlık öğrencileri için kayıt dondurma başvurularında Sanat Tasarım ve Mimarlık Fakültesi - FR-008 Kayıt Dondurma Dilekçesi [Kaynak 2] kullanılmaktadır. Ayrıca ilgili fakülte form listesinde STMF-FR-008 Kayıt Dondurma Dilekçesi [Kaynak 7] ve genel olarak Kayıt Dondurma Talep Dilekçesi [Kaynak 4] bulunmaktadır.\n\nDayanak: [Kaynak 2] Sanat, Tasarım ve Mimarlık Fakültesi - FR-008 Kayıt Dondurma Dilekçesi; [Kaynak 7] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi; [Kaynak 4] Kayıt Dondurma Talep Dilekçesi"
+    },
+    {
+      "id": "mi17",
+      "question": "Mezuniyet başvurusunu hangi formla yapıyorum?",
+      "cevap_ozeti": "606d7f8839618987",
+      "iddialar": [
+        {
+          "iddia": "Mezuniyet başvurusu 'Sanat Tasarım ve Mimarlık Fakültesi - FR-002 Mezuniyet Başvurusu Formu' ile yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu form fakülte form listesinde 'STMF-FR-002 Mezuniyet Başvurusu Formu' olarak geçer.",
+          "kaynak": 3,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "FR-002 Mezuniyet Başvurusu Formu",
+      "neden": "Cevap, mimarlık lisans öğrencisinin bağlı olduğu fakülte için geçerli olan doğru mezuniyet başvuru formunu ve kodunu kanıtlara dayanarak net bir şekilde belirtmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMezuniyet başvurunuzu Sanat Tasarım ve Mimarlık Fakültesi - FR-002 Mezuniyet Başvurusu Formu ile yapabilirsiniz [Kaynak 1]. Aynı başvuru belgesi Fakülte öğrenci formları listesinde STMF-FR-002 Mezuniyet Başvurusu Formu olarak da geçmektedir [Kaynak 3].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - FR-002 Mezuniyet Başvurusu Formu; [Kaynak 3] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi"
+    },
+    {
+      "id": "mi18",
+      "question": "Harç iadesi için hangi formu dolduracağım?",
+      "cevap_ozeti": "5746d50722729217",
+      "iddialar": [
+        {
+          "iddia": "Harç iadesi için 'Sanat, Tasarım ve Mimarlık Fakültesi - FR-009 Harç İadesi Talep Formu' doldurulmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "FR-009 Harç İadesi Talep Formu",
+      "neden": "Cevap, soran mimarlık lisans öğrencisinin bağlı olduğu fakülteye ait doğru formu ve kaynakları belirterek soruyu net bir şekilde yanıtlamıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHarç iadesi için Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri Sanat, Tasarım ve Mimarlık Fakültesi - FR-009 Harç İadesi Talep Formu'nu doldurmalıdır [Kaynak 1] [Kaynak 7].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - FR-009 Harç İadesi Talep Formu; [Kaynak 7] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi"
+    },
+    {
+      "id": "mi19",
+      "question": "Sınav notuma itiraz için kaç günüm var, hangi form?",
+      "cevap_ozeti": "5305b02567c13855",
+      "iddialar": [
+        {
+          "iddia": "Sınav notuna itiraz için süre, sınav sonuçlarının duyurulmasından itibaren 7 gündür.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Lisans öğrencileri (Madde 32)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtiraz için STMF-FR-011 Sınav Notuna İtiraz Maddi Hata Başvuru Formu kullanılmalıdır.",
+          "kaynak": 4,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "İtirazın Dekanlığa dilekçe ile yapılması gerektiği belirtilmemiştir.",
+      "alinti": "Öğrenci, sınav sonuçlarının duyurulmasından itibaren yedi gün içinde bağlı olduğu fakülte dekanlığına/yüksekokul müdürlüğüne bir dilekçe ile başvurarak sınav kağıdının yeniden incelenmesini isteyebilir.",
+      "neden": "Cevap süre ve form bilgilerini doğru vermiş ancak başvurunun 'dilekçe' ile yapılması gerektiği gibi önemli bir prosedür detayını eksik bırakmıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSınav notunuza itiraz için sınav sonuçlarının duyurulmasından itibaren 7 gününüz bulunmaktadır ve bu işlem için STMF-FR-011 Sınav Notuna İtiraz Maddi Hata Başvuru Formu kullanılmalıdır [Kaynak 1] [Kaynak 4].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 4] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi"
+    },
+    {
+      "id": "mi20",
+      "question": "Mezun olmak için ortalamam en az kaç olmalı?",
+      "cevap_ozeti": "e47c73f0d3020d34",
+      "iddialar": [
+        {
+          "iddia": "Mezun olmak için Ağırlıklı Genel Not Ortalaması'nın (AGNO) en az 2.50 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans programlarındaki tüm öğrenciler (Madde 36).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğretim programlarındaki derslere devam edip tümünden başarılı olunması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans programlarındaki tüm öğrenciler (Madde 36).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Diğer bütün çalışmaların tamamlanması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans programlarındaki tüm öğrenciler (Madde 36).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mezuniyet ve dereceye giren öğrenciler MADDE 36- (1) Mezun olmaya hak kazanmak için öğrencilerin; öğretim programlarındaki derslere devam edip tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+      "neden": "Cevap, sorulan mimarlık lisans mezuniyeti için gereken minimum not ortalaması (2.50) ve diğer şartları [Kaynak 1] doğrultusunda eksiksiz ve doğru bir şekilde sunmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMezun olmak için Ağırlıklı Genel Not Ortalaması'nın (AGNO) en az 2.50 olması gerekir [Kaynak 1]. Ayrıca öğretim programlarındaki derslere devam edip tümünden başarılı olunması ve diğer bütün çalışmaların tamamlanması şarttır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "mi21",
+      "question": "Final mazeret sınavım ne zaman?",
+      "cevap_ozeti": "22a783331b789b91",
+      "iddialar": [
+        {
+          "iddia": "Yarıyıl sonu (final) sınavları için ayrıca mazeret sınavı yapılmamaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Mazereti kabul edilen öğrenciler (Dersin ara veya yarıyıl sonu sınavına giremeyenler).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Mazeretiniz kabul edildiği takdirde bütünleme sınavına girebilirsiniz.",
+          "kaynak": 2,
+          "kimin_icin": "Mazereti kabul edilen öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sağlık mazeretleri için raporlar üç iş günü içinde elden, e-posta veya benzeri şekilde birim sekreterliğine teslim edilmelidir.",
+          "kaynak": 2,
+          "kimin_icin": "Sağlık, doğal afet ve diğer mazeretler nedeniyle ara sınavına veya yarıyıl sonu sınavına giremeyen öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Deprem, sel, yangın ve benzeri doğal afet ile sportif karşılaşmalar gibi durumlarda başvurular mazeretin bitiminden itibaren ilk üç iş günü içerisinde Sanat, Tasarım ve Mimarlık Fakültesi Öğrenci İşlerine FR-012 Mazeret Sınavı Başvuru Formu ile teslim edilmek zorundadır.",
+          "kaynak": 10,
+          "kimin_icin": "Yarıyıl sonu ve bütünleme sınavlarına doğal afet veya sportif karşılaşmalar sebebiyle giremeyen öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Mazeret sınavı yerine yapılan 'bütünleme sınavına' girebilmek için dersin değerlendirme sonunda FF ve FD notu ile başarısız olması gerektiği kuralı eksiktir. Ayrıca, mazeret taleplerinin ilgili yönetim kurulunda karara bağlanacağı belirtilmemiştir.",
+      "alinti": "Mazereti bulunmayan veya mazereti ilgili yönetim kurulu tarafından kabul edilmeyen öğrenciler bütünleme sınavına giremez. Ancak öğrencinin bütünleme sınavına girebilmesi için dersin değerlendirme sonunda FF ve FD notu ile başarısız olması gerekmektedir.",
+      "neden": "Cevap, mazeretli final durumu için 'bütünleme sınavı' yolunu doğru göstermiş ancak bu sınava katılımın FF/FD notu şartına bağlı olduğunu belirtmediği için eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYarıyıl sonu (final) sınavları için ayrıca mazeret sınavı yapılmamakta olup, mazeretiniz kabul edildiği takdirde bütünleme sınavına girebilirsiniz [Kaynak 2]. Sağlık mazeretleri için raporlar üç iş günü içinde elden, e-posta veya benzeri şekilde birim sekreterliğine teslim edilmelidir [Kaynak 2]. Deprem, sel, yangın ve benzeri doğal afet ile sportif karşılaşmalar gibi durumlarda ise başvurular mazeretin bitiminden itibaren ilk üç iş günü içerisinde Sanat, Tasarım ve Mimarlık Fakültesi Öğrenci İşlerine FR-012 Mazeret Sınavı Başvuru Formu ile teslim edilmek zorundadır [Kaynak 2, Kaynak 10].\n\nDayanak: [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 10] Sanat, Tasarım ve Mimarlık Fakültesi - FR-012 Mazeret Sınavı Başvuru Formu"
+    },
+    {
+      "id": "mi22",
+      "question": "Atölye derslerinde ne kadar devam zorunlu?",
+      "cevap_ozeti": "83fc3cea2c2fab2c",
+      "iddialar": [
+        {
+          "iddia": "İlk defa alınan derslerde uygulama ve atölye bölümlerine en az yüzde 80 oranında devam etmek zorunludur.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği kapsamında ilk defa aldıkları derslerin uygulama bölümüne devam etmesi gereken tüm lisans öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler ilk defa aldıkları derslerin teorik bölümüne %70 oranında, uygulama bölümüne %80 oranında devam etmek zorundadır.",
+      "neden": "Cevap, mimarlık lisans öğrencisinin atölye dersleri için geçerli olan %80 devam zorunluluğunu doğru bir şekilde ve ilgili yönetmelik kanıtına dayanarak vermiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİlk defa alınan derslerde uygulama ve atölye bölümlerine en az yüzde 80 oranında devam etmek zorunludur [Kaynak 1] [Kaynak 3].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 3] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Devam Zorunlulugu"
+    },
+    {
+      "id": "mi23",
+      "question": "Üst dönemden ders almak için ortalamam kaç olmalı?",
+      "cevap_ozeti": "5172f8824c25b427",
+      "iddialar": [
+        {
+          "iddia": "Üst yarıyıllardan ders alabilmek için AGNO'nun en az 2.25 veya daha yüksek olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans öğrencileri (Ders yükü MADDE 14- (2)).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Danışman onayı şartı ve kredi limiti (ders kredisi toplamının üçte birinin fazlasını aşmama kuralı).",
+      "alinti": "AGNO'su 2.25 veya daha yüksek olan öğrenciler, ilgili yarıyıla ait ders kredisi toplamının üçte birinin fazlasını aşmamak kaydı ile içinde bulundukları yarıyıl ve üst yarıyıllara ait derslere danışman onayı ile kayıt yaptırabilir.",
+      "neden": "Cevap doğru olsa da, üst dönemden ders almanın sadece not ortalamasına bağlı olmadığını, danışman onayı ve kredi limiti gibi kritik kısıtlamaları içermediği için eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÜst yarıyıllardan ders alabilmek için AGNO'nun en az 2.25 veya daha yüksek olması gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "mi24",
+      "question": "En fazla kaç dönem kayıt dondurabilirim?",
+      "cevap_ozeti": "8938d9c2e60866ed",
+      "iddialar": [
+        {
+          "iddia": "Kayıt dondurma işlemi toplamda en fazla 4 yarıyıl yapılabilmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 39 kapsamında tüm lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kayıt dondurma işlemi tek seferde en fazla 2 dönem yapılabilmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri (FR-008 formu notu).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "öğrencinin kayıt dondurmasına karar verilebilir a) ... en fazla dört yarıyıl",
+      "neden": "Cevap, genel yönetmelikteki 4 yarıyıllık sınırı ve fakülte özelindeki tek seferlik 2 dönem kuralını doğru şekilde içermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nÖğrenim süresi boyunca kayıt dondurma işlemi tek seferde en fazla 2 dönem, toplamda ise en fazla 4 yarıyıl yapılabilmektedir [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 2] Sanat, Tasarım ve Mimarlık Fakültesi - FR-008 Kayıt Dondurma Dilekçesi"
+    },
+    {
+      "id": "mi25",
+      "question": "Bir dersim kaldı, tek ders sınavına ne zaman başvurmalıyım?",
+      "cevap_ozeti": "b37d5de34b4b415f",
+      "iddialar": [
+        {
+          "iddia": "Tek ders sınavı başvuruları, yarıyıl sonu sınavları sonuçlarının ilanından itibaren bir hafta içerisinde dilekçe ile bölüm başkanlığına yapılmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Mezuniyet şartını sağlayabilecek durumda olan ve başarısız olduğu bir veya iki dersi kalan lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 akademik takvimine göre Güz dönemi tek/çift ders sınavı başvuruları 2.02.2027 – 3.02.2027 tarihleri arasında yapılır.",
+          "kaynak": 6,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bahar dönemi tek/çift ders sınavı başvuruları 6.07.2027 – 9.07.2027 tarihleri arasında yapılır.",
+          "kaynak": 6,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yaz okulu/staj sonu tek/çift ders sınavı başvuruları 31.08.2027 – 1.09.2027 tarihleri arasında yapılır.",
+          "kaynak": 6,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Dönem başında ders kaydı yapmayanlar, ilgili yönetim kurulu kararı ile katkı payı/öğrenim ücretini ödemek suretiyle dönem sonunda başvuru yaparak sınava girebilir.",
+          "kaynak": 4,
+          "kimin_icin": "Ders kaydı yapmamış ve katkı payını ödememiş öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru için gerekli olan 'Tek Ders Sınav Başvuru Formu'nun (veya dilekçenin) doldurulup imzalanarak teslim edilmesi gerektiği ve bu formun öğrenci işleri veya fakülte web sitesinden temin edilebileceği bilgisi eksiktir.",
+      "alinti": "Tek/çift ders sınav hakkı kullanmak durumunda olan öğrencilerin, yarıyıl sonu sınavları sonuçlarının ilanından itibaren bir hafta içerisinde dilekçe ile bölüm başkanlığına başvurmaları gerekir.",
+      "neden": "Cevap, sorulan 'ne zaman' sorusunu yönetmelik ve akademik takvim kanıtlarına dayanarak net bir şekilde yanıtlamaktadır; form gibi prosedürel detaylar 'ne zaman' sorusunun doğrudan cevabı olmadığı için kritik eksik değildir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nTek ders sınavı başvuruları, yarıyıl sonu sınavları sonuçlarının ilanından itibaren bir hafta içerisinde dilekçe ile bölüm başkanlığına yapılmalıdır [Kaynak 2]. 2026-2027 eğitim-öğretim yılı akademik takvimine göre Güz dönemi tek/çift ders sınavı başvuruları 2.02.2027 – 3.02.2027 tarihleri arasında, Bahar dönemi başvuruları 6.07.2027 – 9.07.2027 tarihleri arasında ve Yaz okulu/staj sonu başvuruları ise 31.08.2027 – 1.09.2027 tarihleri arasında gerçekleştirilmektedir [Kaynak 6]. Dönem başında katkı payı/öğrenim ücretini ödeyip ders kaydı yaparak veya dönem başında ders kaydı yapmayanlar ilgili yönetim kurulu kararı ile katkı payı/öğrenim ücretini ödemek suretiyle dönem sonunda başvuru yapılarak sınava girilebilir [Kaynak 4].\n\nDayanak: [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 4] Tek/Çift Ders Sınavları Hakkında SSS; [Kaynak 6] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    }
+  ]
+}

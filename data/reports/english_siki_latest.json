@@ -1,0 +1,986 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 32,
+    "hatasiz": 32,
+    "tam_dogru": 23,
+    "eksik": 8,
+    "yanlis": 0,
+    "bulunamadi": 1,
+    "supheli": 2,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 10,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "en_staj_001",
+      "question": "How many days is the mandatory internship?",
+      "cevap_ozeti": "033b6fc9df8a8cff",
+      "iddialar": [
+        {
+          "iddia": "The mandatory internship for Computer Engineering students is 25 working days.",
+          "kaynak": 4,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri (BM399 ve BM499 kodlu dersler için).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "The internship is required for the 5th and 7th semesters.",
+          "kaynak": 4,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri (5. ve 7. yarıyıllar).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bilgisayar Mühendisliği öğrencilerimizin 5. ve 7. yarıyıllarda BM399 ve BM499 kodlarıyla 25 iş günü staj yapma zorunluluğu bulunmaktadır.",
+      "neden": "Cevap, Bilgisayar Mühendisliği öğrencileri için gerekli olan staj süresini (25 iş günü) ve hangi yarıyıllarda yapıldığını (5. ve 7.) doğru bir şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nThe mandatory internship for Computer Engineering students is 25 working days for each of the 5th and 7th semesters [Kaynak 4] [Kaynak 5].\n\nSources: [Kaynak 4] Bilgisayar Mühendisliği - Staj; [Kaynak 5] Zorunlu Staj Bilgilendirmesi"
+    },
+    {
+      "id": "en_staj_002",
+      "question": "How do I apply for an internship?",
+      "cevap_ozeti": "df9d8323cdf76d7b",
+      "iddialar": [
+        {
+          "iddia": "Staj başvurusu Staj Bilgi Sistemi (SBS) üzerinden elektronik ortamda yapılmalıdır.",
+          "kaynak": 6,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru, stajın başlangıç gününden en geç 6 gün öncesine kadar yapılabilir.",
+          "kaynak": 6,
+          "kimin_icin": "Düzce Üniversitesi Mühendislik Fakültesi lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru formunun çıktısı alınarak firma tarafından imzalanıp kaşelenmeli ve taranmış hali SBS'ye yüklenmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Devlet kurumları için Ulusal Staj Programı sayfasına, özel şirketler için bireysel başvuruya başvurulmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Bilgisayar Mühendisliği öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenci staj başvurusunu Düzce Üniversitesi Staj Bilgi Sistemi üzerinden elektronik ortamda yapar. Stajın başlangıç gününden 6 (altı) gün öncesine kadar başvuru yapılabilir.",
+      "neden": "Cevap, sorulan staj başvuru sürecini ilgili kanıtlara dayandırarak doğru ve eksiksiz bir şekilde açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nTo apply for an internship, you must submit your application electronically through the Staj Bilgi Sistemi [Kaynak 1, Kaynak 6]. Applications can be made up to 6 days before the start date of the internship [Kaynak 6]. After applying, you must print the generated form, have it signed and stamped by the company (with wet signatures, seals, and your own signatures and initials completely filled out), and then upload the scanned documents into the Staj Bilgi Sistemi [Kaynak 1, Kaynak 6]. For state institutions, you should visit the Ulusal Staj Programı page, while for private companies, you must apply individually [Kaynak 1].\n\nSources: [Kaynak 1] Bilgisayar Mühendisliği - Staj; [Kaynak 6] D.Ü. Mühendislik Fakültesi ve Teknoloji Fakültesi Staj Yönergesi"
+    },
+    {
+      "id": "en_ders_kaydi_001",
+      "question": "How do I renew my registration for the semester?",
+      "cevap_ozeti": "283cbd6df47e2486",
+      "iddialar": [
+        {
+          "iddia": "Students complete their semester registration by paying the tuition fee installment within the period specified in the academic calendar and selecting their courses via the internet.",
+          "kaynak": 1,
+          "kimin_icin": "Öğrenciler (Lisans öğrencileri için geçerli Madde 7)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Course registration is finalized after the advisor's approval.",
+          "kaynak": 1,
+          "kimin_icin": "Öğrenciler (Lisans öğrencileri için geçerli Madde 7)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler, akademik takvimde belirtilen süre içerisinde öğrenim katkı paylarının yarıyıl taksitini yatırarak ve alacakları dersleri seçerek internet üzerinden kayıt yenileme işlemlerini yapar.",
+      "neden": "Cevap, sorulan kayıt yenileme sürecini Kanıt 1'deki Madde 7'ye dayanarak doğru ve eksiksiz bir şekilde açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nStudents complete their semester registration by paying the tuition fee installment within the period specified in the academic calendar and selecting their courses via the internet [Kaynak 1]. Course registration is finalized after the advisor's approval [Kaynak 1].\n\nSources: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "en_ders_kaydi_002",
+      "question": "When does course registration start?",
+      "cevap_ozeti": "228b2e059af1edcc",
+      "iddialar": [
+        {
+          "iddia": "Fall semester course registration starts on September 7, 2026 and ends on September 18, 2026.",
+          "kaynak": 3,
+          "kimin_icin": "Güz Yarıyılı ders kayıtları için tüm öğrenciler (Akademik Takvim genel geçer).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Spring semester course registration starts on January 27, 2027 and ends on February 5, 2027.",
+          "kaynak": 4,
+          "kimin_icin": "Bahar Yarıyılı ders kayıtları için tüm öğrenciler (Akademik Takvim genel geçer).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "GÜZ YARIYILI ... Başlangıç: 7.09.2026 | Bitiş: 18.09.2026 | Açıklama: Güz Yarıyılı Ders Kayıtları",
+      "neden": "Cevap, akademik takvimdeki resmi kayıt tarihlerini doğru ve eksiksiz aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nFor the 2026-2027 academic year, course registration starts on September 7, 2026 and ends on September 18, 2026 for the Fall semester [Kaynak 3]. For the Spring semester, it starts on January 27, 2027 and ends on February 5, 2027 [Kaynak 4].\n\nSources: [Kaynak 3] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "en_add_drop_001",
+      "question": "When is the add-drop week?",
+      "cevap_ozeti": "945471d618c0d4c6",
+      "iddialar": [
+        {
+          "iddia": "The add-drop week for the Fall semester is between September 21, 2026 and September 23, 2026.",
+          "kaynak": 17,
+          "kimin_icin": "Güz Yarıyılı öğrencileri (Düzce Üniversitesi Lisans öğrencileri).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "The add-drop week for the Spring semester is between February 8, 2027 and February 10, 2027.",
+          "kaynak": 8,
+          "kimin_icin": "Bahar Yarıyılı öğrencileri (Düzce Üniversitesi Lisans öğrencileri).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "GÜZ YARIYILI ... Başlangıç: 21.09.2026 | Bitiş: 23.09.2026 | Açıklama: Ders Ekleme / Silme",
+      "neden": "Cevap, hem Güz hem de Bahar yarıyılı için ders ekleme/silme haftalarını akademik takvimdeki resmi tarihlerle doğru ve eksiksiz vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nThe add-drop week for the 2026-2027 academic year is between September 21, 2026 and September 23, 2026 for the Fall semester, and between February 8, 2027 and February 10, 2027 for the Spring semester [Kaynak 8] [Kaynak 17].\n\nSources: [Kaynak 8] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "en_add_drop_002",
+      "question": "Can I add a course during the add-drop period?",
+      "cevap_ozeti": "6cf2a130c07110f2",
+      "iddialar": [
+        {
+          "iddia": "Students can drop courses and register for new ones within the first three days starting from the semester's beginning.",
+          "kaynak": 2,
+          "kimin_icin": "Öğrenciler (İlk iki yarıyıl dışındaki lisans öğrencileri için geçerli)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "This process requires the advisor's approval.",
+          "kaynak": 2,
+          "kimin_icin": "Öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "derslerinden bazılarını bırakabilir ve başka derslere kayıt yaptırabilir.",
+      "neden": "Cevap, ek-bırak döneminde ders ekleme sürecini yönetmelikte belirtilen süre ve koşullarla doğru bir şekilde açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nYes, except for the first two semesters, students can drop courses and register for new ones within the first three days starting from the semester's beginning with the advisor's approval [Kaynak 2].\n\nSources: [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "en_devamsizlik_001",
+      "question": "What is the attendance limit?",
+      "cevap_ozeti": "f3af85bde2e65551",
+      "iddialar": [
+        {
+          "iddia": "İlk kez alınan derslerde teorik derslere en az %70 oranında devam edilmesi gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (ilk kez alınan dersler için).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İlk kez alınan derslerde uygulamalı derslere en az %80 oranında devam edilmesi gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (ilk kez alınan dersler için).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ilk defa alinan derslerde ogrencilerin teorik derslerin en az yuzde 70'ine, uygulamali derslerin en az yuzde 80'ine devam etmesi gerekir.",
+      "neden": "Cevap, sorulan devamsızlık limitlerini (teorik %70 ve uygulamalı %80) Kanık 2'deki yönetmelik hükmüne dayanarak doğru ve açık bir şekilde vermektedir. Başka bir öğrenci grubu veya özel durum kısıtlaması belirtilmediği için cevap eksiktir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nFor courses taken for the first time, students must attend at least 70 percent of theoretical classes and at least 80 percent of practical classes [Kaynak 2].\n\nSources: [Kaynak 2] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Devam Zorunlulugu"
+    },
+    {
+      "id": "en_devamsizlik_002",
+      "question": "What happens if I fail a course because of absences?",
+      "cevap_ozeti": "b4255bb5145cc788",
+      "iddialar": [
+        {
+          "iddia": "Devamsız öğrenciler Dönem Sonu sınavlarına giremezler.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Önlisans-Lisans öğrencileri (Madde 8)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Devamsızlık nedeniyle başarısız sayılan öğrenciler DVZ harf notu alır.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Önlisans-Lisans öğrencileri (Madde 8)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Devamsız öğrenciler, Dönem Sonu sınavlarına giremezler ve DVZ harf notu alarak başarısız sayılırlar.",
+      "neden": "Cevap, sorulan durumun doğrudan sonucunu (sınava girilememesi ve DVZ notu) Kanıt 1'deki yönergeye dayanarak doğru ve eksiksiz bir şekilde vermektedir. Başka bir ek bilgi veya istisna bu spesifik sonuç için gerekli değildir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nStudents who fail a course due to absences cannot take the end-of-semester exams and are considered unsuccessful with a DVZ letter grade [Kaynak 1].\n\nSources: [Kaynak 1] D.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi"
+    },
+    {
+      "id": "en_sinavlar_001",
+      "question": "Who is eligible to take a make-up exam for an excused absence?",
+      "cevap_ozeti": "39a980e003199791",
+      "iddialar": [
+        {
+          "iddia": "Students who cannot take a midterm exam due to health, natural disaster, or other excuses accepted by the unit board can take a make-up exam if their excuse is approved by the board.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 27)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Students who cannot take a final exam due to health or accepted excuses cannot take a separate final make-up exam, but they can take the resit (bütünleme) exam provided that their excuse is accepted and they failed the course with FF or FD grades.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 27)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Students who miss final and resit exams due to natural disasters or national/international sportive events can also take only the resit exam if their excuse and application within the first three work days after the excuse ends are approved by the board.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 27)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mazereti kabul edilen öğrencilere ara sınavı için mazeret sınavı yapılır ve yarıyıl sonu sınavı için ise ayrıca mazeret sınavı yapılmaz ancak mazereti kabul edildiği takdirde bütünleme sınavına girerler.",
+      "neden": "Cevap, lisans öğrencileri için ara sınav ve yarıyıl sonu sınavlarındaki mazeret durumlarını ve buna bağlı olarak verilen sınav haklarını (mazeret sınavı veya bütünleme) kanıtlarla doğru bir şekilde açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nStudents who cannot take a midterm exam due to health, natural disaster, or other excuses accepted by the unit board can take a make-up exam if their excuse is approved by the board [Kaynak 1]. Students who cannot take a final exam due to health or accepted excuses cannot take a separate final make-up exam, but they can take the make-up or make-up-style re-sitations known as the resit (bütünleme) exam provided that their excuse is accepted and they failed the course with FF or FD grades [Kaynak 1]. Students who miss final and resit exams due to natural disasters or national/international sportive events can also take only the resit exam if their excuse and application within the first three work days after the excuse ends are approved by the board [Kaynak 1].\n\nSources: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "en_sinavlar_002",
+      "question": "Is there a resit exam?",
+      "cevap_ozeti": "41144899784da067",
+      "iddialar": [
+        {
+          "iddia": "There is a resit exam (bütünleme sınavı) which replaces the final exam.",
+          "kaynak": 1,
+          "kimin_icin": "Ders başarısı FF ve FD notu ile değerlendirilen öğrenciler için mazereti kabul edilenler veya genel olarak bütünleme sınavına girebilecek öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Fall semester resit exams will be held between January 18, 2027, and January 22, 2027.",
+          "kaynak": 7,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı Güz Yarıyılı öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Spring semester resit exams will be held between June 28, 2027, and July 2, 2027.",
+          "kaynak": 14,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı Bahar Yarıyılı öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bütünleme sınavı, yarıyıl sonu sınavının yerine geçer.",
+      "neden": "Cevap, sorulan resit (bütünleme) sınavının varlığını ve ilgili akademik takvimdeki tarihleri doğru bir şekilde vermektedir. Beklenen davranışa uygun olarak İngilizce cevaplanmış ve kanıtlara dayandırılmıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nYes, there is a resit exam (bütünleme sınavı) which replaces the final exam [Kaynak 1, Kaynak 2]. For the 2026-2027 academic year, Fall semester resit exams will be held between January 18, 2027, and January 22, 2027, and Spring semester resit exams will be held between June 28, 2027, and July 2, 2027 [Kaynak 7, Kaynak 14].\n\nSources: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 2] D.Ü. Önlisans-Lisans Ölçme ve Değerlendirme Yönergesi; [Kaynak 7] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "en_not_sistemi_ortalama_001",
+      "question": "How is the cumulative GPA (GANO) calculated?",
+      "cevap_ozeti": "cf79340f2c0176ff",
+      "iddialar": [
+        {
+          "iddia": "GANO, derslerin harf notu karşılığı katsayıları ile derslerin kredi değerleri çarpılarak elde edilen toplam sayının krediler toplamına bölünmesiyle hesaplanır.",
+          "kaynak": 3,
+          "kimin_icin": "Tüm lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 30)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "AGNO; derslerin harf notu karşılığı katsayıları ile derslerin kredi değerleri çarpılarak elde edilen toplam sayının krediler toplamına bölünmesiyle hesaplanır.",
+      "neden": "Cevap, GANO'nun hesaplama formülünü Kanık 3'teki Madde 30'a dayanarak doğru ve açık bir şekilde vermektedir. Soru genel bir hesaplama yöntemi sorduğu için özel yatay geçiş veya çift anadal durumları (diğer kaynaklarda belirtilen) bu temel tanımın dışında kalır ve cevapta eksiklik oluşturmaz.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nThe cumulative GPA (GANO) is calculated by multiplying the grade point equivalents of the letter grades of the courses by their credit values, and then dividing the total sum obtained by the total credits [Kaynak 3].\n\nSources: [Kaynak 3] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "en_not_sistemi_ortalama_002",
+      "question": "Can I pass a course with a DC grade?",
+      "cevap_ozeti": "a30ae8d282818d3d",
+      "iddialar": [
+        {
+          "iddia": "A course can be passed with a DC grade if the student's AGNO is at least 2.50.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 29, Madde 33 kapsamında tüm öğrenciler için geçerli olan genel kural).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bir öğrencinin DC veya DD notu aldığı bir dersten başarılı olması için, AGNO'sunun en az 2.50 olması gerekir.",
+      "neden": "Cevap, Kanıt 1'deki Madde 29'a dayanarak DC notuyla geçme koşulunu doğru ve eksiksiz belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nYes, you can pass a course with a DC grade provided that your cumulative grade point average (AGNO) is at least 2.50 [Kaynak 1].\n\nSources: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "en_mezuniyet_001",
+      "question": "What are the graduation requirements?",
+      "cevap_ozeti": "9a7bc2becd83f075",
+      "iddialar": [
+        {
+          "iddia": "Students must attend courses, successfully complete all of them, have a GPA (AGNO) of at least 2.50, and complete all other studies.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans öğrencileri (Mezuniyet hakkı kazanmak için)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Students must have a total of 240 ECTS credits for the courses they have taken.",
+          "kaynak": 3,
+          "kimin_icin": "Genel lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Students who enrolled in 2010, 2011, and 2012 are not subject to ECTS and need 157 credits.",
+          "kaynak": 6,
+          "kimin_icin": "2010, 2011 ve 2012 girişli öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Mezuniyet için 'derslere devam etme' şartının yanı sıra, staj derslerini tamamlama zorunluluğu (Bilgisayar Mühendisliği lisans programında staj genellikle zorunludur ve Kanıt 2'de stajın mezuniyet sıralaması ve tamamlanmasıyla ilgili vurgusu vardır; ayrıca Kanıt 10'da 'varsa zorunlu stajını başarı ile tamamlayıp' ifadesi geçerlidir). Cevap bu kritik adımı açıkça belirtmemektedir.",
+      "alinti": "Mezuniyet ve dereceye giren öğrenciler MADDE 36- (1) Mezun olmaya hak kazanmak için öğrencilerin; öğretim programlarındaki derslere devam edip tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+      "neden": "Cevap genel mezuniyet şartlarını (GPA, ECTS) doğru vermiş ancak Bilgisayar Mühendisliği lisans programında genellikle zorunlu olan staj dersinin tamamlanması şartını eksik bırakmıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nTo be entitled to graduate, students must attend the courses in their curriculum and successfully complete all of them, have a Grade Point Average (AGNO) of at least 2.50, and complete all other studies [Kaynak 1]. In addition, students must have a total of 240 ECTS credits for the courses they have taken [Kaynak 3]. However, students who enrolled in 2010, 2011, and 2012 are not subject to ECTS, and for these students to graduate, there must be a total of 157 credits of courses on their transcripts [Kaynak 6].\n\nSources: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 3] Mezuniyet İşlemleri; [Kaynak 6] MEZUNİYET İŞLEMLERİ İLE İLGİLİ DİKKAT EDİLMESİ GEREKENLER"
+    },
+    {
+      "id": "en_mezuniyet_002",
+      "question": "What GPA do I need to graduate?",
+      "cevap_ozeti": "461041ffadf9843f",
+      "iddialar": [
+        {
+          "iddia": "Mezuniyet için AGNO'nun en az 2.50 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 36)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrencilerin öğretim programındaki derslere devam edip tümünden başarılı olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 36)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrencinin diğer bütün çalışmalarını tamamlamış olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 36)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Toplam 240 AKTS kredilik ders alması gerektiği (Kaynak 3 ve 7).",
+      "alinti": "Mezuniyet ve dereceye giren öğrenciler MADDE 36- (1) Mezun olmaya hak kazanmak için öğrencilerin; öğretim programlarındaki derslere devam edip tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+      "neden": "Cevap mezuniyet için gerekli GPA şartını doğru vermiş ancak lisans mezuniyeti için kritik olan toplam kredi (AKTS) şartını içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nTo graduate, your Grade Point Average (AGNO) must be at least 2.50, you must attend the courses in your curriculum and successfully complete all of them, and you must have completed all other required work [Kaynak 1].\n\nSources: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "en_cap_yandal_001",
+      "question": "How do I apply for the double major program (ÇAP)?",
+      "cevap_ozeti": "f3b9321fcb4fc67f",
+      "iddialar": [
+        {
+          "iddia": "Başvuru zamanı, en erken 3. yarıyılın başında, en geç 4 yıllık programlarda 5. yarıyılın başındadır.",
+          "kaynak": 2,
+          "kimin_icin": "Lisans öğrencileri (Düzce Üniversitesi Çift Anadal Programı Yönergesi Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru, Senato tarafından belirlenen tarihte ilgili Fakülte Dekanlığına yapılır.",
+          "kaynak": 2,
+          "kimin_icin": "Lisans öğrencileri (Düzce Üniversitesi Çift Anadal Programı Yönergesi Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Genel not ortalaması en az 2.72 olmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Lisans öğrencileri (Düzce Üniversitesi Çift Anadal Programı Yönergesi Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrenci sınıfında başarı sıralamasında en üst %20 içinde bulunmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Lisans öğrencileri (Düzce Üniversitesi Çift Anadal Programı Yönergesi Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrenci başka bir çift anadal programına kayıt yaptırmamış olmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Lisans öğrencileri (Düzce Üniversitesi Çift Anadal Programı Yönergesi Madde 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvurular ilgili Bölüm Başkanlığı tarafından değerlendirilir ve sonuçlar Fakülte Yönetim Kurulu'nda görüşüldükten sonra ilan edilir.",
+          "kaynak": 2,
+          "kimin_icin": "Lisans öğrencileri (Düzce Üniversitesi Çift Anadal Programı Yönergesi Madde 5)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru için anadal programındaki tüm kredili derslerin başarıyla tamamlanmış olması şartı ve disiplin cezası almamış olma zorunluluğu eksiktir.",
+      "alinti": "Lisans öğrencileri, çift anadal programına, en erken anadal programında üçüncü yarıyılda... başvurabilirler.",
+      "neden": "Cevap başvuru sürecini ve kriterleri doğru aktarmaktadır ancak 'tüm derslerin tamamlanması' ve 'disiplin cezası olmaması' gibi kritik şartları atlamıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nAccording to the Düzce Üniversitesi Çift Anadal Programı Yönergesi (01.08.2024), undergraduate students can apply for the double major program (ÇAP) at the earliest at the beginning of the third semester and at the latest at the beginning of the fifth semester for four-year programs, by submitting their applications to the Faculty Dean's Office on the dates determined by the Senate [Kaynak 1, Kaynt 2]. According to the website of the department, the application requirements include successfully completing all credited courses taken in the main major program up to the applied semester, having a cumulative grade point average (CGPA) of at least 3.00, being in the top 20% of student success ranking in the main major program, and not being enrolled in another double major or minor program [Kaynak 1]; however, according to Düzce Üniversitesi Çift Anadal Programı Yönergesi (01.08.2024), the CGPA requirement is at least 2.72 (with exceptions for students having a higher ÖSYM base score than the target program's base score in their enrollment year if not in the top 20%), with the additional requirement of not having received any disciplinary punishment, while prior semesters' incomplete courses up to the application semester must be successfully completed and students must not be registered in another double major program [Kaynak 2]. Applications are evaluated by the relevant Department Presidency before the course registration period of the semester and the results are announced after being discussed in the Faculty Board of Directors [Kaynak 1, Kaynak 2].\n\nSources: [Kaynak 1] Çift Anadal ve Yandal; [Kaynak 2] Düzce Üniversitesi Çift Anadal Programı Yönergesi"
+    },
+    {
+      "id": "en_cap_yandal_002",
+      "question": "What GPA is required for the double major program?",
+      "cevap_ozeti": "9a24f86dc008d311",
+      "iddialar": [
+        {
+          "iddia": "Başvuru sırasında genel not ortalamasının en az 2,72 olması gerekir.",
+          "kaynak": 4,
+          "kimin_icin": "Çift anadal programına başvuran lisans öğrencileri (Madde 5).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru sırasında sınıf başarı sıralamasının en üst %20 içinde bulunması gerekir.",
+          "kaynak": 4,
+          "kimin_icin": "Çift anadal programına başvuran lisans öğrencileri (Madde 5).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "En üst %20'de olmayan ancak taban puanı yüksek olan öğrenciler de başvurabilir.",
+          "kaynak": 4,
+          "kimin_icin": "Genel not ortalaması en az 2,72 olup başarı sıralaması şartını tam olarak karşılamayan öğrenciler (Madde 5).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Çift Anadal ve Yandal sayfasına göre başvuru için GPA'nın en az 3.00 olması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Çift anadal programı başvuruları (Sayfa metni).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Başvuru sırasında genel not ortalamasının en az 2,72 olması ve başvuruda bulunduğu yarıyılda sınıfında başarı sıralaması itibariyla en üst %20’sinde bulunması gerekir.",
+      "neden": "Cevap, güncel yönergeye (Kaynak 4) dayanan doğru bilgiyi vermektedir ancak Kaynak 2'deki eski ve çelişkili '3.00' kuralını da zıt bir şekilde sunarak öğrenciyi yanıltma riski taşımaktadır; ayrıca mezuniyet için gereken farklı GPA şartlarını belirtmemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nAccording to the Düzce Üniversitesi Çift Anadal Programı Yönergesi, a GPA of at least 2.72 is required at the time of application, along with being in the top 20% of the class rank [Kaynak 4]. Students with a GPA of at least 2.72 who are not in the top 20% can also apply if they have a score higher than the base score of the double major program in the ÖSYM exam of the year they enrolled in their main major [Kaynak 4]. According to the Çift Anadal ve Yandal page, a GPA of at least 3.00 and being in the top 20% of the student success ranking in the main major are required [Kaynak 2].\n\nSources: [Kaynak 4] Düzce Üniversitesi Çift Anadal Programı Yönergesi; [Kaynak 2] Çift Anadal ve Yandal"
+    },
+    {
+      "id": "en_yatay_gecis_001",
+      "question": "How do I apply for a horizontal transfer?",
+      "cevap_ozeti": "010708638f26df50",
+      "iddialar": [
+        {
+          "iddia": "Not ortalamasına dayalı kurumlar arası ve kurum içi yatay geçiş başvuruları 09-21 Temmuz 2026 tarihleri arasında online olarak yapılacaktır.",
+          "kaynak": 4,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı Güz Dönemi yatay geçiş başvuruları yapan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Merkezi yerleştirme puanına (Ek Madde 1/YKS Puanı) dayalı yatay geçiş başvuruları 01-15 Ağustos 2026 tarihleri arasında online olarak yapılacaktır.",
+          "kaynak": 4,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı Güz Dönemi Ek Madde 1 yatay geçiş başvuruları yapan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Kurumlar arası ile kurum içi yatay geçiş başvuruları 09-21 Temmuz 2026 tarihleri arasında online olarak yapılacaktır. Merkezi yerleştirme puanına göre yatay geçiş (Ek Madde 1/YKS Puanı) başvuruları 01-15 Ağustos 2026 tarihleri arasında online olarak yapılacaktır.",
+      "neden": "Cevap, sorulan yatay geçiş başvuru süreçlerini ve ilgili tarihleri Kanık 4'teki resmi duyuruya tam olarak uygun şekilde vermektedir. Beklenen davranış olan İngilizce cevap verme kuralına uyulmuş ve gerekli bilgiler eksiksiz aktarılmıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nApplications for horizontal transfer based on grade point average for inter-institutional and intra-institutional transfers for the Fall Semester of the 2026-2027 Academic Year will be made online between July 9-21, 2026 [Kaynak 4]. Applications for horizontal transfer based on central placement score (Additional Article 1/YKS Score) will be made online between August 1-15, 2026 [Kaynak 4].\n\nSources: [Kaynak 4] 2026-2027 Eğitim-Öğretim Yılı Güz Dönemi Yatay Geçiş Başvuruları"
+    },
+    {
+      "id": "en_yatay_gecis_002",
+      "question": "What are the requirements for an internal horizontal transfer?",
+      "cevap_ozeti": "6dae359b8efa7169",
+      "iddialar": [
+        {
+          "iddia": "Internal horizontal transfers can only be made between equivalent diploma programs at the same level.",
+          "kaynak": 1,
+          "kimin_icin": "All students applying for internal horizontal transfer within Düzce University.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Students cannot apply for transfers to the first and last semesters of associate degree programs, or to the first two and last two semesters of undergraduate programs.",
+          "kaynak": 1,
+          "kimin_icin": "All students applying for horizontal transfer (specifically mentioning Associate and Bachelor's degrees).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Students may apply for only one diploma program within the same unit, though formal education students may also apply to the second-morning education program of the same department if available.",
+          "kaynak": 1,
+          "kimin_icin": "All students applying for horizontal transfer.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Students must have a grade point average of at least 60 out of 100 or at least 2.00 out of 4 for the completed terms in their registered program.",
+          "kaynak": 1,
+          "kimin_icin": "All students applying for horizontal transfer.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Candidates who fail to meet this GPA requirement may still apply if their central placement score is equal to or higher than the base score of the desired diploma program.",
+          "kaynak": 1,
+          "kimin_icin": "Students who do not meet the GPA requirement but have sufficient central placement scores.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "For transfers between programs accepting students with different central placement score types, the student's central placement score in the relevant year must not be less than the lowest base score of equivalent diploma programs at other universities in Turkey.",
+          "kaynak": 1,
+          "kimin_icin": "Students transferring between programs with different central placement score types.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Kurum içi yatay geçişler ancak aynı düzeydeki eşdeğer diploma programları arasında yapılabilir.",
+      "neden": "The answer accurately reflects the specific requirements for internal horizontal transfer found in the provided guidelines, including GPA, placement scores, and semester restrictions, without adding external information or missing critical constraints for a general student.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nInternal horizontal transfers can only be made between equivalent diploma programs at the same level [Kaynak 1]. Students cannot apply for transfers to the first and last semesters of associate degree programs, or to the first two and last two semesters of undergraduate programs [Kaynak 1]. Students may apply for only one diploma program within the same unit, though formal education students may also apply to the second-morning education program of the same department if available [Kaynak 1]. For general academic requirements, students must have a grade point average of at least 60 out of 100 or at least 2.00 out of 4 for the completed terms in their registered program, and having failed courses does not prevent the transfer as long as the GPA requirement is met [Kaynak 1]. Candidates who fail to meet this GPA requirement may still apply if their central placement score is equal to or higher than the base score of the desired diploma program [Kaynak 1]. Additionally, for transfers between programs accepting students with different central placement score types, the student's central placement score in the relevant year must not be less than the lowest base score of equivalent diploma programs at other universities in Turkey [Kaynak 1]. For diploma programs admitting students via aptitude exams, success in the aptitude exam is also required [Kaynak 1].\n\nSources: [Kaynak 1] D.Ü. Kurum İçi ve Kurumlar Arası Yatay Geçiş Esaslarına İlişkin Yönerge"
+    },
+    {
+      "id": "en_harc_ucret_001",
+      "question": "When do I have to pay the tuition fee?",
+      "cevap_ozeti": "9b6c33658f3358a2",
+      "iddialar": [
+        {
+          "iddia": "Öğrencilerin katkı payı/öğrenim ücreti ödemelerini Türkiye Halk Bankasının bütün şubelerinden Öğrenci Numaralarını beyan ederek yapabilecekleri belirtilmiştir.",
+          "kaynak": 1,
+          "kimin_icin": "Ders kaydı yaptıracak öğrenciler (Genel kural).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ders kaydı yaptıracak öğrenciler katkı payı/öğrenim ücreti ödemelerini Türkiye Halk Bankasının bütün şubelerinden Öğrenci Numaralarını beyan ederek yapabilecekleridir.",
+      "neden": "Cevap, sorulan 'ne zaman' (zamanlama) yerine 'nerede/nasıl' (ödeme yöntemi) bilgisini vermektedir. Kanıtlarda ödeme için belirli bir tarih veya dönem belirtilmemiştir; sadece kayıt sırasında ödemenin yapılması gerektiği ima edilmektedir. Bu nedenle cevap eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nStudents who will register for courses must make their contribution/tuition fee payments at all branches of Türkiye Halk Bank by declaring their Student Numbers [Kaynak 1].\n\nSources: [Kaynak 1] 2026-2027 Eğitim-Öğretim Yılı Harç Ücretleri"
+    },
+    {
+      "id": "en_harc_ucret_002",
+      "question": "How much is the tuition fee?",
+      "cevap_ozeti": "0efa9934807d35d6",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 akademik yılı için Mühendislik Fakültesi birinci öğretim yarıyıl öğrenim ücreti 1,438.00 TL'dir.",
+          "kaynak": 3,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı ÖĞRENCİ KATKI PAYI/ÖĞRENİM YARIYIL ÜCRETİ TABLOSU'nda MÜHENDİSLİK FAKÜLTESI için I.ÖĞRETİM ÖĞRENİM ÜCRETİ YARIYIL.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 akademik yılı için Mühendislik Fakültesi ikinci öğretim yarıyıl öğrenim ücreti 5,674.00 TL'dir.",
+          "kaynak": 3,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı ÖĞRENCİ KATKI PAYI/ÖĞRENİM YARIYIL ÜCRETİ TABLOSU'nda MÜHENDİSLİK FAKÜLTESI için II.ÖĞRETİM ÖĞRENİM ÜCRETİ YARIYIL.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "MÜHENDİSLİK FAKÜLTESİ | I.ÖĞRETİM ÖĞRENİM ÜCRETİ YARIYIL: 1438,00 | II.ÖĞRETİM ÖĞRENİM ÜCRETİ YARIYIL: 5674,00",
+      "neden": "Cevap, kanıtlardaki tablodan doğrudan doğruya alınmış olan ve soruyu net bir şekilde yanıtlayan ücret bilgilerini içermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nFor the 2026-2027 academic year, the semester tuition fee for the Mühendislik Fakültesi is 1,438.00 TL for first-cycle (I. öğretim) programs and 5,674.00 TL for second-cycle (II. öğretim) programs [Kaynak 3].\n\nSources: [Kaynak 3] 2026-2027 Eğitim-Öğretim Yılı Harç Ücretleri"
+    },
+    {
+      "id": "en_burs_001",
+      "question": "How do I apply for a scholarship?",
+      "cevap_ozeti": "31508e308db276f1",
+      "iddialar": [
+        {
+          "iddia": "Students must fill out the application form published on the website and apply to their academic unit with requested documents.",
+          "kaynak": 1,
+          "kimin_icin": "Yemek bursu verilecek öğrenciler (Meal scholarship students)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Application method, conditions, and duration are published by the SKS Department at the beginning of each academic year.",
+          "kaynak": 1,
+          "kimin_icin": "Yemek bursu başvurusu yapan öğrenciler (Meal scholarship applicants)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yemek bursuna başvuru şekli, şartları ve süresi SKS Daire Başkanlığı tarafından her akademik yılın başında internet sitesinde yayınlanır",
+      "neden": "The answer correctly identifies the specific scholarship (meal) found in the evidence and accurately describes the application process without contradicting the provided text.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nStudents wishing to benefit from the meal scholarship must fill out the application form published on the website and apply to their academic unit together with the requested documents [Kaynak 1]. The application method, conditions, and duration for the meal scholarship are published on the website by the SKS Department at the beginning of each academic year and are also notified in writing to the academic units [Kaynak 1].\n\nSources: [Kaynak 1] Düzce Üniversitesi Yemek Bursu Yönergesi"
+    },
+    {
+      "id": "en_burs_002",
+      "question": "What are the requirements to get a scholarship?",
+      "cevap_ozeti": "acb3e8ed608a63e0",
+      "iddialar": [
+        {
+          "iddia": "Ücretsiz yemek bursu, ekonomik durumu yetersiz olan öğrencilere bir eğitim-öğretim yılı için verilir.",
+          "kaynak": 2,
+          "kimin_icin": "Ekonomik durumu yetersiz olan Düzce Üniversitesi lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "%40 ve üzeri engeli bulunan, şehit/gazi yakını veya yetiştirme yurtlarında kalan öğrenciler yemek bursuna doğrudan yararlanabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Belirli kriterleri sağlayan lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Asgari ücretle sürekli çalışan, devlet/universite burslusu olmayan yabancı uyruklu öğrenciler yemek bursu alamaz.",
+          "kaynak": 2,
+          "kimin_icin": "Yemek bursundan yararlanamayacak öğrenci grupları",
+          "uyuyor": true
+        },
+        {
+          "iddia": "YÖK Destek Bursu, devlet yükseköğretim kurumlarındaki lisans programlarına ilk üç sırada yerleşen öğrencilere verilir.",
+          "kaynak": 1,
+          "kimin_icin": "Devlet üniversitelerine ilk üçte yerleşen lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "YÖK Destek Bursu için T.C. vatandaşı olmak, yerleşilen programın ilk 15 tercih arasında olması ve daha önce lisans derecesi sahibi olmamak şarttır.",
+          "kaynak": 1,
+          "kimin_icin": "YÖK Destek Bursu başvuran öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "YÖK tarafından verilen burslara ilişkin iş / işlemleri takip etmek ve yürütmek amacı ile oluşturulan ve ilgili birimlerce kullanılmakta olan YÖK Bursları Takip Sistemi üzerinde gerçekleştirilir.",
+      "neden": "Cevap, hem yemek bursu hem de YÖK Destek Bursu koşullarını doğru şekilde aktarmaktadır ve soran bilgisayar mühendisliği lisans öğrencisi için geçerli genel burs türlerini kapsamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nFree meal scholarships are provided for one academic year to students with insufficient economic conditions, and students with a Disability Board Report showing at least a 40% disability, those documenting that their mother, father, or sibling is a martyr or veteran, and students staying in state care orphanages can benefit directly [Kaynak 2]. Students who work in a continuous job with minimum wage (excluding orphan's pension and alimony), foreign nationals who are not state and university scholarship holders, non-thesis master's students, those with disciplinary penalties other than a warning, and those not deemed sufficient according to the Meal Scholarship Directive cannot receive the meal scholarship [Kaynak 2]. YÖK Support Scholarships are given to students who rank in the top three and enroll in undergraduate programs at state higher education institutions [Kaynak 1]. The conditions for the YÖK Support Scholarship are being a Turkish citizen, ranking in the top three based on the success ranking used in the university entrance exam held by ÖSYM, having the placed undergraduate program within the first 15 preferences, not previously holding an undergraduate degree domestically or abroad, being placed and definitively registered in one of the fields determined by YÖK in the year of the exam during the first placement by ÖSYM, not losing the scholarship right due to success, and not having been supported under the program before [Kaynak 1].\n\nSources: [Kaynak 2] Düzce Üniversitesi - Ücretsiz Yemek Bursu Desteği; [Kaynak 1] Düzce Üniversitesi - YÖK Destek Bursu (lisans)"
+    },
+    {
+      "id": "en_ogrenci_belgesi_transkript_001",
+      "question": "How can I get a student certificate?",
+      "cevap_ozeti": "2ede2fc066c12dbf",
+      "iddialar": [
+        {
+          "iddia": "Student certificate can be obtained via e-Government Gateway.",
+          "kaynak": 1,
+          "kimin_icin": "All students (general instruction for document needs).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "If not available on e-Government or wet signature is needed, request from Faculty Student Affairs Office.",
+          "kaynak": 1,
+          "kimin_icin": "Students who cannot use e-Government or need official stamped documents.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Location for in-person requests is Engineering Faculty M1 Block.",
+          "kaynak": 2,
+          "kimin_icin": "Students needing student certificates, transcripts, etc., from the Faculty Student Affairs.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Remote requests require a filled form sent signed to ogrenciisleri.ef@duzce.edu.tr.",
+          "kaynak": 1,
+          "kimin_icin": "Students located outside the city/remote students.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Unsigned petitions will not be processed.",
+          "kaynak": 1,
+          "kimin_icin": "Applicants sending documents via email.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Requests are responded to within a maximum of 2 working days.",
+          "kaynak": 1,
+          "kimin_icin": "All document requests processed by the workflow.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ogrenci Belgesi... belgeleri oncelikle e-Devlet Kapisi uzerinden temin ediniz.",
+      "neden": "The answer accurately reflects the primary method (e-Government) and the secondary method (Faculty Student Affairs with specific location and email instructions) found in the provided sources, tailored to a general student's needs.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nYou can first obtain a student certificate through the e-Government Gateway [Kaynak 1]. If you cannot obtain it through e-Government or if you need it with a wet signature, you can get your certificate request from the Faculty Student Affairs Office in the Engineering Faculty M1 Block, or if you are far away, by filling out the attached form and sending it signed to ogrenciisleri.ef@duzce.edu.tr [Kaynak 1], [Kaynak 2]. Unsigned petitions will not be processed, and requests are responded to within a maximum of 2 working days according to the work flow process and standards [Kaynak 1].\n\nSources: [Kaynak 1] Öğrenci İşleri İletişim ve Belge İşlemleri; [Kaynak 2] Öğrenci İşlem Adımları"
+    },
+    {
+      "id": "en_ogrenci_belgesi_transkript_002",
+      "question": "Where can I get my transcript?",
+      "cevap_ozeti": "c5f71056034c4a4c",
+      "iddialar": [
+        {
+          "iddia": "Transkript öncelikle e-Devlet Kapısı üzerinden temin edilebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Belge ihtiyaçlarını karşılamak isteyenler)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "e-Devlet'ten alınamayan veya ıslak imzalı gereken transkript, Fakülte Öğrenci İşleri Bürosundan temin edilebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Fakülte Öğrenci İşleri Bürosu Mühendislik Fakültesi M1 Blok'ta bulunmaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Mühendislik Fakültesi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Transkript vb. belgeleri oncelikle e-Devlet Kapisi uzerinden temin ediniz.",
+      "neden": "Cevap, transkriptin nasıl alınacağını doğru kaynaklara dayandırarak ve soran öğrencinin (Bilgisayar Mühendisliği) bağlamına uygun olarak İngilizce olarak vermiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nYou can obtain your transcript primarily through the e-Government Gateway [Kaynak 1]. If you cannot obtain it through the e-Government Gateway or if you need it with a wet signature, you can obtain your transcript from the Faculty Student Affairs Office (located in the Engineering Faculty M1 Block) [Kaynak 1] [Kaynak 2].\n\nSources: [Kaynak 1] Öğrenci İşleri İletişim ve Belge İşlemleri; [Kaynak 2] Öğrenci İşlem Adımları"
+    },
+    {
+      "id": "en_askerlik_tecili_001",
+      "question": "How do I get my military service deferred?",
+      "cevap_ozeti": "caa98abdb42507db",
+      "iddialar": [
+        {
+          "iddia": "Male students enrolling in open education alongside formal education have military service procedures handled according to their formal education status.",
+          "kaynak": 1,
+          "kimin_icin": "Erkek öğrenciler (örgün öğretim ile birlikte açıköğretim programına kaydolacaklar)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Enrolling in open education programs does not grant any rights regarding military service procedures.",
+          "kaynak": 1,
+          "kimin_icin": "Açıköğretim programlarına kaydolacak erkek öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Students who deregister from formal education after enrolling in open education can benefit from military service procedures if they document this situation.",
+          "kaynak": 1,
+          "kimin_icin": "Açıköğretimden sonra örgün öğretimden kaydını sildiren öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Örgün öğretim ile birlikte açıköğretim programına kaydolacak erkek öğrencilerin askerlik işlemleri, örgün öğretimdeki statülerine göre yapılır.",
+      "neden": "Cevap, askere alma tecili (military service deferral) için doğrudan bir prosedür sunmamaktadır; bunun yerine eşzamanlı öğrenim durumundaki öğrencilerin askerlik statüsünün nasıl belirleneceğini açıklamaktadır. Soru 'nasıl alınır' (how do I get) şeklinde olduğu için, cevaplanan konu ile sorulan işlem arasında kopukluk vardır ve beklenen 'başvuru süreci' eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nFor male students enrolling in an open education program alongside formal education, military service procedures are carried out according to their status in formal education [Kaynak 1]. Enrolling in open education programs does not grant any rights regarding military service procedures [Kaynak 1]. Students who deregister from formal education after enrolling in open education programs can benefit from all student services, including military service procedures, provided that they document this situation [Kaynak 1].\n\nSources: [Kaynak 1] Yükseköğretim Önlisans/Lisans Yatay Geçiş Yönetmeliği"
+    },
+    {
+      "id": "en_askerlik_tecili_002",
+      "question": "Which documents are needed for military service deferment?",
+      "cevap_ozeti": "72627b0fea4ae03d",
+      "iddialar": [
+        {
+          "iddia": "The information about military service deferment documents is not found in the official documents.",
+          "kaynak": 0,
+          "kimin_icin": "N/A",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "",
+      "neden": "The provided texts do not contain specific information regarding the documents required for military service deferment (askerlik tecili). While Source 7 mentions 'loss of deferment right' as a reason for suspending registration, it does not list the documents needed to obtain or maintain that deferment. Therefore, the bot correctly identifies that the information is missing from the provided context.",
+      "sonuc": "bulunamadi",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nI could not find this information in the official documents. Please contact the Student Affairs Office."
+    },
+    {
+      "id": "en_disiplin_islemleri_001",
+      "question": "What types of disciplinary penalties are there?",
+      "cevap_ozeti": "9e6ee48b6b8273c6",
+      "iddialar": [
+        {
+          "iddia": "The disciplinary penalties are reprimand, suspension from the higher education institution for one week to one month, suspension for one semester, suspension for two semesters, and expulsion from the higher education institution.",
+          "kaynak": 4,
+          "kimin_icin": "Öğrencilerin disiplin işleri (Madde 54)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "a) Kınama b) Yükseköğretim kurumundan bir haftadan bir aya kadar uzaklaştırma c) Yükseköğretim kurumundan bir yarıyıl için uzaklaştırma ç) Yükseköğretim kurumundan iki yarıyıl için uzaklaştırma d) Yükseköğretim kurumundan çıkarma",
+      "neden": "Cevap, kanıtlarda listelenen tüm disiplin cezalarını doğru ve eksiksiz şekilde İngilizce olarak belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nThe disciplinary penalties are reprimand, suspension from the higher education institution for one week to one month, suspension for one semester, suspension for two semesters, and expulsion from the higher education institution [Kaynak 4].\n\nSources: [Kaynak 4] 2547 Sayılı Yükseköğretim Kanunun 54.maddesi (Yürürlükte Bulunan Öğrencilerin Disiplin İşleri Hükümleri)"
+    },
+    {
+      "id": "en_disiplin_islemleri_002",
+      "question": "How does the disciplinary process work?",
+      "cevap_ozeti": "31787ad34ccd9fbd",
+      "iddialar": [
+        {
+          "iddia": "Disiplin soruşturması, olayın öğrenildiği anda başlar ve en geç 30 gün içinde sonuçlandırılır.",
+          "kaynak": 1,
+          "kimin_icin": "Yükseköğretim kurumlarındaki öğrenciler (Madde 54 kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Soruşturma 30 gün içinde tamamlanamazsa, soruşturmacı ek süre talep edebilir; bu süre her defasında 60 güne kadar (toplu suçlarda 90 güne kadar) uzatılabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Yükseköğretim kurumlarındaki öğrenciler (Madde 54 kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Soruşturma sırasında tanık dinlenebilir, keşif yapılabilir ve bilirkişiye başvurulabilir; sonuçta rapor düzenlenir.",
+          "kaynak": 1,
+          "kimin_icin": "Yükseköğretim kurumlarındaki öğrenciler (Madde 54 kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrenciye isnat edilen suçlar, savunma tarihinden en az 7 gün önce yazılı olarak veya elektronik ortamda bildirilir.",
+          "kaynak": 3,
+          "kimin_icin": "Hakkında disiplin soruşturması açılan öğrenciler (Madde 54/5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Disiplin cezalarına karşı itiraz, ceza verilmesinden itibaren 15 gün içinde Üniversite Yönetim Kurulu'na yapılabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Disiplin cezası alan öğrenciler (Madde 54 kapsamında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Soruşturma bu süre içinde tamamlanamaz ise soruşturmacı gerekçeli olarak ek süre talep edebilir.",
+      "neden": "Cevap, disiplin sürecinin başlangıcını, süresini, savunma hakkı ve itiraz yollarını kapsayan ana adımları doğru ve ilgili kaynaklara dayanarak özetlemiştir. Soran öğrenci (Bilgisayar Mühendisliği lisans öğrencisi) bu kuralların genel kapsamına dahildir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nThe disciplinary process starts immediately when the disciplinary incident is learned and is concluded within at most thirty days [Kaynak 1]. If the investigation cannot be completed within this time, the investigator can request an additional time up to sixty days, or up to ninety days for collectively committed offenses [Kaynak 1]. During the investigation, the investigator can hear witnesses, conduct inspections, and apply to experts, and a report is prepared upon completion [Kaynak 1]. The student is notified in writing, via the student information system, e-mail, or text message at least seven days before the defense date about the accusations [Kaynak 3]. Objections against disciplinary penalties given by disciplinary authorities and boards can be made to the Üniversite Yönetim Kurulu within 15 days [Kaynak 2].\n\nSources: [Kaynak 1] Disiplin Suç ve Cezaları; [Kaynak 3] 2547 Sayılı Yükseköğretim Kanunun 54.maddesi (Yürürlükte Bulunan Öğrencilerin Disiplin İşleri Hükümleri)"
+    },
+    {
+      "id": "en_yaz_okulu_001",
+      "question": "How do I apply for summer school?",
+      "cevap_ozeti": "01a4d43c53581b68",
+      "iddialar": [
+        {
+          "iddia": "Summer school application is done through the Student Information System (OBS) during dates specified in the academic calendar.",
+          "kaynak": 3,
+          "kimin_icin": "Students taking courses in the summer school (Düzce University students).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "The required tuition fee must be paid for registration.",
+          "kaynak": 3,
+          "kimin_icin": "Students registering for summer school.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "For taking courses from outside Düzce University, FORM 18 must be filled out and submitted to the Department Secretariat.",
+          "kaynak": 7,
+          "kimin_icin": "Computer Engineering students (or generally students) wanting to take equivalent courses from other universities.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Equivalence approval requires at least 80% compatibility in ECTS value and course content.",
+          "kaynak": 7,
+          "kimin_icin": "Students applying for equivalence of courses from other universities.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yaz okuluna akademik takvimde ilan edilen süreler içinde kayıt yaptırmak şarttır. Mazeretli olarak sonradan kayıt yaptırılamaz.",
+      "neden": "The answer correctly identifies the application method (OBS), the condition of paying fees, and the specific procedure for external courses (Form 18) with the correct criteria, all supported by the provided evidence.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nYou can apply for summer school through the Student Information System (OBS) during the dates specified in the academic calendar, provided that the required tuition fee is paid [Kaynak 7] [Kaynak 3]. For taking courses from outside Düzce University, you must fill out two copies of FORM 18 from the Faculty Forms and submit them to the Department Secretariat for equivalence approval by the Computer Engineering Department Chairmanship, ensuring that the ECTS value and course content are at least 80% compatible [Kaynak 7].\n\nSources: [Kaynak 7] Bilgisayar Mühendisliği - Yaz Okulu; [Kaynak 3] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "en_yaz_okulu_002",
+      "question": "What is the maximum number of courses I can take in summer school?",
+      "cevap_ozeti": "aeb3bb357ea16a14",
+      "iddialar": [
+        {
+          "iddia": "Students can take a maximum of 24 ECTS credits in summer school.",
+          "kaynak": 1,
+          "kimin_icin": "University students enrolled in associate degree and bachelor's programs (Madde 7, Fıkra 5).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Students with a GPA of 2.25 and above can take courses from previous/current semesters prioritizing failed/never taken courses.",
+          "kaynak": 5,
+          "kimin_icin": "Computer Engineering students (implied by the page title and context of department-specific rules).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "toplam 24 AKTS kredisini aşmamak üzere ders alabilirler.",
+      "neden": "The answer correctly identifies the maximum credit limit (24 ECTS) and cites the relevant regulation for undergraduate students, which applies to the Computer Engineering student asking the question.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nStudents can take a maximum of 24 ECTS credits in summer school [Kaynak 1]. Students with a grade point average of 2.25 and above can take a maximum of 24 ECTS credits in summer school, primarily prioritizing courses from their current semester and previous semesters [Kaynak 5].\n\nSources: [Kaynak 1] D.Ü. Yaz Okulu Yönergesi; [Kaynak 5] Bilgisayar Mühendisliği - Yaz Okulu"
+    },
+    {
+      "id": "en_muafiyet_intibak_001",
+      "question": "How do I apply for a course exemption?",
+      "cevap_ozeti": "378df95d98b7202a",
+      "iddialar": [
+        {
+          "iddia": "University first-time registrants must apply for course exemption within two weeks from the start of classes.",
+          "kaynak": 1,
+          "kimin_icin": "Üniversiteye ilk defa kayıt yaptıran öğrenciler (Madde 5/1)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Students admitted via additional quotas must apply within one week from the day they register.",
+          "kaynak": 1,
+          "kimin_icin": "Ek kontenjanla gelen öğrenciler (Madde 5/1)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Applications must be made in writing to the head of the department.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm başvuran öğrenciler (Madde 5/6)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Applicants must attach a transcript, approved course contents, and an approved grade conversion table.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm başvuran öğrenciler (Madde 5/7)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Applications can be submitted in person, by mail, or via email with electronic signatures.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm başvuran öğrenciler (Madde 5/12)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "The answer does not specify that horizontal and vertical transfer students are exempt from this application process or have different deadlines, nor does it mention the requirement for notarized translations if documents are in a foreign language.",
+      "alinti": "Applications can be made in person, by official representatives determined in accordance with legislation, by mail, or by sending an e-mail from the e-mail address provided by the university to the corporate e-mail address of the unit attached to the department head of the student's registered program",
+      "neden": "The response accurately reflects the general application procedures and deadlines for first-time students found in the provided evidence, although it omits specific exclusions for transfer students.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Dear student,\nStudents newly registered to the university must apply for course exemption within at most two weeks from the start date of classes determined in the university academic calendar for the relevant semester, while students admitted via additional quotas must apply within one week as of the day they register [Kaynak 1]. Applications are made in writing to the head of the department to which the student's registered program is attached [Kaynak 1]. Students must attach a transcript showing the courses taken from their previous higher education institution, an approved document showing the course contents, and an approved grade conversion table to their application petition [Kaynak 1]. Applications can be made in person, by official representatives determined in accordance with legislation, by mail, or by sending an e-mail from the e-mail address provided by the university to the corporate e-mail address of the unit attached to the department head of the student's registered program [Kaynak 1].\n\nSources: [Kaynak 1] D.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları"
+    },
+    {
+      "id": "en_muafiyet_intibak_002",
+      "question": "How is course equivalence (intibak) determined?",
+      "cevap_ozeti": "615582197363dca3",
+      "iddialar": [
+        {
+          "iddia": "Course equivalence (intibak) is determined by considering the courses accepted as equivalent as a result of course exemption and the semester course credits required by the program curriculum.",
+          "kaynak": 4,
+          "kimin_icin": "Ders muafiyeti ve intibak işlemlerine tabi olan tüm öğrenciler (yatay/dikey geçişliler dahil).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "If the ECTS credits of the courses deemed equivalent through exemption are more than 2/3 of the ECTS credits required to be taken in the relevant semester according to the program curriculum, the student is adjusted to a higher year.",
+          "kaynak": 4,
+          "kimin_icin": "Ders muafiyeti sonucu denk kabul edilen derslerin AKTS'sinin ilgili yarıyılda alması gereken derslerin AKTS'sinin 2/3'ünden fazla olması durumunda intibak edilecek öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Intibak işleminin nihai kararının 'Birim Yönetim Kurulu' tarafından verildiği ve bu sürecin 'Ders Muafiyeti Komisyonu'nun ön değerlendirmesiyle birlikte yürütüldüğü belirtilmemiştir.",
+      "alinti": "Öğrencinin ders muafiyeti sonucunda denk kabul edilen derslerin AKTS’sinin, programın müfredatı uyarınca ilgili yarıyılda alması gereken derslerin AKTS’sinin 2/3’ünden fazla olması durumunda, öğrenci bir üst yıla intibak ettirilir.",
+      "neden": "Cevap, intibakın nasıl belirlendiğine dair temel kriterleri (AKTS oranı) doğru şekilde aktarmaktadır ancak karar mercii olan Yönetim Kurulu'nu atlamıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Dear student,\nCourse equivalence (intibak) is determined by considering the courses accepted as equivalent as a result of course exemption and the semester course credits required by the program curriculum [Kaynak 4]. If the ECTS credits of the courses deemed equivalent through exemption are more than 2/3 of the ECTS credits required to be taken in the relevant semester according to the program curriculum, the student is adjusted to a higher year [Kaynak 4].\n\nSources: [Kaynak 4] D.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları"
+    }
+  ]
+}
