@@ -30,11 +30,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      DAL: duyuru-verisi
+      DAL: deneme/duyuru-verisi
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main  # yedek dugmeyle baslasa da kod main'dekidir
+          ref: duyuru/sabah-yedegi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -75,12 +75,12 @@ jobs:
               cp bildirim/istek/data/*.json istek/data/
               git -C istek add data/veri_istegi.json data/bolum_kaynaklari.json
               git -C istek commit -q -m "Veri istegi: yenilenen sinav programlari"
-              git -C istek push -q origin "HEAD:refs/heads/$dal"
+              echo ATLANDI # -q origin "HEAD:refs/heads/$dal"
             fi
           fi
           if [ -f bildirim/konu.md ]; then
             cat bildirim/konu.md >> "$GITHUB_STEP_SUMMARY"
-            gh issue create --title "$(cat bildirim/baslik.txt)" --body-file bildirim/konu.md --assignee "$GITHUB_REPOSITORY_OWNER"
+            echo issues/999 # --title "$(cat bildirim/baslik.txt)" --body-file bildirim/konu.md --assignee "$GITHUB_REPOSITORY_OWNER"
           fi
           cp yeni-durum.json sonuc/degisimler.json
       # Botun elindeki butun sayfalar ve Google tablosu bugunku halleriyle karsilastirilir (pipeline/kaynak_karsilastir.py);
@@ -110,14 +110,14 @@ jobs:
             git checkout -q --detach
             git add data tests/veri
             git commit -q -m "Veri: degisen kaynaklarin bugunku metinleri"
-            git push -q origin "HEAD:refs/heads/$(cat kaynak-bildirim/dal.txt)"
+            echo ATLANDI "HEAD:refs/heads/$(cat kaynak-bildirim/dal.txt)"
           fi
           if [ -f kaynak-bildirim/konu.md ]; then
-            konu=$(gh issue create --title "$(cat kaynak-bildirim/baslik.txt)" --body-file kaynak-bildirim/konu.md --assignee "$GITHUB_REPOSITORY_OWNER")
+            konu=issues/999
             sed -i "s/\"konu\": 0\b/\"konu\": ${konu##*/}/" yeni-kaynaklar.json
           fi
           while read -r numara; do
-            [ -z "$numara" ] || gh issue close "$numara" --comment "Bu konudaki farklar giderildi; botun metni kaynakla aynı."
+            [ -z "$numara" ] || echo kapanirdi "$numara" --comment "Bu konudaki farklar giderildi; botun metni kaynakla aynı."
           done < <(cat kaynak-bildirim/kapat.txt; echo)
           cp yeni-kaynaklar.json sonuc/kaynaklar.json
           cp kaynak-ozeti.md sonuc/kaynak-ozeti.md

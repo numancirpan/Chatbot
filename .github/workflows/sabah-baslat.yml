@@ -5,7 +5,7 @@ name: sabah-baslat
 
 on:
   push:
-    branches: [sabah-taramasi]
+    branches: [deneme/sabah]
 
 permissions:
   contents: write
@@ -13,4 +13,4 @@ permissions:
 
 jobs:
   tara:
-    uses: numancirpan/Chatbot/.github/workflows/duyuru-tarama.yml@main
+    uses: ./.github/workflows/duyuru-tarama.yml
