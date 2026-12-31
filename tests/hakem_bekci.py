@@ -19,6 +19,8 @@ veri/<ad> dalina gonderir; kurallari ve guvenlik sinirlari pipeline/veri_istegi.
 Dosya karsilastirma: ayni pencere, botun elindeki dosyalari yeniden okuyup degisen var mi diye bakar (sinav ve
 ders programlari gunde bir, hepsi haftada bir). Sonuc kaynak-dosya dalina gider; pipeline/dosya_karsilastir.py.
 
+Sabah taramasi: GitHub zamaninda baslatmadiysa bu pencere baslatir (pipeline/sabah_istegi.py).
+
 Uzaktan izleme: durum hakem-durum dalindaki README.md'ye yazilir (is basinda, puanlarken ve beklerken
 araliklarla); telefondan GitHub'da acilir. "Son haber" eskidiyse script ya da bilgisayar durmustur.
 """
@@ -31,13 +33,13 @@ import socket
 import subprocess
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from pipeline import dosya_karsilastir, veri_istegi  # noqa: E402
+from pipeline import dosya_karsilastir, sabah_istegi, veri_istegi  # noqa: E402
 from tests import hakem_siki  # noqa: E402
 
 RESULT_BRANCH = "olcum-sonuclari"
@@ -55,6 +57,7 @@ IDENTITY = {
 MAX_ATTEMPTS = 3
 STATUS_WORKING_MINUTES = 10  # puanlarken durum sayfasi en sik bu aralikla yazilir
 STATUS_WAITING_MINUTES = 60  # beklerken "hala acigim" haberi
+SCAN_RETRY = timedelta(hours=1)  # baslatilan tarama siteleri acamadiysa yeniden istenir
 LOCK_PORT = 47653
 
 
@@ -456,13 +459,31 @@ def compare_files() -> None:
     status.write("Dosyalar karşılaştırıldı", summary)
 
 
+def start_morning_scan(asked: dict) -> None:
+    """GitHub sabah taramasini kendiliginden baslatmadiysa baslatir. Bittigi gorulunce o gun bir daha bakilmaz."""
+    now = datetime.now().astimezone()
+    if asked.get("bitti") == now.date() or now - asked.get("son", now - SCAN_RETRY) < SCAN_RETRY:
+        return
+    result = sabah_istegi.request_scan(git, push_files, remote_branches(sabah_istegi.START_BRANCH), now)
+    if result == sabah_istegi.DONE:
+        asked["bitti"] = now.date()
+    elif result == sabah_istegi.SENT:
+        asked["son"] = now
+        say("Bu sabahki duyuru taramasi baslamamis; GitHub'da baslatildi.")
+
+
 def watch(prompts: list, minutes: float) -> None:
     say(f"Bekliyor: {RESULT_BRANCH} dalina {minutes:g} dakikada bir bakiliyor. Durdurmak icin Ctrl+C.")
     status.write("Açıldı, yeni koşu bekliyor")
     attempts: dict = {}
     data_attempts: dict = {}
+    scan_asked: dict = {}
     announced = None
     while True:
+        try:
+            start_morning_scan(scan_asked)
+        except (HakemError, ValueError, OSError) as exc:
+            say(f"UYARI sabah taramasi: {exc}")
         try:
             runs = [run for run in find_runs() if attempts.get(run[0], 0) < MAX_ATTEMPTS]
             state = [number for number, *_ in runs]
