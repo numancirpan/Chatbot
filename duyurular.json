@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "tarama": "2026-12-30T11:36:33+00:00",
+ "tarama": "2026-12-31T05:30:14+00:00",
  "siteler": [
   {
    "site": "bm.mf.duzce.edu.tr",
@@ -8,7 +8,7 @@
    "bolumler": [
     "bilgisayar_muhendisligi"
    ],
-   "son_okuma": "2026-12-30T11:36:33+00:00",
+   "son_okuma": "2026-12-31T05:30:14+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -272,7 +272,7 @@
    "bolumler": [
     "biyomedikal_muhendisligi"
    ],
-   "son_okuma": "2026-12-30T11:36:33+00:00",
+   "son_okuma": "2026-12-31T05:30:14+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -560,7 +560,7 @@
    "bolumler": [
     "cevre_muhendisligi"
    ],
-   "son_okuma": "2026-12-30T11:36:33+00:00",
+   "son_okuma": "2026-12-31T05:30:14+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -646,7 +646,7 @@
    "bolumler": [
     "elektrik_elektronik_muhendisligi"
    ],
-   "son_okuma": "2026-12-30T11:36:33+00:00",
+   "son_okuma": "2026-12-31T05:30:14+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -911,7 +911,7 @@
    "bolumler": [
     "endustri_muhendisligi"
    ],
-   "son_okuma": "2026-12-30T11:36:33+00:00",
+   "son_okuma": "2026-12-31T05:30:14+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -919,11 +919,11 @@
      "adres": "https://endustri.mf.duzce.edu.tr/duyuru/b8e5/2026-2027-guz-yariyili-bitirme-projesi-dersi-alan-ogrencilerin-dikkatine",
      "baslik": "2026-2027 GÜZ Yarıyılı Bitirme Projesi Dersi Alan Öğrencilerin Dikkatine",
      "yayin": "2026-12-28",
-     "guncelleme": "2026-12-28",
-     "metin": "Bitirme Projesi raporları hem word hem de pdf halinde (her iki formatı birlikte) en geç 03.01.2027 Pazar günü 17:00'a kadar, komisyona elektronik posta yoluyla teslim edilmelidir. (duenmbitirmeprojesi@gmail.com elektronik posta adresine gönderilmelidir.) Ayrıca danışman hocanıza da raporunuzun son halini elektronik posta ile göndermeniz gerekmektedir. Komisyona gönderilecek rapor hem word hem de pdf halinde 2 adet olmalıdır.\nEk olarak Bitirme Projesi final raporu ile ara raporunuzu hem word hem de pdf halinde (her iki formatı birlikte) danışman hocanızın akademik.duzce.edu.tr üzerinden açacağı ilgili sekme üzerinden de 03.01.2027 Pazar Günü Saat 17:00’a kadar yüklemeniz gerekmektedir.\n04.01.2027 Pazar günü saat 16:00'a kadar Bitirme Projesi Raporlarının spiral ciltleme yapılmış halini ve ara raporun basılı halini danışmanlarınıza veya bölüm sekreterimiz Muzaffer İLAÇ’a teslim etmeniz gerekmektedir.\nBitirme Projesi Mülakat takvimi ilerleyen günlerde ilan edilecektir. Mülakat takviminin bölüm sayfası üzerinden takip edilmesi gerekmektedir.",
+     "guncelleme": "2026-12-30",
+     "metin": "Bitirme Projesi raporları hem word hem de pdf halinde (her iki formatı birlikte) en geç 03.01.2027 Pazar günü 17:00'a kadar, komisyona elektronik posta yoluyla teslim edilmelidir. (duenmbitirmeprojesi@gmail.com elektronik posta adresine gönderilmelidir.) Ayrıca danışman hocanıza da raporunuzun son halini elektronik posta ile göndermeniz gerekmektedir. Komisyona gönderilecek rapor hem word hem de pdf halinde 2 adet olmalıdır.\nEk olarak Bitirme Projesi final raporu ile ara raporunuzu hem word hem de pdf halinde (her iki formatı birlikte) danışman hocanızın akademik.duzce.edu.tr üzerinden açacağı ilgili sekme üzerinden de 03.01.2027 Pazar Günü Saat 17:00’a kadar yüklemeniz gerekmektedir.\n04.01.2027 Pazartesi günü saat 16:00'a kadar Bitirme Projesi Raporlarının spiral ciltleme yapılmış halini ve ara raporun basılı halini danışmanlarınıza veya bölüm sekreterimiz Muzaffer İLAÇ’a teslim etmeniz gerekmektedir.\nBitirme Projesi Mülakat takvimi ilerleyen günlerde ilan edilecektir. Mülakat takviminin bölüm sayfası üzerinden takip edilmesi gerekmektedir.",
      "ekler": [],
      "ilk_gorulme": "2026-12-30T11:36:33+00:00",
-     "son_degisme": "2026-12-30T11:36:33+00:00"
+     "son_degisme": "2026-12-31T05:30:14+00:00"
     },
     {
      "kod": "92dd",
@@ -1211,7 +1211,7 @@
    "bolumler": [
     "insaat_muhendisligi"
    ],
-   "son_okuma": "2026-12-30T11:36:33+00:00",
+   "son_okuma": "2026-12-31T05:30:14+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -1449,7 +1449,7 @@
    "bolumler": [
     "makine_muhendisligi"
    ],
-   "son_okuma": "2026-12-30T11:36:33+00:00",
+   "son_okuma": "2026-12-31T05:30:14+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -1697,7 +1697,7 @@
    "bolumler": [
     "mekatronik_muhendisligi"
    ],
-   "son_okuma": "2026-12-30T11:36:33+00:00",
+   "son_okuma": "2026-12-31T05:30:14+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -1958,7 +1958,7 @@
     "makine_muhendisligi",
     "mekatronik_muhendisligi"
    ],
-   "son_okuma": "2026-12-30T11:36:33+00:00",
+   "son_okuma": "2026-12-31T05:30:14+00:00",
    "hata": "",
    "duyurular": [
     {
@@ -1998,14 +1998,14 @@
      "baslik": "7592 Sayılı Öğrenci Affı Başvuru Değerlendirme Sonuçları",
      "yayin": "2026-12-01",
      "guncelleme": "2026-12-02",
-     "metin": "7592 Sayılı Af Kanunu kapsamında öğrencilik affı başvurusu değerlendirilen öğrenciler için (TIKLAYINIZ)\nBaşvurusu kabul edilen ve henüz kaydını yaptırmamış öğrenciler 09.12.2026 günü mesai bitimine kadar aşağıdaki belgeler ile şahsen gelerek kayıt yaptırmaları gerekmektedir. Uzaktan kayıt imkânı sunulmayacak olup, bu konuda Fakültemizin yetkisi bulunmamaktadır.\n09.12.2026 tarihine kadar şahsen gelip kayıt yaptırmayan öğrencilere daha sonra kayıt imkânı tanınmayacaktır. (Askerlik sebebiyle iki ay gecikmeli ve uzun süren sağlık sorunlarına bağlı mücbir sebeple bir ay gecikmeli mazeretli başvuru yapılabilecektir. Bunun dışındaki durumlar mazeret olarak kabul edilmeyecektir.)\n1 Aralık tarihinden sonra af başvurusunda bulunan fakat değerlendirme listesinde adı bulunmayan öğrenciler, başvuru yapıp evraklarını sisteme yükledikten sonra bu durumu mf@duzce.edu.tr(yeni sekmede açılır) adresine bildirmeleri gerekmektedir. Onların değerlendirme işlemleri mail üzerinden bildirilecektir.\nKayda Gelecek Öğrencilerin Yanlarında Bulundurması Gereken Evraklar\n1- Öğrenci Affı Başvuru Formu (Af Başvuru Sayfasından İndiriniz)(https://ebasvuru.duzce.edu.tr/(yeni sekmede açılır))\n2 - Adli Sicil Belgesi\n3 - İki Adet Fotoğraf\n4 - Kimlik Belgesi Fotokopisi\n5 - Diploma /Mezuniyet Belgesi (E-devletten alınabilir)\n6 - ÖSYM Yerleştirme Belgesi (ÖSYM'nin Aday İşlemleri Sayfasından Alınız)\n7 - Transkript Belgesi (E-devletten alınabilir)\n8- Ders Saydırma Dilekçesi (TIKLAYINIZ)\nYabancı uyruklu öğrencilerin getirmesi gereken evraklar için TIKLAYINIZ\nÖnemli: Dekanlıkta çıktı hizmeti sunulmayacaktır. Öğrenciler eksik evrak ile geldikleri takdirde fotokopi merkezine ya da civardaki kırtasiyelere yönlendirilecektir.",
+     "metin": "7592 Sayılı Af Kanunu kapsamında öğrencilik affı başvurusu değerlendirilen öğrenciler için (TIKLAYINIZ)\nBaşvurusu kabul edilen ve henüz kaydını yaptırmamış öğrenciler 09.12.2026 günü mesai bitimine kadar aşağıdaki belgeler ile şahsen gelerek kayıt yaptırmaları gerekmektedir. Uzaktan kayıt imkânı sunulmayacak olup, bu konuda Fakültemizin yetkisi bulunmamaktadır.\n09.12.2026 tarihine kadar şahsen gelip kayıt yaptırmayan öğrencilere daha sonra kayıt imkânı tanınmayacaktır. (Askerlik sebebiyle iki ay gecikmeli ve uzun süren sağlık sorunlarına bağlı mücbir sebeple bir ay gecikmeli mazeretli başvuru yapılabilecektir. Bunun dışındaki durumlar mazeret olarak kabul edilmeyecektir.)\n1 Aralık tarihinden sonra af başvurusunda bulunan fakat değerlendirme listesinde adı bulunmayan öğrenciler, başvuru yapıp evraklarını sisteme yükledikten sonra bu durumu mf@duzce.edu.tr adresine bildirmeleri gerekmektedir. Onların değerlendirme işlemleri mail üzerinden bildirilecektir.\nKayda Gelecek Öğrencilerin Yanlarında Bulundurması Gereken Evraklar\n1- Öğrenci Affı Başvuru Formu (Af Başvuru Sayfasından İndiriniz)(https://ebasvuru.duzce.edu.tr/)\n2 - Adli Sicil Belgesi\n3 - İki Adet Fotoğraf\n4 - Kimlik Belgesi Fotokopisi\n5 - Diploma /Mezuniyet Belgesi (E-devletten alınabilir)\n6 - ÖSYM Yerleştirme Belgesi (ÖSYM'nin Aday İşlemleri Sayfasından Alınız)\n7 - Transkript Belgesi (E-devletten alınabilir)\n8- Ders Saydırma Dilekçesi (TIKLAYINIZ)\nYabancı uyruklu öğrencilerin getirmesi gereken evraklar için TIKLAYINIZ\nÖnemli: Dekanlıkta çıktı hizmeti sunulmayacaktır. Öğrenciler eksik evrak ile geldikleri takdirde fotokopi merkezine ya da civardaki kırtasiyelere yönlendirilecektir.",
      "ekler": [
       {
        "ad": "(TIKLAYINIZ)",
        "adres": "https://content.duzce.edu.tr/file/d8cfff41-ed2c-4d61-9d7c-cb323e1f9cec"
       },
       {
-       "ad": "https://ebasvuru.duzce.edu.tr/(yeni sekmede açılır)",
+       "ad": "https://ebasvuru.duzce.edu.tr/",
        "adres": "https://ebasvuru.duzce.edu.tr/"
       },
       {
@@ -2022,7 +2022,7 @@
       }
      ],
      "ilk_gorulme": "2026-12-30T11:36:33+00:00",
-     "son_degisme": "2026-12-30T11:36:33+00:00"
+     "son_degisme": "2026-12-31T05:30:14+00:00"
     },
     {
      "kod": "595d",
@@ -2093,7 +2093,7 @@
      "baslik": "Mazeret Sınav Başvuruları: 2026-2027 Eğitim Öğretim Yılı Güz Dönemi Ara Sınavları",
      "yayin": "2026-11-11",
      "guncelleme": "2026-11-13",
-     "metin": "7-15 Kasım 2026 tarihlerinde yapılan/yapılacak olan 2026-2027 Eğitim Öğretim Yılı Güz Dönemi Ara Sınavlarına çeşitli mazeretleri nedeniyle katılamayan öğrencilerimiz, Mazeret Sınavına katılabilmek için imzalı Mazeret Sınavı Başvuru Dilekçesini ve Mazeret Belgesini M1 Blok giriş katında bulunan Evrak Kayıt birimine elden teslim edebilir yada Fakültemiz e-posta adresine (mf@duzce.edu.tr)(yeni sekmede açılır) tek parça PDF formatında gönderebilirler. (JPEG-PNG-Word Formatında belge göndermeyiniz.)\nİstirahat Raporu mazeret belgesi olarak kabul edilecek olup, Muayene belgesi, Durum raporu, Epikriz Raporu, Reçete gibi belgeler mazeret belgesi olarak kabul edilmeyecektir.\nSınav tarih ve saatleri çakıştığı için sınava giremeyen ve mazeret sınavına başvuru yapan öğrencilerin hangi sınavların çakıştığını ve çakışan sınavların tarih ve saatlerini başvuru belgesine ekleyeceği ayrı bir belge ile belirtmeleri gerekmektedir.\nÇakışma sebebiyle mazeret sınavı dilekçe örneği için tıklayınız.\nSağlık vb. nedenlerle Mazeret Sınavı Başvuru Dilekçesi İçin tıklayınız…\nSon Başvuru tarihi: 18 Kasım 2026 Çarşamba\nMazeret Sınav Tarihleri ve Mazeret sınavına katılma başvurusu kabul edilen öğrencilerin listesi daha sonra yayınlanacak ayrı bir duyuru ile Fakültemiz web sayfasında bildirilecektir.\nMazeret sınav programları, başvuru süresinin bitişini takiben ilgili bölüm başkanlıklarının web sitesinde ayrıca ilan edilecektir.",
+     "metin": "7-15 Kasım 2026 tarihlerinde yapılan/yapılacak olan 2026-2027 Eğitim Öğretim Yılı Güz Dönemi Ara Sınavlarına çeşitli mazeretleri nedeniyle katılamayan öğrencilerimiz, Mazeret Sınavına katılabilmek için imzalı Mazeret Sınavı Başvuru Dilekçesini ve Mazeret Belgesini M1 Blok giriş katında bulunan Evrak Kayıt birimine elden teslim edebilir yada Fakültemiz e-posta adresine (mf@duzce.edu.tr) tek parça PDF formatında gönderebilirler. (JPEG-PNG-Word Formatında belge göndermeyiniz.)\nİstirahat Raporu mazeret belgesi olarak kabul edilecek olup, Muayene belgesi, Durum raporu, Epikriz Raporu, Reçete gibi belgeler mazeret belgesi olarak kabul edilmeyecektir.\nSınav tarih ve saatleri çakıştığı için sınava giremeyen ve mazeret sınavına başvuru yapan öğrencilerin hangi sınavların çakıştığını ve çakışan sınavların tarih ve saatlerini başvuru belgesine ekleyeceği ayrı bir belge ile belirtmeleri gerekmektedir.\nÇakışma sebebiyle mazeret sınavı dilekçe örneği için tıklayınız.\nSağlık vb. nedenlerle Mazeret Sınavı Başvuru Dilekçesi İçin tıklayınız…\nSon Başvuru tarihi: 18 Kasım 2026 Çarşamba\nMazeret Sınav Tarihleri ve Mazeret sınavına katılma başvurusu kabul edilen öğrencilerin listesi daha sonra yayınlanacak ayrı bir duyuru ile Fakültemiz web sayfasında bildirilecektir.\nMazeret sınav programları, başvuru süresinin bitişini takiben ilgili bölüm başkanlıklarının web sitesinde ayrıca ilan edilecektir.",
      "ekler": [
       {
        "ad": "tıklayınız.",
@@ -2105,7 +2105,7 @@
       }
      ],
      "ilk_gorulme": "2026-12-30T11:36:33+00:00",
-     "son_degisme": "2026-12-30T11:36:33+00:00"
+     "son_degisme": "2026-12-31T05:30:14+00:00"
     },
     {
      "kod": "aa50",
