@@ -2,7 +2,7 @@
 
 **Bekliyor, yeni koşu yok**
 
-Son haber: 31.12.2026 18:37
+Son haber: 31.12.2026 19:38
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
