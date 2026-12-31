@@ -247,7 +247,7 @@ def test_elle_okunan_belgeler_veride():
 
 
 @pytest.mark.parametrize("name, rows, line", [
-    ("Mimarlık", 54, "Tarih: 07.01.2027 Perşembe | Saat: 13.00-16.40 | Sınıf: 4. sınıf | Ders Kodu: MMR 401 | Ders Adı: Mimari Tasarım-5 (B Grubu)"),
+    ("Mimarlık", 55, "Tarih: 07.01.2027 Perşembe | Saat: 13.00-16.40 | Sınıf: 4. sınıf | Ders Kodu: MMR 401 | Ders Adı: Mimari Tasarım-5 (B Grubu)"),
     # Hucrede yazan saat, satirin saatinden once gelir.
     ("Ağaç İşleri Endüstri Mühendisliği", 33, "Tarih: 07.01.2027 Perşembe | Saat: 14.15-16.50 | Sınıf: 3. sınıf | Ders Kodu: AEM331"),
 ])

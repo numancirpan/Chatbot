@@ -107,21 +107,26 @@ def html_title(html: str) -> str:
     return ""
 
 
-def html_text(html: str) -> str:
-    """Sayfanin kendi metni: menu/yan panel cikarilir, basliklar ve paragraflar bloklar halinde.
-
-    Ic ice listelerde (alt menulu ogeler) yalnizca en icteki ogeler alinir; boylece bir ust menu
-    ogesi butun alt ogeleri tek satirda tekrar etmez.
-    """
+def page_root(html: str):
+    """Sayfanin kendi icerigini tasiyan oge; menu ve yan paneller cikarilmistir."""
     soup = BeautifulSoup(html, 'html.parser')
     _remove_page_chrome(soup)
-    root = (
+    return (
         soup.find('main')
         or soup.find('article')
         or soup.find(id=re.compile(r'(content|main|article)', re.I))
         or soup.body
         or soup
     )
+
+
+def html_text(html: str) -> str:
+    """Sayfanin kendi metni: menu/yan panel cikarilir, basliklar ve paragraflar bloklar halinde.
+
+    Ic ice listelerde (alt menulu ogeler) yalnizca en icteki ogeler alinir; boylece bir ust menu
+    ogesi butun alt ogeleri tek satirda tekrar etmez.
+    """
+    root = page_root(html)
     for br in root.find_all('br'):
         br.replace_with('\n')
 
