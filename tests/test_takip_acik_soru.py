@@ -93,6 +93,28 @@ def test_uzun_genel_takip_tam_soruyla_aranir(no_models, monkeypatch):
     assert prompt.rstrip().endswith("Öğrenci Sorusu: orada bir yandan o kalan dersleri başka yerden de alabilir miyim")
 
 
+def test_tam_soru_modele_de_gider(no_models, monkeypatch):
+    """30 Ara: yaz okulunun kurali 1. kanittaydi ama model yalniz "birini bıraksam" cumlesini goruyordu."""
+    full = "Yaz okuluna kaydolduktan sonra bir dersi bırakabilir miyim?"
+    provider = ScriptedProvider(follow_up={"yeni_konu": False, "soru": full})
+    bot, _ = make_bot(monkeypatch, provider)
+    bot.chat("Yaz okulunda en fazla kaç AKTS alabilirim?")
+    assert "tam hâli" not in answer_prompts(provider)[-1]  # ilk soruda istem degismez
+    bot.chat("kaydolduktan sonra birini bıraksam")
+    prompt = answer_prompts(provider)[-1]
+    assert f"tam hâli: {full}" in prompt
+    assert prompt.endswith("Öğrenci Sorusu: kaydolduktan sonra birini bıraksam")
+
+
+@pytest.mark.parametrize("follow_up", [{"yeni_konu": True, "soru": "Burs başvurusu nasıl yapılır?"}, None])
+def test_yeni_konuda_ve_hatada_tam_soru_satiri_yok(no_models, monkeypatch, follow_up):
+    provider = ScriptedProvider(follow_up=follow_up, follow_up_error=None if follow_up else LLMError("kota"))
+    bot, _ = make_bot(monkeypatch, provider)
+    bot.chat("Yaz okulunda en fazla kaç AKTS alabilirim?")
+    bot.chat("Burs başvurusu nasıl yapılır?")
+    assert "tam hâli" not in answer_prompts(provider)[-1]
+
+
 def test_yeni_konu_aynen_aranir_ama_gecmis_cevaba_gider(no_models, monkeypatch):
     provider = ScriptedProvider(follow_up={"yeni_konu": True, "soru": "Transkript nereden alınır?"})
     bot, searched = make_bot(monkeypatch, provider)
