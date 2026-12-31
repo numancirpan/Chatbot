@@ -19,7 +19,7 @@ veri/<ad> dalina gonderir; kurallari ve guvenlik sinirlari pipeline/veri_istegi.
 Dosya karsilastirma: ayni pencere, botun elindeki dosyalari yeniden okuyup degisen var mi diye bakar (sinav ve
 ders programlari gunde bir, hepsi haftada bir). Sonuc kaynak-dosya dalina gider; pipeline/dosya_karsilastir.py.
 
-Sabah taramasi: GitHub zamaninda baslatmadiysa bu pencere baslatir (pipeline/sabah_istegi.py).
+Duyuru taramasi: GitHub zamaninda baslatmadiysa bu pencere baslatir (pipeline/sabah_istegi.py).
 
 Uzaktan izleme: durum hakem-durum dalindaki README.md'ye yazilir (is basinda, puanlarken ve beklerken
 araliklarla); telefondan GitHub'da acilir. "Son haber" eskidiyse script ya da bilgisayar durmustur.
@@ -459,17 +459,17 @@ def compare_files() -> None:
     status.write("Dosyalar karşılaştırıldı", summary)
 
 
-def start_morning_scan(asked: dict) -> None:
-    """GitHub sabah taramasini kendiliginden baslatmadiysa baslatir. Bittigi gorulunce o gun bir daha bakilmaz."""
+def start_late_scan(asked: dict) -> None:
+    """GitHub taramayi zamaninda baslatmadiysa baslatir. Bittigi gorulunce sonraki tura kadar bakilmaz."""
     now = datetime.now().astimezone()
-    if asked.get("bitti") == now.date() or now - asked.get("son", now - SCAN_RETRY) < SCAN_RETRY:
+    if asked.get("bitti") == sabah_istegi.round_start(now) or now - asked.get("son", now - SCAN_RETRY) < SCAN_RETRY:
         return
     result = sabah_istegi.request_scan(git, push_files, remote_branches(sabah_istegi.START_BRANCH), now)
     if result == sabah_istegi.DONE:
-        asked["bitti"] = now.date()
+        asked["bitti"] = sabah_istegi.round_start(now)
     elif result == sabah_istegi.SENT:
         asked["son"] = now
-        say("Bu sabahki duyuru taramasi baslamamis; GitHub'da baslatildi.")
+        say("Duyuru taramasi zamaninda baslamamis; GitHub'da baslatildi.")
 
 
 def watch(prompts: list, minutes: float) -> None:
@@ -481,9 +481,9 @@ def watch(prompts: list, minutes: float) -> None:
     announced = None
     while True:
         try:
-            start_morning_scan(scan_asked)
+            start_late_scan(scan_asked)
         except (HakemError, ValueError, OSError) as exc:
-            say(f"UYARI sabah taramasi: {exc}")
+            say(f"UYARI duyuru taramasi: {exc}")
         try:
             runs = [run for run in find_runs() if attempts.get(run[0], 0) < MAX_ATTEMPTS]
             state = [number for number, *_ in runs]
