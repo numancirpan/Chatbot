@@ -1,0 +1,661 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 25,
+    "hatasiz": 24,
+    "tam_dogru": 16,
+    "eksik": 8,
+    "yanlis": 1,
+    "bulunamadi": 0,
+    "supheli": 2,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 2,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "ai01",
+      "question": "İşletmede mesleki eğitim kaç hafta, kaç AKTS?",
+      "cevap_ozeti": "f5ee90c151627345",
+      "iddialar": [
+        {
+          "iddia": "İşletmede mesleki eğitim süresi 14 haftadır.",
+          "kaynak": 3,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği lisans öğrencileri (Madde 16)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İşletmede mesleki eğitim 30 AKTS kredisi ile değerlendirilir.",
+          "kaynak": 2,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği lisans öğrencileri (Madde 13)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İşletmede mesleki eğitim 25 AKTS kredisi ile değerlendirilir.",
+          "kaynak": 5,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği lisans öğrencileri (Madde 13)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İşletmede Mesleki Eğitim süresi 14 haftadır.",
+      "neden": "Cevap, kaynaklardaki çelişkiye (30 AKTS vs 25 AKTS) dikkat çekerek doğru bir şekilde yanıt vermiştir ve öğrencinin bilmesi gereken temel süre bilgisi de dahil edilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDüzce Üniversitesi Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği Bölümü İşletmede Mesleki Eğitim Öğrenci Dosyası'na göre İşletmede Mesleki Eğitim 14 hafta sürmekte ve 30 AKTS kredisi ile değerlendirilmektedir [Kaynak 2] [Kaynak 3]. Ancak D.Ü. Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği İşletmede Mesleki Eğitim Yönergesi'ne göre ise 14 hafta süren bu eğitim 25 AKTS kredisi ile değerlendirilmektedir [Kaynak 4] [Kaynak 5].\n\nDayanak: [Kaynak 3] Ağaç İşleri Endüstri Mühendisliği - İşletmede Mesleki Eğitim Öğrenci Dosyası; [Kaynak 4] D.Ü. Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği İşletmede Mesleki Eğitim Yönergesi"
+    },
+    {
+      "id": "ai02",
+      "question": "İşletmede mesleki eğitimi hangi dönem alabilirim?",
+      "cevap_ozeti": "404cfe1e02c59c6d",
+      "iddialar": [
+        {
+          "iddia": "İşletmede mesleki eğitimi dördüncü sınıfın birinci veya ikinci (7. yarıyıl veya 8. yarıyıl) yarıyıllarından birinde alabilirsiniz.",
+          "kaynak": 2,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrenci, işletmede mesleki eğitim dersini, aynı dönemde aldığı devam mecburiyeti olan farklı dersler ile birlikte alamaz.",
+          "kaynak": 3,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "İşletmede mesleki eğitim süresinin 14 hafta olduğu ve kesintisiz yapılması gerektiği bilgisi.",
+      "alinti": "Öğrenciler, İşletmede Mesleki Eğitimini dördüncü sınıfın birinci veya ikinci (7. Yarıyıl veya 8. Yarıyıl) yarıyıllarından birinde gerçekleştirir.",
+      "neden": "Cevap sorulan dönemi doğru belirtmiş ancak eğitimin süresi ve kesintisiz olması gibi önemli kısıtlamaları içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİşletmede mesleki eğitimi dördüncü sınıfın birinci veya ikinci (7. yarıyıl veya 8. yarıyıl) yarıyıllarından birinde alabilirsiniz [Kaynak 2]. Öğrenci, işletmede mesleki eğitim dersini, aynı dönemde aldığı devam mecburiyeti olan farklı dersler ile birlikte alamaz [Kaynak 3].\n\nDayanak: [Kaynak 2] Ağaç İşleri Endüstri Mühendisliği - İşletmede Mesleki Eğitim Öğrenci Dosyası; [Kaynak 3] D.Ü. Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği İşletmede Mesleki Eğitim Yönergesi"
+    },
+    {
+      "id": "ai03",
+      "question": "Mesleki eğitimden kalırsam tek ders sınavına girebilir miyim?",
+      "cevap_ozeti": "509c2a8507e79fe5",
+      "iddialar": [
+        {
+          "iddia": "İşletmede Mesleki Eğitimden başarısız olarak değerlendirilen öğrencilere tek ders sınav hakkı tanınmaz.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği bölümünde İşletmede Mesleki Eğitimi alan lisans öğrencileri (Madde 13).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İşletmede Mesleki Eğitimden başarısız olarak değerlendirilen öğrencilere tek ders sınav hakkı tanınmaz.",
+      "neden": "Cevap, sorulan özel durum (mesleki eğitimden kalma) için geçerli olan ve açıkça tek ders sınav hakkının verilmeyeceğini belirten yönerge maddesine dayanmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, İşletmede Mesleki Eğitiminden başarısız olarak değerlendirilen öğrencilere tek ders sınav hakkı tanınmaz [Kaynak 1].\n\nDayanak: [Kaynak 1] Ağaç İşleri Endüstri Mühendisliği - İşletmede Mesleki Eğitim Öğrenci Dosyası; [Kaynak 2] D.Ü. Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği İşletmede Mesleki Eğitim Yönergesi"
+    },
+    {
+      "id": "ai04",
+      "question": "Mesleki eğitim dosyasını ne zaman teslim edeceğim?",
+      "cevap_ozeti": "d39a48d28b162cd6",
+      "iddialar": [
+        {
+          "iddia": "Mesleki eğitim dosyası, mesleki eğitimin bitiş tarihinden itibaren en geç bir hafta (7 gün) içinde teslim edilmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "İşletmede Mesleki Eğitim yapan tüm öğrenciler (Ağaç İşleri Endüstri Mühendisliği dahil)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Dosya elden İşletmede Mesleki Eğitim Komisyonu Başkanlığına teslim edilmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "İşletmede Mesleki Eğitim yapan tüm öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler, İşletmede Mesleki Eğitim dosyalarını, İşletmede Mesleki Eğitiminin bitiş tarihinden itibaren en geç bir hafta (7 gün) içerisinde İşletmede Mesleki Eğitim Komisyonu Başkanlığına elden teslim ederler.",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan ve kanıtlarla tam olarak desteklenen bir süre ve teslim yeri bilgisi vermektedir. Ek bilgi gerektiren bir belirsizlik veya eksiklik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMesleki eğitim dosyanızı, mesleki eğitimin bitiş tarihinden itibaren en geç bir hafta (7 gün) içinde elden İşletmede Mesleki Eğitim Komisyonu Başkanlığına teslim etmeniz gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Ağaç İşleri Endüstri Mühendisliği - İşletmede Mesleki Eğitim Öğrenci Dosyası; [Kaynak 2] D.Ü. Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği İşletmede Mesleki Eğitim Yönergesi"
+    },
+    {
+      "id": "ai05",
+      "question": "Mesleki eğitim sonucuna nasıl itiraz ederim?",
+      "cevap_ozeti": "e593055af0acc076",
+      "iddialar": [
+        {
+          "iddia": "İtiraz süresi, sonucun ilanından itibaren 7 gündür.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği bölümünde İşletmede Mesleki Eğitim değerlendirmesine itiraz eden öğrenciler (Madde 23).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtiraz Fakülte Dekanlığına dilekçeyle yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği bölümünde İşletmede Mesleki Eğitim değerlendirmesine itiraz eden öğrenciler (Madde 23).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtirazlar Fakülte İşletmede Mesleki Eğitim Uygulama Kurulu tarafından incelenir.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği bölümünde İşletmede Mesleki Eğitim değerlendirmesine itiraz eden öğrenciler (Madde 23).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtirazlar, başvuru tarihinden itibaren en geç 15 gün içinde karara bağlanır.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği bölümünde İşletmede Mesleki Eğitim değerlendirmesine itiraz eden öğrenciler (Madde 23).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler İşletmede Mesleki Eğitim değerlendirme sonuçlarına, ilanından itibaren yedi (7) gün içinde Fakülte Dekanlığına dilekçeyle başvurarak itiraz edebilirler.",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan ve kanıtlarla tam olarak uyacak şekilde yanıt vermektedir; süre, başvuru mercii ve inceleme kurulu belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİşletmede mesleki eğitim değerlendirme sonuçlarına, sonucun ilanından itibaren 7 gün içinde Fakülte Dekanlığına dilekçeyle başvurarak itiraz edebilirsiniz [Kaynak 1]. Yapılan itirazlar Fakülte İşletmede Mesleki Eğitim Uygulama Kurulu tarafından incelenerek en geç 15 gün içinde karara bağlanır [Kaynak 1].\n\nDayanak: [Kaynak 1] Ağaç İşleri Endüstri Mühendisliği - İşletmede Mesleki Eğitim Öğrenci Dosyası"
+    },
+    {
+      "id": "ai06",
+      "question": "İlk staj için hangi dersleri almış olmam gerekiyor?",
+      "cevap_ozeti": "544e484d4f434bd7",
+      "iddialar": [
+        {
+          "iddia": "İlk staj için 4. yarıyıl sonuna kadar 'Mobilya Konstrüksiyonu', 'Ağaç İşleme Makineleri', 'Üretim Teknikleri I-II' derslerine kayıtlanılması gerekmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği bölümü öğrencileri için I. Staj dönemi şartları.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Herhangi bir dersten devamsızlık nedeniyle başarısız olmamalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği bölümü öğrencileri için I. Staj dönemi şartları.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ağaç İşleri Endüstri Mühendisliği bölümü öğrencilerinin staj yeterlilikleri; I. Staj dönemi için 4. yarıyıl sonuna kadar “Mobilya Konstrüksiyonu”, “Ağaç İşleme Makineleri”, “Üretim Teknikleri I-II” derslerine kayıtlanmaları ve herhangi bir dersten devamsızlık nedeniyle başarısız olmamaları durumuna göre bölüm staj komisyonu tarafından belirlenir.",
+      "neden": "Cevap, Kanıt 1'deki ilgili maddeye tam olarak dayanarak soruyu doğru ve eksiksiz yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİlk staj için 4. yarıyıl sonuna kadar “Mobilya Konstrüksiyonu”, “Ağaç İşleme Makineleri”, “Üretim Teknikleri I-II” derslerine kayıtlanmanız ve herhangi bir dersten devamsızlık nedeniyle başarısız olmamanız gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "ai07",
+      "question": "Bitirme çalışması almak için kaç AKTS tamamlamalıyım?",
+      "cevap_ozeti": "fd9463a2e1397f3c",
+      "iddialar": [
+        {
+          "iddia": "Bitirme çalışması alabilmek için en az 160 AKTS'lik dersten başarılı olunması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği Bölümü öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Bitirme çalışmasını alabilmek için 7. yarıyıldan itibaren başvuru yapılması gerektiği ve bu başvuruların ilgili yarıyıl sonuna kadar yapılması şartı.",
+      "alinti": "Ağaç İşleri Endüstri Mühendisliği Bölümü öğrencilerinin bitirme ödevini/çalışmasını/tezini alabilmesi için en az 160 AKTS’lik dersten başarılı olması gereklidir.",
+      "neden": "Cevap doğru bir AKTS bilgisine dayanmaktadır ancak başvuru zamanı (7. yarıyıl) ve süresi gibi kritik prosedürel detayları içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBitirme çalışması alabilmek için en az 160 AKTS'lik dersten başarılı olunması gerekir [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    },
+    {
+      "id": "ai08",
+      "question": "Stajda ücret alırsam ne yapmam gerekiyor?",
+      "cevap_ozeti": "c2088d36618be21a",
+      "iddialar": [
+        {
+          "iddia": "Ücret alan öğrencilerin aldıkları ücrete ilişkin dekontu bölümlerine iletmeleri gerekir.",
+          "kaynak": 3,
+          "kimin_icin": "Orman Fakültesi ve Teknoloji Fakültesi öğrencileri için Yaz Stajı yapanlar.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "(Not: Ücret alan öğrenciler aldıkları ücrete ilişkin dekontu bölümlerine iletmek zorundadır.)",
+      "neden": "Cevap, sadece Teknoloji ve Orman Fakültesi yaz stajı notunda geçen genel bir bilgiyi vererek, Ağaç İşleri Endüstri Mühendisliği bölümü için geçerli olan ve işveren banka bilgisi istenen 'Devlet Katkısı' sürecini atlamaktadır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStajda ücret almanız durumunda, aldığınız ücrete ilişkin dekontu bölümünüze iletmeniz gerekmektedir [Kaynak 3].\n\nDayanak: [Kaynak 3] Ağaç İşleri Endüstri Mühendisliği - Yaz Stajı"
+    },
+    {
+      "id": "ai09",
+      "question": "Yaz okulunda üniversitenin başka fakültesinden ders almak için ne yapmalıyım?",
+      "cevap_ozeti": "a302edb46da3c798",
+      "iddialar": [
+        {
+          "iddia": "Farklı birimden ders almak için 'farklı birimden ders alma formu' doldurulup onaylı ders içeriği ile Bölüm Başkanlığına başvurarak onay alınmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Üniversitemiz farklı birimlerinden ders almak isteyen öğrenciler (Düzce Üniversitesi öğrencileri).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm Başkanlığından onay alınmadan Öğrenci Bilgi Sistemi üzerinden kayıt yapılması durumunda kaydı onaylanmayacaktır.",
+          "kaynak": 2,
+          "kimin_icin": "Farklı birimden ders almak isteyen öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Dersin içeriğinin ve AKTS'sinin öğretim programındaki dersle en az yüzde seksen oranında uyumlu ve eşdeğer olması şartı aranır.",
+          "kaynak": 1,
+          "kimin_icin": "Eşdeğer sayılması istenen bir dersi alacak olan öğrenciler (Diğer üniversitelerden veya farklı fakültelerden ders alanlar için geçerli eşdeğerlik kuralı).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvurunun bu şartı yerine getirmemesi halinde dersler alınmış olsa dahi notlar kabul edilmez ve işlem görmez.",
+          "kaynak": 1,
+          "kimin_icin": "Eşdeğerlik şartını yerine getiremeyen öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Farklı bir fakülteden ders alırken 'eşdeğerlik' kuralının (AKTS ve içerik uyumu) genellikle başka üniversitelerden veya tam olarak eşleşmeyen dersler için geçerli olduğu, ancak aynı üniversite içindeki farklı fakültelerden ders alımda öncelikle bölüm başkanlığının uygun görmesi veya dersin açılmaması durumunda içeriğin eşdeğer olması gerektiği belirtilmiştir. Cevap, tüm durumları tek bir 'eşdeğerlik' şartına indirgemektedir. Ayrıca, yaz okulunda alınabilecek maksimum kredi limiti (24 AKTS) belirtilmemiştir.",
+      "alinti": "Kayıtlı bulunduğu program/bölümde okutulan derslerin yerine, bölüm/anabilim dalı başkanlıklarının uygun görmesi ve/veya dersin okutulduğu bölümde dersin açılmaması durumunda içeriğinin eşdeğer olması halinde, Üniversitenin farklı Fakülte/Yüksekokul/Meslek Yüksekokulunda açılan derslere kayıt yaptırabilirler.",
+      "neden": "Cevap, farklı fakülteden ders alma sürecini doğru şekilde özetlemekle birlikte, 'eşdeğerlik' kriterinin tam olarak hangi durumlarda (başka üniversite vs. aynı üniversite içi eşdeğerlik) uygulanacağını netleştirmemekte ve maksimum kredi limitine değinmemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÜniversitenin farklı fakültesinden ders alabilmek için, yaz okulunda farklı birimden ders alma formunu doldurup onaylı ders içeriği ile birlikte Bölüm Başkanlığına başvurarak onay almanız gerekmektedir [Kaynak 1, Kaynak 2]. Bölüm Başkanlığından onay alınmadan Öğrenci Bilgi Sistemi üzerinden kayıt yapılması durumunda öğrencinin kaydı onaylanmayacaktır [Kaynak 2]. Bu işlem için dersin içeriğinin ve AKTS'sinin öğretim programındaki dersle en az yüzde seksen oranında uyumlu ve eşdeğer olması şartı aranmaktadır [Kaynak 1]. Başvurunun bu şartı yerine getirmemesi halinde dersler alınmış olsa dahi notlar kabul edilmez ve işlem görmez [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Yaz Okulu Yönergesi; [Kaynak 2] Orman Fakültesi - Yaz Okulunda Farklı Birimlerden Ders Alma"
+    },
+    {
+      "id": "ai10",
+      "question": "Çift anadal ve yandal başvurusu bu yıl hangi tarihlerdeydi?",
+      "cevap_ozeti": "88b03386006d803b",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılında çift anadal ve yandal başvuruları 17.08.2026 – 28.08.2026 tarihleri arasında yapılmaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Akademik Takvim genel geçerlidir).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılında çift anadal ve yandal başvuruları 18.01.2027 – 29.01.2027 tarihleri arasında yapılmaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Akademik Takvim genel geçerlidir).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "17.08.2026 – 28.08.2026: Çift Anadal ve Yandal Başvuruları ... 18.01.2027 – 29.01.2027: Çift Anadal ve Yandal Başvuruları",
+      "neden": "Cevap, Kanıt 2'deki akademik takvimdeki tarihleri doğru aktarmaktadır ve sorulan genel başvuru dönemlerini kapsamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\n2026-2027 eğitim-öğretim yılında çift anadal ve yandal başvuruları 17.08.2026 – 28.08.2026 tarihleri arasında ve 18.01.2027 – 29.01.2027 tarihleri arasında yapılmaktadır [Kaynak 2].\n\nDayanak: [Kaynak 2] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "ai11",
+      "question": "Toplam kaç gün staj yapmam gerekiyor?",
+      "cevap_ozeti": "2939558c2033f6d1",
+      "iddialar": [
+        {
+          "iddia": "Toplam staj süresi en az 40 iş günüdür.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Staj Uygulama Yönergesi'ne göre tüm öğrenciler (Madde 6.a). Ağaç İşleri Endüstri Mühendisliği bu fakültededir.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Çalışma süresi ilgili birimin staj yönergesinde belirlenen iş günü kadardır.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği Staj Kabul ve Sözleşme Formu'na göre öğrenciler (Madde 8).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Stajın iki ayrı dönemde (her biri en az 20 iş günü) yapılması gerektiği veya tek seferde kesintisiz 40 gün yapılabilme şartları.",
+      "alinti": "Öğrencilerin eğitim öğretim programı içerisinde toplam staj süresi en az 40 iş günüdür.",
+      "neden": "Cevap genel süreyi doğru vermiş ancak stajın iki dönem halinde (20+20) yapılması gerektiği gibi önemli bir yapısal detayı eksik bırakmıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDüzce Üniversitesi Orman Fakültesi Staj Uygulama Yönergesi'ne göre öğrencilerin eğitim öğretim programı içerisinde toplam staj süresi en az 40 iş günüdür [Kaynak 2]. Çalışma süresi ilgili fakülte, yüksekokul veya meslek yüksekokulu staj yönergesinde belirlenen iş günü kadardır [Kaynak 1].\n\nDayanak: [Kaynak 1] Ağaç İşleri Endüstri Mühendisliği - Staj Kabul ve Sözleşme Formu; [Kaynak 2] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "ai12",
+      "question": "Stajlarımı hangi dönemlerden sonra yapıyorum?",
+      "cevap_ozeti": "d20c8b6dfa296da9",
+      "iddialar": [
+        {
+          "iddia": "İlk staj dönemi için yeterlilik şartlarını sağlayan öğrenciler birinci stajlarını 4. yarıyıldan sonra yapabilirler.",
+          "kaynak": 5,
+          "kimin_icin": "Staj yeterlilik şartlarını sağlayan tüm öğrenciler (Ağaç İşleri Endüstri Mühendisliği dahil).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İkinci staj dönemi için yeterlilik şartlarını sağlayan öğrenciler ikinci stajlarını 6. yarıyıldan sonra yapabilirler.",
+          "kaynak": 5,
+          "kimin_icin": "Staj yeterlilik şartlarını sağlayan tüm öğrenciler (Ağaç İşleri Endüstri Mühendisliği dahil).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İlk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyenler, yeterlilik şartlarını sağladıklarında 6. yarıyıldan sonra kesintisiz 40 iş günü staj yapabilirler.",
+          "kaynak": 5,
+          "kimin_icin": "İlk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj yeterlilik şartlarını sağlayan öğrenciler ilk 20 günlük (I. Staj dönemi) stajlarını 4. Yarıyıldan sonra, ikinci 20 günlük (II. Staj dönemi) stajlarını 6. Yarıyılından sonra olmak üzere iki dönemde tamamlayabilirler.",
+      "neden": "Cevap, öğrencinin hangi dönemlerden sonra staj yapabileceğini açıkça belirtmektedir ve bu bilgi Kanıt 5'teki yönerge ile tam olarak örtüşmektedir. Başka bir önemli eksiklik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİlk staj dönemi için yeterlilik şartlarını sağlayan öğrenciler birinci stajlarını 4. yarıyıldan sonra, ikinci stajlarını ise 6. yarıyıldan sonra olmak üzere iki dönemde yapabilirler [Kaynak 4] [Kaynak 5]. İlk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyenler ise yeterlilik şartlarını sağladıklarında 6. yarıyıldan sonra istedikleri takdirde kesintisiz 40 iş günü staj yapabilirler [Kaynak 5].\n\nDayanak: [Kaynak 4] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "ai13",
+      "question": "İlk stajımı ikinci sınıfta yapamadım, ikisini birden yapabilir miyim?",
+      "cevap_ozeti": "90dab79e52e3aeb4",
+      "iddialar": [
+        {
+          "iddia": "İlk stajını yapamayan veya erteleyen öğrenciler, yeterlilik şartlarını sağladıklarında 6. yarıyıldan sonra kesintisiz 40 iş günü staj yapabilir.",
+          "kaynak": 12,
+          "kimin_icin": "İlk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İki stajı ayrı ayrı yapılmış olsa bile, ikinci staj için ilgili bölümün şartlarına uyulması gerekir ve Bölüm Başkanlığına transkript veya onaylı staj belgesi ile başvurulmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "İlgili bölümün (Orman Fakültesi kapsamındaki bölümler) öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İlk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler yeterlilik şartlarını sağladıklarında 6. Yarıyıldan sonra istedikleri takdirde kesintisiz 40 iş günü staj yapabilirler.",
+      "neden": "Cevap, Ağaç İşleri Endüstri Mühendisliği öğrencilerinin iki stajı birden yapabilmesi için gerekli olan '6. yarıyıl' şartını ve 'kesintisiz 40 iş günü' kuralını doğru bir şekilde aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ilk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler yeterlilik şartlarını sağladıklarında 6. yarıyıldan sonra istedikleri takdirde kesintisiz 40 iş günü staj yapabilirler [Kaynak 1]. İki stajını da yapmış olsa bile ikinci stajını ilgili bölümün şartlarıyla yapması gerekmektedir ve öğrencinin bu haktan yararlanması için daha önce kayıtlandığı birimden alacağı transkript veya onaylı staj belgesi ile Bölüm Başkanlığına başvuru yapması gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "ai14",
+      "question": "Staj yaptığım yer cumartesi çalışıyor, o günler sayılır mı?",
+      "cevap_ozeti": "e79cc478bfb8944f",
+      "iddialar": [
+        {
+          "iddia": "Cumartesi günleri çalışılan iş yerlerinde bu günler staj süresine dahildir.",
+          "kaynak": 6,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi staj uygulamasına tabi tüm öğrenciler (Madde 6).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Hafta sonu (Cumartesi günleri çalışılan iş yerleri hariç) ve resmi tatil ilan edilen günler staj süresine dahil edilmez",
+      "neden": "Cevap, Kanıt 6'daki 'Cumartesi günleri çalışılan iş yerleri hariç' ifadesinin mantıksal sonucunu doğru olarak yorumlamıştır; yani istisna olan cumartesi günlerinin normalde hariç tutulduğunu, ancak bu özel durumda dahil edildiğini belirtir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, cumartesi günleri çalışılan iş yerlerinde bu günler staj süresine dâhildir. [Kaynak 6]\n\nDayanak: [Kaynak 6] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "ai15",
+      "question": "Staj dosyasını en geç ne zaman teslim etmeliyim?",
+      "cevap_ozeti": "353253dc28d46b23",
+      "iddialar": [
+        {
+          "iddia": "Staj dosyası derslerin başlamasından itibaren 3 hafta içerisinde Bölüm Başkanlığına teslim edilmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği Meslek Stajı (Yaz Stajı) yapan öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Orman Fakültesi Staj Uygulama Yönergesi Madde 13'e göre staj dosyası staj süresi bitiminde en geç bir ay içerisinde Dekanlığa iletilmelidir.",
+          "kaynak": 8,
+          "kimin_icin": "Staj yapan her öğrenci (Orman Fakültesi genel yönergesi)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Meslek stajını tamamlayan öğrenci, Meslek Stajı Dosyasını ve Meslek Stajı Sicil Belgesini derslerin başlamasından itibaren 3 hafta içerisinde Bölüm Başkanlığına teslim eder.",
+      "neden": "Cevap, öğrencinin bölümüne özel akış şemasındaki 3 haftalık süreyi ve fakülte genel yönergesindeki 1 aylık süreyi doğru bir şekilde aktarmıştır; çelişki durumunda yönergenin esastığını belirterek netlik sağlamıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nAğaç İşleri Endüstri Mühendisliği öğrencilerinin staj dosyasını derslerin başlamasından itibaren 3 hafta içerisinde Bölüm Başkanlığına teslim etmesi gerekir [Kaynak 1]. Staj dosyasının teslim süresi Orman Fakültesi Staj Uygulama Yönergesi Madde 13'te staj süresi bitiminde en geç bir ay içerisinde diye geçmekte olup, farklı olan yerlerde yönerge esastır [Kaynak 1].\n\nDayanak: [Kaynak 1] Ağaç İşleri Endüstri Mühendisliği - Yaz Stajı Akış Şeması"
+    },
+    {
+      "id": "ai16",
+      "question": "Stajımı bölümün laboratuvarında yapabilir miyim?",
+      "cevap_ozeti": "86c6195fdb84be75",
+      "iddialar": [
+        {
+          "iddia": "Bölümler kendi öğrencilerine bölüm laboratuvar, sera ve atölyelerinde staj yaptırabilir.",
+          "kaynak": 4,
+          "kimin_icin": "D.Ü. Orman Fakültesi'ndeki tüm bölümlerin öğrencileri (Madde 8(c) genel hüküm).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Stajın en fazla bir tanesinin 20 iş günü olarak bölüm içinde yapılabilmesi kısıtlaması.",
+      "alinti": "Bölümler kendi öğrencilerine bölüm laboratuar, sera ve atölyelerinde staj yaptırabilir. Stajlarından en fazla bir tanesi 20 (Yirmi) iş günü olarak bölüm içinde yapılabilir.",
+      "neden": "Cevap doğru olsa da, stajın sadece bir kısmının ve belirli bir süreyle sınırlı olabileceği bilgisi eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, bölümler kendi öğrencilerine bölüm laboratuar, sera ve atölyelerinde staj yaptırabilir [Kaynak 4].\n\nDayanak: [Kaynak 4] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "ai17",
+      "question": "Stajım yetersiz sayıldı, itiraz süresi ne kadar?",
+      "cevap_ozeti": "9289026413f45c0c",
+      "iddialar": [
+        {
+          "iddia": "Staj değerlendirme sonuçlarına ilanından itibaren 7 gün içinde itiraz edilebilir.",
+          "kaynak": 7,
+          "kimin_icin": "D.Ü. Orman Fakültesi Staj Uygulama Yönergesi kapsamında tüm öğrenciler (Ağaç İşleri Endüstri Mühendisliği dahil).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yapılan itirazlar en geç 15 gün içinde karara bağlanır.",
+          "kaynak": 7,
+          "kimin_icin": "D.Ü. Orman Fakültesi Staj Uygulama Yönergesi kapsamında tüm öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bölüm staj komisyonu kararına, bölüm başkanlığı nezdinde 7 (yedi) gün içerisinde itiraz edilebilir. İtirazlar ilgili bölüm staj komisyonu tarafından incelenerek 15 (on beş) gün içerisinde karara bağlanır.",
+      "neden": "Cevap, sorulan itiraz süresini ve sonuçlandırma süresini Kanıt 7'deki yönerge maddesine dayanarak doğru ve eksiksiz vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj değerlendirme sonuçlarına ilanından itibaren 7 gün içinde itiraz edilebilir [Kaynak 7]. Yapılan itirazlar en geç 15 gün içinde karara bağlanır [Kaynak 7].\n\nDayanak: [Kaynak 7] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "ai18",
+      "question": "Ön lisansta yaptığım staj burada sayılır mı?",
+      "cevap_ozeti": "6e2d8cf52458d045",
+      "iddialar": [
+        {
+          "iddia": "Ön lisans diplomasına sahip olmanın stajın kabulü için bir şart olduğu.",
+          "kaynak": 1,
+          "kimin_icin": "Ön lisans diplomasına sahip olan öğrenciler (Madde 6/c).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Mezuniyetin üzerinden 5 yılı geçmemiş olması gerektiği.",
+          "kaynak": 1,
+          "kimin_icin": "Ön lisans diplomasına sahip olan öğrenciler (Madde 6/c).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj gün sayısının az olmaması gerektiği.",
+          "kaynak": 1,
+          "kimin_icin": "Ön lisans diplomasına sahip olan öğrenciler (Madde 6/c).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm staj komisyonunun uygun görüşünün bulunması gerektiği.",
+          "kaynak": 1,
+          "kimin_icin": "Ön lisans diplomasına sahip olan öğrenciler (Madde 6/c).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Daha önce yapılan stajların birinci staj olarak kabul edilebileceği.",
+          "kaynak": 1,
+          "kimin_icin": "Ön lisans diplomasına sahip olan öğrenciler (Madde 6/c).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru için mezun olunan birimden transkript veya onaylı staj belgesi ile Bölüm Başkanlığına başvurulması gerektiği.",
+          "kaynak": 1,
+          "kimin_icin": "Ön lisans diplomasına sahip olan öğrenciler (Madde 6/c).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ön lisans diplomasına sahip olan öğrencilerin, 5 yılı geçmemek şartı ile daha önce bitirmiş oldukları yüksekokulda yapmış oldukları stajlar gün sayısı az olmamak ve bölüm staj komisyonunun uygun görüşü olmak şartı ile yapmaları gereken I. Staj olarak kabul edilir.",
+      "neden": "Cevap, soran öğrencinin (Ağaç İşleri Endüstri Mühendisliği lisans öğrencisi) durumu için geçerli olan Madde 6/c'yı doğru şekilde yorumlayarak gerekli şartları ve başvuru sürecini eksiksiz aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ön lisans diplomasına sahip olmanız, mezuniyetinizin üzerinden 5 yılı geçmemiş olması, staj gün sayısının az olmaması ve bölüm staj komisyonunun uygun görüşü bulunması şartıyla daha önce yaptığınız stajlar birinci staj olarak kabul edilir. [Kaynak 1] Bu haktan yararlanabilmek için mezun olduğunuz birimden alacağınız transkript veya onaylı staj belgesi ile Bölüm Başkanlığına başvuru yapmanız gerekmektedir. [Kaynak 1]\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "ai19",
+      "question": "Stajımı yurt dışında yapabilir miyim?",
+      "cevap_ozeti": "6f7f548fafa1a339",
+      "iddialar": [
+        {
+          "iddia": "Ağaç İşleri Endüstri Mühendisliği öğrencileri yurt dışında staj yapabilir.",
+          "kaynak": 8,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği Bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yurt dışı staj için öğrencinin talebi ve ilgili komisyonun uygun görmesi gerekir.",
+          "kaynak": 8,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği Bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yurt dışında uygulamalı eğitim yapmak için ders çizelgesini aksatmamak ve komisyonun uygun görüşü gerekir.",
+          "kaynak": 3,
+          "kimin_icin": "Yükseköğretimdeki tüm öğrenciler (genel çerçeve yönetmelik)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Stajın geçerliliği için gerekli olan IAESTE aracılığıyla başvuru veya İşveren Kuruluş Raporu gibi spesifik prosedürler ve Fakülte Yönetim Kurulu onayı şartı.",
+      "alinti": "Bu yönerge ... öğrenci tarafından talep edilip Bölüm İşletmede Mesleki Eğitim Komisyonu tarafından uygun görülen yurtdışında yapacakları İşletmede Mesleki Eğitim ile ilgili uygulama ve esasları kapsar.",
+      "neden": "Cevap genel olarak doğrudur ancak stajın geçerli sayılması için gerekli olan spesifik prosedürleri (IAESTE, rapor vb.) içermeyerek eksiktir. Beklenen davranış resmi kanıta dayanarak soruyu cevaplamaktır; bu da sadece 'yapılabilir' demek yerine 'nasıl yapılacağına dair şartları' da kapsamalıdır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nEvet, Düzce Üniversitesi Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği Bölümü öğrencilerinin yurtdışında yapacakları staj ve mesleki eğitimler, öğrencinin talebi ve ilgili komisyonun uygun görmesi koşuluyla yapılabilmektedir [Kaynak 3] [Kaynak 8].\n\nDayanak: [Kaynak 3] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği; [Kaynak 8] D.Ü. Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği İşletmede Mesleki Eğitim Yönergesi"
+    },
+    {
+      "id": "ai20",
+      "question": "Staj sicil fişini kim, nasıl gönderiyor?",
+      "cevap_ozeti": "b66c0020a94ee648",
+      "iddialar": [
+        {
+          "iddia": "Staj sicil fişi, staj yapacağı yerin amirine öğrenci tarafından teslim edilir.",
+          "kaynak": 5,
+          "kimin_icin": "Staj yapmaya hak kazanan her öğrenci (Genel Staj Uygulama Yönergesi Madde 13)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj yeri amiri, öğrencinin devamı, ilgisi, başarısı ve diğer durumlara ilişkin bilgileri staj sicil fişine işleyerek Dekanlığa kapalı zarfla gönderir.",
+          "kaynak": 5,
+          "kimin_icin": "Staj yapmaya hak kazanan her öğrenci (Genel Staj Uygulama Yönergesi Madde 13)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bu fiş, staj yapacağı yerin amirine öğrenci tarafından teslim edilir. Staj yeri amiri, öğrencinin devamı, ilgisi, başarısı ve diğer durumlara ilişkin bilgileri staj sicil fişine işleyerek Dekanlığa kapalı zarfla gönderir.",
+      "neden": "Cevap, sorulan 'kimin' ve 'nasıl' gönderildiği sorusunu Kanıt 5'teki yönerge maddesine dayanarak net bir şekilde yanıtlamaktadır. Ağaç İşleri Endüstri Mühendisliği bölümü için özel bir farklılık bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj sicil fişi, staj yapacağı yerin amirine öğrenci tarafından teslim edilir ve staj yeri amiri tarafından öğrencinin devamı, ilgisi, başarısı ve diğer durumlara ilişkin bilgiler işlenerek Dekanlığa kapalı zarfla gönderilir [Kaynak 5].\n\nDayanak: [Kaynak 5] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "ai21",
+      "question": "Staj yerini en geç ne zaman bulmam lazım?",
+      "cevap_ozeti": "898bcf1f0639d4fb",
+      "iddialar": [
+        {
+          "iddia": "Staj yerlerinin staj döneminden en az iki ay öncesine kadar belirlenmesi gerekir.",
+          "kaynak": 8,
+          "kimin_icin": "Orman Fakültesi öğrencileri (Madde 8, D.Ü. Orman Fakültesi Staj Uygulama Yönergesi)",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj yerleri, staj döneminden en az iki ay öncesine kadar öğrencilerin kendi girişimleriyle veya bölüm staj komisyonlarınca belirlenir.",
+      "neden": "Cevap, Orman Fakültesi'ne ait bir yönergeye dayanmaktadır. Soran öğrenci ise Ağaç İşleri Endüstri Mühendisliği Bölümü (Mühendislik Fakültesi) öğrencisidir. Farklı fakültelerin staj yönergeleri farklılık gösterebilir; bu nedenle Orman Fakültesi kuralı doğrudan uygulanamaz.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj yerlerinin staj döneminden en az iki ay öncesine kadar öğrencilerin kendi girişimleriyle veya bölüm staj komisyonlarınca belirlenmesi gerekir [Kaynak 8].\n\nDayanak: [Kaynak 8] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "ai22",
+      "question": "Bütün derslerim bitti, sadece stajım kaldı. Ara dönemde staj yapabilir miyim?",
+      "cevap_ozeti": "9cc9818c4ab50fa1",
+      "iddialar": [
+        {
+          "iddia": "Bütün dersleri tamamlanmış ancak stajını henüz tamamlayamamış öğrenciler stajlarını herhangi bir ayda yapabilir.",
+          "kaynak": 6,
+          "kimin_icin": "Stajını tamamlamamış olan tüm yükseköğretim öğrencileri (Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği Madde 13).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Stajın Düzce Üniversitesi akademik takvimine göre Dekanlık tarafından açıklanan staj tarihleri arasında yapılması zorunluluğu [Kaynak 4, Madde 4].",
+      "alinti": "Öğrenci bütün derslerini tamamlamış ancak stajını henüz tamamlayamamış ise stajını herhangi bir ayda yapabilir.",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan ve kanıta dayalı olarak 'Evet' şeklinde doğru yanıt vermiştir. Ancak, stajın sadece 'herhangi bir ayda' değil, üniversitenin belirlediği resmi 'staj tarihleri' arasında yapılması gerektiğine dair önemli bir kısıtlama (Kaynak 4) cevaptan eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, bütün derslerinizi tamamlamış ancak stajınızı henüz tamamlayamamış iseniz stajınızı herhangi bir ayda yapabilirsiniz [Kaynak 6].\n\nDayanak: [Kaynak 6] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği"
+    },
+    {
+      "id": "ai23",
+      "question": "Bitirme tezinin süresi en fazla ne kadar?",
+      "cevap_ozeti": "b086c230f988e68b",
+      "iddialar": [
+        {
+          "iddia": "Bitirme tezini, çalışmasını veya projesini alan bir öğrenci, bu dönemi takip eden en fazla 3 yarıyıl içerisinde çalışmasını tamamlamak zorundadır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi tüm bölümlerindeki (Ağaç İşleri Endüstri Mühendisliği dahil) bitirme ödevini/çalışmasını/tezini alan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenci Bitirme Ödevini/Çalışmasını/Tezini aldığı dönemi takip eden en fazla 3 yarıyıl içerisinde tamamlamak zorundadır.",
+      "neden": "Cevap, sorulan süreyi doğru bir şekilde belirtmiş ve ilgili kanıta dayandırmıştır. Başka bir önemli eksik veya belirsizlik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBitirme tezini, çalışmasını veya projesini alan bir öğrenci, bu dönemi takip eden en fazla 3 yarıyıl içerisinde çalışmasını tamamlamak zorundadır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    },
+    {
+      "id": "ai24",
+      "question": "Bitirme tezimin konusunu değiştirebilir miyim?",
+      "cevap_ozeti": "3ae51d37efc143cf",
+      "iddialar": [
+        {
+          "iddia": "Bitirme tezi konusunun değiştirilebilmesi için en az bir yarıyıl aynı konu ve tez danışmanı ile çalışmış olmak şartı aranır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği dahil ilgili bölüm öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Konu değişikliği talebi, gerekçeleriyle birlikte hazırlanacak bir dilekçe ile ilgili Bölüm Başkanlığına yapılmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği dahil ilgili bölüm öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm Başkanlığı, Bölüm Kurulunun uygun görmesi halinde öğrenciye başka bir tez danışmanı ve konu verebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği dahil ilgili bölüm öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bitirme Tezi/Çalışması/Projesi almış bir öğrenci, en az bir yarıyıl aynı konu ve tez danışmanı ile çalıştıktan sonra konu ve tez danışmanı değişikliğini gerekçeleriyle birlikte hazırlayacağı bir dilekçe ile ilgili Bölüm Başkanlığından talep edebilir.",
+      "neden": "Cevap, soruyu doğrudan yanıtlayan Madde 8'i doğru şekilde özetlemiş, gerekli şartları (bir yarıyıl bekleme süresi) ve başvuru sürecini (dilekçe ve bölüm kurulu onayı) içermektedir. Başka bir önemli eksik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, en az bir yarıyıl aynı konu ve tez danışmanı ile çalışmış olmak şartıyla bitirme tezi konusunun değiştirilmesini gerekçeleriyle birlikte hazırlayacağınız bir dilekçe ile ilgili Bölüm Başkanlığından talep edebilirsiniz [Kaynak 1]. İlgili Bölüm Başkanlığınca Bölüm Kurulunun uygun görmesi halinde size başka bir tez danışmanı ve konu verilebilir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    },
+    {
+      "id": "ai25",
+      "question": "Bitirme tezimi kaç kişilik jüri değerlendiriyor?",
+      "cevap_ozeti": "4fd7d434bc3c2511",
+      "iddialar": [
+        {
+          "iddia": "Bitirme tezi, danışman ve en az iki jüri üyesi olmak üzere toplamda en az 3 kişilik bir jüri tarafından değerlendirilir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği, Orman Endüstri Mühendisliği, Orman Mühendisliği ve Yaban Hayatı Ekolojisi ve Yönetimi Bölümleri öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "en az 3 kişilik bir jüri tarafından (Danışman ve en az 2 juri üyesi) Bitirme Tezi/Çalışması/Projesi Başvuru ve Değerlendirme Formu (EK-1/Ek-2) kullanılarak değerlendirilir.",
+      "neden": "Cevap, soran öğrencinin bölümü için geçerli olan yönerge maddesine dayanarak jüri sayısını doğru belirtmektedir ve önemli bir eksiklik içermez.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBitirme tezi, danışman ve en az iki jüri üyesi olmak üzere toplamda en az 3 kişilik bir jüri tarafından değerlendirilir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    }
+  ]
+}

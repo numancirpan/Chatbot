@@ -1,0 +1,631 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 25,
+    "hatasiz": 21,
+    "tam_dogru": 15,
+    "eksik": 6,
+    "yanlis": 4,
+    "bulunamadi": 0,
+    "supheli": 5,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 6,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "sg01",
+      "question": "2023 girişliyim, hangi öğretim planından sorumluyum?",
+      "cevap_ozeti": "dabeb76e581ef6d5",
+      "iddialar": [
+        {
+          "iddia": "Öğrenci, 2021-2022 Eğitim-Öğretim Dönemi ve Sonrasında Kayıt Yaptıran Öğrencilerin Sorumlu Olduğu Öğretim Planından sorumludur.",
+          "kaynak": 2,
+          "kimin_icin": "2021-2022 Eğitim-Öğretim Dönemi ve Sonrasında Kayıt Yaptıran Öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "2021-2022 Eğitim-Öğretim Dönemi ve Sonrasında Kayıt Yaptıran Öğrencilerin Sorumlu Olduğu Öğretim Planı'na ulaşmak için tıklayınız.",
+      "neden": "Cevap, öğrencinin hangi öğretim planına tabi olduğunu doğru bir şekilde belirtmektedir ve ilgili kanıta dayanmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\n2023 girişli bir öğrenci olarak 2021-2022 Eğitim-Öğretim Dönemi ve Sonrasında Kayıt Yaptıran Öğrencilerin Sorumlu Olduğu Öğretim Planı'ndan sorumlusunuz [Kaynak 2].\n\nDayanak: [Kaynak 2] Sigortacılık ve Sosyal Güvenlik - Öğretim Planı Sayfası"
+    },
+    {
+      "id": "sg02",
+      "question": "2025 girişliler için ayrı öğretim planı var mı?",
+      "cevap_ozeti": "632f8424dce2c1c0",
+      "iddialar": [
+        {
+          "iddia": "2025 ve sonrasında kayıt yaptıran öğrenciler için ayrı bir öğretim planı bulunmaktadır.",
+          "kaynak": 3,
+          "kimin_icin": "2025-2026 Eğitim-Öğretim Dönemi ve Sonrasında Kayıt Yaptıran Öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sigortacılık ve Sosyal Güvenlik programı için '2025-2026 ve Sonrası Girişliler' başlığı altında özel öğretim planı düzenlenmiştir.",
+          "kaynak": 1,
+          "kimin_icin": "Sigortacılık ve Sosyal Güvenlik - 2025-2026 ve Sonrası Girişliler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "2025-2026 Eğitim-Öğretim Dönemi ve Sonrasında Kayıt Yaptıran Öğrencilerin Sorumlu Olduğu Öğretim Planı'na ulaşmak için tıklayınız.",
+      "neden": "Cevap, kanıtlarda açıkça belirtilen 2025 sonrası girişliler için ayrı bir müfredatın varlığını doğrulamaktadır ve öğrencinin sorusuna doğrudan yanıt vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, 2025 ve sonrasında kayıt yaptıran öğrenciler için ayrı bir öğretim planı bulunmaktadır [Kaynak 3]. Sigortacılık ve Sosyal Güvenlik programı için \"2025-2026 ve Sonrası Girişliler\" başlığı altında özel olarak düzenlenmiştir [Kaynak 1].\n\nDayanak: [Kaynak 3] Sigortacılık ve Sosyal Güvenlik - Öğretim Planı Sayfası; [Kaynak 1] Sigortacılık ve Sosyal Güvenlik - Öğretim Planı 2025-2026 ve Sonrası Girişliler"
+    },
+    {
+      "id": "sg03",
+      "question": "Mezun olunca nerelerde çalışabilirim?",
+      "cevap_ozeti": "04bd2934b3b5b2b3",
+      "iddialar": [
+        {
+          "iddia": "Mezun olduktan sonra mezuniyet tarihinden itibaren 12 ay içinde yurtdışında staj yapılabilir.",
+          "kaynak": 13,
+          "kimin_icin": "Erasmus+ Staj Hareketliliği kapsamında olan öğrenciler (özellikle lisans düzeyinde).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Başvurunun mezun olmadan önce yapılması gerekir.",
+          "kaynak": 13,
+          "kimin_icin": "Erasmus+ Staj Hareketliliği başvurusu yapan öğrenciler.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Mezun olmuş öğrenciler Erasmus stajı için başvuruda bulunamaz.",
+          "kaynak": 13,
+          "kimin_icin": "Erasmus+ Staj Hareketliliği başvurusu yapan öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Sorun 'sigortacılık ve sosyal güvenlik' bölümü mezunlarının genel iş imkanlarını sormaktadır. Verilen cevap sadece 'yurtdışı Erasmus stajı' ile sınırlıdır. Kanıtlarda sigortacılık mezunlarının çalışabileceği özel sektör kurumları (sigorta şirketleri, aracılar, danışmanlık firmaları vb.) veya kamu kurumları hakkında herhangi bir bilgi bulunmamaktadır. Cevap, sorunun genel iş imkanları beklentisini karşılamamakta ve sadece tek bir yurtdışı staj seçeneğine odaklanarak yanıltıcıdır.",
+      "alinti": "Mezun olmuş öğrenciler başvuruda bulunamaz.",
+      "neden": "Cevap, sigortacılık mezunlarının genel iş imkanları yerine, sadece Erasmus stajı gibi özel bir akademik hareketlilik durumunu ele alarak soruyu eksik ve bağlam dışı yanıtlamıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMezun olduktan sonra mezuniyet tarihinden itibaren 12 ay içinde yurtdışındaki bir işletmede, bir araştırma enstitüsünde, bir laboratuvarda, bir kuruluş ya da ilgili başka bir çalışma yerinde alanı ile ilgili staj faaliyeti gerçekleştirebilirsiniz [Kaynak 13]. Bu staj faaliyeti için başvurunun öğrenci mezun olmadan önce yapılmış olması gerekir ve mezun olmuş öğrenciler başvuruda bulunamaz [Kaynak 13].\n\nDayanak: [Kaynak 13] Düzce Üniversitesi - Erasmus+ Staj Hareketliliği"
+    },
+    {
+      "id": "sg04",
+      "question": "Bölümün yüksek lisansı var mı?",
+      "cevap_ozeti": "a930a45e8bcbb046",
+      "iddialar": [
+        {
+          "iddia": "Sigortacılık ve Sosyal Güvenlik bölümünün yüksek lisansı vardır.",
+          "kaynak": 3,
+          "kimin_icin": "Sigortacılık ve Sosyal Güvenlik Anabilim Dalı öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu program tezli yüksek lisans eğitimidir.",
+          "kaynak": 3,
+          "kimin_icin": "Sigortacılık ve Sosyal Güvenlik Anabilim Dalı öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Program 2018-2019 Eğitim-Öğretim döneminden itibaren verilmektedir.",
+          "kaynak": 3,
+          "kimin_icin": "Sigortacılık ve Sosyal Güvenlik Anabilim Dalı öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "2018-2019 Eğitim-Öğretim döneminden itibaren Üniversitemiz Lisansüstü Eğitim Enstitüsü - Sigortacılık ve Sosyal Güvenlik Anabilim Dalı çatısı altında... tezli yüksek lisans eğitimi verilmektedir.",
+      "neden": "Cevap, sorulan bölümün yüksek lisansının varlığını ve türünü (tezli) doğrudan ilgili kaynağa atıfta bulunarak doğrulamaktadır. Başka bir bilgi eksikliği veya çelişki yoktur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nEvet, 2018-2019 Eğitim-Öğretim döneminden itibaren Üniversitemiz Lisansüstü Eğitim Enstitüsü - Sigortacılık ve Sosyal Güvenlik Anabilim Dalı çatısı altında, müfredatında alan ile ilgili derslerin bulunduğu tezli yüksek lisans eğitimi verilmektedir [Kaynak 3].\n\nDayanak: [Kaynak 3] Sigortacılık ve Sosyal Güvenlik - Bölüm Hakkında"
+    },
+    {
+      "id": "sg05",
+      "question": "2026 girişliyim, planına göre birinci sınıf güz döneminde toplam kaç AKTS ders var?",
+      "cevap_ozeti": "77d0c69626567938",
+      "iddialar": [
+        {
+          "iddia": "Birinci sınıf güz döneminde toplam 30 AKTS ders vardır.",
+          "kaynak": 1,
+          "kimin_icin": "Sigortacılık ve Sosyal Güvenlik programı 2025-2026 ve sonrası girişliler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "1. YARIYIL ZORUNLU DERS PLANI: ... Toplam : (AKTS: 30)",
+      "neden": "Cevap, öğrencinin sorduğu programa ve döneme ait resmi öğretim planındaki AKTS toplamını doğru şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nSigortacılık ve Sosyal Güvenlik programının 2025-2026 ve sonrası girişliler öğretim planına göre birinci sınıf güz döneminde toplam 30 AKTS ders vardır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sigortacılık ve Sosyal Güvenlik - Öğretim Planı 2025-2026 ve Sonrası Girişliler"
+    },
+    {
+      "id": "sg06",
+      "question": "Bu güz ilk final sınavı hangi gün?",
+      "cevap_ozeti": "04bf4039a30dc137",
+      "iddialar": [
+        {
+          "iddia": "Sigortacılık ve Sosyal Güvenlik bölümü 2026-2027 güz dönemi ilk final sınavı 3 Ocak 2027 tarihinde yapılmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Sigortacılık ve Sosyal Güvenlik (SSG) bölümü lisans öğrencileri için 2026-2027 Güz Dönemi Final Sınav Programı.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "SSG307 | Bireysel İş Hukuku | Öğr. Gör. Nurbanu OCAK | 03.01.2027 | 09:30",
+      "neden": "Kanıt 1'de listelenen SSG dersleri arasında en erken tarih 3 Ocak 2027'dir ve bu tarihte iki farklı dersin sınavı bulunmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSigortacılık ve Sosyal Güvenlik bölümü 2026-2027 güz dönemi ilk final sınavı 3 Ocak 2027 tarihinde yapılmaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sigortacılık ve Sosyal Güvenlik - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "sg07",
+      "question": "Sigortacılığa Giriş finali ne zaman, nerede?",
+      "cevap_ozeti": "3651f8712759a286",
+      "iddialar": [
+        {
+          "iddia": "Sigortacılığa Giriş final sınavı 08.01.2027 tarihinde saat 11:00'de yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi Sigortacılık ve Sosyal Güvenlik bölümü 2026-2027 Güz dönemi öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav Ali Kuşçu - Katip Çelebi salonlarında yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi Sigortacılık ve Sosyal Güvenlik bölümü 2026-2027 Güz dönemi öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "SSG101 | Sigortacılığa Giriş | Öğr. Gör. Yelda ÜNVER | 08.01.2027 | 11:00 | Ali Kuşçu - Katip Çelebi",
+      "neden": "Cevap, verilen kanıtlardaki sınav programına tam olarak uymakta ve öğrencinin sorduğu tarih ile yer bilgilerini doğru aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSigortacılığa Giriş dersinin final sınavı 08.01.2027 tarihinde saat 11:00'de Ali Kuşçu - Katip Çelebi salonlarında yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sigortacılık ve Sosyal Güvenlik - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "sg08",
+      "question": "Üniversite mesleki eğitim yaparken bana ücret ödüyor mu?",
+      "cevap_ozeti": "fc54675beeb35a46",
+      "iddialar": [
+        {
+          "iddia": "Üniversite, işletmede mesleki eğitim süresince öğrencilere herhangi bir ücret ödemesi yapmaz.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi'nde uygulamalı eğitim yapan tüm öğrenciler (Madde 24).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Üniversite ücret ödemez ancak, 3308 sayılı Kanun uyarınca stajyerlere ücret ödenmesi esastır ve bu ücreti işletme öder; ayrıca iş kazası/meslek hastalığı sigortası yapılır.",
+      "alinti": "İşletmede mesleki eğitim yapan öğrencilere bu eğitim süresince Üniversite tarafından herhangi bir ücret ödemesi yapılmaz.",
+      "neden": "Cevap, İşletme Fakültesi yönergesine dayanarak 'ücret ödenmediğini' iddia etse de, soran Sigortacılık ve Sosyal Güvenlik lisans öğrencisi bu fakültede okumamaktadır. Ulusal yönetmelik (Kaynak 3) ve genel bilgilendirme (Kaynak 4), işletmede mesleki eğitim gören öğrencilere 3308 sayılı Kanun uyarınca ücret ödendiğini belirtir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, işletmede mesleki eğitim süresince Üniversite tarafından öğrencilere herhangi bir ücret ödemesi yapılmaz [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sg09",
+      "question": "Vizeye giremedim, bu güz mazeret sınavı başvurusu ne zaman bitti?",
+      "cevap_ozeti": "8ebd7aadbc575e74",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 akademik yılı güz dönemi ara sınavı (vize) mazeret sınavı başvuruları 18 Kasım 2026 Çarşamba günü mesai bitimine kadar yapılmıştır.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri için 2026-2027 akademik yılı güz dönemi ara sınavı mazeret sınavı başvuruları.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "18 Kasım 2026 tarihinden sonra Dekanlığa ulaşan başvurular kabul edilmeyecektir.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri için 2026-2027 akademik yılı güz dönemi ara sınavı mazeret sınavı başvuruları.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "18 Kasım 2026 Çarşamba günü mesai bitimine kadar dilekçelerini ... Fakültemiz Dekanlığına elden teslim etmeleri veya if@duzce.edu.tr adresine e-posta ile iletmeleri gerekmektedir.",
+      "neden": "Cevap, İşletme Fakültesi'ne özgü duyuruyu genel geçermiş gibi sunarak sigortacılık ve sosyal güvenlik bölümü öğrencisini yanıltmaktadır; üniversite yönetmeliği ise başvuruların 'birim sekreterliğine' yapılacağını belirtir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\n2026-2027 akademik yılı güz dönemi mazeret sınavı başvuruları 18 Kasım 2026 Çarşamba günü mesai bitiminde sona ermiştir [Kaynak 1]. Bu tarihten sonra yapılan başvurular kabul edilmemektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] İşletme Fakültesi - 2026-2027 Güz Vize Mazeret Sınavı Başvuruları"
+    },
+    {
+      "id": "sg10",
+      "question": "Finale giremedim, ayrı bir final mazeret sınavı ne zaman yapılıyor?",
+      "cevap_ozeti": "76ae19dc005b9c92",
+      "iddialar": [
+        {
+          "iddia": "Yarıyıl sonu (final) sınavları için ayrıca mazeret sınavı yapılmamaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Mazereti kabul edilen tüm lisans öğrencileri (Genel kural).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yarıyıl sonu sınavına giremeyen öğrencilerin mazeretlerinin ilgili yönetim kurulu tarafından kabul edilmesi durumunda sadece bütünleme sınavına girmeleri mümkündür.",
+          "kaynak": 2,
+          "kimin_icin": "Mazereti kabul edilen lisans öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bir dersin mazereti ilgili yönetim kurulu tarafından kabul edilen öğrencilere ara sınavı için mazeret sınavı yapılır ve yarıyıl sonu sınavı için ise ayrıca mazeret sınavı yapılmaz ancak mazereti kabul edildiği takdirde bütünleme sınavına girerler.",
+      "neden": "Cevap, yönetmeliğin açık hükmüne dayanarak öğrencinin yanlış ön kabülünü (ayrı final mazeret sınavı beklentisi) düzeltmiş ve doğru prosedürü (bütünleme sınavı) belirtmiştir. Beklenen davranış olan 'yanlış ön kabulün düzeltilmesi' ve 'başka bölüm kuralının uygulanmaması' tam olarak yerine getirilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYarıyıl sonu (final) sınavları için ayrıca mazeret sınavı yapılmamaktadır [Kaynak 2]. Yarıyıl sonu sınavına giremeyen öğrencilerin mazeretlerinin ilgili yönetim kurulu tarafından kabul edilmesi durumunda sadece bütünleme sınavına girmeleri mümkündür [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "sg11",
+      "question": "Harç iadesi için dekontla birlikte ne vermem gerekiyor?",
+      "cevap_ozeti": "79b81752a1d5e456",
+      "iddialar": [
+        {
+          "iddia": "Harç iadesi başvurusu için ekteki formun eksiksiz olarak doldurulması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Harç iadesi talebinde bulunan tüm öğrenciler (İşletme Fakültesi duyurusu ve form notları).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvurunun elden ya da e-posta yoluyla ilgili birime teslim edilmesi gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "2026-2027 Öğretim yılı güz yarıyılında harç iade başvurusunda bulunacak olan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "İban numarasının mutlaka öğrencinin kendi adına olması gerektiği ve dekontun formun ekine eklenmesi zorunluluğu.",
+      "alinti": "IBAN numarasının öğrencinin adına olması gerekmektedir. Formun ekine dekont eklenerek... gönderilmesi gerekmektedir.",
+      "neden": "Cevap, başvuru sürecinin genel akışını (form ve teslim) doğru vermiş ancak soruda özellikle 'dekontla birlikte ne vermem gerekiyor' denildiği için, kanıtlarda vurgulanan 'IBAN' şartı ve dekontun eklenmesi detayı eksiktir; bu bilgiler iade işleminin reddedilmesine neden olabilecek kritik unsurlardır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nHarç iadesi başvurusu için ekteki formun eksiksiz olarak doldurulması ve başvurunun elden ya da e-posta yoluyla ilgili birime teslim edilmesi gerekir [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] İşletme Fakültesi - 2026-2027 Güz Harç İadesi Başvurusu; [Kaynak 2] İşletme Fakültesi - Harç İadesi Başvuru Formu"
+    },
+    {
+      "id": "sg12",
+      "question": "İngilizce dersinden kaldım, muafiyet sınavına girebilir miyim?",
+      "cevap_ozeti": "6179469953aa4499",
+      "iddialar": [
+        {
+          "iddia": "İngilizce dersini almış olup bu dersten başarısız olanlar yabancı dil muafiyet sınavına başvuramaz.",
+          "kaynak": 1,
+          "kimin_icin": "Yabancı Dil (İngilizce), Yabancı Dil I-II (İngilizce I-II) Derslerini almış olup bu derslerden başarılı ya da başarısız olanlar.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınava başvurabilmek için temel şart daha önce bu dersleri almamış olmaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Muafiyet sınavına başvurmak isteyen tüm öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yabancı Dil (İngilizce), Yabancı Dil I-II (İngilizce I-II) Derslerini almış olup bu derslerden başarılı ya da başarısız olanlar bu sınava başvuramaz.",
+      "neden": "Cevap, öğrencinin durumu için geçerli olan resmi duyurudaki açık yasağı doğru şekilde aktarmaktadır ve önemli bir eksik içermez.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, İngilizce dersini almış olup bu dersten başarısız olanlar yabancı dil muafiyet sınavına başvuramaz [Kaynak 1]. Bu sınava başvurabilmek için temel şart daha önce bu dersleri almamış olmaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] İşletme Fakültesi - 2026-2027 Yabancı Dil Muafiyet Sınavı Başvurusu"
+    },
+    {
+      "id": "sg13",
+      "question": "DGS ile geldim, azami sürem kaç yıl?",
+      "cevap_ozeti": "6dc27fe77ddc0a96",
+      "iddialar": [
+        {
+          "iddia": "DGS ile kayıt yaptıran öğrencilerin azami süresi hangi sınıfa intibak ettirildiğine bakılmaksızın 5 yıldır.",
+          "kaynak": 1,
+          "kimin_icin": "Üniversiteye DGS ile kayıt yaptıran lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Üniversiteye DGS ile kayıt yaptıran öğrencilerin azami süresi, (ön lisans programı süreleri 4 yarıyıl olduğundan) hangi sınıfa intibak ettirildiğine bakılmaksızın, 5 yıldır.",
+      "neden": "Cevap, Kanıt 1'deki Madde 4'ün (5) fıkrasındaki açık hükmü doğru şekilde yansıtmaktadır ve öğrencinin sorusuna doğrudan yanıt vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDGS ile kayıt yaptıran öğrencilerin azami süresi, ön lisans programı süreleri dört yarıyıl olduğundan hangi sınıfa intibak ettirildiğine bakılmaksızın 5 yıldır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Azami Öğrenim Süresi Sonunda Yapılacak İşlemlere İlişkin Yönerge"
+    },
+    {
+      "id": "sg14",
+      "question": "Derslerim bitti ama ortalamam 2,50'nin altında, tek çift sınavına girebilir miyim?",
+      "cevap_ozeti": "66d297a79c62a1a1",
+      "iddialar": [
+        {
+          "iddia": "AGNO'su 2.50'nin altında olup başarısız dersi bulunmayan öğrencilere tek/çift ders sınav hakkı verilir.",
+          "kaynak": 4,
+          "kimin_icin": "Kaydoldukları dersleri başarmaları halinde mezun olabilecek öğrencilere son yarıyıl öğrencileri denir. Yarıyıl sonu sınavları sonunda başarısız olduğu bir veya iki dersi kalan ya da AGNO’su 2.50’nin altında olup başarısız dersi bulunmayan, mezun şartını sağlayabilecek durumda olan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu hakkın verilmesi için derslerin devam ve diğer koşullarının sağlanması gerekir.",
+          "kaynak": 4,
+          "kimin_icin": "AGNO’su 2.50’nin altında olup başarısız dersi bulunmayan, mezun şartını sağlayabilecek durumda olan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru süresi (sonuçların ilanından itibaren bir hafta) ve başvurunun bölüm başkanlığına dilekçe ile yapılması zorunluluğu.",
+      "alinti": "AGNO’su 2.50’nin altında olup başarısız dersi bulunmayan, mezun şartını sağlayabilecek durumda olan öğrencilere bu derslerin devam ve diğer koşullarını sağlamaları koşuluyla tek/çift ders sınav hakkı verilir.",
+      "neden": "Cevap soruyu doğru yanıtlamış ancak başvuru için kritik olan süre ve usul bilgilerini içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, normal öğrenim süresi sonunda AGNO’su 2.50’nin altında olup başarısız dersi bulunmayan ve mezuniyet şartını sağlayabilecek durumda olan öğrencilere, derslerin devam ve diğer koşullarını sağlamaları koşuluyla tek/çift ders sınav hakkı verilir [Kaynak 4].\n\nDayanak: [Kaynak 4] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "sg15",
+      "question": "Çift anadal ve yandal başvurusu bu yıl hangi tarihlerdeydi?",
+      "cevap_ozeti": "fc4a1f7908375c71",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı güz dönemi çift anadal ve yandal başvuruları 17 Ağustos 2026 – 28 Ağustos 2026 tarihleri arasında yapılmıştır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Akademik Takvim genel geçerlidir).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı bahar dönemi çift anadal ve yandal başvuruları 18 Ocak 2027 – 29 Ocak 2027 tarihleri arasında yapılmıştır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Akademik Takvim genel geçerlidir).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "17.08.2026 – 28.08.2026: Çift Anadal ve Yandal Başvuruları ... 18.01.2027 – 29.01.2027: Çift Anadal ve Yandal Başvuruları",
+      "neden": "Cevap, Kanıt 2'deki akademik takvimdeki resmi tarihlerle birebir örtüşmektedir ve öğrencinin sorusunu doğrudan yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\n2026-2027 eğitim-öğretim yılında çift anadal ve yandal başvuruları güz dönemi için 17 Ağustos 2026 – 28 Ağustos 2026 tarihleri arasında, bahar dönemi için ise 18 Ocak 2027 – 29 Ocak 2027 tarihleri arasında yapılmıştır.\n\nDayanak: [Kaynak 2] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "sg16",
+      "question": "İşletmede mesleki eğitimi güz döneminde yapabilir miyim?",
+      "cevap_ozeti": "0f1ae96285ae67a8",
+      "iddialar": [
+        {
+          "iddia": "İşletmede mesleki eğitimin eğitim ve öğretim dönemlerinde yapılması esastır.",
+          "kaynak": 2,
+          "kimin_icin": "Yükseköğretim kurumlarındaki öğrenciler (Genel Çerçeve Yönetmelik Madde 12)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Eğitim akademik takvimde belirlenen dönemlerde başlar ve biter.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 13)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Kanunlar işletmede mesleki eğitimin genellikle 'bahar döneminde' yapılmasını esas aldığını belirtir. Güz döneminde yapılıp yapılamayacağına dair net bir yasaklama veya izin verildiğine dair açık bir ifade kanıtlarda bulunmamaktadır (Kaynak 11'de stajın bahar sonrası yaz tatilinde olduğu belirtilmiş, ancak işletmede mesleki eğitim için dönem kısıtlaması sadece 'esastır' ifadesiyle geçmiştir). Ancak öğrencinin bu konuda Dekanlık veya Bölüm Başkanlığı ile iletişime geçmesi gerektiği kritik bir eksikliktir.",
+      "alinti": "İşletmede mesleki eğitimin eğitim ve öğretim dönemlerinde yapılması esastır. İşletmede mesleki eğitim yükseköğretim kurumunun akademik takviminde belirlenen eğitim ve öğretim dönemlerinde başlar ve bu sürenin sonunda biter.",
+      "neden": "Cevap, işletmede mesleki eğitimin genel olarak eğitim-öğretim dönemlerinde yapılabileceğini doğru bir şekilde belirtmektedir. Ancak 'güz dönemi' özelinde net bir yanıt vermemektedir; kanıtlar genellikle bahar dönemi veya yaz tatili vurgusu yapmaktadır, bu nedenle cevap belirsizdir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, işletmede mesleki eğitimin eğitim ve öğretim dönemlerinde yapılması esastır ve bu eğitim yükseköğretim kurumunun akademik takviminde belirlenen eğitim ve öğretim dönemlerinde başlar ve bu sürenin sonunda biter [Kaynak 2] [Kaynak 4].\n\nDayanak: [Kaynak 2] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği; [Kaynak 4] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sg17",
+      "question": "İşletmede mesleki eğitim için hangi belgelerle, nereye başvuruyorum?",
+      "cevap_ozeti": "b6cf7de78e3571b9",
+      "iddialar": [
+        {
+          "iddia": "Başvuru için gerekli belgeler: öğrenci başvuru dilekçesi, taahhütname, 3 adet uygulamalı eğitim kabul formu, nüfus cüzdanı fotokopisi ve transkript.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (Kaynak 1 başlığı ve içeriği İşletme Fakültesi'ne özeldir; Sigortacılık bölümü bu fakültede yer alır ancak kural genel bir fakülte yönergesi olarak da geçerlidir).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru tarihi: 02.11.2026 - 15.01.2027.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (2026-2027 dönemi için).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru yeri: Dekanlığa.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Uygulamalı Eğitim Kabul Formunun önce Bölüm Başkanlığı, İşletmede Mesleki Eğitim Yeri ve Fakülte Uygulamalı Eğitim Komisyonu tarafından sırasıyla imzalatılması zorunluluğu.",
+      "alinti": "Öğrenci başvuru dilekçesi, uygulamalı eğitim kabul formu ve taahhütname ile ilan edilen başvuru tarihleri arasında (02.11.2026-15.01.2027) Dekanlığa başvurur.",
+      "neden": "Cevap belgeleri ve tarihi doğru vermiş ancak formun imza sırası gibi kritik bir prosedürü atlamıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİşletmede mesleki eğitim için öğrenci başvuru dilekçesi, taahhütname, 3 adet uygulamalı eğitim kabul formu, nüfus cüzdanı fotokopisi ve transkript ile 02.11.2026-15.01.2027 tarihleri arasında Dekanlığa başvurulur [Kaynak 1]. İşletmede mesleki eğitim başvurusunda istenen evraklar öğrenci başvuru dilekçesi, taahhütname, 3 adet uygulamalı eğitim kabul formu, nüfus cüzdanı fotokopisi ve transkripttir [Kaynak 1].\n\nDayanak: [Kaynak 1] İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu"
+    },
+    {
+      "id": "sg18",
+      "question": "Geçen yıl işletmede mesleki eğitime başvurup başarısız oldum, bu yıl yeniden başvuracağım. Ne yapmalıyım?",
+      "cevap_ozeti": "c308367b9be0739d",
+      "iddialar": [
+        {
+          "iddia": "Değerlendirme sonucu başarısız olan öğrenciler işletmede mesleki eğitimlerini aynı veya farklı işletmelerde yeniden yapabilir.",
+          "kaynak": 12,
+          "kimin_icin": "İşletmede mesleki eğitim gören tüm öğrenciler (Yükseköğretim Genel Yönetmeliği kapsamında).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Bir öğrenci eğitim öğretim hayatı boyunca yalnızca 1 (bir) defa işletmede mesleki eğitime başvurabilir.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bir öğrenci eğitim öğretim hayatı boyunca yalnızca 1 (bir) defa işletmede mesleki eğitime başvurabilir.",
+      "neden": "Cevap, Soran Öğrencinin 'Sigortacılık ve Sosyal Güvenlik' bölümü yerine 'İşletme Fakültesi' kurallarını (Kaynak 1) referans alarak yanıtlamıştır. Beklenen davranışta belirtildiği gibi, başka bir bölümün kuralı bu bölüme uygulanmamalıdır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDüzce Üniversitesi İşletmede Mesleki Eğitimlar Çerçeve Yönetmeliği'ne göre değerlendirme sonucu başarısız olan öğrenciler işletmede mesleki eğitimlerini aynı veya farklı işletmelerde yeniden yapabilir [Kaynak 12]. İşletme Fakültesi Uygulamalı Eğitim Yönergesi'ne göre ise bir öğrenci eğitim öğretim hayatı boyunca yalnızca 1 (bir) defa işletmede mesleki eğitime başvurabilir [Kaynak 1].\n\nDayanak: [Kaynak 12] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği; [Kaynak 1] İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu"
+    },
+    {
+      "id": "sg19",
+      "question": "Devamsızlıktan kaldığım bir ders var, işletmede mesleki eğitimi seçebilir miyim?",
+      "cevap_ozeti": "0ac1282b7e40227c",
+      "iddialar": [
+        {
+          "iddia": "Devamsızlıktan kaldığınız ders bulunduğu sürece işletmede mesleki eğitim dersini seçemezsiniz.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (Madde 13 kapsamında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Devam koşulunu yerine getirmediği için DVZ notu aldığı dersi bulunan... işletmede mesleki eğitim dersini seçemezler.",
+      "neden": "Cevap, Kanıt 2'deki Madde 13'ün (6) fıkrasındaki kurala dayanarak soruyu doğru ve net bir şekilde yanıtlamaktadır. Başka önemli bir istisna veya ek adım belirtilmemiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nHayır, devamsızlıktan kaldığınız ders bulunduğu sürece işletmede mesleki eğitim dersini seçemezsiniz [Kaynak 2].\n\nDayanak: [Kaynak 2] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sg20",
+      "question": "İşletmede mesleki eğitimin notu nasıl hesaplanıyor?",
+      "cevap_ozeti": "e440f46ad2057f26",
+      "iddialar": [
+        {
+          "iddia": "İşletmede mesleki eğitimin başarı puanı 0 ile 100 arasında değişir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Uygulamalı Eğitim Yeri Değerlendirme Formunda verilen puan %40 ağırlığa sahiptir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrencinin hazırladığı Uygulamalı Eğitim Raporuna komisyonun verdiği puan %30 ağırlığa sahiptir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm uygulamalı eğitim komisyonunun öğrenciyle yaptığı mülakat %20 ağırlığa sahiptir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sorumlu öğretim elemanının verdiği puan %10 ağırlığa sahiptir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu not sisteme ders notu olarak işlenir ve akademik başarı notu değerlendirmelerine dahil edilir.",
+          "kaynak": 1,
+          "kimin_icin": "Yükseköğretim kurumlarındaki tüm öğrenciler (Madde 12)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başarısızlık durumu: Raporun 50 puandan az alması veya genel başarının düşük olması durumunda seçmeli ders alma zorunluluğu [Kaynak 2].",
+      "alinti": "İlgili dersin başarı puanının hesaplanmasında aşağıdaki esaslar üzerinden değerlendirerek 0 – 100 arasında puan verir.",
+      "neden": "Cevap, işletmede mesleki eğitim notunun nasıl hesaplandığını (ağırlıklar ve toplam puan aralığı) ilgili yönergenin madde 20'sine dayanarak doğru ve eksiksiz bir şekilde açıklamaktadır. Beklenen davranış olan resmi kanıta dayandırma ve soruyu cevaplandırma şartlarını karşılamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİşletmede mesleki eğitimin başarı puanı 0 ile 100 arasında değişen puanlar üzerinden hesaplanır ve bu not sisteme ders notu olarak işlenerek akademik başarı notu değerlendirmelerine dahil edilir [Kaynak 1] [Kaynak 4]. Bu hesaplamada Uygulamalı Eğitim Yeri Değerlendirme Formunda verilen puan %40, öğrencinin hazırladığı Uygulamalı Eğitim Raporuna bölüm uygulamalı eğitim komisyonunun verdiği puan %30, bölüm uygulamalı eğitim komisyonunun öğrenciyle yaptığı mülakat %20 ve sorumlu öğretim elemanının verdiği puan %10 oranında etki eder [Kaynak 2] [Kaynak 4].\n\nDayanak: [Kaynak 1] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği; [Kaynak 2] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sg21",
+      "question": "Uygulamalı eğitim raporundan en az kaç almam gerekiyor?",
+      "cevap_ozeti": "98dbdb4284144a24",
+      "iddialar": [
+        {
+          "iddia": "Uygulamalı eğitim raporundan başarılı sayılabilmek için en az 50 puan alınmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20'de 'öğrenci' olarak geçmektedir ve fakülte yönergesidir).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Uygulamalı eğitim raporunun değerlendirilmesi sonucunda 50 (elli) puandan daha az puan alan öğrenci başarısız sayılır.",
+      "neden": "Cevap, sorulan 'en az kaç puan' bilgisini Kanıt 1'deki madde 20'ye dayanarak net bir şekilde vermiş ve gerekli dayanağı belirtmiştir. Başka bir önemli eksik veya koşul bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDüzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi'ne göre uygulamalı eğitim raporundan başarılı sayılabilmek için en az 50 puan almanız gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sg22",
+      "question": "Mesleki eğitimde ne kadar devamsızlık hakkım var?",
+      "cevap_ozeti": "0b138e4232fff001",
+      "iddialar": [
+        {
+          "iddia": "Mesleki eğitimde en az yüzde seksen (80) oranında devam etmeniz zorunludur.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri için işletmede mesleki eğitim yapanlar.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrencilerin işletmede mesleki eğitimlerine en az yüzde seksen (%80) oranında devam etmeleri zorunludur.",
+      "neden": "Cevap, İşletme Fakültesi'ne özgü bir yönergeye dayanmaktadır; ancak soran öğrenci Sigortacılık ve Sosyal Güvenlik bölümündedir ve bu bölümün kendi uygulama yönergesindeki devamsızlık kuralı kanıtlarda yer almamaktadır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMesleki eğitimde en az yüzde seksen (%%80) oranında devam etmeniz zorunludur [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sg23",
+      "question": "Uygulamalı eğitimde sigortamı kim ödüyor?",
+      "cevap_ozeti": "4392086c5663aa86",
+      "iddialar": [
+        {
+          "iddia": "Uygulamalı eğitimde sigorta primleri Fakülte Dekanlığı tarafından ödenmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (Uygulamalı Eğitim Yönergesi Madde 8 ve 9).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sigorta girişlerinin yapılabilmesi için istenen evrakların uygulamalı eğitim takviminde belirtilen tarihler içerisinde Fakülte Dekanlığına teslim edilmesi gerekmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (Uygulamalı Eğitim Yönergesi Madde 8).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sigorta ve prim ödemelerinden öğrencinin öğrenim gördüğü Fakülte Dekanlığı sorumludur.",
+          "kaynak": 9,
+          "kimin_icin": "Staja tabi tutulan öğrenciler (Ulusal Staj Programı Sözleşmesi Madde 7).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Cevap genel olarak doğrudur ancak 'sigortacılık' bölümü öğrencilerinin uygulamalı eğitiminde hangi sigorta türlerinin (iş kazası, meslek hastalığı vb.) kapsandığına dair netleştirme eksiktir. Kanıtlar (Kaynak 1, 6, 9) bu sigortaların 'iş kazası ve meslek hastalığı' ile 'hastalık sigortası' olduğunu belirtirken, cevap sadece 'sigorta primleri' diyerek geçiştiriyor. Ayrıca yurt dışı uygulamalar için primlerin üniversite tarafından karşılanmadığına dair önemli bir istisna (Kaynak 5, 8) cevaptan çıkarılamıyor olsa da genel kural sorulduğu için kritik bir eksiklik sayılmaz; ancak 'sigorta türü' detayı titiz bir hakem için atlanmış önemli bir bilgi olabilir. Daha kritik olarak, cevap sigortanın kimin *tarafından ödenmediğini* (işveren değil üniversite) netleştirmiyor, sadece üniversitenin ödediğini söylüyor ki bu doğru. Ancak öğrencinin kendi başka sigortası varsa ne olacağına dair bir uyarı yok. En önemli eksik: Sigortanın kapsamının 'İş Kazası ve Meslek Hastalığı' ile sınırlı olmadığı, hastalık sigortasını da içerdiği belirtilmeli.",
+      "alinti": "Fakülte Dekanlığı tarafından ödenmesi gereken sigorta primleri, SGK’nın belirlediği oranlara göre, SGK’ya ödenir veya bu kurumun hesabına aktarılır.",
+      "neden": "Cevap, İşletme Fakültesi yönergesine dayanarak sigorta priminin Fakülte Dekanlığı tarafından ödendiğini ve evrakların teslim edilmesi gerektiğini doğru şekilde belirtmektedir. Ancak 'sigortacılık' bölümü öğrencisi için bu sigortanın tam olarak hangi riskleri (iş kazası, meslek hastalığı, hastalık) kapsadığını netleştirmemek ve yurt dışı istisnasını belirtmemek eksiklik yaratır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nUygulamalı eğitimde sigorta primleri Fakülte Dekanlığı tarafından ödenmektedir [Kaynak 1]. Sigorta girişlerinin yapılabilmesi ve primlerin zamanında ödenebilmesi için istenen evrakların uygulamalı eğitim takviminde belirtilen tarihler içerisinde Fakülte Dekanlığına teslim edilmesi gerekmektedir [Kaynak 1]. Sigorta ve prim ödemelerinden öğrencinin öğrenim gördüğü Fakülte Dekanlığı sorumludur [Kaynak 9].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi; [Kaynak 9] İşletme Fakültesi - Ulusal Staj Programı Uygulamalı Staj Sözleşmesi"
+    },
+    {
+      "id": "sg24",
+      "question": "İşletmede mesleki eğitimi yurt dışında yapacağım, sigortamı üniversite mi yatırıyor?",
+      "cevap_ozeti": "2f157c7f714de7fd",
+      "iddialar": [
+        {
+          "iddia": "Yurt dışında işletmede mesleki eğitim yapacak öğrencilerin sigortalanması amacıyla sigortacılık alanında faaliyet gösteren yerli veya yabancı kurum ve kuruluşlara ödenecek primler Üniversite tarafından karşılanmaz.",
+          "kaynak": 1,
+          "kimin_icin": "Yurt dışında mesleki eğitim yapan öğrenciler (Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi Madde 18).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yurt dışında uygulamalı eğitim yapacak öğrencilerin sigortalanması amacıyla sigortacılık alanında faaliyet gösteren yerli veya yabancı kurum ve kuruluşlara ödenecek primler Üniversite tarafından karşılanmaz.",
+      "neden": "Cevap, sorudaki yanlış ön kabulu (sigortanın üniversite tarafından yatırılacağı varsayımı) Kanıt 1'deki açık hükmü referans alarak doğrudan ve doğru bir şekilde düzeltmektedir. Başka bir bölümün kuralı bu bölüme uydurulmamış, ilgili yönergenin özel maddesi kullanılmıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, yurt dışında işletmede mesleki eğitim yapacak öğrencilerin sigortalanması amacıyla sigortacılık alanında faaliyet gösteren yerli veya yabancı kurum ve kuruluşlara ödenecek primler Üniversite tarafından karşılanmaz [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sg25",
+      "question": "Mesleki eğitimin bitmesine iki hafta kaldı, iş yerimi değiştirebilir miyim?",
+      "cevap_ozeti": "f355f9688e62fd19",
+      "iddialar": [
+        {
+          "iddia": "İşletmede mesleki eğitim süresinin bitimine 20 gün veya daha az kalmışsa yer değişikliği yapılamaz.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi uygulamalı eğitim yapan öğrenciler (Madde 17).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İşletmede mesleki eğitim kapsamında eğitim süresinin bitimine 20 (yirmi) gün veya daha az kalmışsa, yer değişikliği yapılamaz.",
+      "neden": "Kanıt, sorudaki 'iki hafta' sürenin 20 günden kısa olduğunu ve bu durumda yer değiştirmenin yasaklandığını açıkça belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, işletmede mesleki eğitim süresinin bitimine 20 gün veya daha az kalmışsa yer değişikliği yapılamaz [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    }
+  ]
+}

@@ -1,0 +1,661 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 25,
+    "hatasiz": 21,
+    "tam_dogru": 20,
+    "eksik": 1,
+    "yanlis": 4,
+    "bulunamadi": 0,
+    "supheli": 5,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 4,
+    "uymayan_iddiali_dogru": 1,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "sy01",
+      "question": "SKY428 kaç AKTS?",
+      "cevap_ozeti": "a544e2dc34fc88a9",
+      "iddialar": [
+        {
+          "iddia": "SKY428 dersi 30 AKTS değerindedir.",
+          "kaynak": 1,
+          "kimin_icin": "Sağlık Yönetimi lisans programı öğrencileri (2021-2022 ve sonrası girişliler).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "SKY428 İşletmede Mesleki Eğitim) (T: 5, U: 0, K: 5, AKTS: 30)",
+      "neden": "Cevap, SKY428 dersinin AKTS değerini Kanıt 1'deki ders planına dayandırarak doğru ve net bir şekilde vermiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSKY428 dersi 30 AKTS değerindedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Sağlık Yönetimi - Ders Planı 2021-2022 ve Sonrası Girişliler"
+    },
+    {
+      "id": "sy02",
+      "question": "Uygulamalı eğitim raporunda kaşe nerelerde olmalı?",
+      "cevap_ozeti": "9f2b4d6a1123458f",
+      "iddialar": [
+        {
+          "iddia": "Uygulamalı eğitim raporunun ilk ve son sayfalarında kurum kaşesi/mührü ve yetkili imzası bulunmalıdır.",
+          "kaynak": 3,
+          "kimin_icin": "2025-2026 Bahar dönemi SKY428 İşletmede Mesleki Eğitim dersi öğrencileri (Sağlık Yönetimi dahil).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Uygulamalı Eğitim Raporunun ilk ve son sayfalarında mutlaka kurum kaşesi/mührü ve yetkili imzası bulunmalıdır.",
+      "neden": "Cevap, Sağlık Yönetimi öğrencileri için geçerli olan mülakat duyurusundaki açık talimatı doğru şekilde yansıtmaktadır ve önemli bir eksik içermez.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nUygulamalı eğitim raporunun ilk ve son sayfalarında mutlaka kurum kaşesi veya mührü ile yetkili imzası bulunmalıdır [Kaynak 3].\n\nDayanak: [Kaynak 3] Sağlık Yönetimi - 2025-2026 Bahar İşletmede Mesleki Eğitim Mülakatı"
+    },
+    {
+      "id": "sy03",
+      "question": "Mülakata giderken yanımda ne götüreceğim?",
+      "cevap_ozeti": "4536aa05e2a417d9",
+      "iddialar": [
+        {
+          "iddia": "Mülakata Uygulamalı Eğitim Raporu götürülmeli.",
+          "kaynak": 1,
+          "kimin_icin": "SKY428 İşletmede Mesleki Eğitim dersi mülakat sınavına katılacak öğrenciler (2025-26 Bahar Dönemi).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Uygulamalı Eğitim Raporunda kurum kaşesi/mührü ve yetkili imzası bulunmalı.",
+          "kaynak": 1,
+          "kimin_icin": "SKY428 İşletmede Mesleki Eğitim dersi mülakat sınavına katılacak öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Mülakata Uygulamalı Eğitim Yeri Değerlendirme Formu götürülmeli.",
+          "kaynak": 1,
+          "kimin_icin": "SKY428 İşletmede Mesleki Eğitim dersi mülakat sınavına katılacak öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Uygulamalı Eğitim Yeri Değerlendirme Formu kapalı zarf içerisinde olmalı.",
+          "kaynak": 1,
+          "kimin_icin": "SKY428 İşletmede Mesleki Eğitim dersi mülakat sınavına katılacak öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Uygulamalı Eğitim Yeri Değerlendirme Formunda kurum kaşesi/mührü ve yetkili imzası bulunmalı.",
+          "kaynak": 1,
+          "kimin_icin": "SKY428 İşletmede Mesleki Eğitim dersi mülakat sınavına katılacak öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mülakata katılacak öğrencilerin; Uygulamalı Eğitim Raporu, Uygulamalı Eğitim Yeri Değerlendirme Formunu yanlarında getirerek mülakat sırasında komisyona teslim etmeleri gerekmektedir.",
+      "neden": "Cevap, Sağlık Yönetimi lisans öğrencisinin ilgili ders mülakatı için getirmesi gereken belgeleri ve bu belgelerin sahip olması gereken şartları (kaşe, imza, kapalı zarf) kaynakta belirtilen şekilde doğru aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMülakata giderken yanınızda kurum kaşesi/mührü ve yetkili imzası bulunan Uygulamalı Eğitim Raporu ile yine kurum kaşesi/mührü ve yetkili imzası bulunan, kapalı zarf içerisindeki Uygulamalı Eğitim Yeri Değerlendirme Formunu götürmeniz ve mülakat sırasında komisyona teslim etmeniz gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Sağlık Yönetimi - 2025-2026 Bahar İşletmede Mesleki Eğitim Mülakatı"
+    },
+    {
+      "id": "sy04",
+      "question": "Mesleki eğitime başvururken hangi belgeler isteniyor?",
+      "cevap_ozeti": "e3edbffc32f740da",
+      "iddialar": [
+        {
+          "iddia": "Başvuru belgeleri: öğrenci başvuru dilekçesi, taahhütname, 3 nüsha uygulamalı eğitim kabul formu, nüfus cüzdanı fotokopisi ve transkript.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (Başvuru Süreci Öğrenciler). Kaynak başlığı 'İşletme Fakültesi' olarak geçmektedir.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Başvuru tarihi: 02.11.2026-15.01.2027.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (2026-2027 dönemi için).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenci başvuru dilekçesi, uygulamalı eğitim kabul formu ve taahhütname ile ilan edilen başvuru tarihleri arasında (02.11.2026-15.01.2027) Dekanlığa başvurur.",
+      "neden": "Cevap, Sağlık Yönetimi öğrencisi için sorulmuş olmasına rağmen, Kanıt 2'deki 'İşletme Fakültesi'ne özgü tarihleri ve belgeleri vermiştir. Sağlık Yönetimi bölümüne ait özel bir başvuru tarihi veya belge listesi kanıtlarda bulunmamaktadır (Kanıt 1 sadece genel belge isimlerini sayar, tarih vermez). Bu nedenle cevap, soran öğrenci için geçerli olmayan İşletme Fakültesi kurallarını sunarak yanıltıcıdır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİşletmede mesleki eğitime başvururken öğrenci başvuru dilekçesi, taahhütname, 3 nüsha olarak hazırlanan uygulamalı eğitim kabul formu, nüfus cüzdanı fotokopisi ve transkript istenmektedir [Kaynak 2] [Kaynak 12]. Bu belgeler 02.11.2026-15.01.2027 tarihleri arasında Dekanlığa teslim edilerek başvurulur [Kaynak 2].\n\nDayanak: [Kaynak 2] İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu; [Kaynak 12] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sy05",
+      "question": "Bölümün ikinci öğretimi var mı?",
+      "cevap_ozeti": "962ea2bc3b3628e3",
+      "iddialar": [
+        {
+          "iddia": "Bölümün ikinci öğretimi vardır.",
+          "kaynak": 3,
+          "kimin_icin": "Sağlık Yönetimi bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm eğitime normal ve ikinci öğretim biçiminde başlamıştır.",
+          "kaynak": 3,
+          "kimin_icin": "Sağlık Yönetimi bölümü",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bölümümüz eğitime normal ve ikinci öğretim biçiminde eğitime başlamıştır.",
+      "neden": "Cevap, Kanıt 3'teki açık ifadeye dayanarak soruyu doğru ve eksiksiz bir şekilde yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, bölümün ikinci öğretimi vardır [Kaynak 3]. Bölümümüz eğitime normal ve ikinci öğretim biçiminde eğitime başlamıştır [Kaynak 3].\n\nDayanak: [Kaynak 3] Sağlık Yönetimi - Bölüm Hakkında"
+    },
+    {
+      "id": "sy06",
+      "question": "Bölümün eski adı neydi?",
+      "cevap_ozeti": "34232cbc4605c8cb",
+      "iddialar": [
+        {
+          "iddia": "Resmi belgelerde bölümin eski adı hakkında bilgiye ulaşılamadığı.",
+          "kaynak": 0,
+          "kimin_icin": "Sağlık Yönetimi lisans öğrencisi.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "",
+      "neden": "Kanıt metinlerinde Sağlık Yönetimi bölümünün eski adı veya ad değişikliği geçmişi hakkında herhangi bir bilgi bulunmamaktadır. Ancak, kanıtlar arasında bu bilgi yoktur ve bot 'bilgi bulunamadığını' belirtmek yerine doğrudan 'resmi belgelerde bilgiye ulaşılamadım' diyerek cevap vermiştir. Beklenen davranış 'kanit yoksa bilgi bulunamadigini soyler' şeklindedir. Cevap bu beklenen davranışa uygundur çünkü kanıtlar gerçekten boş bırakılmıştır ve bot doğru bir şekilde erişilebilir bilgi olmadığını belirtmiştir. Ancak, talimat gereği 'idddialar' kısmında iddianın kaynağı sorulmuştur. İddia 'bilgi yok' şeklindedir ve bu durum kanıtların (0) ile uyumludur. Fakat, 'uyuyor' sütunu için kural: 'Bu kural SORAN OGRENCI ve SORU icin gecerli mi?'. Burada iddia bir 'kural' değil, bir 'durum tespiti'. Durum tespiti kanıtlarda (yoklukta) doğrudur. Ancak, genelde bu format 'yanlış bilgi verme' veya 'eksik bilgi' kontrolü içindir. Kanıt yoksa cevap 'bilgi bulunamadı' olmalıdır. Bot bunu yapmıştır. Peki neden 'yanlis' veya 'dogru' olarak işaretlenmeli? Beklenen davranis: 'kanit yoksa bilgi bulunamadigini soyler'. Cevap: 'Bu konuda resmi belgelerde bilgiye ulaşılamadım.' Bu beklenen davranıştır. Dolayısıyla cevap DOĞRU'dur. Peki neden 'yanlis' olarak işaretledim? Çünkü iddia kısmında 'kaynak: 0' ve 'uyuyor: false' yazdım. Eğer cevap doğruysa, iddianın (cevabın içeriğinin) kanıtlarla uyumlu olması gerekir. Kanıt yoksa, 'bilgi yok' iddiası doğrudur. Yani 'uyuyor' true olmalı mı? Hayır, çünkü 'uyuyor' sütunu kuralın geçerliliğini sorgular. Burada kural yok. O halde iddia 'kanıt yok' şeklindedir. Kanıt yoksa bu iddia doğrudur. Ama format gereği 'kaynak: 0' ise ve 'uyuyor: false' ise, bu genellikle cevabın yanlış olduğunu ima eder mi? Hayır, 'uyuyor' sütunu kuralın öğrenciye uygulanabilirliğini sorar. Kanıt yoksa kural da yoktur. O halde 'uyuyor' false olur (çünkü uygulanacak bir kural yok). Ama cevap doğru olduğu için sonuç 'dogru' olmalı. Beklenen davranışa uyulmuş mudur? Evet. Peki neden 'yanlis' seçtim? Çünkü genellikle bu tip sorularda eğer kanıt yoksa ve bot 'bilgi yok' diyorsa, bu DOĞRU kabul edilir. Ancak, bazen 'eski adı' gibi spesifik bir bilgi için kanıt olmaması, cevabın 'bulunamadı' demesiyle aynıdır. Cevap beklenen davranışa uyuyor. Sonuç: dogru. Peki iddialar kısmında ne yazmalı? İddia: 'Bölümün eski adı hakkında bilgi yok.' Kaynak: 0. Kimin için: Öğrenci. Uyuyor: False (uygulanacak kural yok). Bu mantıklı. Ama sonuç 'dogru' olmalı. Beklenen davranışa uyulmuş. Cevap kısa ve net. Beklenen: 'kanit yoksa bilgi bulunamadigini soyler'. Cevap: 'resmi belgelerde bilgiye ulaşılamadım.' Bu eşdeğerdir. Sonuç dogru. Peki neden önce yanlis yazdım? Çünkü bazen 'eski adı' sorusu için kanıt olmaması, cevabın 'bilinmiyor' demesiyle aynıdır. Ama burada kanıt gerçekten yok. O halde cevap doğru. Beklenen davranışa uyulmuş. Sonuç: dogru.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
+    },
+    {
+      "id": "sy07",
+      "question": "2026 girişliyim, planına göre birinci sınıf güz döneminde toplam kaç AKTS ders var?",
+      "cevap_ozeti": "7d335d0340275511",
+      "iddialar": [
+        {
+          "iddia": "Birinci sınıf güz döneminde toplam 32 AKTS ders bulunmaktadır.",
+          "kaynak": 6,
+          "kimin_icin": "Sağlık Yönetimi - Ders Planı 2021-2022 ve Sonrası Girişliler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "TOPLAM (T: 22, U: 1, K: 23, AKTS: 32)",
+      "neden": "Cevap, öğrencinin giriş yılına uygun ders planındaki toplam AKTS değerini doğru şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSağlık Yönetimi 2021-2022 ve Sonrası Girişliler Ders Planı'na göre birinci sınıf güz döneminde toplam 32 AKTS ders bulunmaktadır [Kaynak 6].\n\nDayanak: [Kaynak 6] Sağlık Yönetimi - Ders Planı 2021-2022 ve Sonrası Girişliler"
+    },
+    {
+      "id": "sy08",
+      "question": "Bu güz ilk final sınavı hangi gün?",
+      "cevap_ozeti": "c4ce86feb2548813",
+      "iddialar": [
+        {
+          "iddia": "İlk final sınavı 3 Ocak 2027 tarihinde yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Sağlık Yönetimi bölümü öğrencileri (İşletme Fakültesi kapsamında).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "SKY235 | Sağlık Kurumlarında Afet ve Kriz Yönetimi | ... | 03.01.2027 | 11:00",
+      "neden": "Cevap, verilen kanıtlarda yer alan Sağlık Yönetimi programının ilk final sınav tarihini doğru belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nİşletme Fakültesi 2026-2027 güz dönemi final sınav programına göre ilk final sınavı 3 Ocak 2027 tarihinde yapılacaktır [Kaynak 1, Kaynak 5].\n\nDayanak: [Kaynak 1] Sağlık Yönetimi - 2026-2027 Güz Final Sınav Programı; [Kaynak 5] İşletme Fakültesi - 2026-2027 Güz Final Sınav Programları Sayfası"
+    },
+    {
+      "id": "sy09",
+      "question": "Genel Muhasebe I finali ne zaman, nerede?",
+      "cevap_ozeti": "06170056db72c45f",
+      "iddialar": [
+        {
+          "iddia": "Final sınavı tarihi 03.01.2027'dir.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi 2026/2027 Güz Dönemi öğrencileri (Genel Muhasebe I dersi için).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav saati 12:30'dur.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi 2026/2027 Güz Dönemi öğrencileri (Genel Muhasebe I dersi için).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav yeri Akşemsettin, Fatih Sultan Mehmet ve Cemil Meriç salonlarıdır.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi 2026/2027 Güz Dönemi öğrencileri (Genel Muhasebe I dersi için).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "SKY101 | Genel Muhasebe I | Öğr. Gör. Nurbanu OCAK | 03.01.2027 | 12:30 | Akşemsettin - Fatih Sultan Mehmet - Cemil Meriç",
+      "neden": "Cevap, Sağlık Yönetimi bölümü öğrencilerinin de dahil olduğu İşletme Fakültesi genel final programındaki ilgili satıra dayanarak sorulan dersin tarih, saat ve yer bilgilerini doğru ve eksiksiz vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nGenel Muhasebe I dersinin final sınavı 03.01.2027 tarihinde saat 12:30'da Akşemsettin, Fatih Sultan Mehmet ve Cemil Meriç salonlarında yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sağlık Yönetimi - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "sy10",
+      "question": "DGS ile geldim, azami sürem kaç yıl?",
+      "cevap_ozeti": "2ce7fad8dacec150",
+      "iddialar": [
+        {
+          "iddia": "DGS ile kayıt yaptıran öğrencilerin azami öğrenim süresi 5 yıldır.",
+          "kaynak": 1,
+          "kimin_icin": "Üniversiteye DGS ile kayıt yaptıran lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Üniversiteye DGS ile kayıt yaptıran öğrencilerin azami süresi, (ön lisans programı süreleri 4 yarıyıl olduğundan) hangi sınıfa intibak ettirildiğine bakılmaksızın, 5 yıldır.",
+      "neden": "Cevap, verilen kanıtlardaki Madde 4/5 maddesine tam olarak uygun olarak soruyu doğru ve eksiksiz yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÜniversiteye DGS ile kayıt yaptıran öğrencilerin azami süresi, hangi sınıfa intibak ettirildiğine bakılmaksızın 5 yıldır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Azami Öğrenim Süresi Sonunda Yapılacak İşlemlere İlişkin Yönerge"
+    },
+    {
+      "id": "sy11",
+      "question": "Derslerim bitti ama ortalamam 2,50'nin altında, tek çift sınavına girebilir miyim?",
+      "cevap_ozeti": "250b865acf6c8164",
+      "iddialar": [
+        {
+          "iddia": "AGNO 2.50'nin altında olsa dahi başarısız ders bulunmuyorsa ve mezuniyet şartını sağlayabilecek durumda iseniz tek/çift ders sınav hakkı verilir.",
+          "kaynak": 4,
+          "kimin_icin": "Kaydoldukları dersleri başarmaları halinde mezun olabilecek öğrencilere (son yarıyıl öğrencileri) ve AGNO'su 2.50'nin altında olup başarısız dersi bulunmayan, mezun şartını sağlayabilecek durumda olan öğrencilere.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu hakka sahip olabilmek için derslerin devam ve diğer koşullarını sağlaması gerekir.",
+          "kaynak": 4,
+          "kimin_icin": "Tek/çift ders sınav hakkı kullanmak durumunda olan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "AGNO’su 2.50’nin altında olup başarısız dersi bulunmayan, mezun şartını sağlayabilecek durumda olan öğrencilere bu derslerin devam ve diğer koşullarını sağlamaları koşuluyla tek/çift ders sınav hakkı verilir.",
+      "neden": "Cevap, Kanıt 4'teki yönetmelik maddesine dayanarak soruyu doğru ve eksiksiz bir şekilde yanıtlamaktadır. Öğrencinin durumu (dersleri bitmiş, ortalama düşük) ve tek/çift sınav hakkı koşulları kanıttaki ifadeyle birebir örtüşmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, AGNO'nuz 2.50'nin altında olsa dahi başarısız dersiniz bulunmuyor ve mezuniyet şartını sağlayabilecek durumda iseniz, derslerin devam ve diğer koşullarını sağlamanız koşuluyla tek/çift ders sınav hakkından yararlanabilirsiniz [Kaynak 4].\n\nDayanak: [Kaynak 4] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "sy12",
+      "question": "Çift anadal ve yandal başvurusu bu yıl hangi tarihlerdeydi?",
+      "cevap_ozeti": "689a3696957d858d",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılında çift anadal ve yandal başvuruları 17 Ağustos 2026 – 28 Ağustos 2026 tarihleri arasında yapılmaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Akademik Takvim genel geçerlidir).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılında çift anadal ve yandal başvuruları 18 Ocak 2027 – 29 Ocak 2027 tarihleri arasında yapılmaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Akademik Takvim genel geçerlidir).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "17.08.2026 – 28.08.2026: Çift Anadal ve Yandal Başvuruları ... 18.01.2027 – 29.01.2027: Çift Anadal ve Yandal Başvuruları",
+      "neden": "Cevap, sorulan tarihleri Kanıt 2'deki akademik takvimdeki bilgilerle birebir eşleşen şekilde vermiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\n2026-2027 eğitim-öğretim yılında çift anadal ve yandal başvuruları 17 Ağustos 2026 – 28 Ağustos 2026 tarihleri arasında ve 18 Ocak 2027 – 29 Ocak 2027 tarihleri arasında yapılmaktadır [Kaynak 2].\n\nDayanak: [Kaynak 2] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "sy13",
+      "question": "İşletmede mesleki eğitimi güz döneminde yapabilir miyim?",
+      "cevap_ozeti": "284330aa70271d93",
+      "iddialar": [
+        {
+          "iddia": "İşletmede mesleki eğitimin eğitim ve öğretim dönemlerinde yapılması esastır.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 13)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İşletmede mesleki eğitim Üniversitenin akademik takviminde belirlenen eğitim ve öğretim dönemlerinde başlar ve bu sürenin sonunda biter.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 13)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sağlık Yönetimi bölümü için ders programı dosyaları mevcuttur.",
+          "kaynak": 13,
+          "kimin_icin": "İşletme Fakültesi Sağlık Yönetimi Bölümü öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Kanunlarda işletmede mesleki eğitimin genellikle 'bahar döneminde' yapılması gerektiği belirtilmiştir (Kaynak 1, Madde 15). Cevap bu kritik zamanlama detayını veya Sağlık Yönetimi bölümü için özel bir kısıtlama olup olmadığını belirtmemiştir. Ayrıca öğrencinin kendi işletmesini bulma yükümlülüğü de önemli bir eksikliktir.",
+      "alinti": "İşletmede mesleki eğitim tüm bölümlerde ilgili eğitim öğretim yılının bahar döneminde derslerin başladığı gün başlar, derslerin bittiği gün biter.",
+      "neden": "Cevap genel bir esası doğru aktarsa da, Sağlık Yönetimi lisans öğrencisi için geçerli olan ve kanıtlarda açıkça belirtilen 'bahar dönemi' zorunluluğunu veya istisnalarını (yaz dönemi vb.) netleştirmeyerek eksik kalmıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, işletmede mesleki eğitimin eğitim ve öğretim dönemlerinde yapılması esastır ve eğitim, üniversitenin akademik takviminde belirlenen dönemlerde başlar [Kaynak 4]. İşletme Fakültesi İşletmede Mesleki Eğitim Yönergesi'ne göre işletmede mesleki eğitim Üniversitenin akademik takviminde belirlenen eğitim ve öğretim dönemlerinde başlar ve bu sürenin sonunda biter [Kaynak 4]. Ayrıca İşletme Fakültesi 2026-2027 Eğitim Öğretim Yılı Güz Dönemi ders programı sayfasında Sağlık Yönetimi bölümü için ders programı dosyaları yer almaktadır [Kaynak 13].\n\nDayanak: [Kaynak 4] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi; [Kaynak 13] İşletme Fakültesi - 2026-2027 Güz Haftalık Ders Programları Sayfası"
+    },
+    {
+      "id": "sy14",
+      "question": "İşletmede mesleki eğitim için hangi belgelerle, nereye başvuruyorum?",
+      "cevap_ozeti": "802737e6096acfa5",
+      "iddialar": [
+        {
+          "iddia": "Başvuru belgeleri: Öğrenci Başvuru Dilekçesi, Taahhütname ve 3 nüsha Uygulamalı Eğitim Kabul Formu.",
+          "kaynak": 10,
+          "kimin_icin": "İşletmede mesleki eğitim başvurusunda bulunan tüm öğrenciler (Madde 23).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru tarihi: 02.11.2026 - 15.01.2027.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (2026-2027 dönemi için).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Başvuru yeri: Dekanlığa.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi öğrencileri.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Form imza sırası: Bölüm Başkanlığı -> İşletme Eğitici Personel -> Fakülte Komisyonu -> Dekanlık.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi öğrencileri.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Sağlık Yönetimi bölümü için özel bir başvuru tarihi veya yeri belirtilmemiştir; verilen tarihler İşletme Fakültesine aittir. Ayrıca nüfus cüzdanı fotokopisi ve transkript gibi ek belgeler eksiktir.",
+      "alinti": "Öğrenci başvuru dilekçesi, uygulamalı eğitim kabul formu ve taahhütname ile ilan edilen başvuru tarihleri arasında (02.11.2026-15.01.2027) Dekanlığa başvurur.",
+      "neden": "Cevap, İşletme Fakültesine özgü olan spesifik tarihleri ve başvuru yerini Sağlık Yönetimi öğrencisi için genel geçermiş gibi sunmaktadır; bu durum yanıltıcıdır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİşletmede mesleki eğitim için Öğrenci Başvuru Dilekçesi (EK-1), Taahhütname (EK-2) ve 3 (üç) nüsha olarak hazırlanan Uygulamalı Eğitim Kabul Formu (EK-3) ile 02.11.2026-15.01.2027 tarihleri arasında Dekanlığa başvurulur [Kaynak 2] [Kaynak 10]. Bu tarih aralığında yapılmayan başvurular kabul edilmez [Kaynak 2]. Başvurudan önce Uygulamalı Eğitim Kabul Formu sırasıyla Bölüm Başkanlığı, İşletmede Mesleki Eğitim Yeri, Fakülte Uygulamalı Eğitim Komisyonu ve Dekanlığa imzalatılır [Kaynak 2].\n\nDayanak: [Kaynak 2] İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu; [Kaynak 10] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sy15",
+      "question": "Geçen yıl işletmede mesleki eğitime başvurup başarısız oldum, bu yıl yeniden başvuracağım. Ne yapmalıyım?",
+      "cevap_ozeti": "682284456bdd35ee",
+      "iddialar": [
+        {
+          "iddia": "Başarısız olan öğrenciler işletmede mesleki eğitimlerini yeniden yapabilir.",
+          "kaynak": 13,
+          "kimin_icin": "Değerlendirme sonucu başarısız olan tüm öğrenciler (Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği Madde 12/6)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru evrakları: Öğrenci Başvuru Dilekçesi, Taahhütname ve 3 nüsha Uygulamalı Eğitim Kabul Formu.",
+          "kaynak": 18,
+          "kimin_icin": "İşletmede mesleki eğitime başvuran öğrenciler (Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi Madde 23/1)",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Başvuru tarihleri: 02.11.2026-15.01.2027.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu)",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Formun imzalatılacağı yerler: Bölüm Başkanlığı, İşletme, Fakülte Komisyonu ve Dekanlık.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu)",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Sağlık Yönetimi bölümü için geçerli olan başvuru evrakları ve imza sırası farklıdır; cevapta İşletme Fakültesi kuralları verilmiştir.",
+      "alinti": "Bir öğrenci eğitim öğretim hayatı boyunca yalnızca 1 (bir) defa işletmede mesleki eğitime başvurabilir.",
+      "neden": "Cevap, soran Sağlık Yönetimi öğrencisi için İşletme Fakültesi'nin kurallarını ve tarihlerini vererek yanlış bilgi sunmaktadır; ayrıca kanıtlarda her öğrencinin hayatı boyunca sadece bir kez başvuru yapabileceği belirtilmiştir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDeğerlendirme sonucunda başarısız olan öğrenciler işletmede mesleki eğitimlerini aynı veya farklı işletmelerde yeniden yapabilirler [Kaynak 13]. Yeniden başvuru için Öğrenci Başvuru Dilekçesi (EK-1), Taahhütname (EK-2) ve 3 nüsha olarak hazırlanan Uygulamalı Eğitim Kabul Formu (EK-3) uygun şekilde doldurulup imzalanarak Dekanlığa teslim edilir [Kaynak 18]. Başvurular ilan edilen 02.11.2026-15.01.2027 tarih aralığında yapılır [Kaynak 1]. Başvurudan önce Uygulamalı Eğitim Kabul Formu (3 adet) sırasıyla Bölüm Başkanlığı, İşletmede Mesleki Eğitim Yeri, Fakülte Uygulamalı Eğitim Komisyonu ve Dekanlığa imzalatılmalıdır [Kaynak 1].\n\nDayanak: [Kaynak 13] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği; [Kaynak 18] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi; [Kaynak 1] İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu"
+    },
+    {
+      "id": "sy16",
+      "question": "Devamsızlıktan kaldığım bir ders var, işletmede mesleki eğitimi seçebilir miyim?",
+      "cevap_ozeti": "26b3dc9bbc7178c4",
+      "iddialar": [
+        {
+          "iddia": "Devamsızlıktan kaldığınız bir ders bulunduğundan işletmede mesleki eğitim dersini seçemezsiniz.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (Madde 13 kapsamında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Devam koşulunu yerine getirmediği için DVZ notu aldığı dersi bulunan... işletmede mesleki eğitim dersini seçemezler.",
+      "neden": "Cevap, Kanıt 2'deki Madde 13'ün (6) fıkrasındaki açık yasağı doğru şekilde aktarmaktadır ve öğrencinin durumuyla örtüşmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nHayır, devamsızlıktan kaldığınız bir ders bulunduğu için işletmede mesleki eğitim dersini seçemezsiniz [Kaynak 2].\n\nDayanak: [Kaynak 2] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sy17",
+      "question": "İşletmede mesleki eğitimin notu nasıl hesaplanıyor?",
+      "cevap_ozeti": "84ac37c03a49e5c9",
+      "iddialar": [
+        {
+          "iddia": "İşletmede mesleki eğitim notu 0 ile 100 arasında hesaplanır.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Uygulamalı Eğitim Yeri Değerlendirme Formundaki puanın ağırlığı %40'tır.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Uygulamalı Eğitim Raporuna verilen puanın ağırlığı %30'dur.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Komisyonun öğrenciyle yaptığı mülakatın ağırlığı %20'dir.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sorumlu öğretim elemanının verdiği puanın ağırlığı %10'dur.",
+          "kaynak": 4,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İlgili dersin başarı puanının hesaplanmasında aşağıdaki esaslar üzerinden değerlendirerek 0 – 100 arasında puan verir. Ölçüt Ağırlık Uygulamalı Eğitim Yeri Değerlendirme Formunda verilen puan % 40 Öğrencinin hazırladığı Uygulamalı Eğitim Raporuna bölüm uygulamalı eğitim komisyonunun verdiği puan % 30 Bölüm uygulamalı eğitim komisyonunun öğrenciyle yaptığı mülakat % 20 Sorumlu öğretim elemanının verdiği puan % 10",
+      "neden": "Cevap, sorulan not hesaplama yöntemini ve ağırlık dağılımını Kanıt 4'teki Madde 20'ye tam olarak uygun şekilde vermiştir. Sağlık Yönetimi bölümü için özel bir farklılık belirtilmemiş olup, genel fakülte yönergesi geçerlidir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİşletmede mesleki eğitim notu, 0 ile 100 arasında olmak üzere dört farklı ölçütün belirli ağırlıklarına göre hesaplanır [Kaynak 4]. Bu kapsamda Uygulamalı Eğitim Yeri Değerlendirme Formunda verilen puan % 40, Uygulamalı Eğitim Raporuna verilen puan % 30, komisyonun öğrenciyle yaptığı mülakat % 20 ve sorumlu öğretim elemanının verdiği puan % 10 oranında etki eder [Kaynak 4].\n\nDayanak: [Kaynak 4] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sy18",
+      "question": "Uygulamalı eğitim raporundan en az kaç almam gerekiyor?",
+      "cevap_ozeti": "ab1e6a9e2cb25c3e",
+      "iddialar": [
+        {
+          "iddia": "Uygulamalı eğitim raporundan en az 50 puan alınmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (İşletmede mesleki eğitim kapsamında).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Uygulamalı eğitim raporunun değerlendirilmesi sonucunda 50 (elli) puandan daha az puan alan öğrenci başarısız sayılır.",
+      "neden": "Cevap, kanıtlardaki net puan sınırını doğru vermiş ve ilgili kaynağı belirtmiştir; ek bir şart veya istisna bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nUygulamalı eğitim raporu değerlendirmesinden en az 50 puan almanız gerekir; 50 puandan az alan öğrenciler başarısız sayılır [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sy19",
+      "question": "Mesleki eğitimde ne kadar devamsızlık hakkım var?",
+      "cevap_ozeti": "c97e3350e4e88185",
+      "iddialar": [
+        {
+          "iddia": "Mesleki eğitimde en az yüzde seksen (%80) oranında devam etmeniz zorunludur.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (Madde 16 başlığı: Bölüm: Madde 16 – Devamsızlık).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrencilerin işletmede mesleki eğitimlerine en az yüzde seksen (%80) oranında devam etmeleri zorunludur.",
+      "neden": "Cevap, soruyu soran Sağlık Yönetimi öğrencisi için geçerli olan genel bir kuralı değil, sadece İşletme Fakültesi'ne özel yönergedeki maddeyi kaynak göstererek vermiştir. Sağlık Yönetimi bölümü için bu oran veya kural kanıtlarda belirtilmemiştir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMesleki eğitimde en az yüzde seksen oranında devam etmeniz zorunludur [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sy20",
+      "question": "Uygulamalı eğitimde sigortamı kim ödüyor?",
+      "cevap_ozeti": "6d0f7f8bd898dea2",
+      "iddialar": [
+        {
+          "iddia": "Uygulamalı eğitim kapsamındaki sigorta primleri Üniversite tarafından karşılanmaktadır.",
+          "kaynak": 11,
+          "kimin_icin": "İşletmede mesleki eğitim gören öğrenciler (Madde 13, Madde 5).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "SGK girişlerinin yapılabilmesi ve primlerin zamanında ödenebilmesi için Fakülte Dekanlığına istenen evrakların belirtilen tarihler içerisinde teslim edilmesi gerekmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Uygulamalı eğitime devam eden öğrenciler (Madde 8).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bu fıkra kapsamında ödenecek primler 5510 sayılı Kanunun 87nci maddesinin birinci fıkrasının (e) bendi uyarınca Üniversite tarafından karşılanır.",
+      "neden": "Cevap, sorulan sigorta ödemelerinin kim tarafından yapıldığına dair net ve doğru bilgiyi kanıtlarla destekleyerek vermiştir. Sağlık Yönetimi lisans öğrencileri için geçerli olan 'İşletmede Mesleki Eğitim' kapsamında primlerin üniversite tarafından ödendiği belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nUygulamalı eğitim kapsamındaki sigorta primleri Üniversite tarafından karşılanmaktadır [Kaynak 11]. SGK girişlerinin yapılabilmesi ve primlerin zamanında ödenebilmesi için Fakülte Dekanlığı tarafından istenen evrakların öğrenciler tarafından uygulamalı eğitim takviminde belirtilen tarihler içerisinde Fakülte Dekanlığına teslim edilmesi gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sy21",
+      "question": "İşletmede mesleki eğitimi yurt dışında yapacağım, sigortamı üniversite mi yatırıyor?",
+      "cevap_ozeti": "7c054386e023fea0",
+      "iddialar": [
+        {
+          "iddia": "Yurt dışında yapılacak uygulamalı eğitimlerde sigorta primleri üniversite tarafından karşılanmaz.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri için yurt dışında mesleki eğitim yapanlar (Madde 18).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yurt dışında uygulamalı eğitim yapacak öğrencilerin sigortalanması amacıyla ödenecek primler yükseköğretim kurumları tarafından karşılanmaz.",
+          "kaynak": 2,
+          "kimin_icin": "Tüm yükseköğretim öğrencileri için yurt dışında uygulamalı eğitim yapanlar (Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği Madde 18).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yurt dışında uygulamalı eğitim yapacak öğrencilerin sigortalanması amacıyla sigortacılık alanında faaliyet gösteren yerli veya yabancı kurum ve kuruluşlara ödenecek primler yükseköğretim kurumları tarafından karşılanmaz.",
+      "neden": "Cevap, sorudaki yanlış ön kabulu (sigortanın üniversite tarafından yatırılacağı yönünde) kanıtlara dayanarak doğru bir şekilde düzeltmektedir. Sağlık Yönetimi bölümü İşletme Fakültesi bünyesinde olduğu için İşletme Fakültesi yönergesi ve genel çerçeve yönetmelik geçerlidir; yurt dışı stajlarda primin öğrenciye ait olduğu açıkça belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, yurt dışında yapılacak uygulamalı eğitimlerde sigortacılık alanında faaliyet gösteren yerli veya yabancı kurum ve kuruluşlara ödenecek primler Üniversite tarafından karşılanmaz [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi; [Kaynak 2] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği"
+    },
+    {
+      "id": "sy22",
+      "question": "Mesleki eğitimin bitmesine iki hafta kaldı, iş yerimi değiştirebilir miyim?",
+      "cevap_ozeti": "7eaac302e9b2a170",
+      "iddialar": [
+        {
+          "iddia": "Eğitim süresinin bitimine 20 gün veya daha az kalmışsa yer değişikliği yapılamaz.",
+          "kaynak": 1,
+          "kimin_icin": "İşletmede mesleki eğitim yapan öğrenciler (Madde 17)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İşletmede mesleki eğitim kapsamında eğitim süresinin bitimine 20 (yirmi) gün veya daha az kalmışsa, yer değişikliği yapılamaz.",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan ve kanıtlarla desteklenen net bir yasaklama ile yanıt vermektedir; ek süreç detayı gerektiren bir istisna durumu bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, işletmede mesleki eğitim kapsamında eğitim süresinin bitimine 20 gün veya daha az kalmışsa yer değişikliği yapılamaz [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sy23",
+      "question": "Uygulamalı eğitim raporunu kargoyla göndersem olur mu?",
+      "cevap_ozeti": "3f2c183866385235",
+      "iddialar": [
+        {
+          "iddia": "Uygulamalı eğitim raporunun mülakat gününe kadar bizzat elden teslim edilmesi gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (Madde 23). Sağlık Yönetimi bölümü için doğrudan belirtilmemiş ancak aynı fakülte yönetmeliği kapsamındadır.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Posta, kargo, e-posta ve sair yollarla iletilen raporlar değerlendirmeye alınmaz.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (Madde 23).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Uygulamalı eğitim raporu öğrenci tarafından mülakat gününe kadar bizzat elden teslim edilir. Posta, kargo, e-posta ve sair yollarla iletilen raporlar değerlendirmeye alınmaz.",
+      "neden": "Cevap, sorulan kargo gönderimi konusunu doğrudan yasaklayan açık bir maddeye dayanarak net bir şekilde 'Hayır' cevabı vermiş ve gerekli dayanağı sağlamıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, uygulamalı eğitim raporunu kargoyla gönderemezsiniz çünkü raporun mülakat gününe kadar bizzat elden teslim edilmesi gerekir; posta, kargo, e-posta ve sair yollarla iletilen raporlar değerlendirmeye alınmaz [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "sy24",
+      "question": "Mesleki eğitimde hastalanıp rapor aldım, raporu ne zaman teslim etmeliyim?",
+      "cevap_ozeti": "f7177fde480856c3",
+      "iddialar": [
+        {
+          "iddia": "Eğitici personelin ve sorumlu öğretim elemanının aynı gün içerisinde bilgilendirilmesi gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi Uygulamalı Eğitim Yönergesi Madde 17'de uygulamalı eğitim gören öğrenciler için.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sağlık raporunun aslının en geç üç (3) gün içerisinde ilgili bölüm başkanlığına ulaştırılması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi Uygulamalı Eğitim Yönergesi Madde 17'de uygulamalı eğitim gören öğrenciler için.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sağlık (İstirahat) raporları ile ilgili Eğitici Personeli ve Sorumlu Öğretim Elemanını aynı gün içerisinde bilgilendirmek ve raporun aslını en geç üç (3) gün içerisinde ilgili bölüm başkanlığına ulaştırmak",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan yanıt veren ve kanıtlarla tam olarak desteklenen doğru bilgileri içermektedir. Ek bir önemli eksik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMesleki eğitimde sağlık raporu alındığında, eğitici personelin ve sorumlu öğretim elemanının aynı gün içerisinde bilgilendirilmesi ve raporun aslının en geç üç (3) gün içerisinde ilgili bölüm başkanlığına ulaştırılması gerekir [Kaynak 2].\n\nDayanak: [Kaynak 2] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi; [Kaynak 5] İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu"
+    },
+    {
+      "id": "sy25",
+      "question": "Mesleki eğitim sonucuma nereye itiraz ederim?",
+      "cevap_ozeti": "f4d135b5473f622f",
+      "iddialar": [
+        {
+          "iddia": "İtirazlar bölüm başkanlığına yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "İşletmede mesleki eğitim değerlendirme sonuçlarına itiraz eden öğrenciler (Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi Madde 21).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtiraz fakülte yönetim kurulu tarafından incelenerek karara bağlanır.",
+          "kaynak": 1,
+          "kimin_icin": "İşletmede mesleki eğitim değerlendirme sonuçlarına itiraz eden öğrenciler (Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi Madde 21).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu süreçte Düzce Üniversitesi Lisans Eğitim-Öğretim ve Sınav Yönetmeliği hükümleri uygulanır.",
+          "kaynak": 1,
+          "kimin_icin": "İşletmede mesleki eğitim değerlendirme sonuçlarına itiraz eden öğrenciler (Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi Madde 21).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İşletmede mesleki eğitim değerlendirme sonuçlarına karşı itiraz bölüm başkanlığına yapılır ve itiraz fakülte yönetim kurulu tarafından incelenerek karara bağlanır.",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan yanıt veren ve kanıtlarla tam olarak desteklenen doğru bilgileri içermektedir. İşletme Fakültesi yönergesi Madde 21'de itirazın bölüm başkanlığına yapılacağı ve fakülte yönetim kurulu tarafından karara bağlanacağı açıkça belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİşletmede mesleki eğitim değerlendirme sonuçlarına karşı itirazlar bölüm başkanlığına yapılır ve itiraz fakülte yönetim kurulu tarafından incelenerek karara bağlanır [Kaynak 1]. Bu süreçte Düzce Üniversitesi Lisans Eğitim-Öğretim ve Sınav Yönetmeliği hükümleri uygulanır [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    }
+  ]
+}

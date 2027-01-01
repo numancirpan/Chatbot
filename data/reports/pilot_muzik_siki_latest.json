@@ -1,0 +1,181 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 7,
+    "hatasiz": 6,
+    "tam_dogru": 4,
+    "eksik": 2,
+    "yanlis": 1,
+    "bulunamadi": 0,
+    "supheli": 1,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 3,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "mu01",
+      "question": "Bölümde hangi anasanat dalı var?",
+      "cevap_ozeti": "bfae91bb041432e0",
+      "iddialar": [
+        {
+          "iddia": "Müzik bölümünde Türk Müziği Anasanat Dalı yer almaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Müzik Bölümü lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Türk Müziği Anasanat Dalı ’nda öğrenci yetiştirmektedir.",
+      "neden": "Cevap, Kanıt 1'deki açık ifadeye dayanarak soruyu doğru ve eksiksiz yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMüzik bölümünde Türk Müziği Anasanat Dalı yer almaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] Müzik - Müzik Bölümü Sayfası"
+    },
+    {
+      "id": "mu02",
+      "question": "Bu güz ilk final sınavı hangi gün?",
+      "cevap_ozeti": "fc1928b663be080d",
+      "iddialar": [
+        {
+          "iddia": "Müzik Bölümü 2026-2027 güz dönemi ilk final sınavı 04.01.2027 tarihinde yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Müzik Bölümü Lisans öğrencileri (2026-2027 Güz Dönemi).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "TMP123 Ritmik Okuma 1 dersinin sınavı 04.01.2027 tarihinde saat 11:00 - 12:00 arasında yapılacaktır.",
+      "neden": "Cevap, Müzik Bölümü lisans öğrencileri için geçerli olan resmi final sınav programındaki en erken tarihle (04.01.2027) doğrudan uyuşmaktadır ve soruyu net bir şekilde yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nSanat, Tasarım ve Mimarlık Fakültesi Müzik Bölümü 2026-2027 güz dönemi final sınav takvimine göre ilk final sınavı 04.01.2027 tarihinde yapılacaktır [Kaynak 7], [Kaynak 1].\n\nDayanak: [Kaynak 7] Müzik - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "mu03",
+      "question": "Ritmik Okuma 1 finali ne zaman, nerede?",
+      "cevap_ozeti": "0ecd041a0588d9a5",
+      "iddialar": [
+        {
+          "iddia": "Ritmik Okuma 1 final sınavı 04.01.2027 tarihinde yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Müzik Bölümü Lisans 1 öğrencileri (2026-2027 Güz Dönemi)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav saati 11:00 - 12:00 arasındadır.",
+          "kaynak": 1,
+          "kimin_icin": "Müzik Bölümü Lisans 1 öğrencileri (2026-2027 Güz Dönemi)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav yeri Öğretim Elemanı Ofisi'dir.",
+          "kaynak": 1,
+          "kimin_icin": "Müzik Bölümü Lisans 1 öğrencileri (2026-2027 Güz Dönemi)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "TMP123 | Ders Kodu Ders Adı: Ritmik Okuma 1 | Tarih: 04.01.2027 | Saat: 11:00 - 12:00 | Sınav Sorumlusu Sınav Yeri: Öğretim Elemanı Ofisi",
+      "neden": "Cevap, Müzik Bölümü Lisans 1 öğrencileri için düzenlenen resmi final sınav programındaki bilgileri doğru ve eksiksiz aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nRitmik Okuma 1 final sınavı 04.01.2027 tarihinde saat 11:00 - 12:00 arasında Öğretim Elemanı Ofisi'nde yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Müzik - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "mu04",
+      "question": "Özel yetenek sınavıyla girdim, İngilizce muafiyet sınavı ne zamandı?",
+      "cevap_ozeti": "a749f3e2e3b4fe91",
+      "iddialar": [
+        {
+          "iddia": "İngilizce muafiyet sınavı 21 Ekim 2026 tarihinde saat 17.00'de yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Özel yetenek sınavı sonucunda yerleştirilen öğrenciler (ve ek kontenjanla kayıt yapanlar).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav yeri Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'dir.",
+          "kaynak": 1,
+          "kimin_icin": "Özel yetenek sınavı sonucunda yerleştirilen öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Sınava katılmak isteyen öğrencilerin 16 Ekim 2026 tarihi mesai bitimine kadar kayıtlı bulundukları akademik birim öğrenci işleri birimine başvurmaları gerektiği bilgisi eksiktir.",
+      "alinti": "özel yetenek sınavı sonucunda yerleştirilen öğrencilere yönelik Yabancı Dil (İngilizce) ve Yabancı Dil I-II (İngilizce I-II) Muafiyet Sınavlarının 21 Ekim 2026 tarihinde saat 17.00'de Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'nde yapılması planlanmıştır.",
+      "neden": "Cevap sınavın tarihini ve yerini doğru vermektedir ancak başvuru son tarihi gibi kritik bir işlem adımı eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖzel yetenek sınavı sonucunda yerleştirilen öğrencilere yönelik 2026-2027 eğitim-öğretim yılı İngilizce muafiyet sınavı 21 Ekim 2026 tarihinde saat 17.00'de Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'nde yapılması planlanmıştır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - 2026-2027 Güz Ek Kontenjan İngilizce Muafiyet Sınavı"
+    },
+    {
+      "id": "mu05",
+      "question": "Sınav notuma itiraz için kaç günüm var, hangi form?",
+      "cevap_ozeti": "9cac32c724888c2b",
+      "iddialar": [
+        {
+          "iddia": "Sınav notuna itiraz için sınav sonuçlarının duyurulmasından itibaren 7 gün süre vardır.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 32 kapsamında tüm lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru için Sanat, Tasarım ve Mimarlık Fakültesi FR-011 formu kullanılmalıdır.",
+          "kaynak": 4,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "İtirazın sadece maddi hata için geçerli olduğu ve itiraz dilekçesinin doğrudan fakülte dekanlığına/yüksekokul müdürlüğüne verilmesi gerektiği belirtilmemiştir.",
+      "alinti": "Öğrenci, sınav sonuçlarının duyurulmasından itibaren yedi gün içinde bağlı olduğu fakülte dekanlığına/yüksekokul müdürlüğüne bir dilekçe ile başvurarak sınav kağıdının yeniden incelenmesini isteyebilir.",
+      "neden": "Cevap süre ve form açısından doğrudur ancak başvurunun yapılacağı mercii (dekanlık) eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSınav notuna itiraz için sınav sonuçlarının duyurulmasından itibaren 7 günün bulunmaktadır [Kaynak 1]. Başvuru için Sanat, Tasarım ve Mimarlık Fakültesi - FR-011 Sınav Notuna İtiraz Maddi Hata Başvuru Formu kullanılmalıdır [Kaynak 4].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 4] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi; [Kaynak 7] Sanat, Tasarım ve Mimarlık Fakültesi - FR-011 Sınav Notuna İtiraz Maddi Hata Formu"
+    },
+    {
+      "id": "mu06",
+      "question": "En fazla kaç dönem kayıt dondurabilirim?",
+      "cevap_ozeti": "f833db9ce44c56f7",
+      "iddialar": [
+        {
+          "iddia": "Tek seferde en fazla 2 dönem, toplamda en fazla 4 dönem kayıt dondurulabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri (FR-008 Kayıt Dondurma Dilekçesi notu).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti ilgili yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla kayıt dondurulabilmesine karar verilebilir.",
+          "kaynak": 3,
+          "kimin_icin": "D.Ü. Ön Lisans öğrencileri (Madde 29).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Kayıt dondurma hakkının 'öğrenim süresi boyunca' geçerli olduğu ve genel lisans yönetmeliğine göre en fazla dört yarıyıl (iki yıl) olabileceği bilgisi. Kaynak 2 sadece bir fakülte dilekçe şablonundaki notu içerir ve tüm lisans öğrencileri için evrensel kural olarak sunulmamıştır.",
+      "alinti": "öğrencinin kayıt dondurmasına karar verilebilir a) ... f) İlgili yönetim kurulunca kabul edilen diğer mazeretlerin ortaya çıkması.",
+      "neden": "Cevap, soran öğrenci (muzik lisans öğrencisi) için geçerli olan genel D.Ü. Lisans Yönetmeliği'ndeki 'en fazla dört yarıyıl' kuralını vermemiş; bunun yerine sadece bir fakülte dilekçe şablonundaki 'tek seferde 2 dönem' notunu ve ön lisans yönetmeliğindeki istisnai durumu karıştırarak sunmuştur. Lisans öğrencisi için genel kural kaynak 1'de belirtilmiştir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nTek seferde en fazla 2 dönem, toplamda en fazla 4 dönem kayıt dondurabilir; ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti ilgili yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla kayıt dondurulabilmesine karar verilebilir [Kaynak 2] [Kaynak 3].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 2] Sanat, Tasarım ve Mimarlık Fakültesi - FR-008 Kayıt Dondurma Dilekçesi; [Kaynak 3] D.Ü. Ön Lisans Eğitim Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "mu07",
+      "question": "Yandal için ortalamam en az kaç olmalı?",
+      "cevap_ozeti": "840ddaee2ea26d01",
+      "iddialar": [
+        {
+          "iddia": "Yandal programına başvurabilmek veya yandal sertifikası alabilmek için genel not ortalamasının en az 2,50 olması gerekir.",
+          "kaynak": 10,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 5 - Başvuru ve kabul koşulları)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "başvuru sırasındaki genel not ortalamasının en az 2,50 olması gerekir.",
+      "neden": "Cevap, yandal programı başvuru koşullarını doğru bir şekilde belirtmektedir ve ilgili kanıtla (Kaynak 10) tam olarak örtüşmektedir. Soru doğrudan cevaplanmıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYandal programına başvurabilmek veya yandal sertifikası alabilmek için genel not ortalamasının en az 2,50 olması gerekir [Kaynak 3] [Kaynak 10].\n\nDayanak: [Kaynak 3] D.Ü. Yandal Program Yönergesi"
+    }
+  ]
+}

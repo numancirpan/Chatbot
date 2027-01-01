@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 8,
+    "hatasiz": 8,
+    "tam_dogru": 6,
+    "eksik": 0,
+    "yanlis": 0,
+    "bulunamadi": 2,
+    "supheli": 2,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 1,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "he01",
+      "question": "Mezun olunca hangi alanlarda çalışabilirim?",
+      "cevap_ozeti": "34232cbc4605c8cb",
+      "iddialar": [
+        {
+          "iddia": "Mezun olunca hangi alanlarda çalışılabileceğine dair resmi bir bilgi belgede yoktur.",
+          "kaynak": 0,
+          "kimin_icin": "Genel lisans öğrencileri",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Öğrencinin Öğrenci İşleri birimi ile iletişime geçmesi gerekmektedir.",
+          "kaynak": 0,
+          "kimin_icin": "Sorun yaşayan öğrenciler",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "",
+      "neden": "Kanıt metinlerinde mezuniyet sonrası çalışma alanları veya kariyer seçenekleri hakkında herhangi bir bilgi bulunmamaktadır. Soru 'hangi alanlarda çalışabilirim' şeklinde genel bir mesleki yönelim sorusu olup, verilen kanıtlar sadece akademik yönetmelikler, staj kuralları ve kısmi zamanlı çalışma şartlarını kapsamaktadır. Dolayısıyla cevapta belirtilen 'bilgiye ulaşılamadım' durumu kanıtlarla desteklenmektedir.",
+      "sonuc": "bulunamadi",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
+    },
+    {
+      "id": "he02",
+      "question": "Bölüm ne zaman öğrenci almaya başladı?",
+      "cevap_ozeti": "34232cbc4605c8cb",
+      "iddialar": [
+        {
+          "iddia": "Resmi belgelerde 'heykel lisans' bölümünün öğrenci almaya başladığı tarih veya yılına dair bilgiye ulaşılamadığı.",
+          "kaynak": 0,
+          "kimin_icin": "Heykel lisans öğrencisi (Sorun bağlamı).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "",
+      "neden": "Kanıt metinlerinde Düzce Üniversitesi'nin genel yönetmelikleri, akademik takvimleri ve kısmi zamanlı çalışma kuralları yer almaktadır. Ancak 'Heykel' bölümünün kuruluş tarihi veya öğrenci alımına başladığı yıl hakkında herhangi bir bilgi içeren kanıt bulunmamaktadır. Soru spesifik bir bölümün tarihini sorduğu için, genel üniversite bilgileri bu soruyu cevaplamak için yetersizdir ve botun 'bilgi bulunamadığını' söylemesi doğrudur.",
+      "sonuc": "bulunamadi",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
+    },
+    {
+      "id": "he03",
+      "question": "Bu güz ilk final sınavı hangi gün?",
+      "cevap_ozeti": "be0536bff2ba04f3",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 Güz final sınav programındaki ilk sınavlar 4 Ocak 2027 Pazartesi günü yapılmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Heykel Bölümü - 2026-2027 Güz Final Sınav Programı",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sıra No: 1 | Ders Kodu: HEY 411 | Ders Adı: Heykel Atölyesi V | Tarih: 04.01.2027 Pazartesi",
+      "neden": "Cevap, Heykel bölümü öğrencisi için sorulan soruya Kanıt 1'deki sınav programına dayanarak doğru ve doğrudan bir tarih vererek yanıtlamıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\n2026-2027 Güz final sınav programındaki ilk sınavlar 4 Ocak 2027 Pazartesi günü yapılmaktadır [Kaynak 1] [Kaynak 7].\n\nDayanak: [Kaynak 1] Heykel - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "he04",
+      "question": "Desen I finali ne zaman, nerede?",
+      "cevap_ozeti": "18f41e4516a449be",
+      "iddialar": [
+        {
+          "iddia": "Desen I final sınavı 7 Ocak 2027 Perşembe günü saat 11.00'de Atölye 2'de yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Heykel Bölümü - 2026-2027 Güz Final Sınav Programı",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sıra No: 4 | Ders Kodu: HEY 105 | Ders Adı: Desen I | Tarih: 07.01.2027 Perşembe | Saat: 11:00 | Sınav Sorumlusu: Dr. Öğretim Üyesi Yeliz CANTEKİN | Sınav Yeri: Atölye 2",
+      "neden": "Cevap, Heykel bölümü için hazırlanan resmi sınav programındaki ilgili satır bilgileriyle birebir örtüşmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDesen I final sınavı 7 Ocak 2027 Perşembe günü saat 11.00'de Atölye 2'de yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Heykel - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "he05",
+      "question": "İşçi Sağlığı ve İş Güvenliği sınavı test mi?",
+      "cevap_ozeti": "e3f34cbd03aebf16",
+      "iddialar": [
+        {
+          "iddia": "İşçi Sağlığı ve İş Güvenliği sınavı test şeklindedir.",
+          "kaynak": 1,
+          "kimin_icin": "Heykel Bölümü öğrencileri için 2026-2027 Güz dönemi final sınav programı.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sıra No: 1 | Ders Kodu: HEY 109 | Ders Adı: İşçi Sağlığı ve İş Güvenliği ... Sınav Şekli: Test",
+      "neden": "Kanıt, Heykel bölümü öğrencisi olan soran öğrenci için 'İşçi Sağlığı ve İş Güvenliği' dersinin sınav şeklinin açıkça 'Test' olarak belirtildiğini doğrulamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nEvet, İşçi Sağlığı ve İş Güvenliği sınavı test şeklinde yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Heykel - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "he06",
+      "question": "Mezuniyet başvurusunu hangi formla yapıyorum?",
+      "cevap_ozeti": "ffbf6a72833b401f",
+      "iddialar": [
+        {
+          "iddia": "Mezuniyet başvurusu STMF-FR-002 Mezuniyet Başvurusu Formu ile yapılmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "STMF-FR-002 Mezuniyet Başvurusu Formu",
+      "neden": "Cevap, soran lisans öğrencisi için gerekli olan spesifik form adını ve kodunu kanıtlara dayanarak doğru vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMezuniyet başvurusu Sanat, Tasarım ve Mimarlık Fakültesi için STMF-FR-002 Mezuniyet Başvurusu Formu ile yapılmaktadır [Kaynak 1] [Kaynak 3].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - FR-002 Mezuniyet Başvurusu Formu; [Kaynak 3] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi"
+    },
+    {
+      "id": "he07",
+      "question": "Atölye derslerinde ne kadar devam zorunlu?",
+      "cevap_ozeti": "d1caf08dca5b5abf",
+      "iddialar": [
+        {
+          "iddia": "İlk defa alınan derslerin uygulama bölümüne en az %80 oranında devam etmek zorunludur.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği kapsamında ilk kez aldıkları dersleri alan tüm lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Raporlu olunan süreler devamsızlık süresinden sayılır.",
+          "kaynak": 1,
+          "kimin_icin": "Derslere devam zorunluluğu olan tüm lisans öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler ilk defa aldıkları derslerin teorik bölümüne %70 oranında, uygulama bölümüne %80 oranında devam etmek zorundadır.",
+      "neden": "Cevap, atölye (uygulama) dersleri için geçerli olan %80 devam şartını ve raporlu sürelerin devamsızlık sayıldığını doğru şekilde aktarmaktadır. Atölye dersleri lisans müfredatında uygulama/ders saati olarak değerlendirildiği için bu kural heykel lisans öğrencisi için doğrudan uygulanır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİlk defa alınan derslerin uygulama bölümüne en az %80 oranında devam etmek zorunludur [Kaynak 1]. Raporlu olunan süreler devamsızlık süresinden sayılır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 4] Duzce Universitesi Lisans Egitim Ogretim ve Sinav Yonetmeligi - Devam Zorunlulugu"
+    },
+    {
+      "id": "he08",
+      "question": "Yaz okulunda en fazla kaç AKTS alabilirim?",
+      "cevap_ozeti": "706fd590092f271e",
+      "iddialar": [
+        {
+          "iddia": "Yaz okulunda en fazla 24 AKTS kredisi kadar ders alınabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Üniversitemizin bünyesinde yürütülen ön lisans ve lisans programlarına/bölümlerine kayıtlı olan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "toplam 24 (yirmidört) AKTS kredisini aşmamak üzere ders alabilirler.",
+      "neden": "Cevap, lisans öğrencisi olan soran öğrenci için geçerli olan ve kanıtlarda açıkça belirtilen maksimum kredi limitini doğru şekilde vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz okulunda en fazla 24 AKTS kredisi kadar ders alabilirsiniz [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Yaz Okulu Yönergesi"
+    }
+  ]
+}

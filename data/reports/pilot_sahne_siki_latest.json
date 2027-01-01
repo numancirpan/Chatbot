@@ -1,0 +1,218 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 8,
+    "hatasiz": 6,
+    "tam_dogru": 5,
+    "eksik": 1,
+    "yanlis": 2,
+    "bulunamadi": 0,
+    "supheli": 2,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 1,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "ss01",
+      "question": "Bölümde hangi dallar var?",
+      "cevap_ozeti": "e1e8bd860a2d4363",
+      "iddialar": [
+        {
+          "iddia": "Sahne Sanatları Bölümü bünyesinde Tiyatro Eleştirmenliği ve Dramaturji Anabilim Dalı, Dramatik Yazarlık Anasanat Dalı ve Oyunculuk Anasanat Dalı olmak üzere üç dal yer almaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Sahne Sanatları Bölümü öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sahne Sanatları Bölümü Tiyatro Eleştirmenliği ve Dramaturji Anabilim Dalı, Dramatik Yazarlık Anasanat Dalı ve Oyunculuk Anasanat Dalı adı altında nitelikli sanat ve bilim insanları yetiştirmeyi hedeflemektedir.",
+      "neden": "Cevap, sorulan bölümdeki dalları Kanıt 1'deki resmi bilgiye tam olarak uygun şekilde listelemiş ve ek bir belirsizlik veya eksik bilgi içermemektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSahne Sanatları Bölümü bünyesinde Tiyatro Eleştirmenliği ve Dramaturji Anabilim Dalı, Dramatik Yazarlık Anasanat Dalı ve Oyunculuk Anasanat Dalı olmak üzere üç dal yer almaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sahne Sanatları - Bölüm Sayfası"
+    },
+    {
+      "id": "ss02",
+      "question": "Mezun olunca nerelerde çalışabilirim?",
+      "cevap_ozeti": "34232cbc4605c8cb",
+      "iddialar": [
+        {
+          "iddia": "Mezun olunca nerelerde çalışılabileceğine dair resmi bir bilgi belgede bulunmamaktadır.",
+          "kaynak": 0,
+          "kimin_icin": "Genel öğrenci grubu",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Öğrencinin Öğrenci İşleri birimi ile iletişime geçmesi gerekmektedir.",
+          "kaynak": 0,
+          "kimin_icin": "Soruyu soran öğrenci",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Kanıt 1'de 'NERELERDE ÇALIŞABİLİRİM?' başlığı altında, mezuniyet sonrası değil ancak öğrencilik döneminde çalışılabilecek yerler (akademik/idari birimler, Ar-Ge merkezleri) ve iş türleri (basit ofis işleri, uzmanlık gerektirmeyen işler) açıkça belirtilmiştir. Soru 'mezun olunca' olsa da, mezuniyet sonrası çalışma alanları genellikle bölümün kendisi veya genel kariyer rehberliği ile ilgilidir; ancak botun 'bilgi yok' demesi, mevcut kanıtlardaki 'çalışma yerleri' bilgisini tamamen görmezden gelmesidir. Ayrıca sahne sanatları gibi uygulamalı bölümler için mezuniyet sonrası çalışma alanları (tiyatrolar, prodüksiyon şirketleri vb.) bu yönetmeliklerde yer almaz, ancak botun genel bir 'bilgi yok' cevabı vermesi yerine, mevcut kanıtlardaki öğrenci çalıştırma bilgilerini sunması veya bölüm danışmanına yönlendirmesi daha doğru olurdu. Ancak en kritik eksiklik: Kanıt 1'deki 'NERELERDE ÇALIŞABİLİRİM?' kısmı öğrenci *çalıştırılacağı* yerleri anlatır, mezun *olduktan sonra* çalışılabilecek yerleri değil. Soru 'mezun olunca' olduğu için kanıtlarda doğrudan bir cevap yoktur. Fakat bot 'bilgi bulunamadığını söylemeli' talimatına uymalıdır. Kanıt 1'deki bilgi öğrenci iken çalışılacak yerlerdir. Dolayısıyla mezuniyet sonrası çalışma alanları için kanıt yok. Bu durumda 'bulunamadi' daha uygun olabilir ama cevapta 'Öğrenci İşleri ile iletişime geçiniz' denmesi, sorunun cevabının orada olabileceği izlenimi verir ki bu yanlıştır. Cevap yanlış yönlendirme içerir.",
+      "alinti": "NERELERDE ÇALIŞABİLİRİM? Üniversitemiz tüm akademik ve idari birimleri öğrencilerine iş imkânları sunarken araştırma geliştirme merkezlerinde iş imkânları sağlamaktadır.",
+      "neden": "Cevap, mezuniyet sonrası çalışma alanlarını araştıran soruya, sadece öğrencilik dönemindeki kısmi zamanlı çalıştırma yerlerini içeren bir kanıtla 'bilgi yok' diyerek geçiştiriyor ve yanlış bir birime yönlendirme yapıyor.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
+    },
+    {
+      "id": "ss03",
+      "question": "Tiyatro Tarihi I kaç AKTS?",
+      "cevap_ozeti": "36ee767b5af012bf",
+      "iddialar": [
+        {
+          "iddia": "Tiyatro Tarihi I dersi 3 AKTS'dir.",
+          "kaynak": 4,
+          "kimin_icin": "Sahne Sanatları Bölümü, 2021-2022 ve Sonrası Girişliler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Dersin Kodu: TİY117 | Dersin Adı: Tiyatro Tarihi I | ... | AKTS: 3",
+      "neden": "Cevap, verilen kanıtlara (özellikle Kaynak 4) tam olarak uymaktadır ve sorulan dersin AKTS değeri doğru belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nTiyatro Tarihi I dersi 3 AKTS'dir [Kaynak 4].\n\nDayanak: [Kaynak 4] Sahne Sanatları - Ders İçerikleri 2021-2022 ve Sonrası Girişliler"
+    },
+    {
+      "id": "ss04",
+      "question": "Bu güz ilk final sınavı hangi gün?",
+      "cevap_ozeti": "28098af900877150",
+      "iddialar": [
+        {
+          "iddia": "Sahne Sanatları 2026-2027 güz dönemi ilk final sınavı 4 Ocak 2027 Pazartesi günü yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Sahne Sanatları Bölümü öğrencileri (2026-2027 Güz Dönemi).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "4 Ocak 2027 Pazartesi günü saat 10.00-12.00 arasında Yaratıcı Drama I (A-B Grubu) dersinin sınavı vardır.",
+          "kaynak": 1,
+          "kimin_icin": "Sahne Sanatları Bölümü öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "4 Ocak 2027 Pazartesi günü saat 16.00-17.30 arasında Dramatik Metin Analizi I dersinin sınavı vardır.",
+          "kaynak": 1,
+          "kimin_icin": "Sahne Sanatları Bölümü öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sıra No: 9 | Ders Kodu: TİY 115 | Ders Adı: Yaratıcı Drama I (A-B Grubu) | Tarih: 04.01.2027 Pazartesi | Saat: 10:00-12:00",
+      "neden": "Cevap, verilen kanıtlara dayanarak sorulan 'ilk final sınavının hangi gün olduğu' sorusunu doğru ve detaylı bir şekilde yanıtlamaktadır. Kanıtta yer alan programda tarihleri küçükten büyüğe sıraladığında (04 Ocak), ilk tarihin 4 Ocak Pazartesi olduğu görülmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSahne Sanatları 2026-2027 güz dönemi ilk final sınavı 4 Ocak 2027 Pazartesi günü yapılacaktır [Kaynak 1]. Bu tarihte saat 10.00-12.00 arasında Yaratıcı Drama I (A-B Grubu) ve saat 16.00-17.30 arasında Dramatik Metin Analizi I derslerinin sınavları yer almaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sahne Sanatları - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "ss05",
+      "question": "Dramatik Metin Analizi I finali ne zaman, nerede?",
+      "cevap_ozeti": "08ae87be217a3e32",
+      "iddialar": [
+        {
+          "iddia": "Final sınavı tarihi: 04.01.2027 Pazartesi",
+          "kaynak": 1,
+          "kimin_icin": "Sahne Sanatları Bölümü - 2026-2027 Güz Dönemi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Final sınavı saati: 16:00-17:30",
+          "kaynak": 1,
+          "kimin_icin": "Sahne Sanatları Bölümü - 2026-2027 Güz Dönemi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Final sınavı yeri: A Blok Zemin Kat Hareket Salonu",
+          "kaynak": 1,
+          "kimin_icin": "Sahne Sanatları Bölümü - 2026-2027 Güz Dönemi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav şekli: Yazılı sınav",
+          "kaynak": 1,
+          "kimin_icin": "Sahne Sanatları Bölümü - 2026-2027 Güz Dönemi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sıra No: 8 | Ders Kodu: TİY 113 | Ders Adı: Dramatik Metin Analizi I | Tarih: 04.01.2027 Pazartesi | Saat: 16:00-17:30 | Sınav Sorumlusu: Öğr. Gör. Naciye AKSOY | Sınav Yeri: A Blok Zemin Kat Hareket Salonu | Sınav Şekli: Yazılı Sınav",
+      "neden": "Cevap, verilen kanıtlara (Kaynak 1) tam olarak uymakta olup, öğrencinin sorduğu dersin final sınav bilgilerini (tarih, saat, yer ve şekil) doğru ve eksiksiz aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDramatik Metin Analizi I dersinin final sınavı 04.01.2027 Pazartesi günü saat 16:00-17:30 arasında A Blok Zemin Kat Hareket Salonu'nda yazılı sınav olarak yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sahne Sanatları - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "ss06",
+      "question": "Kayıt dondurmak için hangi form var?",
+      "cevap_ozeti": "7d227d2d3cf76035",
+      "iddialar": [
+        {
+          "iddia": "Kayıt dondurmak için STMF-FR-008 Kayıt Dondurma Dilekçesi kullanılır.",
+          "kaynak": 2,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvurular mazereti gösterir belgeler ve dilekçeyle birlikte Bölüm Başkanlığına yapılır.",
+          "kaynak": 8,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Kayıt dondurma başvurularının, ilgili yarıyılda derslerin başlama tarihinden itibaren en geç on beş gün içerisinde yapılması gerektiği süresi.",
+      "alinti": "Kayıt dondurmak için kayıt dondurma başvuruları ilgili yarıyılda derslerin başlama tarihinden itibaren en geç on beş gün içerisinde yapılır.",
+      "neden": "Cevap doğru formu ve başvuru yerini belirtse de, yönetmelikte belirtilen kritik süre bilgisi eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nKayıt dondurmak için Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri STMF-FR-008 Kayıt Dondurma Dilekçesini kullanır [Kaynak 2] [Kaynak 7]. Başvurular mazereti gösterir belgeler ve dilekçeyle birlikte Bölüm Başkanlığına yapılır [Kaynak 8].\n\nDayanak: [Kaynak 2] Sanat, Tasarım ve Mimarlık Fakültesi - FR-008 Kayıt Dondurma Dilekçesi; [Kaynak 7] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi; [Kaynak 8] Sanat, Tasarım ve Mimarlık Fakültesi - Kayıt Dondurma İş Akışı"
+    },
+    {
+      "id": "ss07",
+      "question": "Üst dönemden ders almak için ortalamam kaç olmalı?",
+      "cevap_ozeti": "ce82ad04b9507722",
+      "iddialar": [
+        {
+          "iddia": "Üst dönemden ders alabilmek için Ağırlıklı Genel Not Ortalamasının (AGNO) en az 2,25 veya daha yüksek olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 14)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu şartı sağlayan öğrenciler, danışman onayı ile ilgili yarıyıla ait ders kredisi toplamının üçte birinin fazlasını aşmamak kaydıyla üst yarıyıllara ait derslere kayıt yaptırabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 14)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "AGNO'su 2.25 veya daha yüksek olan öğrenciler, ilgili yarıyıla ait ders kredisi toplamının üçte birinin fazlasını aşmamak kaydı ile içinde bulundukları yarıyıl ve üst yarıyıllara ait derslere danışman onayı ile kayıt yaptırabilir.",
+      "neden": "Cevap, sorulan üst dönemden ders alma koşulu olan AGNO sınırını ve ilgili yönetmeliğin madde 14'ündeki kredi kısıtlamasını doğru ve eksiksiz aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÜst dönemden ders alabilmek için Ağırlıklı Genel Not Ortalamasının (AGNO) en az 2,25 veya daha yüksek olması gerekir [Kaynak 1]. Bu şartı sağlayan öğrenciler, danışman onayı ile ilgili yarıyıla ait ders kredisi toplamının üçte birinin fazlasını aşmamak kaydıyla üst yarıyıllara ait derslere kayıt yaptırabilir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "ss08",
+      "question": "Önceki üniversitemdeki dersleri saydırmak için ne kadar sürem var?",
+      "cevap_ozeti": "c231745792aa180f",
+      "iddialar": [
+        {
+          "iddia": "Önceki üniversitedeki dersleri saydırmak için başvuru süresi, kayıt dondurma süresinin bitişini takip eden yarıyıldaki akademik takvimde belirlenen derslerin başlama tarihinden en geç iki haftadır.",
+          "kaynak": 11,
+          "kimin_icin": "Üniversiteye ilk defa kayıt yaptıran veya kayıt donduran öğrenciler (Madde 5).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Kayıt donduran öğrenciler, ders muafiyet başvurularını, kayıt dondurma süresinin bitişini takip eden yarıyıldaki (Üniversite akademik takviminde belirlenen) derslerin başlama tarihinden en geç iki hafta içinde yapmak zorundadır.",
+      "neden": "Cevap, sadece 'kayıt donduran' öğrenciler için geçerli olan özel bir süreyi vermiştir. Soru soran öğrenci sıradan bir lisans öğrencisidir ve kayıt dondurma durumu belirtilmemiştir. Normal durumda ders muafiyeti/intibak başvuruları genellikle ders kayıtları sırasında veya akademik takvimde belirtilen genel dönemlerde yapılır; cevap, kanıtta açıkça sınırlı olan bu özel durumu genel kural gibi sunarak öğrenciyi yanıltmaktadır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖnceki üniversitenizdeki dersleri saydırmak için başvuru süresi, kayıt dondurma süresinin bitişini takip eden yarıyıldaki Üniversite akademik takviminde belirlenen derslerin başlama tarihinden en geç iki haftadır [Kaynak 11].\n\nDayanak: [Kaynak 11] D.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları"
+    }
+  ]
+}

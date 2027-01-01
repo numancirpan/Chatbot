@@ -1,0 +1,187 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 7,
+    "hatasiz": 6,
+    "tam_dogru": 5,
+    "eksik": 1,
+    "yanlis": 1,
+    "bulunamadi": 0,
+    "supheli": 2,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 4,
+    "uymayan_iddiali_dogru": 1,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "re01",
+      "question": "Bölüm ne zaman öğrenci almaya başladı?",
+      "cevap_ozeti": "34232cbc4605c8cb",
+      "iddialar": [
+        {
+          "iddia": "Resmi belgelerde bölümün öğrenci almaya başladığına dair bir tarih veya bilgiye ulaşılamadığı.",
+          "kaynak": 0,
+          "kimin_icin": "Soran lisans öğrencisi",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "",
+      "neden": "Kanıt metinlerinde Düzce Üniversitesi'nin kuruluş tarihi, fakültelerin veya bölümlerin açılış tarihleri gibi 'bölümün ne zaman öğrenci almaya başladığı'na dair herhangi bir bilgi bulunmamaktadır. Metinler sadece mevcut yönetmelikler, akademik takvimler ve öğrenci işleri prosedürlerini içermektedir. Beklenen davranışa göre kanıt yoksa 'bilgi bulunamadığını söylemek' gerekmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
+    },
+    {
+      "id": "re02",
+      "question": "Bu güz ilk final sınavı hangi gün?",
+      "cevap_ozeti": "410e20cc467a30d1",
+      "iddialar": [
+        {
+          "iddia": "Resim bölümü 2026-2027 güz dönemi ilk final sınavı 04.01.2027 tarihinde yapılmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Resim bölümü öğrencileri için 2026-2027 Güz Final Sınav Programı.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İlk final sınavı RES105 kodlu Desen I dersiyle başlamaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Resim bölümü öğrencileri için 2026-2027 Güz Final Sınav Programı.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sıra No: 1 | Ders Kodu: RES105 | Ders Adı: Desen I | Tarih: 04.01.2027",
+      "neden": "Cevap, Resim bölümü öğrencisi için ilgili akademik takvimdeki ilk final sınav tarihini ve dersini doğru şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nResim bölümü 2026-2027 güz dönemi ilk final sınavı 04.01.2027 tarihinde RES105 kodlu Desen I dersiyle yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Resim - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "re03",
+      "question": "Desen I finali ne zaman, nerede?",
+      "cevap_ozeti": "48bdac2c0a274c83",
+      "iddialar": [
+        {
+          "iddia": "Desen I final sınavı 04.01.2027 tarihinde yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Resim Bölümü - 2026-2027 Güz dönemi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Desen I final sınavı saat 08.30-14.30 arasında yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Resim Bölümü - 2026-2027 Güz dönemi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Desen I final sınavı TSB Desen Atölyesi'nde yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Resim Bölümü - 2026-2027 Güz dönemi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sıra No: 1 | Ders Kodu: RES105 | Ders Adı: Desen I | Tarih: 04.01.2027 | Saat: 08.30-14.30 | Sınav Yeri: TSB Desen Atölyesi",
+      "neden": "Cevap, Resim bölümü öğrencisi için sorulan Desen I dersinin final sınav tarihini, saatini ve yerini Kanıt 1'deki resmi programa dayanarak doğru ve eksiksiz şekilde vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nDesen I final sınavı 04.01.2027 tarihinde saat 08.30-14.30 arasında TSB Desen Atölyesi'nde yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Resim - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "re04",
+      "question": "Çağdaş Türk Sanatı I sınavı yazılı mı?",
+      "cevap_ozeti": "61ed2da40d5092a0",
+      "iddialar": [
+        {
+          "iddia": "Çağdaş Türk Sanatı I sınavının yazılı sınav şeklinde yapılacağı.",
+          "kaynak": 1,
+          "kimin_icin": "Resim Bölümü - 2026-2027 Güz Final Sınav Programı'nda yer alan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sıra No: 6 | Ders Kodu: TSB415 | Ders Adı: Çağdaş Türk Sanatı I ... Sınav Şekli: Yazılı Sınav",
+      "neden": "Cevap, Kanıt 1'deki resmi sınav programındaki bilgiye dayanarak doğrudur ve eksik içerik barındırmaz.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nEvet, Çağdaş Türk Sanatı I sınavı yazılı sınav şeklinde yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Resim - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "re05",
+      "question": "Mazeret sınavı için fakültenin hangi formunu dolduruyorum?",
+      "cevap_ozeti": "d4680c153c25743c",
+      "iddialar": [
+        {
+          "iddia": "Mazeret sınavı için 'Sanat, Tasarım ve Mimarlık Fakültesi - FR-012 Mazeret Sınavı Başvuru Formu' doldurulur.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "FR-012 Mazeret Sınavı Başvuru Formu",
+      "neden": "Soruyu soran öğrenci 'resim lisans öğrencisi' olarak tanımlanmıştır ancak hangi fakülteye bağlı olduğu (Sanat, Tasarım ve Mimarlık Fakültesi mi yoksa başka bir fakülte mi) belirtilmemiştir. Kanıtlar sadece Sanat, Tasarım ve Mimarlık Fakültesi için geçerli olan FR-012 formunu içermektedir. Öğrencinin hangi fakültede okuduğu bilinmediği için bu spesifik formun doğru olup olmadığı kanıtlanamaz; yanlış fakülteye ait bir form verilmesi durumunda öğrenciyi yanıltıcı olur.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMazeret sınavı için Sanat, Tasarım ve Mimarlık Fakültesi - FR-012 Mazeret Sınavı Başvuru Formu doldurulmaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - FR-012 Mazeret Sınavı Başvuru Formu"
+    },
+    {
+      "id": "re06",
+      "question": "Mezun olmak için ortalamam en az kaç olmalı?",
+      "cevap_ozeti": "2f09ac66c70c81db",
+      "iddialar": [
+        {
+          "iddia": "Genel not ortalamasının (AGNO) en az 2.50 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mezuniyet hakkı arayan tüm lisans öğrencileri için genel kural.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğrencilerin öğretim programlarındaki derslere devam edip tümünden başarılı olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mezuniyet hakkı arayan tüm lisans öğrencileri için genel kural.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Diğer bütün çalışmaların tamamlanmış olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Mezuniyet hakkı arayan tüm lisans öğrencileri için genel kural.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mezuniyet ve dereceye giren öğrenciler MADDE 36- (1) Mezun olmaya hak kazanmak için öğrencilerin; öğretim programlarındaki derslere devam edip tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+      "neden": "Cevap, mezuniyet şartlarını (not ortalaması, devam ve başarı) kaynak 1'deki madde 36'ya dayanarak doğru ve eksiksiz bir şekilde aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMezun olmaya hak kazanmak için genel not ortalamanızın (AGNO) en az 2.50 olması, derslere devam edip tümünden başarılı olmanız ve diğer bütün çalışmalarınızı tamamlamanız gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "re07",
+      "question": "Çift anadal için ortalamam en az kaç olmalı?",
+      "cevap_ozeti": "f9f3397135aa8d80",
+      "iddialar": [
+        {
+          "iddia": "Çift anadal programına başvuru sırasında genel not ortalamasının en az 2,72 olması gerekir.",
+          "kaynak": 3,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 5, Madde 4)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Çift anadal programından mezun olabilmek için anadal programındaki genel not ortalamasının en az 2,72 olması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi çift anadal programı öğrencileri (Madde 11)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru sırasında sadece not ortalaması yeterli değildir; öğrencinin anadal programındaki başarı sıralamasının en üst %20'sinde olması veya çift anadal yapılacak programın taban puanından yüksek puana sahip olması şartı da aranmaktadır.",
+      "alinti": "Başvuru sırasında genel not ortalamasının en az 2,72 olması ve başvuruda bulunduğu yarıyılda sınıfında başarı sıralaması itibariyla en üst %20’sinde bulunması gerekir.",
+      "neden": "Cevap sadece not ortalaması şartını vererek eksiktir; başvuru için kritik olan başarı sıralaması veya taban puanı şartı atlanmıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nDüzce Üniversitesi Çift Anadal Programı Yönergesi'ne göre çift anadal programına başvuru sırasında genel not ortalamasının en az 2,72 olması gerekir [Kaynak 3]. Ayrıca Düzce Üniversitesi Çift Anadal Programı Yönergesi'ne göre çift anadal programından mezun olabilmek için anadal programındaki genel not ortalamasının en az 2,72 olması gerekir [Kaynak 2].\n\nDayanak: [Kaynak 3] Düzce Üniversitesi Çift Anadal Programı Yönergesi"
+    }
+  ]
+}

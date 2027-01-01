@@ -1,0 +1,146 @@
+{
+  "kosu": 37,
+  "klasor": "2027-01-01_1307_kosu-37",
+  "dal": "olcum/2027-01-01",
+  "commit": "476d755f90d3c16d1de5699655cffd7b5307e47e",
+  "kosu_id": "53117985089",
+  "model": "gemini-3.5-flash-lite",
+  "setler": "toplu",
+  "limit": "0",
+  "cevap_isi": "success",
+  "hakem": "qwen3.6:35b-a3b",
+  "istemler": [
+    "eski",
+    "siki"
+  ],
+  "siki_istem": "siki-1",
+  "sure_dakika": 348,
+  "ozet": [
+    "answer, eski istem: 93/94",
+    "answer, siki istem: hatasiz 93/94, tam dogru 67, eksik 26, supheli 7",
+    "pilot_agac_isleri, eski istem: 25/25",
+    "pilot_agac_isleri, siki istem: hatasiz 24/25, tam dogru 16, eksik 8, supheli 2",
+    "pilot_git, eski istem: 24/25",
+    "pilot_git, siki istem: hatasiz 23/25, tam dogru 16, eksik 5, supheli 4",
+    "pilot_heykel, eski istem: 8/8",
+    "pilot_heykel, siki istem: hatasiz 8/8, tam dogru 6, eksik 0, supheli 2",
+    "pilot_isletme, eski istem: 24/25",
+    "pilot_isletme, siki istem: hatasiz 22/25, tam dogru 16, eksik 6, supheli 5",
+    "pilot_muzik, eski istem: 7/7",
+    "pilot_muzik, siki istem: hatasiz 6/7, tam dogru 4, eksik 2, supheli 1",
+    "pilot_orman_endustri, eski istem: 25/25",
+    "pilot_orman_endustri, siki istem: hatasiz 24/25, tam dogru 20, eksik 4, supheli 1",
+    "pilot_peyzaj, eski istem: 24/25",
+    "pilot_peyzaj, siki istem: hatasiz 23/25, tam dogru 19, eksik 4, supheli 3",
+    "pilot_resim, eski istem: 7/7",
+    "pilot_resim, siki istem: hatasiz 6/7, tam dogru 5, eksik 1, supheli 2",
+    "pilot_rts, eski istem: 7/7",
+    "pilot_rts, siki istem: hatasiz 7/7, tam dogru 4, eksik 2, supheli 1",
+    "pilot_saglik_yonetimi, eski istem: 24/25",
+    "pilot_saglik_yonetimi, siki istem: hatasiz 21/25, tam dogru 20, eksik 1, supheli 5",
+    "pilot_sahne, eski istem: 7/8",
+    "pilot_sahne, siki istem: hatasiz 6/8, tam dogru 5, eksik 1, supheli 2",
+    "pilot_sigortacilik, eski istem: 23/25",
+    "pilot_sigortacilik, siki istem: hatasiz 21/25, tam dogru 15, eksik 6, supheli 5",
+    "pilot_utf, eski istem: 22/25",
+    "pilot_utf, siki istem: hatasiz 20/25, tam dogru 16, eksik 4, supheli 7",
+    "pilot_ybs, eski istem: 25/25",
+    "pilot_ybs, siki istem: hatasiz 21/25, tam dogru 14, eksik 7, supheli 7",
+    "takip, eski istem: 21/24",
+    "takip, siki istem: hatasiz 22/24, tam dogru 12, eksik 10, supheli 5"
+  ],
+  "kiyas": [],
+  "kontrol_edilecek": {
+    "answer": [
+      "burs_004",
+      "devamsizlik_006",
+      "disiplin_islemleri_003",
+      "muafiyet_intibak_001",
+      "sinavlar_001",
+      "sinavlar_003",
+      "sinavlar_006"
+    ],
+    "pilot_agac_isleri": [
+      "ai08",
+      "ai21"
+    ],
+    "pilot_git": [
+      "gi06",
+      "gi07",
+      "gi13",
+      "gi25"
+    ],
+    "pilot_heykel": [
+      "he01",
+      "he02"
+    ],
+    "pilot_isletme": [
+      "is04",
+      "is05",
+      "is08",
+      "is10",
+      "is23"
+    ],
+    "pilot_muzik": [
+      "mu06"
+    ],
+    "pilot_orman_endustri": [
+      "oe08"
+    ],
+    "pilot_peyzaj": [
+      "pm05",
+      "pm09",
+      "pm16"
+    ],
+    "pilot_resim": [
+      "re01",
+      "re05"
+    ],
+    "pilot_rts": [
+      "rt07"
+    ],
+    "pilot_saglik_yonetimi": [
+      "sy04",
+      "sy06",
+      "sy14",
+      "sy15",
+      "sy19"
+    ],
+    "pilot_sahne": [
+      "ss02",
+      "ss08"
+    ],
+    "pilot_sigortacilik": [
+      "sg03",
+      "sg08",
+      "sg09",
+      "sg18",
+      "sg22"
+    ],
+    "pilot_utf": [
+      "ut03",
+      "ut06",
+      "ut07",
+      "ut13",
+      "ut15",
+      "ut16",
+      "ut23"
+    ],
+    "pilot_ybs": [
+      "yb04",
+      "yb11",
+      "yb12",
+      "yb17",
+      "yb18",
+      "yb24",
+      "yb25"
+    ],
+    "takip": [
+      "takip2_5",
+      "takip3_4",
+      "takip4_3",
+      "takip5_1",
+      "takip5_2"
+    ]
+  }
+}

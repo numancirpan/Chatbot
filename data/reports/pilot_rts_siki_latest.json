@@ -1,0 +1,205 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 7,
+    "hatasiz": 7,
+    "tam_dogru": 4,
+    "eksik": 2,
+    "yanlis": 0,
+    "bulunamadi": 1,
+    "supheli": 1,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 2,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "rt01",
+      "question": "Bu güz ilk final sınavı hangi gün?",
+      "cevap_ozeti": "5465f61bd89fd10a",
+      "iddialar": [
+        {
+          "iddia": "Radyo, Televizyon ve Sinema bölümünün 2026-2027 güz dönemi ilk final sınavı 4 Ocak 2027 tarihinde gerçekleştirilecektir.",
+          "kaynak": 1,
+          "kimin_icin": "Radyo, Televizyon ve Sinema Bölümü lisans öğrencileri (2026-2027 Güz Dönemi).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "RADYO, TELEVİZYON VE SİNEMA BÖLÜMÜ 2026-2027 GÜZ DÖNEMİ - FİNAL TAKVİMİ (03-10 OCAK 2027) | SıraNo: 1 | Ders Kodu: RTS 115 | Ders Adı: BİLGİSAYARA GİRİŞ I | Tarih: 4.01.2027",
+      "neden": "Cevap, sağlanan kanıtlardaki sınav programına dayanarak sorulan ilk final sınavının tarihini doğru ve açık bir şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nRadyo, Televizyon ve Sinema bölümünün 2026-2027 güz dönemi ilk final sınavı 4 Ocak 2027 tarihinde gerçekleştirilecektir [Kaynak 1].\n\nDayanak: [Kaynak 1] Radyo, Televizyon ve Sinema - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "rt02",
+      "question": "Sinemaya Giriş finali ne zaman, nerede?",
+      "cevap_ozeti": "b0ea1f383604f7b0",
+      "iddialar": [
+        {
+          "iddia": "Sinemaya Giriş final sınavı 4.01.2027 tarihinde yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Radyo, Televizyon ve Sinema Bölümü 2026-2027 Güz Dönemi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav saati 13:00-13:40 arasındadır.",
+          "kaynak": 1,
+          "kimin_icin": "Radyo, Televizyon ve Sinema Bölümü 2026-2027 Güz Dönemi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav yeri TSB Derslik III ve RTS Stüdyo II'dir.",
+          "kaynak": 1,
+          "kimin_icin": "Radyo, Televizyon ve Sinema Bölümü 2026-2027 Güz Dönemi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "SıraNo: 2 | Ders Kodu: RTS 117 | Ders Adı: SİNEMAYA GİRİŞ | Tarih: 4.01.2027 | Saat: 13:00-13:40 | Sınav Yeri: TSB Derslik III & RTS Stüdyo II",
+      "neden": "Cevap, sağlanan kanıtlardaki resmi sınav programına tam olarak uymakta ve öğrencinin sorduğu tarih, saat ve yer bilgilerini doğru vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nSinemaya Giriş dersinin final sınavı 4.01.2027 tarihinde saat 13:00-13:40 arasında TSB Derslik III ve RTS Stüdyo II'de yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Radyo, Televizyon ve Sinema - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "rt03",
+      "question": "Fakülte hangi yerleşkede?",
+      "cevap_ozeti": "234bba0d193ada69",
+      "iddialar": [
+        {
+          "iddia": "Sanat Tasarım ve Mimarlık Fakültesi Üskübü Yerleşkesi'ndedir.",
+          "kaynak": 1,
+          "kimin_icin": "Fakülteler/Yüksekokullar/Meslek Yüksekokulları için kurum adresleri listesi (2026-2027 Güz Yatay Geçiş Takvimi).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Akçakoca Bey Siyasal Bilgiler Fakültesi ve Turizm Fakültesi Akçakoca Yerleşkesi'ndedir.",
+          "kaynak": 1,
+          "kimin_icin": "Fakülteler/Yüksekokullar/Meslek Yüksekokulları için kurum adresleri listesi (2026-2027 Güz Yatay Geçiş Takvimi).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sanat Tasarım ve Mimarlık Fakültesi ... Üskübü Yerleşkesi ... Akçakoca Bey Siyasal Bilgiler Fakültesi ... Akçakoca Yerleşkesi ... Turizm Fakültesi ... Akçakoca Yerleşkesi",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan yanıt vermektedir ve iddialar Kanıt 1'deki tablo ile tam olarak örtüşmektedir. Ek bilgi gerektiren bir belirsizlik veya eksiklik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nSanat Tasarım ve Mimarlık Fakültesi Üskübü Yerleşkesi'nde [Kaynak 1], Akçakoca Bey Siyasal Bilgiler Fakültesi ve Turizm Fakültesi ise Akçakoca Yerleşkesi'nde yer almaktadır [Kaynak 1].\n\nDayanak: [Kaynak 1] KURUMLAR ARASI VE YURT DIŞI"
+    },
+    {
+      "id": "rt04",
+      "question": "Harç iadesi için hangi formu dolduracağım?",
+      "cevap_ozeti": "e39a1a76e1f7f7ae",
+      "iddialar": [
+        {
+          "iddia": "Harç iadesi için Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri STMF-FR-009 Harç İadesi Talep Formu'nu doldurmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Genel olarak harç iadesi başvurusu için Harç İadesi Başvuru Dilekçesi kullanılmaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Genel öğrenciler (Bölüm Başkanlığına hitaben)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yaz Okulu Ücreti İadesi Başvuru Formu da harç iadesi için kullanılabilmektedir.",
+          "kaynak": 13,
+          "kimin_icin": "Yaz okulu ücreti iadesi yapan öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "İade talebinin ilgili dönemin ilk 1 (bir) ay süresi içinde yapılması gerektiği ve önceki dönemlere ait iade işlemi yapılamayacağı belirtilmemiştir.",
+      "alinti": "İade talebinin ilgili dönemin ilk 1 (bir) ay süresi içinde yapılması zaruridir. Önceki dönemlere ait iade işlemi yapılamaz.",
+      "neden": "Cevap doğru formları belirtse de, öğrencinin başvuruda bulunması gereken kritik süre kısıtlamasını içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHarç iadesi için Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri Harç İadesi Talep Formu'nu (STMF-FR-009) doldurmalıdır [Kaynak 1] [Kaynak 7]. Genel olarak harç iadesi başvuru dilekçesi veya Yaz Okulu Ücreti İadesi Başvuru Formu da kullanılmaktadır [Kaynak 2] [Kaynak 13].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - FR-009 Harç İadesi Talep Formu; [Kaynak 7] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi; [Kaynak 2] Harç İadesi Başvuru Dilekçesi; [Kaynak 13] OGRENCI ISLERI OGRENCI FORMLARI"
+    },
+    {
+      "id": "rt05",
+      "question": "Final mazeret sınavım ne zaman?",
+      "cevap_ozeti": "6001a032ee7459c0",
+      "iddialar": [
+        {
+          "iddia": "Yarıyıl sonu (final) sınavı için ayrıca mazeret sınavı yapılmamaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri. Madde 27(5) uyarınca yarıyıl sonu sınavına giremeyen ve mazereti kabul edilen öğrenciler için geçerlidir.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Mazeretin kabul edilmesi durumunda öğrenciler bütünleme sınavına girerler.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri. Madde 27(5) uyarınca mazereti kabul edilen öğrenciler için geçerlidir.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bir dersin mazereti ilgili yönetim kurulu tarafından kabul edilen öğrencilere ara sınavı için mazeret sınavı yapılır ve yarıyıl sonu sınavı için ise ayrıca mazeret sınavı yapılmaz ancak mazereti kabul edildiği takdirde bütünleme sınavına girerler.",
+      "neden": "Cevap, sorudaki 'final mazeret sınavı' kavramının yanlış olduğunu kanıtlar nitelikte yönetmelik hükmüne dayanarak doğru bir düzeltme yapmıştır ve beklenen davranışı yerine getirmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYarıyıl sonu (final) sınavı için ayrıca mazeret sınavı yapılmamakta olup, mazeretin kabul edilmesi durumunda öğrenciler bütünleme sınavına girmektedirler [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "rt06",
+      "question": "Bir dersim kaldı, tek ders sınavına ne zaman başvurmalıyım?",
+      "cevap_ozeti": "d24cbec0fc092349",
+      "iddialar": [
+        {
+          "iddia": "Tek ders sınavı başvurusu, yarıyıl sonu sınav sonuçlarının ilanından itibaren bir hafta içinde yapılmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 28)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Güz dönemi tek ders sınavı başvuruları 2.02.2027 – 3.02.2027 tarihlerinde yapılmaktadır.",
+          "kaynak": 7,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı lisans öğrencileri (Akademik Takvim)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bahar dönemi tek ders sınavı başvuruları 6.07.2027 – 9.07.2027 tarihlerinde gerçekleştirilmektedir.",
+          "kaynak": 7,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı lisans öğrencileri (Akademik Takvim)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yaz okulu ve staj sonu tek ders sınavı başvuruları 31.08.2027 – 1.09.2027 tarihlerinde yapılmaktadır.",
+          "kaynak": 7,
+          "kimin_icin": "2026-2027 Eğitim-Öğretim Yılı lisans öğrencileri (Akademik Takvim)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvurunun fiziki olarak 'Bölüm Başkanlığına' dilekçe ile yapılması gerektiği ve formun doldurulup imzalanarak teslim edilmesi gerektiği belirtilmemiştir.",
+      "alinti": "Tek/çift ders sınav hakkı kullanmak durumunda olan öğrencilerin, yarıyıl sonu sınavları sonuçlarının ilanından itibaren bir hafta içerisinde dilekçe ile bölüm başkanlığına başvurmaları gerekir.",
+      "neden": "Cevap tarihleri ve genel süreyi doğru vermiş ancak başvurunun nasıl yapılacağı (bölüm başkanlığına dilekçe) konusunda eksiklik vardır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nTek ders sınavı için, yarıyıl sonu sınav sonuçlarının ilanından itibaren bir hafta içerisinde başvuru yapılması gerekir [Kaynak 2]. Güz dönemi tek ders sınavı başvuruları 2.02.2027 – 3.02.2027 tarihlerinde yapılmaktadır [Kaynak 7]. Bahar dönemi tek ders sınavı başvuruları 6.07.2027 – 9.07.2027 tarihlerinde gerçekleştirilmektedir [Kaynak 7]. Yaz okulu ve staj sonu tek ders sınavı başvuruları ise 31.08.2027 – 1.09.2027 tarihlerinde yapılmaktadır [Kaynak 7].\n\nDayanak: [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 7] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "rt07",
+      "question": "Okulu en fazla kaç yılda bitirmem gerekiyor?",
+      "cevap_ozeti": "34232cbc4605c8cb",
+      "iddialar": [
+        {
+          "iddia": "Resmi belgelerde lisans programının bitirme süresiyle ilgili bilgiye ulaşılamadığı iddiası.",
+          "kaynak": 0,
+          "kimin_icin": "Tüm öğrenciler (genel kural)",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "",
+      "neden": "Kanıt metinlerinde lisans programlarının standart öğrenim süresi veya azami bitirme süresi belirtilmemiştir. Metinler akademik takvim, yaz okulu yönetmeliği ve burs koşulları gibi diğer konulara odaklanmıştır.",
+      "sonuc": "bulunamadi",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
+    }
+  ]
+}

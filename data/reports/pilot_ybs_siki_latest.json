@@ -1,0 +1,667 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 25,
+    "hatasiz": 21,
+    "tam_dogru": 14,
+    "eksik": 7,
+    "yanlis": 4,
+    "bulunamadi": 0,
+    "supheli": 7,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 4,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "yb01",
+      "question": "Bahar dönemi mesleki eğitim başvurusu ne zaman bitiyor?",
+      "cevap_ozeti": "b17f644c779a61a5",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 Bahar Dönemi mesleki eğitim başvuruları 15 Ocak 2027 tarihinde sona ermektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri için 2026-2027 Bahar Dönemi İşletmede Mesleki Eğitim başvuruları.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Belirtilen tarih aralığında yapılmayan başvurular kabul edilmemektedir.",
+          "kaynak": 13,
+          "kimin_icin": "İşletmede mesleki eğitim yapacak öğrenciler (genel kural).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Başvuru Tarihleri 02.11.2026-15.01.2027",
+      "neden": "Cevap, Yönetim Bilişim Sistemleri bölümü öğrencisi için geçerli olan 2026-2027 Bahar dönemi mesleki eğitim başvuru bitiş tarihini doğru bir şekilde vermektedir ve ilgili kanıtlarla desteklenmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\n2026-2027 eğitim-öğretim yılı bahar dönemi mesleki eğitim başvuruları 15 Ocak 2027 tarihinde sona ermektedir [Kaynak 1], [Kaynak 5], [Kaynak 13]. Belirtilen bu tarih aralığında yapılmayan başvurular kabul edilmemektedir [Kaynak 13].\n\nDayanak: [Kaynak 1] Yönetim Bilişim Sistemleri - İşletmede Mesleki Eğitim Sayfası; [Kaynak 5] İşletme Fakültesi - 2026-2027 Uygulamalı Eğitim Takvimi; [Kaynak 13] İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu"
+    },
+    {
+      "id": "yb02",
+      "question": "Mesleki eğitim bu bahar hangi tarihler arasında?",
+      "cevap_ozeti": "14ede8a56917b2e7",
+      "iddialar": [
+        {
+          "iddia": "İşletmede mesleki eğitim 8 Şubat 2027 tarihinde başlamıştır.",
+          "kaynak": 1,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri için 2026-2027 Bahar Dönemi.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İşletmede mesleki eğitim 4 Haziran 2027 tarihinde sona ermiştir.",
+          "kaynak": 1,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri için 2026-2027 Bahar Dönemi.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İşletmede Mesleki Eğitim Başlangıç 08.02.2027 ... İşletmede Mesleki Eğitim Bitiş 04.06.2027",
+      "neden": "Cevap, Yönetim Bilişim Sistemleri bölümü için belirlenen resmi başlangıç ve bitiş tarihlerini doğru şekilde vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nYönetim Bilişim Sistemleri 2026-2027 bahar dönemi işletmede mesleki eğitim, 8 Şubat 2027 tarihinde başlamış olup 4 Haziran 2027 tarihinde sona ermiştir [Kaynak 1].\n\nDayanak: [Kaynak 1] Yönetim Bilişim Sistemleri - İşletmede Mesleki Eğitim Sayfası; [Kaynak 8] İşletme Fakültesi - 2026-2027 Uygulamalı Eğitim Takvimi"
+    },
+    {
+      "id": "yb03",
+      "question": "Mesleki eğitim başvurusunda hangi evrakları vereceğim?",
+      "cevap_ozeti": "1851db4567584ece",
+      "iddialar": [
+        {
+          "iddia": "1 adet Öğrenci Başvuru Dilekçesi",
+          "kaynak": 2,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri (2026-2027 Bahar Dönemi)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "1 adet Taahhütname",
+          "kaynak": 2,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri (2026-2027 Bahar Dönemi)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "3 adet Uygulamalı Eğitim Kabul Formu (her biri üzerinde fotoğraf yapıştırılmış, öğrenci tarafından doldurularak öncelikle staj yapılacak kuruma imzalatılacak)",
+          "kaynak": 2,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri (2026-2027 Bahar Dönemi)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "1 adet nüfus cüzdanı fotokopisi",
+          "kaynak": 2,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri (2026-2027 Bahar Dönemi)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "1 adet güncel transkript",
+          "kaynak": 2,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri (2026-2027 Bahar Dönemi)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Evraklar şeffaf dosya içinde teslim edilmelidir",
+          "kaynak": 2,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri (2026-2027 Bahar Dönemi)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Teslim edilecek olan evraklar; Öğrenci Başvuru Dilekçesi ( 1 adet) Taahhütname ( 1 adet) Uygulamalı Eğitim Kabul Formu (*Üç adet olacaktır. Her biri üzerinde fotoğraf yapıştırılmış olacaktır.",
+      "neden": "Cevap, Yönetim Bilişim Sistemleri bölümü için geçerli olan resmi kaynakta belirtilen tüm evrak listesini ve teslim şeklini eksiksiz ve doğru bir şekilde aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nYönetim Bilişim Sistemleri bölümünde işletmede mesleki eğitim başvurusunda 1 adet Öğrenci Başvuru Dilekçesi, 1 adet Taahhütname, her biri üzerinde fotoğraf yapıştırılmış, öğrenci tarafından doldurularak öncelikle staj yapılacak kuruma imzalatılacak 3 adet Uygulamalı Eğitim Kabul Formu, 1 adet nüfus cüzdanı fotokopisi ve 1 adet güncel transkript şeffaf dosya içinde teslim edilmelidir [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu; [Kaynak 2] Yönetim Bilişim Sistemleri - İşletmede Mesleki Eğitim Sayfası"
+    },
+    {
+      "id": "yb04",
+      "question": "Uygulamalı eğitim raporunu ne zaman teslim edeceğim?",
+      "cevap_ozeti": "d211bee77b197bb0",
+      "iddialar": [
+        {
+          "iddia": "Uygulamalı eğitim raporları 07.06.2027 ile 11.06.2027 tarihleri arasında Bölüm Uygulamalı Eğitim Komisyonuna teslim edilmelidir.",
+          "kaynak": 11,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri (Bahar dönemi için). Kanıt: [Kaynak 11] başlığı 'Yönetim Bilişim Sistemleri - İşletmede Mesleki Eğitim Sayfası' ve içeriği '2026-2027 Bahar Dönemi'ni belirtir.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Raporlar, işletmede mesleki eğitimin tamamlanmasını izleyen ilk hafta içerisinde teslim edilmelidir.",
+          "kaynak": 5,
+          "kimin_icin": "İşletme Fakültesi öğrencileri. Kanıt: [Kaynak 5] 'Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi' başlığını taşır ve Madde 20'de genel bir kural olarak ifade eder.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Raporlar mülakat gününe kadar öğrenci tarafından bizzat elden teslim edilir; posta, kargo vb. yollarla iletilenler kabul edilmez.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi öğrencileri. Kanıt: [Kaynak 2] 'Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi' başlığını taşır ve Madde 23'te bu kuralı belirtir.",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Öğrenci, raporun tüm sayfalarını uygulamalı eğitim yeri yetkilisine imzalatarak teslim etmek zorundadır.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri. Kanıt: [Kaynak 1] 'Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi' başlığını taşır ve Madde 15'te bu kuralı belirtir.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Uygulamalı Eğitim Raporunun Bölüm Uygulamalı Eğitim Komisyonuna Teslim Edilmesi 07.06.2027-11.06.2027",
+      "neden": "Cevap, soran öğrencinin (YBS) spesifik takvim tarihini doğru vermektedir ancak diğer iddialar İşletme Fakültesi yönergesine aittir ve YBS öğrencisi için doğrudan geçerli bir kanıt olarak sunulmamıştır; ayrıca 'bilgi bulunamadı' denmemiştir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYönetim Bilişim Sistemleri 2026-2027 Bahar dönemi için uygulamalı eğitim raporları 07.06.2027 ile 11.06.2027 tarihleri arasında Bölüm Uygulamalı Eğitim Komisyonuna teslim edilmelidir [Kaynak 11]. İşletme Fakültesi Uygulamalı Eğitim Yönergesi'ne göre raporlar, işletmede mesleki eğitimin tamamlanmasını izleyen ilk hafta içerisinde [Kaynak 5] ve mülakat gününe kadar öğrenci tarafından bizzat elden teslim edilir; posta, kargo, e-posta veya benzeri yollarla iletilen raporlar değerlendirmeye alınmaz [Kaynak 2]. Öğrenci, raporun tüm sayfalarını uygulamalı eğitim yeri yetkilisine imzalatarak teslim etmek zorundadır [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi; [Kaynak 11] Yönetim Bilişim Sistemleri - İşletmede Mesleki Eğitim Sayfası; [Kaynak 18] İşletme Fakültesi - 2026-2027 Uygulamalı Eğitim Takvimi"
+    },
+    {
+      "id": "yb05",
+      "question": "Mesleki eğitim sonuçları ne zaman açıklanacak?",
+      "cevap_ozeti": "7fd8c9ed495d9173",
+      "iddialar": [
+        {
+          "iddia": "Mesleki eğitim değerlendirme sonuçları 14.06.2027 ile 18.06.2027 tarihleri arasında açıklanacaktır.",
+          "kaynak": 2,
+          "kimin_icin": "Yesilim Bilişim Sistemleri lisans öğrencileri için 2026-2027 akademik yılı (Bahar Dönemi) İşletmede Mesleki Eğitim süreci.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru değerlendirme sonuçları takvimde belirtilen tarihte fakülte internet sayfasında ilan edilir.",
+          "kaynak": 13,
+          "kimin_icin": "İşletme Fakültesi öğrencileri için genel başvuru süreci.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bölüm Uygulamalı Eğitim Komisyonlarının Değerlendirme Sonuçlarını Açıklaması 14.06.2027-18.06.2027",
+      "neden": "Cevap, sorulan mesleki eğitim sonuçlarının açıklanma tarihini ilgili kaynağa dayandırarak doğru ve net bir şekilde vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMesleki eğitim değerlendirme sonuçları 14.06.2027 ile 18.06.2027 tarihleri arasında açıklanacaktır [Kaynak 2]. Başvuru değerlendirme sonuçları takvimde belirtilen tarihte fakülte internet sayfasında ilan edilir [Kaynak 13].\n\nDayanak: [Kaynak 4] İşletme Fakültesi - 2026-2027 Uygulamalı Eğitim Takvimi; [Kaynak 2] Yönetim Bilişim Sistemleri - İşletmede Mesleki Eğitim Sayfası; [Kaynak 13] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "yb06",
+      "question": "Hangi bölümlerde yandal yapabilirim?",
+      "cevap_ozeti": "09e8d1fd5e819d2b",
+      "iddialar": [
+        {
+          "iddia": "Yönetim Bilişim Sistemleri öğrencileri Bilgisayar Mühendisliği, Endüstri Mühendisliği ve Görsel İletişim Tasarımı yandal programlarına başvurabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yönetim Bilişim Sistemleri öğrencileri Uluslararası Ticaret ve Finansman yandal programına da başvurabilir.",
+          "kaynak": 5,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bölümümüzün antlaşmalı olduğu Yandal Programları aşağıda liste olarak verilmiştir Bilgisayar Mühendisliği Endüstri Mühendisliği Görsel İletişim Tasarımı",
+      "neden": "Cevap, belirtilen kaynaklarda açıkça listelenen yandal programlarını doğru şekilde içermektedir ve öğrencinin sorusuna doğrudan yanıt vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYönetim Bilişim Sistemleri bölümü öğrencileri Bilgisayar Mühendisliği, Endüstri Mühendisliği ve Görsel İletişim Tasarımı yandal programları ile anlaşmalıdır [Kaynak 2]. Yönetim Bilişim Sistemleri - Çift Anadal ve Yan Dal sayfasına göre ayrıca Uluslararası Ticaret ve Finansman programında da yandal yapılabilir [Kaynak 5].\n\nDayanak: [Kaynak 2] Yönetim Bilişim Sistemleri - Sıkça Sorulan Sorular; [Kaynak 5] Yönetim Bilişim Sistemleri - Çift Anadal ve Yan Dal"
+    },
+    {
+      "id": "yb07",
+      "question": "Yandal için ortalamam kaç olmalı?",
+      "cevap_ozeti": "e22bcc1d545b93d0",
+      "iddialar": [
+        {
+          "iddia": "Yandal programına başvurabilmesi için genel not ortalamasının en az 3,00 olması gerekir.",
+          "kaynak": 7,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri (Bölümün kendi duyurduğu şartlar kapsamında).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Alınan yandal sertifikası için yandal derslerinin genel ortalamasının 2,50 olması gerekir.",
+          "kaynak": 3,
+          "kimin_icin": "Yandal sertifikası almak isteyen tüm öğrenciler (D.Ü. Yandal Program Yönergesi Madde 9).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Sorun 'yandal için ortalamam kaç olmalı' şeklinde genel bir başvuru koşulu sorduğu için, sadece bölümün kendi kontenjan kriteri olan 3.00'u vermek yanıltıcı olabilir. Ulusal Yönetmelik (Kaynak 11) ve Üniversite Yönergesi (Kaynak 13) 'başvuru' için en az 2.50 (veya 65/100) şartını öngörürken, bölümün kendi duyurusu (Kaynak 7) kontenjan aşımı durumunda öncelik için 3.00 şartı aradığını belirtir. Ayrıca mezuniyet/sertifika için anadal programından mezun olma şartı da kritiktir.",
+      "alinti": "Öğrencinin yandal programına başvurabilmesi için ... başvuru sırasındaki toplam ağırlıklı genel not ortalamasının en az 3,00 olması gerekir.",
+      "neden": "Cevap, Yönetim Bilişim Sistemleri bölümünün kendi duyurusundaki (Kaynak 7) yüksek ortalama şartını vererek doğru bir bilgi sunmuştur. Ancak, bu şartın bölümün kendi kontenjan politikasından kaynaklandığı ve ulusal yönetmelik/üniversite yönergesi bazında başvuru için daha düşük (2.50) bir eşik olduğunu belirtmemesi, öğrencinin diğer yandal programlarına veya genel kurallara bakmasını engelleyebilir. Yine de cevap yanlış değildir ve ilgili kaynağa dayanmaktadır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nYönetim Bilişim Sistemleri bölümü öğrencilerinin yandal programına başvurabilmesi için genel not ortalamasının en az 3,00 olması gerekir [Kaynak 7]. Alınan yandal sertifikası için ise yandal derslerinin genel ortalamasının 2,50 olması gerekir [Kaynak 3].\n\nDayanak: [Kaynak 3] D.Ü. Yandal Program Yönergesi; [Kaynak 7] Yönetim Bilişim Sistemleri - Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "yb08",
+      "question": "Yandala en geç hangi dönem başvurabilirim?",
+      "cevap_ozeti": "5cdd5a57be84896a",
+      "iddialar": [
+        {
+          "iddia": "Yandal programına en geç 5. yarıyılın başında başvurulabilir.",
+          "kaynak": 10,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü öğrencileri (Bölümün kendi duyurduğu koşullar kapsamında).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Yandal programı için geçerli olan genel üniversite yönetmeliği (Kaynak 7 ve 9) başvuru süresini 'en geç 6. yarıyılın başı' olarak belirtmektedir. Bölümün kendi sitesinde yer alan '5. yarıyıl' bilgisi, bölümün kendi kontenjan/kabul politikasından kaynaklanıyor olabilir ancak resmi yönetmelik farklıdır ve öğrenciyi yanıltma riski taşır.",
+      "alinti": "Öğrenciler, duyurulmuş olan yandal programlarına, kayıtlı olduğu anadal lisans programının en erken 3. ve en geç 5. yarıyılın başında başvurabilirler.",
+      "neden": "Cevap, YBS bölümünün kendi web sitesindeki özel duyuruya dayanarak 'en geç 5. yarıyıl' demiştir ancak Yükseköğretim Kurulu yönetmeliği ve Düzce Üniversitesi Yandal Program Yönergesi (Kaynak 7 ve 9) başvuru süresini 'en geç 6. yarıyılın başı' olarak tanımlamaktadır. Bölüm sitesi, üniversite genel yönetmeliğinden daha kısıtlayıcı bir tarih vermiş olabilir veya güncel değildir; ancak hakem olarak resmi kanıt olan yönetmelik esas alınmalıdır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYandal programına en geç 5. yarıyılın başında başvurabilirsiniz [Kaynak 10].\n\nDayanak: [Kaynak 10] Yönetim Bilişim Sistemleri - Sıkça Sorulan Sorular"
+    },
+    {
+      "id": "yb09",
+      "question": "Mezun olunca hangi unvanı alıyorum?",
+      "cevap_ozeti": "2a80a75b20abefc6",
+      "iddialar": [
+        {
+          "iddia": "Yönetim Bilişim Sistemleri bölümünden mezun olan öğrencilere lisans diploması verilmekte olup Yönetim Bilişim Uzmanı unvanı alınmaktadır.",
+          "kaynak": 5,
+          "kimin_icin": "Yönetim Bilişim Sistemleri bölümü lisans öğrencileri (Düzce Üniversitesi).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Lisans mezuniyetinde MIS (Yönetim Bilişim Sistemleri) Uzmanı unvanı da alınmaktadır.",
+          "kaynak": 9,
+          "kimin_icin": "Düzce Üniversitesi Yönetim Bilişim Sistemleri Lisans programını bitirenler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yönetim bilişim sistemleri bölümünde eğitimini tamamlayan kişilere lisans diploması verilir ve Yönetim Bilişim Uzmanı unvanını alırlar.",
+      "neden": "Cevap, sorulan unvan bilgisini doğrudan ilgili bölümün sıkça sorulan sorular ve genel bilgi sayfalarındaki resmi metinlere dayandırarak doğru ve eksiksiz bir şekilde sunmuştur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYönetim Bilişim Sistemleri bölümünden mezun olan öğrencilere lisans diploması verilmekte olup Yönetim Bilişim Uzmanı unvanı alınmaktadır [Kaynak 5]. Ayrıca lisans mezuniyetinde MIS (Yönetim Bilişim Sistemleri) Uzmanı unvanı da alınmaktadır [Kaynak 9].\n\nDayanak: [Kaynak 5] Yönetim Bilişim Sistemleri - Sıkça Sorulan Sorular; [Kaynak 9] Yönetim Bilişim Sistemleri - Lisans Programı Genel Bilgi"
+    },
+    {
+      "id": "yb10",
+      "question": "Kaç AKTS ile mezun oluyorum?",
+      "cevap_ozeti": "4d9b54bd1da8a4a8",
+      "iddialar": [
+        {
+          "iddia": "Yönetim Bilişim Sistemleri bölümünden mezun olabilmek için toplam 240 AKTS tamamlanması gerekmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Yönetim Bilişim Sistemleri lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sekiz dönem boyunca toplam 240 kredilik ders tamamlanması gerekmektedir.",
+          "kaynak": 16,
+          "kimin_icin": "YBS Bölümü öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mezuniyet için toplamda 240 AKTS tamamlanmalıdır (8 dönem × 30 AKTS).",
+      "neden": "Cevap, kanıtlarda açıkça belirtilen 240 AKTS mezuniyet şartını doğru ve ilgili öğrenci grubu için geçerli şekilde aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYönetim Bilişim Sistemleri bölümünden mezun olabilmek için toplam 240 AKTS [Kaynak 1], [Kaynak 2] veya sekiz dönem boyunca toplam 240 kredilik ders [Kaynak 16] tamamlanması gerekmektedir.\n\nDayanak: [Kaynak 1] Yönetim Bilişim Sistemleri - Tanıtım ve Bilgilendirme Kitapçığı; [Kaynak 2] Yönetim Bilişim Sistemleri - Sıkça Sorulan Sorular; [Kaynak 16] Yönetim Bilişim Sistemleri - Öğrenci Bilgilendirme Kılavuzu"
+    },
+    {
+      "id": "yb11",
+      "question": "Erasmus için ortalamam kaç olmalı?",
+      "cevap_ozeti": "70e1df498a05dc8f",
+      "iddialar": [
+        {
+          "iddia": "Lisans öğrencileri için genel akademik not ortalamasının en az 2.20/4.00 olması gerekir.",
+          "kaynak": 3,
+          "kimin_icin": "Ön lisans ve lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yüksek lisans ve doktora öğrencileri için genel akademik not ortalamasının en az 2.50/4.00 olması gerekir.",
+          "kaynak": 3,
+          "kimin_icin": "Lisansüstü öğrencileri",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Başvuru için en az bir dönem (yarıyıl) ders almış olmak şartı ve başarı puanının not ortalaması ile dil sınav puanının eşit ağırlıkla (%50-%50) hesaplandığı bilgisi.",
+      "alinti": "Ön lisans ve lisans öğrencileri için en az 2.20/4.00, lisansüstü öğrencileri için en az 2.50/4.00 ağırlıklı genel not ortalamasına sahip olmak",
+      "neden": "Cevap sorulan not ortalaması şartını doğru vermiş ancak lisans öğrencisi olan sorduğu için yüksek lisans/doktora şartını eklemek gereksizdir; ayrıca başvuru sürecindeki en kritik diğer kriter olan dil sınavı ve bir dönem okuma şartı eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nErasmus programına başvurabilmek için ön lisans ve lisans öğrencileri için genel akademik not ortalamasının en az 2.20/4.00, yüksek lisans ve doktora öğrencileri için ise en az 2.50/4.00 olması gerekir [Kaynak 2, Kaynak 3, Kaynak 6].\n\nDayanak: [Kaynak 1] Yönetim Bilişim Sistemleri - Erasmus Değişim Programı; [Kaynak 2] Düzce Üniversitesi - Erasmus+ Öğrenim Hareketliliği; [Kaynak 3] Düzce Üniversitesi Erasmus+ Programı Yönergesi; [Kaynak 5] Yönetim Bilişim Sistemleri - Tanıtım ve Bilgilendirme Kitapçığı"
+    },
+    {
+      "id": "yb12",
+      "question": "Mevlana programı için ortalama şartı ne?",
+      "cevap_ozeti": "e2efd272c28666f6",
+      "iddialar": [
+        {
+          "iddia": "Ön lisans ve lisans öğrencileri için genel akademik not ortalamasının 4 üzerinden en az 2,50 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Yönetim Bilişim Sistemleri bölümü lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yüksek lisans ve doktora öğrencileri için genel akademik not ortalamasının 4 üzerinden en az 3,00 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Yüksek lisans ve doktora öğrencileri",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Mevlana programı için sadece not ortalaması yeterli değildir; ayrıca yabancı dil sınavından %50 not puanı ve %50 not ortalamasına sahip olunması gerekmektedir. Ayrıca, hazırlık sınıfında veya birinci sınıfta olan öğrencilerin bu programdan faydalanamayacağı belirtilmiştir.",
+      "alinti": "Yabancı dil sınavının %50 not puanı ve %50 not ortalamasına sahip olması gerekmektedir.",
+      "neden": "Cevap, sorulan ortalama şartını doğru vermiş ancak Mevlana programına başvurabilmenin tek koşulu olmadığını ve ek olarak dil şartının da bulunduğunu belirtmemiştir. Bu durum, öğrenciyi eksik bilgiyle bırakmaktadır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMevlana Değişim Programı için ön lisans ve lisans öğrencilerinin genel akademik not ortalamasının 4 üzerinden en az 2,50 olması, yüksek lisans ve doktora öğrencilerinin ise genel akademik not ortalamasının 4 üzerinden en az 3,00 olması gerekir [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] Yönetim Bilişim Sistemleri - Mevlana Değişim Programı; [Kaynak 2] Düzce Üniversitesi Uluslararası Ofis Değişim Programları Yönergesi"
+    },
+    {
+      "id": "yb13",
+      "question": "Birinci sınıftayım, Farabi'ye başvurabilir miyim?",
+      "cevap_ozeti": "d660a5a3de601fe0",
+      "iddialar": [
+        {
+          "iddia": "Birinci sınıfta Farabi Değişim Programı'na başvuramazsınız.",
+          "kaynak": 1,
+          "kimin_icin": "Ön lisans ve lisans öğrencileri (hazırlık sınıfı ve 1. sınıflar dahil)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yönetim Bilişim Sistemleri öğrencileri, 1. sınıfın 2. döneminde gelecek Güz ya da Güz + Bahar Dönemi için başvuru yapabilirler.",
+          "kaynak": 1,
+          "kimin_icin": "Yönetim Bilişim Sistemleri lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ön lisans ve lisans öğrencileri, hazırlık sınıfı ve 1. sınıflar da değişim programından yararlanamazlar.",
+      "neden": "Cevap, kanıtlardaki açık yasağa ve istisnai başvuru zamanlamasına dayanarak soruyu doğru ve eksiksiz yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, birinci sınıfta Farabi Değişim Programı'na başvuramazsınız çünkü 1. sınıflar değişim programından yararlanamazlar [Kaynak 1]. Ancak Yönetim Bilişim Sistemleri öğrencileri, 1. sınıfın 2. döneminde gelecek Güz ya da Güz + Bahar Dönemi için başvuru yapabilirler [Kaynak 1].\n\nDayanak: [Kaynak 1] Yönetim Bilişim Sistemleri - Farabi Değişim Programı"
+    },
+    {
+      "id": "yb14",
+      "question": "Hazırlık okumak zorunlu mu?",
+      "cevap_ozeti": "58bda9e35e47771e",
+      "iddialar": [
+        {
+          "iddia": "Hazırlık okumak, öğretim dili tamamen veya kısmen yabancı dilde olan programlar için zorunludur.",
+          "kaynak": 3,
+          "kimin_icin": "Öğretim dili tamamen veya kısmen yabancı dilde eğitim veren lisans/önlisans/lisansüstü programlardaki öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğretim dili tamamen Türkçe olan programlarda zorunlu yabancı dil hazırlık sınıfı açılamaz.",
+          "kaynak": 3,
+          "kimin_icin": "Öğretim dili tamamen Türkçe olan programlardaki öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Türkçe öğretimli programlarda senato kararı ile isteğe bağlı yabancı dil hazırlık sınıfı açılabilir.",
+          "kaynak": 3,
+          "kimin_icin": "Öğretim dili tamamen Türkçe olan programlardaki öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Soruyu soran öğrenci 'Yönetim Bilgisistemleri' bölümünde okumaktadır. Bu bölümün Düzce Üniversitesi'nde öğretim dili Türkçe mi yoksa İngilizce mi olduğu belirtilmemiştir. Kanıtlar genel yönetmelikleri vermektedir ancak öğrencinin kendi programının 'zorunlu' mu yoksa 'isteğe bağlı' mı olduğunu belirleyen spesifik bilgi (programın öğretim dili) eksiktir. Öğrencinin hangi duruma tabi olduğunu bilmesi için programının diline dair bir netlik veya yönlendirme gerekir.",
+      "alinti": "Öğretim dili tamamen Türkçe olan programlarda, meslekî yabancı dil dersleri verilebilir. Bu programlarda zorunlu yabancı dil hazırlık sınıfı açılamaz ancak yükseköğretim kurumunun senato kararı ile isteğe bağlı yabancı dil hazırlık sınıfı açılabilir.",
+      "neden": "Cevap genel yönetmelikleri doğru aktarmasına rağmen, soran öğrencinin hangi programda olduğunu (YBS) ve bu programın DÜ'de Türkçe mi İngilizce mi okutulduğunu belirtmediği için cevap eksiktir; öğrenci kendi durumunu bilemez.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHazırlık okumak, öğretim dili tamamen veya kısmen yabancı dilde olan programlar için zorunludur [Kaynak 3]. Öğretim dili tamamen Türkçe olan programlarda ise zorunlu yabancı dil hazırlık sınıfı açılamaz ancak senato kararı ile isteğe bağlı yabancı dil hazırlık sınıfı açılabilir [Kaynak 3].\n\nDayanak: [Kaynak 3] Yükseköğretim Kurumlarında Yabancı Dil Öğretimi Ve Yabancı Dille Öğretim Yapılmasında Uyulacak Esaslara İlişkin Yönetmelik"
+    },
+    {
+      "id": "yb15",
+      "question": "Üst dönemden ders almak için ortalama şartı var mı?",
+      "cevap_ozeti": "f750169b3888e6cf",
+      "iddialar": [
+        {
+          "iddia": "Üst dönemden ders almak için ağırlıklı genel not ortalamasının en az 2,25 olması şartı vardır.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 14)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yönetim Bilişim Sistemleri öğrencileri bu ortalamayı sağladıkları takdirde danışman onayı ile üst dönemden ders alabilmektedir.",
+          "kaynak": 5,
+          "kimin_icin": "YBS Bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "AGNO'su 2,25 veya daha yüksek olan lisans öğrencileri, ilgili yarıyıla ait ders kredisi toplamının üçte birinin fazlasını aşmamak koşuluyla üst yarıyıl derslerine kayıt yaptırabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yaz okulunda başarısız ve/veya hiç almadığı dersleri öncelikle alan öğrenciler, üst yarıyıllardan ders alabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Lisans öğrencileri (Yaz Okulu)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "AGNO'su 2.25 veya daha yüksek olan öğrenciler, ilgili yarıyıla ait ders kredisi toplamının üçte birinin fazlasını aşmamak kaydı ile içinde bulundukları yarıyıl ve üst yarıyıllara ait derslere danışman onayı ile kayıt yaptırabilir.",
+      "neden": "Cevap, sorulan üst dönemden ders alma şartını (ortalama 2.25 ve danışman onayı) ilgili yönetmelikler ve bölüm kılavuzları doğrultusunda doğru ve eksiksiz bir şekilde açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, üst dönemden ders alabilmek için ağırlıklı genel not ortalamasının en az 2,25 olması şartı vardır [Kaynak 1], [Kaynak 2], [Kaynak 5]. Yönetim Bilişim Sistemleri öğrencileri bu ortalamayı sağladıkları takdirde danışman onayı ile üst dönemden ders alabilmektedir [Kaynak 5]. Lisans öğrencilerinin normal yarıyıldaki kayıtlarında AGNO'su 2,25 veya daha yüksek olanlar, ilgili yarıyıla ait ders kredisi toplamının üçte birinin fazlasını aşmamak koşuluyla üst yarıyıl derslerine danışman onayıyla kayıt yaptırabilir [Kaynak 1]. Yaz okulunda ise bu öğrencilerin öncelikle başarısız ve/veya hiç almadığı dersleri alması şartıyla üst yarıyıllardan ders alabilmesi mümkündür [Kaynak 2].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 2] D.Ü. Yaz Okulu Yönergesi; [Kaynak 5] Yönetim Bilişim Sistemleri - Öğrenci Bilgilendirme Kılavuzu"
+    },
+    {
+      "id": "yb16",
+      "question": "Uygulamalı eğitim raporundan en az kaç almam gerekiyor?",
+      "cevap_ozeti": "150acd8951810349",
+      "iddialar": [
+        {
+          "iddia": "Uygulamalı eğitim raporundan başarılı sayılabilmek için en az 50 puan alınmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 20'de 'öğrenci' olarak geçmektedir ve fakülte yönergesidir).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Uygulamalı eğitim raporunun değerlendirilmesi sonucunda 50 (elli) puandan daha az puan alan öğrenci başarısız sayılır.",
+      "neden": "Cevap, Kanıt 1'deki Madde 20'ye dayanarak sorulan 'en kaç almam gerekiyor' sorusuna net bir şekilde (50 puan) cevap vermektedir ve ilgili öğrenci grubu için geçerlidir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nUygulamalı eğitim raporundan başarılı sayılabilmek için en az 50 puan almanız gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "yb17",
+      "question": "Mesleki eğitimde ne kadar devamsızlık hakkım var?",
+      "cevap_ozeti": "8ea59f41423f6b14",
+      "iddialar": [
+        {
+          "iddia": "Mesleki eğitimde en az %80 oranında devam zorunluluğu vardır.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (Madde 16).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrencilerin işletmede mesleki eğitimlerine en az yüzde seksen (%80) oranında devam etmeleri zorunludur.",
+      "neden": "Soruyu soran öğrenci Yönetim Bilişim Sistemleri bölümünde okumaktadır. Sağlanan Kanıt 1, yalnızca İşletme Fakültesi'ne özgü bir yönergedir ve diğer fakülteler/bölümler için geçerli değildir. Yanlış bir kaynağa dayandırarak genel kural gibi sunulması yanıltıcıdır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMesleki eğitimde en az yüzde seksen (%80) oranında devam etmeniz zorunludur [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "yb18",
+      "question": "Uygulamalı eğitimde sigortamı kim ödüyor?",
+      "cevap_ozeti": "1819a5189b3c977c",
+      "iddialar": [
+        {
+          "iddia": "Uygulamalı eğitim sigorta primleri Üniversite tarafından karşılanır.",
+          "kaynak": 11,
+          "kimin_icin": "İşletmede mesleki eğitim gören öğrenciler (Madde 13, Madde 5).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "SGK girişlerinin yapılabilmesi için evrakların uygulamalı eğitim takviminde belirtilen tarihlerde Fakülte Dekanlığına teslim edilmesi gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi Uygulamalı Eğitim Yönergesi kapsamındaki öğrenciler (Madde 8).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bu fıkra kapsamında ödenecek primler 5510 sayılı Kanunun 87nci maddesinin birinci fıkrasının (e) bendi uyarınca Üniversite tarafından karşılanır.",
+      "neden": "Öğrenci Yönetim Bilim Sistemleri lisans öğrencisidir. İşletme Fakültesi yönergesi ve kaynakları sadece 'İşletme Fakültesi' veya 'İşletmede Mesleki Eğitim' programı için geçerlidir. Yönetim Bilim Sistemleri genellikle İktisadi ve İdari Bilimler Fakültesindedir; farklı fakültelerin kendi iç yönergeleri olabilir ve verilen kaynaklar doğrudan soran öğrencinin programını kapsamaz.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nDüzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi'ne göre uygulamalı eğitim sigorta primleri Üniversite tarafından karşılanır [Kaynak 11]. SGK girişlerinin yapılabilmesi ve primlerin zamanında ödenebilmesi için Dekanlığın istediği evrakların uygulamalı eğitim takviminde belirtilen tarihlerde Fakülte Dekanlığına teslim edilmesi gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "yb19",
+      "question": "İşletmede mesleki eğitimi yurt dışında yapacağım, sigortamı üniversite mi yatırıyor?",
+      "cevap_ozeti": "79ebc5519c901f78",
+      "iddialar": [
+        {
+          "iddia": "Yurt dışında uygulamalı eğitim yapacak öğrencilerin sigorta primleri üniversite tarafından karşılanmaz.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri için yurt dışında mesleki eğitim yapanlar.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sigorta primleri yerli veya yabancı sigorta kurumlarına ödenir.",
+          "kaynak": 1,
+          "kimin_icin": "Yurt dışında mesleki eğitim yapan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Yurt dışında uygulamalı eğitim yapacak öğrencilerin sigortalanması amacıyla sigortacılık alanında faaliyet gösteren yerli veya yabancı kurum ve kuruluşlara ödenecek primler Üniversite tarafından karşılanmaz.",
+      "neden": "Cevap, sorudaki yurt dışı mesleki eğitim durumu için geçerli olan yönerge hükmüne (Madde 18) dayanarak doğru bir şekilde yanıt vermiş ve sigorta yükümlülüğünün öğrenciye ait olduğunu belirtmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, yurt dışında uygulamalı eğitim yapacak öğrencilerin sigortalanması amacıyla sigortacılık alanında faaliyet gösteren yerli veya yabancı kurum ve kuruluşlara ödenecek primler Üniversite tarafından karşılanmaz [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi; [Kaynak 2] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği"
+    },
+    {
+      "id": "yb20",
+      "question": "Mesleki eğitimin bitmesine iki hafta kaldı, iş yerimi değiştirebilir miyim?",
+      "cevap_ozeti": "9c2c215522ce42a4",
+      "iddialar": [
+        {
+          "iddia": "Eğitim süresinin bitimine 20 gün veya daha az kalmışsa yer değişikliği yapılamaz.",
+          "kaynak": 2,
+          "kimin_icin": "İşletmede mesleki eğitim yapan öğrenciler (Madde 17)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Özel durumlarda yer değişikliği için Fakülte ve Bölüm Uygulamalı Eğitim Komisyonlarının uygun görüşü gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "İşletmede mesleki eğitim yapan öğrenciler (Madde 17)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Yer değişikliğinin sadece 'bir kez' yapılabileceği kuralı.",
+      "alinti": "İşletmede mesleki eğitim kapsamında eğitim süresinin bitimine 20 (yirmi) gün veya daha az kalmışsa, yer değişikliği yapılamaz.",
+      "neden": "Cevap doğru bir şekilde kanıta dayanarak soruyu yanıtlamaktadır; ancak öğrencinin bu hakkını sadece bir kez kullanabileceği önemli detayı içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, işletmede mesleki eğitim kapsamında eğitim süresinin bitimine 20 gün veya daha az kalmışsa yer değişikliği yapılamaz [Kaynak 2]. Özel durumlarda yer değişikliği yapılabilmesi için eğitim süresinin bitimine 20 günden daha fazla süre olması ve Fakülte ile Bölüm Uygulamalı Eğitim Komisyonlarının uygun görüşü gereklidir [Kaynak 2].\n\nDayanak: [Kaynak 2] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "yb21",
+      "question": "Uygulamalı eğitim raporunu kargoyla göndersem olur mu?",
+      "cevap_ozeti": "2aad70ab4fda633c",
+      "iddialar": [
+        {
+          "iddia": "Kargo yoluyla gönderilen raporlar değerlendirmeye alınmaz.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Uygulamalı Eğitim Yönergesi Madde 23)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Raporun mülakat gününe kadar bizzat elden teslim edilmesi gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Uygulamalı Eğitim Yönergesi Madde 23)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Posta, kargo, e-posta ve sair yollarla iletilen raporlar değerlendirmeye alınmaz.",
+      "neden": "Cevap, kanıtlardaki açık yasağı doğru şekilde aktarmış ve gerekli teslimat şeklini belirtmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, kargo yoluyla gönderilen uygulamalı eğitim raporları değerlendirmeye alınmamaktadır [Kaynak 1]. Raporun, öğrenci tarafından mülakat gününe kadar bizzat elden teslim edilmesi gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "yb22",
+      "question": "Mesleki eğitimde hastalanıp rapor aldım, raporu ne zaman teslim etmeliyim?",
+      "cevap_ozeti": "0781b5c5d0457203",
+      "iddialar": [
+        {
+          "iddia": "Eğitici Personeli ve Sorumlu Öğretim Elemanını aynı gün içinde bilgilendirmek zorundadır.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi Uygulamalı Eğitim Yönergesi Madde 17'de uygulamalı eğitim gören öğrenciler için.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sağlık raporunun aslını en geç üç gün içinde ilgili bölüm başkanlığına ulaştırmak zorundadır.",
+          "kaynak": 2,
+          "kimin_icin": "İşletme Fakültesi Uygulamalı Eğitim Yönergesi Madde 17'de uygulamalı eğitim gören öğrenciler için.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "raporun aslını en geç üç (3) gün içerisinde ilgili bölüm başkanlığına ulaştırmak",
+      "neden": "Cevap, kanıtlardaki yönerge maddelerine tam olarak uygun olup sorulan süreyi ve bildirim yükümlülüğünü doğru aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMesleki eğitim sırasında sağlık raporu alan öğrenciler, Eğitici Personeli ve Sorumlu Öğretim Elemanını aynı gün içinde bilgilendirmek ve raporun aslını en geç üç gün içinde ilgili bölüm başkanlığına ulaştırmak zorundadır [Kaynak 2].\n\nDayanak: [Kaynak 2] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi; [Kaynak 5] İşletme Fakültesi - İşletmede Mesleki Eğitim Oryantasyon Sunumu"
+    },
+    {
+      "id": "yb23",
+      "question": "Mesleki eğitim sonucuma nereye itiraz ederim?",
+      "cevap_ozeti": "e77f5637c96a1305",
+      "iddialar": [
+        {
+          "iddia": "İtiraz bölüm başkanlığına yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 21). Soran öğrenci YBS lisans öğrencisi olup fakülteye bağlıdır.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İtiraz fakülte yönetim kurulu tarafından incelenerek karara bağlanır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi öğrencileri (Madde 21).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İtiraz bölüm başkanlığına yapılır ve itiraz fakülte yönetim kurulu tarafından incelenerek karara bağlanır.",
+      "neden": "Cevap, Kanıt 1'deki Madde 21'e dayanarak itirazın nereye yapılacağını ve kimin inceleyeceğini doğru şekilde belirtmektedir. Soru genel bir prosedür sorduğu için ek bir istisna veya eksik bilgi bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMesleki eğitim değerlendirme sonuçlarına karşı itiraz bölüm başkanlığına yapılır ve itiraz fakülte yönetim kurulu tarafından incelenerek karara bağlanır [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "yb24",
+      "question": "Üniversite mesleki eğitim yaparken bana ücret ödüyor mu?",
+      "cevap_ozeti": "9199b5fb0ed74293",
+      "iddialar": [
+        {
+          "iddia": "İşletmede mesleki eğitim süresince üniversite tarafından öğrencilere herhangi bir ücret ödemesi yapılmaz.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi İşletme Fakültesi'nde işletmede mesleki eğitim yapan öğrenciler.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Ulusal Staj Programı (USP) kapsamında staj yapan öğrencilere ücret ödendiği ve genel olarak 3308 sayılı Kanun uyarınca işletmeler tarafından ücret ödenmesi gerektiği bilgisi.",
+      "alinti": "İşletmede mesleki eğitim yapan öğrencilere bu eğitim süresince Üniversite tarafından herhangi bir ücret ödemesi yapılmaz.",
+      "neden": "Cevap, sadece İşletme Fakültesi yönergesine dayanarak genel bir 'hayır' cevabı vermiş ancak soran öğrenci Yönetim Bilgisayar Sistemleri (İşletme Fakültesi değil) bölümü öğrencisidir ve ulusal yönetmelikler/staj kuralları farklılık gösterebilir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, işletmede mesleki eğitim süresince üniversite tarafından öğrencilere herhangi bir ücret ödemesi yapılmaz [Kaynak 1].\n\nDayanak: [Kaynak 1] Düzce Üniversitesi İşletme Fakültesi Uygulamalı Eğitim Yönergesi"
+    },
+    {
+      "id": "yb25",
+      "question": "Vizeye giremedim, bu güz mazeret sınavı başvurusu ne zaman bitti?",
+      "cevap_ozeti": "e85a1a4088ed03bc",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 akademik yılı güz dönemi mazeret sınavı başvuruları 18 Kasım 2026 Çarşamba günü mesai bitiminde sona ermiştir.",
+          "kaynak": 1,
+          "kimin_icin": "İşletme Fakültesi öğrencileri (2026-2027 akademik yılı güz dönemi ara sınavlarına katılamayanlar).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "18 Kasım 2026 Çarşamba günü mesai bitimine kadar dilekçelerini ... Fakültemiz Dekanlığına elden teslim etmeleri veya if@duzce.edu.tr adresine e-posta ile iletmeleri gerekmektedir.",
+      "neden": "Cevap, İşletme Fakültesi'ne özgü duyuruyu referans alırken, soran öğrenci Yönetim Bilgisayar Sistemleri bölümünde okumaktadır. Üniversite yönetmeliği (Kaynak 2) mazeret başvurularının genel olarak 'birim sekreterliğine' yapılacağını belirtse de, kesin son tarih ve usul için ilgili fakülte/enstitü duyuruları esas alınır; İşletme Fakültesi tarihi YBS öğrencisi için bağlayıcı değildir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\n2026-2027 akademik yılı güz dönemi mazeret sınavı başvuruları 18 Kasım 2026 Çarşamba günü mesai bitiminde sona ermiştir [Kaynak 1].\n\nDayanak: [Kaynak 1] İşletme Fakültesi - 2026-2027 Güz Vize Mazeret Sınavı Başvuruları"
+    }
+  ]
+}

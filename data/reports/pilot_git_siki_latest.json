@@ -1,0 +1,613 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 25,
+    "hatasiz": 23,
+    "tam_dogru": 16,
+    "eksik": 5,
+    "yanlis": 2,
+    "bulunamadi": 2,
+    "supheli": 4,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 4,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "gi01",
+      "question": "Stajdan kaldım, ne zaman tekrar yapabilirim?",
+      "cevap_ozeti": "676e993a9bef1605",
+      "iddialar": [
+        {
+          "iddia": "Staj başarısız olan öğrenciler, sekizinci yarıyıl sonu yaz döneminde staj tekrarı yapmak üzere aynı başvuru sürecini tekrarlar.",
+          "kaynak": 1,
+          "kimin_icin": "Görsel İletişim Tasarımı Bölümü lisans programı öğrencileri (Staj yönergesi kapsamında).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj değerlendirmesinde başarısız olan öğrenciler, sekizinci yarıyıl sonu yaz döneminde staj tekrarı yapmak üzere, aynı başvuru sürecini tekrarlar.",
+      "neden": "Cevap, Kanıt 1'deki Madde 17'nin 7. fıkrasına tam olarak dayanmaktadır ve öğrencinin sorusuna doğrudan ve doğru bir şekilde yanıt vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj değerlendirmesinde başarısız olan öğrenciler, sekizinci yarıyıl sonu yaz döneminde staj tekrarı yapmak üzere aynı başvuru sürecini tekrarlar [Kaynak 1].\n\nDayanak: [Kaynak 1] Sanat Tasarım ve Mimarlık Fakültesi Göresel İletişim Tasarımı Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "gi02",
+      "question": "Staj yaptığım yer bana başarısız verdi, orada tekrar yapabilir miyim?",
+      "cevap_ozeti": "2d2c6c6c36873c78",
+      "iddialar": [
+        {
+          "iddia": "Staj Sicil Formunda başarısız bulunan öğrenci aynı işyerinde tekrar staj yapamaz.",
+          "kaynak": 1,
+          "kimin_icin": "Görsel İletişim Tasarımı Bölümü lisans öğrencileri (Madde 17, Madde 4-g)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İşyeri tarafından staj değerlendirmesi sonucunda Staj Sicil Formunda \"Başarısız\" bulunan öğrenci, aynı işyerinde tekrar staj yapamaz.",
+      "neden": "Cevap, Kanıt 1'deki Madde 17(4) hükmüne dayanarak soruyu net bir şekilde ve doğru bir şekilde yanıtlamaktadır. Başka bir istisna veya ek adım belirtilmemiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, staj değerlendirmesi sonucunda Staj Sicil Formunda başarısız bulunan öğrenci aynı işyerinde tekrar staj yapamaz. [Kaynak 1]\n\nDayanak: [Kaynak 1] Sanat Tasarım ve Mimarlık Fakültesi Göresel İletişim Tasarımı Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "gi03",
+      "question": "Staj defterindeki tarih başvuru formundakinden farklıysa ne olur?",
+      "cevap_ozeti": "edb7925ead88f97c",
+      "iddialar": [
+        {
+          "iddia": "Staj defterindeki tarih başvuru formundakinden farklı yazıldığı takdirde staj geçersiz olacaktır.",
+          "kaynak": 2,
+          "kimin_icin": "Görsel İletişim Tasarımı Bölümü lisans programı öğrencileri (Madde 16, Madde 4-g)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj Defterindeki tüm bilgiler (başlama-bitiş tarihi, kurum adı vd.) Staj Başvuru Formunda beyan edilenlerden farklı yazıldığı takdirde staj geçersiz olacaktır.",
+      "neden": "Cevap, Kanıt 2'deki Madde 16'nın 7. fıkrasındaki açık hükmü doğru ve eksiksiz bir şekilde aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj defterindeki tarih başvuru formundakinden farklı yazıldığı takdirde staj geçersiz olacaktır [Kaynak 2].\n\nDayanak: [Kaynak 2] Sanat Tasarım ve Mimarlık Fakültesi Göresel İletişim Tasarımı Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "gi04",
+      "question": "Staj notu ortalamamı etkiler mi?",
+      "cevap_ozeti": "df37a6dccca08972",
+      "iddialar": [
+        {
+          "iddia": "Staj notu not ortalamalarına katılmaz.",
+          "kaynak": 9,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 29, Fıkra 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj faaliyetlerinin notları YT veya YZ olarak verilir.",
+          "kaynak": 9,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 29, Fıkra 5)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Not döküm belgesinde öğrencinin staj bilgileri yer alır.",
+          "kaynak": 9,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 29, Fıkra 5)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğretim programlarında yer alan staj, bitirme ödevi gibi faaliyetlerin notları da YT veya YZ olarak verilir. Not döküm belgesinde öğrencinin staj bilgileri yer alır.",
+      "neden": "Kanıt (Kaynak 9), staj notlarının harf notu sistemi dışında (YT/YZ) verildiğini ve bu nedenle GANO'ya dahil edilmediğini açıkça belirtmektedir. Soran öğrenci Görsel İletişim Tasarımı lisans öğrencisi olduğu için bu kural doğrudan uygulanır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, staj notu not ortalamalarına katılmaz, çünkü staj faaliyetlerinin notları YT veya YZ olarak verilir [Kaynak 9]. Not döküm belgesinde öğrencinin staj bilgileri yer alır [Kaynak 9].\n\nDayanak: [Kaynak 9] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "gi05",
+      "question": "Zorunlu staj kaç gün?",
+      "cevap_ozeti": "706262d52ed83b1d",
+      "iddialar": [
+        {
+          "iddia": "Zorunlu staj süresi kesintisiz olarak toplam 25 iş günüdür.",
+          "kaynak": 2,
+          "kimin_icin": "Görsel İletişim Tasarımı Bölümü lisans öğrencileri (Madde 7)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj bakımından bir hafta 5 iş günüdür.",
+          "kaynak": 2,
+          "kimin_icin": "Görsel İletişim Tasarımı Bölümü staj uygulaması (Madde 7/f)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj süresi, kesintisiz olarak toplam 25 (yirmibeş) iş günüdür.",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan ve kanıtlarla desteklenerek net bir şekilde yanıt vermektedir. Ek bilgi gerektiren özel durumlar veya istisnalar bu temel soru için zorunlu değildir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nZorunlu staj süresi, kesintisiz olarak toplam 25 iş günüdür [Kaynak 2]. Bu yönergeye göre staj bakımından bir hafta 5 iş günüdür [Kaynak 2].\n\nDayanak: [Kaynak 2] Sanat Tasarım ve Mimarlık Fakültesi Göresel İletişim Tasarımı Bölümü Staj Yönergesi"
+    },
+    {
+      "id": "gi06",
+      "question": "Bölüme hangi puanla giriliyor?",
+      "cevap_ozeti": "34232cbc4605c8cb",
+      "iddialar": [
+        {
+          "iddia": "Resmi belgelerde 'Görsel İletişim Tasarimi' bölümüne giriş için gereken puan bilgisi bulunmamaktadır.",
+          "kaynak": 0,
+          "kimin_icin": "Genel (Tüm öğrenciler)",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Öğrenci İşleri birimi ile iletişime geçilmesi önerilmektedir.",
+          "kaynak": 13,
+          "kimin_icin": "Yatay geçiş başvurusu yapan öğrenciler",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "",
+      "neden": "Kanıt metinleri Düzce Üniversitesi'nin yatay geçiş, Erasmus ve akademik takvim gibi konularını içermektedir. Ancak 'Görsel İletişim Tasarimi' bölümünün taban puanı veya giriş koşulları hakkında herhangi bir veri içermez. Soru yeni bir öğrencinin bölüme giriş puanını sormaktadır; kanıtlarda bu bilgi yoktur.",
+      "sonuc": "bulunamadi",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
+    },
+    {
+      "id": "gi07",
+      "question": "Bu güz ilk final sınavı hangi gün?",
+      "cevap_ozeti": "b4984e51040bc89c",
+      "iddialar": [
+        {
+          "iddia": "Görsel İletişim Tasarımı bölümü için ilk final sınavı 04 Ocak 2027 Pazartesi günüdür.",
+          "kaynak": 1,
+          "kimin_icin": "Görsel İletişim Tasarımı - 2026-2027 Güz Final Sınav Programı'nda listelenen tüm öğrenciler (derslere göre değişen tarihler).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sıra No: 1 | Ders Kodu: GİT101 | Ders Adı: Psikolojiye Giriş | Tarih: 6.1.2027 Çarşamba",
+      "neden": "Cevap, listedeki en erken tarihi (4 Ocak) 'ilk final' olarak sunarken, listedeki ilk dersin (Psikolojiye Giriş) aslında 6 Ocak'ta olduğunu ve 4 Ocak tarihli dersin (Sanat Tarihi-1) ikinci sırada olduğunu görmezden gelerek yanıltıcı bir sıralama yapmıştır. Ayrıca 'ilk final' ifadesi belirsizdir; listedeki en erken tarih 4 Ocak olsa da, öğrencinin hangi dersten ilk sınavına gireceği ders yüklemine bağlıdır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nGörsel İletişim Tasarımı bölümü için 2026-2027 eğitim-öğretim yılı güz yarıyılındaki ilk final sınavı 04 Ocak 2027 Pazartesi günü yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Görsel İletişim Tasarımı - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "gi08",
+      "question": "Göstergebilim finali ne zaman, nerede?",
+      "cevap_ozeti": "0c686c2cb9d13c4f",
+      "iddialar": [
+        {
+          "iddia": "Göstergebilim final sınavı 04 Ocak 2027 Pazartesi günü saat 11:15-11:30 arasında yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Görsel İletişim Tasarımı bölümü 2026-2027 Güz yarıyılı öğrencileri için hazırlanan sınav programındaki GİT301 kodlu Göstergebilim dersi.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınavın yapılacağı yer GİT Stüdyo 4'tür.",
+          "kaynak": 1,
+          "kimin_icin": "Görsel İletişim Tasarımı bölümü 2026-2027 Güz yarıyılı öğrencileri için hazırlanan sınav programındaki GİT301 kodlu Göstergebilim dersi.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sıra No: 1 | Ders Kodu: GİT301 | Ders Adı: Göstergebilim | Tarih: 04 Ocak 2027 Pazartesi | Saat: 11:15-11:30 | Sınav Sorumlusu: Doc. Dr. Ayse USLU | Sınav Yeri: GİT Stüdyo 4",
+      "neden": "Cevap, verilen kanıtlardaki sınav programına tam olarak uymakta ve öğrencinin sorduğu tarih ile yer bilgilerini doğru vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nGöstergebilim final sınavı 04 Ocak 2027 Pazartesi günü saat 11:15-11:30 arasında GİT Stüdyo 4 yerinde yapılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Görsel İletişim Tasarımı - 2026-2027 Güz Final Sınav Programı"
+    },
+    {
+      "id": "gi09",
+      "question": "Önceki üniversitemdeki dersleri saydırmak için ne kadar sürem var?",
+      "cevap_ozeti": "9603ffb667da125d",
+      "iddialar": [
+        {
+          "iddia": "Başvuru süresi, programdan feragat edip öğrenime döndüğünüz yarıyılda veya kayıt dondurma süresinin bitişini takip eden yarıyılda, akademik takvimde belirlenen derslerin başlama tarihinden en geç iki hafta içindedir.",
+          "kaynak": 11,
+          "kimin_icin": "Programından feragat eden veya kayıt donduran lisans öğrencileri (Madde 5).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "derslerin başlama tarihinden en geç iki hafta içinde yapılır.",
+      "neden": "Cevap, önceki üniversitedeki ders saydırma (muafiyet/intibak) başvurusunun zamanlamasını belirleyen kuralı doğru ve eksiksiz aktarmaktadır. Soru genel bir süre sorduğu için, kanıtlarda belirtilen 'derslerin başlama tarihinden en geç iki hafta' ifadesi yeterli ve doğrudur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖnceki üniversitenizdeki dersleri saydırmak için başvurunuzu, programınızdan feragat edip öğrenime döndüğünüz yarıyılda ya da kayıt dondurma sürenizin bitişini takip eden yarıyılda Üniversite akademik takviminde belirlenen derslerin başlama tarihinden en geç iki hafta içinde yapmanız gerekir [Kaynak 11].\n\nDayanak: [Kaynak 11] D.Ü. Ders Muafiyeti ve İntibak İşlemleri Uygulama Esasları"
+    },
+    {
+      "id": "gi10",
+      "question": "Çift anadal için ortalamam en az kaç olmalı?",
+      "cevap_ozeti": "806b3b97e6ea6097",
+      "iddialar": [
+        {
+          "iddia": "Başvuru sırasında genel not ortalamasının en az 2,72 olması gerekir.",
+          "kaynak": 3,
+          "kimin_icin": "Çift anadal programına başvuran lisans öğrencileri (Madde 5, Madde 4-2)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Mezuniyet için anadal programındaki genel not ortalamasının en az 2,72 olması gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Çift anadal programından mezun olmak isteyen öğrenciler (Madde 11)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvuru için sadece not ortalaması yetmez; ayrıca anadal programındaki başarı sıralamasının en üst %20'sinde bulunması veya çift anadal yapılacak programın taban puanından yüksek puana sahip olması şartı da aranır.",
+      "alinti": "Başvuru sırasında genel not ortalamasının en az 2,72 olması ve başvuruda bulunduğu yarıyılda sınıfında başarı sıralaması itibariyla en üst %20'sinde bulunması gerekir.",
+      "neden": "Cevap sadece not ortalaması şartını vererek eksiktir; kontenjan kriteri olan başarı sıralaması veya taban puanı istisnası gibi kritik bir başvuru koşulu atlanmıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nDüzce Üniversitesi Çift Anadal Programı Yönergesi'ne göre başvuru sırasında genel not ortalamasının en az 2,72 olması gerekir [Kaynak 3]. Ayrıca Düzce Üniversitesi Çift Anadal Programı Yönergesi'ne göre öğrencinin çift anadal programından mezun olabilmesi için anadal programındaki genel not ortalamasının en az 2,72 olması gerekir [Kaynak 2].\n\nDayanak: [Kaynak 3] Düzce Üniversitesi Çift Anadal Programı Yönergesi"
+    },
+    {
+      "id": "gi11",
+      "question": "Yandal için ortalamam en az kaç olmalı?",
+      "cevap_ozeti": "ef00b1136d68a163",
+      "iddialar": [
+        {
+          "iddia": "Yandal programına başvurabilmek için anadal programındaki genel not ortalamasının en az 2,50 olması gerekir.",
+          "kaynak": 10,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Madde 5 - Başvuru ve kabul koşulları)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yandal sertifikası alabilmek için yandal programında alınan derslerin genel ortalamasının 2,50 olması gerekir.",
+          "kaynak": 3,
+          "kimin_icin": "Yandal programını tamamlayan öğrenciler (Madde 9 - Mezuniyet ve sertifika)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrencilerin yandal programına başvurabilmesi için ... başvuru sırasındaki genel not ortalamasının en az 2,50 olması gerekir.",
+      "neden": "Cevap, sorulan yandal başvurusu için gereken minimum ortalama şartını ilgili yönerge maddelerine dayanarak doğru ve eksiksiz vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nYandal programına başvurabilmek için anadal programındaki genel not ortalamasının en az 2,50 olması gerekir [Kaynak 10]. Ayrıca yandal sertifikası alabilmek için de yandal programında alınan derslerin genel ortalamasının 2,50 olması gerekir [Kaynak 3].\n\nDayanak: [Kaynak 3] D.Ü. Yandal Program Yönergesi"
+    },
+    {
+      "id": "gi12",
+      "question": "Yaz okulunda en fazla kaç AKTS alabilirim?",
+      "cevap_ozeti": "ec85c433b92dbb25",
+      "iddialar": [
+        {
+          "iddia": "Yaz okulunda en fazla 24 AKTS ders alınabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Üniversitemizin bünyesinde yürütülen ön lisans ve lisans programlarına/bölümlerine kayıtlı olan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "toplam 24 (yirmidört) AKTS kredisini aşmamak üzere ders alabilirler.",
+      "neden": "Cevap, lisans öğrencileri için geçerli olan yaz okulu kredi limitini doğru bir şekilde belirtmektedir ve ilgili yönetmelik maddesine dayanmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYaz okulunda toplam 24 AKTS kredisini aşmamak üzere ders alabilirsiniz [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "gi13",
+      "question": "Okulu en fazla kaç yılda bitirmem gerekiyor?",
+      "cevap_ozeti": "34232cbc4605c8cb",
+      "iddialar": [
+        {
+          "iddia": "Resmi belgelerde lisans eğitim süresiyle ilgili bilgiye ulaşılamadığı iddiası.",
+          "kaynak": 0,
+          "kimin_icin": "Tüm öğrenciler (genel kural)",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "",
+      "neden": "Kanıt metinlerinde lisans programlarının standart öğrenim süresi (örneğin 4 yıl) veya azami süre gibi bilgiler bulunmamaktadır. Metinler akademik takvim, yaz okulu yönetmeliği ve harç ücretleri gibi konulara odaklanmıştır. Soru genel bir kural sorduğu için ve bu kural kanıtlarda yer almadığı için botun 'bilgiye ulaşılamadım' demesi doğrudur.",
+      "sonuc": "bulunamadi",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nBu konuda resmi belgelerde bilgiye ulaşılamadım. Lütfen Öğrenci İşleri birimi ile iletişime geçiniz."
+    },
+    {
+      "id": "gi14",
+      "question": "Özel yetenek sınavıyla girdim, İngilizce muafiyet sınavı ne zamandı?",
+      "cevap_ozeti": "6c6ed7831d0e6c62",
+      "iddialar": [
+        {
+          "iddia": "Muafiyet sınavı 21 Ekim 2026 tarihinde saat 17.00'de yapılacaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Özel yetenek sınavı sonucunda yerleştirilen öğrenciler ile ek kontenjanla kayıt yaptıranlar.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav yeri Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'dir.",
+          "kaynak": 1,
+          "kimin_icin": "Özel yetenek sınavı sonucunda yerleştirilen öğrenciler ile ek kontenjanla kayıt yaptıranlar.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Sınava katılmak isteyen öğrencilerin 16 Ekim 2026 tarihi mesai bitimine kadar kayıtlı bulundukları akademik birim öğrenci işleri birimine başvurmaları gerektiği bilgisi eksiktir.",
+      "alinti": "özel yetenek sınavı sonucunda yerleştirilen öğrencilere yönelik Yabancı Dil (İngilizce) ve Yabancı Dil I-II (İngilizce I-II) Muafiyet Sınavlarının 21 Ekim 2026 tarihinde saat 17.00'de Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'nde yapılması planlanmıştır.",
+      "neden": "Cevap sınavın tarihini ve yerini doğru vermektedir ancak başvuru son tarihi gibi kritik bir işlem adımı eksiktir, bu nedenle 'eksik' olarak değerlendirilmiştir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÖzel yetenek sınavı sonucunda yerleştirilen öğrencilere yönelik Yabancı Dil (İngilizce) ve Yabancı Dil I-II (İngilizce I-II) Muafiyet Sınavı 21 Ekim 2026 tarihinde saat 17.00'de Üniversitemiz Atatürk Eğitim ve Kültür Merkezi'nde yapılacağı planlanmıştır [Kaynak 1].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - 2026-2027 Güz Ek Kontenjan İngilizce Muafiyet Sınavı"
+    },
+    {
+      "id": "gi15",
+      "question": "Fakülte hangi yerleşkede?",
+      "cevap_ozeti": "15feca0f10db5e43",
+      "iddialar": [
+        {
+          "iddia": "Görsel İletişim Tasarımı lisans programı Sanat Tasarım ve Mimarlık Fakültesi'ne aittir.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sanat Tasarım ve Mimarlık Fakültesi Üskübü Yerleşkesi'nde bulunmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat Tasarım ve Mimarlık Fakültesi",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Sanat Tasarım ve Mimarlık Fakültesi Dekanlığı Üskübü Yerleşkesi",
+      "neden": "Cevap, öğrencinin sorduğu bölümün bağlı olduğu fakülteyi ve bu fakültenin bulunduğu yerleşkeyi Kanıt 1'deki resmi listeden doğru şekilde çıkarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSanat Tasarım ve Mimarlık Fakültesi Üskübü Yerleşkesi'ndedir [Kaynak 1].\n\nDayanak: [Kaynak 1] KURUMLAR ARASI VE YURT DIŞI"
+    },
+    {
+      "id": "gi16",
+      "question": "Mazeret sınavı için fakültenin hangi formunu dolduruyorum?",
+      "cevap_ozeti": "e554c0cc19db42f7",
+      "iddialar": [
+        {
+          "iddia": "Mazeret sınavı için 'Sanat, Tasarım ve Mimarlık Fakültesi - FR-012 Mazeret Sınavı Başvuru Formu' doldurulmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu form STMF-FR-012 kodlu listede yer almaktadır.",
+          "kaynak": 4,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "FR-012 Mazeret Sınavı Başvuru Formu",
+      "neden": "Cevap, soran öğrencinin bölümü olan Görsel İletişim Tasarımı'nın bağlı olduğu fakülte için doğru formu ve kaynakları belirtmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMazeret sınavı için Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri Sanat, Tasarım ve Mimarlık Fakültesi - FR-012 Mazeret Sınavı Başvuru Formu'nu doldurmaktadır [Kaynak 1], [Kaynak 4].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - FR-012 Mazeret Sınavı Başvuru Formu; [Kaynak 4] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi"
+    },
+    {
+      "id": "gi17",
+      "question": "Kayıt dondurmak için hangi form var?",
+      "cevap_ozeti": "cacc6125b99c827e",
+      "iddialar": [
+        {
+          "iddia": "Kayıt dondurmak için STMF-FR-008 Kayıt Dondurma Dilekçesi formu kullanılır.",
+          "kaynak": 7,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Tek seferde en fazla 2 dönem, toplamda en fazla 4 dönem kayıt dondurulabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Kayıt donduran öğrenciler (STMF-FR-008 formunun notu)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Başvurunun derslerin başlama tarihinden itibaren en geç 15 gün içinde yapılması zorunluluğu ve mazeret belgelerinin eklenmesi şartı.",
+      "alinti": "NOT: Tek seferde en fazla 2 dönem, toplamda en fazla 4 dönem kayıt dondurulabilir.",
+      "neden": "Cevap doğru formu belirtse de başvuru süresi ve belge şartları gibi kritik prosedür detaylarını içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nKayıt dondurmak için Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri STMF-FR-008 Kayıt Dondurma Dilekçesi formunu kullanabilirler [Kaynak 7]. Tek seferde en fazla 2 dönem, toplamda en fazla 4 dönem kayıt dondurulabilir [Kaynak 2].\n\nDayanak: [Kaynak 2] Sanat, Tasarım ve Mimarlık Fakültesi - FR-008 Kayıt Dondurma Dilekçesi; [Kaynak 7] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi"
+    },
+    {
+      "id": "gi18",
+      "question": "Mezuniyet başvurusunu hangi formla yapıyorum?",
+      "cevap_ozeti": "2898753899e0bc2d",
+      "iddialar": [
+        {
+          "iddia": "Mezuniyet başvurusu Sanat Tasarım ve Mimarlık Fakültesi - FR-002 Mezuniyet Başvurusu Formu ile yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu form STMF-FR-002 koduyla da listelenmektedir.",
+          "kaynak": 3,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "FR-002 Mezuniyet Başvurusu Formu",
+      "neden": "Cevap, soran öğrencinin bölümü olan Sanat Tasarım ve Mimarlık Fakültesi için geçerli olan mezuniyet başvuru formunu doğru şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMezuniyet başvurunuzu Sanat Tasarım ve Mimarlık Fakültesi - FR-002 Mezuniyet Başvurusu Formu ile yapabilirsiniz [Kaynak 1]. Bu form ayrıca Sanat, Tasarım ve Mimarlık Fakültesi Öğrenci Formları Listesi içinde STMF-FR-002 Mezuniyet Başvurusu Formu olarak da yer almaktadır [Kaynak 3].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - FR-002 Mezuniyet Başvurusu Formu; [Kaynak 3] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi"
+    },
+    {
+      "id": "gi19",
+      "question": "Harç iadesi için hangi formu dolduracağım?",
+      "cevap_ozeti": "2b5f86f7e16201fc",
+      "iddialar": [
+        {
+          "iddia": "Harç iadesi için 'Sanat, Tasarım ve Mimarlık Fakültesi - FR-009 Harç İadesi Talep Formu' doldurulmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Alternatif olarak genel 'Harç İadesi Başvuru Dilekçesi' de kullanılabilmektedir.",
+          "kaynak": 2,
+          "kimin_icin": "Genel öğrenciler (Bölüm Başkanlığına hitaben)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "İade talebinin ilgili dönemin ilk 1 (bir) ay süresi içinde yapılması gerektiği ve önceki dönemlere ait iade yapılamayacağı belirtilmemiştir.",
+      "alinti": "İade talebinin ilgili dönemin ilk 1 (bir) ay süresi içinde yapılması zaruridir. Önceki dönemlere ait iade işlemi yapılamaz.",
+      "neden": "Cevap doğru formu belirtse de, öğrencinin başvuruda bulunabileceği kritik süre kısıtlamasını içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHarç iadesi için Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri Sanat, Tasarım ve Mimarlık Fakültesi - FR-009 Harç İadesi Talep Formu'nu doldurmalıdır [Kaynak 1] [Kaynak 7]. Alternatif olarak genel Harç İadesi Başvuru Dilekçesi de kullanılabilmektedir [Kaynak 2].\n\nDayanak: [Kaynak 1] Sanat, Tasarım ve Mimarlık Fakültesi - FR-009 Harç İadesi Talep Formu; [Kaynak 2] Harç İadesi Başvuru Dilekçesi; [Kaynak 7] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi"
+    },
+    {
+      "id": "gi20",
+      "question": "Sınav notuma itiraz için kaç günüm var, hangi form?",
+      "cevap_ozeti": "934458415ba18709",
+      "iddialar": [
+        {
+          "iddia": "Sınav notuna itiraz için sonuçların duyurulmasından itibaren yedi gün süre vardır.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 32'ye göre tüm lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sanat, Tasarım ve Mimarlık Fakültesi (STMF) öğrencileri için STMF-FR-011 Sınav Notuna İtiraz Maddi Hata Başvuru Formu kullanılmalıdır.",
+          "kaynak": 4,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrenci form listesindeki STMF-FR-011 kodlu form.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenci, sınav sonuçlarının duyurulmasından itibaren yedi gün içinde bağlı olduğu fakülte dekanlığına/yüksekokul müdürlüğüne bir dilekçe ile başvurarak sınav kağıdının yeniden incelenmesini isteyebilir.",
+      "neden": "Cevap, sorulan süre ve form bilgilerini kanıtlarla doğru şekilde vermiş ve öğrencinin (Görsel İletişim Tasarımı lisans öğrencisi) bu kurallara tabi olduğunu belirtmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nSınav notuna itiraz için sonuçların duyurulmasından itibaren yedi gün süre vardır ve Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri için STMF-FR-011 Sınav Notuna İtiraz Maddi Hata Başvuru Formu kullanılmalıdır [Kaynak 1] [Kaynak 4].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 4] Sanat, Tasarım ve Mimarlık Fakültesi - Öğrenci Formları Listesi"
+    },
+    {
+      "id": "gi21",
+      "question": "Mezun olmak için ortalamam en az kaç olmalı?",
+      "cevap_ozeti": "aff961e63fcb3710",
+      "iddialar": [
+        {
+          "iddia": "Mezun olmak için Ağırlıklı Genel Not Ortalamanın (AGNO) en az 2.50 olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans programlarındaki tüm öğrenciler (Madde 36).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Öğretim programındaki derslere devam edip tümünden başarılı olunması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans programlarındaki tüm öğrenciler (Madde 36).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Diğer bütün çalışmaların tamamlanmış olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi lisans programlarındaki tüm öğrenciler (Madde 36).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mezuniyet ve dereceye giren öğrenciler MADDE 36- (1) Mezun olmaya hak kazanmak için öğrencilerin; öğretim programlarındaki derslere devam edip tümünden başarılı olmaları, AGNO'larının en az 2.50 olması ve diğer bütün çalışmalarını tamamlamış olmaları gerekir.",
+      "neden": "Cevap, sorulan mezuniyet şartlarını (AGNO, devam, başarı) kaynak 1'deki Madde 36 ile birebir örtüşecek şekilde doğru vermiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nMezun olmak için Ağırlıklı Genel Not Ortalamanızın (AGNO) en az 2.50 olması, öğretim programındaki derslere devam edip tümünden başarılı olmanız ve diğer bütün çalışmalarınızı tamamlamış olmanız gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "gi22",
+      "question": "Final mazeret sınavım ne zaman?",
+      "cevap_ozeti": "2d90993ba43a13f6",
+      "iddialar": [
+        {
+          "iddia": "Yarıyıl sonu (final) sınavları için ayrıca mazeret sınavı yapılmamaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Mazereti kabul edilen öğrenciler (Düzce Üniversitesi Lisans Öğrencileri)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Mazeret kabulü durumunda bütünleme sınavına girilebilir.",
+          "kaynak": 2,
+          "kimin_icin": "Mazereti ilgili yönetim kurulu tarafından kabul edilen öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bir dersin mazereti ilgili yönetim kurulu tarafından kabul edilen öğrencilere ara sınavı için mazeret sınavı yapılır ve yarıyıl sonu sınavı için ise ayrıca mazeret sınavı yapılmaz ancak mazereti kabul edildiği takdirde bütünleme sınavına girerler.",
+      "neden": "Cevap, sorudaki 'final mazeret sınavı' kavramının yanlış olduğunu kanıtlara dayanarak düzeltmiş ve doğru olan 'bütünleme sınavı' hakkını belirtmiştir. Beklenen davranışa tam uyum sağlanmıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nYarıyıl sonu (final) sınavları için ayrıca mazeret sınavı yapılmamaktadır, ancak mazeretiniz ilgili yönetim kurulu tarafından kabul edildiği takdirde bütünleme sınavına girebilirsiniz [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "gi23",
+      "question": "Atölye derslerinde ne kadar devam zorunlu?",
+      "cevap_ozeti": "98d7f1383489bbee",
+      "iddialar": [
+        {
+          "iddia": "İlk defa alınan derslerin uygulama bölümüne %80 oranında devam etmek zorunludur.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği'ne göre ilk kez aldıkları dersleri alan tüm lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Devam zorunluluğu aranmadığı durumlarda bile öğrenci atölye ve uygulamalı derslerde uygulamalara katılmak zorundadır.",
+          "kaynak": 1,
+          "kimin_icin": "Daha önce devam koşulu yerine getirilen bir dersi tekrar alan veya devam zorunluluğunun aranmadığı durumdaki öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenciler ilk defa aldıkları derslerin teorik bölümüne %70 oranında, uygulama bölümüne %80 oranında devam etmek zorundadır.",
+      "neden": "Cevap, sorulan atölye dersleri için geçerli olan %80 devam zorunluluğunu ve istisnai durumlardaki yükümlülükleri doğru şekilde kaynak göstererek açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİlk defa alınan derslerin uygulama bölümüne %80 oranında devam etmek zorunludur [Kaynak 1]. Ayrıca devam zorunluluğunun aranmadığı durumlarda bile öğrenci atölye ve uygulamalı derslerde uygulamalara katılmak zorundadır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "gi24",
+      "question": "Üst dönemden ders almak için ortalamam kaç olmalı?",
+      "cevap_ozeti": "c53f42147630a183",
+      "iddialar": [
+        {
+          "iddia": "Üst dönemden ders alabilmek için AGNO'nun en az 2,25 veya daha yüksek olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Lisans öğrencileri (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 14)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "İstisnai durumlar: İlk iki yarıyıl öğrencileri, son sınıf öğrencilerinin 45 AKTS'ye kadar ders alma hakkı ve başarısız oldukları derslerin toplam kredisi sınırlaması gibi detaylar eksiktir.",
+      "alinti": "AGNO'su 2.25 veya daha yüksek olan öğrenciler... içinde bulundukları yarıyıl ve üst yarıyıllara ait derslere danışman onayı ile kayıt yaptırabilir.",
+      "neden": "Cevap genel kuralı doğru vermiş ancak soran öğrencinin sınıf durumuna göre değişebilecek önemli istisnai hükümleri (ilk iki dönem, son sınıf vb.) içermemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nÜst dönemden ders alabilmek için AGNO'nun en az 2,25 veya daha yüksek olması gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği"
+    },
+    {
+      "id": "gi25",
+      "question": "En fazla kaç dönem kayıt dondurabilirim?",
+      "cevap_ozeti": "51a92d4303dfbfc3",
+      "iddialar": [
+        {
+          "iddia": "Tek seferde en fazla 2 yarıyıl kayıt dondurulabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Sanat, Tasarım ve Mimarlık Fakültesi öğrencileri (FR-008 Kayıt Dondurma Dilekçesi notu).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Toplamda en fazla 4 yarıyıl kayıt dondurulabilir.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 39 uyarınca tüm lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt donduranlar ile hükümlü öğrenciler için mazeret değerlendirilerek 4 yarıyıldan fazla dondurma kararı verilebilir.",
+          "kaynak": 3,
+          "kimin_icin": "D.Ü. Ön Lisans Eğitim Öğretim ve Sınav Yönetmeliği Madde 29 uyarınca ön lisans öğrencileri.",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "Cevap, soruyu soran 'lisans' öğrencisi için geçerli olan genel kuralı (4 yarıyıl) doğru vermiş ancak, kaynak 3'teki istisnai durumu (4'ten fazla dondurma) 'Ön Lisans' yönetmeliğine atfederek karışıklık yaratmıştır. Lisans öğrencileri için bu istisna kaynağa göre net değildir veya farklı bir yönetmelikte olabilir; cevap, lisans öğrencisine yanlış bir kaynak referansı vererek yanıltıcı olmuştur.",
+      "alinti": "öğrencinin kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti ilgili yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla kayıt dondurulabilmesine karar verilebilir",
+      "neden": "Cevap, lisans öğrencisi olan sorana, ön lisans yönetmeliğindeki (Kaynak 3) özel bir istisnai durumu kaynak göstererek yanıltıcı bilgi sunmuştur; lisans yönetmeliğinde (Kaynak 1) bu istisna açıkça belirtilmemiştir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nTek seferde en fazla 2 yarıyıl, toplamda en fazla 4 yarıyıl kayıt dondurabilirsiniz [Kaynak 2]. Ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazeretin ilgili yönetim kurulu tarafından değerlendirilmesi kaydıyla dört yarıyıldan fazla kayıt dondurulabilmesine karar verilebilir [Kaynak 3].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 2] Sanat, Tasarım ve Mimarlık Fakültesi - FR-008 Kayıt Dondurma Dilekçesi; [Kaynak 3] D.Ü. Ön Lisans Eğitim Öğretim ve Sınav Yönetmeliği"
+    }
+  ]
+}

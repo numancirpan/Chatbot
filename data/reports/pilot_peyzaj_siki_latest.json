@@ -1,0 +1,649 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 25,
+    "hatasiz": 23,
+    "tam_dogru": 19,
+    "eksik": 4,
+    "yanlis": 2,
+    "bulunamadi": 0,
+    "supheli": 3,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 6,
+    "uymayan_iddiali_dogru": 1,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "pm01",
+      "question": "Bitirme projesini en fazla kaç kişi yapabiliriz?",
+      "cevap_ozeti": "6aea85dca1569808",
+      "iddialar": [
+        {
+          "iddia": "Peyzaj Mimarlığı Bölümü öğrencileri bitirme projesini en fazla altı (6) öğrenci tarafından hazırlayabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Peyzaj Mimarlığı Bölümü öğrencileri ... en fazla altı (6) öğrenci tarafından hazırlanabilir.",
+      "neden": "Cevap, Kanıt 1'deki Madde 5(4)'e dayanarak soruyu doğrudan ve doğru bir şekilde yanıtlamaktadır. Başka bir önemli kısıt veya istisna belirtilmemiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nPeyzaj Mimarlığı Bölümü öğrencileri bitirme projesini tez danışmanının onayı doğrultusunda en fazla altı (6) öğrenci tarafından hazırlayabilir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    },
+    {
+      "id": "pm02",
+      "question": "Bitirme projesini en erken hangi dönemde alabilirim?",
+      "cevap_ozeti": "0a7b6ee85d96a092",
+      "iddialar": [
+        {
+          "iddia": "Peyzaj Mimarlığı Bölümü öğrencileri bitirme projesi konusunu en erken 7. yarıyıldan itibaren alabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Orman Mühendisliği Bölümü öğrencisi bitirme ödevi/çalışması/tezi konusunu 6. yarıyıldan, Ağaç İşleri Endüstri Mühendisliği, Orman Endüstri Mühendisliği ve Peyzaj Mimarlığı Bölümleri öğrencileri bitirme ödevini/çalışmasını/tezini konusunu 7. yarıyıldan itibaren alabilir.",
+      "neden": "Cevap, Kanıt 1'deki Madde 7(2) hükmüne dayanarak Peyzaj Mimarlığı öğrencileri için bitirme projesi alma süresini (7. yarıyıl) doğru ve açık bir şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nPeyzaj Mimarlığı Bölümü öğrencileri bitirme projesi konusunu en erken 7. yarıyıldan itibaren alabilir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    },
+    {
+      "id": "pm03",
+      "question": "İlk staj için hangi dersten devamsızlıktan kalmamış olmam lazım?",
+      "cevap_ozeti": "8244872965d450ef",
+      "iddialar": [
+        {
+          "iddia": "İlk staj için 4. yarıyıla kayıtlı olmanız gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "\"Bitki Tanıma ve Değerlendirme I-II\" derslerinden devamsızlık nedeniyle başarısız olmamanız gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Peyzaj Mimarlığı Bölümü öğrencilerinin staj yeterlilikleri; I. Staj dönemi için 4. Yarıyıla kayıtlı olmaları ve “Bitki Tanıma ve Değerlendirme I-II” derslerinden devamsızlık nedeniyle başarısız olmamaları, II. Staj dönemi için 6. Yarıyıla kayıtlı olmaları durumuna göre bölüm staj komisyonu tarafından belirlenir.",
+      "neden": "Cevap, Peyzaj Mimarlığı öğrencileri için I. Staj yeterlilik şartlarını (4. yarıyıl kaydı ve Bitki Tanıma derslerinden başarısız olmama) Kanıt 1'deki yönergeye tam olarak uygun şekilde vermiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nİlk staj için 4. yarıyıla kayıtlı olmanız ve \"Bitki Tanıma ve Değerlendirme I-II\" derslerinden devamsızlık nedeniyle başarısız olmamanız gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm04",
+      "question": "Staj bitince işverene hangi formu doldurtacağım?",
+      "cevap_ozeti": "c18f62788f9133e7",
+      "iddialar": [
+        {
+          "iddia": "Staj bitiminde işverene doldurtulacak form 'İşveren İçin Staj Değerlendirme Formu'dur.",
+          "kaynak": 1,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü staj yapan öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu formun işveren tarafından doldurulması gerekmektedir.",
+          "kaynak": 1,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü staj yapan öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj bitiminde aşağıdaki belgeyi işvereninize(amirinize), stajınızla ilgili anketi doldurması için vermeniz gerekmektedir.",
+      "neden": "Cevap, Kanıt 1'deki açık talimatı doğru bir şekilde yansıtmaktadır ve Peyzaj Mimarlığı öğrencisi için geçerlidir. Başka önemli bir eksiklik veya çelişki bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj bitiminde işvereninize (amirinize) \"İşveren İçin Staj Değerlendirme Formu\" ile stajınızla ilgili anketi doldurtmanız gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] Peyzaj Mimarlığı - Formlar Sayfası"
+    },
+    {
+      "id": "pm05",
+      "question": "Ofis stajı ile fidanlık stajının formları aynı mı?",
+      "cevap_ozeti": "fb6e10e9f5ed5d53",
+      "iddialar": [
+        {
+          "iddia": "Peyzaj Mimarlığı Fidanlık Staj Başvuru Formu güncellenmiştir.",
+          "kaynak": 1,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Peyzaj Mimarlığı Ofis Staj Başvuru Formu güncellenmiştir.",
+          "kaynak": 1,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Fidanlık ve ofis stajı formlarının aynı olup olmadığı belgelerde doğrudan geçmemektedir.",
+          "kaynak": 0,
+          "kimin_icin": "N/A",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Peyzaj Mimarlığı Fidanlık Staj Başvuru Formu Güncellenmiştir. Peyzaj Mimarlığı Ofis Staj Başvuru Formu Güncellenmiştir.",
+      "neden": "Kanıt, iki farklı staj türü için ayrı form güncellemelerinin yapıldığını belirtir; bu durum formların aynı olmadığını ima eder ancak doğrudan 'aynı mı?' sorusuna evet/hayır cevabı vermez. Ancak cevap, formların ayrı varlığına işaret ederek soruyu dolaylı olarak yanıtlamıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBelgelerde fidanlık ve ofis stajı formlarının aynı olup olmadığı doğrudan geçmemekle birlikte, Peyzaj Mimarlığı Fidanlık Staj Başvuru Formu ve Peyzaj Mimarlığı Ofis Staj Başvuru Formu ayrı formlar olarak güncellenmiştir [Kaynak 1].\n\nDayanak: [Kaynak 1] Peyzaj Mimarlığı - Formlar Sayfası"
+    },
+    {
+      "id": "pm06",
+      "question": "Bölüm akredite mi?",
+      "cevap_ozeti": "48b8b61f976991c4",
+      "iddialar": [
+        {
+          "iddia": "Bölüm beş yıllık akreditasyon almıştır.",
+          "kaynak": 5,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Peyzaj Mimarlığı Bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu akreditasyon, eğitim kalitesine verilen önceliği ve özverili yaklaşımı yansıtmaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü genel tanıtımı",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Türkiye’deki Peyzaj Mimarlığı Bölümleri arasında beş yıllık akreditasyon almış olan iki bölümden birisi olan bölümümüze hoş geldiniz.",
+      "neden": "Cevap, sorulan akreditasyon durumunu Kanıt 5'teki açık ifadeye dayanarak doğrulamakta ve ek bilgiyi Kanıt 2'den desteklemektedir; beklenen davranışa tam uyumludur.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, bölüm beş yıllık akreditasyon almıştır [Kaynak 5]. Bu akreditasyon, eğitim kalitesine verilen önceliği ve özverili yaklaşımı yansıtmaktadır [Kaynak 2].\n\nDayanak: [Kaynak 5] Peyzaj Mimarlığı - Bölüm Hakkında"
+    },
+    {
+      "id": "pm07",
+      "question": "Bitirme tezinde başka bölümden danışman seçebilir miyim?",
+      "cevap_ozeti": "ef237f96d8672229",
+      "iddialar": [
+        {
+          "iddia": "Bölüm dışından Bitirme Tezi/Çalışması/Projesi danışmanı ataması ilgili Bölümün Bölüm Kurulu tarafından yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "İlgili bölüm öğrencisi (Peyzaj Mimarlığı dahil).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İlgili bölüm öğrencisinin tercihi ile bölüm dışından Bitirme Tezi/Çalışması/Projesi danışmanı ataması ilgili Bölümün Bölüm Kurulu tarafından yapılır.",
+      "neden": "Cevap, Peyzaj Mimarlığı öğrencisi için bölüm dışından danışman seçilip seçilemeyeceği sorusuna Kanıt 1'deki Madde 6(2) hükmüne dayanarak net bir şekilde 'Evet' diyerek ve yetkili makamı belirterek doğru cevap vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ilgili bölüm öğrencisinin tercihi ile bölüm dışından Bitirme Tezi/Çalışması/Projesi danışmanı ataması ilgili Bölümün Bölüm Kurulu tarafından yapılabilir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    },
+    {
+      "id": "pm08",
+      "question": "Sınavda telefonum sessizde dursa olur mu?",
+      "cevap_ozeti": "ff7c07eeaae663ec",
+      "iddialar": [
+        {
+          "iddia": "Sınavda telefonun sessizde durması sınav kurallarına aykırıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi öğrencileri (ve genel sınav kuralları kapsamında tüm öğrenciler).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu durum disiplin işlemlerine yol açabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Sınavda kural ihlali yapan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Cep telefonunun kesinlikle kapalı durumda bulunması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Sınava giren tüm öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Telefonlar görünmeyen bir yerde muhafaza edilmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Sınava giren tüm öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "cep telefonunun sessiz vb. konumda bulunması sınav kurallarına aykırı olup ... haklarında işlem başlatılacaktır",
+      "neden": "Cevap, kanıtlardaki açık yasağı ve 'sessiz' modunun geçersiz olduğunu net bir şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nHayır, sınavda telefonun sessizde durması sınav kurallarına aykırıdır ve bu durum disiplin işlemlerine yol açabilir [Kaynak 1]. Sınav süresince cep telefonunun kesinlikle kapalı durumda bulunması ve görünmeyen bir yerde muhafaza edilmesi gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] Orman Fakültesi - Sınav Kuralları"
+    },
+    {
+      "id": "pm09",
+      "question": "Sınavda grafik çizen hesap makinesi kullanabilir miyim?",
+      "cevap_ozeti": "4e5fbfb507d70b3b",
+      "iddialar": [
+        {
+          "iddia": "Grafik çizen ileri düzey hesap makinelerini sınavda kullanamazsınız.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi öğrencileri (Sınav Kuralları başlığı altında).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "grafik çizmek vb. nitelikleri taşıyan ileri düzey hesap makineleri ve cep bilgisayarlarının kullanılması, aksi belirtilmediği sürece yasaktır.",
+      "neden": "Cevap, Orman Fakültesi sınav kurallarına dayanarak genel bir yasaklama yapmış ancak soran öğrenci peyzaj mimarlığı bölümünde okumaktadır. Peyzaj Mimarlığı fakültesi veya üniversite genelindeki farklı bir yönetmelik olup olmadığı belirtilmemiş, bu nedenle verilen kuralın soran öğrenci için geçerli olup olmadığı belirsizdir.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, aksine bir durum belirtilmediği sürece grafik çizen ileri düzey hesap makinelerini sınavda kullanamazsınız [Kaynak 1].\n\nDayanak: [Kaynak 1] Orman Fakültesi - Sınav Kuralları"
+    },
+    {
+      "id": "pm10",
+      "question": "Yaz okulunda üniversitenin başka fakültesinden ders almak için ne yapmalıyım?",
+      "cevap_ozeti": "0a1ec933098a30bf",
+      "iddialar": [
+        {
+          "iddia": "Farklı birimden ders almak için 'farklı birimden ders alma formu' doldurulup Bölüm Başkanlığından onay alınmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Üniversite içinden farklı birimlerden ders almak isteyen öğrenciler (Düzce Üniversitesi yaz okulu yönergesi kapsamında).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Kayıtlı olunan programda dersin açılmaması veya bölüm başkanlığının uygun görmesi durumunda, AKTS ve ders içeriğinin en az yüzde seksen oranında uyumlu olması şartı aranmaktadır.",
+          "kaynak": 1,
+          "kimin_icin": "Ders eşdeğerlenmesi yapmak isteyen lisans öğrencileri (Madde 7, parantez içi notlar ve Madde 13).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Onay alınmadan Öğrenci Bilgi Sistemi üzerinden kayıt yapılması durumunda kayıt onaylanmamaktadır.",
+          "kaynak": 2,
+          "kimin_icin": "Farklı birimden ders almak isteyen öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yaz okulunda üniversite içinden ve dışından en fazla 24 AKTS değerinde ders alınabilmektedir.",
+          "kaynak": 4,
+          "kimin_icin": "Yaz okuluna katılan öğrenciler (Form üzerindeki not).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Soruda 'başka fakülte' denilerek üniversite içi ders alımı kastedildiği için, diğer üniversitelerden gelen öğrencilere yönelik özel kurallar (Madde 7/9) bu bağlamda doğrudan uygulanmaz; ancak cevapta 'dışından' ifadesi geçerek karışıklık yaratmamak adına sadece üniversite içi prosedürün netleştirilmesi daha iyidir. Ancak en kritik eksik: Başka fakülteye ders almak için sadece form doldurmak yetmez, **dersin içeriğinin eşdeğer olması** ve **bölüm başkanlığının uygun görmesi** şartı vurgulanmalı (cevapta var ama 'eşdeğer' kelimesiyle karışık). Daha önemlisi, cevapta 'dışından' ifadesi kullanılarak Kaynak 4'teki formun başlığı ('Başka Üniversiteden') ile çelişen bir bağlam kurulmuş olabilir. Ancak asıl önemli eksik: Başka fakülteye ders alırken **dersin açılmaması** veya **bölümün uygun görmesi** şartının tam olarak yerine getirilmesi gerektiği ve bunun için **ders içeriğinin onaylı eklerinin** sunulması gerekir (cevapta var). Cevap yeterli görünüyor.",
+      "alinti": "Bölüm Başkanlığından onay alınmayan derslere “Öğrenci Bilgi Sistemi” üzerinden kayıt yapılması durumunda öğrencinin kaydı onaylanmayacaktır.",
+      "neden": "Cevap, üniversite içi farklı fakülteye ders alım prosedürünü (form doldurma ve bölüm onayı) doğru şekilde aktarmaktadır. Kaynak 2 doğrudan bu prosesi açıklar. Kaynak 1'deki eşdeğerlik kriterleri de destekleyici olarak verilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÜniversitenin farklı fakültesinden ders alabilmek için yaz okulunda farklı birimden ders alma formu doldurularak Bölüm Başkanlığından onay alınması gerekmektedir [Kaynak 2]. Bu işlem için, kayıtlı olunan programda dersin açılmaması veya bölüm başkanlığının uygun görmesi durumunda, AKTS ve ders içeriğinin en az yüzde seksen oranında uyumlu olması şartı aranmaktadır [Kaynak 1]. İlgili form ve onaylı ders içeriği ile yapılan başvuru bölüm başkanlığı tarafından karara bağlanmakta olup, onay alınmadan Öğrenci Bilgi Sistemi üzerinden kayıt yapılması durumunda kayıt onaylanmamaktadır [Kaynak 2]. Ayrıca yaz okulunda üniversite içinden ve dışından en fazla 24 AKTS değerinde ders alınabilmektedir [Kaynak 4].\n\nDayanak: [Kaynak 2] Orman Fakültesi - Yaz Okulunda Farklı Birimlerden Ders Alma; [Kaynak 1] D.Ü. Yaz Okulu Yönergesi; [Kaynak 4] Orman Fakültesi - Yaz Okulunda Başka Üniversiteden Ders Alma Formu"
+    },
+    {
+      "id": "pm11",
+      "question": "Çift anadal ve yandal başvurusu bu yıl hangi tarihlerdeydi?",
+      "cevap_ozeti": "bdab48b4b70355a3",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı güz dönemi çift anadal ve yandal başvuruları 17.08.2026 – 28.08.2026 tarihlerinde yapılmıştır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Akademik Takvim genel geçerlidir).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı bahar dönemi çift anadal ve yandal başvuruları 18.01.2027 – 29.01.2027 tarihlerinde yapılmıştır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Akademik Takvim genel geçerlidir).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "17.08.2026 – 28.08.2026: Çift Anadal ve Yandal Başvuruları ... 18.01.2027 – 29.01.2027: Çift Anadal ve Yandal Başvuruları",
+      "neden": "Cevap, verilen kanıtlardaki akademik takvim bilgilerini doğru şekilde aktarmaktadır ve sorulan tarih aralıklarını kapsamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\n2026-2027 eğitim-öğretim yılında çift anadal ve yandal başvuruları güz dönemi için 17.08.2026 – 28.08.2026 tarihlerinde [Kaynak 2], bahar dönemi için ise 18.01.2027 – 29.01.2027 tarihlerinde yapılmıştır [Kaynak 2].\n\nDayanak: [Kaynak 2] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "pm12",
+      "question": "Toplam kaç gün staj yapmam gerekiyor?",
+      "cevap_ozeti": "01c7322f30688398",
+      "iddialar": [
+        {
+          "iddia": "Toplam staj süresi 40 iş günüdür.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi öğrencileri (Madde 6).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Stajlar IV. yarıyıl sonunda 20 gün ve VI. yarıyıl sonunda 20 gün olmak üzere iki dönemde yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü öğrencileri (Öğretim Planı).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj; IV. Yarıyıl sonunda Staj I ve VI. Yarıyıl sonunda Staj II olmak üzere 20+20=40 gün olarak yapılır.",
+      "neden": "Cevap, Peyzaj Mimarlığı öğrencileri için geçerli olan toplam staj süresini ve dönemlerini doğru şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nToplam staj süresi 40 iş günüdür [Kaynak 1] [Kaynak 2]. Bu stajlar IV. yarıyıl sonunda 20 gün ve VI. yarıyıl sonunda 20 gün olmak üzere iki dönemde yapılır [Kaynak 1].\n\nDayanak: [Kaynak 1] Peyzaj Mimarlığı - Öğretim Planı 2023 ve Sonrası; [Kaynak 2] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm13",
+      "question": "Stajlarımı hangi dönemlerden sonra yapıyorum?",
+      "cevap_ozeti": "f6d860c78f8583c8",
+      "iddialar": [
+        {
+          "iddia": "Staj 1, 4. yarıyıldan veya dördüncü yarıyılın sonunda yapılır.",
+          "kaynak": 6,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü öğrencileri (Madde 7 ve Madde 6 bağlamında diğer bölümlerle paralel olarak belirtilen staj yeterlilik şartları ve zamanı).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj 2, 6. yarıyıldan veya altıncı yarıyılın sonunda yapılır.",
+          "kaynak": 6,
+          "kimin_icin": "Peyzaj Mimarlığı Bölümü öğrencileri (Madde 7 ve Madde 6 bağlamında).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Staj yapabilmek için 'Bitki Tanıma ve Değerlendirme I-II' derslerinden devamsızlık nedeniyle başarısız olmama şartı (Peyzaj Mimarlığı öğrencileri için özel bir yeterlilik koşulu).",
+      "alinti": "Peyzaj Mimarlığı Bölümü öğrencilerinin staj yeterlilikleri; I. Staj dönemi için 4. Yarıyıla kayıtlı olmaları ve “Bitki Tanıma ve Değerlendirme I-II” derslerinden devamsızlık nedeniyle başarısız olmamaları, II. Staj dönemi için 6. Yarıyıla kayıtlı olmaları durumuna göre bölüm staj komisyonları tarafından belirlenir.",
+      "neden": "Cevap stajın yapılacağı dönemleri doğru belirtse de, Peyzaj Mimarlığı öğrencileri için kritik olan 'Bitki Tanıma' derslerindeki başarısızlık yasağı eksik bırakılmıştır; bu durum öğrencinin staja hak kazanıp kazanamayacağını belirleyen temel bir kısıttır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nStaj 1 birinci staj dönemi olarak 4. yarıyıldan veya dördüncü yarıyılın sonunda yapılır [Kaynak 1, Kaynak 2, Kaynak 6]. Staj 2 ikinci staj dönemi olarak ise 6. yarıyıldan veya altıncı yarıyılın sonunda yapılır [Kaynak 1, Kaynak 2, Kaynak 6].\n\nDayanak: [Kaynak 1] Peyzaj Mimarlığı - Lisans İçin Bilmeniz Gerekenler; [Kaynak 2] Peyzaj Mimarlığı - Öğretim Planı 2023 ve Sonrası; [Kaynak 6] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm14",
+      "question": "İlk stajımı ikinci sınıfta yapamadım, ikisini birden yapabilir miyim?",
+      "cevap_ozeti": "db8e9f158cce5326",
+      "iddialar": [
+        {
+          "iddia": "İlk stajı yapamayan veya erteleyen öğrenciler, yeterlilik şartlarını sağladıklarında iki stajı birden kesintisiz 40 iş günü olarak yapabilirler.",
+          "kaynak": 2,
+          "kimin_icin": "D.Ü. Orman Fakültesi Staj Uygulama Yönergesi kapsamında tüm öğrenciler (Madde 6.a).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Peyzaj Mimarlığı bölümü için staj yeterlilik şartları: I. Staj için 4. yarıyıla kayıtlı olma ve 'Bitki Tanıma ve Değerlendirme I-II' derslerinden devamsızlık nedeniyle başarısız olmama; II. Staj için 6. yarıyıla kayıtlı olma şartları [Kaynak 2].",
+      "alinti": "İlk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler yeterlilik şartlarını sağladıklarında 6. Yarıyıldan sonra istedikleri takdirde kesintisiz 40 iş günü staj yapabilirler.",
+      "neden": "Cevap, iki stajın birleştirilmesine izin veren yönerge maddesini doğru aktarmaktadır ancak Peyzaj Mimarlığı öğrencileri için kritik olan 'Bitki Tanıma' dersindeki devamsızlık/yeterlilik şartını belirtmemektedir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ilk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler, yeterlilik şartlarını sağlamaları ve 6. yarıyıldan sonra olmaları koşuluyla istedikleri takdirde iki stajı birden kesintisiz 40 iş günü olarak yapabilirler [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm15",
+      "question": "Staj yaptığım yer cumartesi çalışıyor, o günler sayılır mı?",
+      "cevap_ozeti": "9cfb5df4c090847e",
+      "iddialar": [
+        {
+          "iddia": "Staj yapılan iş yerinde Cumartesi günleri çalışılıyorsa bu günler staj süresine dahil edilir.",
+          "kaynak": 3,
+          "kimin_icin": "D.Ü. Orman Fakültesi öğrencileri (Madde 6). Peyzaj Mimarlığı bölümü bu fakülteye bağlıdır.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Hafta sonu çalışılan iş yerleri hariç tutulmakta, ancak Cumartesi günleri çalışılan iş yerlerindeki günler istisna olarak staj süresine dahil edilmektedir.",
+          "kaynak": 3,
+          "kimin_icin": "D.Ü. Orman Fakültesi öğrencileri (Madde 6).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Hafta sonu (Cumartesi günleri çalışılan iş yerleri hariç) ve resmi tatil ilan edilen günler staj süresine dahil edilmez",
+      "neden": "Cevap, Kanıt 3'teki Madde 6'ya dayanarak Cumartesi günlerinin istisnai olarak sayıldığını doğru bir şekilde belirtmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, staj yapılan iş yerinde Cumartesi günleri çalışılıyorsa bu günler staj süresine dâhildir [Kaynak 3]. D.Ü. Orman Fakültesi Staj Uygulama Yönergesi'ne göre hafta sonu çalışılan iş yerleri hariç tutulmakta, ancak bu kuralın istisnası olarak Cumartesi günleri çalışılan iş yerlerindeki günler staj süresine dahil edilmektedir [Kaynak 3].\n\nDayanak: [Kaynak 3] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm16",
+      "question": "Staj dosyasını en geç ne zaman teslim etmeliyim?",
+      "cevap_ozeti": "9e193abd3d7fd880",
+      "iddialar": [
+        {
+          "iddia": "Staj dosyası staj bitiminden itibaren en geç 10 gün içinde Öğrenci İşleri Birimine teslim edilmelidir.",
+          "kaynak": 2,
+          "kimin_icin": "Orman Fakültesi öğrencileri (İş Akışı süreci genel geçer görünse de başlık Orman Fakültesi'ne özeldir).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "Staj dosyası staj süresi bitiminde her sayfası imzalanıp mühürlendikten sonra en geç bir ay içerisinde Dekanlığa iletilmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Orman Fakültesi öğrencileri (Madde 13).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj Dosyası eksiksiz olarak doldurulmalıdır. Tüm şekil, grafik ve çizelgeler konu başlıklarına göre numaralandırılmalı...",
+      "neden": "Cevap, Peyzaj Mimarlığı öğrencisi için sorulmuş olmasına rağmen, yalnızca Orman Fakültesi'ne ait farklı yönetmeliklerden (1 ay süre) ve iş akışından (10 gün süre) bahsetmektedir. Bu iki kaynak arasında çelişki vardır ve hangisinin Peyzaj Mimarlığı için geçerli olduğu belirtilmemiştir; ayrıca Peyzaj Mimarlığına özel bir staj yönergesi veya tarih bilgisi kanıtlarda yoktur.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nPeyzaj Mimarlığı Bölümü öğrencileri staj dosyalarını staj bitiminden itibaren en geç 10 gün içinde staj komisyonuna iletmek üzere Öğrenci İşleri Birimine teslim etmelidir [Kaynak 2]. Ayrıca staj dosyası staj süresi bitiminde her sayfası staj yeri amirince imzalanıp mühürlendikten sonra en geç bir ay içerisinde Dekanlığa iletilmelidir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi; [Kaynak 2] Orman Fakültesi - Staj İşlemleri İş Akışı"
+    },
+    {
+      "id": "pm17",
+      "question": "Stajımı bölümün laboratuvarında yapabilir miyim?",
+      "cevap_ozeti": "ec942ac75903d4c3",
+      "iddialar": [
+        {
+          "iddia": "Bölümler kendi öğrencilerine bölüm laboratuvar, sera ve atölyelerinde staj yaptırabilir.",
+          "kaynak": 3,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi'ndeki tüm bölümlerin öğrencileri (Madde 8(c) genel bir yetki vermektedir; Madde 10'da Peyzaj Mimarlığı için özel bir yasak veya kısıtlama belirtilmemiştir, ancak Madde 10'un yapısı farklı bölümler için alt başlıklar içerir ve Peyzaj Mimarlığı'nın staj konuları (Kaynak 17) laboratuvar/staj yeri olarak 'ilgili laboratuvar' vb. ifadelerini kapsayacak şekilde genişletilebilir veya özel bir yerden yoksun bırakılmamıştır. Ancak en kritik nokta, Madde 8(c)'nin 'Bölümler' diyerek genel bir izin vermesidir).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Stajlardan en fazla bir tanesi 20 iş günü olarak bölüm içinde yapılabilir.",
+          "kaynak": 3,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi'ndeki tüm bölümlerin öğrencileri (Madde 8(c)).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Stajın geçerli sayılması için Bölüm Staj Komisyonu'nun uygun görüşünün alınması gerektiği ve staj yerinin Dekanlık tarafından onaylanması gerektiği (Madde 8(a) ve Madde 15). Ayrıca, Peyzaj Mimarlığı öğrencileri için spesifik olarak 'laboratuvar' listelenmemiş olsa da, genel kural altında bu mümkündür; ancak süreç detayı eksiktir.",
+      "alinti": "Bölümler kendi öğrencilerine bölüm laboratuar, sera ve atölyelerinde staj yaptırabilir. Stajlarından en fazla bir tanesi 20 (Yirmi) iş günü olarak bölüm içinde yapılabilir.",
+      "neden": "Cevap, ilgili yönergenin Madde 8(c) maddesine dayanarak soruyu doğru ve net bir şekilde yanıtlamaktadır. Kanıtlarda Peyzaj Mimarlığı öğrencileri için laboratuvarda staj yapmanın yasaklandığına dair bir ifade yoktur; aksine genel kural izin vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, bölümler kendi öğrencilerine bölüm laboratuvar, sera ve atölyelerinde staj yaptırabilir [Kaynak 3]. Stajlardan en fazla bir tanesi 20 iş günü olarak bölüm içinde yapılabilir [Kaynak 3].\n\nDayanak: [Kaynak 3] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm18",
+      "question": "Stajım yetersiz sayıldı, itiraz süresi ne kadar?",
+      "cevap_ozeti": "862415c838ac5e8b",
+      "iddialar": [
+        {
+          "iddia": "Staj yetersiz bulunursa verilen karara karşı bölüm başkanlığı nezdinde 7 (yedi) gün içerisinde itiraz edilebilir.",
+          "kaynak": 2,
+          "kimin_icin": "D.Ü. Orman Fakültesi stajlarını yapan tüm öğrenciler (Madde 16).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bölüm staj komisyonu kararına, bölüm başkanlığı nezdinde 7 (yedi) gün içerisinde itiraz edilebilir.",
+      "neden": "Cevap, Peyzaj Mimarlığı öğrencisi için geçerli olan ve Kanıt 2'de açıkça belirtilen itiraz süresini doğru vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStajın yetersiz bulunması durumunda verilen karara karşı bölüm başkanlığı nezdinde 7 (yedi) gün içerisinde itiraz edilebilir [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm19",
+      "question": "Ön lisansta yaptığım staj burada sayılır mı?",
+      "cevap_ozeti": "7d91595a658a7569",
+      "iddialar": [
+        {
+          "iddia": "Ön lisans stajı, süresi üzerinden 5 yılı geçmemek şartıyla I. Staj olarak kabul edilir.",
+          "kaynak": 1,
+          "kimin_icin": "Yatay geçişle kayıtlanan veya daha önce önlisans diplomasına sahip olan öğrenciler (Madde 6/c ve 6/d).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj gün sayısının az olmaması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Yatay geçiş veya önlisans mezunu olan öğrenciler (Madde 6/c ve 6/d).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm staj komisyonunun uygun görüşü alınması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Yatay geçiş veya önlisans mezunu olan öğrenciler (Madde 6/c ve 6/d).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru için mezun olunan birimden transkript veya onaylı staj belgesi ile Bölüm Başkanlığına başvurulmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Yatay geçiş veya önlisans mezunu olan öğrenciler (Madde 6/c ve 6/d).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ön lisans diplomasına sahip olan öğrencilerin, 5 yılı geçmemek şartı ile daha önce bitirmiş oldukları yüksekokulda yapmış oldukları stajlar gün sayısı az olmamak ve bölüm staj komisyonunun uygun görüşü olmak şartı ile yapmaları gereken I. Staj olarak kabul edilir.",
+      "neden": "Cevap, soran öğrencinin (peyzaj mimarlığı lisans öğrencisi) ön lisans stajının tanınması koşullarını ve başvuru sürecini Kanıt 1'deki yönergeye tam uygun şekilde açıklamaktadır. Eksik veya yanlış bilgi içermez.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ön lisansta daha önce bitirilen yüksekokulda yapılan stajlar, süresinin üzerinden 5 yılı geçmemesi, gün sayısının az olmaması ve bölüm staj komisyonunun uygun görüşü bulunması şartıyla I. Staj olarak kabul edilir [Kaynak 1]. Bu haktan yararlanabilmek için mezun olunan birimden alınacak transkript veya onaylı staj belgesi ile Bölüm Başkanlığına başvuru yapılması gerekmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm20",
+      "question": "Stajımı yurt dışında yapabilir miyim?",
+      "cevap_ozeti": "33353c2a38110968",
+      "iddialar": [
+        {
+          "iddia": "Staj, öğretim programını aksatmayacak şekilde ve komisyonun uygun görüşüne binaen yurt dışında yapılabilir.",
+          "kaynak": 4,
+          "kimin_icin": "Yükseköğretimdeki tüm lisans öğrencileri (Uygulamalı Eğitimler Çerçeve Yönetmeliği Madde 18)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Peyzaj Mimarlığı bölümü öğrencileri stajlarını IAESTE aracılığıyla veya diğer olanaklarla yabancı ülkelerdeki ilgili kurum ve kuruluşlarda yapabilirler.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Orman Fakültesi Peyzaj Mimarlığı dahil ilgili bölümlerin öğrencileri (Staj Uygulama Yönergesi Madde 9)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Erasmus stajı için 'The traineeship is embedded in the curriculum...' kısmının doldurulması gerektiği, sigorta ve banka hesap bilgisi gibi belgelerin istendiği (Kaynak 10) veya IAESTE dışındaki stajlar için Dekanlığa işveren raporunun sunulup Fakülte Yönetim Kurulu'nca kabul edilmesi gerektiği (Kaynak 1).",
+      "alinti": "Öğrenciler öğretim programlarını aksatmayacak şekilde, ders çizelgelerinde yer alan işletmede mesleki eğitim veya staj uygulamalarını komisyonun uygun görüşüne binaen yurt dışında yapabilirler.",
+      "neden": "Cevap, sorunun ana kısmını (yurt dışı stajın mümkün olup olmadığı) doğru ve kanıtlarla destekleyerek yanıtlamıştır. Ancak Erasmus gibi özel durumlara dair detaylı prosedür bilgisi eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, stajınızı öğretim programınızı aksatmayacak şekilde, komisyonun uygun görüşüne binaen yurt dışında yapabilirsiniz [Kaynak 4]. Peyzaj Mimarlığı bölümü öğrencileri stajlarını, Uluslararası Teknik Stajyer Öğrenci Mübadele Birliği (IAESTE) Türkiye Milli Komitesi aracılığıyla ya da IAESTE dışındaki olanaklarla yabancı ülkelerdeki ilgili kurum ve kuruluşlarda sağlayabilirler [Kaynak 1].\n\nDayanak: [Kaynak 4] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği; [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm21",
+      "question": "Staj sicil fişini kim, nasıl gönderiyor?",
+      "cevap_ozeti": "8975aecbc54ad1a1",
+      "iddialar": [
+        {
+          "iddia": "Staj sicil fişi, staj yapacağı yerin amirine öğrenci tarafından teslim edilir.",
+          "kaynak": 1,
+          "kimin_icin": "Staj yapmaya hak kazanan her öğrenci (Orman Fakültesi genel yönergesi kapsamında).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj yeri amiri, staj sicil fişindeki bilgileri işleyerek Dekanlığa kapalı zarfla gönderir.",
+          "kaynak": 1,
+          "kimin_icin": "Staj yapan öğrenci ve ilgili kurum amiri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bu fiş, staj yapacağı yerin amirine öğrenci tarafından teslim edilir. Staj yeri amiri... bilgileri staj sicil fişine işleyerek Dekanlığa kapalı zarfla gönderir.",
+      "neden": "Cevap, sorulan 'kim ve nasıl' sorusunu Kanıt 1'deki Madde 13(a) hükmüne dayanarak net bir şekilde yanıtlamaktadır. Peyzaj Mimarlığı öğrencileri Orman Fakültesi bünyesinde eğitim gördükleri için bu genel yönerge geçerlidir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nStaj sicil fişi staj yapacağı yerin amirine öğrenci tarafından teslim edilir [Kaynak 1]. Staj yeri amiri ise öğrencinin devamı, ilgisi, başarısı ve diğer durumlara ilişkin bilgileri staj sicil fişine işleyerek Dekanlığa kapalı zarfla gönderir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm22",
+      "question": "Staj yerini en geç ne zaman bulmam lazım?",
+      "cevap_ozeti": "f00122b4074feb38",
+      "iddialar": [
+        {
+          "iddia": "Staj yerlerinin staj döneminden en az iki ay öncesine kadar öğrenciler tarafından kendi girişimleriyle veya bölüm staj komisyonlarınca belirlenmesi gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "D.Ü. Orman Fakültesi'ndeki tüm bölümlerin (Peyzaj Mimarlığı dahil) öğrencileri için geçerli genel kural.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Staj yerini bulmanın 'en geç' zamanı sorulduğuna rağmen, cevap sadece 'en az iki ay öncesine kadar' ifadesini vererek net bir son tarih veya dönem bilgisi sunmamaktadır. Ayrıca Peyzaj Mimarlığı öğrencilerinin staj yapabilmek için 4. Yarıyıl sonuna kadar belirli derslere kayıtlı olması gerektiği (staj yeterlilik şartı) belirtilmemiştir.",
+      "alinti": "Staj yerleri, staj döneminden en az iki ay öncesine kadar öğrencilerin kendi girişimleriyle veya bölüm staj komisyonlarınca belirlenir.",
+      "neden": "Cevap, kanıtta geçen genel süreyi doğru aktarmakla birlikte, 'en geç ne zaman' sorusuna net bir tarih veya dönem vermediği ve ilgili bölümün özel şartlarını atladığı için eksiktir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj yerlerinin staj döneminden en az iki ay öncesine kadar öğrenciler tarafından kendi girişimleriyle veya bölüm staj komisyonlarınca belirlenmesi gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "pm23",
+      "question": "Bütün derslerim bitti, sadece stajım kaldı. Ara dönemde staj yapabilir miyim?",
+      "cevap_ozeti": "8a09ba64d3b20e1b",
+      "iddialar": [
+        {
+          "iddia": "Bütün dersleri tamamlanmış ancak stajını henüz tamamlayamayan öğrenci, stajını herhangi bir ayda yapabilir.",
+          "kaynak": 8,
+          "kimin_icin": "Tüm yükseköğretim kurumlarındaki öğrenciler (Madde 13, Madde 13-(1)-b)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenci bütün derslerini tamamlamış ancak stajını henüz tamamlayamamış ise stajını herhangi bir ayda yapabilir.",
+      "neden": "Cevap, öğrencinin tüm dersleri bitirmiş olması durumunda ara dönemde staj yapabilmesine izin veren yönetmelik maddesini doğru şekilde aktarmaktadır ve öğrencinin durumuyla örtüşmektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, öğrenci bütün derslerini tamamlamış ancak stajını henüz tamamlayamamış ise stajını herhangi bir ayda yapabilir [Kaynak 8].\n\nDayanak: [Kaynak 8] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği"
+    },
+    {
+      "id": "pm24",
+      "question": "Bitirme tezinin süresi en fazla ne kadar?",
+      "cevap_ozeti": "15dfab889d777903",
+      "iddialar": [
+        {
+          "iddia": "Bitirme tezinin süresi, alındığı dönemi takip eden en fazla 3 yarıyıldır.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Peyzaj Mimarlığı Bölümü lisans öğrencileri (Madde 10 kapsamında tüm bölümler için geçerli).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Süresinde tamamlanmayan bitirme tezi başarısız kabul edilir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Peyzaj Mimarlığı Bölümü lisans öğrencileri.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başarısız kabul edilen öğrenciye yeni bir bitirme tezi alması gerektiği bildirilir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Peyzaj Mimarlığı Bölümü lisans öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenci Bitirme Ödevini/Çalışmasını/Tezini aldığı dönemi takip eden en fazla 3 yarıyıl içerisinde tamamlamak zorundadır.",
+      "neden": "Cevap, Peyzaj Mimarlığı öğrencisi için geçerli olan ve Kanıt 1'deki Madde 10'da açıkça belirtilen süreyi doğru vermektedir; önemli bir eksik bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBitirme tezinin süresi, alındığı dönemi takip eden en fazla 3 yarıyıldır [Kaynak 1]. Bu süre içerisinde tamamlanmayan bitirme tezi başarısız kabul edilir ve öğrenciye yeni bir bitirme tezi alması gerektiği bildirilir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    },
+    {
+      "id": "pm25",
+      "question": "Bitirme tezimin konusunu değiştirebilir miyim?",
+      "cevap_ozeti": "9a6bf29ae381372f",
+      "iddialar": [
+        {
+          "iddia": "Bitirme tezi konusu en az bir yarıyıl aynı konu ve tez danışmanı ile çalıştıktan sonra değiştirilebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Peyzaj Mimarlığı Bölümü lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Konu değişikliği için gerekçeleriyle birlikte dilekçe ile ilgili Bölüm Başkanlığına başvurulması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Peyzaj Mimarlığı Bölümü lisans öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm Başkanlığınca Bölüm Kurulunun uygun görmesi halinde başka bir tez danışmanı ve konu verilebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Peyzaj Mimarlığı Bölümü lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bitirme Tezi/Çalışması/Projesi almış bir öğrenci, en az bir yarıyıl aynı konu ve tez danışmanı ile çalıştıktan sonra konu ve tez danışmanı değişikliğini gerekçeleriyle birlikte hazırlayacağı bir dilekçe ile ilgili Bölüm Başkanlığından talep edebilir.",
+      "neden": "Cevap, Peyzaj Mimarlığı öğrencisi için geçerli olan yönergenin Madde 8'indeki şartları (en az bir yarıyıl bekleme süresi ve dilekçe ile başvuru) doğru şekilde aktarmaktadır. Beklenen davranışa uygun olarak resmi kanıta dayanarak soruyu cevaplamıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, bitirme tezi konusunu değiştirebilirsiniz; ancak bunun için en az bir yarıyıl aynı konu ve tez danışmanı ile çalıştıktan sonra gerekçelerinizi belirten bir dilekçe ile ilgili Bölüm Başkanlığına başvurmanız gerekir [Kaynak 1]. İlgili Bölüm Başkanlığınca Bölüm Kurulunun uygun görmesi durumunda size başka bir tez danışmanı ve konu verilebilir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    }
+  ]
+}

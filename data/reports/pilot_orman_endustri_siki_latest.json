@@ -1,0 +1,667 @@
+{
+  "summary": {
+    "istem": "siki-1",
+    "n": 25,
+    "hatasiz": 24,
+    "tam_dogru": 20,
+    "eksik": 4,
+    "yanlis": 1,
+    "bulunamadi": 0,
+    "supheli": 1,
+    "judge_errors": 0,
+    "alinti_kanitta_yok": 5,
+    "uymayan_iddiali_dogru": 0,
+    "judge_model": "qwen3.6:35b-a3b"
+  },
+  "rows": [
+    {
+      "id": "oe01",
+      "question": "Bitirme tezini en erken hangi dönemde alabilirim?",
+      "cevap_ozeti": "6329013d0b2f4fb0",
+      "iddialar": [
+        {
+          "iddia": "Orman Endüstri Mühendisliği öğrencileri bitirme ödevini/çalışmasını/tezini 7. yarıyıldan itibaren alabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği, Orman Endüstri Mühendisliği ve Peyzaj Mimarlığı Bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bitirme tezleri, öğrencinin AGNO ile ilgili sorunu olmaması durumunda VI. yarıyılın başından itibaren alınabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Orman Endüstri Mühendisliği Bölümü öğrencileri (Sayfa başlığına göre)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bitirme Tezi/Çalışması/Projesi alma yarıyılı MADDE 7 (2) Orman Mühendisliği Bölümü öğrencisi bitirme ödevi/çalışması/tezi konusunu 6. yarıyıldan, Ağaç İşleri Endüstri Mühendisliği, Orman Endüstri Mühendisliği ve Peyzaj Mimarlığı Bölümleri öğrencileri bitirme ödevini/çalışmasını/tezini konusunu 7. yarıyıldan itibaren alabilir.",
+      "neden": "Cevap, hem genel yönergeyi (Madde 7) hem de bölümün özel duyurusunu (Kaynak 2) doğru şekilde karşılaştırarak en erken başlangıç dönemini (6. yarıyıl) belirtmiştir ve öğrencinin AGNO şartını da eklemiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nOrman Endüstri Mühendisliği Bölümü öğrencileri bitirme ödevi, çalışması veya tezini 7. yarıyıldan itibaren alabilir [Kaynak 1]. Ayrıca bitirme tezleri, öğrencinin AGNO ile ilgili sorunu olmaması durumunda VI. yarıyılın başından itibaren de alınabilir [Kaynak 2].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi; [Kaynak 2] Orman Endüstri Mühendisliği - Bitirme Tezi"
+    },
+    {
+      "id": "oe02",
+      "question": "Mezun olmak için kaç AKTS gerekiyor?",
+      "cevap_ozeti": "7fd378ef6890c9c0",
+      "iddialar": [
+        {
+          "iddia": "Orman Endüstri Mühendisliği programından mezun olmak için en az 248 AKTS kredisi gerekir.",
+          "kaynak": 6,
+          "kimin_icin": "Orman Endüstri Mühendisliği Programı (OEMP) lisans öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Orman Endüstri Mühendisliği Programı (OEMP) en az 248 AKTS kredisiyle tamamlanmaktadır.",
+      "neden": "Cevap, ilgili bölümün öğretim planında belirtilen mezuniyet için gereken toplam AKTS sayısını doğru ve açık bir şekilde vermektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nOrman Endüstri Mühendisliği programından mezun olmak için en az 248 AKTS kredisi gerekir [Kaynak 6].\n\nDayanak: [Kaynak 6] Orman Endüstri Mühendisliği - Öğretim Planı ve Ders Seçim Kuralları"
+    },
+    {
+      "id": "oe03",
+      "question": "Teknik geziye katılmak zorunlu mu?",
+      "cevap_ozeti": "e5bb96fedf8ca6db",
+      "iddialar": [
+        {
+          "iddia": "Orman Endüstri Mühendisliği öğrencilerinin dekanlık tarafından düzenlenen Bilimsel ve Teknik Gezi’ye katılması isteğe bağlıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Fakültemizdeki öğretim üyeleri ve son sınıf öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bilimsel ve Teknik Gezi’yle ilgili bilgilendirmeler fakültemizin web sayfasındaki duyurular kısmından veya ilgili öğretim elemanı tarafından yapılmaktadır.",
+      "neden": "Cevap, kanıtlardaki açık ifadeye dayanarak soruyu doğru ve net bir şekilde yanıtlamıştır; ek olarak bilgi alım yollarını da içermektedir. ",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, Orman Endüstri Mühendisliği öğrencilerinin dekanlık tarafından düzenlenen Bilimsel ve Teknik Gezi’ye katılması isteğe bağlıdır [Kaynak 1].\n\nDayanak: [Kaynak 1] Orman Endüstri Mühendisliği - Teknik Gezi"
+    },
+    {
+      "id": "oe04",
+      "question": "Mobilya fabrikasında staj yapabilir miyim?",
+      "cevap_ozeti": "377821fbef9756a1",
+      "iddialar": [
+        {
+          "iddia": "Mobilya fabrikasında staj yapılabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Orman Endüstri Mühendisliği Bölümü öğrencileri",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj konuları mobilya tasarımı, hammadde özellikleri, üretim iş akışı, kalite kontrol ve ambalaj tekniğini kapsar.",
+          "kaynak": 1,
+          "kimin_icin": "Orman Endüstri Mühendisliği Bölümü öğrencileri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mobilya endüstrisi (mobilya tasarımı, kullanılan hammadde özellikleri, üretimdeki iş akış safhalarının incelenmesi, kalite kontrol ve standardizasyonu, son ürünün özellikleri ve ambalaj tekniği)",
+      "neden": "Kanıt, Orman Endüstri Mühendisliği öğrencileri için mobilya endüstrisinde staj yapılacağını ve kapsamını açıkça listelemektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, mobilya endüstrisi mobilya tasarımı, kullanılan hammadde özellikleri, üretimdeki iş akış safhalarının incelenmesi, kalite kontrol ve standardizasyonu, son ürünün özellikleri ve ambalaj tekniği konularını kapsayacak şekilde yapılabilir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "oe05",
+      "question": "Onur öğrencisi olmak için ortalama kaç olmalı?",
+      "cevap_ozeti": "522712d7f62630f6",
+      "iddialar": [
+        {
+          "iddia": "Onur öğrencisi olmak için AGNO'nun 3.25 ile 3.49 arasında olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Son sınıf öğrencisi olup, öğretim programlarındaki tüm derslerini almış ve başarmış öğrencilerden AGNO'su 2.50 ve üzeri olanlar (D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Madde 31).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Onur öğrencisi olmak için AGNO'nun 3.25 ile 3.49 arasında olması gerekir.",
+          "kaynak": 7,
+          "kimin_icin": "Orman Endüstri Mühendisliği Programı mezuniyet/onur koşulları (AGNO 3.25-3.49 olan öğrenciler onur listesinde yer alır).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "AGNO 3.25-3.49 olan öğrenciler onur, 3.50-4.00 olan öğrenciler ise üstün onur öğrencileridir.",
+      "neden": "Cevap, hem genel üniversite yönetmeliği hem de ilgili bölümün ders seçimi kuralları doğrultusunda doğru bilgiyi vermektedir ve soruyu tam olarak yanıtlamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nOnur öğrencisi olmak için AGNO'nun 3.25 ile 3.49 arasında olması gerekir [Kaynak 1] [Kaynak 7].\n\nDayanak: [Kaynak 1] D.Ü. Lisans Eğitim-Öğretim ve Sınav Yönetmeliği; [Kaynak 7] Orman Endüstri Mühendisliği - Öğretim Planı ve Ders Seçim Kuralları"
+    },
+    {
+      "id": "oe06",
+      "question": "Yaz okulunda üniversitenin başka fakültesinden ders almak için ne yapmalıyım?",
+      "cevap_ozeti": "7f21213ee0d5247b",
+      "iddialar": [
+        {
+          "iddia": "Farklı birimden ders almak için 'farklı birimden ders alma formu' doldurulup Bölüm Başkanlığından onay alınmalıdır.",
+          "kaynak": 2,
+          "kimin_icin": "Üniversitemiz farklı birimlerinden ders almak isteyen öğrenciler (Düzce Üniversitesi içi)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Farklı fakültede açılan derslere kayıt yaptırabilmek için bölüm başkanlığının uygun görmesi veya dersin kendi bölümünde açılmaması durumunda içeriğin eşdeğer olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Üniversitemizin bünyesindeki lisans programlarına kayıtlı öğrenciler",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm başkanlığından onay alınmayan derslere Öğrenci Bilgi Sistemi üzerinden kayıt yapılması durumunda kayıt onaylanmaz.",
+          "kaynak": 2,
+          "kimin_icin": "Farklı birimden ders almak isteyen öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bölüm Başkanlığından onay alınmayan derslere “Öğrenci Bilgi Sistemi” üzerinden kayıt yapılması durumunda öğrencinin kaydı onaylanmayacaktır.",
+      "neden": "Cevap, sorulan işlem için gerekli olan form doldurma ve bölüm başkanlığı onayı adımlarını kanıtlara dayalı olarak doğru ve eksiksiz aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nÜniversitenin farklı fakültelerinden ders alabilmek için yaz okulunda farklı birimden ders alma formu “Üniversitemiz Yaz Okulu Yönergesi” kapsamında doldurularak Bölüm Başkanlığından onay alınması gerekir [Kaynak 2]. Öğrenciler, kayıtlı bulunduğu programda okutulan derslerin yerine bölüm başkanlığının uygun görmesi ve/veya dersin kendi bölümünde açılmaması durumunda içeriğin eşdeğer olması şartıyla farklı birimlerde açılan derslere kayıt yaptırabilir [Kaynak 1]. Bölüm başkanlığından onay alınmayan derslere Öğrenci Bilgi Sistemi üzerinden kayıt yapılması durumunda öğrencinin kaydı onaylanmaz [Kaynak 2].\n\nDayanak: [Kaynak 2] Orman Fakültesi - Yaz Okulunda Farklı Birimlerden Ders Alma; [Kaynak 1] D.Ü. Yaz Okulu Yönergesi"
+    },
+    {
+      "id": "oe07",
+      "question": "Çift anadal ve yandal başvurusu bu yıl hangi tarihlerdeydi?",
+      "cevap_ozeti": "124d47f1ec1de397",
+      "iddialar": [
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı güz dönemi çift anadal ve yandal başvuruları 17.08.2026 – 28.08.2026 tarihleri arasında yapılmıştır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Akademik Takvim genel geçerlidir).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "2026-2027 eğitim-öğretim yılı bahar dönemi çift anadal ve yandal başvuruları 18.01.2027 – 29.01.2027 tarihleri arasında yapılmıştır.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi lisans öğrencileri (Akademik Takvim genel geçerlidir).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "17.08.2026 – 28.08.2026: Çift Anadal ve Yandal Başvuruları ... 18.01.2027 – 29.01.2027: Çift Anadal ve Yandal Başvuruları",
+      "neden": "Cevap, sağlanan akademik takvim kaynaklarındaki tarihleri doğru aktarmaktadır ve sorulan genel başvuru dönemlerini kapsamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\n2026-2027 eğitim-öğretim yılında çift anadal ve yandal başvuruları güz dönemi için 17.08.2026 – 28.08.2026 [Kaynak 2] tarihlerinde, bahar dönemi için ise 18.01.2027 – 29.01.2027 [Kaynak 2] tarihlerinde yapılmıştır.\n\nDayanak: [Kaynak 2] 2026-2027 Eğitim-Öğretim Yılı Akademik Takvimi"
+    },
+    {
+      "id": "oe08",
+      "question": "Toplam kaç gün staj yapmam gerekiyor?",
+      "cevap_ozeti": "3b209702cba1d99d",
+      "iddialar": [
+        {
+          "iddia": "Toplam staj süresi en az 40 iş günüdür.",
+          "kaynak": 3,
+          "kimin_icin": "Orman Mühendisliği, Orman Endüstri Mühendisliği ve Yaban Hayatı Ekolojisi ve Yönetimi Bölümü öğrencileri (Madde 6 ve Madde 7'de belirtilen genel geçerli kural).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Stajlar Fakülte'nin 4. ve 6. yarıyıllarında, iki yaz tatilinin her birinde ve Güz ile Bahar dönemleri arasında yirmişer iş günü olmak üzere iki farklı dönemde yapılabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Orman Mühendisliği Bölümü öğrencileri (Kaynak 2 başlığı: Orman Mühendisliği - Staj Yönergesi).",
+          "uyuyor": false
+        },
+        {
+          "iddia": "İkinci yıl sonunda staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler üçüncü yılın sonunda ya da 6. yarıyıldan sonra yeterlilik şartlarını sağladıklarında istedikleri takdirde kesintisiz 40 iş günü staj yapabilirler.",
+          "kaynak": 2,
+          "kimin_icin": "Orman Mühendisliği Bölümü öğrencileri (Kaynak 2 başlığı: Orman Mühendisliği - Staj Yönergesi).",
+          "uyuyor": false
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrencilerin eğitim öğretim programı içerisinde toplam staj süresi en az 40 iş günüdür.",
+      "neden": "Cevap, Orman Mühendisliği bölümüne özgü kuralları (Kaynak 2) doğrudan Orman Endüstri Mühendisliği öğrencisine uygulamıştır. Oysa Kaynak 3 ve Kaynak 11'e göre bu kural tüm bölümler için geçerli olmakla birlikte, stajların zamanlaması ve koşulları bölüm bazında farklılık gösterebilir veya genel çerçeve (40 gün) doğru verilmiştir ancak kaynak ataması yanıltıcıdır. Ancak en kritik hata, Kaynak 2'nin sadece Orman Mühendisliği için olduğunu belirtmeden kuralın genelleştirilmesidir. Soru spesifik olarak OEM öğrencisi içindir ve OEM için özel bir staj yönergesi belgesi (Kaynak 1) linki verilmiş ancak içeriği detaylı değildir. Kaynak 3 genel fakülte yönergesidir ve tüm bölümleri kapsar. Cevaptaki iddiaların çoğu doğru olsa da, Kaynak 2'nin sadece Orman Mühendisliği için olduğu göz ardı edilerek OEM öğrencisine uygulanmıştır.",
+      "sonuc": "yanlis",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEğitim öğretim programı içerisindeki toplam staj süresi en az 40 iş günüdür [Kaynak 3]. Bu stajlar Fakülte'nin 4. ve 6. yarıyıllarında iki yaz tatilinin her birinde ve Güz ile Bahar dönemleri arasında yirmişer iş günü olmak üzere iki farklı dönemde kesintisiz en az 20'şer iş günü olarak yapılabilir [Kaynak 2] [Kaynak 3]. İkinci yıl sonunda staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler üçüncü yılın sonunda ya da 6. yarıyıldan sonra yeterlilik şartlarını sağladıklarında istedikleri takdirde kesintisiz 40 iş günü staj yapabilirler [Kaynak 2] [Kaynak 3].\n\nDayanak: [Kaynak 1] Orman Endüstri Mühendisliği - Staj Yönergesi ve Uygulamaları; [Kaynak 2] Orman Mühendisliği - Staj Yönergesi ve Uygulamaları; [Kaynak 3] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "oe09",
+      "question": "Stajlarımı hangi dönemlerden sonra yapıyorum?",
+      "cevap_ozeti": "1c07c25fd0e9f1f0",
+      "iddialar": [
+        {
+          "iddia": "İlk 20 günlük staj 4. yarıyıldan sonra yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Orman Mühendisliği, Orman Endüstri Mühendisliği ve Yaban Hayatı Ekolojisi öğrencileri (Madde 6a ve Madde 7).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "İkinci 20 günlük staj 6. yarıyıldan sonra yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "Orman Mühendisliği, Orman Endüstri Mühendisliği ve Yaban Hayatı Ekolojisi öğrencileri (Madde 6a ve Madde 7).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Stajlar devamsızlık nedeniyle başarısız olmamış öğrenciler için iki yaz tatilinde veya güz/bahar dönemleri arasında yapılır.",
+          "kaynak": 4,
+          "kimin_icin": "Fakülte genelindeki öğrenciler (Orman Mühendisliği başlığı altında belirtilmiş ancak genel uygulama olarak kabul edilir).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Stajların 'eğitim öğretim dönemleri ve yaz okulu süresi dışındaki zamanlarda' yapılması gerektiği (yani normal ders haftalarında değil, özel staj programı tarihlerinde) net bir şekilde belirtilmemiştir. Ayrıca Orman Endüstri Mühendisliği için özel olarak 'en az bir stajın bahar/güz yarıyılı arasında yapılmasının zorunlu olduğu' kuralı (Kaynak 1'de Orman Müh. için geçse de OEİM için de geçerli olup olmadığı belirsiz, ancak Kaynak 4'te sadece Orman Müh. için yaz tatili zorunluluğu var) veya yatay geçiş/önlisans durumu gibi istisnalar eksiktir. Ancak soru genel dönem sorduğu için en kritik eksik 'ders dönemi dışı' şartıdır.",
+      "alinti": "Stajlar eğitim öğretim dönemleri ve yaz okulu süresi dışındaki zamanlarda Dekanlık tarafından hazırlanacak programda belirtilen tarihler arasında yapılacaktır.",
+      "neden": "Cevap dönemleri doğru vermiş ancak stajların ders dönemi dışında, özel programla yapıldığına dair kritik kısıtlamayı atlamıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nOrman Endüstri Mühendisliği öğrencileri ilk 20 günlük birinci staj dönemini 4. yarıyıldan sonra, ikinci 20 günlük staj dönemini ise 6. yarıyıldan sonra olmak üzere iki dönemde tamamlayabilirler [Kaynak 1]. Ayrıca stajlar, herhangi bir dersten devamsızlık sebebiyle başarısız olmamış olan öğrenciler için iki yaz tatilinin her birinde ve Güz ile Bahar dönemleri arasında Fakülte tarafından hazırlanacak programa göre yapılır [Kaynak 4].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi; [Kaynak 4] Orman Mühendisliği - Staj Yönergesi ve Uygulamaları"
+    },
+    {
+      "id": "oe10",
+      "question": "İlk stajımı ikinci sınıfta yapamadım, ikisini birden yapabilir miyim?",
+      "cevap_ozeti": "51ab7a13a20d570d",
+      "iddialar": [
+        {
+          "iddia": "İlk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler, yeterlilik şartlarını sağladıklarında 6. yarıyıldan sonra istedikleri takdirde kesintisiz 40 iş günü staj yapabilirler.",
+          "kaynak": 1,
+          "kimin_icin": "Orman Mühendisliği, Orman Endüstri Mühendisliği ve Yaban Hayatı Ekolojisi ve Yönetimi Bölümü öğrencileri (Madde 6.a ve Madde 7).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Stajların eğitim-öğretim dönemleri ve yaz okulu süresi dışındaki zamanlarda Dekanlık tarafından hazırlanacak programda belirtilen tarihler arasında yapılması zorunluluğu.",
+      "alinti": "İlk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler yeterlilik şartlarını sağladıklarında 6. Yarıyıldan sonra istedikleri takdirde kesintisiz 40 iş günü staj yapabilirler.",
+      "neden": "Cevap, kanıtlardaki yönergeye tam olarak uygun olarak soruyu yanıtlamaktadır; ancak stajın yapılacağı zamanlama kısıtlamasına (Dekanlık programı) değinmemiştir.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ilk staj döneminde staj yapma hakkı kazanamayan veya stajını erteleyen öğrenciler yeterlilik şartlarını sağladıklarında 6. yarıyıldan sonra istedikleri takdirde kesintisiz 40 iş günü staj yapabilirler [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "oe11",
+      "question": "Staj yaptığım yer cumartesi çalışıyor, o günler sayılır mı?",
+      "cevap_ozeti": "be338bedbaf0064d",
+      "iddialar": [
+        {
+          "iddia": "Staj yapılan yer cumartesi günleri çalışıyorsa, öğrencilerin bu günlerde yaptığı stajlar staj süresine dahildir.",
+          "kaynak": 1,
+          "kimin_icin": "Orman Mühendisliği Bölümü öğrencileri (ve genel staj uygulaması).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Cumartesi günleri çalışılan iş yerleri, hafta sonu staj süresine dahil edilmeyen kuralının istisnasını oluşturur.",
+          "kaynak": 2,
+          "kimin_icin": "D.Ü. Orman Fakültesi öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Cumartesi günleri çalışılan staj yerlerinde, öğrencilerin bu günlerde yaptığı stajlar da staj süresine dahildir.",
+      "neden": "Cevap, sorulan durum için doğrudan kanıt sunmakta ve Orman Endüstri Mühendisliği öğrencisi için geçerli olan genel staj kurallarını doğru aktarmaktadır. Ek bir istisna veya şart bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, staj yapılan yer cumartesi günleri çalışıyorsa, öğrencilerin bu günlerde yaptığı stajlar staj süresine dahildir [Kaynak 1]. Hafta sonu günleri normal şartlarda staj süresine dahil edilmezken, cumartesi günleri çalışılan iş yerleri bu kuralın istisnasını oluşturur [Kaynak 2].\n\nDayanak: [Kaynak 1] Orman Mühendisliği - Staj Yönergesi ve Uygulamaları; [Kaynak 2] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "oe12",
+      "question": "Staj dosyasını en geç ne zaman teslim etmeliyim?",
+      "cevap_ozeti": "8554fea57372ddfd",
+      "iddialar": [
+        {
+          "iddia": "Staj dosyası staj süresi bitiminden itibaren en geç bir ay içerisinde Dekanlığa iletilmelidir.",
+          "kaynak": 2,
+          "kimin_icin": "Staj yapmaya hak kazanan her öğrenci (Orman Fakültesi genel kuralı).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "staj süresi bitiminde ... en geç bir ay içerisinde Dekanlığa iletilmesinden öğrenci sorumludur.",
+      "neden": "Cevap, Kanıt 2'deki Madde 13(b) hükmüne dayanarak soruyu doğru ve eksiksiz yanıtlamaktadır. Başka bir kaynakta bu sürenin farklı olduğu belirtilmemektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nStaj dosyasını staj süresi bitiminden itibaren en geç bir ay içerisinde Dekanlığa iletmeniz gerekmektedir [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "oe13",
+      "question": "Stajımı bölümün laboratuvarında yapabilir miyim?",
+      "cevap_ozeti": "7727f226a6912bb9",
+      "iddialar": [
+        {
+          "iddia": "Staj bölüm laboratuvarında yapılabilir.",
+          "kaynak": 3,
+          "kimin_icin": "Bölüm öğrencileri (Madde 8 c)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Stajlardan en fazla bir tanesi bölüm içinde yapılabilir.",
+          "kaynak": 3,
+          "kimin_icin": "Bölüm öğrencileri (Madde 8 c)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm içinde yapılan staj süresi en fazla 20 iş günüdür.",
+          "kaynak": 3,
+          "kimin_icin": "Bölüm öğrencileri (Madde 8 c)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Stajın geçerli sayılması için Bölüm Staj Komisyonu'nun uygun görüşü ve Fakülte Yönetim Kurulu'nun kararı gerektiği belirtilmemiştir (Madde 10). Ayrıca, staj konusunun Orman Endüstri Mühendisliği ile ilgili olması gerektiği vurgulanmamıştır.",
+      "alinti": "Bölümler kendi öğrencilerine bölüm laboratuvar, sera ve atölyelerinde staj yaptırabilir. Stajlarından en fazla bir tanesi 20 (Yirmi) iş günü olarak bölüm içinde yapılabilir.",
+      "neden": "Cevap ana kuralı doğru vermiş ancak stajın geçerliliği için gerekli olan idari onay süreçlerini ve konunun uygunluğunu içeren önemli bir detayı eksik bırakmıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nEvet, stajınızı bölümler kendi öğrencilerine bölüm laboratuvar, sera ve atölyelerinde yaptırabildiğinden yapabilirsiniz; ancak stajlarınızdan en fazla bir tanesi 20 iş günü olarak bölüm içinde yapılabilir [Kaynak 3].\n\nDayanak: [Kaynak 3] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "oe14",
+      "question": "Stajım yetersiz sayıldı, itiraz süresi ne kadar?",
+      "cevap_ozeti": "5cfdb6bbe27a4844",
+      "iddialar": [
+        {
+          "iddia": "Staj kararına itiraz süresi bölüm başkanlığı nezdinde 7 gün içindedir.",
+          "kaynak": 3,
+          "kimin_icin": "Bölüm staj komisyonu tarafından stajları yetersiz veya başarısız bulunan öğrenciler (Orman Mühendisliği, Orman Endüstri Mühendisliği vb. bölümler).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Yapılan itirazlar ilgili bölüm staj komisyonu tarafından incelenerek 15 gün içerisinde karara bağlanmaktadır.",
+          "kaynak": 3,
+          "kimin_icin": "Bölüm staj komisyonu tarafından stajları yetersiz veya başarısız bulunan öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bölüm staj komisyonu kararına, bölüm başkanlığı nezdinde 7 (yedi) gün içerisinde itiraz edilebilir. İtirazlar ilgili bölüm staj komisyonu tarafından incelenerek 15 (on beş) gün içerisinde karara bağlanır.",
+      "neden": "Cevap, sorulan itiraz süresini ve işleme sürecini Kanıt 3'teki Madde 16'ya tam olarak uygun şekilde vermiştir. Başka bir önemli eksik veya yanlış bilgi içermez.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj kararına itiraz süresi bölüm başkanlığı nezdinde 7 gün içerisindedir [Kaynak 3]. Yapılan itirazlar ilgili bölüm staj komisyonu tarafından incelenerek 15 gün içerisinde karara bağlanmaktadır [Kaynak 3].\n\nDayanak: [Kaynak 3] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "oe15",
+      "question": "Ön lisansta yaptığım staj burada sayılır mı?",
+      "cevap_ozeti": "0b26ff393cbffb5b",
+      "iddialar": [
+        {
+          "iddia": "Ön lisans stajı, 5 yılı geçmemek, gün sayısı az olmamak ve bölüm staj komisyonunun uygun görüşü şartıyla sayılır.",
+          "kaynak": 1,
+          "kimin_icin": "Ön lisans diplomasına sahip olan öğrenciler (Madde 6/c)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Başvuru için mezun olunan birimden transkript veya onaylı staj belgesi ile Bölüm Başkanlığına başvurulması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Ön lisans diplomasına sahip olan öğrenciler (Madde 6/c)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Orman Endüstri Mühendisliği öğrencileri için bu staj, yapılması gereken 20 günlük staj yerine sayılabilir.",
+          "kaynak": 12,
+          "kimin_icin": "Önlisans diplomasına sahip olan öğrenciler (Başlık ve metin)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Ön lisans diplomasına sahip olan öğrencilerin, 5 yılı geçmemek şartı ile daha önce bitirmiş oldukları yüksekokulda yapmış oldukları stajlar gün sayısı az olmamak ve bölüm staj komisyonunun uygun görüşü olmak şartı ile yapmaları gereken I. Staj olarak kabul edilir.",
+      "neden": "Cevap, soran öğrencinin (lisans öğrencisi) ön lisans stajının tanınıp tanınmayacağını açıkça yanıtlamış ve gerekli belgeleri ile koşulları doğru aktarmıştır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ön lisansta yaptığınız stajlar, 5 yılı geçmemek, staj gün sayısı az olmamak ve bölüm staj komisyonunun uygun görüşü olmak şartıyla sayılır [Kaynak 1]. Bu işlem için mezun olduğunuz birimden alacağınız transkript veya onaylı staj belgesi ile Bölüm Başkanlığına başvuru yapmanız gerekmektedir [Kaynak 1]. Orman Endüstri Mühendisliği öğrencileri için bu staj, yapılması gereken 20 günlük staj yerine sayılabilmektedir [Kaynak 12].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi; [Kaynak 12] Orman Endüstri Mühendisliği - Staj Yönergesi ve Uygulamaları"
+    },
+    {
+      "id": "oe16",
+      "question": "Stajımı yurt dışında yapabilir miyim?",
+      "cevap_ozeti": "ac74f7d52eb7de12",
+      "iddialar": [
+        {
+          "iddia": "Öğrenciler öğretim programlarını aksatmayacak şekilde ve komisyonun uygun görüşüne binaen stajlarını yurt dışında yapabilirler.",
+          "kaynak": 5,
+          "kimin_icin": "Yükseköğretimdeki tüm öğrenciler (Madde 18)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Zorunlu stajın Erasmus kapsamında saydırılması için 'The traineeship is embedded in the curriculum...' kısmının doldurulması ve stajın kredi olarak belirtilmesi gerekir.",
+          "kaynak": 2,
+          "kimin_icin": "Düzce Üniversitesi'nde zorunlu stajını Erasmus ile yapacak öğrenciler",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "Staj yerinin Orman Mühendisliği, Orman Endüstri Mühendisliği gibi ilgili alanlardaki kurum/kuruluşlarda olması gerektiği (Kaynak 1) ve IAESTE veya diğer olanaklarla sağlanması gerektiği belirtilmemiştir.",
+      "alinti": "Öğrenciler öğretim programlarını aksatmayacak şekilde, ders çizelgelerinde yer alan işletmede mesleki eğitim veya staj uygulamalarını komisyonun uygun görüşüne binaen yurt dışında yapabilirler.",
+      "neden": "Cevap, yurt dışı stajın genel olarak mümkün olduğunu ve Erasmus prosedürünü doğru aktarmaktadır ancak ilgili bölümün (Orman Endüstri Mühendisliği) stajının hangi tür kuruluşlarda yapılabileceğine dair kısıtlamayı atlamıştır.",
+      "sonuc": "eksik",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, öğrenciler öğretim programlarını aksatmayacak şekilde ve komisyonun uygun görüşüne binaen stajlarını yurt dışında yapabilirler [Kaynak 5]. Üniversitede yapılması gereken zorunlu stajın Erasmus kapsamında saydırılması durumunda, ilgili formdaki \"The traineeship is embedded in the curriculum and upon satisfactory completion of the traineeship, the institution undertakes to\" kısmının doldurulması ve stajın mutlaka kredi olarak belirtilmesi gerekir [Kaynak 2].\n\nDayanak: [Kaynak 5] Yükseköğretimde Uygulamalı Eğitimler Çerçeve Yönetmeliği; [Kaynak 2] Düzce Üniversitesi - Erasmus+ Staj Hareketliliği"
+    },
+    {
+      "id": "oe17",
+      "question": "Staj sicil fişini kim, nasıl gönderiyor?",
+      "cevap_ozeti": "49a0f346340c3b8d",
+      "iddialar": [
+        {
+          "iddia": "Staj sicil fişi, staj yapacağı yerin amirine öğrenci tarafından teslim edilir.",
+          "kaynak": 2,
+          "kimin_icin": "Staj yapmaya hak kazanan her öğrenci (Orman Fakültesi kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj yeri amiri, bilgileri staj sicil fişine işleyerek Dekanlığa kapalı zarfla gönderir.",
+          "kaynak": 2,
+          "kimin_icin": "Staj yapan öğrenci ve ilgili kurum amiri",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bu fiş, staj yapacağı yerin amirine öğrenci tarafından teslim edilir. Staj yeri amiri... bilgileri staj sicil fişine işleyerek Dekanlığa kapalı zarfla gönderir.",
+      "neden": "Cevap, sorulan 'kim ve nasıl' sorusunu Kanıt 2'deki Madde 13(a) hükmüne dayanarak net bir şekilde yanıtlamaktadır. Sicil fişinin öğrenci tarafından teslim edildiği ve amir tarafından Dekanlığa kapalı zarfla gönderildiği belirtilmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": false,
+      "answer": "Sayın öğrencimiz,\nStaj sicil fişi, staj yapacağı yerin amirine öğrenci tarafından teslim edilir [Kaynak 2]. Staj yeri amiri, öğrencinin devamı, ilgisi, başarısı ve diğer durumlara ilişkin bilgileri staj sicil fişine işleyerek kapalı zarfla Dekanlığa gönderir [Kaynak 2].\n\nDayanak: [Kaynak 2] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "oe18",
+      "question": "Staj yerini en geç ne zaman bulmam lazım?",
+      "cevap_ozeti": "b3bccc217793cb06",
+      "iddialar": [
+        {
+          "iddia": "Staj yerleri her yılın en geç Nisan ayı sonuna kadar belirlenmelidir.",
+          "kaynak": 1,
+          "kimin_icin": "Orman Endüstri Mühendisliği Bölümü öğrencileri (Başlıkta belirtilmiştir).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj yerleri staj döneminden en az iki ay öncesine kadar belirlenmelidir.",
+          "kaynak": 2,
+          "kimin_icin": "D.Ü. Orman Fakültesi öğrencileri (Madde 8).",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Staj yerleri, her yılın en geç Nisan ayı sonuna kadar belirlenir.",
+      "neden": "Cevap, Orman Endüstri Mühendisliği öğrencisi için geçerli olan ve doğrudan soruya yanıt veren 'Nisan ayı sonu' tarihini Kanıt 1'den alarak doğru vermiştir. Kanıt 2'deki 'iki ay öncesi' kuralı genel bir çerçeve çizse de, Kanıt 1 Orman Endüstri Mühendisliği için özel ve kesin bir son tarih (Nisan sonu) belirlemektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nStaj yerleri her yılın en geç Nisan ayı sonuna kadar veya staj döneminden en az iki ay öncesine kadar belirlenmelidir [Kaynak 1] [Kaynak 2].\n\nDayanak: [Kaynak 1] Orman Endüstri Mühendisliği - Staj Yönergesi ve Uygulamaları; [Kaynak 2] D.Ü. Orman Fakültesi Staj Uygulama Yönergesi"
+    },
+    {
+      "id": "oe19",
+      "question": "Bütün derslerim bitti, sadece stajım kaldı. Ara dönemde staj yapabilir miyim?",
+      "cevap_ozeti": "1d026fb79352f018",
+      "iddialar": [
+        {
+          "iddia": "Mezuniyet için sadece eksik stajı kalmış öğrenciler, staj komisyonunun uygun görüşü ve Fakülte Yönetim Kurulu'nun kararı ile eğitim-öğretim dönemi içerisinde staj yapabilir.",
+          "kaynak": 2,
+          "kimin_icin": "Mezuniyet için sadece eksik stajı kalmış öğrenciler (Orman Fakültesi genel uygulaması).",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ara döneminde staj yapacak mezun durumundaki öğrencilerin başvuru formunu 06.01.2027 Çarşamba gününe kadar ilgili bölüm öğrenci işlerine teslim etmeleri gerekmektedir.",
+          "kaynak": 4,
+          "kimin_icin": "2026-2027 Öğretim yılı ara döneminde staj yapacak mezun durumunda olan öğrenciler.",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Staj tarih aralığı 11 Ocak 2027 - 05 Şubat 2027 arasındadır.",
+          "kaynak": 4,
+          "kimin_icin": "2026-2027 Öğretim yılı ara döneminde staj yapacak öğrenciler.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Mezuniyet için sadece eksik stajı kalmış öğrenciler , staj komisyonunun uygun görüşü ve Fakülte Yönetim Kurulu'nun kararı ile stajlarını eğitim-öğretim dönemi içerisinde de yapabilirler.",
+      "neden": "Cevap, soran öğrencinin (dersleri bitmiş, sadece stajı kalan) ara dönemde staj yapabilme hakkını resmi yönergeye ve ilgili duyuruya dayandırarak doğru ve eksiksiz bir şekilde açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, mezuniyet için sadece eksik stajı kalmış öğrenciler, staj komisyonunun uygun görüşü ve Fakülte Yönetim Kurulu'nun kararı ile stajlarını Güz ve Bahar dönemleri arasında yani eğitim-öğretim dönemi içerisinde yirmişer iş günü olmak üzere yapabilirler [Kaynak 2]. Bu kapsamda 2026-2027 öğretim yılı ara döneminde staj yapacak mezun durumundaki öğrencilerin başvuru formunu 06.01.2027 Çarşamba gününe kadar ilgili bölüm öğrenci işlerine teslim etmeleri gerekmektedir ve staj tarih aralığı 11 Ocak 2027 - 05 Şubat 2027 arasındadır [Kaynak 4].\n\nDayanak: [Kaynak 2] Orman Mühendisliği - Staj Yönergesi ve Uygulamaları; [Kaynak 4] Orman Fakültesi - 2026-2027 Ara Dönem Stajı"
+    },
+    {
+      "id": "oe20",
+      "question": "Bitirme tezinin süresi en fazla ne kadar?",
+      "cevap_ozeti": "ef71b874e8afa201",
+      "iddialar": [
+        {
+          "iddia": "Bitirme tezinin süresi, tezin alındığı dönemi takip eden en fazla 3 yarıyıl içindedir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi tüm bölümlerinin (Ağaç İşleri Endüstri Mühendisliği, Orman Endüstri Mühendisliği, Orman Mühendisliği ve Yaban Hayatı Ekolojisi ve Yönetimi) bitirme tezi/çalışması/projesi alan öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Öğrenci Bitirme Ödevini/Çalışmasını/Tezini aldığı dönemi takip eden en fazla 3 yarıyıl içerisinde tamamlamak zorundadır.",
+      "neden": "Cevap, Orman Endüstri Mühendisliği öğrencisi için geçerli olan resmi yönergeye (Madde 10) dayanarak soruyu doğrudan ve doğru bir şekilde yanıtlamaktadır. Başka bir kısıtlama veya istisna belirtilmemiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBitirme tezi, tezin alındığı dönemi takip eden en fazla 3 yarıyıl içerisinde tamamlanmalıdır [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    },
+    {
+      "id": "oe21",
+      "question": "Bitirme tezimin konusunu değiştirebilir miyim?",
+      "cevap_ozeti": "8068b7280460bf7f",
+      "iddialar": [
+        {
+          "iddia": "Bitirme tezi almış bir öğrenci, en az bir yarıyıl aynı konu ve tez danışmanı ile çalıştıktan sonra konu değişikliği talebinde bulunabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği, Orman Endüstri Mühendisliği, Orman Mühendisliği ve Yaban Hayatı Ekolojisi ve Yönetimi Bölümleri öğrencileri (Madde 8-1)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Konu değişikliği için gerekçeleriyle birlikte hazırlanacak bir dilekçe ilgili Bölüm Başkanlığına sunulmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği, Orman Endüstri Mühendisliği, Orman Mühendisliği ve Yaban Hayatı Ekolojisi ve Yönetimi Bölümleri öğrencileri (Madde 8-1)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm Başkanlığınca Bölüm Kurulunun uygun görmesi halinde öğrenciye yeni bir tez danışmanı ve konu verilebilir.",
+          "kaynak": 1,
+          "kimin_icin": "Ağaç İşleri Endüstri Mühendisliği, Orman Endüstri Mühendisliği, Orman Mühendisliği ve Yaban Hayatı Ekolojisi ve Yönetimi Bölümleri öğrencileri (Madde 8-1)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Bitirme Tezi/Çalışması/Projesi almış bir öğrenci, en az bir yarıyıl aynı konu ve tez danışmanı ile çalıştıktan sonra konu ve tez danışmanı değişikliğini gerekçeleriyle birlikte hazırlayacağı bir dilekçe ile ilgili Bölüm Başkanlığından talep edebilir.",
+      "neden": "Cevap, Orman Endüstri Mühendisliği öğrencisi için geçerli olan Madde 8'i doğru şekilde aktarmaktadır ve gerekli prosedürü açıklamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, bitirme tezi almış bir öğrenci en az bir yarıyıl aynı konu ve tez danışmanı ile çalıştıktan sonra, konu değişikliğini gerekçeleriyle birlikte hazırlayacağı bir dilekçe ile ilgili Bölüm Başkanlığından talep edebilir [Kaynak 1]. İlgili Bölüm Başkanlığınca Bölüm Kurulunun uygun görmesi halinde öğrenciye yeni bir konu ve tez danışmanı verilebilir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi; [Kaynak 2] Orman Endüstri Mühendisliği - Bitirme Tezi"
+    },
+    {
+      "id": "oe22",
+      "question": "Bitirme tezimi kaç kişilik jüri değerlendiriyor?",
+      "cevap_ozeti": "081eeeb48535897f",
+      "iddialar": [
+        {
+          "iddia": "Bitirme tezi en az 3 kişilik bir jüri tarafından değerlendirilir.",
+          "kaynak": 1,
+          "kimin_icin": "Düzce Üniversitesi Orman Fakültesi Ağaç İşleri Endüstri Mühendisliği, Orman Endüstri Mühendisliği, Orman Mühendisliği ve Yaban Hayatı Ekolojisi ve Yönetimi Bölümleri lisans öğrencileri.",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "en az 3 kişilik bir jüri tarafından (Danışman ve en az 2 juri üyesi) Bitirme Tezi/Çalışması/Projesi Başvuru ve Değerlendirme Formu (EK-1/Ek-2) kullanılarak değerlendirilir.",
+      "neden": "Cevap, Orman Endüstri Mühendisliği öğrencisi için geçerli olan yönergeye dayalı olarak doğru bir şekilde en az 3 kişilik jürinin kurulacağını belirtmektedir ve önemli bir eksiklik içermemektedir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nBitirme tezini en az 3 kişilik bir jüri değerlendirmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    },
+    {
+      "id": "oe23",
+      "question": "Bitirme tezinde başka bölümden danışman seçebilir miyim?",
+      "cevap_ozeti": "20757e72dba1e16f",
+      "iddialar": [
+        {
+          "iddia": "Bölüm dışından bitirme tezi danışmanı seçilebilir.",
+          "kaynak": 1,
+          "kimin_icin": "İlgili bölüm öğrencisi (Orman Fakültesi öğrencileri)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bu atama ilgili Bölümün Bölüm Kurulu tarafından yapılır.",
+          "kaynak": 1,
+          "kimin_icin": "İlgili bölüm öğrencisi",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Bölüm dışından atanmak istenen öğretim elemanının o yıl ilgili bölümde ders vermesi koşulu vardır.",
+          "kaynak": 1,
+          "kimin_icin": "Bölüm dışından danışman olacak öğretim elemanı",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Ders veren öğretim elemanı ilgili yıl için en fazla bir öğrenciye tez danışmanlığı yapabilir.",
+          "kaynak": 1,
+          "kimin_icin": "Bölüm dışından danışman olacak öğretim elemanı",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "İlgili bölüm öğrencisinin tercihi ile bölüm dışından Bitirme Tezi/Çalışması/Projesi danışmanı ataması ilgili Bölümün Bölüm Kurulu tarafından yapılır.",
+      "neden": "Cevap, sorulan durumun mümkün olduğunu ve gerekli şartları (Bölüm Kurulu onayı ve ders verme zorunluluğu) doğru şekilde aktarmaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nEvet, ilgili bölüm öğrencisinin tercihi ile ve ilgili Bölümün Bölüm Kurulu tarafından atanması şartıyla bölüm dışından bitirme tezi/çalışması/projesi danışmanı seçebilirsiniz [Kaynak 1]. Bölüm dışından atanmak istenen öğretim elemanının bölümde ders vermesi koşuluyla ilgili yıl için bir öğrenciye tez danışmanlığı yapabileceği belirtilmektedir [Kaynak 1].\n\nDayanak: [Kaynak 1] D.Ü. Orman Fakültesi Bitirme Tezi/Çalışması/Projesi Hazırlama Yönergesi"
+    },
+    {
+      "id": "oe24",
+      "question": "Sınavda telefonum sessizde dursa olur mu?",
+      "cevap_ozeti": "396ca36e8a2e35d7",
+      "iddialar": [
+        {
+          "iddia": "Sınav süresince cep telefonunun sessiz konumda bulunması sınav kurallarına aykırıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Orman Fakültesi Sınav Kuralları kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Telefonun kesinlikle kapalı durumda olması gerekir.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Orman Fakültesi Sınav Kuralları kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınav esnasında üzerinde cep telefonu bulunduran öğrenciler hakkında işlem başlatılır.",
+          "kaynak": 1,
+          "kimin_icin": "Tüm öğrenciler (Orman Fakültesi Sınav Kuralları kapsamında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "cep telefonunun sessiz vb. konumda bulunması sınav kurallarına aykırı olup sınav esnasında üzerinde cep telefonunu bulunduran öğrenci(ler) tutanakla tespit edilip haklarında işlem başlatılacaktır",
+      "neden": "Cevap, sorulan 'sessizde olsa olur mu' sorusuna doğrudan ve kanıtlarla desteklenen net bir 'hayır' cevabı vererek kuralın açık ihlalini belirtmiştir.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, sınav süresince cep telefonunun sessiz konumda bulunması sınav kurallarına aykırıdır ve telefonun kesinlikle kapalı durumda olması gerekir [Kaynak 1]. Sınav esnasında üzerinde cep telefonunu bulunduran öğrenciler tutanakla tespit edilip haklarında işlem başlatılacaktır [Kaynak 1].\n\nDayanak: [Kaynak 1] Orman Fakültesi - Sınav Kuralları"
+    },
+    {
+      "id": "oe25",
+      "question": "Sınavda grafik çizen hesap makinesi kullanabilir miyim?",
+      "cevap_ozeti": "89f76e3b1b716799",
+      "iddialar": [
+        {
+          "iddia": "Grafik çizmek vb. nitelikleri taşıyan ileri düzey hesap makinelerinin kullanılması, aksi belirtilmediği sürece yasaktır.",
+          "kaynak": 1,
+          "kimin_icin": "Sınavlara giren tüm öğrenciler (Orman Fakültesi Sınav Kuralları kapsamında)",
+          "uyuyor": true
+        },
+        {
+          "iddia": "Sınavlarda kullanılacak hesap makineleri sadece sınavın gerektirdiği kadar işlemi yapacak özellikleri bünyesinde barındırmalıdır.",
+          "kaynak": 1,
+          "kimin_icin": "Sınavlara giren tüm öğrenciler (Orman Fakültesi Sınav Kuralları kapsamında)",
+          "uyuyor": true
+        }
+      ],
+      "eksik_oge": "",
+      "alinti": "Data bank vb. gelişmiş bilgi depolama ve işlem yapabilme özellikleri olan makineler, grafik çizmek vb. nitelikleri taşıyan ileri düzey hesap makineleri ve cep bilgisayarlarının kullanılması, aksi belirtilmediği sürece yasaktır.",
+      "neden": "Cevap, öğrencinin sorusuna doğrudan ve kanıtlarla desteklenerek net bir şekilde yanıt vermektedir; grafik çizen hesap makinesi kullanımının yasak olduğunu açıkça belirtir. Başka bir önemli eksik bilgi veya istisna bulunmamaktadır.",
+      "sonuc": "dogru",
+      "alinti_kanitta": true,
+      "answer": "Sayın öğrencimiz,\nHayır, aksi belirtilmediği sürece grafik çizmek vb. nitelikleri taşıyan ileri düzey hesap makinelerinin kullanılması yasaktır [Kaynak 1]. Sınavlarda kullanılacak hesap makinelerinin sadece sınavın gerektirdiği kadar işlemi yapacak özellikleri bünyesinde barındırması gerekir [Kaynak 1].\n\nDayanak: [Kaynak 1] Orman Fakültesi - Sınav Kuralları"
+    }
+  ]
+}
