@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 01.01.2027 19:03
+Son haber: 01.01.2027 19:13
 
-pilot_isletme (siki istem): 19/25
+pilot_orman_endustri (eski istem): 1/25
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
