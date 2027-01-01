@@ -187,7 +187,27 @@ def yes_no_line(question: str) -> str:
     return (
         "Bu bir evet/hayır sorusu. \"cevap\" alanı cevabın dilinde \"Evet\", \"Hayır\" ya da \"Belgelerde ... geçmiyor\" ile "
         "başlasın, aynı cümlede koşul varsa koşulu söyle; gerekçe ve ayrıntı sonra gelsin. Kanıt sorulanı söylemiyorsa yakın bir "
-        "kuralı cevap diye yazma.\n\n"
+        "kuralı cevap diye yazma; sonraki cümlede, kanıtta varsa, o hak ya da işlem yerine öğrencinin ne yapabileceğini yaz. "
+        "Sorudaki kelimeyi başka bir konuda taşıyan cümleyi cevaba ekleme.\n\n"
+    )
+
+
+_WHO_TR = re.compile(r"\b(?:kim|kimler|kimlere|kime|kimin)\b")
+
+
+def who_line(question: str) -> str:
+    """"Kimler ...?" sorusunda sorunun hemen ustune yazilan hatirlatma.
+
+    Yonetmelik ayni hakki birkac fikrada farkli sebep ve sinav icin duzenliyor; cevap bir fikranin sebebini obur fikranin
+    sinavina baglayip ilk durumu atliyordu (mazeret sinavi sorusu, kosu 36 ve 37).
+    """
+    text = normalize_text(question)
+    if not _WHO_TR.search(text) or not re.search(r"\b(?:girebil|basvurabil|yararlan|alabil|yapabil|katilabil|verilir|verilmez)", text):
+        return ""
+    return (
+        "Soru kimlerin yapabildiğini soruyor. Kanıtın ilgili bütün fıkralarını oku ve her durumu (ör. sebep, sınav ya da işlem "
+        "türü, öğrenci grubu) kendi sonucuyla ayrı cümlede yaz; bir fıkradaki sebebi öbür fıkranın sonucuna bağlama, "
+        "hakkın tanınmadığı durumu da söyle.\n\n"
     )
 
 
