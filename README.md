@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 01.01.2027 19:43
+Son haber: 01.01.2027 19:53
 
-pilot_peyzaj (eski istem): 22/25
+pilot_peyzaj (siki istem): 17/25
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
