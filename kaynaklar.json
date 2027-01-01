@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "okuma": "2027-01-01T16:26:58+03:00",
+ "okuma": "2027-01-01T22:30:07+03:00",
  "sorulan": {},
  "izler": {
   "https://ogrenciisleri.duzce.edu.tr/sayfa/f006/ogrenci-formlari": {
@@ -91,6 +91,10 @@
    "iz": "3cc3363e16e8c3d757b1a3d1a5306206867da7cce781b9aa659c1e256f431549",
    "kayit": "e3a89196aed3c0d3"
   },
+  "https://content.duzce.edu.tr/file/1322b15b-6607-455c-bdfb-54fa831ce0c3": {
+   "iz": "f5d939203e9a236dfff9ee8b931d75bc1130145b9e1d827a6f3a4ae37f9fd64b",
+   "kayit": "b88b209804b7e587"
+  },
   "https://stf.duzce.edu.tr/sayfa/e573/muzik": {
    "iz": "Müzik Bölümümüzün amacı, ulusal müzik kültürümüzün de ğ erlerine sahip çıkan, bu değerleri çağdaş yaşamın gereksinimlerini karşılayacak nitelikte, teknik, yaratıcı ve özgün düşünceye sahip, teknolojiye hakim, estetik bilinci gelişmiş, disiplinler arası işbirliği kurabilen, etik değerlere bağlı, adalet duygusu gelişkin, topluma saygılı, yenilikçi ve özgürlükçü, çok sesli, araştıran, sorgulayan sanatçı kadrolar yetiştirmektir.\n\nMüzik Sanatı konusunda, gelenek ve çağdaşlık kavramlarının dengeli uyumu ile hazırlanan eğitim programımız ve alanında yetkin öğretim elemanları ile müzik eğitimi ve öğretiminde bölgenin önde gelen, uluslararası düzeyde tercih edilebilen ve örnek olan öncü bir bölüm olmak hedefimizdir.\n\nMüzik bölümümüz 2015-2016 Eğitim öğretim yılında lisans düzeyinde öğrenci alımına başlamış olup, Türk Müzi ğ i Anasanat Dalı ’nda öğrenci yetiştirmektedir.\n\nBölüm Ders İçerikleri İçin Tıklayınız.\n\nSon güncelleme: 08 Kasım 2021",
    "kayit": "744dea6c936542d8"
@@ -106,6 +110,10 @@
   "https://content.duzce.edu.tr/file/1a8249fd-f308-4859-b5aa-e70b9e74bbb9": {
    "iz": "eb7ffde7cf837fcfdd708c50de8d23ae44c264b093056bb0b98f894eda76b30c",
    "kayit": "7dd5f79e78428a99"
+  },
+  "https://content.duzce.edu.tr/file/6fc07d74-d871-4ca8-a992-44cfc1d41341": {
+   "iz": "e7e84433c43d629abeffe21db2c7f858c14bb8384fef4dca26d730067d52df5b",
+   "kayit": "93711aa04bed9f3b"
   }
  },
  "baglantilar": {
@@ -1157,7 +1165,8 @@
    "cd79761c-854e-4154-a3f1-11ce01efc536": "Akademik Başarı İzleme Anketi"
   },
   "https://pm.of.duzce.edu.tr/sayfa/9d88/letisim-adresleri": {},
-  "https://docs.google.com/spreadsheets/d/1oiPS4DQhZK3_b0IFFvKhqp9AIksoXYSr/edit?gid=1759041319": {}
+  "https://docs.google.com/spreadsheets/d/1oiPS4DQhZK3_b0IFFvKhqp9AIksoXYSr/edit?gid=1759041319": {},
+  "https://docs.google.com/spreadsheets/d/1Utx4RX0ASYSbXsZgr2-japo-ngK1CdqyVQhqniFn72U/edit?usp=sharing": {}
  },
  "acilamayan": {
   "https://ogrenciisleri.duzce.edu.tr/sayfa/23fd/yandal-ve-cift-anadal-programlari": [
@@ -1166,13 +1175,13 @@
   ]
  },
  "sayim": {
-  "toplam": 742,
-  "karsilastirilan": 728,
-  "ayni": 728,
+  "toplam": 744,
+  "karsilastirilan": 735,
+  "ayni": 735,
   "degisen": 0,
   "kalkmis": 0,
   "acilamayan": 1,
-  "bekleyen": 6
+  "bekleyen": 1
  },
  "belge_konulari": [
   {
