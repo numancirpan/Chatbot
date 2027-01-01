@@ -5,13 +5,15 @@ import re
 import sqlite3
 from collections import Counter
 from threading import Lock
-from typing import Any, Callable, Dict, Iterable, List, Optional
+from typing import Any, Callable, Dict, Iterable, List, Optional, Set
 
 from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.messages import AIMessage, HumanMessage
 
 from core import settings
 from core.bolum_sayfasi import add_department_page, department_page_index
+from core.bolum_yeri import own_unit_indexes, reserve_seats
+from core.kanit_notlari import framework_note, past_period_note
 from core.doc_urls import current_document_url, source_key
 from core.duyuru_arama import AnnouncementSearch
 from core.etiketler import document_key, document_labels
@@ -633,6 +635,22 @@ class RAGChatbot:
         ranked = promote_calendar_rows(
             ranked, self.chunks, query, getattr(self.bm25_search, "bm25", None), k, self._calendar_indexes()
         )
+        # Secili bolumun ve fakultesinin belgelerine ayrilmis yer (core/bolum_yeri.py).
+        if scope:
+            own = self._own_unit_indexes(scope)
+            own_scores: Dict[int, float] = {}
+            rankings = [[result.get("chunk_id") for result in self.bm25_search.search(queries[0], k=pool, allowed_indexes=own)]]
+            if vector_store is not None:
+                rankings.append(vector_ids(queries[0], len(self.chunks)))
+            for ranking in rankings:
+                indexes = [self.chunk_index_by_id[i] for i in ranking if i in self.chunk_index_by_id]
+                for rank, index in enumerate([i for i in indexes if i in own and i not in other_level][:pool]):
+                    own_scores[index] = own_scores.get(index, 0.0) + 1.0 / (rrf_c + rank)
+            own_ranked = sorted(own_scores, key=own_scores.get, reverse=True)
+            page = department_page_index(query, self._scope_label(scope), self.chunks, partial=True)
+            if page is not None:
+                own_ranked = [page] + [i for i in own_ranked if i != page]
+            ranked = reserve_seats(ranked, own_ranked, own, k)
         # Bolumun kendisini soran soruda ("Bölümde kaç ... var?") tanitim sayfasi kanitta olsun (core/bolum_sayfasi.py).
         ranked = add_department_page(ranked, department_page_index(query, self._scope_label(scope) if scope else "", self.chunks), k)
         # Sinav gunu sorusunda bolumun kendi programi takvimden once gelir (core/sinav_programi.py).
@@ -686,6 +704,12 @@ class RAGChatbot:
         if getattr(self, "_calendar_cache", None) is None:
             self._calendar_cache = newest_calendar_indexes(self.chunks)
         return self._calendar_cache
+
+    def _own_unit_indexes(self, scope: str) -> Set[int]:
+        cache = self.__dict__.setdefault("_own_unit_cache", {})
+        if scope not in cache:
+            cache[scope] = own_unit_indexes(scope, self.chunks)
+        return cache[scope]
 
     def _exam_program_index(self, query: str) -> Optional[int]:
         scope = self._selected_scope(query) or infer_query_scope(query)
@@ -1261,7 +1285,7 @@ class RAGChatbot:
             context = item.get("baglam", "")
             where = f"Bölüm: {context}\n" if context and context.lower() not in content[:200].lower() else ""
             warning = f"{item['uyari']}\n" if item.get("uyari") else ""  # bolum bu programi yenilemis (duyuru_arama.py)
-            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{warning}{live_table_note(item)}{RAGChatbot._newer_rule_note(item)}{split_rows(content)}")
+            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{warning}{live_table_note(item)}{RAGChatbot._newer_rule_note(item)}{past_period_note(title)}{framework_note(item, evidence_context)}{split_rows(content)}")
         return "\n\n---\n\n".join(parts)
 
     def _select_whole_documents(self, query: str, context: List[Dict]) -> List[Dict]:
@@ -1417,7 +1441,7 @@ Kurallar:
 - "alinti" boşsa "cevap" olarak yalnızca şunu yaz: "{self._text("no_answer")}"
 - Kanıtlar soruyu yalnız kısmen cevaplıyorsa, bulduğun kısmı yaz ve eksik kalan kısım için cevabın dilinde "{missing_part}" de; bu durumda bütün cevabı "bilgiye ulaşılamadı" diye geçiştirme.
 - Soru bir tarih ya da süre soruyorsa ve kanıtta (ör. akademik takvimde) tarih varsa, tarihi cevapta aynen yaz; "takvimde belirtilmiştir" deyip bırakma. Kanıtta birden fazla yılın tarihi varsa en yeni eğitim-öğretim yılınınkini yaz ve yılını belirt. Soru tarihlerin nereden öğrenileceğini soruyorsa ve kanıtta takvim varsa takvimin adını ve ilgili tarihleri de yaz; yalnız bir adres verip bırakma. Soru "ne zaman" diyorsa ve o işin tarihi kanıtta hiç yoksa bunu söyle; tarihin yerine yalnız işin nerede ya da nasıl yapıldığını yazma.
-- Bugün {today_text()}. Bugünden önceki bir tarihi geçmiş zamanla yaz ("yapıldı", "sona erdi"). Önceki bir eğitim-öğretim yılının ya da dönemin duyurusundaki tarihi, süreyi ya da "önümüzdeki dönem" gibi bir sözü şimdiki dönem için yazma: bu dönemin bilgisi kanıtta varsa yalnız onu yaz; yoksa genel kuralı yaz ve bu dönemin tarihinin belgelerde henüz bulunmadığını söyle.
+- Bugün {today_text()}. Bugünden önceki bir tarihi geçmiş zamanla yaz ("yapıldı", "sona erdi"); bugünden sonraki bir tarihi gelecek zamanla yaz ("başlayacak", "sona erecek"), olmuş gibi yazma. Önceki bir eğitim-öğretim yılının ya da dönemin duyurusundaki tarihi, süreyi ya da "önümüzdeki dönem" gibi bir sözü şimdiki dönem için yazma: bu dönemin bilgisi kanıtta varsa yalnız onu yaz; yoksa genel kuralı yaz ve bu dönemin tarihinin belgelerde henüz bulunmadığını söyle.
 - Soru bir belgenin, takvimin, programın ya da duyurunun nerede yayımlandığını soruyorsa ve kanıtlardan birinin başlığı o belge ya da sayfaysa cevap o sayfadır: başlık satırını alıntı say, sayfanın adını ve URL'sini yaz; "bilgiye ulaşılamadı" deme.
 - Soru, kanıtta geçmeyen bir terim ya da kısaltma kullanıyorsa: kanıtta aynı kavram açıkça geçiyorsa kanıttaki terimle cevap ver ve o terimi kullandığını söyle; iki terimin aynı şey olduğunu kanıt söylemiyorsa aynı olduğunu iddia etme.
 - Soru iki terimin aynı olup olmadığını ya da farkını soruyorsa kanıttaki tanımlarını karşılaştır ve sonucu ilk cümlede söyle: tanımlar aynı hesaplamayı ya da kavramı anlatıyorsa ikisinin tanımının aynı olduğunu yaz; farklıysa farkı yaz. İki tanımı yalnızca yan yana sıralayıp karşılaştırmayı okuyucuya bırakma.
