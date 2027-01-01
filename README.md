@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 01.01.2027 21:05
+Son haber: 01.01.2027 21:15
 
-pilot_utf (eski istem): 2/25
+pilot_utf (siki istem): 2/25
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
