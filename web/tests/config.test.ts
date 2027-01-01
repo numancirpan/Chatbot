@@ -73,6 +73,10 @@ describe("ayar dosyası", () => {
     expect(openPrograms.length).toBe(site.programs.filter((program) => !program.closed).length);
   });
 
+  it("her bölümün fakülte başlığı var, yoksa seçim listesinde görünmez", () => {
+    for (const { value, faculty } of site.programs) if (value) expect(Object.keys(site.faculties), value).toContain(faculty);
+  });
+
   it("Türkçe ve İngilizce metinlerde aynı yer tutucular var", () => {
     const slots = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
     for (const key of Object.keys(STRINGS.tr) as (keyof typeof STRINGS.tr)[]) {

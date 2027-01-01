@@ -48,6 +48,8 @@ export interface SampleQuestion {
 export interface Program {
   value: string;
   label: Localized;
+  /** Seçim listesindeki başlığı (site.faculties). Yoksa bölüm başlıksız durur. */
+  faculty?: string;
   /** Verisi hazırlanan ama kendi testini geçmemiş bölüm: listede durur, öğrenciye gösterilmez. */
   closed?: true;
 }
@@ -62,6 +64,8 @@ export interface SiteConfig {
    * boş değer bölüm seçmeden sormaktır, bot gerekirse bölümü sorar.
    */
   programs: Program[];
+  /** Seçim listesindeki fakülte başlıkları, bu sırayla. */
+  faculties: Record<string, Localized>;
   /** Öğrenci başka bölüm seçmediyse açılışta seçili gelen bölümün value değeri. */
   defaultProgram: string;
   defaultLanguage: Language;
@@ -75,19 +79,38 @@ export const site: SiteConfig = {
   assistantName: { tr: "Bilgi Asistanı", en: "Information Assistant" },
   logoUrl: null,
   programs: [
-    { value: "bilgisayar_muhendisligi", label: { tr: "Bilgisayar Mühendisliği", en: "Computer Engineering" } },
-    { value: "insaat_muhendisligi", label: { tr: "İnşaat Mühendisliği", en: "Civil Engineering" } },
-    { value: "isletme", label: { tr: "İşletme", en: "Business Administration" } },
-    { value: "elektrik_elektronik_muhendisligi", label: { tr: "Elektrik-Elektronik Mühendisliği", en: "Electrical and Electronics Engineering" } },
-    { value: "endustri_muhendisligi", label: { tr: "Endüstri Mühendisliği", en: "Industrial Engineering" } },
-    { value: "mekatronik_muhendisligi", label: { tr: "Mekatronik Mühendisliği", en: "Mechatronics Engineering" } },
-    { value: "biyomedikal_muhendisligi", label: { tr: "Biyomedikal Mühendisliği", en: "Biomedical Engineering" } },
-    { value: "cevre_muhendisligi", label: { tr: "Çevre Mühendisliği", en: "Environmental Engineering" } },
-    { value: "makine_muhendisligi", label: { tr: "Makine Mühendisliği", en: "Mechanical Engineering" } },
-    { value: "mimarlik", label: { tr: "Mimarlık", en: "Architecture" } },
-    { value: "orman_muhendisligi", label: { tr: "Orman Mühendisliği", en: "Forest Engineering" } },
+    { value: "bilgisayar_muhendisligi", faculty: "muhendislik", label: { tr: "Bilgisayar Mühendisliği", en: "Computer Engineering" } },
+    { value: "biyomedikal_muhendisligi", faculty: "muhendislik", label: { tr: "Biyomedikal Mühendisliği", en: "Biomedical Engineering" } },
+    { value: "cevre_muhendisligi", faculty: "muhendislik", label: { tr: "Çevre Mühendisliği", en: "Environmental Engineering" } },
+    { value: "elektrik_elektronik_muhendisligi", faculty: "muhendislik", label: { tr: "Elektrik-Elektronik Mühendisliği", en: "Electrical and Electronics Engineering" } },
+    { value: "endustri_muhendisligi", faculty: "muhendislik", label: { tr: "Endüstri Mühendisliği", en: "Industrial Engineering" } },
+    { value: "insaat_muhendisligi", faculty: "muhendislik", label: { tr: "İnşaat Mühendisliği", en: "Civil Engineering" } },
+    { value: "makine_muhendisligi", faculty: "muhendislik", label: { tr: "Makine Mühendisliği", en: "Mechanical Engineering" } },
+    { value: "mekatronik_muhendisligi", faculty: "muhendislik", label: { tr: "Mekatronik Mühendisliği", en: "Mechatronics Engineering" } },
+    { value: "isletme", faculty: "isletme", label: { tr: "İşletme", en: "Business Administration" } },
+    { value: "saglik_yonetimi", faculty: "isletme", label: { tr: "Sağlık Yönetimi", en: "Health Management" } },
+    { value: "sigortacilik_ve_sosyal_guvenlik", faculty: "isletme", label: { tr: "Sigortacılık ve Sosyal Güvenlik", en: "Insurance and Social Security" } },
+    { value: "uluslararasi_ticaret_ve_finansman", faculty: "isletme", label: { tr: "Uluslararası Ticaret ve Finansman", en: "International Trade and Finance" }, closed: true },
+    { value: "yonetim_bilisim_sistemleri", faculty: "isletme", label: { tr: "Yönetim Bilişim Sistemleri", en: "Management Information Systems" } },
+    { value: "agac_isleri_endustri_muhendisligi", faculty: "orman", label: { tr: "Ağaç İşleri Endüstri Mühendisliği", en: "Wood Products Industrial Engineering" } },
+    { value: "orman_endustri_muhendisligi", faculty: "orman", label: { tr: "Orman Endüstri Mühendisliği", en: "Forest Industry Engineering" } },
+    { value: "orman_muhendisligi", faculty: "orman", label: { tr: "Orman Mühendisliği", en: "Forest Engineering" } },
+    { value: "peyzaj_mimarligi", faculty: "orman", label: { tr: "Peyzaj Mimarlığı", en: "Landscape Architecture" } },
+    { value: "gorsel_iletisim_tasarimi", faculty: "sanat", label: { tr: "Görsel İletişim Tasarımı", en: "Visual Communication Design" } },
+    { value: "heykel", faculty: "sanat", label: { tr: "Heykel", en: "Sculpture" }, closed: true },
+    { value: "mimarlik", faculty: "sanat", label: { tr: "Mimarlık", en: "Architecture" } },
+    { value: "muzik", faculty: "sanat", label: { tr: "Müzik", en: "Music" } },
+    { value: "radyo_televizyon_ve_sinema", faculty: "sanat", label: { tr: "Radyo, Televizyon ve Sinema", en: "Radio, Television and Cinema" } },
+    { value: "resim", faculty: "sanat", label: { tr: "Resim", en: "Painting" } },
+    { value: "sahne_sanatlari", faculty: "sanat", label: { tr: "Sahne Sanatları", en: "Performing Arts" } },
     { value: "", label: { tr: "Bölüm seçmeden", en: "No department" } },
   ],
+  faculties: {
+    muhendislik: { tr: "Mühendislik Fakültesi", en: "Faculty of Engineering" },
+    isletme: { tr: "İşletme Fakültesi", en: "Faculty of Business" },
+    orman: { tr: "Orman Fakültesi", en: "Faculty of Forestry" },
+    sanat: { tr: "Sanat, Tasarım ve Mimarlık Fakültesi", en: "Faculty of Art, Design and Architecture" },
+  },
   defaultProgram: "bilgisayar_muhendisligi",
   defaultLanguage: "tr",
   welcome: {

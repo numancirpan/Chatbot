@@ -353,7 +353,7 @@
       "fakulte": "isletme",
       "site": "syb.if.duzce.edu.tr",
       "ders_kodlari": ["SKY"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://syb.if.duzce.edu.tr/sayfa/b75f/bolumumuz-hakkinda", "baslik": "Sağlık Yönetimi - Bölüm Hakkında", "konu": "ogrenci_yasami"},
         {"adres": "https://syb.if.duzce.edu.tr/sayfa/a677/sletmede-mesleki-egitim", "baslik": "Sağlık Yönetimi - İşletmede Mesleki Eğitim Başvuru Belgeleri", "konu": "isletmede_mesleki_egitim"},
@@ -370,7 +370,7 @@
       "site": "ssg.if.duzce.edu.tr",
       "ders_kodlari": ["SSG"],
       "soruda": ["sigortacilik"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://ssg.if.duzce.edu.tr/sayfa/0162/bolum-hakkinda", "baslik": "Sigortacılık ve Sosyal Güvenlik - Bölüm Hakkında", "konu": "ogrenci_yasami"},
         {"adres": "https://ssg.if.duzce.edu.tr/sayfa/bb25/kabul-ve-kayit-kosullari", "baslik": "Sigortacılık ve Sosyal Güvenlik - Kabul ve Kayıt Koşulları", "konu": "ogrenci_kabulu"},
@@ -403,7 +403,7 @@
       "site": "ybs.if.duzce.edu.tr",
       "ders_kodlari": ["YBS"],
       "soruda": ["yonetim bilisim", "ybs"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/1546/lisans-genel-bilgi", "baslik": "Yönetim Bilişim Sistemleri - Lisans Programı Genel Bilgi", "konu": "ogrenci_yasami"},
         {"adres": "https://ybs.if.duzce.edu.tr/sayfa/043f/sletmede-mesleki-egitim", "baslik": "Yönetim Bilişim Sistemleri - İşletmede Mesleki Eğitim Sayfası", "konu": "isletmede_mesleki_egitim"},
@@ -448,7 +448,7 @@
       "site": "stf.duzce.edu.tr/sayfa/6b23",
       "ders_kodlari": [],
       "soruda": ["gorsel iletisim"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/6b23/gorsel-letisim-tasarimi", "baslik": "Görsel İletişim Tasarımı - Bölüm Sayfası", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/b0d78f05-f7c9-4fe1-b4b4-9cc34adc9811", "baslik": "Görsel İletişim Tasarımı - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
@@ -460,7 +460,7 @@
       "fakulte": "sanat_tasarim_mimarlik",
       "site": "stf.duzce.edu.tr/sayfa/0a92",
       "ders_kodlari": [],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/0a92/resim", "baslik": "Resim - Resim Bölümü Sayfası", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/838dde38-fe04-4656-a400-47df5767c3b9", "baslik": "Resim - Resim Bölümü Ders İçerikleri", "konu": "ders_kaydi", "bekliyor": "derslerin adı okunurken düşmüş, düzelen okuyucuyla yeniden çekilecek"},
@@ -488,7 +488,7 @@
       "fakulte": "sanat_tasarim_mimarlik",
       "site": "stf.duzce.edu.tr/sayfa/e573",
       "ders_kodlari": [],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/e573/muzik", "baslik": "Müzik - Müzik Bölümü Sayfası", "konu": "ogrenci_yasami", "elle": "bölünmüş harfler düzeltildi, 30 Aralık 2026"},
         {"adres": "https://content.duzce.edu.tr/file/a8760141-f339-45f5-94b2-38c0b8971bbb", "baslik": "Müzik - Müzik Bölümü Ders İçerikleri", "konu": "ders_kaydi", "bekliyor": "derslerin adı okunurken düşmüş, düzelen okuyucuyla yeniden çekilecek"},
@@ -500,7 +500,7 @@
       "fakulte": "sanat_tasarim_mimarlik",
       "site": "stf.duzce.edu.tr/sayfa/434d",
       "ders_kodlari": [],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/434d/sahne-sanatlari", "baslik": "Sahne Sanatları - Bölüm Sayfası", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/dd40df6d-4568-4d67-a3f8-b877f9009d6b", "baslik": "Sahne Sanatları - Ders İçerikleri 2021-2022 ve Sonrası Girişliler", "konu": "ders_kaydi"},
@@ -514,7 +514,7 @@
       "site": "stf.duzce.edu.tr/sayfa/75d1",
       "ders_kodlari": [],
       "soruda": ["radyo televizyon"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://stf.duzce.edu.tr/sayfa/75d1/radyo-televizyon-ve-sinema", "baslik": "Radyo, Televizyon ve Sinema - Bölüm Sayfası", "konu": "ogrenci_yasami"},
         {"adres": "https://content.duzce.edu.tr/file/8b97e8cd-ea87-4586-a24d-2742834e2970", "baslik": "Radyo, Televizyon ve Sinema - 2026-2027 Güz Haftalık Ders Programı", "konu": "ders_sinav_programi", "donem": "2026-2027 güz", "bekliyor": "gün ve saat ızgarası, satırlar okunurken günü kayboluyor"},
@@ -545,7 +545,7 @@
       "fakulte": "orman",
       "site": "oem.of.duzce.edu.tr",
       "ders_kodlari": [],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://oem.of.duzce.edu.tr/sayfa/cf57/genel-bilgi", "baslik": "Orman Endüstri Mühendisliği - Bölüm Genel Bilgi", "konu": "ogrenci_yasami"},
         {"adres": "https://oem.of.duzce.edu.tr/sayfa/c760/ogretim-plani-ve-ders-secim-kurallari", "baslik": "Orman Endüstri Mühendisliği - Öğretim Planı ve Ders Seçim Kuralları", "konu": "ders_kaydi"},
@@ -564,7 +564,7 @@
       "site": "aiem.of.duzce.edu.tr",
       "ders_kodlari": [],
       "soruda": ["agac isleri"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://aiem.of.duzce.edu.tr/sayfa/47fc/bolum-hakkinda", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Bölüm Hakkında", "konu": "ogrenci_yasami"},
         {"adres": "https://aiem.of.duzce.edu.tr/sayfa/6950/yaz-staji", "baslik": "Ağaç İşleri Endüstri Mühendisliği - Yaz Stajı", "konu": "staj"},
@@ -588,7 +588,7 @@
       "site": "pm.of.duzce.edu.tr",
       "ders_kodlari": [],
       "soruda": ["peyzaj"],
-      "durum": "hazirlik",
+      "durum": "acik",
       "kaynaklar": [
         {"adres": "https://pm.of.duzce.edu.tr/sayfa/d080/bolum-hakkinda", "baslik": "Peyzaj Mimarlığı - Bölüm Hakkında", "konu": "ogrenci_yasami"},
         {"adres": "https://pm.of.duzce.edu.tr/sayfa/13dd/formlar", "baslik": "Peyzaj Mimarlığı - Formlar Sayfası", "konu": "ders_kaydi"},
