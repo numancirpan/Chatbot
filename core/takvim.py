@@ -16,6 +16,7 @@ from core.text import normalize_text
 DATE_MARKERS = (
     "ne zaman", "hangi tarih", "hangi gun", "tarihi", "tarihler", "tarih ne", "son gun", "son tarih", "kacinda", "ne vakit",
     "baslar", "basliyor", "bitiyor", "biter", "sona erer", "when", "deadline", "what date", "start date",
+    "gec kal", "yetisir", "yetisebil", "suresi gecti", "suresi doldu",
 )
 # Takvimde soru kelimesi gibi her satirda gecen ya da tarih sorma kelimeleri: satir secerken sayilmaz.
 _DATE_WORDS = {"ne", "zaman", "hangi", "tarih", "tarihi", "tarihleri", "son", "gun", "gunu", "kacinda", "vakit",
@@ -39,6 +40,9 @@ _CALENDAR_TITLE = re.compile(r"(\d{4})\s*-\s*(\d{4})\s+eğitim-öğretim yılı 
 CALENDAR_ROWS = 2
 CALENDAR_POSITION = 2
 ROW_WORDS = 10
+# Ayni islemin guz, bahar ve yaz okulu satirlari yan yanadir. Soru donemi soyluyorsa oteki donemin satiri sayilmaz.
+_TERM_WORDS = {"guz": re.compile(r"\bguz"), "bahar": re.compile(r"\bbahar"), "yaz": re.compile(r"\byaz(?:in)?\b")}  # "yazili" degil
+_ROW_START = re.compile(r"(?=(?<![\d.])\d{1,2}\.\d{1,2}\.\d{4}\s*[–-]\s*\d{1,2}\.\d{1,2}\.\d{4}\s*:)|\n|(?=\bBitiş Açıklama\b)")
 
 
 def asks_date(query: str) -> bool:
@@ -74,6 +78,19 @@ def calendar_query(query: str) -> str:
     return " ".join(words + extra)
 
 
+def asked_term_words(query: str) -> set:
+    """Soruda tek bir donem geciyorsa o donem; "güz ve bahar" gibi birden fazla donemde ya da hic yoksa bos."""
+    found = {term for term, pattern in _TERM_WORDS.items() if pattern.search(normalize_text(query))}
+    return found if len(found) == 1 else set()
+
+
+def of_other_term(row: str, asked: set) -> bool:
+    """Satir yalniz baska donemi mi anlatiyor? "o zaman güz için ne zaman başvurmam lazım" sorusunda staj kelimesi
+    "(Yaz Okulu ve Staj sonu)" satirina uyuyor, kanita güz satiri hic girmiyordu (31 Ara)."""
+    named = {term for term, pattern in _TERM_WORDS.items() if pattern.search(normalize_text(row))}
+    return bool(named) and not named & asked
+
+
 def promote_calendar_rows(ranked: List[int], chunks: List[Dict], query: str, bm25, k: int,
                           calendar: List[int] = None) -> List[int]:
     """Tarih soran soruda en yeni takvimin soruyla eslesen en iyi satirlarini ilk k'ya alir.
@@ -92,10 +109,15 @@ def promote_calendar_rows(ranked: List[int], chunks: List[Dict], query: str, bm2
         return ranked
     tie = bm25.get_scores(list(stems))
 
+    asked_terms = asked_term_words(query)
+
     def row_match(index: int) -> int:
         # Takvim parcasi bircok satir tasir; satir ~10 kelime. Soru koklerinden en cogunu ayni satirda
         # (10 kelimelik pencerede) bulunduran parca one alinir; uzun parcanin baska satirlari puani sisirmesin.
-        tokens = search_tokens(chunks[index].get("content", ""))
+        content = chunks[index].get("content", "")
+        if asked_terms:
+            content = "\n".join(row for row in _ROW_START.split(content) if not of_other_term(row, asked_terms))
+        tokens = search_tokens(content)
         return max((len(stems & set(tokens[i:i + ROW_WORDS])) for i in range(max(1, len(tokens) - ROW_WORDS + 1))),
                    default=0)
 

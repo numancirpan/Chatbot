@@ -4,6 +4,8 @@ import json
 import re
 from typing import List, Optional
 
+from core.text import normalize_text
+
 
 LLM_UNAVAILABLE_TEXT = (
     "Şu anda cevap üreten dil modeline ulaşılamıyor. "
@@ -47,6 +49,19 @@ def daily_quota_reset_hour(now: "datetime.datetime | None" = None) -> int:
     now = now or datetime.datetime.now(datetime.timezone.utc)
     pacific = now.astimezone(datetime.timezone(datetime.timedelta(hours=-8)))
     return 10 if _us_dst(pacific.date()) else 11
+
+
+_MONTHS_TR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
+
+
+def today_text(now: "datetime.datetime | None" = None) -> str:
+    """Bugunun tarihi Turkiye saatiyle, isteme yazilir ("31 Aralık 2026"). Yokken model gecmis duyurunun
+    tarihini gelecekmis gibi, gecen yilin staj donemini de onumuzdeki donem diye yaziyordu (31 Ara)."""
+    import datetime
+
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    local = now.astimezone(datetime.timezone(datetime.timedelta(hours=3)))
+    return f"{local.day} {_MONTHS_TR[local.month - 1]} {local.year}"
 
 
 NO_ANSWER_TEXT = (
@@ -146,6 +161,34 @@ def looks_english(query: str) -> bool:
     if hints >= 3:
         return True
     return not _TURKISH_LETTERS.search(str(query or "")) and hints >= 2
+
+
+_YES_NO_TR = re.compile(
+    r"\b(?:mi|mu|midir|mudur|miyim|muyum|miyiz|muyuz|miydi|muydu|misin|musun|misiniz|musunuz)\b"
+)
+_YES_NO_EN = re.compile(r"^(?:is|are|am|can|could|do|does|did|will|would|should|may|must|has|have)\b")
+_WH_WORDS = re.compile(r"\b(?:ne|neler|nedir|nasil|kac|hangi|nerede|nereden|nereye|kim|kime|neden|nicin)\b")
+
+
+def asks_yes_no(question: str) -> bool:
+    """Soru evet/hayir sorusu mu? "Ne zaman, yazın mı?" gibi baska bir sey de soran soru sayilmaz."""
+    text = normalize_text(question)
+    return bool(_YES_NO_EN.search(text)) or (bool(_YES_NO_TR.search(text)) and not _WH_WORDS.search(text))
+
+
+def yes_no_line(question: str) -> str:
+    """Evet/hayir sorusunda sorunun hemen ustune yazilan hatirlatma.
+
+    Ayni kural istemin basindaki listede vardi, yine de 31 Ara testinde 71 evet/hayir sorusunun 26'sinda cevap evet ya da
+    hayir ile baslamadi; birinde sorulan duruma hic deginilmeden yakin bir kural yazildi. Kisa model sona yakin kurala daha cok uyuyor.
+    """
+    if not asks_yes_no(question):
+        return ""
+    return (
+        "Bu bir evet/hayır sorusu. \"cevap\" alanı cevabın dilinde \"Evet\", \"Hayır\" ya da \"Belgelerde ... geçmiyor\" ile "
+        "başlasın, aynı cümlede koşul varsa koşulu söyle; gerekçe ve ayrıntı sonra gelsin. Kanıt sorulanı söylemiyorsa yakın bir "
+        "kuralı cevap diye yazma.\n\n"
+    )
 
 
 def needs_turkish_search(query: str, answer_language: str) -> bool:
