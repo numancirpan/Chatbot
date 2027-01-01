@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 01.01.2027 20:24
+Son haber: 01.01.2027 20:34
 
-pilot_saglik_yonetimi (siki istem): 7/25
+pilot_sahne (eski istem): 2/8
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
