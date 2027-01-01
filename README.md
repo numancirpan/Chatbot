@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 01.01.2027 22:01
+Son haber: 01.01.2027 22:11
 
-takip (eski istem): 11/24
+takip (siki istem): 11/24
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
