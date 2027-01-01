@@ -80,7 +80,7 @@ def test_iletisim_dosyasi_yalniz_resmi_birim_bilgisi():
 
 def test_arayuzdeki_her_bolumun_iletisimi_var():
     site = (ROOT / "web/src/config/site.ts").read_text(encoding="utf-8")
-    programs = [value for value in re.findall(r'\{ value: "(\w*)", label', site) if value]
+    programs = [value for value in re.findall(r'\{ value: "(\w*)",', site) if value]
     assert len(programs) >= 6 and all(program in CONTACTS["birimler"] for program in programs)
 
 

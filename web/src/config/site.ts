@@ -107,7 +107,7 @@ export const site: SiteConfig = {
   ],
   faculties: {
     muhendislik: { tr: "Mühendislik Fakültesi", en: "Faculty of Engineering" },
-    isletme: { tr: "İşletme Fakültesi", en: "Faculty of Business" },
+    isletme: { tr: "İşletme Fakültesi", en: "Faculty of Business Administration" },
     orman: { tr: "Orman Fakültesi", en: "Faculty of Forestry" },
     sanat: { tr: "Sanat, Tasarım ve Mimarlık Fakültesi", en: "Faculty of Art, Design and Architecture" },
   },

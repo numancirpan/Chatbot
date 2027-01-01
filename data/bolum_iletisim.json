@@ -3,7 +3,7 @@
     "Yanit bulunamayinca gosterilen iletisim bilgileri. Hepsi universitenin resmi sayfalarindan okundu; hicbiri tahmin degildir. kaynak: bilginin yazdigi sayfa, kontrol: o sayfanin okundugu gun.",
     "Kisi adi ve kisisel e-posta yazilmaz: gorevli degisir, birimin adresi kalir. Oda numarasi da yok; bolum sayfasi ile fakulte sayfasi farkli yaziyor.",
     "Muhendislik bolumleri: Muhendislik Fakultesi 'Ogrenci Isleri Hakk.' sayfasindaki tablo (sayfanin kendi guncelleme tarihi 7 Aralik 2023; dahililer fakultenin personel listesiyle ayni).",
-    "Isletme, Orman Muhendisligi ve Mimarlik icin bolum sekreterligi telefonu resmi sayfalarda bulunamadi; fakultenin telefonu ve e-postasi yazildi.",
+    "Isletme, Orman ile Sanat, Tasarim ve Mimarlik fakultelerinin bolumleri icin bolum sekreterligi telefonu resmi sayfalarda bulunamadi; fakultenin telefonu ve e-postasi yazildi.",
     "varsayilan: bolum secilmediyse ya da listede yoksa. Baskanligin sayfasinda telefon yok, yalniz e-posta var."
   ],
   "kontrol": "2026-12-30",
@@ -18,7 +18,20 @@
     "biyomedikal_muhendisligi": {"tr": "Biyomedikal Mühendisliği Bölüm Sekreterliği", "en": "Biomedical Engineering Department Office", "telefon": "0380 542 10 36", "dahili": "4570", "eposta": "mf@duzce.edu.tr", "kaynak": "https://mf.duzce.edu.tr/sayfa/0213/ogrenci-sleri-hakk"},
     "cevre_muhendisligi": {"tr": "Çevre Mühendisliği Bölüm Sekreterliği", "en": "Environmental Engineering Department Office", "telefon": "0380 542 10 36", "dahili": "4570", "eposta": "mf@duzce.edu.tr", "kaynak": "https://mf.duzce.edu.tr/sayfa/0213/ogrenci-sleri-hakk"},
     "isletme": {"tr": "İşletme Fakültesi", "en": "Faculty of Business Administration", "telefon": "0380 542 13 70", "eposta": "if@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "saglik_yonetimi": {"tr": "İşletme Fakültesi", "en": "Faculty of Business Administration", "telefon": "0380 542 13 70", "eposta": "if@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "sigortacilik_ve_sosyal_guvenlik": {"tr": "İşletme Fakültesi", "en": "Faculty of Business Administration", "telefon": "0380 542 13 70", "eposta": "if@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "uluslararasi_ticaret_ve_finansman": {"tr": "İşletme Fakültesi", "en": "Faculty of Business Administration", "telefon": "0380 542 13 70", "eposta": "if@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "yonetim_bilisim_sistemleri": {"tr": "İşletme Fakültesi", "en": "Faculty of Business Administration", "telefon": "0380 542 13 70", "eposta": "if@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
     "orman_muhendisligi": {"tr": "Orman Fakültesi", "en": "Faculty of Forestry", "telefon": "0380 542 11 37", "eposta": "of@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
-    "mimarlik": {"tr": "Sanat, Tasarım ve Mimarlık Fakültesi", "en": "Faculty of Art, Design and Architecture", "telefon": "0380 542 12 64", "eposta": "stf@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"}
+    "orman_endustri_muhendisligi": {"tr": "Orman Fakültesi", "en": "Faculty of Forestry", "telefon": "0380 542 11 37", "eposta": "of@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "agac_isleri_endustri_muhendisligi": {"tr": "Orman Fakültesi", "en": "Faculty of Forestry", "telefon": "0380 542 11 37", "eposta": "of@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "peyzaj_mimarligi": {"tr": "Orman Fakültesi", "en": "Faculty of Forestry", "telefon": "0380 542 11 37", "eposta": "of@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "mimarlik": {"tr": "Sanat, Tasarım ve Mimarlık Fakültesi", "en": "Faculty of Art, Design and Architecture", "telefon": "0380 542 12 64", "eposta": "stf@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "gorsel_iletisim_tasarimi": {"tr": "Sanat, Tasarım ve Mimarlık Fakültesi", "en": "Faculty of Art, Design and Architecture", "telefon": "0380 542 12 64", "eposta": "stf@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "resim": {"tr": "Sanat, Tasarım ve Mimarlık Fakültesi", "en": "Faculty of Art, Design and Architecture", "telefon": "0380 542 12 64", "eposta": "stf@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "heykel": {"tr": "Sanat, Tasarım ve Mimarlık Fakültesi", "en": "Faculty of Art, Design and Architecture", "telefon": "0380 542 12 64", "eposta": "stf@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "muzik": {"tr": "Sanat, Tasarım ve Mimarlık Fakültesi", "en": "Faculty of Art, Design and Architecture", "telefon": "0380 542 12 64", "eposta": "stf@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "sahne_sanatlari": {"tr": "Sanat, Tasarım ve Mimarlık Fakültesi", "en": "Faculty of Art, Design and Architecture", "telefon": "0380 542 12 64", "eposta": "stf@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"},
+    "radyo_televizyon_ve_sinema": {"tr": "Sanat, Tasarım ve Mimarlık Fakültesi", "en": "Faculty of Art, Design and Architecture", "telefon": "0380 542 12 64", "eposta": "stf@duzce.edu.tr", "kaynak": "https://ogrenciisleri.duzce.edu.tr/sayfa/98f7/letisim"}
   }
 }
