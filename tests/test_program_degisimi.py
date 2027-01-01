@@ -156,6 +156,18 @@ def test_istekte_yalniz_yeni_dosyanin_satiri_degisir(run):
     assert (folder / "istek/data/bolum_kaynaklari.json").read_text(encoding="utf-8") == source.read_text(encoding="utf-8").replace(OLD, NEW)
 
 
+@pytest.mark.parametrize("read, asked", [
+    ("2026-12-31 17:36:38", False),  # degisiklik 17.31'de goruldu, dosya sonra okundu
+    ("2026-12-31 11:51:15", True),  # dosya gorulmeden once okunmus: ici degismis olabilir
+])
+def test_yenileme_gorulduktan_sonra_okunan_dosya_sorulmaz(run, tmp_path, monkeypatch, read, asked):
+    records = tmp_path / "knowledge_base.json"
+    records.write_text(json.dumps([{"url": f"https://content.duzce.edu.tr/file/{OLD}", "cekim_tarihi": read}]), encoding="utf-8")
+    monkeypatch.setattr(degisim_bildir, "RECORDS_FILE", records)
+    folder, _ = run("alinmis", data({**item(files=[OLD], updated="2026-12-31"), "son_degisme": "2026-12-31T14:31:21+00:00"}))
+    assert folder.exists() == asked
+
+
 def test_hangi_dosya_oldugu_belirsizse_istek_birakilmaz(run):
     folder, _ = run("belirsiz", data(item(files=[NEW, OTHER])))
     assert not (folder / "istek").exists() and not (folder / "dal.txt").exists()
