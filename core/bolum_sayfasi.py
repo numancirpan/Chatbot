@@ -10,7 +10,7 @@ from typing import Dict, List, Optional
 from core.text import normalize_text
 
 _ABOUT_TITLE = re.compile(
-    r"bolum hakkinda|bolum tanitimi|bolum genel bilgi|bolum tarihcesi|lisans programi genel bilgi"
+    r"bolum hakkinda|bolum tanitimi|bolum genel bilgi|bolum tarihcesi|lisans programi genel bilgi|bolum(?:u)? sayfasi$"
 )
 _OWN_DEPARTMENT = re.compile(r"\b(?:bolum(?:de|un|u|umuz\w*|unuz\w*)?|bizim bolum\w*)\b")
 # Konu tasimayan soru ve baglac kelimeleri (arama zaten "kac", "hangi" gibi soru kelimelerini atar).
@@ -21,8 +21,12 @@ _PLAIN = re.compile(
 POSITION = 2
 
 
-def department_page_index(query: str, scope_label: str, chunks: List[Dict]) -> Optional[int]:
-    """Sorunun butun konu kelimelerini tasiyan bolum tanitim parcasi; yoksa None."""
+def department_page_index(query: str, scope_label: str, chunks: List[Dict], partial: bool = False) -> Optional[int]:
+    """Sorunun butun konu kelimelerini tasiyan bolum tanitim parcasi; yoksa None.
+
+    partial: konu kelimelerinden en cogunu tasiyan parca ("ne zaman öğrenci almaya başladı?" sorusunda
+    sayfa "ilk öğrencilerini almıştır" der). Boyle bir parca one alinmaz, yalniz kanitta yer bulur (core/bolum_yeri.py).
+    """
     from core.retrieval import search_tokens
 
     text = normalize_text(query)
@@ -32,14 +36,18 @@ def department_page_index(query: str, scope_label: str, chunks: List[Dict]) -> O
     subject = set(search_tokens(_PLAIN.sub(" ", re.sub(rf"\b{re.escape(label)}\b", " ", text))))
     if not subject:
         return None
+    best, best_count = None, 0
     for index, chunk in enumerate(chunks):
         title = chunk.get("source_title") or ""
         if not title.startswith(f"{scope_label} - ") or not _ABOUT_TITLE.search(normalize_text(title)):
             continue
         words = set(search_tokens(chunk.get("content", "")))
-        if all(any(_same_word(word, other) for other in words) for word in subject):
+        count = sum(any(_same_word(word, other) for other in words) for word in subject)
+        if count == len(subject):
             return index
-    return None
+        if partial and count > best_count:
+            best, best_count = index, count
+    return best
 
 
 def _same_word(a: str, b: str) -> bool:
