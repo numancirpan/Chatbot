@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 01.01.2027 20:04
+Son haber: 01.01.2027 20:14
 
-pilot_resim (siki istem): 6/7
+pilot_saglik_yonetimi (eski istem): 8/25
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
