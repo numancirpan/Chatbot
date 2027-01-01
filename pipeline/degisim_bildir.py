@@ -38,6 +38,8 @@ from pipeline.veri_guvenlik import UniversitySession  # noqa: E402
 
 LEGISLATION_URL = "https://ogrenciisleri.duzce.edu.tr/sayfa/b149/mevzuat"
 SOURCES_FILE = ROOT / "data" / "bolum_kaynaklari.json"
+RECORDS_FILE = ROOT / "data" / "knowledge_base.json"
+ISTANBUL = ZoneInfo("Europe/Istanbul")
 MIN_DOCUMENTS = 10  # bundan azi okunursa sayfa degismis sayilir; "hepsi kaldirildi" diye sorulmaz
 MAX_TEXT = 300
 TIMEOUT = (10, 20)
@@ -70,6 +72,19 @@ def legislation_changes(before: Dict[str, str], now: Dict[str, str]) -> List[Tup
     changes = [("yeni", guid, text) for guid, text in now.items() if guid not in before]
     changes += [("metni değişti", guid, text) for guid, text in now.items() if guid in before and before[guid] != text]
     return changes + [("listeden çıktı", guid, text) for guid, text in before.items() if guid not in now]
+
+
+def already_taken(change: Change, announcements: Dict[str, Any], records: List[Dict]) -> bool:
+    """Dosyanin adresi ayniysa: tarama sayfadaki degisikligi gordukten sonra dosya yeniden okunup veriye girmis mi?
+
+    31 Aralik 2026: Makine'nin yeni programi veriye alindi, sonraki tarama ayni yenilemeyi bir daha sordu."""
+    if not change.same_file:
+        return False
+    seen = next(item.get("son_degisme", "") for site in announcements["siteler"] for item in site["duyurular"] if item["adres"] == change.url)
+    reads = [record["cekim_tarihi"] for record in records if document_guid(record["url"]) in change.old & set(change.new)]
+    return bool(seen and reads) and all(
+        datetime.fromisoformat(read).replace(tzinfo=ISTANBUL) >= datetime.fromisoformat(seen) for read in reads
+    )
 
 
 def request_listing(changes: List[Change], text: str) -> Tuple[List[str], str, List[Change]]:
@@ -131,14 +146,18 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument("--onceki", type=Path, help="onceki durum; ayri dosyadir ki soru acilamazsa degisiklik unutulmasin")
     parser.add_argument("--cikti", type=Path, required=True, help="konu.md, baslik.txt ve varsa istek/ buraya yazilir")
     args = parser.parse_args(argv)
-    now = datetime.now(ZoneInfo("Europe/Istanbul"))
+    now = datetime.now(ISTANBUL)
     state = {"bildirilen": [], "mevzuat": {}}
     if args.onceki and args.onceki.exists():
         state = json.loads(args.onceki.read_text(encoding="utf-8"))
 
     announcements = json.loads(args.duyurular.read_text(encoding="utf-8"))
     told = set(state["bildirilen"])
-    programs = [change for change in program_changes(announcements, document_labels(), now.date()) if change.key not in told]
+    records = json.loads(RECORDS_FILE.read_text(encoding="utf-8"))
+    programs = [
+        change for change in program_changes(announcements, document_labels(), now.date())
+        if change.key not in told and not already_taken(change, announcements, records)
+    ]
 
     legislation: List[Tuple[str, str, str]] = []
     try:
