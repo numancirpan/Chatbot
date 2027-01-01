@@ -13,6 +13,7 @@ from core.etiketler import DocumentLabel, document_key
 from core.program_degisimi import Program, program_changes, program_of
 from pipeline import degisim_bildir
 from pipeline.veri_istegi import read_request
+from tests.test_sinav_programi import EEM_TABLE, write_chunks_without
 
 TODAY = date(2026, 12, 30)
 MM = "makine_muhendisligi"
@@ -196,7 +197,9 @@ def test_bot_eski_tabloyu_uyariyla_verir(no_models):
     # Tablosu veride olmayan bolum: programin sayfasi (ya da bu sabahki duyurusu) basta kalir
     ("elektrik_elektronik_muhendisligi", "Elektrik-Elektronik Mühendisliği", "Devre Teorisi finali ne zaman?", True),
 ])
-def test_one_alinan_program_ve_uyari_birlikte_calisir(no_models, unit, name, question, page_first):
+def test_one_alinan_program_ve_uyari_birlikte_calisir(no_models, monkeypatch, tmp_path, unit, name, question, page_first):
+    if page_first:
+        monkeypatch.setattr("core.chatbot.CHUNKS_FILE", str(write_chunks_without(EEM_TABLE, tmp_path / "chunks.json")))
     bot = RAGChatbot().new_session(unit)
     first = bot.hybrid_search(question, k=20)[0]
     assert first["etiket"].topic == "ders_sinav_programi" and first["etiket"].units == frozenset({unit})

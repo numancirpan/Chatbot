@@ -65,14 +65,15 @@ def test_sekiz_belge_uluslararasi_hedefli():
     assert yemek is None or yemek.audience == ""
 
 
-def _bm25_bot():
-    """Gercek parcalarla, vektorsuz (yalniz BM25) arama; model indirmez."""
+def _bm25_bot(chunks_file=None):
+    """Gercek parcalarla, vektorsuz (yalniz BM25) arama; model indirmez. chunks_file: baska bir parca dosyasiyla kurar."""
     import contextlib
     import io
 
     import core.chatbot as cb
 
     original = (cb.RAGChatbot._read_vector_store_count, cb.RAGChatbot._get_vector_store)
+    original_file, cb.CHUNKS_FILE = cb.CHUNKS_FILE, str(chunks_file or cb.CHUNKS_FILE)
     cb.RAGChatbot._read_vector_store_count = lambda self: 0
     cb.RAGChatbot._get_vector_store = lambda self: None
     try:
@@ -82,6 +83,7 @@ def _bm25_bot():
         return bot.new_session("bilgisayar_muhendisligi")
     finally:
         cb.RAGChatbot._read_vector_store_count, cb.RAGChatbot._get_vector_store = original
+        cb.CHUNKS_FILE = original_file
 
 
 @pytest.fixture(scope="module")

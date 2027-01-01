@@ -213,8 +213,9 @@ def test_anlasilmayan_tablo_tahmin_edilmez(sheet):
 
 def test_eldeki_tablo_kaydi_test_dosyasindan_yeniden_kurulur():
     """Bugunku kayit ile tests/veri'deki tablo ayni satirlari tasir; bicimlendirici gercek veride denenmis olur."""
-    record = next(source.record for source in load_sources() if source.kind == "tablo")["icerik"]
-    rows = kaynak_bildir.SHEET_TEST.read_text(encoding="utf-8").splitlines()[1:]
+    sheet_id, path = next(iter(kaynak_bildir.SHEET_TESTS.items()))
+    record = next(source.record for source in load_sources() if source.kind == "tablo" and sheet_id in source.url)["icerik"]
+    rows = path.read_text(encoding="utf-8").splitlines()[1:]
     levels = {}
     for row in rows:
         levels.setdefault(row[0], []).append(row[2:])

@@ -38,7 +38,11 @@ from pipeline.kaynak_karsilastir import CHANGED, FORMAT, MISSING, SAME, UNREAD, 
 
 KB, CHUNKS, SUPPLEMENTAL = (ROOT / "data" / f"{name}.json" for name in ("knowledge_base", "chunks", "supplemental_sources"))
 REVIEWED = ROOT / "data" / "incelenen_dosyalar.json"
-SHEET_TEST = ROOT / "tests" / "veri" / "bilgisayar-final.csv"
+# Google tablolarinin satir satir testleri: tablonun kimligi -> test dosyasi
+SHEET_TESTS = {
+    "1oiPS4DQhZK3_b0IFFvKhqp9AIksoXYSr": ROOT / "tests" / "veri" / "bilgisayar-final.csv",
+    "1Utx4RX0ASYSbXsZgr2-japo-ngK1CdqyVQhqniFn72U": ROOT / "tests" / "veri" / "eem-final.csv",
+}
 ISTANBUL = ZoneInfo("Europe/Istanbul")
 FILE_RESULTS = ("dosya.json", "program.json")  # haftalik, gunluk; ayni dosyada yeni olan gecerli
 MANY_UNREAD = 0.5  # sayfalarin bundan fazlasi acilmadiysa sorun bu makinededir, gun sayilmaz
@@ -345,7 +349,9 @@ def prepare_data(findings: List[Finding], now: datetime) -> bool:
                 if item["url"] == finding.source.record["url"]:
                     item["icerik"] = text
             SUPPLEMENTAL.write_text(json.dumps(extra, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-            SHEET_TEST.write_text(plain_csv(finding.sheet), encoding="utf-8", newline="\n")
+            for sheet, path in SHEET_TESTS.items():
+                if f"/{sheet}/" in finding.source.url:
+                    path.write_text(plain_csv(finding.sheet), encoding="utf-8", newline="\n")
     if not rebuild_chunks():
         return False
     after = texts()

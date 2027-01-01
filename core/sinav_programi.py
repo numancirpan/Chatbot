@@ -28,10 +28,10 @@ _PLAIN_WORDS = ("ne", "zaman", "hangi", "gun", "tarih", "kacinda", "ilk", "son",
 # Bu kelimelerden biri varsa soru sinavin gunu degil, notu, mazereti ya da teslimi hakkindadir.
 _OTHER_SUBJECTS = ("not", "itiraz", "mazeret", "rapor", "proje", "odev", "teslim", "butunleme", "tek ders", "cift ders", "form", "basvur")
 # Dersin gununu, saatini ya da salonunu soran sorudaki soru kelimeleri: dersin adi bunlardan sonra kalandir.
-# Kisa olanlar aynen eslesir: "ve" ile "veritabani", "bu" ile "bulut", "ne" ile "nesne" silinmesin.
+# "Programlama" ders adidir, soru kelimesi degil. Kisa olanlar aynen eslesir: "ve" ile "veritabani", "bu" ile "bulut", "ne" ile "nesne" silinmesin.
 _ASKING = re.compile(
     r"ne|hangi|kac|kacta|kacinda|ara|guz|bahar|bu|bizim|var|mi|ve|icin|acaba|peki|yer|yeri|bitis|biter|bitiyor|sonu|\d\d?|20\d\d"
-    r"|(?:zaman|gun|tarih|saat|nerede|nerde|salon|sinif|sinav|final|vize|donem|yariyil|bolum|ders|program|yapil|olacak|basl|hafta)\w*")
+    r"|(?:zaman|gun|tarih|saat|nerede|nerde|salon|sinif|sinav|final|vize|donem|yariyil|bolum|ders|program(?!lama)|yapil|olacak|basl|hafta)\w*")
 _PLACE_WORDS = ("nerede", "nerde", "salon", "sinif", "saat", "kacta", "yer")
 _TERMS = {"guz": ("guz",), "bahar": ("bahar",)}
 _MONTHS = {name: number for number, name in enumerate(
@@ -121,7 +121,7 @@ def exam_program_index(query: str, scope: str, chunks: List[Dict], calendar: Lis
 def exam_page_index(query: str, scope: str, chunks: List[Dict], calendar: List[int]) -> Optional[int]:
     """Programinin tablosu veride olmayan bolumde ("Veritabanı finali ne zaman?") programin yayimlandigi sayfa.
 
-    Elektrik-Elektronik programini Google tablosunda, İnşaat okunamayan bir PDF'te yayimliyor. Dersin gunu
+    1 Ocak'a kadar Elektrik-Elektronik ve İnşaat boyleydi; programini veriye alinmadan yayimlayan her bolum boyle olur. Dersin gunu
     kanitta yokken sayfa da gelmezse bot yalniz takvimdeki araligi soyluyor, ogrenci programi nerede bulacagini ogrenemiyordu.
     Tablosu veride olan bolumde None: dersin satirini arama bulur.
     """
@@ -179,12 +179,14 @@ def exam_row_index(query: str, scope: str, chunks: List[Dict]) -> Optional[int]:
     names = next((names for words, names in EXAM_KINDS if any(f" {word}" in normalized for word in words)), ())
     if not scope or not names or not (asks_date(query) or any(f" {word}" in normalized for word in _PLACE_WORDS)):
         return None
-    if any(f" {word}" in normalized for word in _OTHER_SUBJECTS):
-        return None
     named = list(dict.fromkeys(word for word in _words(query) if _COURSE_CODE.fullmatch(word) or not _ASKING.fullmatch(word)))
     # Bolumun adi dersi ayirt etmez ama dersin adinda da gecebilir ("Bilgisayar Mühendisliğine Giriş").
     words = [word for word in named if not word.startswith(tuple(scope.split("_"))[:-1] + ("muhendislig",))]
     if not any(len(word) >= 4 for word in words):
+        return None
+    # "Proje Yönetimi" bir dersin adi olabilir: boyle bir kelime varsa ancak sorulan butun kelimeleri tasiyan satir sayilir.
+    other_subject = any(f" {word}" in normalized for word in _OTHER_SUBJECTS)
+    if other_subject and len(words) < 2:
         return None
     programs: Dict[int, List[int]] = {}
     for index, chunk in enumerate(chunks):
@@ -204,6 +206,8 @@ def exam_row_index(query: str, scope: str, chunks: List[Dict]) -> Optional[int]:
             matched = [word for word in words if word in found]
             # Sorulan kelimelerin yarisindan azi gecen satir baska bir derstir.
             if len(matched) * 2 < len(words) or not any(len(word) >= 4 for word in matched):
+                continue
+            if other_subject and len(matched) < len(words):
                 continue
             # Esitlikte adi sorulan kelimeyle baslayan ders secilir: "İngilizce I", "Mesleki İngilizce I" degil.
             starts = any(_COURSE_CODE.fullmatch(code) and _same_word(named[0], name) for code, name in zip(written, written[1:]))
