@@ -207,6 +207,8 @@ TABLE_CHUNKS_PER_TABLE = int(os.getenv("CHATBOT_TABLE_CHUNKS_PER_TABLE", "3"))
 # Canli bot ve K2 ayni degeri kullanir: K2 canlidaki ayari olcmeye devam eder.
 ANSWER_TEMPERATURE = 0.0
 
+CHROMA_MAX_DEPTH = 1000
+
 # Dogru madde (core/chatbot.py _promote_matching_madde): ilk kac belgeye bakilir, soru kelimelerinin en az
 # ne kadari madde basliginda gecmeli; yer degistirilen parca, aldigi yerin puaninin kacina iner.
 MADDE_PROMOTE_DOCS = int(os.getenv("CHATBOT_MADDE_PROMOTE_DOCS", "3"))
@@ -589,6 +591,9 @@ class RAGChatbot:
                 scores[index] = scores.get(index, 0.0) + 1.0 / (rrf_c + rank)
 
         def vector_ids(text: str, depth: int) -> List[Any]:
+            if self.vector_backend != "light":
+                # ChromaDB butun parcalari istemede cok yavas (testlerde arama 5 kat uzadi); sunucudaki numpy'de sorun yok.
+                depth = min(depth, CHROMA_MAX_DEPTH)
             try:
                 return [doc.metadata.get("chunk_id") for doc in vector_store.similarity_search(text, k=depth)]
             except Exception as exc:

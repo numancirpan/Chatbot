@@ -97,3 +97,28 @@ def test_eskimis_sayfa_yonergesiyle_birlikteyse_sorunun_ustunde_hatirlatilir():
 def test_kimler_sorusunda_butun_durumlar_istenir():
     assert "ayrı cümlede" in who_line("Tek ders sınavına kimler girebilir?")
     assert who_line("Danışmanım kim?") == "" and who_line("Tek ders sınavı ne zaman?") == ""
+
+
+def test_ayni_arama_metninin_vektoru_bir_kez_hesaplanir(tmp_path):
+    import json
+
+    import numpy as np
+
+    from core.light_search import IDS_FILE, QUERY_CACHE, VECTORS_FILE, NumpyVectorStore
+
+    class Encoder:
+        calls = []
+
+        def encode_query(self, text):
+            self.calls.append(text)
+            return np.array([1.0, 0.0])
+
+    np.save(tmp_path / VECTORS_FILE, np.eye(2, dtype=np.float32))
+    (tmp_path / IDS_FILE).write_text(json.dumps(["a", "b"]))
+    store = NumpyVectorStore(encoder=Encoder(), vector_dir=str(tmp_path))
+    for text in ("staj", "yaz okulu", "staj"):
+        assert store.similarity_search(text, k=1)[0].metadata["chunk_id"] == "a"
+    assert Encoder.calls == ["staj", "yaz okulu"]
+    for n in range(QUERY_CACHE + 5):
+        store.query_vector(str(n))
+    assert len(store._query_vectors) == QUERY_CACHE  # bellek buyumez

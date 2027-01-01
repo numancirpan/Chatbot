@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections import OrderedDict
 from typing import Dict, List, Optional, Sequence
 
 import numpy as np
@@ -31,6 +32,7 @@ MODEL_FILES = ("model_int8.ort", "model_int8.onnx", "model.onnx")
 MAX_LENGTH = 512  # sentence-transformers'in e5-small icin kullandigi uzunluk
 QUERY_PREFIX = "query: "
 PASSAGE_PREFIX = "passage: "
+QUERY_CACHE = 64  # saklanan sorgu vektoru sayisi (her biri 1,5 KB)
 
 
 def light_files_exist(model_dir: str = ONNX_DIR, vector_dir: str = VECTOR_DIR) -> bool:
@@ -166,14 +168,19 @@ class NumpyVectorStore:
         if len(self.ids) != len(self.vectors):
             raise ValueError(f"vektor sayisi ({len(self.vectors)}) ile kimlik sayisi ({len(self.ids)}) farkli")
         self.encoder = encoder or OnnxE5Encoder(model_dir)
-        self._last_query: tuple = ("", None)
+        self._query_vectors: "OrderedDict[str, np.ndarray]" = OrderedDict()
 
     def query_vector(self, query: str) -> np.ndarray:
-        """Sorunun vektoru; duyuru aramasi ayni soruyu hemen ardindan sordugu icin sonuncusu saklanir."""
-        text, vector = self._last_query
-        if vector is None or text != query:
+        """Sorunun vektoru. Ayni arama metni bir soruda birkac kez geciyor (duyuru aramasi, bolumun kendi belgeleri) ve
+        gunluk dil sozleri (core/gunluk_dil.py) sorudan soruya ayni; son QUERY_CACHE metin yeniden hesaplanmaz."""
+        vector = self._query_vectors.get(query)
+        if vector is None:
             vector = self.encoder.encode_query(query).astype(np.float32)
-            self._last_query = (query, vector)
+            self._query_vectors[query] = vector
+            if len(self._query_vectors) > QUERY_CACHE:
+                self._query_vectors.popitem(last=False)
+        else:
+            self._query_vectors.move_to_end(query)
         return vector
 
     def __len__(self) -> int:
