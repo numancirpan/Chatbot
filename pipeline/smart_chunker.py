@@ -155,7 +155,14 @@ def normalize_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+# Tabloda not agirligi kendi satirinda durur ("% 40"). Normalize edilince "40" kaldigi icin sayfa numarasi sanilip
+# siliniyordu; Isletme yonergesindeki %40, %30, %20, %10 agirliklari parcalara hic girmemisti (31 Ara).
+PERCENT_LINE = re.compile(r"%\s?\d{1,3}(?:[.,]\d+)?|\d{1,3}(?:[.,]\d+)?\s?%")
+
+
 def is_noise_line(line: str) -> bool:
+    if PERCENT_LINE.fullmatch(line.strip()):
+        return False
     normalized = normalize_text(line)
     if not normalized:
         return True
