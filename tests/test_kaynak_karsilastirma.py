@@ -359,6 +359,13 @@ def test_bastan_sona_soru_ozet_ve_kapanan_konu(tmp_path, monkeypatch):
     source = _source()
     monkeypatch.setattr(kaynak_bildir, "load_sources", lambda: [source])
     monkeypatch.setattr(kaynak_bildir, "prepare_data", lambda findings, now: True)
+
+    class Noon(datetime):  # tur 05.00'te baslar; test gece calisinca "bu turda okundu" denmiyordu
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2027, 1, 11, 12, 0, tzinfo=tz)
+
+    monkeypatch.setattr(kaynak_bildir, "datetime", Noon)
     page, state, out = tmp_path / "sayfa.json", tmp_path / "d.json", tmp_path / "b"
     args = ["bildir", str(page), "--durum", str(state), "--onceki", str(state), "--ozet", str(tmp_path / "o.md"), "--cikti", str(out), "--acik", "170"]
     page.write_text(json.dumps({"sonuc": {source.url: _result()}}), encoding="utf-8")
