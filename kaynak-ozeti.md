@@ -1,6 +1,6 @@
 # Kaynak karşılaştırması
 
-Son okuma: 01.01.2027 12:50
+Son okuma: 01.01.2027 16:26
 
 **728 kaynak karşılaştırıldı: 728 aynı, 0 değişmiş, 0 kaldırılmış, 1 açılamadı.**
 
