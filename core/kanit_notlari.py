@@ -50,3 +50,51 @@ def framework_note(item: Dict, evidence: List[Dict]) -> str:
                 "yönergeye göre kur; buradaki genel izin o yönergenin sınırını ya da yasağını kaldırmaz.\n"
             )
     return ""
+
+
+# "Yemek Bursu", "YÖK Destek Bursu", "Türkiye Bursları": her burs ayri programdir, kosulu ve belgesi yalniz kendisine aittir.
+_SCHOLARSHIP = re.compile(r"((?:[A-ZÇĞİÖŞÜ][\wçğıöşü]*\s+){0,2}Burs(?:u|ları)\b)")
+
+
+def scholarship_note(title: str, query: str) -> str:
+    """Soru genel "burs" diyor, belge tek bir bursu anlatiyor: belgenin hangi burs icin oldugu basina yazilir.
+
+    Istemde ayni kural vardi ("yalniz bir turunu anlatiyorsa turu ilk cumlede soyle"), cevap yine yemek bursunun
+    belgelerini butun burslarinmis gibi saydi (kosu 37). Soru o bursu adiyla soruyorsa not cikmaz.
+    """
+    found = _SCHOLARSHIP.search(title or "")
+    asked = normalize_text(query)
+    if not found or not re.search(r"\bburs", asked):
+        return ""
+    name = re.sub(r"^(?:Üniversitesi|Öğrenci|Ücretsiz)\s+", "", found[1]).strip()
+    special = [word for word in normalize_text(name).split() if not word.startswith("burs")]
+    if not special or any(re.search(rf"\b{re.escape(word[:5])}", asked) for word in special):
+        return ""
+    return (
+        f"Not: Bu belge yalnız {name} içindir. Buradaki koşulu, belgeyi ya da tarihi yazarsan bunun {name} için olduğunu aynı "
+        "cümlede söyle; başka bursların koşulunun ayrı olduğunu ekle.\n"
+    )
+
+
+def outdated_page_line(evidence: List[Dict]) -> str:
+    """Sorunun hemen ustundeki hatirlatma: eskimis sayfa ile onu yenileyen yonerge birlikte kanittaysa.
+
+    Sayfanin basindaki not 20 kaynagin arasinda kaliyordu; takip sorusunda cevap yine eski degere gore kuruldu (kosu 37).
+    """
+    groups: Dict[tuple, List[int]] = {}
+    for index, item in enumerate(evidence, start=1):
+        newer = {normalize_text(title) for title, _ in getattr(item.get("etiket"), "newer_rules", ()) or ()}
+        sources = tuple(
+            n for n, other in enumerate(evidence, start=1)
+            if normalize_text(other.get("source_title") or "") in newer
+        )
+        if sources:
+            groups.setdefault(sources, []).append(index)
+    lines = []
+    for sources, old in groups.items():
+        current, outdated = (", ".join(f"[Kaynak {n}]" for n in numbers) for numbers in (sources, old))
+        lines.append(
+            f"{outdated} eskidir; aynı konunun güncel kuralı {current} içindedir. Sonucu (evet, hayır, kim, kaç) güncel kuralın "
+            f"koşuluna ve istisnasına göre yaz; {outdated} farklı bir değer veriyorsa onu yalnız sayfanın adıyla ayrıca belirt."
+        )
+    return "\n".join(lines) + "\n\n" if lines else ""

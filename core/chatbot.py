@@ -13,11 +13,13 @@ from langchain_core.messages import AIMessage, HumanMessage
 from core import settings
 from core.bolum_sayfasi import add_department_page, department_page_index
 from core.bolum_yeri import own_unit_indexes, reserve_seats
-from core.kanit_notlari import framework_note, past_period_note
+from core.kanit_notlari import framework_note, outdated_page_line, past_period_note, scholarship_note
 from core.doc_urls import current_document_url, source_key
 from core.duyuru_arama import AnnouncementSearch
 from core.etiketler import document_key, document_labels
 from core.program_satirlari import split_rows
+from core.gunluk_dil import SEATS as BRIDGE_SEATS
+from core.gunluk_dil import OWN_UNIT_PHRASES, heading_matches, regulation_phrases
 from core.intents import drop_excluded_terms, expand_search_terms
 from core.sinav_programi import exam_page_index, exam_program_index, exam_row_index, live_table_note, promote_exam_program
 from core.takvim import newest_calendar_indexes, promote_calendar_rows
@@ -132,6 +134,7 @@ from core.prompts import (  # noqa: F401
     needs_turkish_search,
     normalize_language,
     today_text,
+    who_line,
     yes_no_line,
     extract_final_answer,
 )
@@ -636,6 +639,7 @@ class RAGChatbot:
             ranked, self.chunks, query, getattr(self.bm25_search, "bm25", None), k, self._calendar_indexes()
         )
         # Secili bolumun ve fakultesinin belgelerine ayrilmis yer (core/bolum_yeri.py).
+        own: Set[int] = set()
         if scope:
             own = self._own_unit_indexes(scope)
             own_scores: Dict[int, float] = {}
@@ -651,6 +655,20 @@ class RAGChatbot:
             if page is not None:
                 own_ranked = [page] + [i for i in own_ranked if i != page]
             ranked = reserve_seats(ranked, own_ranked, own, k)
+        # Gunluk dille sorulan isin yonetmelikteki maddesi kanitta olsun (core/gunluk_dil.py).
+        bridged: List[int] = []
+        for phrase in regulation_phrases(query):
+            def skip(index: int) -> bool:
+                return hidden(self.chunks[index]) or names_other_level(self.chunks[index], query)
+
+            found = self._phrase_ranking(phrase, skip, vector_ids if vector_store is not None else None, pool)[:BRIDGE_SEATS]
+            if own and phrase in OWN_UNIT_PHRASES:
+                found += self._phrase_ranking(
+                    phrase, lambda index: index not in own or skip(index), vector_ids if vector_store is not None else None, pool, own
+                )[:BRIDGE_SEATS]
+            bridged += [i for i in found if i not in bridged]
+        if bridged:
+            ranked = reserve_seats(ranked, bridged, own | set(bridged), k, seats=len(bridged))
         # Bolumun kendisini soran soruda ("Bölümde kaç ... var?") tanitim sayfasi kanitta olsun (core/bolum_sayfasi.py).
         ranked = add_department_page(ranked, department_page_index(query, self._scope_label(scope) if scope else "", self.chunks), k)
         # Sinav gunu sorusunda bolumun kendi programi takvimden once gelir (core/sinav_programi.py).
@@ -663,6 +681,26 @@ class RAGChatbot:
         rerank_scores = self._get_reranker().predict([[query, index_text(chunk)] for chunk in candidates], batch_size=16)
         order = sorted(range(len(candidates)), key=lambda i: rerank_scores[i], reverse=True)
         return self._with_announcements([candidates[i] for i in order[:k]], scores, queries, query, k, pool, rrf_c)
+
+    def _phrase_ranking(
+        self,
+        phrase: str,
+        skip: Callable[[int], bool],
+        vector_ids: Optional[Callable[[str, int], List[Any]]],
+        pool: int,
+        only: Optional[Set[int]] = None,
+    ) -> List[int]:
+        """Yalniz `phrase` ile yapilan aramanin sirasi (BM25 + varsa vektor, ayni RRF); skip'e uyan parca girmez.
+        Madde basligi sozun kendisi olan parcalar one gecer."""
+        rankings = [[result.get("chunk_id") for result in self.bm25_search.search(phrase, k=pool * 4, allowed_indexes=only)]]
+        if vector_ids is not None:
+            rankings.append(vector_ids(phrase, len(self.chunks) if only else pool * 4))
+        scores: Dict[int, float] = {}
+        for ranking in rankings:
+            indexes = [self.chunk_index_by_id[i] for i in ranking if i in self.chunk_index_by_id]
+            for rank, index in enumerate([i for i in indexes if not skip(i)][:pool]):
+                scores[index] = scores.get(index, 0.0) + 1.0 / (60 + rank)
+        return sorted(scores, key=lambda index: (heading_matches(self.chunks[index], phrase), scores[index]), reverse=True)
 
     def _with_announcements(
         self, results: List[Dict], scores: Dict[int, float], queries: List[str], query: str, k: int, pool: int, rrf_c: int
@@ -1275,7 +1313,7 @@ class RAGChatbot:
             "farklı değerini ondan sonra, sayfanın adıyla ayrıca belirt.\n"
         )
 
-    def _format_evidence_text(self, evidence_context: List[Dict]) -> str:
+    def _format_evidence_text(self, evidence_context: List[Dict], query: str = "") -> str:
         parts = []
         for index, item in enumerate(evidence_context, start=1):
             title = item.get("source_title") or infer_source_title(item)
@@ -1285,7 +1323,7 @@ class RAGChatbot:
             context = item.get("baglam", "")
             where = f"Bölüm: {context}\n" if context and context.lower() not in content[:200].lower() else ""
             warning = f"{item['uyari']}\n" if item.get("uyari") else ""  # bolum bu programi yenilemis (duyuru_arama.py)
-            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{warning}{live_table_note(item)}{RAGChatbot._newer_rule_note(item)}{past_period_note(title)}{framework_note(item, evidence_context)}{split_rows(content)}")
+            parts.append(f"[Kaynak {index}] {title}\nURL: {url}\n{where}{warning}{live_table_note(item)}{RAGChatbot._newer_rule_note(item)}{past_period_note(title)}{framework_note(item, evidence_context)}{scholarship_note(title, query)}{split_rows(content)}")
         return "\n\n---\n\n".join(parts)
 
     def _select_whole_documents(self, query: str, context: List[Dict]) -> List[Dict]:
@@ -1335,7 +1373,9 @@ class RAGChatbot:
         return (
             f"Son mesajın sohbetle birlikte tam hâli: {full_question}\n"
             "Cevabı bu tam hâle göre yaz: içinde geçen konunun (ör. yaz okulu, tek ders sınavı, ara sınav) kendi kuralı "
-            "kanıtlarda varken başka bir dönemin ya da işlemin kuralını yazma. Önceki soruyu yeniden cevaplama.\n\n"
+            "kanıtlarda varken başka bir dönemin ya da işlemin kuralını yazma. Önceki soruyu yeniden cevaplama. Tam hâl "
+            "öncekinden başka bir zamanı ya da durumu soruyorsa (ör. bir şey bittikten sonra) önceki yasağı ya da izni "
+            "tekrarlama: sorulan zaman için kanıtta ne yazdığına bak, o zaman için yasak yoksa bunu söyle.\n\n"
         )
 
     def _follow_up_rule(self, memory_text: str) -> str:
@@ -1412,7 +1452,7 @@ class RAGChatbot:
         self.last_answer_context = evidence_context
         if on_event:
             on_event("evidence", [item.get("source_title") or infer_source_title(item) for item in evidence_context])
-        context_text = self._format_evidence_text(evidence_context)
+        context_text = self._format_evidence_text(evidence_context, query)
         memory_text = self._memory_as_text(None if self.carry_memory else query)
 
         # Once alinti, sonra cevap: kucuk model kanitta olmayan bilgiyi daha az ekliyor.
@@ -1464,7 +1504,7 @@ Sohbet Geçmişi:
 KANITLAR:
 {context_text}
 
-{self._full_question_line(full_question)}{yes_no_line(full_question or asked or query)}Öğrenci Sorusu: {asked or query}"""
+{outdated_page_line(evidence_context)}{self._full_question_line(full_question)}{yes_no_line(full_question or asked or query)}{who_line(full_question or asked or query)}Öğrenci Sorusu: {asked or query}"""
 
         options = {
             "temperature": ANSWER_TEMPERATURE,
