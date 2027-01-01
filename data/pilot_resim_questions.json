@@ -1,0 +1,90 @@
+{
+  "description": "Resim pilot testi: bolum seciliyken sorulur. Bes sanat bolumunun ortak testi: 37 soruda 30 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "resim",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "ortak_test": "sanat",
+  "ortak_test_soru": 37,
+  "ortak_test_sinir": 30,
+  "cases": [
+    {
+      "id": "re01",
+      "category": "ogrenci_yasami",
+      "behavior": "answer",
+      "turns": [
+        "Bölüm ne zaman öğrenci almaya başladı?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/0a92/resim",
+      "beklenen": "2016-2017.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "re02",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Bu güz ilk final sınavı hangi gün?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/7447b3a3-5786-486d-8032-bb6079a0c9cb",
+      "beklenen": "4 Ocak 2027 Pazartesi.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "re03",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Desen I finali ne zaman, nerede?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/7447b3a3-5786-486d-8032-bb6079a0c9cb",
+      "beklenen": "4 Ocak 2027 saat 08.30-14.30, TSB Desen Atölyesi, uygulamalı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "re04",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Çağdaş Türk Sanatı I sınavı yazılı mı?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/7447b3a3-5786-486d-8032-bb6079a0c9cb",
+      "beklenen": "Evet, yazılı; 4 Ocak 2027 saat 16.20-17.20, RTS Stüdyo 4.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "re05",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Mazeret sınavı için fakültenin hangi formunu dolduruyorum?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari",
+      "beklenen": "STMF-FR-012 Mazeret Sınavı Başvuru Formu.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "re06",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olmak için ortalamam en az kaç olmalı?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "2,50.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "re07",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Çift anadal için ortalamam en az kaç olmalı?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/00fe64d0-8de8-4cd4-be02-35ca9eaa1196",
+      "beklenen": "2,72.",
+      "durum": "metinle karsilastirildi"
+    }
+  ]
+}

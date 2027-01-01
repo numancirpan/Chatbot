@@ -1,0 +1,101 @@
+{
+  "description": "Heykel pilot testi: bolum seciliyken sorulur. Bes sanat bolumunun ortak testi: 37 soruda 30 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "heykel",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "ortak_test": "sanat",
+  "ortak_test_soru": 37,
+  "ortak_test_sinir": 30,
+  "cases": [
+    {
+      "id": "he01",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olunca hangi alanlarda çalışabilirim?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/9d74/heykel",
+      "beklenen": "Heykel sanatçılığı, çevre tasarımı, sanat eğitimciliği, 3B modelleme, animasyon, sinema-tv ve sahne dekoru gibi.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "he02",
+      "category": "ogrenci_yasami",
+      "behavior": "answer",
+      "turns": [
+        "Bölüm ne zaman öğrenci almaya başladı?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/9d74/heykel",
+      "beklenen": "2016-2017.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "he03",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Bu güz ilk final sınavı hangi gün?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/04281f7b-eb3e-4919-a178-9c5801c3e5ce",
+      "beklenen": "3 Ocak 2027 Pazar (Ahşap Heykel I); öteki dersler 4 Ocak'ta başlıyor.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "he04",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Desen I finali ne zaman, nerede?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/04281f7b-eb3e-4919-a178-9c5801c3e5ce",
+      "beklenen": "7 Ocak 2027 Perşembe saat 11.00, Atölye 2.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "he05",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "İşçi Sağlığı ve İş Güvenliği sınavı test mi?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/04281f7b-eb3e-4919-a178-9c5801c3e5ce",
+      "beklenen": "Evet, test; 4 Ocak 2027 saat 14.00, Atölye 3.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "he06",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezuniyet başvurusunu hangi formla yapıyorum?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari",
+      "beklenen": "STMF-FR-002 Mezuniyet Başvurusu Formu.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "he07",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Atölye derslerinde ne kadar devam zorunlu?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "Uygulama bölümünde %80, teorik bölümde %70.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "he08",
+      "category": "yaz_okulu",
+      "behavior": "answer",
+      "turns": [
+        "Yaz okulunda en fazla kaç AKTS alabilirim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/0a10d86d-7915-4164-b60b-2e4d3ac59f19",
+      "beklenen": "24 AKTS.",
+      "durum": "metinle karsilastirildi"
+    }
+  ]
+}

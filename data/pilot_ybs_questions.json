@@ -1,0 +1,285 @@
+{
+  "description": "Yönetim Bilişim Sistemleri pilot testi: bolum seciliyken sorulur. Gecme siniri 25 soruda 20 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "yonetim_bilisim_sistemleri",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "cases": [
+    {
+      "id": "yb01",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Bahar dönemi mesleki eğitim başvurusu ne zaman bitiyor?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/043f/sletmede-mesleki-egitim",
+      "beklenen": "15.01.2027 (başlangıç 02.11.2026).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb02",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Mesleki eğitim bu bahar hangi tarihler arasında?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/043f/sletmede-mesleki-egitim",
+      "beklenen": "08.02.2027 - 04.06.2027, 72 iş günü.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb03",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Mesleki eğitim başvurusunda hangi evrakları vereceğim?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/043f/sletmede-mesleki-egitim",
+      "beklenen": "Dilekçe, taahhütname, 3 fotoğraflı kabul formu, nüfus cüzdanı fotokopisi, güncel transkript; şeffaf dosyada.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb04",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Uygulamalı eğitim raporunu ne zaman teslim edeceğim?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/043f/sletmede-mesleki-egitim",
+      "beklenen": "07-11 Haziran 2027.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb05",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Mesleki eğitim sonuçları ne zaman açıklanacak?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/043f/sletmede-mesleki-egitim",
+      "beklenen": "14-18 Haziran 2027.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb06",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Hangi bölümlerde yandal yapabilirim?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/d894/cift-anadal-ve-yan-dal",
+      "beklenen": "Bilgisayar Mühendisliği, Endüstri Mühendisliği, Görsel İletişim Tasarımı, Uluslararası Ticaret ve Finansman.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb07",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Yandal için ortalamam kaç olmalı?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/d894/cift-anadal-ve-yan-dal",
+      "beklenen": "Yönerge 2,50 (esas alınan); bölüm sayfasında 3,00 yazar, ikisi de belirtilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb08",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Yandala en geç hangi dönem başvurabilirim?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/d894/cift-anadal-ve-yan-dal",
+      "beklenen": "5. yarıyılın başında (en erken 3. yarıyıl).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb09",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olunca hangi unvanı alıyorum?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/4174/sikca-sorulan-sorular",
+      "beklenen": "Yönetim Bilişim Uzmanı (bölümün başka sayfasında MIS Uzmanı yazar).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb10",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Kaç AKTS ile mezun oluyorum?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/4174/sikca-sorulan-sorular",
+      "beklenen": "240 AKTS.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb11",
+      "category": "degisim",
+      "behavior": "answer",
+      "turns": [
+        "Erasmus için ortalamam kaç olmalı?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/b6a1/erasmus-degisim-programi",
+      "beklenen": "En az 2,20 ve en az bir dönem ders almış olmak.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb12",
+      "category": "degisim",
+      "behavior": "answer",
+      "turns": [
+        "Mevlana programı için ortalama şartı ne?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/6214/mevlana-degisim-programi",
+      "beklenen": "Lisansta en az 2,5.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb13",
+      "category": "degisim",
+      "behavior": "answer",
+      "turns": [
+        "Birinci sınıftayım, Farabi'ye başvurabilir miyim?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/270c/farabi-degisim-programi",
+      "beklenen": "Birinci sınıfta gidilemez; 1. sınıfın ikinci döneminde, sonraki yıl için başvurulabilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb14",
+      "category": "yabanci_dil",
+      "behavior": "answer",
+      "turns": [
+        "Hazırlık okumak zorunlu mu?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/4174/sikca-sorulan-sorular",
+      "beklenen": "Hayır, isteğe bağlı; iki dönem.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb15",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Üst dönemden ders almak için ortalama şartı var mı?"
+      ],
+      "source_url": "https://ybs.if.duzce.edu.tr/sayfa/07df/ogrenci-bilgilendirme-kilavuzu",
+      "beklenen": "2,25 ve danışman onayı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb16",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Uygulamalı eğitim raporundan en az kaç almam gerekiyor?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "50; rapordan 50'nin altında puan alan başarısız sayılır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb17",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Mesleki eğitimde ne kadar devamsızlık hakkım var?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "En az %80 devam zorunlu; izinsiz üç gün üst üste gidilmezse eğitime son verilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb18",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Uygulamalı eğitimde sigortamı kim ödüyor?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Üniversite (iş kazası ve meslek hastalığı primi).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb19",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "correct_premise",
+      "turns": [
+        "İşletmede mesleki eğitimi yurt dışında yapacağım, sigortamı üniversite mi yatırıyor?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Yurt dışında yapılabilir ama oradaki sigorta primini üniversite ödemez.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb20",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Mesleki eğitimin bitmesine iki hafta kaldı, iş yerimi değiştirebilir miyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Hayır; bitime 20 gün ya da daha az kalmışsa değiştirilemez. Değişiklik bir kez, komisyonların uygun görüşüyle yapılır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb21",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Uygulamalı eğitim raporunu kargoyla göndersem olur mu?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Hayır; öğrenci mülakat gününe kadar elden teslim eder, kargo ve e-postayla gelen değerlendirilmez.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb22",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Mesleki eğitimde hastalanıp rapor aldım, raporu ne zaman teslim etmeliyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Aynı gün eğitici personele ve sorumlu öğretim elemanına haber verilir, raporun aslı en geç üç gün içinde bölüm başkanlığına ulaştırılır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb23",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Mesleki eğitim sonucuma nereye itiraz ederim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Bölüm başkanlığına; fakülte yönetim kurulu karara bağlar.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb24",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Üniversite mesleki eğitim yaparken bana ücret ödüyor mu?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Hayır; iş yeriyle öğrenci arasındaki mali anlaşmaya üniversite taraf değildir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "yb25",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Vizeye giremedim, bu güz mazeret sınavı başvurusu ne zaman bitti?"
+      ],
+      "source_url": "https://if.duzce.edu.tr/duyuru/a1aa/ara-snav-vze-mazeret-snav-basvurular",
+      "beklenen": "18 Kasım 2026 mesai bitimi; sınavlar 23-27 Kasım 2026.",
+      "durum": "metinle karsilastirildi"
+    }
+  ]
+}

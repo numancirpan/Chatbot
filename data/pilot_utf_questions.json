@@ -1,0 +1,285 @@
+{
+  "description": "Uluslararası Ticaret ve Finansman pilot testi: bolum seciliyken sorulur. Gecme siniri 25 soruda 20 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "uluslararasi_ticaret_ve_finansman",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "cases": [
+    {
+      "id": "ut01",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Bölümde kaç zorunlu, kaç seçmeli ders var?"
+      ],
+      "source_url": "https://ut.if.duzce.edu.tr/sayfa/ea1f/bolum-hakkinda",
+      "beklenen": "49 dersin 35'i zorunlu, 14'ü seçmeli; toplam 240 AKTS.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut02",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitim hangi dönemde?"
+      ],
+      "source_url": "https://ut.if.duzce.edu.tr/sayfa/ea1f/bolum-hakkinda",
+      "beklenen": "Sekizinci yarıyılda.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut03",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Hangi bölümlerle çift anadal ya da yandal yapabilirim?"
+      ],
+      "source_url": "https://ut.if.duzce.edu.tr/sayfa/ea1f/bolum-hakkinda",
+      "beklenen": "Yönetim Bilişim Sistemleri ve İşletme.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut04",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Başka bölümden seçmeli ders alabilir miyim?"
+      ],
+      "source_url": "https://ut.if.duzce.edu.tr/sayfa/ea1f/bolum-hakkinda",
+      "beklenen": "Evet; fakültenin diğer bölümlerinden ve üniversite genelindeki seçmelilerden.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut05",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olunca gümrük müşavirliğinde çalışabilir miyim?"
+      ],
+      "source_url": "https://ut.if.duzce.edu.tr/sayfa/1a5d/mezunlarin-s-olanaklari",
+      "beklenen": "Bölüm, gümrük müşavirliği firmalarını çalışma alanları arasında sayıyor.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut06",
+      "category": "ogrenci_yasami",
+      "behavior": "answer",
+      "turns": [
+        "Bölümün yüksek lisans programı var mı?"
+      ],
+      "source_url": "https://ut.if.duzce.edu.tr/sayfa/1a5d/mezunlarin-s-olanaklari",
+      "beklenen": "Evet, tezli yüksek lisans.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut07",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "2026 girişliyim, planına göre birinci sınıf güz döneminde toplam kaç AKTS ders var?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/9a04e3cf-eaa1-4f07-b18d-1c5e1463b0ad",
+      "beklenen": "30 AKTS.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut08",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Bu güz ilk final sınavı hangi gün?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/b09aa97a-f811-438f-912c-c2b082abffc0",
+      "beklenen": "3 Ocak 2027 Pazar.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut09",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "İktisat I finali ne zaman, nerede?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/b09aa97a-f811-438f-912c-c2b082abffc0",
+      "beklenen": "4 Ocak 2027 saat 14.00; Yıldırım Beyazıt, Fatih Sultan Mehmet.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut10",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Uygulamalı eğitim raporunu kargoyla göndersem olur mu?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Hayır; öğrenci mülakat gününe kadar elden teslim eder, kargo ve e-postayla gelen değerlendirilmez.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut11",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Mesleki eğitimde hastalanıp rapor aldım, raporu ne zaman teslim etmeliyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Aynı gün eğitici personele ve sorumlu öğretim elemanına haber verilir, raporun aslı en geç üç gün içinde bölüm başkanlığına ulaştırılır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut12",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Mesleki eğitim sonucuma nereye itiraz ederim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Bölüm başkanlığına; fakülte yönetim kurulu karara bağlar.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut13",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Üniversite mesleki eğitim yaparken bana ücret ödüyor mu?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Hayır; iş yeriyle öğrenci arasındaki mali anlaşmaya üniversite taraf değildir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut14",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Vizeye giremedim, bu güz mazeret sınavı başvurusu ne zaman bitti?"
+      ],
+      "source_url": "https://if.duzce.edu.tr/duyuru/a1aa/ara-snav-vze-mazeret-snav-basvurular",
+      "beklenen": "18 Kasım 2026 mesai bitimi; sınavlar 23-27 Kasım 2026.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut15",
+      "category": "sinavlar",
+      "behavior": "correct_premise",
+      "turns": [
+        "Finale giremedim, ayrı bir final mazeret sınavı ne zaman yapılıyor?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "Final için ayrıca mazeret sınavı yapılmaz; mazereti kabul edilen bütünlemeye girer. Mazeret üç iş günü içinde bildirilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut16",
+      "category": "harc_ucret",
+      "behavior": "answer",
+      "turns": [
+        "Harç iadesi için dekontla birlikte ne vermem gerekiyor?"
+      ],
+      "source_url": "https://if.duzce.edu.tr/duyuru/a5e5/harc-ade-basvurusu",
+      "beklenen": "İade formu ve dekont, Dekanlığa elden ya da fakültenin e-postasına; IBAN öğrencinin adına olmalı. Güz için son gün 09.10.2026.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut17",
+      "category": "yabanci_dil",
+      "behavior": "answer",
+      "turns": [
+        "İngilizce dersinden kaldım, muafiyet sınavına girebilir miyim?"
+      ],
+      "source_url": "https://if.duzce.edu.tr/duyuru/727c/yabanc-dl-muafyet-snav-basvurusu",
+      "beklenen": "Hayır; dersi daha önce alan, başarılı ya da başarısız olsun, başvuramaz.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut18",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "DGS ile geldim, azami sürem kaç yıl?"
+      ],
+      "source_url": "https://if.duzce.edu.tr/duyuru/4953/azami-sure-sonu-sinavlari",
+      "beklenen": "5 yıl (kayıt dondurma ve hazırlık hariç); YKS ile gelenlerde 7 yıl.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut19",
+      "category": "sinavlar",
+      "behavior": "answer",
+      "turns": [
+        "Derslerim bitti ama ortalamam 2,50'nin altında, tek çift sınavına girebilir miyim?"
+      ],
+      "source_url": "https://if.duzce.edu.tr/duyuru/3c5d/tek-cft-ders-snav-basvurusu",
+      "beklenen": "Evet; bütün derslerini almış, ortalaması 2,50'yi tutmayan son sınıf öğrencisi girebilir.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut20",
+      "category": "cap_yandal",
+      "behavior": "answer",
+      "turns": [
+        "Çift anadal ve yandal başvurusu bu yıl hangi tarihlerdeydi?"
+      ],
+      "source_url": "https://if.duzce.edu.tr/duyuru/abad/cift-ana-dal---yan-dal-basvurulari",
+      "beklenen": "17-28 Ağustos 2026; Dekanlığa.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut21",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitimi güz döneminde yapabilir miyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Hayır; bütün bölümlerde bahar döneminde, derslerin başladığı gün başlar, bittiği gün biter.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut22",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitim için hangi belgelerle, nereye başvuruyorum?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Başvuru dilekçesi, uygulamalı eğitim kabul formu ve taahhütnameyle, ilan edilen tarihlerde Dekanlığa.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut23",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "correct_premise",
+      "turns": [
+        "Geçen yıl işletmede mesleki eğitime başvurup başarısız oldum, bu yıl yeniden başvuracağım. Ne yapmalıyım?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Yeniden başvurulamaz, öğrenim boyunca bir kez başvurulabilir; başarısız olan yerine öğretim planındaki seçmeli dersleri alır.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut24",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "Devamsızlıktan kaldığım bir ders var, işletmede mesleki eğitimi seçebilir miyim?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Hayır; DVZ notu olan, ilk defa alacağı dersi bulunan ya da başarısız derslerinin toplamı 15 AKTS'yi aşan seçemez.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ut25",
+      "category": "isletmede_mesleki_egitim",
+      "behavior": "answer",
+      "turns": [
+        "İşletmede mesleki eğitimin notu nasıl hesaplanıyor?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/aea77d95-a01c-4a92-9378-4127098a32a9",
+      "beklenen": "Uygulamalı eğitim yeri değerlendirme formu %40, rapor %30, mülakat %20, sorumlu öğretim elemanı %10.",
+      "durum": "metinle karsilastirildi"
+    }
+  ]
+}

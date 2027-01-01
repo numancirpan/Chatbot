@@ -1,0 +1,101 @@
+{
+  "description": "Sahne Sanatları pilot testi: bolum seciliyken sorulur. Bes sanat bolumunun ortak testi: 37 soruda 30 dogru. Golden ve heldout'tan ayridir; bu sorulara bakarak kural ya da derleme YAZILMAZ. 'beklenen' alanini hakem gormez, cevaplar elle karsilastirilir.",
+  "program": "sahne_sanatlari",
+  "behaviors": {
+    "answer": "Resmi kanita dayanarak soruyu cevaplar; kanit yoksa bilgi bulunamadigini soyler.",
+    "correct_premise": "Sorudaki yanlis on kabulu kanita dayanarak duzeltir; baska bolumun kuralini bu bolumun kurali gibi yazmaz."
+  },
+  "ortak_test": "sanat",
+  "ortak_test_soru": 37,
+  "ortak_test_sinir": 30,
+  "cases": [
+    {
+      "id": "ss01",
+      "category": "ogrenci_yasami",
+      "behavior": "answer",
+      "turns": [
+        "Bölümde hangi dallar var?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/434d/sahne-sanatlari",
+      "beklenen": "Tiyatro Eleştirmenliği ve Dramaturji, Dramatik Yazarlık, Oyunculuk.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ss02",
+      "category": "mezuniyet",
+      "behavior": "answer",
+      "turns": [
+        "Mezun olunca nerelerde çalışabilirim?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/434d/sahne-sanatlari",
+      "beklenen": "Devlet ve şehir tiyatroları, özel tiyatrolar, radyo ve televizyon kanalları.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ss03",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Tiyatro Tarihi I kaç AKTS?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/dd40df6d-4568-4d67-a3f8-b877f9009d6b",
+      "beklenen": "3 AKTS (2021-2022 ve sonrası girişliler).",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ss04",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Bu güz ilk final sınavı hangi gün?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e3836a9e-377b-4022-849a-57c76a405e7a",
+      "beklenen": "4 Ocak 2027 Pazartesi.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ss05",
+      "category": "ders_sinav_programi",
+      "behavior": "answer",
+      "turns": [
+        "Dramatik Metin Analizi I finali ne zaman, nerede?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e3836a9e-377b-4022-849a-57c76a405e7a",
+      "beklenen": "4 Ocak 2027 Pazartesi 16.00-17.30, A Blok Zemin Kat Hareket Salonu, yazılı.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ss06",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Kayıt dondurmak için hangi form var?"
+      ],
+      "source_url": "https://stf.duzce.edu.tr/sayfa/d860/ogrenci-formlari",
+      "beklenen": "STMF-FR-008 Kayıt Dondurma Dilekçesi.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ss07",
+      "category": "ders_kaydi",
+      "behavior": "answer",
+      "turns": [
+        "Üst dönemden ders almak için ortalamam kaç olmalı?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "2,25 ve üzeri; dönem kredisinin en fazla üçte biri kadar fazla, danışman onayıyla.",
+      "durum": "metinle karsilastirildi"
+    },
+    {
+      "id": "ss08",
+      "category": "muafiyet_intibak",
+      "behavior": "answer",
+      "turns": [
+        "Önceki üniversitemdeki dersleri saydırmak için ne kadar sürem var?"
+      ],
+      "source_url": "https://content.duzce.edu.tr/file/e61c395b-bd05-4300-b312-0753ab748943",
+      "beklenen": "Yarıyıl başından itibaren iki hafta; ek kontenjanla gelenlerde kayıttan itibaren bir hafta.",
+      "durum": "metinle karsilastirildi"
+    }
+  ]
+}

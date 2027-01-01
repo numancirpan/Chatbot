@@ -196,7 +196,7 @@ jobs:
           CHATBOT_EVAL_PACE_SECONDS: ${{ env.BUTUN_BELGE == '1' && '7' || '4' }}
         run: |
           SETS="$CASES"
-          if [ "$SETS" = "toplu" ]; then SETS="golden heldout pilot_makine"; fi
+          if [ "$SETS" = "toplu" ]; then SETS="pilot_saglik_yonetimi pilot_sigortacilik pilot_utf pilot_ybs pilot_git pilot_orman_endustri pilot_agac_isleri pilot_peyzaj pilot_resim pilot_heykel pilot_muzik pilot_sahne pilot_rts pilot_isletme takip golden"; fi
           if [ "$INGILIZCE_EKLE" = "1" ]; then SETS="$SETS english"; fi
           if [ "$TAKIP_EKLE" = "1" ]; then SETS="$SETS takip"; fi
           for SET in $SETS; do
@@ -212,6 +212,20 @@ jobs:
             if [ "$SET" != "golden" ]; then CASES_ARG="--cases data/${SET}_questions.json"; fi
             PROGRAM="$PROGRAM_SECIMI"
             if [ "$SET" = "pilot_makine" ]; then PROGRAM="makine_muhendisligi"; fi
+            if [ "$SET" = "pilot_saglik_yonetimi" ]; then PROGRAM="saglik_yonetimi"; fi
+            if [ "$SET" = "pilot_sigortacilik" ]; then PROGRAM="sigortacilik_ve_sosyal_guvenlik"; fi
+            if [ "$SET" = "pilot_utf" ]; then PROGRAM="uluslararasi_ticaret_ve_finansman"; fi
+            if [ "$SET" = "pilot_ybs" ]; then PROGRAM="yonetim_bilisim_sistemleri"; fi
+            if [ "$SET" = "pilot_git" ]; then PROGRAM="gorsel_iletisim_tasarimi"; fi
+            if [ "$SET" = "pilot_orman_endustri" ]; then PROGRAM="orman_endustri_muhendisligi"; fi
+            if [ "$SET" = "pilot_agac_isleri" ]; then PROGRAM="agac_isleri_endustri_muhendisligi"; fi
+            if [ "$SET" = "pilot_peyzaj" ]; then PROGRAM="peyzaj_mimarligi"; fi
+            if [ "$SET" = "pilot_resim" ]; then PROGRAM="resim"; fi
+            if [ "$SET" = "pilot_heykel" ]; then PROGRAM="heykel"; fi
+            if [ "$SET" = "pilot_muzik" ]; then PROGRAM="muzik"; fi
+            if [ "$SET" = "pilot_sahne" ]; then PROGRAM="sahne_sanatlari"; fi
+            if [ "$SET" = "pilot_rts" ]; then PROGRAM="radyo_televizyon_ve_sinema"; fi
+            if [ "$SET" = "pilot_isletme" ]; then PROGRAM="isletme"; fi
             PROGRAM_ARG=""
             if [ "$PROGRAM" != "yok" ]; then PROGRAM_ARG="--program $PROGRAM"; fi
             # Ingilizce soruda iki istek gider (arama icin ceviri + cevap): sorular arasi bekleme uzar.
