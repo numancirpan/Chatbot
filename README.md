@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 01.01.2027 18:01
+Son haber: 01.01.2027 18:11
 
-pilot_agac_isleri (eski istem): 22/25
+pilot_agac_isleri (siki istem): 19/25
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
