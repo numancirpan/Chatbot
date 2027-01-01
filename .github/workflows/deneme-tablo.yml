@@ -1,0 +1,22 @@
+# Gecici deneme, main'e birlesmez: Elektrik-Elektronik'in herkese acik final tablosunu CSV olarak okur.
+name: deneme-tablo
+on:
+  push:
+    branches: [deneme/tablo]
+permissions:
+  contents: write
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL -o tablo.csv "https://docs.google.com/spreadsheets/d/1Utx4RX0ASYSbXsZgr2-japo-ngK1CdqyVQhqniFn72U/export?format=csv"
+          wc tablo.csv
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan sonuc
+          git rm -rfq --cached .
+          git add -f tablo.csv
+          git commit -qm "Deneme: tablonun CSV hali"
+          git push -f origin sonuc:refs/heads/deneme/tablo-sonuc
