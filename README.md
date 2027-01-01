@@ -2,9 +2,9 @@
 
 **Puanlıyor**
 
-Son haber: 01.01.2027 20:44
+Son haber: 01.01.2027 20:55
 
-pilot_sigortacilik (eski istem): 8/25
+pilot_sigortacilik (siki istem): 7/25
 
 Puanlarken yaklaşık 10 dakikada bir, beklerken saatte bir yenilenir. Daha eskiyse script ya da bilgisayar durmuştur.
 
