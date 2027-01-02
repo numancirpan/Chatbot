@@ -1,19 +1,23 @@
 # Kaynak karşılaştırması
 
-Son okuma: 01.01.2027 22:30
+Son okuma: 02.01.2027 12:13
 
-**735 kaynak karşılaştırıldı: 735 aynı, 0 değişmiş, 0 kaldırılmış, 1 açılamadı.**
+**731 kaynak karşılaştırıldı: 731 aynı, 0 değişmiş, 0 kaldırılmış, 5 açılamadı.**
 
 - Botun kullandığı kaynak: 744
 - Henüz karşılaştırılmayan dosya: 1
 - Kendiliğinden okunamayan, elle bakılan: 6
 - Yeni sorulan fark: 0
-- Sınav ve ders programı dosyaları: bugün okundu.
-- Bütün dosyalar: en son 1 gün önce okundu.
+- Sınav ve ders programı dosyaları: en son 1 gün önce okundu.
+- Bütün dosyalar: en son 2 gün önce okundu.
 
 ## Açılamayanlar (aynı sayılmadı)
 
 - [CAP ve Yandal](https://ogrenciisleri.duzce.edu.tr/sayfa/23fd/yandal-ve-cift-anadal-programlari): site 500 hatasi verdi
+- [İşletme Fakültesi - İsteğe Bağlı Yaz Stajı Sayfası](https://if.duzce.edu.tr/sayfa/aaff/stege-bagli-yaz-staji): BlockedAddress: robots.txt okunamadi, siteye girilmedi
+- [Uluslararası Ticaret ve Finansman - Bölüm Hakkında](https://ut.if.duzce.edu.tr/sayfa/ea1f/bolum-hakkinda): BlockedAddress: robots.txt okunamadi, siteye girilmedi
+- [Uluslararası Ticaret ve Finansman - İşletmelerde Mesleki Eğitim Sayfası](https://ut.if.duzce.edu.tr/sayfa/216b/sletmelerde-mesleki-egitim): BlockedAddress: robots.txt okunamadi, siteye girilmedi
+- [Uluslararası Ticaret ve Finansman - Mezunların İş Olanakları](https://ut.if.duzce.edu.tr/sayfa/1a5d/mezunlarin-s-olanaklari): BlockedAddress: robots.txt okunamadi, siteye girilmedi
 
 ## Elle bakılanlar
 

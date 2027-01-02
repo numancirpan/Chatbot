@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "okuma": "2027-01-01T22:30:07+03:00",
+ "okuma": "2027-01-02T12:13:02+03:00",
  "sorulan": {},
  "izler": {
   "https://ogrenciisleri.duzce.edu.tr/sayfa/f006/ogrenci-formlari": {
@@ -1171,16 +1171,29 @@
  "acilamayan": {
   "https://ogrenciisleri.duzce.edu.tr/sayfa/23fd/yandal-ve-cift-anadal-programlari": [
    "2026-12-31",
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
+  ],
+  "https://if.duzce.edu.tr/sayfa/aaff/stege-bagli-yaz-staji": [
+   "2027-01-02"
+  ],
+  "https://ut.if.duzce.edu.tr/sayfa/ea1f/bolum-hakkinda": [
+   "2027-01-02"
+  ],
+  "https://ut.if.duzce.edu.tr/sayfa/216b/sletmelerde-mesleki-egitim": [
+   "2027-01-02"
+  ],
+  "https://ut.if.duzce.edu.tr/sayfa/1a5d/mezunlarin-s-olanaklari": [
+   "2027-01-02"
   ]
  },
  "sayim": {
   "toplam": 744,
-  "karsilastirilan": 735,
-  "ayni": 735,
+  "karsilastirilan": 731,
+  "ayni": 731,
   "degisen": 0,
   "kalkmis": 0,
-  "acilamayan": 1,
+  "acilamayan": 5,
   "bekleyen": 1
  },
  "belge_konulari": [
